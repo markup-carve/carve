@@ -13,7 +13,12 @@ const batchSize = Number(arg('batch', '25'))
 const reportPath = arg('report', '')
 const knownPath = resolve(root, 'tests/bug-replay/known-failures.json')
 const known = JSON.parse(readFileSync(knownPath, 'utf8'))
+if (!Array.isArray(known) || known.some(row => !['js', 'php', 'rs'].includes(row.engine)
+  || typeof row.id !== 'string' || typeof row.check !== 'string' || !/^[\w-]+\/[\w-]+#\d+$/.test(row.ticket))) {
+  throw Error('every known failure must name an engine, source ID, check, and cause ticket')
+}
 const knownKeys = new Set(known.map(row => `${row.engine}/${row.id}/${row.check}`))
+if (knownKeys.size !== known.length) throw Error('duplicate known failure key')
 if (!engines.length || engines.some(x => !['js', 'php', 'rs'].includes(x)) || batchSize < 1 || !Number.isInteger(batchSize)) throw Error('invalid engine or batch')
 
 const jsDir = resolve(process.env.CARVE_JS_DIR ?? join(root, 'engines/carve-js'))
@@ -114,6 +119,9 @@ function checkBatch(engine, rows) {
   const cases = rows.flatMap(row => kinds.map(kind => ({ kind, input: row.text })))
   const first = runCases(engine, cases)
   const second = runCases(engine, cases)
+  if (process.env.BUG_REPLAY_MUTATE === '1' && engine === engines[0] && rows[0].id === inputs[0].id) {
+    second[0] = { ...second[0], tree: { type: 'deliberately-mutated' } }
+  }
   const formatted = []
   const formattedRows = []
   for (let i = 0; i < rows.length; i++) {
@@ -153,7 +161,6 @@ for (const engine of engines) {
     if ((start + batchSize) % 500 < batchSize || start + batchSize >= inputs.length) console.log(`${engine}: ${Math.min(start + batchSize, inputs.length)}/${inputs.length}, findings ${failure.length}`)
   }
 }
-if (process.env.BUG_REPLAY_MUTATE === '1') failure.push({ engine: engines[0], id: inputs[0].id, check: 'mutation', detail: 'deliberate gate mutation' })
 const unexpected = failure.filter(row => !knownKeys.has(`${row.engine}/${row.id}/${row.check}`))
 const missing = known.filter(row => engines.includes(row.engine) && inputs.some(x => x.id === row.id) && !failure.some(x => x.engine === row.engine && x.id === row.id && x.check === row.check))
 const report = { heads, inputs: inputs.length, failures: failure, unexpected, resolvedKnown: missing }
