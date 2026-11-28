@@ -24,6 +24,9 @@ function runRow(text) {
   return performance.now() - started
 }
 
+// Min of seven runs: one GC pause or scheduler stall on a shared runner must not read as superlinear growth.
+const fastest = (text) => Math.min(...Array.from({ length: 7 }, () => runRow(text)))
+
 const shapes = {
   'a run of [': (n) => '['.repeat(n),
   '[[[[a] ( repeated': (n) => '[[[[a] ( '.repeat(Math.ceil(n / 9)),
@@ -38,8 +41,8 @@ test('link-gap-before-destination grows linearly on the fuzz shapes', () => {
   for (const [name, make] of Object.entries(shapes)) {
     // The label of `(` was cubic before carve#6297, so its sizes stay small enough to fail fast.
     const [small, big] = name === 'a label of (' ? [256, 2048] : [1024, 8192]
-    const a = Math.min(runRow(make(small)), runRow(make(small)))
-    const b = Math.min(runRow(make(big)), runRow(make(big)))
+    const a = fastest(make(small))
+    const b = fastest(make(big))
     if (b > 3 && b > 16 * Math.max(a, 0.1)) slow.push(`${name}: ${a.toFixed(2)} ms to ${b.toFixed(1)} ms`)
   }
   assert.deepEqual(slow, [])
