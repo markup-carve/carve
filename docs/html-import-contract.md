@@ -1014,7 +1014,7 @@ Reported: `import-element-mapped` on `<react-app>`, `import-element-mapped` on `
 
 Frameworks wrap whole pages in such elements (`<react-app>`, `<turbo-frame>`, `<app-root>`). A host importing those pages unwraps them before the import, for example by replacing the custom element with its children in the DOM, or by importing only the content element.
 
-`<q>` loses its quotation marks this way, and `<button>` and `<label>` keep only their text. `<picture>` gives its `<img>`, and each `<source>` inside it is dropped and reported.
+`<q>` loses its quotation marks this way, and `<button>` and `<label>` keep only their text. `<picture>` gives its `<img>`, and each `<source>` inside it is dropped and reported. A bare `<picture>` around one `<img>` gives an image paragraph, as a bare `<img>` does.
 
 An element that needs a parent and stands outside it, such as an `<li>` outside a list or a `<figcaption>` outside a `<figure>`, gives its children in its place.
 

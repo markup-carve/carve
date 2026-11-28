@@ -951,3 +951,9 @@ The ruling on #6975 reads C2-M-050 as #6804 read it for `alt`: an `<img>` with n
 The ruling on #6971 (option A) reads C2-X-074 as written: the `color` matcher of `carve.colorSwatch` claims every `:color[value]`, and a value that is no color writes the fallback of the claimed node, the value as text. With attributes the fallback stands in a span that carries them (C2-X-035). Extension case EXT-124. Today every engine leaves such a value unclaimed, and it renders as the core span `<span class="ext-color">nope</span>`.
 
 - `carve-js` first, then `carve-php` and `carve-rs`: claim `:color[value]` for any value and render the fallback when the value is no color.
+
+## Engine gaps from the picture ruling of 28 November (#6976)
+
+The ruling on #6976 reads the run test of Exception C2-M-013 through the treatments of C2-M-056: an element read with `unwrap` stands for its children, and an element read with `drop` counts as nothing. A `<picture>` around one `<img>` and its `<source>` elements therefore counts as that `<img>`, and a bare block-level `<picture>` gives an image paragraph, `role: "image"`, as a bare `<img>` does and as a `<picture>` inside a `<p>` already does (C2-M-023). `carve import` of such HTML writes `![B](b.png)` and exits 0. Clause cases CC-2523 to CC-2527. Today every engine reads the bare `<picture>` run as one ordinary paragraph that the writer cannot spell, and the import is refused with `field-unspellable`.
+
+- `carve-js` first, then `carve-php` and `carve-rs`: in the image-run test of Exception C2-M-013, look through `unwrap` elements and skip `drop` elements.

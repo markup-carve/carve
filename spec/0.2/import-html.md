@@ -147,7 +147,7 @@ d
 :::
 
 
-**Exception C2-M-013** A run that holds only `<img>` elements, whitespace and comments gives one image paragraph per `<img>` (C2-H-020), not one paragraph.
+**Exception C2-M-013** A run that holds only `<img>` elements, whitespace and comments gives one image paragraph per `<img>` (C2-H-020), not one paragraph. In this test an element read with `unwrap` (C2-M-056) stands for its children and an element read with `drop` counts as nothing, so a `<picture>` around one `<img>` and its `<source>` elements counts as that `<img>`, and a bare `<picture>` gives an image paragraph as a bare `<img>` does.
 
 A run of two images gives two image paragraphs (C2-M-013).
 
