@@ -104,8 +104,8 @@ test('upgrade: a newly blocked source is a regression only while its file is unc
   assert.deepEqual(v.gaps, ['pack/b.json/1', 'pack/c.json/1'])
 })
 
-const kinds = new Map([['U-068', 'rewrite'], ['U-106', 'escape'], ['U-145', 'report'], ['X-001', 'none']])
-const malformed = new Set(['unclosed-code-fence'])
+const kinds = new Map([['U-068', 'rewrite'], ['U-106', 'escape'], ['U-145', 'report'], ['U-242', 'rewrite'], ['X-001', 'none']])
+const malformed = new Set(['unclosed-code-fence', 'block-opener-overindented'])
 const mismatch = (line, extra = {}) => ({ entry: 'upgrade-mismatch', class: 'mismatch', line, message: 'differs', ...extra })
 const cls = (records, lint = [], error) => upgradeClass({ records, lint, error, kinds, malformed })
 
@@ -132,6 +132,16 @@ test('a malformed 0.1 finding on the mismatch line makes a malformed source', ()
   assert.equal(cls([{ entry: 'U-068', line: 2 }, mismatch(2)], [{ rule: 'unclosed-code-fence', line: 2 }]), 'c')
   assert.equal(cls([{ entry: 'U-068', line: 2 }, mismatch(2)], [{ rule: 'unclosed-code-fence', line: 1 }]), 'b')
   assert.equal(cls([{ entry: 'U-068', line: 2 }, mismatch(2)], [{ rule: 'unused-footnote-definition', line: 2 }]), 'b')
+})
+
+test('malformed 0.1 lint on a cited row line makes a malformed source', () => {
+  for (const rowLine of [3, 4]) {
+    const records = [{ entry: 'U-242', line: rowLine }, mismatch(2)]
+    assert.equal(cls(records, [{ rule: 'unclosed-code-fence', line: rowLine }, { rule: 'block-opener-overindented', line: rowLine }]), 'c')
+    assert.equal(cls(records, [{ rule: 'unclosed-code-fence', line: rowLine + 1 }]), 'b')
+    assert.equal(cls(records, [{ rule: 'unused-footnote-definition', line: rowLine }]), 'b')
+  }
+  assert.equal(cls([{ entry: 'U-145', line: 3 }, mismatch(2)], [{ rule: 'unclosed-code-fence', line: 3 }]), 'a')
 })
 
 test('a difference with no mapped row is malformed when the source has any malformed finding, else unmapped', () => {

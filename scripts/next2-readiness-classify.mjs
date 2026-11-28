@@ -99,7 +99,10 @@ export function upgradeClass({ records = [], error, lint = [], kinds, malformed 
   if (!rows.length || records.some(r => r.status === 'no mapped row')) return flagged.length ? 'c' : 'd'
   if (flagged.some(w => line === 0 || w.line === line)) return 'c'
   const onLine = rows.filter(r => line === 0 || r.line === line || r.line === 0)
-  return (onLine.length ? onLine : rows).some(r => ['rewrite', 'escape'].includes(kinds.get(r.entry))) ? 'b' : 'a'
+  const cited = onLine.length ? onLine : rows
+  const changed = cited.filter(r => ['rewrite', 'escape'].includes(kinds.get(r.entry)))
+  if (!changed.length) return 'a'
+  return flagged.some(w => changed.some(r => r.line === w.line)) ? 'c' : 'b'
 }
 
 const upgradeRank = id => id === undefined ? 2 : upgradeBarClasses.has(id) ? 0 : 1
