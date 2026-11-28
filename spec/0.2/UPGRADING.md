@@ -732,6 +732,7 @@ A ruling of 26 November decides #6804: an image whose alt text is unknown has ne
 | `<img src="x">` imported | `![](x)` | the image has no `alt` (unknown); `carve import` writes `![](x)`, reports `image-alt-unknown` on standard error and exits 0; `--strict-losses` fails it with `render-loss` |
 | `<img src="x" alt="">` imported | `![](x)` | the image is decorative; `carve import` writes `![](x)` and reports nothing |
 | an image with no `alt` rendered from a tree | `alt=""` | no `alt` attribute: `<img src="x">` (C2-H-080) |
+| `<img alt="A" title="T">` imported (ruling of 28 November, #6975) | `[A]{title=T}` | an image with no `src` that keeps `alt` and `tooltip`; `carve import` writes `![A]( "T")`, reports `image-src-unknown` on standard error and exits 0 |
 
 ### Ruling of 26 November 2026: a kept image paragraph
 

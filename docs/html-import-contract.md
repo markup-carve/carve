@@ -217,7 +217,7 @@ The importer has seven codes:
 | `import-carrier-ignored` | warning | a `data-carve-*` carrier that was malformed or contradicted |
 | `import-whitespace-normalized` | hint | whitespace removed or a line break turned into a space; no visible text changed |
 
-The writer adds `field-unspellable` and `structure-unspellable` for tree facts the source cannot hold, and `image-alt-unknown` for an image whose alt text is unknown. The last one never fails an import on its own outside `strictLosses`.
+The writer adds `field-unspellable` and `structure-unspellable` for tree facts the source cannot hold, `image-alt-unknown` for an image whose alt text is unknown, and `image-src-unknown` for an image with no `src`. Neither of the last two fails an import on its own outside `strictLosses`.
 
 ### Position of an entry
 
@@ -1166,7 +1166,7 @@ Changed in 0.2: 0.1 reported `encoding-assumed` for an `alttext`, read only line
 
 Reported: nothing.
 
-`<img>` is an image with `src`, `alt` and the `title` as tooltip. `alt=""` makes it decorative. An image with no `alt` attribute has an unknown alt text; the writer writes empty brackets and reports `image-alt-unknown`. A run of images alone becomes image paragraphs:
+`<img>` is an image with `src`, `alt` and the `title` as tooltip. `alt=""` makes it decorative. An image with no `alt` attribute has an unknown alt text; the writer writes empty brackets and reports `image-alt-unknown`. An image with no `src` attribute, as lazy-loading markup such as `<img data-src="x.png" alt="A">` has, keeps its alt text, its title and its other attributes; the writer gives it an empty destination, `![A](){data-src=x.png}`, and reports `image-src-unknown`. A run of images alone becomes image paragraphs:
 
 ```html
 <p><img src="/a.png" alt="A"></p><p>Inline <img src="/i.png" alt="I" width="10">, <img src="/d.png" alt="">, <img src="/u.png"></p>

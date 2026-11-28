@@ -537,6 +537,7 @@ An interchange-only shape is a node, field, or wrapper that only a format bridge
 | `image.decorative: true` | writes empty brackets and reports nothing | writes an empty `alt` |
 | `image.decorative: false` | reports the field | writes `alt` as given |
 | an `image` with neither `alt` nor `decorative` | writes empty brackets and reports `image-alt-unknown` | writes no `alt` |
+| an `image` with neither `src` nor `key` | writes an empty destination and reports `image-src-unknown` | writes `src=""` |
 | `xref.display` | reports the field | uses the default core text |
 | blocks in `table_cell.children` | reports the loss | renders the blocks in the cell |
 | `small_caps` | writes the children | a `span` with class `smallcaps` |
