@@ -8480,7 +8480,8 @@
           "value": "x"
          }
         ],
-        "href": "/u"
+        "href": "/u",
+        "tooltip": "T"
        }
       ]
      },
@@ -74554,7 +74555,8 @@
          "value": "a"
         }
        ],
-       "href": "/url"
+       "href": "/url",
+       "tooltip": "Title"
       },
       {
        "type": "text",
@@ -74703,7 +74705,8 @@
          "value": "a"
         }
        ],
-       "href": "/u"
+       "href": "/u",
+       "tooltip": "T"
       },
       {
        "type": "text",
@@ -74774,7 +74777,8 @@
          "value": "a"
         }
        ],
-       "href": "/u"
+       "href": "/u",
+       "tooltip": "T"
       },
       {
        "type": "text",
@@ -74824,7 +74828,8 @@
          "value": "a"
         }
        ],
-       "href": "/u"
+       "href": "/u",
+       "tooltip": "T"
       },
       {
        "type": "text",
@@ -74953,7 +74958,8 @@
          "value": "a"
         }
        ],
-       "href": "/u"
+       "href": "/u",
+       "tooltip": "T"
       },
       {
        "type": "text",
@@ -77752,7 +77758,8 @@
           "value": "a"
          }
         ],
-        "href": "/url"
+        "href": "/url",
+        "tooltip": "Title"
        },
        {
         "type": "text",
@@ -77822,7 +77829,8 @@
           "value": "a"
          }
         ],
-        "href": "/u"
+        "href": "/u",
+        "tooltip": "T"
        },
        {
         "type": "text",
@@ -77983,7 +77991,8 @@
           "value": "a"
          }
         ],
-        "href": "/u"
+        "href": "/u",
+        "tooltip": "T"
        },
        {
         "type": "text",
@@ -78068,7 +78077,8 @@
           "value": "a"
          }
         ],
-        "href": "/u"
+        "href": "/u",
+        "tooltip": "T"
        },
        {
         "type": "text",
@@ -78154,7 +78164,8 @@
           "value": "a"
          }
         ],
-        "href": "/u"
+        "href": "/u",
+        "tooltip": "T"
        },
        {
         "type": "text",
@@ -98755,6 +98766,50 @@
   "args": ["lint", "a.crv"],
   "options": {},
   "expected": {"status":1,"stdoutDiagnostics":[{"code":"markdown-strong-double-star","file":"a.crv","line":1,"column":3,"severity":"warning"}],"stderrCategory":null},
+  "from": []
+ },
+ {
+  "id": "CC-2510",
+  "clauses": ["C2-A-115", "C2-A-133"],
+  "why": "C2-A-115: A resolved reference takes its tooltip from its definition.",
+  "summary": "a resolved full reference link carries the tooltip of its definition",
+  "kind": "parse",
+  "input": "See [the guide][g].\n\n[g]: https://example.com \"Guide\"\n",
+  "options": {},
+  "expected": {"children":[{"type":"paragraph","children":[{"type":"text","value":"See "},{"type":"link","key":"g","namespace":"link","refForm":"full","children":[{"type":"text","value":"the guide"}],"href":"https://example.com","tooltip":"Guide"},{"type":"text","value":"."}]},{"type":"link_reference_definition","key":"g","namespace":"link","href":"https://example.com","tooltip":"Guide"}]},
+  "from": []
+ },
+ {
+  "id": "CC-2511",
+  "clauses": ["C2-A-115", "C2-A-133"],
+  "why": "C2-A-115: A resolved reference takes its tooltip from its definition.",
+  "summary": "a resolved collapsed reference link carries the tooltip of its definition",
+  "kind": "parse",
+  "input": "[g][]\n\n[g]: /u \"T\"\n",
+  "options": {},
+  "expected": {"children":[{"type":"paragraph","children":[{"type":"link","key":"g","namespace":"link","refForm":"collapsed","children":[{"type":"text","value":"g"}],"href":"/u","tooltip":"T"}]},{"type":"link_reference_definition","key":"g","namespace":"link","href":"/u","tooltip":"T"}]},
+  "from": []
+ },
+ {
+  "id": "CC-2512",
+  "clauses": ["C2-A-115", "C2-A-133"],
+  "why": "C2-A-115: A resolved reference takes its tooltip from its definition.",
+  "summary": "a resolved shortcut reference link carries the tooltip of its definition",
+  "kind": "parse",
+  "input": "[g]\n\n[g]: /u \"T\"\n",
+  "options": {},
+  "expected": {"children":[{"type":"paragraph","children":[{"type":"link","key":"g","namespace":"link","refForm":"shortcut","children":[{"type":"text","value":"g"}],"href":"/u","tooltip":"T"}]},{"type":"link_reference_definition","key":"g","namespace":"link","href":"/u","tooltip":"T"}]},
+  "from": []
+ },
+ {
+  "id": "CC-2513",
+  "clauses": ["C2-A-115", "C2-A-133"],
+  "why": "C2-A-115: A resolved reference takes its tooltip from its definition.",
+  "summary": "a resolved reference image carries the tooltip of its definition next to src",
+  "kind": "parse",
+  "input": "![a][g]\n\n[g]: x.png \"T\"\n",
+  "options": {},
+  "expected": {"children":[{"type":"paragraph","role":"image","children":[{"type":"image","alt":"a","key":"g","namespace":"link","refForm":"full","src":"x.png","tooltip":"T"}]},{"type":"link_reference_definition","key":"g","namespace":"link","href":"x.png","tooltip":"T"}]},
   "from": []
  }
  ]

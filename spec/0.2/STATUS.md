@@ -924,3 +924,9 @@ The ruling on #6874 (option 1) extends the #6860 sentence of C2-W-136: where `at
 The ruling on #6888 (reading A) replaces the C2-A-013 sentence "The envelope does not change the tree": `decodeTree` of an envelope appends to the root's `extensions` each envelope declaration whose name the root lacks, after the root's own, in envelope order. Clause cases CC-2482 to CC-2484. Measured on `carve-js` `0e36b16b`, the carve pin: it fails CC-2482 (the decoded tree has no `extensions`) and CC-2484 (the envelope-only `x.b` and `x.d` are dropped), and passes CC-2483. The ticket measured `carve-php` and `carve-rs` dropping the envelope declarations the same way.
 
 - `carve-js` first, then `carve-php` and `carve-rs`: lift the envelope-only declarations onto the root in `decodeTree`.
+
+## Engine gaps from the reference tooltip ruling of 28 November (#6973)
+
+The ruling on #6973 (reading A) keeps C2-A-115 as written: a resolved reference link or image carries its definition's `tooltip` in the tree, next to `href` or `src`, as `data/ast-results.json` lists it. Clause cases CC-2510 to CC-2513 pin the field on a full, a collapsed and a shortcut reference link and on a reference image. The clause cases CC-102, CC-1787, CC-1791, CC-1793, CC-1794, CC-1796, CC-1890, CC-1892, CC-1895, CC-1897 and CC-1899 compare result fields too, so their expected reference links now carry the tooltip of the definition as well. HTML output does not change.
+
+- `carve-js` first, then `carve-php` and `carve-rs`: copy `tooltip` from the definition where resolution copies `href` and `src`.
