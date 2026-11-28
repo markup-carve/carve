@@ -21,7 +21,7 @@ fn main() {
                 Ok(items) => Value::Array(
                     items
                         .into_iter()
-                        .filter(|d| d.channel == "lint")
+                        .filter(|d| c["allChannels"].as_bool() == Some(true) || d.channel == "lint")
                         .map(|d| {
                             json!({
                                 "code": d.code,

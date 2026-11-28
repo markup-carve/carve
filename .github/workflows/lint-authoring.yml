@@ -1,0 +1,74 @@
+name: Lint authoring parity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'spec/0.2/conformance/clause-cases.json'
+      - 'scripts/lint-parity.mjs'
+      - 'scripts/lint-parity-php.php'
+      - 'scripts/lint-parity-rs/**'
+      - '.github/workflows/lint-authoring.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'spec/0.2/conformance/clause-cases.json'
+      - 'scripts/lint-parity.mjs'
+      - 'scripts/lint-parity-php.php'
+      - 'scripts/lint-parity-rs/**'
+      - '.github/workflows/lint-authoring.yml'
+  schedule:
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CARGO_BUILD_JOBS: 4
+      CARGO_TARGET_DIR: ${{ github.workspace }}/.cargo-lint-parity
+      CARVE_JS_DIR: ${{ github.workspace }}/engines/carve-js
+      CARVE_PHP_DIR: ${{ github.workspace }}/engines/carve-php
+      CARVE_RS_DIR: ${{ github.workspace }}/engines/carve-rs
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-js
+          ref: main
+          path: engines/carve-js
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-php
+          ref: main
+          path: engines/carve-php
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-rs
+          ref: main
+          path: engines/carve-rs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: engines/carve-js/package-lock.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - name: Build JavaScript engine
+        working-directory: engines/carve-js
+        run: npm ci && npm run build
+      - name: Install PHP engine
+        working-directory: engines/carve-php
+        run: composer install --no-dev --no-interaction --no-progress
+      - uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}/.cargo-lint-parity
+          key: lint-authoring-${{ runner.os }}-${{ hashFiles('scripts/lint-parity-rs/**', 'engines/carve-rs/Cargo.lock', 'engines/carve-rs/src/**') }}
+          restore-keys: lint-authoring-${{ runner.os }}-
+      - name: Check all 34 authoring documents across three engines
+        run: node scripts/lint-parity.mjs --authoring --modes core --engines js,php,rs --no-minimize --samples 1 --fail-on-diff
