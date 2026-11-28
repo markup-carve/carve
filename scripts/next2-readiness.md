@@ -22,7 +22,7 @@ Each blocked upgrade source gets a class (carve#6163, carve#6164):
 - **(b) tool defect**: the upgrade threw, or a `rewrite` or `escape` row of `spec/0.2/data/upgrade-map.json` is cited on the line of the residual mismatch.
 - **(d) unmapped**: no row explains the difference.
 - **(a) report row**: only `report` or `none` rows are cited on the mismatch line; a person decides.
-- **(c) malformed 0.1 source**: the frozen 0.1 lint reports a rule from `next2-readiness-malformed.json` on the mismatch line, or anywhere in a source with no mapped row.
+- **(c) malformed 0.1 source**: the frozen 0.1 lint reports a rule from `next2-readiness-malformed.json` on the mismatch line, on a cited `rewrite` or `escape` row line, or anywhere in a source with no mapped row.
 
 Only real example sources (`tests/upgrade-replay/examples/`) in (b) or (d) count against the carve-js upgrade bar. The report splits example and generated-pack sources by all four classes. Every source stays in the regression gate: a blocked source of an unchanged file that moves from (a) or (c) to (b) or (d) is a regression too.
 
