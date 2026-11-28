@@ -28,6 +28,8 @@ Options:
   `CARVE_LINT_RULES=data` on, so the rules of `spec/0.2/data/lint-model.json` run from data;
   `--engines js,js-data` compares them with the hand-written carve-js rules.
 - `--rules id,id`: compare only these rules.
+- `--authoring`: read the 34 complete 0.2 lint documents in `clause-cases.json` and check their complete parse and lint findings.
+- `--fail-on-diff`: exit 1 for a count or start-position difference, or an authoring expectation failure. C2-T-020 leaves message wording to engines. The CI authoring job uses this mode against each engine's current `main` head.
 
 ## What it compares
 

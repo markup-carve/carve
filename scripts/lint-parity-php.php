@@ -22,7 +22,7 @@ foreach ($cases as $case) {
         $found = Carve::lint($case['source'], $case['extensions'] ? ['extensions' => $extensions] : []);
         $list = [];
         foreach ($found as $d) {
-            if ($d->channel !== 'lint') {
+            if (empty($case['allChannels']) && $d->channel !== 'lint') {
                 continue;
             }
             $list[] = ['code' => $d->code, 'start' => $d->startOffset, 'end' => $d->endOffset, 'message' => $d->message];

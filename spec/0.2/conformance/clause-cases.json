@@ -100111,6 +100111,648 @@
     "carve": "{~x~}\n"
    },
    "from": []
-  }
+  },
+  {
+   "id": "CC-2562",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document errors/E00-control.crv: no finding under 0.2",
+   "kind": "lint",
+   "input": "= Bericht\n\nEinleitung.\n\n== Abschnitt\n\nText.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2563",
+   "clauses": [
+     "C2-W-107",
+     "C2-B-111"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog unclosed-code-fence: a code fence, a raw fence included, that has no closing fence before its container ends, so it ends with its container or with the document, once per fence; the range is the block (C2-B-111)",
+   "summary": "0.2 authoring document errors/E01-unclosed-fence.crv: unclosed-code-fence",
+   "kind": "lint",
+   "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\nBeispiel:\n\n```php\n$x = 1;\n\n## Nächster Abschnitt\n\nText danach.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [
+       {
+         "code": "unclosed-code-fence",
+         "line": 7,
+         "column": 1
+       }
+     ],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2564",
+   "clauses": [
+     "C2-W-107",
+     "C2-B-168",
+     "C2-B-166",
+     "C2-B-167"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog table-shaped-paragraph: a line of text that starts with a pipe after its quote marks and indent and does not end with a closing pipe as C2-B-166 and C2-B-167 say, once per line: its last pipe is escaped or stands in a code span, or something other than a row attribute, a line comment after whitespace and trailing spaces and tabs follows it; a line that is a single pipe is not reported; the range runs from the pipe to the end of the line text (C2-B-168, C2-B-166, C2-B-167)",
+   "summary": "0.2 authoring document errors/E02-row-missing-closing-pipe.crv: table-shaped-paragraph",
+   "kind": "lint",
+   "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\n|= Nr. |= Befund |\n| 1 | Test-PDF ohne Fußzeile\n| 2 | Fußzeilenspalten pro Vorlage |\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [
+       {
+         "code": "table-shaped-paragraph",
+         "line": 6,
+         "column": 1
+       }
+     ],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2565",
+   "clauses": [
+     "C2-W-107",
+     "C2-B-166",
+     "C2-B-175",
+     "C2-B-176"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog table-row-cell-count: a pipe table row, after the first row, whose cell count differs from that of the first row, and a continuation row that adds a cell past the last column of its row; once per row, the range starts at the row's first pipe or at the `+` (C2-B-166, C2-B-175, C2-B-176)",
+   "summary": "0.2 authoring document errors/E03-wrong-cell-count.crv: table-row-cell-count",
+   "kind": "lint",
+   "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\n|= Nr. |= Befund |\n| 1 | Test-PDF ohne Fußzeile |\n| 2 | Fußzeilenspalten | bestätigt |\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [
+       {
+         "code": "table-row-cell-count",
+         "line": 7,
+         "column": 1
+       }
+     ],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2566",
+   "clauses": [
+     "C2-W-107",
+     "C2-I-046",
+     "C2-I-047",
+     "C2-I-051"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog unclosed-inline-emphasis: a bare `*` or `/` in a paragraph line that stands at the start of the line or after whitespace, `(`, `[` or `{`, that an ASCII letter, digit or `_` follows, that closes no pair, and after which the rest of its paragraph holds no further delimiter of its kind; once per delimiter (C2-I-046, C2-I-047, C2-I-051)",
+   "summary": "0.2 authoring document errors/E04-bold-never-closed.crv: unclosed-inline-emphasis",
+   "kind": "lint",
+   "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\n- *Wo: Finanzen › Vorlagen, Route `finanzen.vorlagen`.\n- *Typen:* vier Datenquellen.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [
+       {
+         "code": "unclosed-inline-emphasis",
+         "line": 5,
+         "column": 3
+       }
+     ],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2567",
+   "clauses": [
+     "C2-W-107",
+     "C2-I-066",
+     "C2-I-069"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog link-gap-before-destination: on each paragraph, table row and heading line, each `[label]` with a non-empty label that is followed by one or more whitespace characters and a parenthesis group `(...)` whose first non-space character is not `)`, matched from left to right without overlap; once per match (C2-I-066, C2-I-069)",
+   "summary": "0.2 authoring document errors/E05-space-in-link.crv: link-gap-before-destination",
+   "kind": "lint",
+   "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\nSiehe [Spezifikation] (https://example.com/spec) für Details.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [
+       {
+         "code": "link-gap-before-destination",
+         "line": 5,
+         "column": 7
+       }
+     ],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2568",
+   "clauses": [
+     "C2-W-107",
+     "C2-I-049"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog markdown-strong-double-star: a pair of two-star runs in text, as `**b**`, whose content is at least one character, holds no star and no blank line, and neither starts nor ends with whitespace, once per pair, pairs taken from left to right; a letter, a digit or a further star next to a run does not prevent it; the range runs from the first star to the last (C2-I-049)",
+   "summary": "0.2 authoring document errors/E06-foreign-bold-habit.crv: markdown-strong-double-star",
+   "kind": "lint",
+   "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\n- **Wo:** Finanzen › Vorlagen.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [
+       {
+         "code": "markdown-strong-double-star",
+         "line": 5,
+         "column": 3
+       }
+     ],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2569",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document errors/E07-markdown-italic-habit.crv: no finding under 0.2",
+   "kind": "lint",
+   "input": "= Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\nDas ist \\_nicht_ gewollt.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2570",
+   "clauses": [
+     "C2-W-107",
+     "C2-B-151",
+     "C2-B-152"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog heading-level-skip: a heading whose level is more than one above the level of the heading before it in document order, also inside quotes and list items; the first heading is never reported; once per heading (C2-B-151, C2-B-152)",
+   "summary": "0.2 authoring document errors/E08-heading-level-skip.crv: heading-level-skip",
+   "kind": "lint",
+   "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\n### Details\n\nText.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [
+       {
+         "code": "heading-level-skip",
+         "line": 5,
+         "column": 1
+       }
+     ],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2571",
+   "clauses": [
+     "C2-W-107",
+     "C2-B-015",
+     "C2-B-022",
+     "C2-B-034",
+     "C2-B-036"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog list-marker-without-blank-line: a line of paragraph, term or description text, not the first line of that text, that starts after its quote marks and indent with a bullet marker `-` or `*` or an ordered marker of one to nine digits and `.` or `)`, followed by a space and content, so the marker is part of that text and opens no list, once per line; the range runs from the marker to the end of the line text (C2-B-015, C2-B-022, C2-B-034, C2-B-036)",
+   "summary": "0.2 authoring document errors/E09-list-without-blank-line.crv: list-marker-without-blank-line",
+   "kind": "lint",
+   "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\nWas das heißt:\n- Punkt eins\n- Punkt zwei\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [
+       {
+         "code": "list-marker-without-blank-line",
+         "line": 6,
+         "column": 1
+       },
+       {
+         "code": "list-marker-without-blank-line",
+         "line": 7,
+         "column": 1
+       }
+     ],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2572",
+   "clauses": [
+     "C2-W-107",
+     "C2-B-025",
+     "C2-B-027"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog list-item-body-below-content-column: the first line of a block of a list item, other than its first block, whose first character stands past the item's marker column and left of its content column, both measured in the item's container (C2-B-025, C2-B-027), so the block belongs to the item; a lazy continuation line of a paragraph is not reported; once per block, the range runs from that character to the end of the line (C2-B-025, C2-B-027)",
+   "summary": "0.2 authoring document errors/E10-sublist-one-space.crv: list-item-body-below-content-column",
+   "kind": "lint",
+   "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\n- Rechnung\n - Entwurf\n - Final\n- Mahnung\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [
+       {
+         "code": "list-item-body-below-content-column",
+         "line": 6,
+         "column": 2
+       }
+     ],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2573",
+   "clauses": [
+     "C2-W-107",
+     "C2-B-111",
+     "C2-B-125",
+     "C2-B-132"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog unclosed-container-fence: a div of any kind, plain, anonymous, admonition, directive, figure group, quote fence or line block, whose colon run meets no bare colon run long enough to close it before its container ends, once per div; a stray colon run at column 0 below an item with an unclosed div opens an anonymous div at top level, which is reported too; the range is the div (C2-B-111, C2-B-125, C2-B-132)",
+   "summary": "0.2 authoring document errors/E11-unclosed-container.crv: unclosed-container-fence",
+   "kind": "lint",
+   "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\n::: warning\nZwei IBANs auf einer Rechnung möglich.\n\n## Weiter\n\nText danach.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [
+       {
+         "code": "unclosed-container-fence",
+         "line": 5,
+         "column": 1
+       }
+     ],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2574",
+   "clauses": [
+     "C2-W-107",
+     "C2-I-073",
+     "C2-I-124",
+     "C2-B-116"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog bare-html-tag: the first HTML tag shape on a line of a paragraph, a heading or a pipe table row: `<`, an optional `/`, an ASCII letter, then ASCII letters, digits, `_`, `:` and `-`, optionally whitespace and characters other than `<` and `>`, an optional `/`, and `>`; once per line (C2-I-073, C2-I-124, C2-B-116)",
+   "summary": "0.2 authoring document errors/E12-stray-html.crv: bare-html-tag",
+   "kind": "lint",
+   "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\nDas ist <b>wichtig</b> und<br>neu.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [
+       {
+         "code": "bare-html-tag",
+         "line": 5,
+         "column": 9
+       }
+     ],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2575",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document errors/E13-separator-typo.crv: no finding under 0.2",
+   "kind": "lint",
+   "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\n| Nr. | Befund |\n|---|--x|\n| 1 | Test-PDF ohne Fußzeile |\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2576",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/01.crv: clean",
+   "kind": "lint",
+   "input": "= Weekly Database Migration Status\n\n|= Date |= Milestone |\n| May 6 | Schema mapping completed. |\n| May 13 | Test migration completed. |\n| May 20 | Production migration planned. |\n^ Migration milestones\n\nThe next risk is that production data may expose conversion issues missed in testing. Validate record counts and key queries before the May 20 migration.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2577",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/02.crv: clean",
+   "kind": "lint",
+   "input": "= Security audit note: Internal API\n\n== Findings\n\n- *High priority: Missing Content-Security-Policy (CSP) header*\n  - The API response does not include a `Content-Security-Policy` header.\n  - Check the response with:\n\n    ```sh\n    curl -sSI \"$API_URL\" | grep -i '^content-security-policy:'\n    ```\n\n== Recommendation\n\nAdd a CSP header appropriate for the API’s responses, then verify it is present on all relevant routes.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2578",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/03.crv: clean",
+   "kind": "lint",
+   "input": "= Added\n\n- No new features were specified.\n- No new options were specified.\n\n= Fixed\n\n- No fixes were specified.\n- No resolved issues were specified.\n\n= Upgrade\n\n- *Breaking change: `--legacy` has been removed.*\n- Remove `--legacy` from scripts and commands before upgrading.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2579",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/04.crv: clean",
+   "kind": "lint",
+   "input": "= Rotate a service token\n\n1. Create a new service token.\n2. Update the service to use the new token.\n3. Validate that the service works, then revoke the old token.\n\n::: warning\nKeep the old token until you have validated the new one.\n:::\n\nThe tokens can overlap for 24 hours.[^overlap]\n\n[^overlap]: The 24-hour overlap gives you time to update the service and confirm that the new token works before revoking the old one.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2580",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/05.crv: clean",
+   "kind": "lint",
+   "input": "|= Backend |= Latency (ms) |= Retention (days) |\n| Redis | 2 | 1 |\n| NATS | 5 | 7 |\n| SQS | 30 | 14 |\n\nLowest-latency choice: Redis.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2581",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/06.crv: clean",
+   "kind": "lint",
+   "input": "= Image Pipeline Failure\n\nUse the [image pipeline runbook](https://example.com/runbook/images) for escalation details.\n\n![Diagram of the image pipeline and its processing stages](assets/pipeline.png)\n^ Figure 1: Image pipeline processing flow.\n\n== Recovery checks\n\n1. Confirm the source images are available and the pipeline can read them.\n2. Retry a failed image and verify that the output is generated and accessible.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2582",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/07.crv: clean",
+   "kind": "lint",
+   "input": ":: What is cache invalidation?\n: Cache invalidation is the process of removing or updating cached data when it is no longer accurate.\n:: When should a cached entry be invalidated?\n: Invalidate it when the source data changes or when the entry reaches its time to live, or `TTL`.\n:: How can stale cached data be reduced?\n: Set an appropriate `TTL` and invalidate affected entries when the underlying data changes.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2583",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/08.crv: clean",
+   "kind": "lint",
+   "input": "= Statusbericht zur API-Migration\n\nEin konkreter Projektstand wurde nicht übermittelt.\n\n|= Aufgabe |= Status |\n| API-Endpunkte erfassen | Nicht angegeben |\n| Aufrufe auf die neue API umstellen | Nicht angegeben |\n| Integration testen | Nicht angegeben |\n^ Tabelle: Arbeitspakete der API-Migration\n\nRisiken:\n\n- Veränderte API-Antworten können bestehende Abläufe beeinträchtigen.\n- Fehlende Integrationstests können Fehler erst nach der Umstellung sichtbar machen.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2584",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/09.crv: clean",
+   "kind": "lint",
+   "input": "= Betriebsanleitung: Worker neu starten\n\n1. Prüfen, ob ein Neustart des Workers erforderlich ist.\n\n2. Worker neu starten.\n\n   - Den folgenden Befehl auf dem zuständigen Server ausführen:\n\n   ```shell\n   systemctl restart worker\n   ```\n\n3. Prüfen, ob der Worker wieder läuft.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2585",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/10.crv: clean",
+   "kind": "lint",
+   "input": "= Decision Record: PostgreSQL for the Team Service\n\n> Decision: Use PostgreSQL instead of SQLite for the team service.\n\nThe service will have multiple users and application instances writing to shared data. PostgreSQL provides a central database suited to that workload.\n\nPros:\n\n- Supports concurrent access from multiple instances.\n- Provides a shared database with established backup and access controls.\n\nCons:\n\n- Requires a separate database service to operate.\n- Adds deployment and maintenance work compared with SQLite.\n\n/The main operational constraint is that the team must run, back up, and monitor PostgreSQL./\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2586",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/11.crv: clean",
+   "kind": "lint",
+   "input": ":: OAuth\n: A framework that lets an application access a user's resources with permission.\n:: JWT\n: A JSON Web Token is a compact, signed token that carries claims.\n:: Scope\n: A scope names the access an application is requesting.\n\nFurther reading: [OAuth 2.0](https://oauth.net/2/)\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2587",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/12.crv: clean",
+   "kind": "lint",
+   "input": "= Rollback durchführen\n\n::: note\nPrüfe vor dem Rollback, ob die betroffene Transaktion noch offen ist. Bereits bestätigte Änderungen lassen sich mit `ROLLBACK` nicht rückgängig machen.\n:::\n\n1. Identifiziere die betroffene, noch offene Transaktion.\n2. Führe in derselben Sitzung den Rollback aus:\n\n```sql\nROLLBACK;\n```\n\nBackups werden sieben Tage aufbewahrt.[^1]\n\n[^1]: Nach Ablauf der sieben Tage ist eine Wiederherstellung aus diesen Backups nicht mehr möglich.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2588",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/13.crv: clean",
+   "kind": "lint",
+   "input": "= Incident recap\n\nAn alert occurred at 09:10. A restart followed at 09:18, and recovery was recorded at 09:35.\n\n|= Time |= Event |\n| 09:10 | Alert |\n| 09:18 | Restart |\n| 09:35 | Recovery |\n^ Incident timeline\n\n[Incident 42](https://example.com/incidents/42)\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2589",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/14.crv: clean",
+   "kind": "lint",
+   "input": "= New Engineer Onboarding Checklist\n\n- [x] Meet your team and onboarding buddy.\n- [ ] Get repository access.\n  - Confirm you can clone the repository.\n  - Confirm you can open a pull request.\n- [ ] Set up your development environment.\n\nComplete the checklist by *Friday*.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2590",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/15.crv: clean",
+   "kind": "lint",
+   "input": "= Neu\n\n- Die API unterstützt Filter für Listenabfragen.\n- Antworten enthalten jetzt eine Anfrage-ID.\n\n= Behoben\n\n- Leere Ergebnisse liefern wieder eine leere Liste.\n- Ungültige Parameter geben eine eindeutige Fehlermeldung zurück.\n\n= Migration\n\n- *Der Endpunkt `/v1/items` wurde durch `/v2/items` ersetzt.*\n- Passe bestehende Anfragen an den neuen Pfad an.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2591",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/16.crv: clean",
+   "kind": "lint",
+   "input": "|= Before |= After |\n| 120 seconds | 75 seconds |\n^ Build times\n\nThe build is 45 seconds faster.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2592",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/17.crv: clean",
+   "kind": "lint",
+   "input": "= Troubleshooting a 502 Response\n\nA 502 response from nginx usually means it could not get a valid response from the upstream application.\n\n::: warning \"Warning\"\nReload nginx only after validating the configuration. An invalid configuration can interrupt traffic.\n:::\n\n```nginx\nlocation / {\n    proxy_pass http://127.0.0.1:3000;\n    proxy_set_header Host $host;\n}\n```\n\n== Checks\n\n- Confirm the application is running and listening on `127.0.0.1:3000`.\n- Check the nginx error log for connection failures or upstream timeouts.\n\nAfter making a change, repeat the checks above.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2593",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/18.crv: clean",
+   "kind": "lint",
+   "input": "= FAQ zum Backup-Dienst\n\n:: Welche Daten werden gesichert?\n: Der Dienst sichert die von Ihnen ausgewählten Dateien. Weitere Informationen finden Sie unter [Backups](https://example.com/backups).\n:: Wie oft werden Backups erstellt?\n: Backups werden nach dem von Ihnen festgelegten Zeitplan erstellt.\n:: Wie stelle ich Dateien wieder her?\n: Wählen Sie ein Backup und anschließend die Dateien aus, die Sie wiederherstellen möchten.\n\n/Hinweis: Prüfen Sie nach der Wiederherstellung, ob sich die Dateien öffnen lassen./\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2594",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/19.crv: clean",
+   "kind": "lint",
+   "input": "= Request path\n\n1. The client sends a request to the `gateway` process.\n2. The gateway routes the request to the application service.\n3. The application service sends its response back through the gateway to the client.\n\n![Request flow through the gateway and application service](diagrams/request-flow.svg)\n^ Figure: The request and response path.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ },
+  {
+   "id": "CC-2561",
+   "clauses": [
+     "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse.",
+   "summary": "0.2 authoring document unguided/20.crv: clean",
+   "kind": "lint",
+   "input": "= On-call handoff\n\n|= Alert |= Owner |= Next check |\n| Alert 1 | Owner | Time |\n| Alert 2 | Owner | Time |\n^ Open alerts\n\n- Review both alerts at their next check.\n- Record any changes and hand off unresolved issues.\n",
+   "options": {},
+   "expected": {
+     "diagnostics": [],
+     "diagnosticsComplete": true
+   },
+   "from": []
+ }
  ]
 }

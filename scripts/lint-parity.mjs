@@ -170,7 +170,7 @@ async function jsEngine(data = false) {
     if (data) process.env.CARVE_LINT_RULES = 'data'
     else delete process.env.CARVE_LINT_RULES
     try {
-      return index.lint(c.source, c.extensions ? { extensions } : {}).filter((d) => d.channel === 'lint')
+      return index.lint(c.source, c.extensions ? { extensions } : {}).filter((d) => c.allChannels || d.channel === 'lint')
         .map((d) => ({ code: d.code, start: d.range?.startOffset ?? null, end: d.range?.endOffset ?? null, message: d.message }))
     } catch (error) {
       return [{ code: 'ERROR:' + (error?.name ?? 'throw'), start: null, end: null, message: String(error?.message ?? error) }]
@@ -294,19 +294,24 @@ async function main() {
       samples: { type: 'string', default: '6' },
       engines: { type: 'string', default: 'js,php,rs' },
       rules: { type: 'string' },
+      authoring: { type: 'boolean', default: false },
+      'fail-on-diff': { type: 'boolean', default: false },
     },
   }).values
   const seed = Number(args.seed)
   const count = Number(args.count)
   const modes = args.modes.split(',')
-  const sources = args.cases ? JSON.parse(readFileSync(args.cases, 'utf8')) : generate(seed, count)
+  const authoring = args.authoring ? JSON.parse(readFileSync(resolve(root, 'spec/0.2/conformance/clause-cases.json'), 'utf8')).cases
+    .filter((c) => c.kind === 'lint' && c.summary.startsWith('0.2 authoring document ')) : null
+  if (authoring && authoring.length !== 34) throw Error(`expected 34 authoring cases, found ${authoring.length}`)
+  const sources = authoring ? authoring.map((c) => c.input) : args.cases ? JSON.parse(readFileSync(args.cases, 'utf8')) : generate(seed, count)
   const cases = modes.flatMap((mode) => sources.map((source, index) => ({ source, extensions: mode === 'ext', mode, index })))
   engineNames = args.engines.split(',')
   if (args.rules) ruleFilter = new Set(args.rules.split(','))
   const makers = { js: () => jsEngine(), 'js-data': () => jsEngine(true), php: phpEngine, rs: rsEngine }
   const engines = {}
   for (const name of engineNames) engines[name] = await makers[name]()
-  const results = await runAll(engines, cases.map(({ source, extensions }) => ({ source, extensions })))
+  const results = await runAll(engines, cases.map(({ source, extensions }) => ({ source, extensions, allChannels: Boolean(authoring) })))
   const items = []
   const perRule = {}
   cases.forEach((c, i) => {
@@ -340,10 +345,26 @@ async function main() {
   const blockingSignatures = [...bySignature.entries()].filter(([, list]) => blocking(list[0])).length
   const report = { seed, blockingSignatures, count: sources.length, modes, runs: cases.length, errors, differingRuns: new Set(items.map((it) => it.mode + it.index)).size,
     differences: items.length, signatures: bySignature.size, perRule, classes: list }
+  const expectationFailures = []
+  if (authoring) cases.forEach((c, i) => {
+    const expected = authoring[c.index].expected.diagnostics.map((d) => `${d.code}@${d.line}:${d.column}`).sort()
+    for (const engine of engineNames) {
+      const actual = results[engine][i].map((d) => {
+        if (d.start == null) return `${d.code}@0:0`
+        const lines = Buffer.from(c.source).subarray(0, d.start).toString().split('\n')
+        const columnText = lines.length === 1 ? lines[0].replace(/^\uFEFF/, '') : lines.at(-1)
+        return `${d.code}@${lines.length}:${[...columnText].length + 1}`
+      }).sort()
+      if (JSON.stringify(actual) !== JSON.stringify(expected)) expectationFailures.push(`${authoring[c.index].id} ${engine}: expected ${expected.join(',') || '(none)'}, got ${actual.join(',') || '(none)'}`)
+    }
+  })
   if (args.out) writeFileSync(args.out, JSON.stringify(report, null, 2) + '\n')
   console.log(`seed ${seed}: ${sources.length} inputs x ${modes.length} modes, ${report.differingRuns} runs differ, ${items.length} rule differences, ${bySignature.size} signatures (${blockingSignatures} on count or start), ${list.length} classes, ${errors} errors`)
   for (const [rule, row] of Object.entries(perRule).sort((a, b) => b[1].total - a[1].total)) console.log(`  ${rule}: ${row.total} (core ${row.core}, ext ${row.ext})`)
   for (const c of list) console.log(`\n[${c.signatureCount}/${c.samples}] ${c.rule} ${c.kind} ${c.pattern} (${c.modes.join(',')})\n${c.examples[0].minimal.replace(/^/gm, '    | ')}`)
+  for (const failure of expectationFailures) console.error(failure)
+  if (args['fail-on-diff'] && (items.some(blocking) || expectationFailures.length)) process.exitCode = 1
 }
+
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main()
