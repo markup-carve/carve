@@ -98855,6 +98855,63 @@
   "options": {},
   "expected": {"diagnostics":[{"code":"colon-fence-length-mismatch","line":3,"column":1,"channel":"lint","severity":"warning","messageWhen":"the bare run is shorter than the innermost opener, long enough for no open div, and the anonymous div it opens has no closer of its own"},{"code":"unclosed-container-fence","line":1,"column":1},{"code":"unclosed-container-fence","line":3,"column":1}]},
   "from": []
+ },
+ {
+  "id": "CC-2518",
+  "clauses": ["C2-M-050", "C2-W-011"],
+  "why": "C2-M-050: an `<img>` with no `src` attribute is an `image` with no `src` field, and keeps its `alt`, its `tooltip` from `title` and its other attributes, so the importer reports nothing and the writer reports the shape (C2-W-011) C2-W-011: An image with neither `src` nor `key`, as an import of an `<img>` with no `src` attribute gives (C2-M-050), is written with an empty destination, `![alt]()`, which reads back as `src: \"\"` (C2-A-107), and reported with `image-src-unknown` at the path of the image.",
+  "summary": "an img with no src imports as an image with no src that keeps alt and the title as tooltip; the writer writes an empty destination and reports image-src-unknown at the image",
+  "kind": "import",
+  "html": "<p>a <img alt=\"A\" title=\"T\"> b</p>",
+  "options": {},
+  "expected": {"children":[{"type":"paragraph","children":[{"type":"text","value":"a "},{"type":"image","alt":"A","tooltip":"T"},{"type":"text","value":" b"}]}],"carve":"a ![A]( \"T\") b\n","diagnostics":[{"code":"image-src-unknown","path":"/children/0/children/1","channel":"render-loss","severity":"warning"}],"diagnosticsComplete":true},
+  "from": []
+ },
+ {
+  "id": "CC-2519",
+  "clauses": ["C2-W-011", "C2-A-107"],
+  "why": "C2-W-011: An image with neither `src` nor `key`, as an import of an `<img>` with no `src` attribute gives (C2-M-050), is written with an empty destination, `![alt]()`, which reads back as `src: \"\"` (C2-A-107), and reported with `image-src-unknown` at the path of the image. Neither code is a code of C2-W-134, so the write returns the source.",
+  "summary": "the writer writes an image with neither src nor key with an empty destination and reports image-src-unknown at the image",
+  "kind": "write",
+  "tree": {"type":"document","astVersion":"2.0","children":[{"type":"paragraph","children":[{"type":"text","value":"a "},{"type":"image","alt":"A","tooltip":"T"},{"type":"text","value":" b"}]}]},
+  "options": {},
+  "expected": {"carve":"a ![A]( \"T\") b\n","diagnostics":[{"code":"image-src-unknown","path":"/children/0/children/1","channel":"render-loss","severity":"warning"}],"diagnosticsComplete":true},
+  "from": []
+ },
+ {
+  "id": "CC-2520",
+  "clauses": ["C2-M-050", "C2-W-011"],
+  "why": "C2-M-050: an `<img>` with no `src` attribute is an `image` with no `src` field, and keeps its `alt`, its `tooltip` from `title` and its other attributes, so the importer reports nothing and the writer reports the shape (C2-W-011)",
+  "summary": "a lazy-loading img with data-src and no src imports as an image with no src that keeps data-src as an attribute",
+  "kind": "import",
+  "html": "<p><img data-src=\"x.png\" alt=\"A\"></p>",
+  "options": {},
+  "expected": {"children":[{"type":"paragraph","role":"image","children":[{"type":"image","alt":"A","attrs":{"keyValues":[["data-src","x.png"]]}}]}],"carve":"![A](){data-src=x.png}\n","diagnostics":[{"code":"image-src-unknown","path":"/children/0/children/0","channel":"render-loss","severity":"warning"}],"diagnosticsComplete":true},
+  "from": []
+ },
+ {
+  "id": "CC-2521",
+  "clauses": ["C2-T-034", "C2-M-050"],
+  "why": "C2-T-034: Nor does `image-src-unknown`, an image with no `src` (C2-W-011). C2-M-050: an `<img>` with no `src` attribute is an `image` with no `src` field",
+  "summary": "import of an img with no src writes an empty destination, reports image-src-unknown on standard error and exits 0",
+  "kind": "cli",
+  "args": ["import", "--from", "html", "-"],
+  "stdin": "<p><img data-src=\"x.png\" alt=\"A\"></p>",
+  "options": {},
+  "expected": {"status":0,"stdout":"![A](){data-src=x.png}\n","stderrDiagnostics":[{"code":"image-src-unknown","file":"<stdin>"}],"stderrCategory":null},
+  "from": []
+ },
+ {
+  "id": "CC-2522",
+  "clauses": ["C2-T-034", "C2-M-050"],
+  "why": "C2-T-034: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source. C2-M-050: an `<img>` with no `src` attribute is an `image` with no `src` field",
+  "summary": "import of an img with no src under strict losses fails with render-loss and writes no source",
+  "kind": "cli",
+  "args": ["import", "--from", "html", "--strict-losses", "-"],
+  "stdin": "<p><img data-src=\"x.png\" alt=\"A\"></p>",
+  "options": {},
+  "expected": {"status":1,"stdout":"","stderrCategory":"render-loss"},
+  "from": []
  }
  ]
 }

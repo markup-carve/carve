@@ -939,3 +939,9 @@ In the trap from #1727, `:::: note`, `body`, `:::`, `more`, `::::`, the last run
 
 - `carve-js` first, then `carve-php` and `carve-rs`: compute `own_closer` and skip message 0 where it holds.
 - The lint marker on the Word sample in `docs/html-import-contract.md` goes once the engines follow.
+
+## Engine gaps from the image without src ruling of 28 November (#6975)
+
+The ruling on #6975 reads C2-M-050 as #6804 read it for `alt`: an `<img>` with no `src` attribute is an `image` with no `src` field, and keeps its `alt`, its `tooltip` from `title` and its other attributes. The importer reports nothing. The writer writes such an image, one with neither `src` nor `key`, with an empty destination, `![alt]()`, and reports the new render-loss code `image-src-unknown` at the image (C2-W-011). Like `image-alt-unknown`, it is no code of C2-W-134, so `write`, `format` and `carve import` return the source; the import writes the line on standard error and exits 0, and `--strict-losses` fails it with `render-loss` (C2-T-034). Lazy-loading markup such as `<img data-src="x.png" alt="A">` no longer loses its alt text and attributes. Clause cases CC-2518 to CC-2522. Today every engine imports such an `<img>` as its alt text and drops its `title` without a report.
+
+- `carve-js` first, then `carve-php` and `carve-rs`: import an `<img>` with no `src` as an image with no `src`, write it with an empty destination and report `image-src-unknown`, and let `carve import` exit 0 on it outside `--strict-losses`.

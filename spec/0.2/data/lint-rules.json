@@ -1161,6 +1161,14 @@
       "clauses": ["C2-W-011", "C2-W-104"]
     },
     {
+      "id": "image-src-unknown",
+      "severity": "warning",
+      "channel": "render-loss",
+      "status": "new",
+      "reports": "an image with neither `src` nor `key`, as an import of an `<img>` with no `src` attribute gives, which the writer writes with an empty destination that reads back as `src: \"\"`; no code of C2-W-134, so a write returns the source and `carve import` does not fail on it (C2-M-050, C2-W-011, C2-T-034)",
+      "clauses": ["C2-W-011", "C2-W-104"]
+    },
+    {
       "id": "import-attribute-dropped",
       "severity": "warning",
       "channel": "render-loss",

@@ -2405,6 +2405,7 @@ These codes come from the parser and from a render or write, not from a lint rul
 | `field-unspellable` | render-loss | warning |
 | `heading-shift-above-6` | render-loss | warning |
 | `image-alt-unknown` | render-loss | warning |
+| `image-src-unknown` | render-loss | warning |
 | `import-attribute-dropped` | render-loss | warning |
 | `import-carrier-ignored` | render-loss | warning |
 | `import-destination-denied` | render-loss | warning |

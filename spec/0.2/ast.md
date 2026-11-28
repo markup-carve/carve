@@ -624,6 +624,7 @@ The invariants below are written so that a test can check each one on any tree a
 | `image.decorative: true` | writes empty brackets and reports nothing (C2-W-011) | writes empty `alt` |
 | `image.decorative: false` | reports the field | writes `alt` as given |
 | an `image` with neither `alt` nor `decorative` | writes empty brackets and reports `image-alt-unknown` at the image | writes no `alt` |
+| an `image` with neither `src` nor `key` | writes an empty destination and reports `image-src-unknown` at the image | writes `src=""` (C2-H-080) |
 | `xref.display` | reports the field | uses the default core text |
 | blocks in `table_cell.children` | reports the loss | renders the blocks in the cell |
 | `small_caps` | writes the children | `span` with class `smallcaps` |
