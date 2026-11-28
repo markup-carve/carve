@@ -347,11 +347,13 @@ async function main() {
     differences: items.length, signatures: bySignature.size, perRule, classes: list }
   const expectationFailures = []
   if (authoring) cases.forEach((c, i) => {
-    const expected = authoring[c.index].expected.diagnostics.map((d) => `${d.code}@${d.line}`).sort()
+    const expected = authoring[c.index].expected.diagnostics.map((d) => `${d.code}@${d.line}:${d.column}`).sort()
     for (const engine of engineNames) {
       const actual = results[engine][i].map((d) => {
-        const line = d.start == null ? 0 : Buffer.from(c.source).subarray(0, d.start).toString().split('\n').length
-        return `${d.code}@${line}`
+        if (d.start == null) return `${d.code}@0:0`
+        const lines = Buffer.from(c.source).subarray(0, d.start).toString().split('\n')
+        const columnText = lines.length === 1 ? lines[0].replace(/^\uFEFF/, '') : lines.at(-1)
+        return `${d.code}@${lines.length}:${[...columnText].length + 1}`
       }).sort()
       if (JSON.stringify(actual) !== JSON.stringify(expected)) expectationFailures.push(`${authoring[c.index].id} ${engine}: expected ${expected.join(',') || '(none)'}, got ${actual.join(',') || '(none)'}`)
     }
