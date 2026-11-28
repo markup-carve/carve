@@ -98968,6 +98968,1149 @@
   "options": {},
   "expected": {"status": 0, "stdout": "![A](a.png)\n\n![B](b.png)\n", "stderrCategory": null},
   "from": []
- }
+ },
+  {
+   "id": "CC-2528",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 1: \"javascript:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "javascript:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2529",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: When the rest starts with an ASCII letter, then ASCII letters, digits, `+`, `-` and `.`, and then a colon, that run is the scheme, compared without ASCII case.",
+   "summary": "URL scheme probe blocked 2: \"JaVaScRiPt:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "JaVaScRiPt:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2530",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 3: \" javascript:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": " javascript:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2531",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 4: \"java\\u0001script:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "java\u0001script:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2532",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 5: \"java\\tscr\\nipt:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "java\tscr\nipt:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2533",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 6: \"java script:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "java script:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2534",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 7: \"java script:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "java script:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2535",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 8: \"java　script:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "java　script:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2536",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 9: \"java﻿script:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "java﻿script:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2537",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 10: \"java script:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "java script:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2538",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 11: \"java script:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "java script:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2539",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 12: \"java script:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "java script:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2540",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 13: \"java script:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "java script:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2541",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 14: \"javascript:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "javascript:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2542",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 15: \"data:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "data:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2543",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 16: \"vbscript:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "vbscript:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2544",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 17: \"file:///x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "file:///x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2545",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 18: \"ms-word:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "ms-word:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2546",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination is tested on a copy: first every character of the list `probe_removes` of `data/url-policy.json` is removed from it, anywhere in the value, so `java` U+0001 `script:` tests as `javascript:`.",
+   "summary": "URL scheme probe blocked 19: \"search-ms:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "search-ms:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2547",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: When the rest starts with an ASCII letter, then ASCII letters, digits, `+`, `-` and `.`, and then a colon, that run is the scheme, compared without ASCII case.",
+   "summary": "URL scheme probe passing 1: \"https://a.b\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "https://a.b",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"https://a.b\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2548",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination with no scheme, such as a relative path or a fragment, passes under a deny list and under an allow list.",
+   "summary": "URL scheme probe passing 2: \"/a#b\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "/a#b",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"/a#b\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2549",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination with no scheme, such as a relative path or a fragment, passes under a deny list and under an allow list.",
+   "summary": "URL scheme probe passing 3: \"#f\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "#f",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"#f\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2550",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination with no scheme, such as a relative path or a fragment, passes under a deny list and under an allow list.",
+   "summary": "URL scheme probe passing 4: \"a/javascript:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "a/javascript:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"a/javascript:x\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2551",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination with no scheme, such as a relative path or a fragment, passes under a deny list and under an allow list.",
+   "summary": "URL scheme probe passing 5: \"1javascript:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "1javascript:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"1javascript:x\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2552",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination with no scheme, such as a relative path or a fragment, passes under a deny list and under an allow list.",
+   "summary": "URL scheme probe passing 6: \"?q=javascript:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "?q=javascript:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"?q=javascript:x\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2553",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination with no scheme, such as a relative path or a fragment, passes under a deny list and under an allow list.",
+   "summary": "URL scheme probe passing 7: \"java​script:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "java​script:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"java​script:x\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2554",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination with no scheme, such as a relative path or a fragment, passes under a deny list and under an allow list.",
+   "summary": "URL scheme probe passing 8: \"java_script:x\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "java_script:x",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"java_script:x\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2555",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: A destination with no scheme, such as a relative path or a fragment, passes under a deny list and under an allow list.",
+   "summary": "URL scheme probe passing 9: \":javascript:\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": ":javascript:",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\":javascript:\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2556",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: When the rest starts with an ASCII letter, then ASCII letters, digits, `+`, `-` and `.`, and then a colon, that run is the scheme, compared without ASCII case.",
+   "summary": "URL scheme probe passing 10: \"mailto:a@b.c\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "mailto:a@b.c",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"mailto:a@b.c\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2557",
+   "clauses": [
+    "C2-H-159"
+   ],
+   "why": "C2-H-159: When the rest starts with an ASCII letter, then ASCII letters, digits, `+`, `-` and `.`, and then a colon, that run is the scheme, compared without ASCII case.",
+   "summary": "URL scheme probe passing 11: \"x-javascript:y\"",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "x-javascript:y",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"x-javascript:y\">t</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2558",
+   "clauses": [
+    "C2-M-044"
+   ],
+   "why": "C2-M-044: The inline elements with a Carve counterpart map as `elements` gives: `<em>` and `<i>` to `emphasis`, `<strong>` and `<b>` to `strong`, `<s>` and `<strike>` to `strike`, `<del>` to `delete`, `<ins>` to `insert`, `<mark>` to `highlight`, `<u>` to `underline`, `<sub>` to `subscript`, `<sup>` to `superscript`, and `<span>` to `span`.",
+   "summary": "HTML s imports as strike",
+   "kind": "import",
+   "html": "<p><s>x</s></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strike",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "{~x~}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2559",
+   "clauses": [
+    "C2-M-044"
+   ],
+   "why": "C2-M-044: The inline elements with a Carve counterpart map as `elements` gives: `<em>` and `<i>` to `emphasis`, `<strong>` and `<b>` to `strong`, `<s>` and `<strike>` to `strike`, `<del>` to `delete`, `<ins>` to `insert`, `<mark>` to `highlight`, `<u>` to `underline`, `<sub>` to `subscript`, `<sup>` to `superscript`, and `<span>` to `span`.",
+   "summary": "HTML u imports as underline",
+   "kind": "import",
+   "html": "<p><u>x</u></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "underline",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "{_x_}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2560",
+   "clauses": [
+    "C2-M-044"
+   ],
+   "why": "C2-M-044: The inline elements with a Carve counterpart map as `elements` gives: `<em>` and `<i>` to `emphasis`, `<strong>` and `<b>` to `strong`, `<s>` and `<strike>` to `strike`, `<del>` to `delete`, `<ins>` to `insert`, `<mark>` to `highlight`, `<u>` to `underline`, `<sub>` to `subscript`, `<sup>` to `superscript`, and `<span>` to `span`.",
+   "summary": "HTML strike imports as strike",
+   "kind": "import",
+   "html": "<p><strike>x</strike></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strike",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "{~x~}\n"
+   },
+   "from": []
+  }
  ]
 }
