@@ -183,6 +183,13 @@ export function readerChecks (spec) {
       if (type === 'block_extension' || type === 'inline_extension') {
         if (ctx.qualifiedFallback) add(path, 'C2-A-126', 'an extension node inside a qualified fallback')
         if (qualified(node.name)) {
+          if (Array.isArray(node.payload)) {
+            const bytes = node.payload.reduce((total, entry) => {
+              const value = entry.value
+              return total + Buffer.byteLength(typeof value === 'string' ? value : JSON.stringify(value), 'utf8')
+            }, 0)
+            if (bytes > limits.extension_payload_bytes) add(`${path}/payload`, 'C2-A-132', 'an extension payload above 8 MiB')
+          }
           const decl = declared.get(node.name)
           if (!decl) add(path, 'C2-A-123', `${node.name} has no declaration`)
           else {

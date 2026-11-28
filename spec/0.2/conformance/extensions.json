@@ -2639,6 +2639,264 @@
       "expected": {
         "html": "<p>A nope and <span class=\"k\">banana</span> dot.</p>"
       }
+    },
+    {
+      "id": "EXT-125",
+      "extension": "carve.smartQuotes",
+      "summary": "the German locale changes quotes when typography is on",
+      "clauses": [
+        "C2-X-075"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "\"a\"\n",
+      "options": {
+        "extensions": [
+          "carve.smartQuotes"
+        ],
+        "renderers": {
+          "carve.smartQuotes": {
+            "standard": {
+              "locale": "de"
+            }
+          }
+        },
+        "smartTypography": true
+      },
+      "expected": {
+        "html": "<p>„a“</p>"
+      }
+    },
+    {
+      "id": "EXT-126",
+      "extension": "carve.smartQuotes",
+      "summary": "the locale extension does not change text while typography is off",
+      "clauses": [
+        "C2-X-075"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "\"a\"\n",
+      "options": {
+        "extensions": [
+          "carve.smartQuotes"
+        ],
+        "renderers": {
+          "carve.smartQuotes": {
+            "standard": {
+              "locale": "de"
+            }
+          }
+        },
+        "smartTypography": false
+      },
+      "expected": {
+        "html": "<p>\"a\"</p>"
+      }
+    },
+    {
+      "id": "EXT-127",
+      "extension": "carve.smartQuotes",
+      "summary": "an unknown locale falls back to English",
+      "clauses": [
+        "C2-X-075"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "\"a\"\n",
+      "options": {
+        "extensions": [
+          "carve.smartQuotes"
+        ],
+        "renderers": {
+          "carve.smartQuotes": {
+            "standard": {
+              "locale": "xx"
+            }
+          }
+        },
+        "smartTypography": true
+      },
+      "expected": {
+        "html": "<p>“a”</p>"
+      }
+    },
+    {
+      "id": "EXT-128",
+      "extension": "carve.glossary",
+      "summary": "the transform claims glossary and registers term",
+      "clauses": [
+        "C2-X-067",
+        "C2-X-072"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "See :term[API].\n\n::: glossary\n:: API\n: An interface.\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.glossary"
+        ],
+        "renderers": {
+          "carve.glossary": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>See <a href=\"#gloss-API\" class=\"term\">API</a>.</p>\n<div class=\"glossary\">\n  <dl class=\"glossary\">\n    <dt id=\"gloss-API\">API</dt>\n    <dd>An interface.</dd>\n  </dl>\n</div>"
+      }
+    },
+    {
+      "id": "EXT-129",
+      "extension": "carve.index",
+      "summary": "the transform claims index and registers indexTerm",
+      "clauses": [
+        "C2-X-072"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "A :index[cat] here.\n\n::: index\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.index"
+        ],
+        "renderers": {
+          "carve.index": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>A <span id=\"idx-cat-1\" class=\"index-term\"></span> here.</p>\n<div class=\"index\">\n  <ul class=\"index\">\n    <li>cat <a href=\"#idx-cat-1\" class=\"index-backref\" aria-label=\"Back to cat\">↩</a></li>\n  </ul>\n</div>"
+      }
+    },
+    {
+      "id": "EXT-130",
+      "extension": "carve.headingReference",
+      "summary": "a resolved heading reference gets its default class",
+      "clauses": [
+        "C2-X-072"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Setup\n\n[Setup][]\n",
+      "options": {
+        "extensions": [
+          "carve.headingReference"
+        ],
+        "renderers": {
+          "carve.headingReference": "standard"
+        }
+      },
+      "expected": {
+        "html": "<section id=\"Setup\">\n  <h1>Setup</h1>\n  <p><a href=\"#Setup\" class=\"heading-ref\">Setup</a></p>\n</section>"
+      }
+    },
+    {
+      "id": "EXT-131",
+      "extension": "carve.cite",
+      "summary": "a citation carries locator p. 4",
+      "clauses": [
+        "C2-X-058"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "See :cite[doe]{locator=\"p. 4\"}.\n\n::: references\n:: doe\n: Doe.\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.cite"
+        ],
+        "renderers": {
+          "carve.cite": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>See [<a href=\"#ref-doe\" data-cite-key=\"doe\">1</a>, p. 4].</p>\n<div class=\"references\">\n  <ol class=\"references\">\n    <li id=\"ref-doe\">Doe.</li>\n  </ol>\n</div>"
+      }
+    },
+    {
+      "id": "EXT-132",
+      "extension": "carve.cite",
+      "summary": "a citation carries locator pp. 4-5",
+      "clauses": [
+        "C2-X-058"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "See :cite[doe]{locator=\"pp. 4-5\"}.\n\n::: references\n:: doe\n: Doe.\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.cite"
+        ],
+        "renderers": {
+          "carve.cite": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>See [<a href=\"#ref-doe\" data-cite-key=\"doe\">1</a>, pp. 4-5].</p>\n<div class=\"references\">\n  <ol class=\"references\">\n    <li id=\"ref-doe\">Doe.</li>\n  </ol>\n</div>"
+      }
+    },
+    {
+      "id": "EXT-133",
+      "extension": "carve.cite",
+      "summary": "a citation carries locator ch. II",
+      "clauses": [
+        "C2-X-058"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "See :cite[doe]{locator=\"ch. II\"}.\n\n::: references\n:: doe\n: Doe.\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.cite"
+        ],
+        "renderers": {
+          "carve.cite": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>See [<a href=\"#ref-doe\" data-cite-key=\"doe\">1</a>, ch. II].</p>\n<div class=\"references\">\n  <ol class=\"references\">\n    <li id=\"ref-doe\">Doe.</li>\n  </ol>\n</div>"
+      }
+    },
+    {
+      "id": "EXT-134",
+      "extension": "carve.cite",
+      "summary": "a citation carries locator § 3",
+      "clauses": [
+        "C2-X-058"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "See :cite[doe]{locator=\"§ 3\"}.\n\n::: references\n:: doe\n: Doe.\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.cite"
+        ],
+        "renderers": {
+          "carve.cite": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>See [<a href=\"#ref-doe\" data-cite-key=\"doe\">1</a>, § 3].</p>\n<div class=\"references\">\n  <ol class=\"references\">\n    <li id=\"ref-doe\">Doe.</li>\n  </ol>\n</div>"
+      }
+    },
+    {
+      "id": "EXT-135",
+      "extension": "carve.cite",
+      "summary": "a citation carries locator Fig. 2",
+      "clauses": [
+        "C2-X-058"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "See :cite[doe]{locator=\"Fig. 2\"}.\n\n::: references\n:: doe\n: Doe.\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.cite"
+        ],
+        "renderers": {
+          "carve.cite": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>See [<a href=\"#ref-doe\" data-cite-key=\"doe\">1</a>, Fig. 2].</p>\n<div class=\"references\">\n  <ol class=\"references\">\n    <li id=\"ref-doe\">Doe.</li>\n  </ol>\n</div>"
+      }
     }
   ]
 }
