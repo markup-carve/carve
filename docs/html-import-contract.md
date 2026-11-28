@@ -1518,7 +1518,6 @@ Without the adapter, a Word export keeps its notes as links and containers:
 </div>
 ```
 
-<!-- carve-sample {"lint":"importer output shown verbatim; the finding is part of the example"} -->
 ```crv
 Data[[[1]]{.MsoFootnoteReference}](#_ftn1 ""){name=_ftnref1} centre.
 

@@ -738,12 +738,14 @@ Severity `warning`, on by default. Reports a line comment that starts inside a r
 
 <!-- carve-sample {"lint":"shows comment-in-reference-label"} -->
 ```crv
-[ %% c] d
+[x][a %% b]
+
+[x]: /u
 ```
 
 ```txt
 $ carve lint doc.crv
-doc.crv:1:2: warning comment-in-reference-label A line comment starts inside this reference label and takes the rest of the line, so the brackets are text. Move the comment out of the label, or escape the percent signs.
+doc.crv:1:6: warning comment-in-reference-label A line comment starts inside this reference label and takes the rest of the line, so the brackets are text. Move the comment out of the label, or escape the percent signs.
 ```
 
 ### `comment-line-in-line-block`
