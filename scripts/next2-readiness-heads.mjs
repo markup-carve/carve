@@ -11,7 +11,7 @@ export function verifyPreparedHeads(dirs, heads, baselineHeads) {
     if (result.status !== 0) {
       const shallow = git(['rev-parse', '--is-shallow-repository'])
       if (shallow.status === 0 && shallow.stdout.trim() === 'true') {
-        const fetched = git(['fetch', '--unshallow', 'origin'], 12 * 60_000)
+        const fetched = git(['fetch', '--unshallow', '--no-recurse-submodules', 'origin'], 12 * 60_000)
         if (fetched.status !== 0) throw error(`Git could not deepen shallow history${fetched.stderr?.trim() ? `: ${fetched.stderr.trim()}` : ''}`)
         result = git(['merge-base', '--is-ancestor', baseline, found])
       }
