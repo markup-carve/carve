@@ -1,0 +1,78 @@
+name: Nightly closed bug and upgrade replay
+
+on:
+  schedule:
+    - cron: '15 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-bug-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      CARGO_BUILD_JOBS: 4
+      CARGO_TARGET_DIR: ${{ github.workspace }}/.cargo-bug-replay-target
+      CARVE_JS_DIR: ${{ github.workspace }}/engines/carve-js
+      CARVE_PHP_DIR: ${{ github.workspace }}/engines/carve-php
+      CARVE_RS_DIR: ${{ github.workspace }}/engines/carve-rs
+      CARVE_RS_READINESS_BIN: ${{ github.workspace }}/.cargo-bug-replay-target/release/carve-next2-readiness
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-js
+          ref: main
+          path: engines/carve-js
+          submodules: recursive
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-php
+          ref: main
+          path: engines/carve-php
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-rs
+          ref: main
+          path: engines/carve-rs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: engines/carve-js/package-lock.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - name: Build JavaScript engine
+        working-directory: engines/carve-js
+        run: npm ci && npm run build
+      - name: Install PHP engine
+        working-directory: engines/carve-php
+        run: composer install --no-dev --no-interaction --no-progress
+      - uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}/.cargo-bug-replay-target
+          key: bug-replay-${{ runner.os }}-${{ hashFiles('scripts/next2-readiness-rs/Cargo.lock', 'scripts/next2-readiness-rs/src/main.rs', 'engines/carve-rs/Cargo.lock', 'engines/carve-rs/src/**') }}
+          restore-keys: bug-replay-${{ runner.os }}-
+      - name: Build Rust batch adapter
+        run: cargo build --release --manifest-path scripts/next2-readiness-rs/Cargo.toml
+      - name: Prove the gate catches a deliberate mutation
+        run: |
+          if BUG_REPLAY_MUTATE=1 node scripts/bug-replay-nightly.mjs --engine=js --limit=1; then
+            echo 'Mutation escaped the replay gate' >&2
+            exit 1
+          fi
+      - name: Replay all sources
+        run: node scripts/bug-replay-nightly.mjs --report=/tmp/bug-replay-report.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: bug-replay-report
+          path: /tmp/bug-replay-report.json
+          if-no-files-found: ignore
