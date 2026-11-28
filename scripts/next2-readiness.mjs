@@ -205,6 +205,8 @@ if (args.has('--prepared')) {
 // carve-js next2 moved the 0.2 engine from v2/ to the package root (carve-js#5064).
 const jsV2 = existsSync(resolve(jsDir, 'v2/src/index.ts'))
 const js = await import(pathToFileURL(resolve(jsDir, jsV2 ? 'v2/src/index.ts' : 'src/index.ts')))
+const jsLimitHookPath = resolve(jsDir, 'src/harness-limits.ts')
+const jsLimitHook = existsSync(jsLimitHookPath) ? await import(pathToFileURL(jsLimitHookPath)) : null
 const standard = await import(pathToFileURL(resolve(jsDir, 'public/extensions.ts')))
 const importer = await import(pathToFileURL(resolve(jsDir, 'import/src/index.ts')))
 // diffTree, applyPatch and the fingerprints (C2-T-043 to C2-T-046) are not exported from src/index.ts.
@@ -317,6 +319,10 @@ function hostTransforms(host) {
 const parseOptions = options => Object.fromEntries(Object.entries(options).filter(([key]) => ['includes', 'extensions', 'headingIds', 'positions'].includes(key)))
 const lintOptions = options => Object.fromEntries(Object.entries(options).filter(([key]) => ['includes', 'extensions', 'rules', 'platforms', 'headingIds'].includes(key)))
 function jsRun(c) {
+  if (c.host?.limits && typeof jsLimitHook?.withSnippetLimits !== 'function') return { unsupported: 'host limits are not offered' }
+  return jsLimitHook ? jsLimitHook.withSnippetLimits(c.host?.limits, () => jsRunCase(c)) : jsRunCase(c)
+}
+function jsRunCase(c) {
   if (!js.standardTabsRenderer && Object.values(c.options?.renderers ?? {}).some(renderer => renderer !== 'standard')) {
     return { unsupported: 'standard renderer host options are not offered' }
   }
@@ -379,7 +385,9 @@ function jsRun(c) {
     if (kind === 'render' || kind === 'include') {
       if (c.host && typeof js.renderWithDocumentTransforms !== 'function') return { unsupported: 'renderWithDocumentTransforms is not offered' }
       const { transforms = [], ...renderOptions } = options
-      const r = c.host || transforms.length ? js.renderWithDocumentTransforms(c.tree ?? input, [...transforms, ...hostTransforms(c.host)], renderOptions) : js.renderWithDiagnostics(c.tree ?? input, renderOptions)
+      const r = c.host || transforms.length
+        ? js.renderWithDocumentTransforms(c.tree ?? input, [...transforms, ...hostTransforms(c.host)], renderOptions)
+        : js.renderWithDiagnostics(c.tree ?? input, renderOptions)
       const diagnostics = c.area === 'examples' && c.expected?.diagnostics ? [...r.diagnostics, ...js.lint(input, lintOptions(options))] : r.diagnostics
       return { html: r.html, diagnostics, suppressed: r.suppressedDiagnostics, ...(c.tree ? {} : { tree: js.parse(input, parseOptions(options)) }) }
     }
@@ -437,9 +445,15 @@ const outputs = {}
 outputs.js = work.map(jsRun)
 outputs.php = batch('php', [resolve(root, 'scripts/next2-readiness-php.php')], { CARVE_PHP_DIR: phpDir })
 outputs.rs = batch(resolve(process.env.CARVE_RS_READINESS_BIN ?? resolve(root, 'target/debug/carve-next2-readiness')), [], {})
+// Older Rust hosts refuse the unrecognized hook at /host. Keep that as unsupported,
+// while a host that accepts limits keeps its actual result for comparison.
+work.forEach((c, i) => {
+  const actual = outputs.rs[i]
+  if (c.host?.limits && actual?.error === 'CarveOptionError' && actual.path === '/host' && actual.message === 'option host: unknown field limits') {
+    outputs.rs[i] = { unsupported: 'host limits are not offered' }
+  }
+})
 for (const [engine, output] of Object.entries(outputs)) work.forEach((c, i) => { if (c.kind === 'cli') output[i] = cliRun(c, engine) })
-// conformance/README.md `host.limits`: no engine offers the lowered-limit hook yet, so such a case is not run with its limits.
-for (const output of Object.values(outputs)) work.forEach((c, i) => { if (c.host?.limits) output[i] = { unsupported: 'host limits are not offered' } })
 const forbiddenReports = forbiddenCatalogReports(work, outputs, rules)
 const results = {}
 const extensionResults = {}
