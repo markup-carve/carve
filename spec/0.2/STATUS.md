@@ -930,3 +930,12 @@ The ruling on #6888 (reading A) replaces the C2-A-013 sentence "The envelope doe
 The ruling on #6973 (reading A) keeps C2-A-115 as written: a resolved reference link or image carries its definition's `tooltip` in the tree, next to `href` or `src`, as `data/ast-results.json` lists it. Clause cases CC-2510 to CC-2513 pin the field on a full, a collapsed and a shortcut reference link and on a reference image. The clause cases CC-102, CC-1787, CC-1791, CC-1793, CC-1794, CC-1796, CC-1890, CC-1892, CC-1895, CC-1897 and CC-1899 compare result fields too, so their expected reference links now carry the tooltip of the definition as well. HTML output does not change.
 
 - `carve-js` first, then `carve-php` and `carve-rs`: copy `tooltip` from the definition where resolution copies `href` and `src`.
+
+## Engine gaps from the nested anonymous div lint ruling of 28 November (#6974)
+
+The ruling on #6974 (option D) narrows message 0 of `colon-fence-length-mismatch`: a bare run that opens an anonymous div is not reported when that div has its own closer, a later bare run for which the div is the innermost open container it is long enough for, so that the run closes this div and no enclosing one. A div that runs to the end of its container is still reported with message 0, and the two "closes" messages stay. Every div the writer writes has its own closer (C2-W-039), so `fmt` and importer output pass the rule. The data row reads the new line field `own_closer`. Clause cases CC-2514 to CC-2517; CC-885, CC-886, CC-1148, CC-1380, CC-1381, CC-1394 to CC-1396 and CC-1785 do not change.
+
+In the trap from #1727, `:::: note`, `body`, `:::`, `more`, `::::`, the last run closes the div the `:::` opened and not the admonition (C2-B-125), so that div has its own closer: the rule reports the last run with message 2, and `unclosed-container-fence` reports the admonition (CC-2516).
+
+- `carve-js` first, then `carve-php` and `carve-rs`: compute `own_closer` and skip message 0 where it holds.
+- The lint marker on the Word sample in `docs/html-import-contract.md` goes once the engines follow.

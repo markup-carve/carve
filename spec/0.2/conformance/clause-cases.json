@@ -98811,6 +98811,50 @@
   "options": {},
   "expected": {"children":[{"type":"paragraph","role":"image","children":[{"type":"image","alt":"a","key":"g","namespace":"link","refForm":"full","src":"x.png","tooltip":"T"}]},{"type":"link_reference_definition","key":"g","namespace":"link","href":"x.png","tooltip":"T"}]},
   "from": []
+ },
+ {
+  "id": "CC-2514",
+  "clauses": ["C2-B-125", "C2-W-039"],
+  "why": "Catalog colon-fence-length-mismatch: a run that opens an anonymous div is not reported when that div has its own closer C2-W-039: the shortest colon run of at least three that is longer than the run of every div inside it",
+  "summary": "the nested div with attribute lines that the writer and the importer write is not reported, since its own closer closes it",
+  "kind": "lint",
+  "input": "::::\n{align=left size=1 width=33%}\n***\n\n{#ftn1}\n:::\ntext\n:::\n::::\n",
+  "options": {},
+  "expected": {"notReported":["colon-fence-length-mismatch"]},
+  "from": []
+ },
+ {
+  "id": "CC-2515",
+  "clauses": ["C2-B-125", "C2-W-039"],
+  "why": "Catalog colon-fence-length-mismatch: a run that opens an anonymous div is not reported when that div has its own closer C2-W-039: the shortest colon run of at least three that is longer than the run of every div inside it",
+  "summary": "a nested anonymous div with no attribute line is not reported when its own closer closes it",
+  "kind": "lint",
+  "input": "::::\n:::\ntext\n:::\n::::\n",
+  "options": {},
+  "expected": {"notReported":["colon-fence-length-mismatch"]},
+  "from": []
+ },
+ {
+  "id": "CC-2516",
+  "clauses": ["C2-B-125", "C2-B-109"],
+  "why": "Catalog colon-fence-length-mismatch: a run that opens an anonymous div is not reported when that div has its own closer C2-B-125: A bare colon run closes the innermost open div it is long enough for, and otherwise opens an anonymous div.",
+  "summary": "a short run meant to close a four-colon admonition: the longer run below closes only the div it opened and is reported, and the admonition stays unclosed",
+  "kind": "lint",
+  "input": ":::: note\nbody\n:::\nmore\n::::\n",
+  "options": {},
+  "expected": {"diagnostics":[{"code":"unclosed-container-fence","line":1,"column":1},{"code":"colon-fence-length-mismatch","line":5,"column":1,"channel":"lint","severity":"warning","messageWhen":"the bare run is longer than the innermost opener"}],"diagnosticsComplete":true},
+  "from": []
+ },
+ {
+  "id": "CC-2517",
+  "clauses": ["C2-B-125"],
+  "why": "Catalog colon-fence-length-mismatch: a div that runs to the end of its container, or that a closer of an enclosing container ends, is reported",
+  "summary": "an anonymous div that runs to the end of the document is still reported with the opens message",
+  "kind": "lint",
+  "input": ":::: note\nbody\n:::\n",
+  "options": {},
+  "expected": {"diagnostics":[{"code":"colon-fence-length-mismatch","line":3,"column":1,"channel":"lint","severity":"warning","messageWhen":"the bare run is shorter than the innermost opener, long enough for no open div, and the anonymous div it opens has no closer of its own"},{"code":"unclosed-container-fence","line":1,"column":1},{"code":"unclosed-container-fence","line":3,"column":1}]},
+  "from": []
  }
  ]
 }
