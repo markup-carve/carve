@@ -136,7 +136,6 @@ Tool: For this source the tool shortens the runs toward the inside, `::::` then 
 :::
 ::::
 ```
-<!-- carve-sample {"lint":"the 0.1 source has the same finding: the sample is a fragment"} -->
 ```crv
 ::::
 :::

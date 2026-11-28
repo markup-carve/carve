@@ -108,7 +108,7 @@ The attribute line must touch the block. In 0.1 an attribute line floated forwar
 
 An attribute block sits on one line. 0.1 let a block wrap onto indented lines; 0.2 does not, and a brace block that runs over a line break is text. To spread attributes out, glue several blocks together or stack attribute lines. Both merge into one set: classes add up, and a later id or key replaces an earlier one.
 
-<!-- carve-sample {"lint":"the pinned lint reports block-opener-without-blank-line on the second of two stacked attribute lines","fmtSkip":"shows the split spelling that fmt merges into one block"} -->
+<!-- carve-sample {"fmtSkip":"shows the split spelling that fmt merges into one block"} -->
 ::: compare
 ```crv
 {#intro}{.lead}
