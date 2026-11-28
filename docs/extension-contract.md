@@ -1518,7 +1518,7 @@ Only this sanitizer's own result gets the `data:` exception of the URL policy; a
 
 ### ColorSwatch
 
-`carve.colorSwatch` claims `:color[value]`. A hex color, `rgb()`, `rgba()`, `hsl()`, `hsla()` or a CSS color name renders as a chip and the value. Any other value is not claimed and stays the core span.
+`carve.colorSwatch` claims `:color[value]`. A hex color, `rgb()`, `rgba()`, `hsl()`, `hsla()` or a CSS color name renders as a chip and the value. Any other value is claimed too and writes its fallback, the value as text.
 
 ```crv
 Brand :color[#ff6600] and :color[nope].
@@ -1527,7 +1527,7 @@ Brand :color[#ff6600] and :color[nope].
 With `--extensions '["carve.colorSwatch"]'`:
 
 ```html
-<p>Brand <span class="swatch"><span class="swatch-chip" style="background-color:#ff6600"></span> #ff6600</span> and <span class="ext-color">nope</span>.</p>
+<p>Brand <span class="swatch"><span class="swatch-chip" style="background-color:#ff6600"></span> #ff6600</span> and nope.</p>
 ```
 
 ### Autolink and ExternalLinks
