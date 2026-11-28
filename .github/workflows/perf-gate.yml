@@ -1,0 +1,88 @@
+name: Engine instruction count gate
+
+on:
+  schedule:
+    - cron: '20 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engine-instruction-gate
+  cancel-in-progress: false
+
+jobs:
+  instructions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [js, php, rs]
+    env:
+      CARGO_BUILD_JOBS: 4
+    steps:
+      - uses: actions/checkout@v6
+      - name: Find latest published engine versions
+        id: releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "tag=$(gh release view --repo markup-carve/carve-${{ matrix.engine }} --json tagName -q .tagName)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-${{ matrix.engine }}
+          ref: main
+          path: engines/carve-${{ matrix.engine }}
+          submodules: recursive
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-${{ matrix.engine }}
+          ref: ${{ steps.releases.outputs.tag }}
+          path: engines/carve-${{ matrix.engine }}-release
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - name: Install instruction counters
+        run: |
+          sudo apt-get update && sudo apt-get install -y linux-tools-generic valgrind
+          sudo sysctl kernel.perf_event_paranoid=1 || true
+      - name: Build JavaScript engines
+        if: matrix.engine == 'js'
+        run: |
+          (cd engines/carve-js && npm ci && npm run build)
+          (cd engines/carve-js-release && npm ci && npm run build)
+      - name: Install PHP engines
+        if: matrix.engine == 'php'
+        run: |
+          (cd engines/carve-php && composer install --no-dev --no-interaction --no-progress)
+          (cd engines/carve-php-release && composer install --no-dev --no-interaction --no-progress)
+      - name: Build Rust engines in separate target directories
+        if: matrix.engine == 'rs'
+        run: |
+          CARGO_TARGET_DIR="$GITHUB_WORKSPACE/.target-rs-main" cargo build --release --manifest-path engines/carve-rs/Cargo.toml --bin carve
+          CARGO_TARGET_DIR="$GITHUB_WORKSPACE/.target-rs-release" cargo build --release --manifest-path engines/carve-rs-release/Cargo.toml --bin carve
+      - name: Test the gate
+        run: node --test tests/perf-gate.test.mjs
+      - name: Measure every construct family
+        env:
+          RELEASE_REF: ${{ steps.releases.outputs.tag }}
+        run: |
+          MAIN_REF=$(git -C engines/carve-${{ matrix.engine }} rev-parse HEAD)
+          node scripts/perf-gate.mjs \
+            --engines=${{ matrix.engine }} --main-ref="$MAIN_REF" --release-ref="$RELEASE_REF" \
+            --js-main=engines/carve-js/dist/cli.js --js-release=engines/carve-js-release/dist/cli.js \
+            --php-main=engines/carve-php/bin/carve --php-release=engines/carve-php-release/bin/carve \
+            --rs-main=.target-rs-main/release/carve --rs-release=.target-rs-release/release/carve \
+            --report=/tmp/perf-gate-${{ matrix.engine }}.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: engine-instruction-counts-${{ matrix.engine }}
+          path: /tmp/perf-gate-${{ matrix.engine }}.json
+          if-no-files-found: ignore
