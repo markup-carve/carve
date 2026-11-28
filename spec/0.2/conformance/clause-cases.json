@@ -98912,6 +98912,62 @@
   "options": {},
   "expected": {"status":1,"stdout":"","stderrCategory":"render-loss"},
   "from": []
+ },
+ {
+  "id": "CC-2523",
+  "clauses": ["C2-M-023"],
+  "why": "C2-M-023: A paragraph whose only content is one image is an image paragraph, `role: \"image\"` (C2-H-020)",
+  "summary": "import: a <p> holding one <picture> is an image paragraph",
+  "kind": "import",
+  "html": "<p><picture><source srcset=\"a.webp\"><img src=\"a.png\" alt=\"A\"></picture></p>",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "role": "image", "children": [{"type": "image", "src": "a.png", "alt": "A"}]}], "carve": "![A](a.png)\n", "notReported": ["field-unspellable"]},
+  "from": []
+ },
+ {
+  "id": "CC-2524",
+  "clauses": ["C2-M-013", "C2-M-056"],
+  "why": "C2-M-013: In this test an element read with `unwrap` (C2-M-056) stands for its children and an element read with `drop` counts as nothing, so a `<picture>` around one `<img>` and its `<source>` elements counts as that `<img>`, and a bare `<picture>` gives an image paragraph as a bare `<img>` does.",
+  "summary": "import: a bare <picture> around one <img> and a <source> is an image paragraph",
+  "kind": "import",
+  "html": "<picture><source srcset=\"b.webp\"><img src=\"b.png\" alt=\"B\"></picture>",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "role": "image", "children": [{"type": "image", "src": "b.png", "alt": "B"}]}], "carve": "![B](b.png)\n", "notReported": ["field-unspellable"]},
+  "from": []
+ },
+ {
+  "id": "CC-2525",
+  "clauses": ["C2-M-013"],
+  "why": "C2-M-013: In this test an element read with `unwrap` (C2-M-056) stands for its children and an element read with `drop` counts as nothing, so a `<picture>` around one `<img>` and its `<source>` elements counts as that `<img>`, and a bare `<picture>` gives an image paragraph as a bare `<img>` does.",
+  "summary": "import: two bare <picture> elements give two image paragraphs",
+  "kind": "import",
+  "html": "<picture><img src=\"a.png\" alt=\"A\"></picture>\n<picture><img src=\"b.png\" alt=\"B\"></picture>",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "role": "image", "children": [{"type": "image", "src": "a.png", "alt": "A"}]}, {"type": "paragraph", "role": "image", "children": [{"type": "image", "src": "b.png", "alt": "B"}]}], "carve": "![A](a.png)\n\n![B](b.png)\n"},
+  "from": []
+ },
+ {
+  "id": "CC-2526",
+  "clauses": ["C2-M-013"],
+  "why": "C2-M-013: A run that holds only `<img>` elements, whitespace and comments gives one image paragraph per `<img>` (C2-H-020), not one paragraph.",
+  "summary": "import: a bare <picture> with text in its run stays in one ordinary paragraph",
+  "kind": "import",
+  "html": "<picture><img src=\"a.png\" alt=\"A\"></picture> b",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "children": [{"type": "image", "src": "a.png", "alt": "A"}, {"type": "text", "value": " b"}]}], "carve": "![A](a.png) b\n"},
+  "from": []
+ },
+ {
+  "id": "CC-2527",
+  "clauses": ["C2-M-013", "C2-M-023"],
+  "why": "C2-M-013: In this test an element read with `unwrap` (C2-M-056) stands for its children and an element read with `drop` counts as nothing, so a `<picture>` around one `<img>` and its `<source>` elements counts as that `<img>`, and a bare `<picture>` gives an image paragraph as a bare `<img>` does. C2-M-023: A paragraph whose only content is one image is an image paragraph, `role: \"image\"` (C2-H-020)",
+  "summary": "import of a <picture> in a <p> and a bare <picture> writes two block images and exits 0",
+  "kind": "cli",
+  "args": ["import", "--from", "html", "-"],
+  "stdin": "<p><picture><source srcset=\"a.webp\"><img src=\"a.png\" alt=\"A\"></picture></p>\n<picture><img src=\"b.png\" alt=\"B\"></picture>\n",
+  "options": {},
+  "expected": {"status": 0, "stdout": "![A](a.png)\n\n![B](b.png)\n", "stderrCategory": null},
+  "from": []
  }
  ]
 }
