@@ -673,8 +673,6 @@ The wiki link still renders, because it is claimed on its own; only the disclosu
 
 **Versions match exactly.** A renderer for version `2` does not render a node of version `1`, and a tree whose declaration names a version the reader does not implement is refused if the extension is required.
 
-**The command line reads a required extension as unknown.** `npx carve render --from-ast --extensions '["carve.wiki"]'` still refuses a tree that declares `carve.wiki` with `"required": true`. The library call `decodeTree(json, { extensions })` with the same extension accepts it.
-
 ## 3. Conformance
 
 The standard extensions have their own case file in the specification repository, `spec/0.2/conformance/extensions.json`: each case gives an input, the extensions and renderer options it registers, and the expected HTML. The readiness runner reports it in a section of its own, and it does not gate core conformance. A host extension has no shared cases; it is tested by its host.
