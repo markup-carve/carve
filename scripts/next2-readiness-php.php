@@ -8,6 +8,7 @@ use MarkupCarve\Carve2\Extension\DocumentTransform;
 use MarkupCarve\Carve2\Extension\Tabs;
 use MarkupCarve\Carve2\Json\TreeEncoder;
 use MarkupCarve\Carve2\Json\TreeReader;
+use MarkupCarve\Carve2\Snippet\Expander as SnippetExpander;
 
 $engine = getenv('CARVE_PHP_DIR');
 if (!$engine || !is_file($engine . '/vendor/autoload.php')) {
@@ -184,6 +185,9 @@ function positionlessTree(string $source): \MarkupCarve\Carve\Node
 
 function runCase(array $case): array
 {
+    if (isset($case['host']['limits']) && !property_exists(SnippetExpander::class, 'testLimits')) {
+        return ['unsupported' => 'host limits are not offered'];
+    }
     $kind = $case['kind'] ?? 'render';
     $source = $case['input'] ?? $case['source'] ?? '';
     if (isset($case['inputBytes'])) {
@@ -202,6 +206,10 @@ function runCase(array $case): array
     }
     $transforms = $options['documentTransforms'];
     unset($options['documentTransforms']);
+    $previousLimits = property_exists(SnippetExpander::class, 'testLimits') ? SnippetExpander::$testLimits : null;
+    if (isset($case['host']['limits'])) {
+        SnippetExpander::$testLimits = $case['host']['limits'];
+    }
     try {
         switch ($kind) {
             case 'migrate':
@@ -351,6 +359,10 @@ function runCase(array $case): array
             'path' => $path,
             'diagnostics' => isset($error->diagnostics) ? findings($error->diagnostics) : [],
         ];
+    } finally {
+        if (property_exists(SnippetExpander::class, 'testLimits')) {
+            SnippetExpander::$testLimits = $previousLimits;
+        }
     }
 }
 
