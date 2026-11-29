@@ -1364,6 +1364,21 @@ Not carried over:
 
 0.2 offers Markdown, plain-text and ANSI export renderers through the library and command line (C2-T-003), plus `diffTree`, `applyPatch`, `sourceFingerprint` and `treeFingerprint` for tree patches (C2-T-043 to C2-T-046). Callers that need the old source patch, reversible patch or three-way merge helpers must replace those workflows; the editor adapters of the HTML importer are the import option `adapter` (C2-M-102).
 
+### `fmt` output across 0.2.x releases
+
+`carve fmt` output is not stable within 0.2.x. Any 0.2.x release, a patch release included, may write different bytes for the same input. The writer escape procedure is being rebuilt ([#6579](https://github.com/markup-carve/carve/issues/6579)), and the engines still disagree on some inputs: on 4,203 test documents, `fmt` output differed between engines on 46, and 41 of those differ only in escapes.
+
+What every 0.2.x release keeps:
+
+- The output parses to the same tree as the input (C2-W-002), so it renders the same HTML outside the derived-text budget of C2-H-201 (C2-W-004).
+- `fmt` is idempotent: run on its own output, it changes nothing (C2-W-003).
+- Both rules hold unless `fmt` reports `writer-refused`, `structure-unspellable` or `field-unspellable` for the input (C2-W-131, C2-W-133). Each report names the node it concerns.
+- A release that changes `fmt` output says so in its release notes.
+
+If CI runs `carve fmt --check`, pin the exact engine version there, not a version range. After an upgrade, run `carve fmt --write` once and commit the rewrite on its own, so that the review of that commit sees formatting only.
+
+`fmt` output gets a stability promise once the three engines write the same bytes and the escape procedure of #6579 has landed, planned for 0.3 or 1.0.
+
 ## Part 3. Tree consumers: AST 1.x to 2.0
 
 | First check | 1.x shape | 2.0 rule |
