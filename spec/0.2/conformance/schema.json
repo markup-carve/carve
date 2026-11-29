@@ -48,6 +48,7 @@
         "labels": { "type": "object", "additionalProperties": { "type": "string" } },
         "listTable": { "type": "boolean" },
         "maxLosses": { "type": "number" },
+        "maxNodes": { "type": "integer", "minimum": 0 },
         "mode": { "type": "string" },
         "normalize": { "type": "boolean" },
         "platforms": { "type": "array", "items": { "type": "string" } },
@@ -202,7 +203,7 @@
               "description": "The call refuses: the typed error of C2-T-040 and the RFC 6901 pointer of what it names, into the tree, the sidecar or the options the call was given.",
               "required": ["error"],
               "properties": {
-                "error": { "enum": ["CarveTreeError", "CarveLayoutError", "CarveOptionError", "CarveInputError", "CarveWriteError", "CarveRenderError", "ImportInputError", "CarvePatchError"] },
+                "error": { "enum": ["CarveTreeError", "CarveLayoutError", "CarveOptionError", "CarveInputError", "CarveWriteError", "CarveRenderError", "ImportInputError", "ImportLimitError", "CarvePatchError"] },
                 "path": { "type": "string" }
               },
               "additionalProperties": false

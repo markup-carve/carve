@@ -721,7 +721,8 @@
       "name": "import-input-invalid",
       "status": 2,
       "errors": [
-        "ImportInputError"
+        "ImportInputError",
+        "ImportLimitError"
       ],
       "clauses": [
         "C2-M-006",
