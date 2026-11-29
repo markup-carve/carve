@@ -16128,6 +16128,28 @@
       "when": {
         "all": [
           {
+            "eq": [
+              {
+                "f": "start"
+              },
+              {
+                "lookup": {
+                  "over": "block",
+                  "types": [
+                    "footnote"
+                  ],
+                  "key": {
+                    "f": "item.node.key"
+                  },
+                  "value": {
+                    "f": "node.key"
+                  },
+                  "field": "start"
+                }
+              }
+            ]
+          },
+          {
             "not": {
               "ge": [
                 {
