@@ -100898,6 +100898,32 @@
    }
   },
   "from": []
+ },
+ {
+  "id": "CC-2602",
+  "clauses": [
+   "C2-W-106"
+  ],
+  "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+  "summary": "unused duplicate footnote key reports once",
+  "kind": "lint",
+  "input": "- a\n\n[^f]: t\n[^f]: a\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "unused-footnote-definition",
+     "line": 3,
+     "column": 1
+    },
+    {
+     "code": "duplicate-footnote-definition",
+     "line": 4,
+     "column": 1
+    }
+   ]
+  },
+  "from": []
  }
  ]
 }
