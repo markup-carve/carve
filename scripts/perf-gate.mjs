@@ -18,6 +18,7 @@ export const RELEASE_FLOOR = 200_000
 export const JS_COLD_SIGNAL = 50_000_000
 export function workInstructions(raw, baseline) { return raw - baseline }
 export function needsControlledJsCount(work) { return !Number.isFinite(work) || work < JS_COLD_SIGNAL }
+export function exposedJsCliPath(cli) { return `${cli}.perf-gate-exposed.mjs` }
 
 export function verdict(cells) {
   const [small, medium, large] = SIZES.map(size => cells[size])
@@ -106,7 +107,7 @@ function measuredCommand(commands, engine, version, controlled) {
   if (engine !== 'js' || !controlled) return commands[engine][version]
   const cli = commands.js[version][1]
   return ['node', resolve('scripts/perf-gate-js-controlled.mjs'), version,
-    version === 'main' ? cli.replace(/\.js$/, '.perf-gate-exposed.js') : cli]
+    version === 'main' ? exposedJsCliPath(cli) : cli]
 }
 
 function runsForFamily(commands, engine, files, empty, counter, directory, fixedBaselines) {
@@ -116,9 +117,14 @@ function runsForFamily(commands, engine, files, empty, counter, directory, fixed
     // Cold CLI counts are trustworthy when the smallest document is well
     // above startup drift. Only small-signal families need the controlled
     // counter, which otherwise changes JIT initialization for large cases.
-    controlled = ['main', 'release'].some(version =>
-      needsControlledJsCount(workInstructions(measure(commands.js[version], files[2048], counter, directory).instructions,
-        fixedBaselines[`js.${version}`])))
+    try {
+      controlled = ['main', 'release'].some(version =>
+        needsControlledJsCount(workInstructions(measure(commands.js[version], files[2048], counter, directory).instructions,
+          fixedBaselines[`js.${version}`])))
+    } catch {
+      // Let the ordinary per-cell measurement record the failing CLI.
+      controlled = false
+    }
   }
   for (const version of ['main', 'release']) {
     const command = measuredCommand(commands, engine, version, controlled)
@@ -153,17 +159,17 @@ function main() {
   const directory = mkdtempSync(join(tmpdir(), 'carve-perf-gate-'))
   const empty = join(directory, 'empty.crv')
   writeFileSync(empty, '')
-  if (engineFilter.includes('js')) {
+  const requested = option('counter', 'perf')
+  if (engineFilter.includes('js') && requested === 'perf') {
     // The current bundle invokes main() at module load. Expose that entry
     // point in a sibling copy so perf can begin immediately before it.
     const jsMainCli = commands.js.main[1]
     const jsSource = readFileSync(jsMainCli, 'utf8')
     const invocation = 'process.exitCode = main();'
     if (!jsSource.trimEnd().endsWith(invocation)) throw new Error('unexpected JS CLI entry point')
-    const exposedCli = jsMainCli.replace(/\.js$/, '.perf-gate-exposed.js')
+    const exposedCli = exposedJsCliPath(jsMainCli)
     writeFileSync(exposedCli, jsSource.trimEnd().slice(0, -invocation.length) + 'export { main };\n')
   }
-  const requested = option('counter', 'perf')
   if (!['perf', 'callgrind'].includes(requested)) throw new Error('counter must be perf or callgrind')
   let counter = requested
   if (counter === 'perf') {
