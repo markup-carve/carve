@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Instruction-count gate for the long construct families shared with nightly fuzz.
-// Each CLI receives a file path. Process startup is measured on an empty file and
-// subtracted, so the gate compares work on the input rather than loading runtimes.
+// Each engine receives a file path. Process startup is measured on an empty file
+// and subtracted. JS starts its counter after loading the CLI, so startup
+// cannot swamp small parsing costs.
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
@@ -14,6 +15,10 @@ export const SIZES = [2048, 8192, 32768]
 export const GROWTH_LIMIT = 4.8
 export const RELEASE_MARGIN = 1.15
 export const RELEASE_FLOOR = 200_000
+export const JS_COLD_SIGNAL = 50_000_000
+export function workInstructions(raw, baseline) { return raw - baseline }
+export function needsControlledJsCount(work) { return !Number.isFinite(work) || work < JS_COLD_SIGNAL }
+export function exposedJsCliPath(cli) { return `${cli}.perf-gate-exposed.mjs` }
 
 export function verdict(cells) {
   const [small, medium, large] = SIZES.map(size => cells[size])
@@ -68,14 +73,23 @@ function sourceOf(make, target) {
 function measure(command, input, tool, directory) {
   const [program, ...args] = command
   const countFile = join(directory, 'count')
+  const controlled = tool === 'perf' && args[0] === resolve('scripts/perf-gate-js-controlled.mjs')
+  const controlFile = join(directory, 'control.fifo')
+  const ackFile = join(directory, 'ack.fifo')
+  if (controlled && !measure.fifosReady) {
+    const made = spawnSync('mkfifo', [controlFile, ackFile], { encoding: 'utf8' })
+    if (made.status !== 0) throw new Error(`mkfifo: ${made.stderr}`)
+    measure.fifosReady = true
+  }
   const runner = tool === 'perf'
-    ? ['perf', ['stat', '-e', 'instructions:u', '-x,', '-o', countFile, '--', program, ...args, input]]
+    ? ['perf', ['stat', ...(controlled ? ['-D', '-1', '--control', `fifo:${controlFile},${ackFile}`] : []), '-e', 'instructions:u', '-x,', '-o', countFile, '--', program, ...args, input]]
     : ['valgrind', ['--tool=callgrind', '--quiet', `--callgrind-out-file=${countFile}`, program, ...args, input]]
   // GNU timeout owns a new process group and stops the measured CLI as well as
   // perf/Callgrind. A spawnSync timeout on perf alone can orphan its child.
   const seconds = tool === 'perf' ? 120 : 180
   const result = spawnSync('timeout', ['--signal=KILL', `${seconds}s`, runner[0], ...runner[1]], {
     encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 << 20, timeout: (seconds + 10) * 1000,
+    env: controlled ? { ...process.env, CARVE_PERF_CONTROL: controlFile, CARVE_PERF_ACK: ackFile } : process.env,
   })
   if (result.error || result.status !== 0) throw new Error(`${tool} ${command.join(' ')}: ${result.error?.message || result.stderr?.trim().slice(-500) || `exit ${result.status}`}`)
   return {
@@ -87,6 +101,39 @@ function measure(command, input, tool, directory) {
 function option(name, fallback) {
   const arg = process.argv.find(item => item.startsWith(`--${name}=`))
   return arg ? arg.slice(name.length + 3) : fallback
+}
+
+function measuredCommand(commands, engine, version, controlled) {
+  if (engine !== 'js' || !controlled) return commands[engine][version]
+  const cli = commands.js[version][1]
+  return ['node', resolve('scripts/perf-gate-js-controlled.mjs'), version,
+    version === 'main' ? exposedJsCliPath(cli) : cli]
+}
+
+function runsForFamily(commands, engine, files, empty, counter, directory, fixedBaselines) {
+  const runs = {}
+  let controlled = false
+  if (engine === 'js' && counter === 'perf') {
+    // Cold CLI counts are trustworthy when the smallest document is well
+    // above startup drift. Only small-signal families need the controlled
+    // counter, which otherwise changes JIT initialization for large cases.
+    try {
+      controlled = ['main', 'release'].some(version =>
+        needsControlledJsCount(workInstructions(measure(commands.js[version], files[2048], counter, directory).instructions,
+          fixedBaselines[`js.${version}`])))
+    } catch {
+      // Let the ordinary per-cell measurement record the failing CLI.
+      controlled = false
+    }
+  }
+  for (const version of ['main', 'release']) {
+    const command = measuredCommand(commands, engine, version, controlled)
+    const baseline = controlled
+      ? measure(command, empty, counter, directory).instructions
+      : fixedBaselines[`${engine}.${version}`]
+    runs[version] = { command, baseline, controlled }
+  }
+  return runs
 }
 
 function main() {
@@ -113,6 +160,16 @@ function main() {
   const empty = join(directory, 'empty.crv')
   writeFileSync(empty, '')
   const requested = option('counter', 'perf')
+  if (engineFilter.includes('js') && requested === 'perf') {
+    // The current bundle invokes main() at module load. Expose that entry
+    // point in a sibling copy so perf can begin immediately before it.
+    const jsMainCli = commands.js.main[1]
+    const jsSource = readFileSync(jsMainCli, 'utf8')
+    const invocation = 'process.exitCode = main();'
+    if (!jsSource.trimEnd().endsWith(invocation)) throw new Error('unexpected JS CLI entry point')
+    const exposedCli = exposedJsCliPath(jsMainCli)
+    writeFileSync(exposedCli, jsSource.trimEnd().slice(0, -invocation.length) + 'export { main };\n')
+  }
   if (!['perf', 'callgrind'].includes(requested)) throw new Error('counter must be perf or callgrind')
   let counter = requested
   if (counter === 'perf') {
@@ -129,6 +186,10 @@ function main() {
     rows: [], failures: [], baselineUnavailable: [],
   }
   const baselines = {}
+  if (counter === 'perf' && engineFilter.includes('js')) {
+    // Discard the first V8 process after preparing each CLI bundle.
+    for (const version of ['main', 'release']) measure(measuredCommand(commands, 'js', version, true), empty, counter, directory)
+  }
   for (const engine of engineFilter) for (const version of ['main', 'release']) {
     baselines[`${engine}.${version}`] = measure(commands[engine][version], empty, counter, directory).instructions
   }
@@ -139,15 +200,17 @@ function main() {
       return [size, file]
     }))
     for (const engine of engineFilter) {
-      const row = { family, engine, bytes: {}, main: {}, release: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [] }
+      const runs = runsForFamily(commands, engine, files, empty, counter, directory, baselines)
+      const row = { family, engine, bytes: {}, main: {}, release: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [], controlled: runs.main.controlled }
       for (const size of SIZES) {
         row.bytes[size] = Buffer.byteLength(readFileSync(files[size]))
         const outputs = {}
         // Interleave main/release so any counter drift affects both versions.
         for (const version of ['main', 'release']) {
           try {
-            const raw = measure(commands[engine][version], files[size], counter, directory)
-            row[version][size] = raw.instructions - baselines[`${engine}.${version}`]
+            const run = runs[version]
+            const raw = measure(run.command, files[size], counter, directory)
+            row[version][size] = workInstructions(raw.instructions, run.baseline)
             outputs[version] = raw.output
           } catch (error) {
             row[version][size] = null
@@ -177,8 +240,9 @@ function main() {
             const values = {}
             for (const version of ['main', 'release']) {
               try {
-                const raw = measure(commands[engine][version], files[size], counter, directory)
-                values[version] = raw.instructions - baselines[`${engine}.${version}`]
+                const run = runs[version]
+                const raw = measure(run.command, files[size], counter, directory)
+                values[version] = workInstructions(raw.instructions, run.baseline)
                 values[`${version}Output`] = raw.output
               } catch (error) {
                 values[version] = null
