@@ -246,7 +246,7 @@ const REFUSALS = {
   write: ['CarveWriteError', 'CarveLayoutError', 'CarveTreeError', 'CarveOptionError'],
   tree: ['CarveTreeError'],
   migrate: ['CarveTreeError'],
-  import: ['ImportInputError', 'CarveRenderError', 'CarveOptionError'],
+  import: ['ImportInputError', 'ImportLimitError', 'CarveRenderError', 'CarveOptionError'],
   position: ['CarveOptionError'],
   patch: ['CarvePatchError'],
   diff: [],

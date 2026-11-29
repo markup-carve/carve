@@ -114,6 +114,14 @@
       "clauses": ["C2-H-137", "C2-H-205", "C2-T-029"]
     },
     {
+      "name": "maxNodes",
+      "kind": "import",
+      "read_by": "import",
+      "type": "count",
+      "default": null,
+      "clauses": ["C2-H-137", "C2-M-114"]
+    },
+    {
       "name": "mode",
       "kind": "render",
       "read_by": "render",

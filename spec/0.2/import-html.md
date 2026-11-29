@@ -30,6 +30,8 @@ Conventions:
 
 **C2-M-006** An input that would give a tree deeper than the nesting limits a reader accepts (C2-A-171, C2-B-190, C2-I-118) is refused. The importer returns no tree, and the command line fails with status 2 and the category `import-input-invalid`, in the form of C2-W-101.
 
+**C2-M-114** The caller may set `maxNodes`, a nonnegative count of parsed HTML nodes and extra table slots covered by spans. An import that would exceed it is refused with a typed import-limit error before a tree is returned.
+
 Example 1 (verified)
 
 ::: compare
@@ -665,6 +667,8 @@ Example 49 (unverified)
 The empty paragraph is dropped (C2-M-069), and the cell keeps one empty `cell_paragraph`.
 
 **C2-M-039** `colspan` and `rowspan` above 1, read as HTML integers, give the spans. A `rowspan` of 0 gives no span and is reported with `import-structure-repaired`. A row span that reaches past the last row of its group is clamped to it (C2-A-093) and reported in the same way. The table's `columns` holds one `table_column` for each column the cells fill, counted as a parse counts the columns of a row with spans (C2-B-172), with the slots that row spans from above take in each row.
+
+**C2-M-115** An HTML `colspan` above 1,000 is clamped to 1,000 before allocation, without a diagnostic.
 
 **C2-M-040** `scope` is kept unless it is the one a render writes on every header cell: `col` in the head and `row` outside it. `align`, or a `style` that is exactly `text-align: left;`, `text-align: right;` or `text-align: center;`, gives the cell's alignment; `valign`, or a `style` that is exactly `vertical-align: top;`, `vertical-align: middle;`, `vertical-align: bottom;` or `vertical-align: baseline;`, gives its vertical alignment; and a `style` that is exactly one `text-align` declaration of that list, one space and one `vertical-align` declaration of this list, as a render writes it (C2-H-057), gives both; these spellings are compared exactly, not read as declarations as C2-M-041 reads a `<col>`. Where an attribute and a declaration of the same axis both stand, the declaration gives that axis, and the `align` or `valign` attribute is then dropped and reported with `import-attribute-dropped` (C2-M-075). The values of `scope`, `align` and `valign` compare without ASCII case and are kept in lower case; a value outside the set of its field (C2-A-092) is dropped and reported with `import-attribute-dropped`. The alignments are then resolved backward by C2-B-213, each axis on its own: a body cell that shows the mark of its column's header cell takes it from there, and in a table with no head a column whose cells all show one alignment gives it to the column. A column gives it only on an axis where every column before it gives one too, as an `aligns` or `valigns` list has no empty entry (C2-B-211); the cells of the other columns keep their own marks.
 
@@ -1833,6 +1837,6 @@ The reference names `_ftn1`, the marker anchor of the note, whose nearest block 
 
 ## Counts
 
-**C2-M-099** This document holds 97 clauses: 96 rules and 1 exception. It holds 65 examples: 46 verified and 19 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 24 loss rows and 7 adapter rows.
+**C2-M-099** This document holds 99 clauses: 98 rules and 1 exception. It holds 65 examples: 46 verified and 19 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 24 loss rows and 7 adapter rows.
 
 The reduction of 17 November 2026 deleted C2-M-073, whose rule other clauses state or give; its id is not reused.
