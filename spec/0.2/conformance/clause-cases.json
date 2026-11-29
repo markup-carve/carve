@@ -100759,7 +100759,7 @@
   "clauses": [
    "C2-X-059"
   ],
-  "why": "C2-X-059: An element whose namespace after the `xmlns` declarations in scope is not the SVG namespace is foreign content and is removed with its descendants: a child with `xmlns=\"urn:x\"` or `xmlns=\"\"` is removed, while one with `xmlns=\"http://www.w3.org/2000/svg\"` stays.",
+  "why": "C2-X-059: A child whose namespace after the `xmlns` declarations in scope is not the SVG namespace is foreign content and is removed with its descendants: a child with `xmlns=\"urn:x\"` or `xmlns=\"\"` is removed, while one with `xmlns=\"http://www.w3.org/2000/svg\"` stays.",
   "summary": "a foreign child default namespace removes its subtree but leaves a sibling",
   "kind": "render",
   "input": "```img\n<svg><g xmlns=\"urn:x\"><rect/></g><g/></svg>\n```\n",
@@ -100781,7 +100781,7 @@
   "clauses": [
    "C2-X-059"
   ],
-  "why": "C2-X-059: An element whose namespace after the `xmlns` declarations in scope is not the SVG namespace is foreign content and is removed with its descendants: a child with `xmlns=\"urn:x\"` or `xmlns=\"\"` is removed, while one with `xmlns=\"http://www.w3.org/2000/svg\"` stays.",
+  "why": "C2-X-059: A child whose namespace after the `xmlns` declarations in scope is not the SVG namespace is foreign content and is removed with its descendants: a child with `xmlns=\"urn:x\"` or `xmlns=\"\"` is removed, while one with `xmlns=\"http://www.w3.org/2000/svg\"` stays.",
   "summary": "an empty child default namespace removes that child",
   "kind": "render",
   "input": "```img\n<svg><g xmlns=\"\"/></svg>\n```\n",
@@ -100803,7 +100803,7 @@
   "clauses": [
    "C2-X-059"
   ],
-  "why": "C2-X-059: An element whose namespace after the `xmlns` declarations in scope is not the SVG namespace is foreign content and is removed with its descendants: a child with `xmlns=\"urn:x\"` or `xmlns=\"\"` is removed, while one with `xmlns=\"http://www.w3.org/2000/svg\"` stays.",
+  "why": "C2-X-059: A child whose namespace after the `xmlns` declarations in scope is not the SVG namespace is foreign content and is removed with its descendants: a child with `xmlns=\"urn:x\"` or `xmlns=\"\"` is removed, while one with `xmlns=\"http://www.w3.org/2000/svg\"` stays.",
   "summary": "an SVG child default namespace keeps the child",
   "kind": "render",
   "input": "```img\n<svg><g xmlns=\"http://www.w3.org/2000/svg\"/></svg>\n```\n",
