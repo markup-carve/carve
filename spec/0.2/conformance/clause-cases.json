@@ -101426,6 +101426,68 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-2617",
+  "clauses": [
+   "C2-H-146",
+   "C2-H-147",
+   "C2-H-022"
+  ],
+  "why": "C2-H-146: every character at or above U+0080 is kept as it is: letters of any script, symbols, punctuation outside ASCII, and the no-break space. C2-H-147: A character the table cannot map is kept as it is, and C2-H-146 is applied again",
+  "summary": "ascii keeps a no-break space in the id, which the table cannot map (carve#7154)",
+  "input": "# Café : menu",
+  "options": {
+   "headingIds": "ascii"
+  },
+  "expected": {
+   "html": "<section id=\"Cafe -menu\">\n  <h1>Café&nbsp;: menu</h1>\n</section>",
+   "children": [
+    {
+     "type": "heading",
+     "level": 1,
+     "children": [
+      {
+       "type": "text",
+       "value": "Café : menu"
+      }
+     ],
+     "generatedId": "Cafe -menu"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2618",
+  "clauses": [
+   "C2-H-146",
+   "C2-H-147",
+   "C2-H-022"
+  ],
+  "why": "C2-H-146: every character at or above U+0080 is kept as it is: letters of any script, symbols, punctuation outside ASCII, and the no-break space. C2-H-147: A character the table cannot map is kept as it is, and C2-H-146 is applied again",
+  "summary": "ascii-lower keeps a no-break space in the id, which the table cannot map (carve#7154)",
+  "input": "# Café : menu",
+  "options": {
+   "headingIds": "ascii-lower"
+  },
+  "expected": {
+   "html": "<section id=\"cafe -menu\">\n  <h1>Café&nbsp;: menu</h1>\n</section>",
+   "children": [
+    {
+     "type": "heading",
+     "level": 1,
+     "children": [
+      {
+       "type": "text",
+       "value": "Café : menu"
+      }
+     ],
+     "generatedId": "cafe -menu"
+    }
+   ]
+  },
+  "from": []
  }
  ]
 }
