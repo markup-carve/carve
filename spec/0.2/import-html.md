@@ -1575,7 +1575,7 @@ Reported: `import-element-dropped`.
 
 **C2-M-069** A `paragraph`, `heading` or `definition_term` with no content after the rules of this document is dropped. So is an inline node that needs content and has none (C2-W-116), except a `span` with attributes, which Carve spells as `[]{...}`. A drop that loses an attribute is reported with `import-structure-repaired`; one that loses nothing is not reported.
 
-**C2-M-116** A `list_item` or `definition_description` that holds no block after C2-M-069 holds one line comment with an empty value, as a parse of `- %%` or `: %%` gives (C2-A-186, C2-W-057), and nothing is reported. The comment renders nothing, so the item is still an empty `<li>` and the description an empty `<dd>`.
+**C2-M-116** A `list_item` or `definition_description` that holds no block after the rules of this document, as when C2-M-069 or C2-M-070 drops every block it held, holds one line comment with an empty value, as a parse of `- %%` or `: %%` gives (C2-A-186, C2-W-057), and nothing is reported. The comment renders nothing, so the item is still an empty `<li>` and the description an empty `<dd>`.
 
 **C2-M-070** A `list` with no item and a `definition_list` with no entry are dropped and reported with `import-structure-repaired`.
 

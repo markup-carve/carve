@@ -960,6 +960,6 @@ The ruling on #6976 reads the run test of Exception C2-M-013 through the treatme
 
 ## Engine gaps from the empty HTML item fix of 30 November (#7157)
 
-C2-M-116 fills a `list_item` or `definition_description` that holds no block after C2-M-069 with one empty line comment, the tree of `- %%` or `: %%`, with nothing reported, so `carve import` writes an empty `<li>` as `- %%` and an empty `<dd>` as `: %%`, as 0.1 wrote `- {empty}`. Clause cases CC-2610 to CC-2615. Today every engine leaves the node empty, the writer cannot spell it (C2-W-057) and the import is refused with `structure-unspellable`.
+C2-M-116 fills a `list_item` or `definition_description` that holds no block after C2-M-069 with one empty line comment, the tree of `- %%` or `: %%`, with nothing reported, so `carve import` writes an empty `<li>` as `- %%` and an empty `<dd>` as `: %%`, as 0.1 wrote `- {empty}`. Clause cases CC-2610 to CC-2616. Today every engine leaves the node empty, the writer cannot spell it (C2-W-057) and the import is refused with `structure-unspellable`.
 
 - `carve-js` first, then `carve-php` and `carve-rs`: fill the empty item and description.
