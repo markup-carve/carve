@@ -266,7 +266,7 @@ for (const row of data['lint-rules']?.rules ?? []) need(codes, row.replaced_by, 
   const attributeFields = new Set((model.attribute_fields ?? []).map(field => field.name))
   const attributeOwnerFields = new Set((model.attribute_owner_fields ?? []).map(field => field.name))
   const idFields = new Set((model.id_fields ?? []).map(field => field.name))
-  const containerFields = new Set(['type', 'content_column', 'marker_column'])
+  const containerFields = new Set(['type', 'content_column', 'marker_column', 'start_line'])
   const colonFields = new Set(['width', 'line', 'column', 'kind'])
   const sets = new Set(['text_leaves', 'verbatim_leaves', 'row_leaves'])
   const lineRecord = new Set(['prev', 'prev2', 'next', 'next2', 'leaf_next', 'leaf_head', 'line', 'last_line', 'table_above', 'table_below'])

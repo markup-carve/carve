@@ -100924,6 +100924,60 @@
    ]
   },
   "from": []
+ },
+{
+  "id": "CC-2603",
+  "clauses": [
+   "C2-W-106",
+   "C2-B-159"
+  ],
+  "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-159: A thematic break is a line that holds three or more `*` and nothing else but trailing spaces and tabs, at any indent.",
+  "summary": "overindented thematic break at document level names the document",
+  "kind": "lint",
+  "input": "  ***\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "block-opener-overindented",
+     "line": 1,
+     "column": 3,
+     "channel": "lint",
+     "severity": "warning",
+     "endLine": 1,
+     "endColumn": 6
+    }
+   ]
+  },
+  "from": []
+ },
+{
+  "id": "CC-2604",
+  "clauses": [
+   "C2-W-106",
+   "C2-B-025",
+   "C2-B-087",
+   "C2-B-159"
+  ],
+  "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-159: A thematic break is a line that holds three or more `*` and nothing else but trailing spaces and tabs, at any indent.",
+  "summary": "thematic break at the footnote text column is overindented for lint",
+  "kind": "lint",
+  "input": "x[^1]\n\n[^1]: n\n\n      ***\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "block-opener-overindented",
+     "line": 5,
+     "column": 7,
+     "channel": "lint",
+     "severity": "warning",
+     "endLine": 5,
+     "endColumn": 10
+    }
+   ]
+  },
+  "from": []
  }
  ]
 }
