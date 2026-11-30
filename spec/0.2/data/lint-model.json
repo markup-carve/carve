@@ -13095,6 +13095,36 @@
             },
             "field": "node.children"
           }
+        },
+        "first_formed": {
+          "lookup": {
+            "over": "block",
+            "types": [
+              "table_cell"
+            ],
+            "key": {
+              "if": [
+                {
+                  "gt": [
+                    {
+                      "f": "item.line.number"
+                    },
+                    {
+                      "f": "line.number"
+                    }
+                  ]
+                },
+                {
+                  "f": "item.ancestor_ids.0"
+                },
+                false
+              ]
+            },
+            "value": {
+              "f": "identity"
+            },
+            "field": "index"
+          }
         }
       },
       "when": {
@@ -13112,26 +13142,51 @@
             ]
           },
           {
-            "ne": [
+            "any": [
               {
-                "v": "head_start"
+                "all": [
+                  {
+                    "ne": [
+                      {
+                        "v": "head_start"
+                      },
+                      {
+                        "f": "start"
+                      }
+                    ]
+                  },
+                  {
+                    "ne": [
+                      {
+                        "len": {
+                          "f": "node.children"
+                        }
+                      },
+                      {
+                        "len": {
+                          "v": "head_cells"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               {
-                "f": "start"
-              }
-            ]
-          },
-          {
-            "ne": [
-              {
-                "len": {
-                  "f": "node.children"
-                }
-              },
-              {
-                "len": {
-                  "v": "head_cells"
-                }
+                "all": [
+                  {
+                    "not": {
+                      "has": "node.pos"
+                    }
+                  },
+                  {
+                    "ge": [
+                      {
+                        "v": "first_formed"
+                      },
+                      0
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -13144,12 +13199,120 @@
           }
         },
         "width": {
-          "len": {
-            "v": "head_cells"
-          }
+          "if": [
+            {
+              "ne": [
+                {
+                  "v": "head_start"
+                },
+                {
+                  "f": "start"
+                }
+              ]
+            },
+            {
+              "len": {
+                "v": "head_cells"
+              }
+            },
+            {
+              "v": "first_formed"
+            }
+          ]
         }
       },
       "report": [
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "has": "node.pos"
+                }
+              },
+              {
+                "ge": [
+                  {
+                    "v": "first_formed"
+                  },
+                  0
+                ]
+              }
+            ]
+          },
+          "start": {
+            "add": [
+              {
+                "lookup": {
+                  "over": "block",
+                  "types": [
+                    "table_cell"
+                  ],
+                  "key": {
+                    "if": [
+                      {
+                        "gt": [
+                          {
+                            "f": "item.line.number"
+                          },
+                          {
+                            "f": "line.number"
+                          }
+                        ]
+                      },
+                      {
+                        "f": "item.ancestor_ids.0"
+                      },
+                      false
+                    ]
+                  },
+                  "value": {
+                    "f": "identity"
+                  },
+                  "field": "line.body_start"
+                }
+              },
+              {
+                "index_of": [
+                  {
+                    "lookup": {
+                      "over": "block",
+                      "types": [
+                        "table_cell"
+                      ],
+                      "key": {
+                        "if": [
+                          {
+                            "gt": [
+                              {
+                                "f": "item.line.number"
+                              },
+                              {
+                                "f": "line.number"
+                              }
+                            ]
+                          },
+                          {
+                            "f": "item.ancestor_ids.0"
+                          },
+                          false
+                        ]
+                      },
+                      "value": {
+                        "f": "identity"
+                      },
+                      "field": "line.body"
+                    }
+                  },
+                  "+"
+                ]
+              }
+            ]
+          },
+          "end": {
+            "f": "end"
+          }
+        },
         {
           "when": {
             "all": [
