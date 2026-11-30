@@ -102389,6 +102389,273 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2642",
+   "clauses": [
+    "C2-M-117"
+   ],
+   "why": "C2-M-117: In the value of a `math` node, spaces and tabs directly before or after a line feed are removed. C2-M-117: The removal changes no line of the formula and is reported with `import-whitespace-normalized`.",
+   "summary": "import: indentation of a display math line is removed and reported as a hint",
+   "kind": "import",
+   "html": "<p><span class=\"math display\">\\[\\begin{aligned}\n  a &= b\n\\end{aligned}\\]</span></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "\\begin{aligned}\na &= b\n\\end{aligned}"
+       }
+      ]
+     }
+    ],
+    "carve": "$$`\\begin{aligned}\na &= b\n\\end{aligned}`\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2643",
+   "clauses": [
+    "C2-M-117"
+   ],
+   "why": "C2-M-117: In the value of a `math` node, spaces and tabs directly before or after a line feed are removed.",
+   "summary": "import: a space before a line feed of a math value is removed",
+   "kind": "import",
+   "html": "<p><span class=\"math display\">\\[a \nb\\]</span></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "a\nb"
+       }
+      ]
+     }
+    ],
+    "carve": "$$`a\nb`\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2644",
+   "clauses": [
+    "C2-M-117"
+   ],
+   "why": "C2-M-117: In the value of a `math` node, spaces and tabs directly before or after a line feed are removed.",
+   "summary": "import: a tab after a line feed of inline math is removed",
+   "kind": "import",
+   "html": "<p>x <span class=\"math inline\">\\(a\n\tb\\)</span> y</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x "
+       },
+       {
+        "type": "math",
+        "display": false,
+        "value": "a\nb"
+       },
+       {
+        "type": "text",
+        "value": " y"
+       }
+      ]
+     }
+    ],
+    "carve": "x $`a\nb` y\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2645",
+   "clauses": [
+    "C2-M-117",
+    "C2-M-049"
+   ],
+   "why": "C2-M-117: In the value of a `math` node, spaces and tabs directly before or after a line feed are removed. C2-M-049: `display=\"block\"` makes it display math.",
+   "summary": "import: indentation in the TeX annotation of MathML is removed",
+   "kind": "import",
+   "html": "<p><math display=\"block\"><semantics><mi>x</mi><annotation encoding=\"application/x-tex\">a\n  b</annotation></semantics></math></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "a\nb"
+       }
+      ]
+     }
+    ],
+    "carve": "$$`a\nb`\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2646",
+   "clauses": [
+    "C2-M-117"
+   ],
+   "why": "C2-M-117: In the value of a `math` node, spaces and tabs directly before or after a line feed are removed.",
+   "summary": "import: spaces at the ends of a math value stay",
+   "kind": "import",
+   "html": "<p><span class=\"math display\">\\[ a\nb \\]</span></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": " a\nb "
+       }
+      ]
+     }
+    ],
+    "carve": "$$` a\nb `\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2647",
+   "clauses": [
+    "C2-M-117"
+   ],
+   "why": "C2-M-117: In the value of a `math` node, spaces and tabs directly before or after a line feed are removed. C2-M-117: The removal changes no line of the formula and is reported with `import-whitespace-normalized`.",
+   "summary": "import of an indented aligned environment writes it and exits 0",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "-"
+   ],
+   "stdin": "<p><span class=\"math display\">\\[\\begin{aligned}\n  a &= b\n\\end{aligned}\\]</span></p>\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "$$`\\begin{aligned}\na &= b\n\\end{aligned}`\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2648",
+   "clauses": [
+    "C2-M-117",
+    "C2-I-002"
+   ],
+   "why": "C2-M-117: A space behind an odd run of backslashes directly before a line feed stays: a parse keeps it (C2-I-002). C2-I-002: The test is lexical: a space behind an odd run of backslashes is kept, also inside a form that reads no escapes (C2-I-013).",
+   "summary": "import: a space a backslash escapes before a line feed of a math value stays",
+   "kind": "import",
+   "html": "<p><span class=\"math display\">\\[a\\ \nb\\]</span></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "a\\ \nb"
+       }
+      ]
+     }
+    ],
+    "carve": "$$`a\\ \nb`\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2649",
+   "clauses": [
+    "C2-M-117",
+    "C2-I-002"
+   ],
+   "why": "C2-M-117: A space behind an odd run of backslashes directly before a line feed stays: a parse keeps it (C2-I-002). C2-I-002: The test is lexical: a space behind an odd run of backslashes is kept, also inside a form that reads no escapes (C2-I-013).",
+   "summary": "import: a space after an escaped space before a line feed of a math value is removed",
+   "kind": "import",
+   "html": "<p><span class=\"math display\">\\[a\\  \nb\\]</span></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "a\\ \nb"
+       }
+      ]
+     }
+    ],
+    "carve": "$$`a\\ \nb`\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
