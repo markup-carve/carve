@@ -337,7 +337,7 @@ The no-break space before `c` is the character U+00A0 in the text (C2-H-195 row 
 
 ## Block elements
 
-**C2-M-023** `<p>` is a `paragraph`. A paragraph whose only content is one image is an image paragraph, `role: "image"` (C2-H-020); one whose only content is one display `math` node has `role: "math"` (C2-A-184).
+**C2-M-023** `<p>` is a `paragraph`. A paragraph whose only content is one image is an image paragraph, `role: "image"` (C2-H-020); one whose only content is one display `math` node whose value holds no line feed has `role: "math"` (C2-A-184). A math block is one display math line (C2-B-198), so a paragraph of one display `math` node whose value holds a line feed is an ordinary paragraph.
 
 **C2-M-024** `<h1>` to `<h6>` is a `heading` of that level. `<div role="heading" aria-level="N">` with an integer N above 6 is a heading of level N (C2-H-021), and `role` and `aria-level` are not kept.
 

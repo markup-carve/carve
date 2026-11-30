@@ -102274,6 +102274,121 @@
    "carve": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[x\\]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]{.a}\n"
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-2638",
+   "clauses": [
+    "C2-M-023",
+    "C2-B-198"
+   ],
+   "why": "C2-M-023: one whose only content is one display `math` node whose value holds no line feed has `role: \"math\"` (C2-A-184). A math block is one display math line (C2-B-198), so a paragraph of one display `math` node whose value holds a line feed is an ordinary paragraph. C2-B-198: A span that closes on a later line is not such a line.",
+   "summary": "import: display math with a line break in a <p> is an ordinary paragraph",
+   "kind": "import",
+   "html": "<p><span class=\"math display\">\\[a\nb\\]</span></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "a\nb"
+       }
+      ]
+     }
+    ],
+    "carve": "$$`a\nb`\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2639",
+   "clauses": [
+    "C2-M-023",
+    "C2-B-198"
+   ],
+   "why": "C2-M-023: one whose only content is one display `math` node whose value holds no line feed has `role: \"math\"` (C2-A-184). A math block is one display math line (C2-B-198), so a paragraph of one display `math` node whose value holds a line feed is an ordinary paragraph. C2-B-198: A span that closes on a later line is not such a line.",
+   "summary": "import: a bare display math span with a line break is an ordinary paragraph",
+   "kind": "import",
+   "html": "<span class=\"math display\">\\[a\nb\\]</span>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "a\nb"
+       }
+      ]
+     }
+    ],
+    "carve": "$$`a\nb`\n",
+    "notReported": [
+     "field-unspellable"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2640",
+   "clauses": [
+    "C2-M-023"
+   ],
+   "why": "C2-M-023: one whose only content is one display `math` node whose value holds no line feed has `role: \"math\"` (C2-A-184). A math block is one display math line (C2-B-198), so a paragraph of one display `math` node whose value holds a line feed is an ordinary paragraph.",
+   "summary": "import of display math with a line break writes the paragraph and exits 0",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "-"
+   ],
+   "stdin": "<p><span class=\"math display\">\\[a\nb\\]</span></p>\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "$$`a\nb`\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2641",
+   "clauses": [
+    "C2-M-023",
+    "C2-A-184"
+   ],
+   "why": "C2-M-023: one whose only content is one display `math` node whose value holds no line feed has `role: \"math\"` (C2-A-184). A math block is one display math line (C2-B-198), so a paragraph of one display `math` node whose value holds a line feed is an ordinary paragraph. C2-A-184: A parser sets the role when it closes as one display math line (C2-B-158, C2-B-198); an ordinary paragraph omits it.",
+   "summary": "import: a <p> of one-line display math keeps role math",
+   "kind": "import",
+   "html": "<p><span class=\"math display\">\\[a+b\\]</span></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "role": "math",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "a+b"
+       }
+      ]
+     }
+    ],
+    "carve": "$$`a+b`\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
  ]
 }

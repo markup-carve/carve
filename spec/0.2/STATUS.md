@@ -970,3 +970,9 @@ CC-2619 to CC-2637 hold the 19 migrated 0.1 trees on which the canonical writers
 
 - `carve-php`: CC-2625 writes the strong around a star before a combining mark braced, `{*a*́ b*}`; CC-2637 escapes the 200 inner openers and closers of the bracket run nested past the cap, where only the innermost closer takes a backslash.
 - `carve-rs`: CC-2629 leaves the star after the soft break bare, `/*/`, where the reported star kind escapes it, `/\*/`.
+
+## Math import: the math role of a multi-line formula (#7183)
+
+C2-M-023 gives `role: "math"` only to a paragraph whose one display `math` node holds no line feed (C2-A-184, C2-B-198), so a multi-line formula imports as an ordinary paragraph instead of a role the writer cannot spell. Clause cases CC-2638 to CC-2641; `carve-js` main passes them since 1797736.
+
+- `carve-rs`: the C2-M-023 condition, in its port of 1797736.
