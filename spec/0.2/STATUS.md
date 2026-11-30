@@ -963,3 +963,10 @@ The ruling on #6976 reads the run test of Exception C2-M-013 through the treatme
 C2-M-116 fills a `list_item` or `definition_description` that holds no block after C2-M-069 with one empty line comment, the tree of `- %%` or `: %%`, with nothing reported, so `carve import` writes an empty `<li>` as `- %%` and an empty `<dd>` as `: %%`, as 0.1 wrote `- {empty}`. Clause cases CC-2610 to CC-2616. Today every engine leaves the node empty, the writer cannot spell it (C2-W-057) and the import is refused with `structure-unspellable`.
 
 - `carve-js` first, then `carve-php` and `carve-rs`: fill the empty item and description.
+
+## Engine gaps from the migrated writer trees of 30 November (#6943)
+
+CC-2619 to CC-2637 hold the 19 migrated 0.1 trees on which the canonical writers chose different spellings for one tree (C2-W-088 to C2-W-096, C2-W-125, C2-W-146). The expected source is what `carve-js` main writes. Measured on the engine main heads of 30 November.
+
+- `carve-php`: CC-2625 writes the strong around a star before a combining mark braced, `{*a*́ b*}`; CC-2637 escapes the 200 inner openers and closers of the bracket run nested past the cap, where only the innermost closer takes a backslash.
+- `carve-rs`: CC-2629 leaves the star after the soft break bare, `/*/`, where the reported star kind escapes it, `/\*/`.
