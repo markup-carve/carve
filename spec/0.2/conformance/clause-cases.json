@@ -101488,6 +101488,792 @@
    ]
   },
   "from": []
+ },
+ {
+  "id": "CC-2619",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-091"
+  ],
+  "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one C2-W-091: The procedure gives one form for each tree, the authored-block fallback of C2-W-088 included. It can hold an escape that a later round makes needless, and it does not go back to take one out.",
+  "summary": "a combined strong emphasis around a star is written braced (473-a-run-of-asterisks-inside-a-combined-token-is-content)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "*"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{*/*/*}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2620",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-090"
+  ],
+  "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again. C2-W-090: The unit of an escape is the opener: where a construct opens on a run of characters, the escape is placed so that the whole run reads as text.",
+  "summary": "bracket text beside spans and links escapes every bracket opener (expected)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "span",
+       "children": [
+        {
+         "type": "text",
+         "value": "["
+        }
+       ],
+       "attrs": {
+        "classes": [
+         "b"
+        ]
+       }
+      },
+      {
+       "type": "link",
+       "href": "/x",
+       "children": [
+        {
+         "type": "text",
+         "value": "edit"
+        }
+       ]
+      },
+      {
+       "type": "span",
+       "children": [
+        {
+         "type": "text",
+         "value": "]"
+        }
+       ],
+       "attrs": {
+        "classes": [
+         "b"
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "value": " and "
+      },
+      {
+       "type": "span",
+       "children": [
+        {
+         "type": "text",
+         "value": "[x]"
+        }
+       ],
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "value": " and "
+      },
+      {
+       "type": "link",
+       "href": "/y",
+       "children": [
+        {
+         "type": "text",
+         "value": "a ] b [ c"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": " and a [ b"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "[\\[]{.b}[edit](/x)[\\]]{.b} and [\\[x\\]]{.c} and [a \\] b \\[ c](/y) and a \\[ b\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2621",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-090",
+   "C2-W-146"
+  ],
+  "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again. C2-W-090: The unit of an escape is the opener: where a construct opens on a run of characters, the escape is placed so that the whole run reads as text. C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+  "summary": "a braced pair opener inside a bracket run escapes brace and mark (533-a-braced-span-cannot-close-beyond-its-bracket-run-7)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "[{~a]~}"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "[\\{\\~a]~}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2622",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-090",
+   "C2-W-146"
+  ],
+  "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again. C2-W-090: The unit of an escape is the opener: where a construct opens on a run of characters, the escape is placed so that the whole run reads as text. C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+  "summary": "a braced pair opener inside a bracket run escapes brace and mark (533-a-braced-span-cannot-close-beyond-its-bracket-run-8)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "[{_a]_}"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "[\\{\\_a]_}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2623",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-090",
+   "C2-W-146"
+  ],
+  "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again. C2-W-090: The unit of an escape is the opener: where a construct opens on a run of characters, the escape is placed so that the whole run reads as text. C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+  "summary": "a braced pair opener inside a bracket run escapes brace and mark (533-a-braced-span-cannot-close-beyond-its-bracket-run-9)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "[{=a]=}"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "[\\{\\=a]=}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2624",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-091"
+  ],
+  "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again. C2-W-091: The procedure gives one form for each tree, the authored-block fallback of C2-W-088 included. It can hold an escape that a later round makes needless, and it does not go back to take one out.",
+  "summary": "strong text ending in a braced star opener stays bare (471-braced-emphasis-can-nest-its-own-kind-10)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "a {*"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": " b*}"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "*a {** b*}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2625",
+  "clauses": [
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+  "summary": "a star before a combining mark is written bare in strong (600-a-delimiter-that-is-part-of-a-larger-character-is-text-3)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "a*́ b"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "*a*́ b*\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2626",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-090"
+  ],
+  "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again. C2-W-090: The unit of an escape is the opener: where a construct opens on a run of characters, the escape is placed so that the whole run reads as text.",
+  "summary": "a combined token inside emphasis text escapes its slash (603-the-combined-bold-italic-token-does-not-open-inside-an-open-bare-italic-or-bold)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "emphasis",
+       "children": [
+        {
+         "type": "text",
+         "value": "a /"
+        },
+        {
+         "type": "strong",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": " b/"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "/a \\/*x*/ b/\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2627",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-092"
+  ],
+  "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again. C2-W-092: A paragraph line is tested for reading as a block opener or as an interrupter.",
+  "summary": "an include-shaped paragraph escapes its opening brace (includes.md:245)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "{{ src/server.js@region:start @code:js }}"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "\\{{ src/server.js\\@region:start \\@code:js }}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2628",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-092"
+  ],
+  "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again. C2-W-092: A paragraph line is tested for reading as a block opener or as an interrupter.",
+  "summary": "an include-shaped paragraph under attributes escapes its brace (recipes.md:305)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "{{ src/example.js @code:js }}"
+      }
+     ],
+     "attrs": {
+      "classes": [
+       "scroll"
+      ],
+      "keyValues": [
+       [
+        "style",
+        "--carve-scroll-lines: 20"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{.scroll style=\"--carve-scroll-lines: 20\"}\n\\{{ src/example.js \\@code:js }}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2629",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-091"
+  ],
+  "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again. C2-W-091: The procedure gives one form for each tree, the authored-block fallback of C2-W-088 included. It can hold an escape that a later round makes needless, and it does not go back to take one out.",
+  "summary": "a reported star escapes every potential star opener of the block (719-combined-emphasis-finds-a-later-nonempty-closer-2)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "*/"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "text",
+           "value": "/*"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{*{/\\*/\n/\\*/}*}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2630",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-092",
+   "C2-W-095"
+  ],
+  "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one C2-W-092: A paragraph line is tested for reading as a block opener or as an interrupter. C2-W-095: A sigil is tested for forming",
+  "summary": "include braces inside strong text stay bare (735-invalid-line-range-includes-within-paragraphs-stay-literal-3)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "before {{ data/p2.csv @lines:2-1 }} after"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "*before {{ data/p2.csv \\@lines:2-1 }} after*\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2631",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash",
+  "summary": "a nested braced deletion escapes only the inner brace (769-a-nested-braced-span-hides-an-editorial-closer-4)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "delete",
+       "children": [
+        {
+         "type": "text",
+         "value": "{-a"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "-} b-}"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{-\\{-a-}-} b-}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2632",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-096"
+  ],
+  "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one C2-W-096: An opening brace is tested for forming an attribute block, a braced comment, an editorial comment or a braced opener (C2-I-043).",
+  "summary": "only the brace that forms an attribute block is escaped (776-an-attribute-block-that-attaches-to-nothing-is-text-from-the-first-pass-4)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "underline",
+       "children": [
+        {
+         "type": "strong",
+         "children": [
+          {
+           "type": "text",
+           "value": "a"
+          }
+         ],
+         "attrs": {
+          "keyValues": [
+           [
+            "t",
+            "_"
+           ]
+          ]
+         }
+        },
+        {
+         "type": "text",
+         "value": " b/{t=c"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "} b/{t=c_}"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{_*a*{t=_} b/\\{t=c_}} b/{t=c_}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2633",
+  "clauses": [
+   "C2-W-125"
+  ],
+  "why": "C2-W-125: Five: where a closer, a lone bracket or a sigil inside a bracket label keeps a link or a braced span from forming or ends it early, its first character gets the backslash",
+  "summary": "a highlight closer before a brace inside highlight text is bare (780-a-braced-opener-forms-before-an-enclosing-closer-takes-its-block-11)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "="
+      },
+      {
+       "type": "underline",
+       "children": [
+        {
+         "type": "text",
+         "value": "a={c} b"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "={_a=\\{c} b_}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2634",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-092",
+   "C2-W-095"
+  ],
+  "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one C2-W-092: A paragraph line is tested for reading as a block opener or as an interrupter. C2-W-095: A sigil is tested for forming",
+  "summary": "include braces before a backtick inside strong stay bare (831-a-token-inside-a-literal-include-directive-opens-nothing)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "{{ `@lines:1 }}ter"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "*{{ `\\@lines:1 }}ter*\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2635",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-092"
+  ],
+  "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again. C2-W-092: A paragraph line is tested for reading as a block opener or as an interrupter.",
+  "summary": "a quoted include-shaped line escapes its opening brace (854-a-standalone-code-include-with-no-resolver-is-literal-in-every-host-2)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "{{ a @code:a,b }}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "> \\{{ a \\@code:a,b }}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2636",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-092"
+  ],
+  "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again. C2-W-092: A paragraph line is tested for reading as a block opener or as an interrupter.",
+  "summary": "a quoted include-shaped line escapes its opening brace (854-a-standalone-code-include-with-no-resolver-is-literal-in-every-host-3)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "{{ _a_ @code:js }}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "> \\{{ \\_a_ \\@code:js }}\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2637",
+  "clauses": [
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: Pairing, the stack and the depth limit of C2-I-118 do not count, so an escaped kind does not open again and the rounds of a block are bounded by the number of kinds, not by the number of escapes.",
+  "summary": "brackets nested past the cap escape the inner bracket pair only (867-brackets-nested-past-the-cap-stay-literal-2)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "span",
+       "children": [
+        {
+         "type": "text",
+         "value": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[x]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+        }
+       ],
+       "attrs": {
+        "classes": [
+         "a"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[x\\]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]{.a}\n"
+  },
+  "from": []
  }
  ]
 }
