@@ -14038,6 +14038,7 @@
             "left_single_quote",
             "right_double_quote",
             "right_single_quote",
+            "apostrophe",
             "em_dash",
             "en_dash"
           ]

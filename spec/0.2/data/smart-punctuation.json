@@ -38,16 +38,11 @@
     { "source": ">=", "replaced": true, "kind": "greater_than_or_equal", "glyph": "≥", "clauses": ["C2-I-117"] }
   ],
   "quotes": [
+    { "kind": "apostrophe", "source": "'", "glyph": "’", "clauses": ["C2-I-105"] },
     { "kind": "left_double_quote", "source": "\"", "glyph": "“", "clauses": ["C2-I-104"] },
     { "kind": "left_single_quote", "source": "'", "glyph": "‘", "clauses": ["C2-I-104"] },
     { "kind": "right_double_quote", "source": "\"", "glyph": "”", "clauses": ["C2-I-104"] },
-    {
-      "kind": "right_single_quote",
-      "source": "'",
-      "glyph": "’",
-      "apostrophe": true,
-      "clauses": ["C2-I-104", "C2-I-105"]
-    }
+    { "kind": "right_single_quote", "source": "'", "glyph": "’", "clauses": ["C2-I-104"] }
   ],
   "dashes": [
     { "kind": "em_dash", "source": "---", "glyph": "—", "clauses": ["C2-I-111"] },

@@ -51612,7 +51612,7 @@
         },
         {
          "type": "smart_punctuation",
-         "kind": "right_single_quote",
+         "kind": "apostrophe",
          "glyph": "’",
          "source": "'",
          "pos": {
@@ -51670,7 +51670,7 @@
           },
           {
            "type": "smart_punctuation",
-           "kind": "right_single_quote",
+           "kind": "apostrophe",
            "glyph": "’",
            "source": "'",
            "pos": {
@@ -54767,7 +54767,7 @@
         },
         {
          "type": "smart_punctuation",
-         "kind": "right_single_quote",
+         "kind": "apostrophe",
          "glyph": "’",
          "source": "'",
          "pos": {
@@ -54793,7 +54793,7 @@
         },
         {
          "type": "smart_punctuation",
-         "kind": "right_single_quote",
+         "kind": "apostrophe",
          "glyph": "’",
          "source": "'",
          "pos": {
@@ -57190,7 +57190,7 @@
         },
         {
          "type": "smart_punctuation",
-         "kind": "right_single_quote",
+         "kind": "apostrophe",
          "glyph": "’",
          "source": "'",
          "pos": {
@@ -64133,7 +64133,7 @@
         },
         {
          "type": "smart_punctuation",
-         "kind": "right_single_quote",
+         "kind": "apostrophe",
          "glyph": "’",
          "source": "'",
          "pos": {
