@@ -100978,6 +100978,54 @@
    ]
   },
   "from": []
+ },
+{
+  "id": "CC-2605",
+  "clauses": [
+   "C2-W-106",
+   "C2-B-025",
+   "C2-B-087"
+  ],
+  "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-087: The body of a footnote definition is the content on its marker line and the blocks indented past its marker. The marker line may start with any block, as the marker line of an item does (C2-B-057): `[^n]: > q` holds a quote.",
+  "summary": "quote on the marker line of a footnote with an attribute line above is not overindented",
+  "kind": "lint",
+  "input": "x[^f]\n\n{.c}\n[^f]: > x\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [],
+   "notReported": [
+    "block-opener-overindented"
+   ]
+  },
+  "from": []
+ },
+{
+  "id": "CC-2606",
+  "clauses": [
+   "C2-W-106",
+   "C2-B-025",
+   "C2-B-087",
+   "C2-B-159"
+  ],
+  "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-159: A thematic break is a line that holds three or more `*` and nothing else but trailing spaces and tabs, at any indent.",
+  "summary": "thematic break on a body line of a footnote with an attribute line above stays overindented",
+  "kind": "lint",
+  "input": "x[^f]\n\n{.c}\n[^f]: n\n\n      ***\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "block-opener-overindented",
+     "line": 6,
+     "column": 7,
+     "channel": "lint",
+     "severity": "warning",
+     "endLine": 6,
+     "endColumn": 10
+    }
+   ]
+  },
+  "from": []
  }
  ]
 }
