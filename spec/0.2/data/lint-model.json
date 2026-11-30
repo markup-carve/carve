@@ -7601,6 +7601,7 @@
               "f": "node.kind"
             },
             [
+              "apostrophe",
               "ellipsis",
               "em_dash",
               "en_dash",

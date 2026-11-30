@@ -54,8 +54,7 @@
             "uniqueItems": true,
             "items": { "type": "string", "pattern": "^C2-[ABHILNW]-[0-9]{3}$" },
             "description": "The clause ids of the six 0.2 documents that the row encodes. The row is normative together with these clauses."
-          },
-          "apostrophe": { "type": "boolean", "description": "True when the kind is also the apostrophe." }
+          }
         }
       }
     },
