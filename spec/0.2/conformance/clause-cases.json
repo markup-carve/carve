@@ -101119,6 +101119,313 @@
    "stderrCategory": null
   },
   "from": []
+ },
+ {
+  "id": "CC-2610",
+  "clauses": [
+   "C2-M-116"
+  ],
+  "why": "C2-M-116: A `list_item` or `definition_description` that holds no block after the rules of this document, as when C2-M-069 or C2-M-070 drops every block it held, holds one line comment with an empty value, as a parse of `- %%` or `: %%` gives (C2-A-186, C2-W-057), and nothing is reported.",
+  "summary": "an empty item holds an empty line comment (carve#7157)",
+  "kind": "import",
+  "html": "<ul>\n<li></li>\n</ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "comment",
+         "form": "line",
+         "value": ""
+        }
+       ]
+      }
+     ],
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight"
+    }
+   ],
+   "carve": "- %%\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2611",
+  "clauses": [
+   "C2-M-116"
+  ],
+  "why": "C2-M-116: A `list_item` or `definition_description` that holds no block after the rules of this document, as when C2-M-069 or C2-M-070 drops every block it held, holds one line comment with an empty value, as a parse of `- %%` or `: %%` gives (C2-A-186, C2-W-057), and nothing is reported.",
+  "summary": "an empty first item of an ordered list holds an empty line comment (carve#7157)",
+  "kind": "import",
+  "html": "<ol><li></li><li>a</li></ol>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "comment",
+         "form": "line",
+         "value": ""
+        }
+       ]
+      },
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "a"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "marker": {
+      "kind": "ordered",
+      "style": "1",
+      "delimiter": "."
+     },
+     "spacing": "tight"
+    }
+   ],
+   "carve": ". %%\n. a\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2612",
+  "clauses": [
+   "C2-M-116"
+  ],
+  "why": "C2-M-116: A `list_item` or `definition_description` that holds no block after the rules of this document, as when C2-M-069 or C2-M-070 drops every block it held, holds one line comment with an empty value, as a parse of `- %%` or `: %%` gives (C2-A-186, C2-W-057), and nothing is reported.",
+  "summary": "an item whose only paragraph C2-M-069 drops holds an empty line comment (carve#7157)",
+  "kind": "import",
+  "html": "<ul><li><p></p></li></ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "comment",
+         "form": "line",
+         "value": ""
+        }
+       ]
+      }
+     ],
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight"
+    }
+   ],
+   "carve": "- %%\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2613",
+  "clauses": [
+   "C2-M-116"
+  ],
+  "why": "C2-M-116: A `list_item` or `definition_description` that holds no block after the rules of this document, as when C2-M-069 or C2-M-070 drops every block it held, holds one line comment with an empty value, as a parse of `- %%` or `: %%` gives (C2-A-186, C2-W-057), and nothing is reported.",
+  "summary": "an empty task item keeps its mark and holds an empty line comment (carve#7157)",
+  "kind": "import",
+  "html": "<ul><li><input type=\"checkbox\"></li></ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "comment",
+         "form": "line",
+         "value": ""
+        }
+       ],
+       "task": {
+        "mark": " "
+       }
+      }
+     ],
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight"
+    }
+   ],
+   "carve": "- [ ] %%\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2614",
+  "clauses": [
+   "C2-M-116"
+  ],
+  "why": "C2-M-116: A `list_item` or `definition_description` that holds no block after the rules of this document, as when C2-M-069 or C2-M-070 drops every block it held, holds one line comment with an empty value, as a parse of `- %%` or `: %%` gives (C2-A-186, C2-W-057), and nothing is reported.",
+  "summary": "an empty item with an id holds an empty line comment (carve#7157)",
+  "kind": "import",
+  "html": "<ul><li id=\"x\"></li></ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "comment",
+         "form": "line",
+         "value": ""
+        }
+       ],
+       "attrs": {
+        "id": "x"
+       }
+      }
+     ],
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight"
+    }
+   ],
+   "carve": "-{#x} %%\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2615",
+  "clauses": [
+   "C2-M-116"
+  ],
+  "why": "C2-M-116: A `list_item` or `definition_description` that holds no block after the rules of this document, as when C2-M-069 or C2-M-070 drops every block it held, holds one line comment with an empty value, as a parse of `- %%` or `: %%` gives (C2-A-186, C2-W-057), and nothing is reported.",
+  "summary": "an empty description holds an empty line comment (carve#7157)",
+  "kind": "import",
+  "html": "<dl><dt>a</dt><dd></dd></dl>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "definition_list",
+     "children": [
+      {
+       "type": "definition_term",
+       "children": [
+        {
+         "type": "text",
+         "value": "a"
+        }
+       ]
+      },
+      {
+       "type": "definition_description",
+       "children": [
+        {
+         "type": "comment",
+         "form": "line",
+         "value": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "carve": ":: a\n: %%\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-2616",
+  "clauses": [
+   "C2-M-116",
+   "C2-M-070"
+  ],
+  "why": "C2-M-116: A `list_item` or `definition_description` that holds no block after the rules of this document, as when C2-M-069 or C2-M-070 drops every block it held, holds one line comment with an empty value, as a parse of `- %%` or `: %%` gives (C2-A-186, C2-W-057), and nothing is reported. C2-M-070: A `list` with no item and a `definition_list` with no entry are dropped and reported with `import-structure-repaired`.",
+  "summary": "an item whose only block is a list C2-M-070 drops holds an empty line comment (carve#7157)",
+  "kind": "import",
+  "html": "<ul><li><ul></ul></li></ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "comment",
+         "form": "line",
+         "value": ""
+        }
+       ]
+      }
+     ],
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight"
+    }
+   ],
+   "carve": "- %%\n",
+   "diagnostics": [
+    {
+     "code": "import-structure-repaired",
+     "channel": "render-loss",
+     "severity": "warning",
+     "line": 1,
+     "column": 9
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }

@@ -1575,6 +1575,8 @@ Reported: `import-element-dropped`.
 
 **C2-M-069** A `paragraph`, `heading` or `definition_term` with no content after the rules of this document is dropped. So is an inline node that needs content and has none (C2-W-116), except a `span` with attributes, which Carve spells as `[]{...}`. A drop that loses an attribute is reported with `import-structure-repaired`; one that loses nothing is not reported.
 
+**C2-M-116** A `list_item` or `definition_description` that holds no block after the rules of this document, as when C2-M-069 or C2-M-070 drops every block it held, holds one line comment with an empty value, as a parse of `- %%` or `: %%` gives (C2-A-186, C2-W-057), and nothing is reported. The comment renders nothing, so the item is still an empty `<li>` and the description an empty `<dd>`.
+
 **C2-M-070** A `list` with no item and a `definition_list` with no entry are dropped and reported with `import-structure-repaired`.
 
 **C2-M-071** The HTML parser never puts an `<a>` inside an `<a>` (C2-M-003), so the tree holds no link inside a link.
@@ -1837,6 +1839,6 @@ The reference names `_ftn1`, the marker anchor of the note, whose nearest block 
 
 ## Counts
 
-**C2-M-099** This document holds 99 clauses: 98 rules and 1 exception. It holds 65 examples: 46 verified and 19 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 24 loss rows and 7 adapter rows.
+**C2-M-099** This document holds 100 clauses: 99 rules and 1 exception. It holds 65 examples: 46 verified and 19 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 24 loss rows and 7 adapter rows.
 
 The reduction of 17 November 2026 deleted C2-M-073, whose rule other clauses state or give; its id is not reused.
