@@ -422,7 +422,7 @@
     {
       "name": "owner",
       "type": "block",
-      "means": "the block that holds this one, a description list skipped; the document when there is none. Its content_column is 0 for the document and a quote, the content column of an item, description or footnote body, and the column of its first line for any other owner; its marker_column is the marker column of an item, description or footnote body",
+      "means": "the block that holds this one, a description list skipped; the document when there is none. Its content_column is 0 for the document and a quote, the content column of an item, description or footnote body, and the column of its first line for any other owner; its marker_column is the marker column of an item, description or footnote body; its start_line is the number of its first source line",
       "clauses": [
         "C2-B-003",
         "C2-B-025",
@@ -1667,7 +1667,11 @@
         "warning_column": {
           "if": [
             { "eq": [{ "f": "owner.type" }, "footnote"] },
-            { "add": [{ "f": "owner.marker_column" }, 2] },
+            { "if": [
+              { "eq": [{ "f": "line.number" }, { "f": "owner.start_line" }] },
+              { "f": "owner.content_column" },
+              { "add": [{ "f": "owner.marker_column" }, 2] }
+            ] },
             { "f": "owner.content_column" }
           ]
         }
@@ -1807,7 +1811,7 @@
                     { "eq": [{ "f": "owner.type" }, "footnote"] },
                     "its footnote body",
                     { "if": [
-                      { "eq": [{ "f": "owner.type" }, "description"] },
+                      { "eq": [{ "f": "owner.type" }, "definition_description"] },
                       "its description",
                       "its fenced container"
                     ] }
