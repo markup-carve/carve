@@ -1228,6 +1228,144 @@ The table audits the remaining 0.1 function exports. Many moved to `@markup-carv
 
 0.2 checks option names and types. `CarveOptionError` names a refused option. Invalid trees raise `CarveTreeError`; invalid layout records raise `CarveLayoutError`. `render` can raise `CarveRenderError` under `strictLosses`. `parseWithDiagnostics` and `renderWithDiagnostics` return structured findings. Port code that used 0.1 parser callbacks or `*WithReport` loss objects to this channel. Resolution results stay on the 2.0 tree. A caller should not infer them from rendered HTML.
 
+### JavaScript output changes found by the 0.1.17 tests
+
+Porting the carve-js 0.1.17 test suite to 0.2 turned up these changes in what the same input produces. Each row was measured on registry 0.1.17 and on carve-js `main`. A 0.1 test that pins the old value has to be updated to the 0.2 value; the clause named in the last column decides it. `⏎` marks a line break.
+
+#### HTML import
+
+`htmlToCarve(html)` in 0.1, `importDocument(html, { from: 'html' })` in 0.2.
+
+| Change | 0.1.17 | 0.2 | Migration |
+| --- | --- | --- | --- |
+| Dropped attribute on a consumed caption | `<figure><img src="i.png"><figcaption onclick="x()">c</figcaption></figure>` reports `attribute-dropped` at `path: "/figure[1]/figcaption[2]"` | `import-attribute-dropped` with `range: {startOffset: 25, endOffset: 65}`, the UTF-8 offsets of the input | Read `range` instead of the HTML XPath. A `path`, where present, is an RFC 6901 pointer into the produced tree (C2-M-054, C2-M-080, C2-M-081). The same holds for table and figure group captions. |
+| Dropped media element | `<video src="v.mp4"></video>` reports `element-dropped` and `attribute-dropped` | One `import-element-dropped` with a `range` | Match the `import-` codes (C2-M-066). |
+| Ordinary `<section>` | reported as `element-unwrapped` | reported as `import-element-mapped`; the section becomes a div | Match the new code (C2-M-028). |
+| Note item without an id | `<section role="doc-endnotes"><ol><li><p>Note text.</p></li></ol></section>` writes `1. Note text.` | An empty `::: footnotes` div and `import-structure-repaired`, "Footnote has no id"; the note text is dropped | Give every note `<li>` an `id` before import (C2-M-061). |
+| Code language from a `<pre>` class | `<pre class="python">` gives ```` ```python ````; a `highlight-source-js` wrapper gives ```` ```js ```` | The class stays on the block, the fence has no language | Put the language on `<code class="language-python">` (C2-M-030). |
+| Two adjacent `<code>` elements | `<p><code>a</code><code>b</code></p>` writes `` `a`{%  %}`b` `` | `` `ab` `` and `structure-unspellable`; the tree keeps two nodes | Read `document` for the two spans (C2-W-112). |
+| `<q>` | `<p>He said <q>hi</q>.</p>` writes `He said “hi”.` | `He said [hi]{}.` and `import-element-mapped` | Expected: `<q>` maps to a span (C2-M-014, C2-M-056, C2-M-057). |
+| `<details>` | `<details><summary>T</summary><p>b</p></details>` writes `::: details "T"` ⏎ `b` ⏎ `:::` | A generic div: `:::` ⏎ `T` ⏎ ⏎ `b` ⏎ `:::`, with `import-element-mapped`. Inline divs in `<summary>` become spans that keep their attributes, where 0.1 dropped them | Write the `details()` extension source by hand where the interactive element is wanted (C2-M-014, C2-M-059). |
+| A second destination behind a bound reference label | `<p><a href="/u" data-carve-ref="r">a</a> <a href="/v" data-carve-ref="r">b</a></p>` writes `[a][r] [b](/v)` ⏎ ⏎ `[r]: /u` | `[a][r] [b][r]` ⏎ ⏎ `[r]: /u`, so both links go to `/u` | The first element with a key decides its definition (C2-H-192). Remove `data-carve-ref` from a link that must keep its own destination. |
+| Table row with no cells | `<table><tr></tr><tr><td>a</td></tr></table>` writes `\| a \|` | `\|\|` ⏎ `\| a \|`, with `structure-unspellable` | Each `<tr>` is a row (C2-M-037). |
+| Space at the edge of a link | `<p>a <a href="/x"> x</a></p>` writes `a [x](/x)` | `a [ x](/x)` | Inline text keeps its spaces (C2-M-021). |
+| Empty heading | `<h1><a href=""></a></h1>` writes `# []()` | Nothing, with no diagnostic. GFM `# []()` drops the heading the same way | A heading with no content is dropped (C2-M-069). |
+| Bang run before a link | `<p>!!<a href="/v">u</a></p>` writes `!\![u](/v)` | `\!\![u](/v)`; the HTML is the same | Canonical spelling (C2-W-090). |
+| Backtick in the text of a denied image | `` <p>x <img src="data:x" alt="a`b"> y</p> `` writes ``x a\`b y`` with `attribute-dropped` | ``x a`b y`` with `import-destination-denied` | Canonical spelling (C2-W-088); match the new code. |
+| Producer class on a note reference | `<a role="doc-noteref" class="footnote-ref k">` writes `a [^1]{.k}` | `a [^1]{.footnote-ref .k}` | The importer does not guess the producer and keeps attributes no mapping reads (C2-M-008, C2-M-052, C2-M-053). `footnote-ref` is a convention only on a wrapping `<sup>` (C2-M-062). |
+| Unspaced alignment style | `<td style="text-align:right">a</td>` writes `\|{>} a \|` | `\|{style=text-align:right} a \|` | Only the renderer spelling `style="text-align: right;"` becomes alignment (C2-M-040, C2-M-055). |
+| Other cell styles | `<td style="vertical-align:top">` is dropped with `style-unmapped` | `\|{style=vertical-align:top} a \|`; the importer has no `safe` mode that drops it | Expected (C2-M-055, C2-M-008). |
+| Image size in `style` | `<img src="x" alt="x" style="width:20px;height:30px">` writes `![x](x){width=20 height=30}` | `![x](x){style=width:20px;height:30px}` and no report | Write `width` and `height` attributes in the HTML where they are wanted (C2-M-055). |
+| Note markup of 0.1 HTML | A note reference inside a link, rendered by 0.1 as a bare `<sup id="fnref1">1</sup>`, imports as `[^1]` | `{^1^}{#fnref1}`, a superscript, no note | A reference needs `role="doc-noteref"` or `data-footnote-ref` on its anchor (C2-M-062). |
+| Note paragraphs in a `<div>` | Note paragraphs in a `<div>` under the endnotes section import as notes | A div; the reference stays text, `a[^1]` | Note items belong in the first `<ol>` of the section (C2-M-061). |
+| Note section marked only by `data-footnotes` | `<section data-footnotes>` with a heading and `<li id="note-x">` imports as `A[^1] B[^1]` and `[^1]: body` | The heading and the ordered list stay, and the references are links to `#note-x` | Add `class="footnotes"` or `role="doc-endnotes"` (C2-M-061). |
+| Unreferenced note from a word processor | Written as a list item `1.{#fn2} Nothing points here.` | Kept as `[^2]: Nothing points here.`; the HTML shows no note for it | An unreferenced note renders nothing (C2-H-089, C2-H-194). |
+| Line break in an imported note or paragraph | `The` ⏎ `first note body.` writes one line, `The first note body.` | Two lines, `The` ⏎ `first note body.` | The soft break stays (C2-M-017). |
+| Description list opening with `<dd>` | `<dl><dd><dl><dt>x</dt><dd>y</dd></dl></dd><dt>t</dt><dd>d</dd></dl>` writes two lists and reports `element-unwrapped` | The tree keeps the leading description and nested list; the source is the nearest spelling `: :: x` ⏎ `  : y` ⏎ `:: t` ⏎ `: d` with `structure-unspellable` | Read `document` (C2-M-036, C2-W-117, C2-W-131). |
+| Empty `<p>` with attributes | `<p class="c"></p>` reports `element-dropped` at `/p[2]`; an empty `<span>` reports at its path | `import-structure-repaired` with a `range`; the empty `<span>` is dropped without a report | C2-M-069, C2-M-080. |
+| Lone carriage return | `<p>a\rb</p>` writes `a b` | `a` ⏎ `b`; in `<div>a\rb</div>` the div stays | The HTML parser reads CR as a line feed (C2-M-003); a div is kept (C2-M-029). |
+| Tabs and line breaks | `<p>a\t<em>b</em>\t c\n d</p>` writes `a\t/b/\t c d` | `a\t/b/\t c` ⏎ `d` and `import-whitespace-normalized` | C2-M-017, C2-M-020. |
+| Div label holding `]` | `<p class="div-label">a]b</p>` in a div is written as a paragraph with class `div-label` | Lifted to `groupLabel` in `document`; the source omits it and reports `field-unspellable` at `/children/0/groupLabel` | Render `document` or encode the tree to keep the label (C2-M-035, C2-B-117). |
+
+#### GFM import
+
+`markdownToCarve(source)` or `migrateMarkdown(source)` in 0.1, `importDocument(source, { from: 'gfm' })` in 0.2. Where 0.1 contradicted GFM, the 0.2 result follows GFM.
+
+| Change | 0.1.17 | 0.2 | Migration |
+| --- | --- | --- | --- |
+| Denied image destination report | `![](data:x)`: `attribute-dropped`, `fidelity: "dropped"`, `confidence: "exact"`, `path: "line:1"` | `import-destination-denied`, plus `markdown-image` with `fidelity` and `confidence` and a `range`. With `constructs: true`, an `image` record with `status: "unverified"` | Match the new code; read `range` for the location (C2-M-080). |
+| Bare URL report | `markdown-bare-autolink` | `markdown-literal-autolink`, `fidelity: "normalized"`, `confidence: "exact"`; `constructs: true` adds a `literalAutolink` record | Match the new code. |
+| Markup in the text of a denied image | `x ![<b>a</b>](data:x) y` writes `x <b>a</b> y` | `x a y` | GFM uses the plain text of an image description. |
+| Empty header row | `\| \|` ⏎ `\|---\|` ⏎ `\| a \|` drops the header | `\|= \|` ⏎ `\| a \|` | GFM keeps the header row when its cells are empty. |
+| Pipe row with no delimiter row | `> a` ⏎ `>    \| b \| c \|` makes a table | A quoted paragraph `a` ⏎ `\| b \| c \|` | A GFM table needs a delimiter row. |
+| Description markers | `:: [x](javascript:x)` ⏎ `: desc` writes a description list | `\:: x` ⏎ `\: desc`, a paragraph | GFM has no description list. |
+| U+2028 after the scheme | `http://` U+2028 `a.b` is a link | Text | A GFM URL autolink needs a domain directly after `http://`. |
+| Definition inside a list item | `- ` ⏎ `  [r]: /u` ⏎ ⏎ `[r]` leaves `[r]` unresolved | `[r]` links to `/u` | A GFM link reference definition has document scope. |
+| Task box in an ordered item | `1. [ ] > foo` is an item with the text `[ ] > foo` | A task item with an unchecked box | GFM task list item. |
+| Indented thematic run under a heading | `foo` ⏎ `    ***` ⏎ `---` renders `<h2>foo ***</h2>` | `<h2>foo` ⏎ `***</h2>` | The soft break stays (C2-I-002). |
+| Slash escapes | `/usr/local/` writes `\/usr/local/`; `a/*x*/b` writes `a\/{/x/}\/b` | `/usr/local/`; `a/{/x/}/b`; the HTML is the same | Canonical spelling (C2-I-047, C2-W-088). |
+| Empty reference destination | `text` ⏎ `[p]: <>` writes `text` ⏎ `\[p]: <>` | `text` ⏎ `[p]: <>` | GFM reads the line as paragraph text, since it directly follows `text`. A Carve definition needs a nonempty destination, so the text needs no escape (C2-B-083). |
+| HTML link inside a link label | `[x <a href="/y">y</a>](/z)` writes `[x y](/z)` | The inner tags stay raw HTML spans and show as escaped text while `rawHtml` is off | Remove the inner anchor: a link inside a link is invalid HTML, so `rawHtml: true` is no replacement. |
+| Hyphens in a table cell | `\|---\|x\|` as a body row writes `\| \-\-\- \| x \|` | `\| -\-- \| x \|` | Canonical spelling (C2-W-099). |
+
+#### Djot import
+
+`djotToCarve(source)` or `migrateDjot(source)` in 0.1, `importDocument(source, { from: 'djot' })` in 0.2. The 0.2 route reads Djot with djot.js 0.3.2 and imports its HTML.
+
+| Change | 0.1.17 | 0.2 | Migration |
+| --- | --- | --- | --- |
+| Class on a heading's section | `{#1start .2part}` ⏎ `# Head` renders `<h1 class="2part">` | The class is dropped with `import-attribute-dropped` | A section that opens with a heading keeps only its id (C2-M-027). |
+| Lazy heading line | `# Heading` ⏎ `lazy` renders `<h1>Heading lazy</h1>` | `<h1>Heading` ⏎ `lazy</h1>` | The soft break stays (C2-I-002). |
+| Nesting depth | `{_` repeated 10000 times around `x` imports, cut to 199 levels | Refused: `ImportInputError`, "Foreign input exceeds the engine tree depth limit of 616" | Catch `ImportInputError` (C2-M-006, C2-A-171). |
+| Caption without a block | `para` ⏎ ⏎ `^ cap` writes `para` and the escaped text `\^ cap` | `para` only | djot.js renders no caption there. |
+| Two caption lines | A table, `^ cap`, a blank line and `^ not a caption` keeps `cap` as the caption | The caption is `not a caption` | djot.js takes the last caption. |
+| Image alt with a blank line | `![a` ⏎ `{.x ` ⏎ `.y}` ⏎ `b][]` renders an image with alt `a` ⏎ `b` | The tree keeps the alt `a` ⏎ ⏎ `b`; the source cannot spell it and reports `structure-unspellable`, and that source renders no image | Read `document` and the diagnostics (C2-M-050, C2-W-117). |
+| Pipe inside an attribute in a table cell | `\| [x]{title="a\|b"} \|` renders `<td><span>x</span>{title=“a</td>` | `<td>[x]{title=“a</td>`, as djot.js `main` | Escape the pipe: `[x]{title="a\\|b"}` (ruling on markup-carve/carve-js#5835). |
+| Empty attribute before text | `{}{.c} x` renders `<p> x</p>` | `<p>x</p>` | Leading whitespace is removed (C2-M-017). |
+| `{}` line between list items | `- item` ⏎ `{}` ⏎ `- b` gives one list | Two lists, as djot.js | Remove the line to keep one list. |
+| Authored id against a generated id | `{#Foo-bar}` ⏎ `Paragraph` ⏎ ⏎ `# Foo bar` gives the section id `Foo-bar-1` | `Foo-bar-2` | Authored ids are reserved first, and a generated duplicate starts at `-2` (C2-H-024). |
+
+#### Writer and `format`
+
+`carveToCarve(source)` in 0.1, `format(source)` or the writer of an importer in 0.2. The HTML of each pair is the same.
+
+| Change | 0.1.17 | 0.2 | Migration |
+| --- | --- | --- | --- |
+| Note definition in a list item | `- a` ⏎ `  [^f]: x` ⏎ `  more` ⏎ ⏎ `see[^f]` moves the definition after `see[^f]` | The definition stays where it was written | C2-W-055. |
+| YAML frontmatter opener | `---yaml` stays `---yaml`; an unclosed `---` gets `---yaml` and a closer | A bare `---` in both, with the closer added to the unclosed one | C2-W-052. |
+| `{lang=fr}` | Formats to `[x]{:fr}`; both parse to the attribute `lang` | Stays `[x]{lang=fr}`: an ordinary key in `attrs.keyValues`, while `{:fr}` sets the node field `lang` | The two forms are no longer aliases (C2-A-037, C2-W-048). For a mixed `{:fr lang=de}` see U-192. |
+| Ordered list spacing | `v.  x` ⏎ ⏎ ⏎ ⏎ `vi.  y` is kept | `v. x` ⏎ `vi. y` | One space after the marker (C2-W-025), blank runs condensed (C2-W-020), three blank lines only where C2-W-028 needs them. |
+| Hard break at the end of a cell | `\| a\ \| b \|` | `\| a\  \| b \|` | One padding space after the cell content (C2-W-062). |
+
+#### Rendering and parsing
+
+`carveToHtml(source)` in 0.1, `render(source)` in 0.2, on the same source.
+
+| Change | 0.1.17 | 0.2 | Migration |
+| --- | --- | --- | --- |
+| Bidi controls in attributes | U+202E and U+2066 are removed from `title` and `alt` | Kept in attribute values; still removed from text and code | C2-H-172. |
+| Noncharacters | `a` U+FFFE `b` U+FDD0 `c` renders those characters | `<p>a�b�c</p>`; the tree and Markdown export keep them | C2-H-176; U-248 covers controls. |
+| Space-only admonition title | `::: note " "` renders a title of one space; Markdown export writes `<strong> </strong>` | The title is empty; Markdown export writes only `body` | The title is inline content, and its trailing space is removed (C2-B-120, C2-I-002). |
+| A braced opener inside a braced span | `{*{*}`, `{~{~}`, `{_{_}` render a strong, strike or underline span around `{` | Literal text; `upgrade()` reports the change | The inner `{*` is an opener, and an unclosed opener is text (C2-I-055 to C2-I-060). Write `{*\{*}` to keep the span. |
+| Fence after a blank line in a nested item | `- outer` ⏎ `  - head` ⏎ ⏎ ``     ``` `` ⏎ ``     ``` `` ⏎ `    a` ⏎ ``    ``` `` ⏎ ⏎ `  tail` puts `tail` in an outer code block | The last fence stays in the nested item, and `tail` is a paragraph of the outer item | C2-B-025, C2-B-111. |
+| Attribute order | `{title="a\tb" .c}` gives `<p title="a\tb" class="c">` | `<p class="c" title="a\tb">` | `class` comes before authored keys (C2-H-009). |
+| Lone CR before a CRLF | Bytes `61 0D 62 0D 0A` render `<p>a` ⏎ `b</p>` | `<p>a\rb</p>`; `srcByteLength` stays 5 | A lone CR is paragraph text when the document uses CRLF (C2-B-010). |
+| Attribute line above a braced comment | `{#a}` ⏎ `{% c %}` ⏎ ⏎ `p` renders `<p id="a">p</p>` | `<p>p</p>`; `upgrade()` reports `upgrade-mismatch` | The attribute line belongs to the comment paragraph (C2-B-091). |
+| Comment-only paragraph | `{% c %}` ⏎ `x` renders `<p>` ⏎ `x</p>`; `{% c %}` alone is a top-level `comment` node | `<p>x</p>`; `{% c %}` alone is a paragraph holding a `comment` node, and renders nothing | C2-A-074, C2-H-019. |
+| Braced comment in a nested item | `- a` ⏎ `  1. b` ⏎ `    {% c` ⏎ `    d %}` ⏎ `    - z` shows the run as text and puts `- z` in a sibling list | The run is a comment, and `- z` is a list inside item `b`; `upgrade()` reports `upgrade-mismatch` | C2-I-025, C2-B-141. |
+| Line block in a div in an item | `- a` ⏎ `  ::: box` ⏎ `    ::: \|` ⏎ `    x` ⏎ `    :::` ⏎ `after` renders `<p>x</p>` | `<p>&nbsp;&nbsp;x</p>`; `upgrade()` reports `upgrade-mismatch` | Leading content spaces are kept (C2-B-130). |
+| Invalid or large `header-rows` | `7`, `-1` and `abc` give one `<tbody>`; `3` makes every row a header row | `7` and `3` put every row in `<thead>`, with only the authored header cell as `<th>`. `-1` and `abc` are ignored, so the leading header cell makes the first row `<thead>`. `0` still gives one `<tbody>` | C2-B-186, C2-B-209, C2-B-227; `upgrade()` reports the changed tables. |
+| Bracket inside a braced comment in an image | `![a{% ] %}b](/u)` renders `!` and a link | An image with the alt `a{% ] %}b` | The comment is one atom, so its `]` does not close the image (C2-I-005, C2-I-074). |
+| No-break space before a reference destination | `[t][a]` ⏎ ⏎ `[a]:` U+00A0 `/u` stays text | `[t][a]` links, and the destination holds the U+00A0 | Only space, tab and line break separate a destination (C2-B-083, C2-I-067). |
+| Generated-id carrier | `roundtrip: true` writes `data-carve-generated-id="1"` | `data-carve-generated-id` with no value | C2-H-114, C2-H-186. |
+
+#### Lint
+
+`lintCarve(source)` in 0.1, `lint(source)` in 0.2.
+
+| Change | 0.1.17 | 0.2 | Migration |
+| --- | --- | --- | --- |
+| `link-gap-before-destination` spans | `[x [a] (b) [c](d) [e] ( f )` reports column 1 length 10 and column 12 length 16 | Column 1 length 10 and column 19 length 9, as `range` offsets 0 to 10 and 18 to 27 | Findings run left to right and do not overlap (C2-W-106, C2-I-069). |
+| `unclosed-container-fence` message | "This 3-colon div has no closer; …" | "This 3-colon container has no closer; …" | Match on the code, not the message (C2-W-106). |
+
+#### Trees and types
+
+| Change | 0.1.17 | 0.2 | Migration |
+| --- | --- | --- | --- |
+| Directive label | `parse('::: toc [Main]\n:::\n')` gives `label: 'Main'` | `groupLabel: 'Main'` | C2-A-066. |
+| Empty div label | `parse(':::[]\n:::\n')` gives `label: ''` | Write `::: []` (U-186); it gives `groupLabel: ''`. A div without brackets has no `groupLabel` | C2-A-187. |
+| Spans of one | `toAstJson(fromAstJson(tree))` drops `colspan: 1` and `rowspan: 1` | `encodeTree(decodeTree(tree))` keeps them. A count below 1 throws `CarveTreeError` | C2-A-092. |
+| Exported types | `Directive`, `IncludeDirective` | `DirectiveNode`, `IncludeNode` | Rename the imports. |
+
+#### Markdown export
+
+`carveToMarkdown(source)` in 0.1, `toMarkdown(parse(source)).output` of `@markup-carve/carve/export` in 0.2.
+
+| Change | 0.1.17 | 0.2 | Migration |
+| --- | --- | --- | --- |
+| Strong inside a strong term or caption | `:: {*    p*}` writes `<strong>**p**</strong>` | `****p****` | Both read as nested strong in GFM. |
+| Hard break in a directive title | A title `seed\` ⏎ `tail` writes `**seed\` ⏎ `tail**`; a title holding only a break writes `**<br><!---->**` | `**seed<br>tail**`; `**<br>**` | Expected export spelling. |
+
 ### PHP API
 
 0.2 replaces 0.1 in the same Composer package and namespace: `MarkupCarve\Carve` holds the 0.2 engine, and the 0.1 classes are gone. The configured `CarveConverter` object gives way to static calls on `MarkupCarve\Carve\Carve`, each taking one validated options array, so `$converter->convert($source)` becomes `Carve::render($source, $options)`. The command line stays `vendor/bin/carve` with the 0.2 commands. [Moving a PHP host from Carve 0.1 to 0.2](https://github.com/markup-carve/carve-php/blob/main/docs/migration.md) maps the 0.1 calls of the PHP integrations to their 0.2 calls: rendering, Carve and other output formats, the ProseMirror bridge, includes, lint, import, trees, extensions and errors.
