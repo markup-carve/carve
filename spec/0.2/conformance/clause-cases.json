@@ -100992,7 +100992,10 @@
   "input": "x[^f]\n\n{.c}\n[^f]: > x\n",
   "options": {},
   "expected": {
-   "diagnostics": []
+   "diagnostics": [],
+   "notReported": [
+    "block-opener-overindented"
+   ]
   },
   "from": []
  },
