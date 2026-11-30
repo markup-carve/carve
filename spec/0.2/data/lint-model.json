@@ -422,7 +422,7 @@
     {
       "name": "owner",
       "type": "block",
-      "means": "the block that holds this one, a description list skipped; the document when there is none. Its content_column is 0 for the document and a quote, the content column of an item, description or footnote body, and the column of its first line for any other owner; its marker_column is the marker column of an item, description or footnote body; its start_line is the number of its first source line",
+      "means": "the block that holds this one, a description list skipped; the document when there is none. Its content_column is 0 for the document and a quote, the content column of an item, description or footnote body, and the column of its first line for any other owner; its marker_column is the marker column of an item, description or footnote body; its start_line is the number of the line that holds its marker, and of its first source line when it has no marker, so an attribute line above it does not count",
       "clauses": [
         "C2-B-003",
         "C2-B-025",
