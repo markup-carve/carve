@@ -143,7 +143,7 @@
     {"name": "style", "match": "name", "on": "any", "treatment": "key", "note": "exact alignment declarations are read (C2-M-040, C2-M-075), and the declarations of a `col` style (C2-M-041)", "clauses": ["C2-M-040", "C2-M-041", "C2-M-055", "C2-M-075"]}
   ],
   "conventions": [
-    {"name": "admonition", "element": "aside", "test": "first class `admonition`, second class a kind of C2-H-154", "node": "admonition; `aria-label` and `aria-labelledby` are not kept", "clauses": ["C2-M-035"]},
+    {"name": "admonition", "element": "aside", "test": "first class `admonition`, second class a kind of C2-H-154", "node": "admonition; an `aria-label` or `aria-labelledby` the renderer derives is not kept (C2-M-101), any other is", "clauses": ["C2-M-035"]},
     {"name": "admonition-title", "element": "p", "test": "class exactly `admonition-title`, first block of a div, an admonition or a footnote section (C2-M-061)", "node": "its title", "clauses": ["C2-M-035", "C2-M-064"]},
     {"name": "critic-comment", "element": "span", "test": "first class `critic-comment`", "node": "critic_comment", "clauses": ["C2-M-035"]},
     {"name": "directive", "element": "div", "test": "first class a directive kind: `bibliography`, `footnotes`, `glossary`, `index`, `references`, `toc`", "node": "directive (C2-H-195 row 8)", "clauses": ["C2-M-035"]},

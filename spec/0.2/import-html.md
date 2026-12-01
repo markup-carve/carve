@@ -988,7 +988,7 @@ A `class` of spaces only leaves no class, and a tree holds no empty `classes`.
 
 | Convention | Element | Test | Node |
 |---|---|---|---|
-| admonition | `aside` | first class `admonition`, second class a kind of C2-H-154 | admonition; `aria-label` and `aria-labelledby` are not kept |
+| admonition | `aside` | first class `admonition`, second class a kind of C2-H-154 | admonition; an `aria-label` or `aria-labelledby` the renderer derives is not kept (C2-M-101), any other is |
 | admonition-title | `p` | class exactly `admonition-title`, first block of a div, an admonition or a footnote section (C2-M-061) | its title |
 | critic-comment | `span` | first class `critic-comment` | critic_comment |
 | directive | `div` | first class a directive kind: `bibliography`, `footnotes`, `glossary`, `index`, `references`, `toc` | directive (C2-H-195 row 8) |
