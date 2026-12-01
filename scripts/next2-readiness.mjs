@@ -357,7 +357,7 @@ function jsRunCase(c) {
       return { output: r.output, diagnostics: r.diagnostics }
     }
     if (kind === 'migrate') { const r = js.migrateTree(c.tree, options); return { tree: r.document, diagnostics: r.diagnostics } }
-    if (kind === 'import') { const r = importer.importDocument(c.input ?? c.html, { from: c.from ?? 'html', ...options }); return { tree: r.document, carve: r.source, diagnostics: r.diagnostics, suppressed: r.suppressedDiagnostics } }
+    if (kind === 'import') { const r = importer.importDocument(c.input ?? c.html, { from: c.importFormat ?? 'html', ...options }); return { tree: r.document, carve: r.source, diagnostics: r.diagnostics, suppressed: r.suppressedDiagnostics } }
     if (kind === 'position') {
       if (typeof js.positionOf !== 'function') return { unsupported: 'positionOf is not offered' }
       const r = js.positionOf(input, c.offset)

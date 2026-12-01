@@ -2,11 +2,20 @@
  "cases": [
   {
    "id": "import-gfm-escaped-pipe-footnote-6031",
-   "from": "gfm",
+   "importFormat": "gfm",
    "input": "| [^a\\|b] |\n|---|\n\n[^a\\|b]: Note.\n",
    "options": {},
    "expected": {
     "carve": "|= [^a\\|b] |\n\n[^a\\|b]: Note.\n"
+   }
+  },
+  {
+   "id": "import-djot-malformed-nested-image-6029",
+   "importFormat": "djot",
+   "input": "![T[^a[b]c]](/i)",
+   "options": {},
+   "expected": {
+    "carve": "!\\[T\\[^a[b\\]c\\]](/i)\n"
    }
   }
  ]

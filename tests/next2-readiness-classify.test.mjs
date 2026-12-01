@@ -45,8 +45,8 @@ test('prose edits keep the fingerprint; input, options and expected change it', 
 })
 
 test('an import format change changes its baseline fingerprint', () => {
-  const c = { area: 'examples', kind: 'import', id: 'foreign', from: 'gfm', input: 'x', expected: { carve: 'x\n' } }
-  assert.notEqual(fp(c), fp({ ...c, from: 'djot' }))
+  const c = { area: 'examples', kind: 'import', id: 'foreign', importFormat: 'gfm', input: 'x', expected: { carve: 'x\n' } }
+  assert.notEqual(fp(c), fp({ ...c, importFormat: 'djot' }))
 })
 
 test('a changed message template of an expected rule changes the fingerprint', () => {

@@ -19,7 +19,6 @@ export const caseKey = c => `${c.area}/${c.kind}/${c.id}`
 // The message templates of every rule the case expects belong to its expectation.
 export function caseFingerprint(c, ruleById = new Map()) {
   const input = Object.fromEntries(Object.entries(c).filter(([k]) => !proseFields.has(k)))
-  if (c.kind === 'import' && typeof c.from === 'string') input.importFormat = c.from
   const codes = [...new Set((c.expected?.diagnostics ?? []).map(d => typeof d === 'string' ? d : d.code))].sort()
   return digest({ input, rules: codes.map(code => [code, ruleById.get(code)?.messages ?? null]) })
 }
