@@ -1,0 +1,192 @@
+#!/usr/bin/env node
+// Frozen sweep corpus (tests/sweep-corpus/): format, import and export cases from the discovery round A bundles,
+// replayed through the readiness adapters (next2-readiness.mjs --corpus=<file>).
+//
+//   cases  [--sample=N] --out=<file> [--parts=N]  write the corpus (or its fixed sample) as readiness cases, split
+//                                                 into <file>-0.json ... with --parts
+//   check  --report=<file>[,<file>...] --engine=e [--sample=N] [--markdown=<file>]
+//                                                 fail on a case that is not allowed to differ; list stale allow entries
+//   candidates --fmt=<dir> --import=<dir> --export=<dir> --out=<file>
+//                                                 every bundle case, expected = the bundle's carve-js output
+//   freeze --candidates=<file> --report=<file> --fmt=<dir> --import=<dir> --export=<dir>
+//                                                 keep cases the three engine mains agree on, or where one engine differs
+//                                                 under a ticket the bundle names; write corpus, allow list and manifest
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { gzipSync, gunzipSync } from 'node:zlib'
+import { createHash } from 'node:crypto'
+import { resolve, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const dir = resolve(root, 'tests/sweep-corpus')
+const corpusFile = resolve(dir, 'corpus.jsonl.gz')
+const allowFile = resolve(dir, 'allow.json')
+export const engines = ['js', 'php', 'rs']
+export const defaultSample = 2000
+// Larger sources are left to the bench and the readiness corpus; they would dominate the per-PR replay.
+const maxInputBytes = 32 * 1024
+
+const jsonl = path => readFileSync(path, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line))
+const byId = rows => new Map(rows.map(row => [row.id, row]))
+
+export function loadCorpus(file = corpusFile) {
+  return gunzipSync(readFileSync(file)).toString('utf8').split('\n').filter(Boolean).map(line => JSON.parse(line))
+}
+
+// A fixed sample: the cases with the lowest id hash. The same ids every run, spread over every surface.
+const rank = id => createHash('sha256').update(id).digest('hex')
+export function sample(cases, n) {
+  if (!Number.isFinite(n) || n >= cases.length) return cases
+  const keep = new Set(cases.map(c => c.id).sort((a, b) => rank(a).localeCompare(rank(b))).slice(0, n))
+  return cases.filter(c => keep.has(c.id))
+}
+
+const surfaceOf = id => id.split('/')[0]
+
+export function check({ report, engine, allow, cases }) {
+  const failing = report.failures?.[engine]
+  if (!failing) throw new Error(`sweep-corpus: the report has no ${engine} results`)
+  const allowed = allow[engine] ?? {}
+  const ids = new Set(cases.map(c => c.id))
+  const unexpected = [], known = [], stale = []
+  for (const [id, row] of Object.entries(failing)) (allowed[id] ? known : unexpected).push({ id, ticket: allowed[id], ...row })
+  for (const [id, ticket] of Object.entries(allowed)) if (ids.has(id) && !failing[id]) stale.push({ id, ticket })
+  return { engine, cases: cases.length, unexpected, known, stale }
+}
+
+const preview = value => value === undefined ? '(none)' : JSON.stringify(value.length > 160 ? `${value.slice(0, 160)}...` : value)
+export function markdown(result, sampled) {
+  const { engine, unexpected, known, stale } = result
+  const lines = [`## Sweep corpus: ${unexpected.length ? `${unexpected.length} new difference${unexpected.length === 1 ? '' : 's'}` : 'no new differences'}`, '']
+  lines.push(`carve-${engine} replayed ${result.cases} ${sampled ? 'sampled ' : ''}frozen sweep cases (\`tests/sweep-corpus\` in carve); ${known.length} known differences on the allow list.`)
+  const bySurface = rows => Object.entries(Object.groupBy(rows, row => surfaceOf(row.id))).map(([s, list]) => `${s} ${list.length}`).join(', ')
+  if (unexpected.length) {
+    lines.push('', `Cases that matched when frozen and differ now (${bySurface(unexpected)}):`, '')
+    for (const row of unexpected.slice(0, 25)) lines.push(`- \`${row.id}\`: ${row.error ? `error ${row.error}` : `got ${preview(row.carve ?? row.output)}`}`)
+    if (unexpected.length > 25) lines.push(`- and ${unexpected.length - 25} more in the job artifact`)
+  }
+  if (stale.length) lines.push('', `Allowed differences that now match; drop them from \`tests/sweep-corpus/allow.json\`: ${stale.map(row => `\`${row.id}\` (${row.ticket})`).join(', ')}.`)
+  return lines.join('\n') + '\n'
+}
+
+// ---- building the corpus from the round A bundles ----
+
+function candidates({ fmt, import: imp, export: exp }) {
+  const out = []
+  const add = c => { if (Buffer.byteLength(c.input) <= maxInputBytes) out.push(c) }
+  const fmtJs = byId(jsonl(resolve(fmt, 'results/js02.jsonl')))
+  for (const row of jsonl(resolve(fmt, 'expected.jsonl'))) {
+    const js = fmtJs.get(row.id)
+    if (typeof row.carve === 'string' && typeof js?.output === 'string') add({ id: `format/${row.id}`, kind: 'format', input: row.carve, expected: { carve: js.output } })
+  }
+  const importJs = new Map([...jsonl(resolve(imp, 'js02.jsonl')), ...jsonl(resolve(imp, 'shared-html-js02.jsonl'))].map(row => [row.id, row]))
+  const importCases = [...jsonl(resolve(imp, 'cases.jsonl')).filter(row => ['generated', 'shared-bench-native'].includes(row.group)), ...jsonl(resolve(imp, 'shared-html.jsonl'))]
+  for (const row of importCases) {
+    const js = importJs.get(row.id)
+    if (typeof js?.output !== 'string') continue
+    add({ id: `import/${row.id}`, kind: 'import', importFormat: row.format, input: row.source, options: row.adapter ? { adapter: row.adapter } : {}, expected: { carve: js.output } })
+  }
+  for (const file of ['expected.jsonl', 'shared-expected.jsonl']) for (const row of jsonl(resolve(exp, file))) {
+    for (const [to, output] of Object.entries(row.expected ?? {})) {
+      if (typeof output === 'string' && typeof row.carve === 'string') add({ id: `export-${to}/${row.id}`, kind: 'export', to, input: row.carve, options: {}, expected: { output } })
+    }
+  }
+  return out
+}
+
+const ticketPattern = /\bcarve(?:-js|-php|-rs)?#\d+\b/g
+const engineOf = name => name.startsWith('js') ? 'js' : name.startsWith('php') ? 'php' : name.startsWith('rs') ? 'rs' : null
+
+// (surface/id, engine) -> ticket named by the bundle's cause indexes for a 0.2 difference of that engine.
+function bundleTickets({ fmt, import: imp, export: exp }) {
+  const tickets = new Map()
+  const note = (id, engine, text) => {
+    // Only a ticket of the engine's own repository or of carve explains that engine's difference.
+    const found = (String(text ?? '').match(ticketPattern) ?? []).find(t => t.startsWith(`carve-${engine}#`) || t.startsWith('carve#'))
+    if (found && engine && !tickets.has(`${id}|${engine}`)) tickets.set(`${id}|${engine}`, found)
+  }
+  for (const row of jsonl(resolve(fmt, 'expected.jsonl'))) {
+    const found = String(row.expected_status ?? '').match(ticketPattern)
+    if (found) for (const engine of ['php', 'rs']) if (found[0].startsWith(`carve-${engine}#`) || found[0].startsWith('carve#')) note(`format/${row.id}`, engine, found[0])
+  }
+  for (const row of jsonl(resolve(imp, 'primary-difference-index.jsonl'))) {
+    const [a, b] = String(row.pair).split('/')
+    if (engineOf(a) === 'js' && !/01$/.test(b)) note(`import/${row.id}`, engineOf(b), row.causes)
+  }
+  for (const row of jsonl(resolve(imp, 'shared-html-cause-index.jsonl'))) {
+    for (const [name, cause] of Object.entries(typeof row.causes === 'object' ? row.causes : {})) note(`import/${row.id}`, engineOf(name), cause)
+  }
+  for (const file of ['differences.jsonl', 'shared-differences.jsonl']) for (const row of jsonl(resolve(exp, file))) {
+    const [a, b] = String(row.pair).split(':')
+    if (engineOf(a) === 'js' && /02/.test(b)) note(`export-${row.to}/${row.id}`, engineOf(b), row.cause)
+  }
+  return tickets
+}
+
+function freeze({ candidates: file, report: reportFile, ...bundles }) {
+  const cases = JSON.parse(readFileSync(file, 'utf8'))
+  const report = JSON.parse(readFileSync(reportFile, 'utf8'))
+  const tickets = bundleTickets(bundles)
+  const actual = (engine, c) => {
+    const row = report.failures[engine][c.id]
+    if (!row) return { value: c.expected.carve ?? c.expected.output }
+    return row.error !== undefined ? { error: row.error } : { value: row.carve ?? row.output }
+  }
+  const corpus = [], allow = { js: {}, php: {}, rs: {} }
+  const excluded = { error: 0, jsDiffers: 0, noTicket: 0, split: 0 }
+  for (const c of cases) {
+    const got = Object.fromEntries(engines.map(engine => [engine, actual(engine, c)]))
+    if (got.js.error !== undefined || typeof got.js.value !== 'string') { excluded.error++; continue }
+    const differs = ['php', 'rs'].filter(engine => got[engine].value !== got.js.value)
+    const expected = c.kind === 'export' ? { output: got.js.value } : { carve: got.js.value }
+    if (differs.length === 0) { corpus.push({ ...c, expected }); continue }
+    if (differs.length === 2) { excluded[got.php.value === got.rs.value && got.php.value !== undefined ? 'jsDiffers' : 'split']++; continue }
+    const ticket = tickets.get(`${c.id}|${differs[0]}`)
+    if (!ticket) { excluded.noTicket++; continue }
+    corpus.push({ ...c, expected })
+    allow[differs[0]][c.id] = ticket
+  }
+  corpus.sort((a, b) => a.id.split('/').slice(1).join('/').localeCompare(b.id.split('/').slice(1).join('/')) || a.id.localeCompare(b.id))
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(corpusFile, gzipSync(corpus.map(c => JSON.stringify(c)).join('\n') + '\n', { level: 9 }))
+  const sorted = Object.fromEntries(Object.entries(allow).map(([engine, rows]) => [engine, Object.fromEntries(Object.entries(rows).sort(([a], [b]) => a.localeCompare(b)))]))
+  writeFileSync(allowFile, JSON.stringify(sorted, null, 2) + '\n')
+  const surfaces = Object.fromEntries(Object.entries(Object.groupBy(corpus, c => surfaceOf(c.id))).map(([s, rows]) => [s, rows.length]))
+  const manifest = { frozen: new Date().toISOString().slice(0, 10), bundles: ['sweep-fmt-2026-12-01', 'sweep-import-2026-12-01', 'sweep-export-2026-12-01'], engineHeads: report.engineHeads, maxInputBytes, candidates: cases.length, cases: corpus.length, surfaces, excluded, allowed: Object.fromEntries(Object.entries(allow).map(([e, rows]) => [e, Object.keys(rows).length])), sample: defaultSample }
+  writeFileSync(resolve(dir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
+  return manifest
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [command] = process.argv.slice(2)
+  const option = name => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3)
+  const n = option('sample') === undefined ? Infinity : Number(option('sample') || defaultSample)
+  const bundles = { fmt: option('fmt'), import: option('import'), export: option('export') }
+  if (command === 'cases') {
+    const picked = sample(loadCorpus(), n).map(c => ({ ...c, area: 'sweep' }))
+    const parts = Number(option('parts') ?? 0)
+    if (parts > 0) {
+      const size = Math.ceil(picked.length / parts)
+      for (let i = 0; i < parts; i++) writeFileSync(resolve(`${option('out')}-${i}.json`), JSON.stringify(picked.slice(i * size, (i + 1) * size)))
+    } else writeFileSync(resolve(option('out')), JSON.stringify(picked))
+    console.log(`sweep-corpus: ${picked.length} cases written to ${option('out')}${parts ? ` in ${parts} parts` : ''}`)
+  } else if (command === 'check') {
+    const engine = option('engine')
+    const cases = sample(loadCorpus(), n)
+    const reports = option('report').split(',').map(file => JSON.parse(readFileSync(resolve(file), 'utf8')))
+    const report = { failures: { [engine]: Object.assign({}, ...reports.map(r => r.failures?.[engine] ?? {})) } }
+    if (reports.some(r => !r.failures?.[engine])) throw new Error(`sweep-corpus: a report has no ${engine} results`)
+    const result = check({ report, engine, allow: JSON.parse(readFileSync(allowFile, 'utf8')), cases })
+    const text = markdown(result, Number.isFinite(n))
+    if (option('markdown')) writeFileSync(resolve(option('markdown')), text)
+    if (option('json')) writeFileSync(resolve(option('json')), JSON.stringify(result, null, 2) + '\n')
+    console.log(text)
+    if (result.unexpected.length) process.exitCode = 1
+  } else if (command === 'candidates') {
+    const out = candidates(bundles)
+    writeFileSync(resolve(option('out')), JSON.stringify(out.map(c => ({ ...c, area: 'sweep' }))))
+    console.log(`sweep-corpus: ${out.length} candidates`)
+  } else if (command === 'freeze') {
+    console.log(JSON.stringify(freeze({ candidates: option('candidates'), report: option('report'), ...bundles }), null, 2))
+  } else throw new Error('usage: sweep-corpus.mjs cases|check|candidates|freeze (see the header)')
+}
