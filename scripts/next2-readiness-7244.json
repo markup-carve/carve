@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "id": "REG-7244",
+      "summary": "opt-in Markdown export carries an admonition for GFM roundtrip",
+      "kind": "export",
+      "to": "markdown",
+      "input": "::: note\nBody.\n:::\n",
+      "options": { "roundtrip": true },
+      "expected": {
+        "output": "<!-- carve: ::: note -->\nBody.\n\n<!-- carve: ::: -->\n",
+        "diagnostics": [],
+        "diagnosticsComplete": true
+      }
+    }
+  ]
+}

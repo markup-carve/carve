@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "engineHeads": {
-    "js": "161471775b15fd3ae7ec47a6db0b88afb3c2d8d2",
+    "js": "59b4fe2f81a7ffef6b563446d5c045bb7c908477",
     "php": "3adda7126aa11ba905ca60e04db781dd360a5edd",
     "rs": "3ec06d3a9d24d97b2d904d29b9a629cf43811ec3"
   },
@@ -4120,7 +4120,8 @@
     "extensions/render/EXT-132": "7a9a60e2c9fd031b",
     "extensions/render/EXT-133": "ce8ac146706cc209",
     "extensions/render/EXT-134": "6877318aff8c3635",
-    "extensions/render/EXT-135": "4c13ccd6a463420b"
+    "extensions/render/EXT-135": "4c13ccd6a463420b",
+    "clauses/export/REG-7244": "0381a82257a33d4d"
   },
   "caseFailures": {
     "js": {
@@ -4129,18 +4130,20 @@
     },
     "php": {
       "clauses/render/CC-2372": "fail",
-      "clauses/render/CC-2438": "fail"
+      "clauses/render/CC-2438": "fail",
+      "clauses/export/REG-7244": "fail"
     },
     "rs": {
       "clauses/render/CC-2438": "fail",
       "clauses/tree/CC-2482": "fail",
-      "clauses/tree/CC-2484": "fail"
+      "clauses/tree/CC-2484": "fail",
+      "clauses/export/REG-7244": "fail"
     }
   },
   "counts": {
     "js": {
       "clauses": {
-        "pass": 2582,
+        "pass": 2583,
         "fail": 2,
         "unsupported": 0,
         "excluded": 0,
@@ -4185,7 +4188,7 @@
     "php": {
       "clauses": {
         "pass": 2582,
-        "fail": 2,
+        "fail": 3,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0
@@ -4222,7 +4225,7 @@
     "rs": {
       "clauses": {
         "pass": 2581,
-        "fail": 3,
+        "fail": 4,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0

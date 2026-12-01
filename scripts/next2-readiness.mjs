@@ -32,6 +32,8 @@ const cases = [
   ...read('trees/nodes.json').trees.map(c => ({ ...c, area: 'trees', kind: 'supplied-tree', expected: { accepted: true } })),
   ...read('trees/refused.json').trees.map(c => ({ ...c, area: 'trees', kind: 'refused-tree', expected: { accepted: false } })),
   ...read('trees/layouts.json').layouts.map(c => ({ ...c, area: 'trees', kind: 'layout-fixture', expected: c.refused ? { accepted: false } : { layout: c.layout, accepted: true } })),
+  ...JSON.parse(readFileSync(resolve(root, 'scripts/next2-readiness-7244.json'), 'utf8')).cases
+    .map(c => ({ ...c, area: 'clauses' })),
 ]
 // Extension cases share the core readiness gate and have their own report section.
 const extensionCases = read('conformance/extensions.json').cases.map(c => ({ ...c, area: 'extensions', kind: c.kind ?? 'render' }))
