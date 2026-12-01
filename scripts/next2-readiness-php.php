@@ -130,13 +130,7 @@ function hostTransforms(array $host): array
         return new DocumentTransform($entry['name'], static function ($view) use ($entry) {
             $steps = explode('/', substr($entry['after'], 1));
             $index = (int)array_pop($steps);
-            $parent = nativeParent($view, $steps);
-            $key = end($steps);
-            if ($key === 'children') {
-                $list = &$parent->children;
-            } else {
-                $list = &$parent->f[$key];
-            }
+            $list = &nativeList($view, $steps);
             if (isset($entry['setLevel'])) {
                 $list[$index]->f['level'] = $entry['setLevel'];
             } elseif (isset($entry['setValue'])) {
@@ -151,9 +145,9 @@ function hostTransforms(array $host): array
                 array_splice($at, $index + 1, 0, [$entry['insert']]);
                 unset($at);
                 $read = TreeReader::read(json_encode($tree, JSON_THROW_ON_ERROR));
-                $readParent = nativeParent($read, $steps);
-                $node = $key === 'children' ? $readParent->children[$index + 1] : $readParent->f[$key][$index + 1];
-                array_splice($list, $index + 1, 0, [$node]);
+                $readList = &nativeList($read, $steps);
+                array_splice($list, $index + 1, 0, [$readList[$index + 1]]);
+                unset($readList);
             }
             unset($list);
 
@@ -163,16 +157,26 @@ function hostTransforms(array $host): array
 }
 
 /**
- * The node that holds the list a pointer's steps end in; the last step names the list.
+ * The list of the native tree that a pointer's steps name: `children` and fields of a node, keys of a field value.
  */
-function nativeParent($root, array $steps)
+function &nativeList($root, array $steps): array
 {
-    $parent = $root;
-    foreach (array_chunk(array_slice($steps, 0, -1), 2) as [$field, $at]) {
-        $parent = $field === 'children' ? $parent->children[(int)$at] : $parent->f[$field][(int)$at];
+    $at = $root;
+    $ref = null;
+    foreach ($steps as $step) {
+        if (is_object($at)) {
+            if ($step === 'children') {
+                $ref = &$at->children;
+            } else {
+                $ref = &$at->f[$step];
+            }
+        } else {
+            $ref = &$ref[ctype_digit($step) ? (int)$step : $step];
+        }
+        $at = $ref;
     }
 
-    return $parent;
+    return $ref;
 }
 
 function findings(array $items): array
