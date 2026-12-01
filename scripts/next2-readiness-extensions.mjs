@@ -1,4 +1,4 @@
-// The "Extensions" section of the readiness report: the standard extension corpus per engine and extension.
+// The "Extensions" section of the readiness report: standard and regression cases per engine and extension.
 // Extension outcomes use the same readiness gate as the core conformance areas.
 export function extensionFailures(results) {
   return Object.entries(results).flatMap(([engine, rows]) => rows
@@ -13,7 +13,7 @@ export function extensionReport(cases, results) {
   const names = [...new Set(cases.map(c => c.extension))].sort()
   const engines = Object.keys(results)
   const lines = ['## Extensions', '',
-    `The standard extension corpus (\`spec/0.2/conformance/extensions.json\`, ${cases.length} cases) counts toward Engine ready. A failed or unsupported case fails readiness.`, '',
+    `The extension readiness cases (standard corpus plus runner regressions, ${cases.length} cases) count toward Engine ready. A failed or unsupported case fails readiness.`, '',
     `| Extension | Cases | ${engines.map(e => `${e} pass | ${e} fail | ${e} unsupported`).join(' | ')} |`,
     `|---|---:|${engines.map(() => '---:|---:|---:').join('|')}|`]
   const tally = (engine, name) => {
