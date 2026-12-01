@@ -197,6 +197,13 @@ jobs:
           }
       - run: npm run spec2:data
       - run: npm test
+      # Every 0.1 test assertion must be ported or documented as removed.
+      - name: No 0.1 test assertion is open
+        run: |
+          for engine in carve-js carve-php carve-rs; do
+            git clone --quiet --depth 1 "https://github.com/markup-carve/$engine.git" "../$engine"
+          done
+          npm run compat:01 -- --release
 
   tag:
     name: Create the tag

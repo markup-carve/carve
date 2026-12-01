@@ -38,6 +38,33 @@ jobs:
 
       - run: npm test
 
+  compat-01:
+    name: every 0.1 test assertion is ported, removed or open
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: carve
+          fetch-depth: 0
+
+      # Ported rows name tests on engine main; the checker reads them from siblings.
+      - name: Check out the engines
+        run: |
+          for engine in carve-js carve-php carve-rs; do
+            git clone --quiet --depth 1 "https://github.com/markup-carve/$engine.git" "$engine"
+          done
+
+      - name: References resolve and the open count does not rise
+        working-directory: carve
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            node scripts/compat-01.mjs --base "origin/${{ github.base_ref }}"
+          else
+            node scripts/compat-01.mjs
+          fi
+
   docs-build:
     name: docs build
     runs-on: ubuntu-latest

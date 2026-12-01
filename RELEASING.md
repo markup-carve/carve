@@ -25,7 +25,9 @@ The engine pin, drift, declaration and fleet steps below, and
 `scripts/pre-tag-check.sh`, belong to the 0.1 oracle. They live on the
 [`0.1` branch](https://github.com/markup-carve/carve/tree/0.1) and apply to
 0.1.x releases cut from it. On this branch the release workflow's pre-tag job
-runs `npm run spec2:data` and `npm test` on the dispatched commit.
+runs `npm run spec2:data`, `npm test` and `npm run compat:01 -- --release` on
+the dispatched commit. The last one fails while any 0.1 test assertion in
+`resources/compat/01-assertions/` is still `open`; see the README there.
 
 ## Per-repo checklist
 
