@@ -103329,6 +103329,40 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2680",
+   "clauses": [
+    "C2-W-125",
+    "C2-M-068"
+   ],
+   "why": "C2-W-125: Nine: where a braced opener reads as the key of a valid attribute block, the first character of its content that makes the block valid gets the backslash: an underline of the text `=.` is written `{_\\=._}`.",
+   "summary": "carve-php#6393: an imported underline of `=.` escapes its equals",
+   "kind": "import",
+   "html": "<p><u>=.</u></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "underline",
+        "children": [
+         {
+          "type": "text",
+          "value": "=."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "{_\\=._}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
