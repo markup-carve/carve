@@ -232,6 +232,7 @@ const namedBundles = {
   'carve.fencedRender.wavedrom': standard.wavedrom, 'carve.fencedRender.abc': standard.abc, 'carve.fencedRender.plantuml': standard.plantuml,
   'carve.fencedRender.puml': standard.plantuml, 'carve.fencedRender.vega-lite': standard.vegaLite, 'carve.fencedRender.chart': standard.chart,
   'carve.externalLinks': standard.externalLinks, 'carve.headingNumbers': standard.headingNumbers,
+  'carve.cite': standard.citations,
   'carve.toc': () => ({ extensions: [standard.tableOfContents()], renderers: { 'carve.toc': standard.tocRenderers['carve.toc'] } }),
   'carve.tocPlacement': () => ({ extensions: [standard.tocPlacement()],
     renderers: { 'carve.tocPlacement': standard.tocRenderers['carve.tocPlacement'] } }),
