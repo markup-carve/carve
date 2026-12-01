@@ -1,0 +1,146 @@
+name: Engine conformance gates
+
+# Called by carve-js, carve-php and carve-rs (`uses: markup-carve/carve/.github/workflows/engine-gates.yml@main`).
+# Pull requests: the conformance ratchet (readiness replay of the PR against the engine's main, per area) and a fixed
+# sample of the frozen sweep corpus. Main pushes and the schedule: store the main replay the ratchet compares with,
+# and replay the sweep corpus (in full on the schedule). See docs/conformance.md, "Engine CI gates".
+
+on:
+  workflow_call:
+    inputs:
+      engine:
+        description: js, php or rs
+        required: true
+        type: string
+
+jobs:
+  gates:
+    name: Conformance ratchet and sweep corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: engine-gates-${{ inputs.engine }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+      cancel-in-progress: true
+    env:
+      ENGINE: ${{ inputs.engine }}
+      ENGINE_DIR: ${{ github.workspace }}/carve/engines/carve-${{ inputs.engine }}
+      CARVE_JS_DIR: ${{ github.workspace }}/carve/engines/carve-js
+      CARVE_PHP_DIR: ${{ github.workspace }}/carve/engines/carve-php
+      CARVE_RS_DIR: ${{ github.workspace }}/carve/engines/carve-rs
+      CARGO_BUILD_JOBS: 4
+      CARGO_TARGET_DIR: ${{ github.workspace }}/.cargo-gates-target
+      CARVE_RS_BIN: ${{ github.workspace }}/.cargo-gates-target/debug/carve
+      CARVE_RS_READINESS_BIN: ${{ github.workspace }}/.cargo-gates-target/debug/carve-next2-readiness
+      GATES: ${{ github.workspace }}/_gates
+      IS_PR: ${{ github.event_name == 'pull_request' }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+    steps:
+      - name: Check the engine input
+        run: |
+          case "$ENGINE" in js|php|rs) ;; *) echo "::error::engine must be js, php or rs, got $ENGINE"; exit 1 ;; esac
+          mkdir -p "$GATES"
+      # The ratchet base: the engine main replay stored by a main push or the schedule, with the carve commit it used.
+      - name: Restore the main replay
+        if: env.IS_PR == 'true'
+        id: base
+        uses: actions/cache/restore@v4
+        with:
+          path: _gates/ratchet-base.json
+          key: conformance-ratchet-v1-${{ inputs.engine }}-${{ github.event.pull_request.base.sha }}-
+          restore-keys: conformance-ratchet-v1-${{ inputs.engine }}-${{ github.event.pull_request.base.sha }}-
+      - name: Choose the carve commit
+        id: carve
+        run: |
+          ref=main
+          if test -f "$GATES/ratchet-base.json"; then ref=$(node -p 'require(process.argv[1]).carveHead' "$GATES/ratchet-base.json"); fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve
+          ref: ${{ steps.carve.outputs.ref }}
+          path: carve
+      - uses: actions/checkout@v6
+        with:
+          path: carve/engines/carve-${{ inputs.engine }}
+          submodules: ${{ inputs.engine == 'js' && 'recursive' || 'false' }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: shivammathur/setup-php@v2
+        if: inputs.engine == 'php'
+        with:
+          php-version: '8.4'
+          ini-values: memory_limit=2G
+      - uses: actions/cache@v4
+        if: inputs.engine == 'js'
+        with:
+          path: ~/.npm
+          key: engine-gates-npm-${{ hashFiles('carve/engines/carve-js/package-lock.json') }}
+          restore-keys: engine-gates-npm-
+      - uses: actions/cache@v4
+        if: inputs.engine == 'rs'
+        with:
+          path: .cargo-gates-target
+          key: engine-gates-cargo-${{ hashFiles('carve/scripts/next2-readiness-rs/Cargo.lock', 'carve/engines/carve-rs/Cargo.lock') }}-${{ github.sha }}
+          restore-keys: engine-gates-cargo-${{ hashFiles('carve/scripts/next2-readiness-rs/Cargo.lock', 'carve/engines/carve-rs/Cargo.lock') }}-
+      - name: Build the engine
+        run: carve/scripts/engine-gates.sh build
+      - name: Replay the readiness corpus
+        run: carve/scripts/engine-gates.sh replay "$GATES/head"
+      - name: Replay the engine main when no stored replay matches
+        if: env.IS_PR == 'true' && steps.base.outputs.cache-matched-key == ''
+        run: |
+          git -C "$ENGINE_DIR" checkout --detach "$BASE_SHA"
+          git -C "$ENGINE_DIR" submodule update --init --recursive
+          carve/scripts/engine-gates.sh build
+          carve/scripts/engine-gates.sh replay "$GATES/ratchet-base"
+          git -C "$ENGINE_DIR" checkout --detach "$GITHUB_SHA"
+          git -C "$ENGINE_DIR" submodule update --init --recursive
+          carve/scripts/engine-gates.sh build
+      - name: Conformance ratchet
+        if: env.IS_PR == 'true'
+        id: ratchet
+        continue-on-error: true
+        run: node carve/scripts/conformance-ratchet.mjs --base="$GATES/ratchet-base.json" --head="$GATES/head.json" --engine="$ENGINE" --markdown="$GATES/ratchet.md"
+      - name: Sweep corpus
+        id: sweep
+        continue-on-error: true
+        env:
+          SAMPLE: ${{ github.event_name == 'schedule' && 'all' || 'sample' }}
+        run: carve/scripts/engine-gates.sh sweep "$SAMPLE"
+      - name: Store the main replay for pull requests
+        if: env.IS_PR != 'true'
+        run: node -e 'const fs = require("fs"); const [file, carve] = process.argv.slice(1); fs.writeFileSync(`${process.env.GATES}/ratchet-base.json`, JSON.stringify({ ...JSON.parse(fs.readFileSync(file, "utf8")), carveHead: carve }))' "$GATES/head.json" "$(git -C carve rev-parse HEAD)"
+      - name: Save the main replay
+        if: env.IS_PR != 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        with:
+          path: _gates/ratchet-base.json
+          key: conformance-ratchet-v1-${{ inputs.engine }}-${{ github.sha }}-${{ github.run_id }}
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          { echo '<!-- conformance-gates -->'; cat "$GATES/ratchet.md" "$GATES/sweep.md" 2>/dev/null; } > "$GATES/comment.md"
+          cat "$GATES/comment.md" >> "$GITHUB_STEP_SUMMARY"
+          if test "$IS_PR" = true; then
+            # Fork PRs get a read-only token; the job summary still has the report.
+            id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate --jq '.[] | select(.body | startswith("<!-- conformance-gates -->")) | .id' | head -n 1) || true
+            if test -n "$id"; then gh api "repos/$REPO/issues/comments/$id" -X PATCH -F body=@"$GATES/comment.md" > /dev/null || true
+            else gh api "repos/$REPO/issues/$PR/comments" -F body=@"$GATES/comment.md" > /dev/null || true; fi
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engine-gates-${{ inputs.engine }}
+          path: _gates/
+          if-no-files-found: warn
+      - name: Gate verdict
+        if: steps.ratchet.outcome == 'failure' || steps.sweep.outcome == 'failure'
+        run: |
+          echo "::error::ratchet ${{ steps.ratchet.outcome }}, sweep corpus ${{ steps.sweep.outcome }}; see the job summary"
+          exit 1

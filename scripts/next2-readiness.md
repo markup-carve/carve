@@ -58,3 +58,14 @@ This fetches and builds the engine next2 heads, replays them and writes the base
 The JSON report holds `kindCounts`: pass, fail and unsupported per engine and `area/kind`. `conformance-numbers.yml` replays the engine main heads each day (and on pushes to main that change the runner or the corpus), turns that report into per-area pass rates with `conformance-publish.mjs`, and pushes `conformance.json` and the badge JSON to the `conformance-data` branch. The docs deploy copies them into `docs/public/` and the table of `docs/conformance.md`. A runner kind `conformance-publish.mjs` does not map to an area stops the publish, so a new kind is placed on purpose.
 
 `node scripts/conformance-areas.mjs` prints the table from the latest published `conformance.json`; `--file=<path>` reads a local copy.
+
+## Engine CI options
+
+`.github/workflows/engine-gates.yml` (see `docs/conformance.md`, "Engine CI gates") runs this script for one engine:
+
+- `--engines=php` replays only the named engines. The JavaScript modules load only when `js` is named. `--write-baseline` needs all three.
+- `--skip-upgrade` leaves out the upgrade replay.
+- `--no-baseline` skips the comparison with `next2-readiness-baseline.json`; `conformance-ratchet.mjs` compares two replays instead.
+- `--corpus=<file>` replays a case list, such as the sample `scripts/sweep-corpus.mjs cases` writes, and writes only the non-passing cases with their output.
+
+Case fingerprints are taken before the replay, so they do not depend on which engines ran.

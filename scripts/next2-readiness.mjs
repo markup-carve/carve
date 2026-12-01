@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Replay the 0.2 corpus against the live engine main checkouts, including unsupported operations.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, mkdtempSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { tmpdir, availableParallelism } from 'node:os'
 import { resolve, dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { spawnSync } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { isDeepStrictEqual } from 'node:util'
 import { caseKey, caseFingerprint, classify, settle, classifyUpgrade, groupDigests, listedGaps, isListed, upgradeClass, upgradeOrigins, upgradeClasses, upgradeClassCounts, upgradeBarFail } from './next2-readiness-classify.mjs'
 import { catalogRole, forbiddenCatalogReports } from './next2-readiness-catalog.mjs'
@@ -19,6 +19,12 @@ const jsonPath = resolve(root, process.argv.find(a => a.startsWith('--json='))?.
 const mdPath = resolve(root, process.argv.find(a => a.startsWith('--markdown='))?.slice(11) ?? '_readiness.md')
 const baselinePath = resolve(root, 'scripts/next2-readiness-baseline.json')
 const baselineOut = process.argv.find(a => a.startsWith('--baseline-out='))?.slice(15)
+// --engines=php replays one engine (the per-PR ratchet in engine CI); the upgrade replay needs js.
+const engineList = (process.argv.find(a => a.startsWith('--engines='))?.slice(10) ?? 'js,php,rs').split(',').filter(Boolean)
+if (!engineList.length || engineList.some(e => !['js', 'php', 'rs'].includes(e))) throw new Error(`--engines takes a list of js, php and rs, got ${engineList.join(',')}`)
+const useJs = engineList.includes('js')
+// --corpus=<file> replays a case list (the frozen sweep corpus, scripts/sweep-corpus.mjs) instead of the readiness corpus.
+const corpusPath = process.argv.find(a => a.startsWith('--corpus='))?.slice(9)
 const read = path => JSON.parse(readFileSync(resolve(spec, path), 'utf8'))
 const clauses = read('conformance/clause-cases.json').cases
 const examples = read('conformance/examples.json').examples
@@ -52,7 +58,7 @@ const extensionCases = [
 const extensionsOnly = args.has('--extensions-only')
 const isExtension = c => c.area === 'extensions'
 const core = extensionsOnly ? [] : Number.isFinite(limit) ? cases.slice(0, limit) : cases
-const work = [...core, ...extensionCases]
+const work = corpusPath ? JSON.parse(readFileSync(resolve(corpusPath), 'utf8')) : [...core, ...extensionCases]
 const expectedFields = new Set(['html', 'output', 'htmlIncludes', 'children', 'refusal', 'layout', 'layoutAbsent', 'carve', 'diagnostics', 'notReported', 'accepted', 'tree', 'diagnosticsComplete', 'diagnosticsOrdered', 'status', 'stdout', 'stderrCategory', 'stdoutJson', 'stdoutDiagnostics', 'stderrDiagnostics', 'filesAfter', 'suppressed', 'line', 'column', 'applies', 'patch', 'fingerprint'])
 const normalize = value => {
   if (Array.isArray(value)) return value.map(normalize)
@@ -211,22 +217,23 @@ const revision = dir => {
   if (result.status !== 0) throw new Error(`Cannot read engine revision in ${dir}: ${result.stderr}`)
   return result.stdout.trim()
 }
-const engineHeads = { js: revision(jsDir), php: revision(phpDir), rs: revision(rsDir) }
-if (args.has('--prepared')) {
+const engineDirs = { js: jsDir, php: phpDir, rs: rsDir }
+const engineHeads = Object.fromEntries(engineList.map(engine => [engine, revision(engineDirs[engine])]))
+if (args.has('--prepared') && !corpusPath) {
   const baselineHeads = JSON.parse(readFileSync(baselinePath, 'utf8')).engineHeads
   verifyPreparedHeads({ js: jsDir, php: phpDir, rs: rsDir }, engineHeads, baselineHeads)
 }
 // carve-js next2 moved the 0.2 engine from v2/ to the package root (carve-js#5064).
 const jsV2 = existsSync(resolve(jsDir, 'v2/src/index.ts'))
-const js = await import(pathToFileURL(resolve(jsDir, jsV2 ? 'v2/src/index.ts' : 'src/index.ts')))
-const jsLimitHookPath = resolve(jsDir, 'src/harness-limits.ts')
-const jsLimitHook = existsSync(jsLimitHookPath) ? await import(pathToFileURL(jsLimitHookPath)) : null
-const standard = await import(pathToFileURL(resolve(jsDir, 'public/extensions.ts')))
-const importer = await import(pathToFileURL(resolve(jsDir, 'import/src/index.ts')))
+const load = path => useJs && existsSync(path) ? import(pathToFileURL(path)) : null
+const js = useJs ? await import(pathToFileURL(resolve(jsDir, jsV2 ? 'v2/src/index.ts' : 'src/index.ts'))) : {}
+const jsLimitHook = await load(resolve(jsDir, 'src/harness-limits.ts'))
+const standard = useJs ? await import(pathToFileURL(resolve(jsDir, 'public/extensions.ts'))) : {}
+const importer = await load(resolve(jsDir, 'import/src/index.ts'))
 // diffTree, applyPatch and the fingerprints (C2-T-043 to C2-T-046) are not exported from src/index.ts.
-const treePatch = existsSync(resolve(jsDir, 'src/tree-patch.ts')) ? await import(pathToFileURL(resolve(jsDir, 'src/tree-patch.ts'))) : null
+const treePatch = await load(resolve(jsDir, 'src/tree-patch.ts'))
 // The Markdown, plain-text and ANSI exports (C2-T-003, C2-H-209).
-const exporter = existsSync(resolve(jsDir, 'src/export/index.ts')) ? await import(pathToFileURL(resolve(jsDir, 'src/export/index.ts'))) : null
+const exporter = await load(resolve(jsDir, 'src/export/index.ts'))
 const bundles = [standard.mermaid, standard.imgFence, standard.mathBlock, standard.codeGroup, standard.details,
   standard.spoiler].filter(Boolean).map(create => create())
 const standardDefinitions = new Map([
@@ -269,7 +276,7 @@ function namedBundleOptions(options) {
 // Every other catalog name goes through the table of carve-js `--extensions` (C2-T-010), which registers
 // each definition once, so `carve.glossary` with `carve.term` claims `term` once (C2-X-072).
 const cliCatalogPath = resolve(jsDir, 'cli/standard-extensions.ts')
-const cliCatalog = existsSync(cliCatalogPath) ? await import(pathToFileURL(cliCatalogPath)) : null
+const cliCatalog = await load(cliCatalogPath)
 const catalogNamed = name => typeof name === 'string' && !namedBundles[name] && !standardDefinitions.has(name) &&
   cliCatalog !== null && (() => { try { cliCatalog.extensionNames([name]); return true } catch { return false } })()
 function catalogOptions(options) {
@@ -412,7 +419,7 @@ function jsRunCase(c) {
     return { unsupported: `unknown kind ${kind}` }
   } catch (e) { return { accepted: false, error: e.name, message: e.message, path: e.path, diagnostics: e.diagnostics } }
 }
-function cliRun(c, engine) {
+async function cliRun(c, engine) {
   const dir = mkdtempSync(join(tmpdir(), `carve-next2-${engine}-`))
   for (const [name, content] of Object.entries(c.files ?? {})) {
     const path = resolve(dir, name)
@@ -427,10 +434,10 @@ function cliRun(c, engine) {
   }
   const [file, ...prefix] = commands[engine]
   if (!existsSync(file) && file !== 'php') return { unsupported: `${engine} 0.2 CLI is not built` }
-  const invoke = input => spawnSync(file, [...prefix, ...(c.args ?? [])], { cwd: dir, input, encoding: 'utf8', timeout: 15_000, maxBuffer: 20_000_000 })
-  let run = invoke(c.stdin ?? '')
+  const invoke = input => spawnAsync(file, [...prefix, ...(c.args ?? [])], { cwd: dir, input, timeout: 15_000 })
+  let run = await invoke(c.stdin ?? '')
   // A refusing command can exit before Node finishes writing input it will never read.
-  if (run.error?.code === 'EPIPE') run = invoke('')
+  if (run.error?.code === 'EPIPE') run = await invoke('')
   if (run.error) return { error: String(run.error) }
   const diagnostics = stream => stream.split('\n').flatMap(line => {
     const match = /^(.+):(\d+):(\d+): (error|warning|hint) ([\w/-]+) /.exec(line)
@@ -451,6 +458,21 @@ function cliRun(c, engine) {
   try { stdoutJson = JSON.parse(run.stdout) } catch { /* a non-JSON command */ }
   return { status: run.status, stdout: run.stdout, stdoutJson, stderrCategory: run.stderr.match(/^carve\[([^\]]+)\]:/)?.[1] ?? null, stdoutDiagnostics: diagnostics(run.stdout), stderrDiagnostics: diagnostics(run.stderr), filesAfter }
 }
+// CLI cases are independent processes, so they run in parallel.
+function spawnAsync(file, argv, { cwd, input, timeout }) {
+  return new Promise(done => {
+    const child = spawn(file, argv, { cwd })
+    const out = [], err = []
+    let error
+    const timer = setTimeout(() => { error ??= Object.assign(new Error(`${file} timed out`), { code: 'ETIMEDOUT' }); child.kill('SIGKILL') }, timeout)
+    child.stdout.on('data', chunk => out.push(chunk))
+    child.stderr.on('data', chunk => err.push(chunk))
+    child.stdin.on('error', e => { error ??= e })
+    child.on('error', e => { error ??= e })
+    child.on('close', status => { clearTimeout(timer); done({ status, stdout: Buffer.concat(out).toString('utf8'), stderr: Buffer.concat(err).toString('utf8'), error }) })
+    child.stdin.end(input)
+  })
+}
 function batch(command, cmdArgs, env) {
   const run = spawnSync(command, cmdArgs, { input: JSON.stringify(work), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: 18 * 60_000, env: { ...process.env, ...env } })
   if (run.error || run.status !== 0) throw new Error(`${command} failed: ${run.error ?? run.stderr.slice(0, 3000)}`)
@@ -458,20 +480,26 @@ function batch(command, cmdArgs, env) {
   if (!Array.isArray(output) || output.length !== work.length) throw new Error(`${command}: expected ${work.length} records, got ${output.length}`)
   return output
 }
+// Fingerprint before the replay: the JS run decorates supplied trees, and a fingerprint must not depend on which engines ran.
+const currentCases = Object.fromEntries(work.map(c => [caseKey(c), caseFingerprint(c, ruleById)]))
 const started = Date.now()
 const outputs = {}
-outputs.js = work.map(jsRun)
-outputs.php = batch('php', [resolve(root, 'scripts/next2-readiness-php.php')], { CARVE_PHP_DIR: phpDir })
-outputs.rs = batch(resolve(process.env.CARVE_RS_READINESS_BIN ?? resolve(root, 'target/debug/carve-next2-readiness')), [], {})
+if (useJs) outputs.js = work.map(jsRun)
+if (engineList.includes('php')) outputs.php = batch('php', [resolve(root, 'scripts/next2-readiness-php.php')], { CARVE_PHP_DIR: phpDir })
+if (engineList.includes('rs')) outputs.rs = batch(resolve(process.env.CARVE_RS_READINESS_BIN ?? resolve(root, 'target/debug/carve-next2-readiness')), [], {})
 // Older Rust hosts refuse the unrecognized hook at /host. Keep that as unsupported,
 // while a host that accepts limits keeps its actual result for comparison.
-work.forEach((c, i) => {
+if (outputs.rs) work.forEach((c, i) => {
   const actual = outputs.rs[i]
   if (c.host?.limits && actual?.error === 'CarveOptionError' && actual.path === '/host' && actual.message === 'option host: unknown field limits') {
     outputs.rs[i] = { unsupported: 'host limits are not offered' }
   }
 })
-for (const [engine, output] of Object.entries(outputs)) work.forEach((c, i) => { if (c.kind === 'cli') output[i] = cliRun(c, engine) })
+const cliJobs = Object.entries(outputs).flatMap(([engine, output]) => work.flatMap((c, i) => c.kind === 'cli' ? [{ engine, output, c, i }] : []))
+let nextCli = 0
+await Promise.all(Array.from({ length: availableParallelism() }, async () => {
+  while (nextCli < cliJobs.length) { const { engine, output, c, i } = cliJobs[nextCli++]; output[i] = await cliRun(c, engine) }
+}))
 const forbiddenReports = forbiddenCatalogReports(work, outputs, rules)
 const results = {}
 const extensionResults = {}
@@ -481,6 +509,14 @@ for (const [engine, output] of Object.entries(outputs)) {
   // A failing extension case keeps the engine's HTML, so a ticket can quote it.
   extensionResults[engine] = rows.flatMap((row, i) => row.area !== 'extensions' ? []
     : [row.status === 'fail' ? { ...row, html: output[i]?.html, error: output[i]?.error, message: output[i]?.message } : row])
+}
+if (corpusPath) {
+  // Raw per-case outcomes; scripts/sweep-corpus.mjs applies the allow list.
+  const failures = Object.fromEntries(Object.entries(outputs).map(([engine, output]) => [engine, Object.fromEntries(results[engine]
+    .flatMap((row, i) => row.status === 'pass' ? [] : [[row.id, { status: row.status, fields: row.fields, carve: output[i]?.carve, output: output[i]?.output, error: output[i]?.error ?? output[i]?.unsupported }]]))]))
+  writeFileSync(jsonPath, JSON.stringify({ schema: 1, corpus: corpusPath, cases: work.length, engineHeads, durationSeconds: Math.round((Date.now() - started) / 1000), failures }) + '\n')
+  console.log(`Corpus replay: ${work.length} cases, ${Object.entries(failures).map(([engine, rows]) => `${engine} ${Object.keys(rows).length} not passing`).join(', ')}.`)
+  process.exit()
 }
 const extensionLines = extensionReport(extensionCases, extensionResults)
 const failedExtensions = extensionFailures(extensionResults)
@@ -587,17 +623,20 @@ async function replay() {
   out.originTotals = Object.fromEntries(upgradeOrigins.map(origin => [origin, selected.filter(([id]) => id.startsWith(`${origin}/`)).length]))
   return out
 }
-const upgrade = await replay()
+// The upgrade replay runs the carve-js upgrade tool; --skip-upgrade leaves it to the full readiness job.
+const upgrade = useJs && !args.has('--skip-upgrade') ? await replay() : null
 function tally(rows) { return { pass: rows.filter(x => x.status === 'pass').length, fail: rows.filter(x => x.status === 'fail').length, unsupported: rows.filter(x => x.status === 'unsupported').length, excluded: rows.filter(x => x.status === 'excluded').length, engineLocal: rows.filter(x => x.status === 'engine-local').length } }
 const counts = {}
-for (const engine of ['js', 'php', 'rs']) {
+for (const engine of engineList) {
   counts[engine] = {}
   for (const area of ['clauses', 'examples', 'trees']) counts[engine][area] = tally(results[engine].filter(r => r.area === area))
   counts[engine].extensions = tally(extensionResults[engine])
   counts[engine].catalog = tally(catalog[engine])
 }
-const upgradeFail = upgradeBarFail(upgrade.originClasses)
-counts.js.upgrade = { pass: upgrade.originTotals.example - upgradeFail, fail: upgradeFail, unsupported: 0, excluded: 0, engineLocal: 0 }
+if (upgrade) {
+  const upgradeFail = upgradeBarFail(upgrade.originClasses)
+  counts.js.upgrade = { pass: upgrade.originTotals.example - upgradeFail, fail: upgradeFail, unsupported: 0, excluded: 0, engineLocal: 0 }
+}
 const caseFailures = Object.fromEntries(Object.entries(results).map(([engine, rows]) => [engine, Object.fromEntries([...rows, ...extensionResults[engine]].filter(row => row.status !== 'pass' && row.status !== 'engine-local').map(row => [`${row.area}/${row.kind}/${row.id}`, row.status]))]))
 const catalogRules = Object.fromEntries(Object.entries(catalog).map(([engine, rows]) => [engine, Object.fromEntries(rows.map(row => [row.id, { status: row.status, idPercent: row.idPercent, rangePercent: row.rangePercent, messagePercent: row.messagePercent }]))]))
 // Per area/kind tallies feed the published per-area numbers (scripts/conformance-publish.mjs).
@@ -619,27 +658,27 @@ for (const [engine, rows] of Object.entries(results)) {
   for (const row of rows.filter(r => r.status === 'unsupported')) kinds.set(row.kind, (kinds.get(row.kind) ?? 0) + 1)
   for (const [kind, count] of [...kinds].sort(([a], [b]) => a.localeCompare(b))) lines.push(`| ${engine} | ${kind} | ${count} |`)
 }
-lines.push('', `Upgrade replay: ${upgrade.total} sources, ${upgrade.mismatches} mismatches, ${upgrade.noMappedRow} with no mapped row (${upgrade.noMappedShare}%), ${upgrade.blocked} blocked.`)
-lines.push('', 'Blocked upgrade sources by origin and class. Only real example sources in (b) tool defect or (d) unmapped count against Engine ready; generated-pack sources remain in the regression gate.', '', '| Origin | Sources | (a) Report row | (b) Tool defect | (c) Malformed 0.1 | (d) Unmapped | Counts against Engine ready |', '|---|---:|---:|---:|---:|---:|---|')
-for (const origin of upgradeOrigins) lines.push(`| ${origin} | ${upgrade.originTotals[origin]} | ${upgradeClasses.map(cls => upgrade.originClasses[origin][cls]).join(' | ')} | ${origin === 'example' ? '(b), (d)' : 'none'} |`)
+if (upgrade) lines.push('', `Upgrade replay: ${upgrade.total} sources, ${upgrade.mismatches} mismatches, ${upgrade.noMappedRow} with no mapped row (${upgrade.noMappedShare}%), ${upgrade.blocked} blocked.`)
+if (upgrade) lines.push('', 'Blocked upgrade sources by origin and class. Only real example sources in (b) tool defect or (d) unmapped count against Engine ready; generated-pack sources remain in the regression gate.', '', '| Origin | Sources | (a) Report row | (b) Tool defect | (c) Malformed 0.1 | (d) Unmapped | Counts against Engine ready |', '|---|---:|---:|---:|---:|---:|---|')
+if (upgrade) for (const origin of upgradeOrigins) lines.push(`| ${origin} | ${upgrade.originTotals[origin]} | ${upgradeClasses.map(cls => upgrade.originClasses[origin][cls]).join(' | ')} | ${origin === 'example' ? '(b), (d)' : 'none'} |`)
 lines.push('', `Runner wall time: ${report.durationSeconds} seconds.`)
 lines.push('', '| Engine | Lint ID | Range | Message |', '|---|---:|---:|---:|')
 for (const [engine, item] of Object.entries(lintAgreement)) lines.push(`| ${engine} | ${item.idPercent}% | ${item.rangePercent}% | ${item.messagePercent}% |`)
 
 // Gate: compare every conformance case against the baseline. Rule percentages and lint agreement are reported only.
 const sampled = Number.isFinite(limit)
-const stored = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')) : null
+// --no-baseline: the engine CI ratchet compares two replays of its own (conformance-ratchet.mjs), not this file.
+const stored = existsSync(baselinePath) && !args.has('--no-baseline') ? JSON.parse(readFileSync(baselinePath, 'utf8')) : null
 if (stored && !stored.cases && !args.has('--write-baseline')) throw new Error('The readiness baseline has no per-case fingerprints (schema 1); regenerate it with --write-baseline')
 const baseline = stored?.cases ? stored : null
-const currentCases = Object.fromEntries(work.map(c => [caseKey(c), caseFingerprint(c, ruleById)]))
 const caseByKey = new Map(work.map(c => [caseKey(c), c]))
 const statusIds = listedGaps(readFileSync(resolve(spec, 'STATUS.md'), 'utf8'))
 const verdicts = {}
-if (baseline) for (const engine of ['js', 'php', 'rs']) {
+if (baseline) for (const engine of engineList) {
   verdicts[engine] = classify({ baselineCases: baseline.cases, baselineFailures: baseline.caseFailures[engine], currentCases, currentFailures: caseFailures[engine], listed: key => isListed(statusIds, caseByKey.get(key)) })
   if (sampled) verdicts[engine].regressions = []
 }
-const upgradeVerdict = baseline && !sampled
+const upgradeVerdict = upgrade && baseline && !sampled
   ? classifyUpgrade({ baselineDigests: baseline.upgrade.sourceDigests, currentDigests: upgrade.sourceDigests, baselineIds: baseline.upgrade.blockedIds, currentIds: upgrade.blockedIds, baselineClasses: baseline.upgrade.blockedClasses, currentClasses: upgrade.blockedClasses })
   : { regressions: [], gaps: [] }
 const headMismatch = args.has('--baseline-heads') && baseline ? Object.keys(engineHeads).filter(engine => engineHeads[engine] !== baseline.engineHeads[engine]) : []
@@ -670,12 +709,13 @@ report.extensions = extensionResults
 writeFileSync(jsonPath, JSON.stringify(report, null, 2) + '\n')
 writeFileSync(mdPath, lines.join('\n') + '\n')
 console.log(lines.join('\n'))
-const nextBaseline = () => JSON.stringify({ schema: 2, engineHeads, cases: currentCases, caseFailures, counts, lintAgreement, catalogRules, upgrade: { total: upgrade.total, blocked: upgrade.blocked, mismatches: upgrade.mismatches, noMappedRow: upgrade.noMappedRow, blockedIds: upgrade.blockedIds, classes: upgrade.classes, blockedClasses: upgrade.blockedClasses, noMappedIds: upgrade.noMappedIds, sourceDigests: upgrade.sourceDigests } }, null, 2) + '\n'
+const nextBaseline = () => JSON.stringify({ schema: 2, engineHeads, cases: currentCases, caseFailures, counts, lintAgreement, catalogRules, upgrade: upgrade && { total: upgrade.total, blocked: upgrade.blocked, mismatches: upgrade.mismatches, noMappedRow: upgrade.noMappedRow, blockedIds: upgrade.blockedIds, classes: upgrade.classes, blockedClasses: upgrade.blockedClasses, noMappedIds: upgrade.noMappedIds, sourceDigests: upgrade.sourceDigests } }, null, 2) + '\n'
 if (sampled) console.log('Sampled run; baseline comparison skipped.')
 else if (baselineOut) writeFileSync(resolve(root, baselineOut), nextBaseline())
 if (regressions.length) console.error(`Readiness regressions:\n${regressions.join('\n')}`)
 if (regressions.length && args.has('--report-only') && process.env.GITHUB_ACTIONS) for (const line of regressions) console.log(`::warning title=Readiness regression::${line}`)
 if (forbiddenReports.length) process.exitCode = 1
+if (args.has('--write-baseline') && engineList.length < 3) throw new Error('--write-baseline needs all three engines; drop --engines')
 if (args.has('--write-baseline') && !sampled) {
   if (regressions.length && !args.has('--force')) throw new Error('Cannot write the readiness baseline over regressions; fix them, or pass --force and give the reason in the commit')
   writeFileSync(baselinePath, nextBaseline())
