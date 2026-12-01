@@ -126,7 +126,8 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
         run: |
-          { echo '<!-- conformance-gates -->'; cat "$GATES/ratchet.md" "$GATES/sweep.md" 2>/dev/null; } > "$GATES/comment.md"
+          # Main pushes and the schedule run no ratchet, so ratchet.md is missing there.
+          { echo '<!-- conformance-gates -->'; for f in ratchet.md sweep.md; do if test -f "$GATES/$f"; then cat "$GATES/$f"; fi; done; } > "$GATES/comment.md"
           cat "$GATES/comment.md" >> "$GITHUB_STEP_SUMMARY"
           if test "$IS_PR" = true; then
             # Fork PRs get a read-only token; the job summary still has the report.
