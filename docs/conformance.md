@@ -1,14 +1,43 @@
 ---
-description: How the 0.2 conformance corpus checks implementations.
+description: Daily 0.2 conformance numbers per engine and area, and how the corpus checks implementations.
 ---
 
 # Conformance
 
-This page has no table of released engines and match rates. The table that
-stood here for 0.1 measured 0.1 engines against the 0.1 conformance pack, a
-different corpus with different rules, and does not describe 0.2. What 0.2 has
-instead is one shared corpus that every engine runs, and a readiness gate in this
-repository that replays it through the JavaScript, PHP and Rust engines.
+Every engine runs one shared 0.2 corpus. A workflow in this repository replays
+it each day against the current `main` of carve-js, carve-php and carve-rs, and
+publishes the pass rate per engine and area below.
+
+## Current numbers
+
+<!-- conformance-table:start -->
+<!-- conformance-table:end -->
+
+A cell shows the pass rate to two decimals and the passing cases over all cases
+of that area. A case the engine does not offer at all counts as not passing.
+Rules the catalog marks obsolete, void or engine-local are left out.
+
+| Area | Cases |
+|---|---|
+| render | Clause cases that render HTML |
+| import | Clause cases for the HTML importer |
+| export | Clause cases for the Markdown, plain-text and ANSI exports |
+| format | Clause cases for `carve fmt` |
+| write | Clause cases for the writer |
+| parse | Clause cases for the tree, source layout and position calls |
+| cli | Clause cases that run the `carve` program |
+| lint | Clause cases for lint diagnostics |
+| tree | Tree fixtures, refused trees, layout fixtures, and the tree, diff, patch, fingerprint and migrate clause cases |
+| examples | Every example of the specification documents |
+| extensions | The standard extension corpus |
+| catalog | Lint catalog rules: a rule passes when every case that expects it gets it |
+| upgrade | Real 0.1 example sources the carve-js upgrade tool upgrades cleanly; only carve-js has the tool |
+
+The same numbers are in `conformance.json` at the site root, and each
+engine and area has a [shields](https://shields.io/badges/endpoint-badge)
+endpoint badge at `badges/conformance-<engine>-<area>.json`,
+for example `badges/conformance-carve-rs-render.json`. The 0.1 numbers stay on
+the 0.1 docs; they measured a different corpus with different rules.
 
 ## The corpus
 
