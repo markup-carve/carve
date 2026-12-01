@@ -970,3 +970,12 @@ CC-2619 to CC-2637 hold the 19 migrated 0.1 trees on which the canonical writers
 
 - `carve-php`: CC-2625 writes the strong around a star before a combining mark braced, `{*a*́ b*}`; CC-2637 escapes the 200 inner openers and closers of the bracket run nested past the cap, where only the innermost closer takes a backslash.
 - `carve-rs`: CC-2629 leaves the star after the soft break bare, `/*/`, where the reported star kind escapes it, `/\*/`.
+
+## Math import: the math role and line edges of a math value (#7183, #7186)
+
+C2-M-023 gives `role: "math"` only to a paragraph whose one display `math` node holds no line feed (C2-A-184, C2-B-198), so a multi-line formula imports as an ordinary paragraph instead of a role the writer cannot spell. Clause cases CC-2638 to CC-2641; `carve-js` main passes them since 1797736.
+
+C2-M-117 removes spaces and tabs beside each line feed of a math value and reports `import-whitespace-normalized`: a parse keeps none at the edges of a paragraph line (C2-W-016, C2-W-151), and 0.1.17 dropped them too. An indented LaTeX environment imports instead of being refused with `field-unspellable`. A space a backslash escapes before a line feed stays, as a parse keeps it (C2-I-002). Clause cases CC-2642 to CC-2649.
+
+- `carve-js`: C2-M-117 (CC-2642 to CC-2645, CC-2647, CC-2649), then `carve-php` and `carve-rs`.
+- `carve-rs`: the C2-M-023 condition, in its port of 1797736.

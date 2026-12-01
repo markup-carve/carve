@@ -1222,7 +1222,7 @@
       "channel": "render-loss",
       "status": "new",
       "reports": "whitespace removed or a line break turned into a space; no visible text changes",
-      "clauses": ["C2-M-017", "C2-M-018", "C2-M-019", "C2-M-020", "C2-M-038"]
+      "clauses": ["C2-M-017", "C2-M-018", "C2-M-019", "C2-M-020", "C2-M-038", "C2-M-117"]
     },
     {
       "id": "include-attributes-unused",
