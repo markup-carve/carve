@@ -104206,6 +104206,23 @@
     "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-label%3D%221%26gt%3B2%22%3E%3Crect%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
    },
    "from": []
+  },
+  {
+   "id": "CC-2709",
+   "clauses": [
+    "C2-W-067",
+    "C2-L-020",
+    "C2-L-042"
+   ],
+   "why": "C2-L-042: the formatter keeps the form the sidecar records ... a declared head count and continuation rows.",
+   "summary": "a continuation fragment stays on its row after a cell that starts with = is canonicalized (carve-rs#5185)",
+   "kind": "format",
+   "input": "|=aa |\n+ b ||\n",
+   "options": {},
+   "expected": {
+    "carve": "| =aa | |\n+ b | |\n"
+   },
+   "from": []
   }
  ]
 }
