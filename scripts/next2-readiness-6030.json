@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "id": "REG-6030",
+      "summary": "Markdown export keeps one block gap after a terminal soft break in a mark",
+      "kind": "export",
+      "to": "markdown",
+      "input": "x{*a\n*}\n\ny\n",
+      "expected": { "output": "x**a**\n\ny\n", "diagnostics": [], "diagnosticsComplete": true }
+    }
+  ]
+}
