@@ -218,13 +218,47 @@ The gate also replays the 0.1 conformance pack and the 0.1 examples through the
 JavaScript upgrade tool, to measure how much 0.1 source upgrades cleanly. That
 is a check of the upgrade path, not a 0.1 conformance score.
 
+## Engine CI gates
+
+carve-js, carve-php and carve-rs call the shared workflow
+`.github/workflows/engine-gates.yml` of this repository on every pull request,
+on pushes to main and nightly. It builds that one engine and runs two checks.
+
+**Conformance ratchet.** The readiness replay above runs for the pull request
+and for the engine's main, both on the same carve commit, and
+`scripts/conformance-ratchet.mjs` compares them per published area (render,
+import, export, format, write, parse, cli, lint, tree, examples, extensions,
+catalog). A case that passes on main and does not pass in the pull request is a
+drop, and any drop fails the check. Cases that are new or changed since the main
+replay are exempt and listed: a carve pull request that adds readiness cases
+expects them to fail until the engines port them. The main replay is stored by
+each push to the engine's main; a pull request without a stored replay builds
+and replays main itself. The upgrade replay stays in the readiness gate.
+
+**Frozen sweep corpus.** `tests/sweep-corpus/corpus.jsonl.gz` holds format,
+import (GFM, Markdown, Djot, HTML and ProseMirror HTML) and export (Markdown,
+plain text, ANSI) cases from the 2026-12-01 discovery sweeps, with the carve-js
+output as the expected result. A case was kept when the three engines agreed on
+it, or when one engine differed under a ticket the sweep named; that difference
+is listed with its ticket in `tests/sweep-corpus/allow.json`. Pull requests and
+main pushes replay a fixed sample of 2,000 cases, the nightly run replays all of
+them, and a case that matched when frozen and differs now fails the check. The
+report lists allowed differences that match again, so the allow list shrinks as
+fixes land. `scripts/sweep-corpus.mjs` documents how the corpus was built.
+
+Each pull request gets one comment with the per-area delta and the sweep result,
+updated on every push. The full report is in the job summary and the
+`engine-gates-<engine>` artifact.
+
 ## What the corpus does not measure
 
 - Inputs no example or case is near. The corpus grows from the specification and
   from engine findings, so a cause no case touches can stay unseen.
 - Engine behavior outside the specification: the Markdown, GFM, Djot and BBCode
   importers, the Markdown, plain-text and ANSI exports beyond the few `export`
-  cases, the `upgrade` command, and any engine-specific flag or call.
+  cases, the `upgrade` command, and any engine-specific flag or call. The frozen
+  sweep corpus holds the engines to the output they agreed on, which is a
+  consistency check, not a conformance score.
 - Speed and memory. See [performance](./performance).
 
 For how to read and compare engine results, see

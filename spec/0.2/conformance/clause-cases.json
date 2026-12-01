@@ -103889,6 +103889,126 @@
   {
    "id": "CC-2695",
    "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve-js#6045: a block attribute before a div closer applies to the paragraph after the div",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "::: box\n{.a}\n:::\n\nnext\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "::: box\n\n:::\n\n{.a}\nnext\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2696",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve-js#6045: a block attribute before a div closer applies to the quote after the div",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "::: box\n{.a}\n:::\n\n> q\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "::: box\n\n:::\n\n{.a}\n> q\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2697",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve-js#6045: a block attribute after div content applies to the paragraph after the div",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "::: box\npara\n\n{.a}\n:::\n\nnext\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "::: box\npara\n:::\n\n{.a}\nnext\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2698",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve-js#6045: a block attribute before a div closer passes a comment to the next paragraph",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "::: box\n{.a}\n:::\n\n{% c %}\n\nnext\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "::: box\n\n:::\n\n{.a}\nnext\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2699",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve-js#6045: a block attribute followed by a blank line inside a div is still dropped",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "::: box\n{.a}\n\n:::\nnext\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "::: box\n\n:::\n\nnext\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2700",
+   "clauses": [
     "C2-B-238"
    ],
    "why": "C2-B-238: A leaf extension line is decided by its shape and not by inline parsing: the line consists of `::`, a name glued to it, `[`, a label, the matching `]`, optional attribute blocks glued to it (C2-I-039, C2-I-040), and trailing spaces or tabs.",
@@ -103923,7 +104043,7 @@
    "from": []
   },
   {
-   "id": "CC-2696",
+   "id": "CC-2701",
    "clauses": [
     "C2-B-238"
    ],
@@ -103949,7 +104069,7 @@
    "from": []
   },
   {
-   "id": "CC-2697",
+   "id": "CC-2702",
    "clauses": [
     "C2-B-238"
    ],
@@ -103975,7 +104095,7 @@
    "from": []
   },
   {
-   "id": "CC-2698",
+   "id": "CC-2703",
    "clauses": [
     "C2-B-238"
    ],
@@ -104001,7 +104121,7 @@
    "from": []
   },
   {
-   "id": "CC-2699",
+   "id": "CC-2704",
    "clauses": [
     "C2-B-239"
    ],

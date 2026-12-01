@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 
 export function verifyPreparedHeads(dirs, heads, baselineHeads) {
-  for (const engine of ['js', 'php', 'rs']) {
+  for (const engine of Object.keys(heads)) {
     const found = heads[engine]
     const baseline = baselineHeads?.[engine]
     const error = reason => new Error(`Cannot verify prepared ${engine} checkout: found ${found}, baseline ${baseline ?? '(missing)'}; ${reason}. Check out next2, or run without --prepared.`)

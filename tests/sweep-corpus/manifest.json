@@ -1,0 +1,35 @@
+{
+  "frozen": "2026-12-01",
+  "bundles": [
+    "sweep-fmt-2026-12-01",
+    "sweep-import-2026-12-01",
+    "sweep-export-2026-12-01"
+  ],
+  "engineHeads": {
+    "js": "6395cb4111133b7f9d6e1911c304d1436dbbb969",
+    "php": "22d352720f81cdbb4ee8dde2429c3431d2b43981",
+    "rs": "1cb55b445844a70f9aea50e23e502d284065064e"
+  },
+  "maxInputBytes": 32768,
+  "candidates": 147822,
+  "cases": 147789,
+  "surfaces": {
+    "import": 29543,
+    "export-ansi": 29565,
+    "export-markdown": 29558,
+    "export-plain": 29565,
+    "format": 29558
+  },
+  "excluded": {
+    "error": 0,
+    "jsDiffers": 21,
+    "noTicket": 3,
+    "split": 9
+  },
+  "allowed": {
+    "js": 0,
+    "php": 53,
+    "rs": 523
+  },
+  "sample": 2000
+}
