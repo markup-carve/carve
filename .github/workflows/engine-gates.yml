@@ -20,7 +20,8 @@ jobs:
     timeout-minutes: 30
     concurrency:
       group: engine-gates-${{ inputs.engine }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
-      cancel-in-progress: true
+      # A main run stores the replay pull requests compare with; only a newer PR push makes a run obsolete.
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     env:
       ENGINE: ${{ inputs.engine }}
       ENGINE_DIR: ${{ github.workspace }}/carve/engines/carve-${{ inputs.engine }}
