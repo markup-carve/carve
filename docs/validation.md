@@ -1864,7 +1864,7 @@ doc.crv:2:1: warning ordered-marker-right-aligned This marker sits left of its l
 
 ### `platform-issue-reference`
 
-Severity `warning`, a platform rule, off unless `--platforms` selects its platform. Reports with the platform `github` selected, a `#` followed by one or more ASCII digits, where the character before the `#` is not an ASCII letter, digit, `_`, `#` or `/` and the character after the digits is none of those nor `-`, in paragraph, heading, cell, term, caption or line of a line block text, with inline code expressly included; bare URLs and unreferenced footnote definitions are masked; once per run.
+Severity `warning`, a platform rule, off unless `--platforms` selects its platform. Reports with the platform `github` selected, a `#` followed by one or more ASCII digits, where the character before the `#` is not an ASCII letter, digit, `_`, `#` or `/` and the character after the digits is none of those nor `-`, in paragraph, heading, cell, term, caption or line of a line block text, with inline code expressly included; bare URLs and unreferenced footnote definitions are masked, and so is, inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span; once per run.
 
 ```crv
 see #12
