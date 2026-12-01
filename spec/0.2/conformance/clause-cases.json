@@ -103295,6 +103295,40 @@
    },
    "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
    "from": []
+  },
+  {
+   "id": "CC-2679",
+   "clauses": [
+    "C2-M-004",
+    "C2-W-117"
+   ],
+   "why": "C2-M-004: The `lang` of `<body>`, or else of `<html>`, is the `lang` of the document node, and the same holds for a `dir` read as the attribute row `dir` reads it (C2-M-052).",
+   "summary": "carve-php#6392: the lang of a fragment's body opener reaches the document and is reported as unspellable",
+   "kind": "import",
+   "html": "<body lang=\"de\"><p>a</p></body>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     }
+    ],
+    "carve": "a\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/lang"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
