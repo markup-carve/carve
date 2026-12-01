@@ -103529,6 +103529,61 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2690",
+   "clauses": [
+    "C2-A-179",
+    "C2-A-180"
+   ],
+   "why": "C2-A-180: A `migration-loss` entry for a stored fact other than spelling that migration could not preserve has the render-loss channel and severity warning. Its path names that fact in the input tree or envelope.",
+   "summary": "a 1.2 inline math label, which a 2.0 inline math node cannot carry, is reported as a migration loss at its input path",
+   "kind": "migrate",
+   "tree": {
+    "type": "document",
+    "astVersion": "1.2",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": false,
+        "content": "E",
+        "label": "Eq"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "tree": {
+     "type": "document",
+     "astVersion": "2.0",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "math",
+         "display": false,
+         "value": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "diagnostics": [
+     {
+      "code": "migration-loss",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/label"
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }
