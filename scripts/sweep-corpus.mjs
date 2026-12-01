@@ -247,7 +247,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const result = accept({ corpus, failures, ticket })
     if (!result.changed.length) throw new Error('sweep-corpus: the carve-js replay matches the corpus; nothing to accept')
     writeCorpus(result.corpus)
-    updateManifest(m => ({ ...m, accepted: [...(m.accepted ?? []), { ticket, cases: result.changed.length }] }))
+    // The carve-js entries that let the implementing pull request through are settled now.
+    const allow = JSON.parse(readFileSync(allowFile, 'utf8'))
+    for (const id of result.changed) delete allow.js?.[id]
+    writeAllow(allow)
+    updateManifest(m => ({ ...m, accepted: [...(m.accepted ?? []), { ticket, cases: result.changed.length }], allowed: { ...m.allowed, js: Object.keys(allow.js ?? {}).length } }))
     console.log(`sweep-corpus: ${result.changed.length} expected outputs moved to the carve-js output under ${ticket}`)
   } else if (command === 'allow') {
     const engine = option('engine')

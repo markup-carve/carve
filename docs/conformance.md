@@ -251,7 +251,10 @@ frozen. Once carve-js main implements it, a carve pull request moves the
 expected output with `sweep-corpus.mjs accept --ticket=<ticket>` (from a full
 carve-js replay) and lists the engines that have not ported it yet with
 `sweep-corpus.mjs allow --engine=<engine> --ticket=<ticket>`. `manifest.json`
-records each accepted ticket.
+records each accepted ticket. A carve-js pull request that implements the
+change fails the check until a carve pull request allows its differences with
+`allow --engine=js`; after it merges, `accept` moves the expected output and the
+carve-js entries drop off the allow list.
 
 Each pull request gets one comment with the per-area delta and the sweep result,
 updated on every push. The full report is in the job summary and the
