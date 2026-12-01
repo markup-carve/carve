@@ -104390,6 +104390,186 @@
    },
    "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
    "from": []
+  },
+  {
+   "id": "CC-2720",
+   "clauses": [
+    "C2-M-006",
+    "C2-A-171",
+    "C2-B-190"
+   ],
+   "why": "C2-M-006: An input that would give a tree deeper than the nesting limits a reader accepts (C2-A-171, C2-B-190, C2-I-118) is refused.",
+   "summary": "an import of 201 nested admonitions throws ImportInputError (carve-rs#5188)",
+   "kind": "import",
+   "html": "<aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><aside class=\"admonition note\"><p>x</p></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside></aside>",
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "ImportInputError"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2721",
+   "clauses": [
+    "C2-M-101",
+    "C2-H-155"
+   ],
+   "why": "C2-M-101: An accessible name or text that the renderer writes from a label string, and that equals the string of that key, is generated: it gives no node and no attribute, and the importer reports nothing for it, as for the `aria-label` of an admonition without a title (C2-H-155).",
+   "summary": "an admonition keeps an authored aria-label that differs from its generated name (carve-rs#5193)",
+   "kind": "import",
+   "html": "<aside class=\"admonition note\" aria-label=\"Mine\"><p class=\"admonition-title\">Careful</p><p>Body</p></aside>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "title": [
+       {
+        "type": "text",
+        "value": "Careful"
+       }
+      ],
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "Body"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "aria-label",
+         "Mine"
+        ]
+       ]
+      }
+     }
+    ],
+    "carve": "{aria-label=Mine}\n::: note \"Careful\"\nBody\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2722",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "Djot import keeps a padded dash row as data (carve-rs#5189)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "| A | B |\n| --- | --- |\n| x | y |\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "| A | B |\n| — | — |\n| x | y |\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2723",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "Djot import gives word attributes after three colons to the whole run (carve-rs#5190)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": ":::{.note}\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "[:::]{.note}\nx\n\\:::\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2724",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "GFM import keeps a hyphen line followed by U+000C as paragraph text (carve-rs#5195)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "gfm",
+    "-"
+   ],
+   "stdin": "x\n---\f\nz\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "x\n-\\--\f\nz\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "GFM import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2725",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "GFM import writes a reference to an empty-destination definition as an inline link (carve-rs#5202)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "gfm",
+    "-"
+   ],
+   "stdin": "[t][r]\n\n[r]: <> \"T\"\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "[t]( \"T\")\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "GFM import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2726",
+   "clauses": [
+    "C2-B-173",
+    "C2-B-176",
+    "C2-B-184",
+    "C2-H-056"
+   ],
+   "why": "C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it. C2-B-176: Such a cell is a header cell when every other cell of its row is one, where a `<` mark counts as the cell it extends and a `^` mark as a data cell.",
+   "summary": "a cell a continuation forms after a blocked first-column mark stays data (carve-rs#5196)",
+   "kind": "render",
+   "input": "| < |= a |\n+ | | c |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>&lt;</td><th scope=\"row\">a</th><td>c</td></tr>\n  </tbody>\n</table>"
+   },
+   "from": []
   }
  ]
 }

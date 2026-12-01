@@ -3128,6 +3128,73 @@
       "expected": {
         "html": "<div class=\"chart\" title=\"Mine\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{}</script></div>"
       }
+    },
+    {
+      "id": "EXT-146",
+      "extension": "carve.headingNumbers",
+      "summary": "a reference to a duplicate authored id is numbered after the first heading (carve-rs#5194)",
+      "clauses": [
+        "C2-H-024",
+        "C2-H-095",
+        "C2-H-096"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{#dup}\n= First\n\n{#dup}\n= Second\n\nSee </#dup>.\n",
+      "options": {
+        "extensions": [
+          "carve.headingNumbers"
+        ]
+      },
+      "expected": {
+        "html": "<section id=\"dup\">\n  <h1><span class=\"section-number\">1</span> First</h1>\n</section>\n<section id=\"dup\">\n  <h1><span class=\"section-number\">2</span> Second</h1>\n  <p>See <a href=\"#dup\">Section 1 - First</a>.</p>\n</section>"
+      }
+    },
+    {
+      "id": "EXT-147",
+      "extension": "carve.toc",
+      "summary": "a TOC entry keeps the abbreviation its heading holds (carve-rs#5199)",
+      "clauses": [
+        "C2-X-053",
+        "C2-H-098"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "*[HTML]: HyperText Markup Language\n\n= The HTML h\n",
+      "options": {
+        "extensions": [
+          "carve.toc"
+        ],
+        "renderers": {
+          "carve.toc": "standard"
+        }
+      },
+      "expected": {
+        "html": "<nav class=\"toc\" aria-label=\"Table of contents\">\n  <ul>\n    <li><a href=\"#The-HTML-h\">The <abbr title=\"HyperText Markup Language\">HTML</abbr> h</a></li>\n  </ul>\n</nav>\n<section id=\"The-HTML-h\">\n  <h1>The <abbr title=\"HyperText Markup Language\">HTML</abbr> h</h1>\n</section>"
+      }
+    },
+    {
+      "id": "EXT-148",
+      "extension": "carve.details",
+      "summary": "a heading inside a disclosure takes the next generated id (carve-rs#5201)",
+      "clauses": [
+        "C2-H-024",
+        "C2-A-134"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= H\n\n::: details \"T\"\n= H\n\nx\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.details"
+        ],
+        "renderers": {
+          "carve.details": "standard"
+        }
+      },
+      "expected": {
+        "html": "<section id=\"H\">\n  <h1>H</h1>\n  <details>\n    <summary>T</summary>\n    <h1 id=\"H-2\">H</h1>\n    <p>x</p>\n  </details>\n</section>"
+      }
     }
   ]
 }
