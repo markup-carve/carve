@@ -28,8 +28,18 @@ rows than its `baseline.open`. With `--base <ref>` (CI passes the PR base) it
 also fails when a row was deleted since that ref, or the open count or a
 baseline is higher than there: rows change status, they never disappear, and
 the open count only goes down. Lower `baseline.open` in the same
-PR that closes rows. With `--release` it fails on any `open` row; the release
-workflow runs it that way.
+PR that closes rows.
+
+The release workflow runs `--release --version <version>`, which picks its mode
+from the version being tagged (default: `package.json`):
+
+- **0.2.0 and earlier: ratchet.** The checks above, with `--base` defaulting to
+  the latest tag. Open rows pass as long as no file has more than its
+  `baseline.open`, no row was deleted and every reference resolves.
+- **After 0.2.0: hard.** Any `open` row fails the release.
+
+The switch needs no edit; `RATCHET_UNTIL` in `scripts/compat-01.mjs` holds the
+version. Ruled by the maintainer on carve PR 7209.
 
 The rows were seeded by `scripts/compat01-seed.mjs` from the 0.1 test-port
 audit ledgers. Do not reseed over hand-maintained rows.

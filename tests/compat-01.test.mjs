@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { checkCompat, DATA_DIR, serializeData } from '../scripts/compat-01.mjs'
+import { checkCompat, DATA_DIR, releaseMode, releaseOptions, serializeData } from '../scripts/compat-01.mjs'
 
 function fixture(rows, open = rows.filter((r) => r.status === 'open').length) {
   const top = mkdtempSync(join(tmpdir(), 'compat01-'))
@@ -93,4 +93,36 @@ test('the committed data has no broken repo-local reference and keeps its baseli
   const { errors, summary } = checkCompat({ engines: null })
   assert.deepEqual(errors, [])
   assert.ok(summary.some((s) => s.file === 'carve-js.json'))
+})
+
+test('--release ratchets through 0.2.0 and is hard after it', () => {
+  for (const v of ['0.1.14', '0.2.0-rc.1', '0.2.0', 'v0.2.0']) assert.equal(releaseMode(v), 'ratchet', v)
+  for (const v of ['0.2.1', '0.2.1-rc.1', '0.3.0', '1.0.0']) assert.equal(releaseMode(v), 'hard', v)
+  assert.throws(() => releaseMode('next'), /not a version/)
+})
+
+test('a ratchet release passes open rows under the baseline and checks rows since the last tag', () => {
+  const a = { ...row('open', 'unclear'), test: 'a' }
+  const b = { ...row('open', 'unclear'), test: 'b' }
+  const { root, engines, write } = fixture([a, b])
+  writeFileSync(join(root, 'package.json'), '{"version":"0.2.0"}\n')
+  const git = (...x) => execFileSync('git', ['-C', root, ...x], { stdio: 'ignore' })
+  git('init', '-q')
+  git('add', '.')
+  git('-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-qm', 'base')
+  git('tag', '0.1.99')
+  const ratchet = releaseOptions({ root })
+  assert.deepEqual(ratchet, { version: '0.2.0', mode: 'ratchet', release: false, base: '0.1.99' })
+  assert.deepEqual(checkCompat({ root, engines, ...ratchet }).errors, [])
+  write({ repo: 'carve-js', tag: '0.1.17', baseline: { open: 1 }, rows: [a, b] })
+  assert.match(checkCompat({ root, engines, ...ratchet }).errors[0], /2 open rows, baseline allows 1/)
+  write({ repo: 'carve-js', tag: '0.1.17', baseline: { open: 2 }, rows: [a] })
+  assert.match(checkCompat({ root, engines, ...ratchet }).errors[0], /row removed since base: test\/x.test.ts b/)
+})
+
+test('a hard release fails on any open row', () => {
+  const { root, engines } = fixture([row('open', 'unclear')])
+  const hard = releaseOptions({ root, version: '0.2.1' })
+  assert.deepEqual(hard, { version: '0.2.1', mode: 'hard', release: true, base: null })
+  assert.match(checkCompat({ root, engines, ...hard }).errors[0], /1 open rows block a release/)
 })

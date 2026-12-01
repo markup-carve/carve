@@ -1,11 +1,17 @@
 // Checks resources/compat/01-assertions/: every 0.1 test assertion group is
 // ported to a 0.2 test, removed with an upgrade-guide line, or open.
 //
-//   npm run compat:01 -- [--engines <dir>] [--base <git-ref>] [--release] [--no-engines]
+//   npm run compat:01 -- [--engines <dir>] [--base <git-ref>] [--no-engines]
+//                        [--release [--version <x.y.z>]]
 //
-// Fails on a broken reference, on more open rows than a file's baseline, and
-// with --release on any open row. With --base it also fails on a row removed
-// since that ref, and on more open rows or a higher baseline than there.
+// Fails on a broken reference and on more open rows than a file's baseline.
+// With --base it also fails on a row removed since that ref, and on more open
+// rows or a higher baseline than there.
+//
+// --release picks its mode from the version being tagged (--version, default
+// package.json). Up to and including 0.2.0 it is the ratchet above, with --base
+// defaulting to the latest tag (Mark's ruling on carve PR 7209, 2026-12-01).
+// Every later version is hard: any open row fails. No edit is needed to switch.
 // Engine references resolve against <engines>/<repo> (default: siblings of
 // this checkout); --no-engines skips them.
 import { execFileSync } from 'node:child_process'
@@ -17,6 +23,7 @@ const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const DATA_DIR = 'resources/compat/01-assertions'
 export const STATUSES = ['ported', 'removed', 'open']
 export const OPEN_REASONS = ['not-audited', 'unpinned', 'undocumented', 'unclear', 'unfiled']
+export const RATCHET_UNTIL = '0.2.0'
 const TICKET = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(issues|pull)\/\d+$/
 const TARGET = /^([\w.-]+):([^:#]+)(?:::(.+)|#(.+))?$/
 
@@ -25,6 +32,37 @@ export function serializeData(data) {
   const head = JSON.stringify({ repo: data.repo, tag: data.tag, baseline: data.baseline })
   const rows = data.rows.map((r) => `    ${JSON.stringify(r)}`).join(',\n')
   return `${head.slice(0, -1)},\n  "rows": [\n${rows}\n  ]\n}\n`
+}
+
+function versionKey(version) {
+  const m = /^v?(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/.exec(version ?? '')
+  if (!m) throw new Error(`not a version: ${JSON.stringify(version)}`)
+  return m.slice(1, 4).map(Number)
+}
+
+// A prerelease counts as its base version: 0.2.0-rc.1 is still ratchet.
+export function releaseMode(version) {
+  const [a, b] = [versionKey(version), versionKey(RATCHET_UNTIL)]
+  const i = a.findIndex((n, k) => n !== b[k])
+  return i >= 0 && a[i] > b[i] ? 'hard' : 'ratchet'
+}
+
+function latestTag(root) {
+  try {
+    return execFileSync('git', ['-C', root, 'describe', '--tags', '--abbrev=0', 'HEAD'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim() || null
+  } catch {
+    return null
+  }
+}
+
+// Resolves --release into checkCompat options.
+export function releaseOptions({ root = repo, version = null, base = null } = {}) {
+  const v = version ?? JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version
+  const mode = releaseMode(v)
+  return { version: v, mode, release: mode === 'hard', base: base ?? (mode === 'ratchet' ? latestTag(root) : null) }
 }
 
 function readTarget(root, engines, repoName, path, cache) {
@@ -137,7 +175,13 @@ function cli() {
     return i >= 0 ? argv[i + 1] : undefined
   }
   const engines = argv.includes('--no-engines') ? null : resolve(value('--engines') ?? dirname(repo))
-  const { errors, summary } = checkCompat({ engines, base: value('--base') ?? null, release: argv.includes('--release') })
+  let opts = { base: value('--base') ?? null, release: false }
+  if (argv.includes('--release')) {
+    const r = releaseOptions({ version: value('--version') ?? null, base: opts.base })
+    console.log(`release ${r.version}: ${r.mode} mode${r.base ? `, base ${r.base}` : ''}`)
+    opts = { base: r.base, release: r.release }
+  }
+  const { errors, summary } = checkCompat({ engines, ...opts })
   let open = 0
   for (const s of summary) {
     open += s.open
