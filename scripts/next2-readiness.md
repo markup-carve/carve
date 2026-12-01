@@ -52,3 +52,9 @@ npm --prefix scripts run readiness:next2 -- --write-baseline
 ```
 
 This fetches and builds the engine next2 heads, replays them and writes the baseline. It refuses to write over a regression; `--force` overrides that, with the reason in the commit message. A spec PR that adds or changes cases may advance the baseline in the same PR, so the new expectations become the comparison point. `--baseline-heads` replays the engine commits the baseline names instead of next2.
+
+## Published per-area numbers
+
+The JSON report holds `kindCounts`: pass, fail and unsupported per engine and `area/kind`. `conformance-numbers.yml` replays the engine main heads each day (and on pushes to main that change the runner or the corpus), turns that report into per-area pass rates with `conformance-publish.mjs`, and pushes `conformance.json` and the badge JSON to the `conformance-data` branch. The docs deploy copies them into `docs/public/` and the table of `docs/conformance.md`. A runner kind `conformance-publish.mjs` does not map to an area stops the publish, so a new kind is placed on purpose.
+
+`node scripts/conformance-areas.mjs` prints the table from the latest published `conformance.json`; `--file=<path>` reads a local copy.

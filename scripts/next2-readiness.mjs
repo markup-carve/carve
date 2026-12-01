@@ -583,7 +583,12 @@ const upgradeFail = upgradeBarFail(upgrade.originClasses)
 counts.js.upgrade = { pass: upgrade.originTotals.example - upgradeFail, fail: upgradeFail, unsupported: 0, excluded: 0, engineLocal: 0 }
 const caseFailures = Object.fromEntries(Object.entries(results).map(([engine, rows]) => [engine, Object.fromEntries([...rows, ...extensionResults[engine]].filter(row => row.status !== 'pass' && row.status !== 'engine-local').map(row => [`${row.area}/${row.kind}/${row.id}`, row.status]))]))
 const catalogRules = Object.fromEntries(Object.entries(catalog).map(([engine, rows]) => [engine, Object.fromEntries(rows.map(row => [row.id, { status: row.status, idPercent: row.idPercent, rangePercent: row.rangePercent, messagePercent: row.messagePercent }]))]))
-const report = { schema: 1, generatedAt: new Date().toISOString(), durationSeconds: Math.round((Date.now() - started) / 1000), engineHeads, counts, lintAgreement, upgrade, failures: Object.fromEntries(Object.entries(results).map(([k,v]) => [k, v.filter(r => r.status !== 'pass')])), catalog }
+// Per area/kind tallies feed the published per-area numbers (scripts/conformance-publish.mjs).
+const kindCounts = Object.fromEntries(Object.entries(results).map(([engine, rows]) => {
+  const keys = [...new Set(rows.map(row => `${row.area}/${row.kind}`))].sort()
+  return [engine, Object.fromEntries(keys.map(key => [key, tally(rows.filter(row => `${row.area}/${row.kind}` === key))]))]
+}))
+const report = { schema: 1, generatedAt: new Date().toISOString(), durationSeconds: Math.round((Date.now() - started) / 1000), engineHeads, counts, kindCounts, lintAgreement, upgrade, failures: Object.fromEntries(Object.entries(results).map(([k,v]) => [k, v.filter(r => r.status !== 'pass')])), catalog }
 const ready = (engine, areas) => Object.values(areas).every(row => row.fail + row.unsupported === 0) && !forbiddenReports.some(item => item.startsWith(`${engine}/`))
 const lines = ['# Carve 0.2 engine readiness', '', ...Object.entries(engineHeads).map(([engine, head]) => `${engine} commit: \`${head}\``), '', '| Engine | Area | Pass | Fail | Unsupported | Excluded: obsolete/void | Engine-local | Agreement | Ready |', '|---|---|---:|---:|---:|---:|---:|---:|---|']
 for (const [engine, areas] of Object.entries(counts)) for (const [area, row] of Object.entries(areas)) {

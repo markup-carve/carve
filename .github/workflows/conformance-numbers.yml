@@ -1,0 +1,122 @@
+name: Carve 0.2 conformance numbers
+
+# Replays the 0.2 readiness corpus against the carve-js, carve-php and carve-rs main heads and
+# publishes the pass rate per engine and area: conformance.json and shields badge JSON on the
+# conformance-data branch, then a docs deploy that copies them into the site. main requires status
+# checks, so this job cannot push there; the deploy reads the data branch instead. The regression
+# gate stays in next2-readiness.yml.
+
+on:
+  schedule:
+    - cron: '43 5 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/next2-readiness*'
+      - 'scripts/next2-readiness-rs/**'
+      - 'scripts/conformance-publish.mjs'
+      - 'spec/0.2/conformance/**'
+      - 'spec/0.2/trees/**'
+      - 'spec/0.2/data/lint-rules.json'
+      - 'tests/upgrade-replay/**'
+      - '.github/workflows/conformance-numbers.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: conformance-numbers
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Replay engine heads and publish per-area numbers
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # the conformance-data branch
+      actions: write # dispatch the docs deploy
+    env:
+      CARGO_BUILD_JOBS: 4
+      CARGO_TARGET_DIR: ${{ github.workspace }}/.cargo-next2-target
+      CARVE_JS_DIR: ${{ github.workspace }}/engines/carve-js
+      CARVE_PHP_DIR: ${{ github.workspace }}/engines/carve-php
+      CARVE_RS_DIR: ${{ github.workspace }}/engines/carve-rs
+      CARVE_RS_READINESS_BIN: ${{ github.workspace }}/.cargo-next2-target/debug/carve-next2-readiness
+      CARVE_RS_BIN: ${{ github.workspace }}/.cargo-next2-target/debug/carve
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-js
+          ref: main
+          path: engines/carve-js
+          submodules: recursive
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-php
+          ref: main
+          path: engines/carve-php
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-rs
+          ref: main
+          path: engines/carve-rs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: engines/carve-js/package-lock.json
+      - name: Build JavaScript 0.2 engine and upgrade tool
+        working-directory: engines/carve-js
+        run: npm ci && npm run build
+      - name: Install PHP 0.2 engine
+        working-directory: engines/carve-php
+        run: composer install --no-dev --no-interaction --no-progress
+      - uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}/.cargo-next2-target
+          key: carve-next2-readiness-${{ runner.os }}-${{ hashFiles('scripts/next2-readiness-rs/Cargo.lock', 'scripts/next2-readiness-rs/src/main.rs', 'engines/carve-rs/Cargo.toml', 'engines/carve-rs/Cargo.lock', 'engines/carve-rs/build.rs', 'engines/carve-rs/src/**', 'engines/carve-rs/spec-data/**') }}
+          restore-keys: carve-next2-readiness-${{ runner.os }}-
+      - name: Build Rust 0.2 engine and batch adapter
+        run: |
+          cargo build --manifest-path engines/carve-rs/Cargo.toml --bin carve
+          cargo build --manifest-path scripts/next2-readiness-rs/Cargo.toml
+      # Engine regressions are next2-readiness.yml's job; here they only must not stop the numbers.
+      - name: Replay the 0.2 corpus against the engine heads
+        run: npm --prefix scripts run readiness:next2 -- --prepared --report-only --json=_readiness.json --markdown=_readiness.md
+      - name: Publish to the conformance-data branch
+        id: data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin conformance-data > /dev/null; then
+            git fetch --no-tags --depth 1 origin conformance-data
+            git worktree add -B conformance-data _data FETCH_HEAD
+          else
+            git worktree add --orphan -b conformance-data _data
+          fi
+          node scripts/conformance-publish.mjs --report=_readiness.json --out=_data >> "$GITHUB_STEP_SUMMARY"
+          git -C _data add -A
+          if git -C _data diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git -C _data commit -q -m "Conformance numbers for carve ${GITHUB_SHA::9}"
+            git -C _data push origin HEAD:conformance-data
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Redeploy the docs with the new numbers
+        if: steps.data.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Upload readiness measurement
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-numbers
+          path: |
+            _readiness.json
+            _readiness.md
+          if-no-files-found: warn
