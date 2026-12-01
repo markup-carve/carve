@@ -29,7 +29,13 @@
   "allowed": {
     "js": 0,
     "php": 53,
-    "rs": 523
+    "rs": 923
   },
-  "sample": 2000
+  "sample": 2000,
+  "accepted": [
+    {
+      "ticket": "carve#7258",
+      "cases": 400
+    }
+  ]
 }

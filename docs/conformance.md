@@ -246,6 +246,13 @@ them, and a case that matched when frozen and differs now fails the check. The
 report lists allowed differences that match again, so the allow list shrinks as
 fixes land. `scripts/sweep-corpus.mjs` documents how the corpus was built.
 
+A ruled change can move output the engines agreed on when the corpus was
+frozen. Once carve-js main implements it, a carve pull request moves the
+expected output with `sweep-corpus.mjs accept --ticket=<ticket>` (from a full
+carve-js replay) and lists the engines that have not ported it yet with
+`sweep-corpus.mjs allow --engine=<engine> --ticket=<ticket>`. `manifest.json`
+records each accepted ticket.
+
 Each pull request gets one comment with the per-area delta and the sweep result,
 updated on every push. The full report is in the job summary and the
 `engine-gates-<engine>` artifact.
