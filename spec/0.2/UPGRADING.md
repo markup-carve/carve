@@ -1294,6 +1294,7 @@ Porting the carve-js 0.1.17 test suite to 0.2 turned up these changes in what th
 
 | Change | 0.1.17 | 0.2 | Migration |
 | --- | --- | --- | --- |
+| Word attribute after emphasis | `a *b*c{#x}` writes `a [{*b*}c]{#x}` | `a *b*[c]{#x}` | Djot puts the id on `c` alone; review the attribute's scope (carve#7054 exception, carve-js#5983). |
 | Class on a heading's section | `{#1start .2part}` ⏎ `# Head` renders `<h1 class="2part">` | The class is dropped with `import-attribute-dropped` | A section that opens with a heading keeps only its id (C2-M-027). |
 | Lazy heading line | `# Heading` ⏎ `lazy` renders `<h1>Heading lazy</h1>` | `<h1>Heading` ⏎ `lazy</h1>` | The soft break stays (C2-I-002). |
 | Nesting depth | `{_` repeated 10000 times around `x` imports, cut to 199 levels | Refused: `ImportInputError`, "Foreign input exceeds the engine tree depth limit of 616" | Catch `ImportInputError` (C2-M-006, C2-A-171). |
