@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "id": "REG-7249",
+      "summary": "Markdown export uses a header mark over conflicting aligns",
+      "kind": "export",
+      "to": "markdown",
+      "input": "{aligns=left}\n|={>} A |\n| a |\n",
+      "expected": { "output": "| A |\n| ---: |\n| a |\n", "diagnostics": [], "diagnosticsComplete": true }
+    }
+  ]
+}

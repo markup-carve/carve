@@ -39,6 +39,8 @@ const cases = [
     .map(c => ({ ...c, area: 'clauses' })),
   ...JSON.parse(readFileSync(resolve(root, 'scripts/next2-readiness-7248.json'), 'utf8')).cases
     .map(c => ({ ...c, area: 'clauses' })),
+  ...JSON.parse(readFileSync(resolve(root, 'scripts/next2-readiness-7249.json'), 'utf8')).cases
+    .map(c => ({ ...c, area: 'clauses' })),
 ]
 // Extension cases share the core readiness gate and have their own report section.
 const extensionCases = [
