@@ -3059,6 +3059,75 @@
       "expected": {
         "html": "<p>p <span class=\"spoiler x\">a</span></p>"
       }
+    },
+    {
+      "id": "EXT-143",
+      "extension": "carve.fencedRender.mermaid",
+      "summary": "the quoted fence title is the title of the diagram pre",
+      "clauses": [
+        "C2-X-071",
+        "C2-H-048"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "```mermaid \"Arch\"\ngraph TD; A-->B\n```\n",
+      "options": {
+        "extensions": [
+          "carve.fencedRender.mermaid"
+        ],
+        "renderers": {
+          "carve.fencedRender.mermaid": "standard"
+        }
+      },
+      "expected": {
+        "html": "<pre class=\"mermaid\" title=\"Arch\" role=\"img\" aria-label=\"mermaid\">graph TD; A-->B</pre>"
+      }
+    },
+    {
+      "id": "EXT-144",
+      "extension": "carve.fencedRender.d2",
+      "summary": "the fence title stands first among the keys, escaped",
+      "clauses": [
+        "C2-X-071",
+        "C2-H-009"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{#x .k data-n=1}\n```d2 \"A & B\"\na -> b\n```\n",
+      "options": {
+        "extensions": [
+          "carve.fencedRender.d2"
+        ],
+        "renderers": {
+          "carve.fencedRender.d2": "standard"
+        }
+      },
+      "expected": {
+        "html": "<pre id=\"x\" class=\"d2 k\" title=\"A &amp; B\" data-n=\"1\" role=\"img\" aria-label=\"d2\">a -> b</pre>"
+      }
+    },
+    {
+      "id": "EXT-145",
+      "extension": "carve.fencedRender.chart",
+      "summary": "an authored title key wins over the fence title on the chart div",
+      "clauses": [
+        "C2-X-071",
+        "C2-H-048"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{title=Mine}\n```chart \"Quarterly\"\n{}\n```\n",
+      "options": {
+        "extensions": [
+          "carve.fencedRender.chart"
+        ],
+        "renderers": {
+          "carve.fencedRender.chart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<div class=\"chart\" title=\"Mine\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{}</script></div>"
+      }
     }
   ]
 }
