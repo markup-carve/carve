@@ -103161,6 +103161,32 @@
     "diagnostics": [],
     "diagnosticsComplete": true
    }
+  },
+  {
+   "id": "CC-2669",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "Djot-unresolved link stays literal when NUL replacement makes its key match heading text",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "--allow-loss",
+    "structure-unspellable",
+    "-"
+   ],
+   "stdin": "# a\u0000\n\n[a�][]",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "= a�\n\n\\[a�]\\[]\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
   }
  ]
 }
