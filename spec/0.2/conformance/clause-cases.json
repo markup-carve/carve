@@ -103357,6 +103357,62 @@
    "from": []
   },
   {
+   "id": "CC-2713",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "Djot import keeps a leading site envelope as frontmatter",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "---\ntitle: page\n---\n{.c}\n[^n]: note\n\nx[^n]\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "---\ntitle: page\n---\n\n[^n]: note\n\nx[^n]\n",
+    "stderrCategory": null,
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 4,
+      "column": 1
+     }
+    ]
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2714",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "Djot import ends a list at a multi-line block attribute run",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "- a\n{.c\n .d}\npara\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "- a\n\n{.c .d}\npara\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
    "id": "CC-2677",
    "clauses": [
     "C2-T-003"
