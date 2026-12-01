@@ -1624,6 +1624,10 @@ The 0.1 Tiptap kit tests of carve-grammars turned up these changes in the editor
 | --- | --- | --- | --- |
 | Saving 0.1 kit nodes | The 0.1 kit had its own nodes for ruby, small caps and nested spans, and a save reported some of them as losses | The 0.2 kit carries tree fields in the `carve` attribute and in `carveInline` atoms; ruby keeps its `ruby_pair` nodes, and a no-break space is a core node the writer spells | Store Carve source, not 0.1 editor JSON (C2-A-050, C2-A-159). |
 | Slashes in pasted text | `/usr/local/ x` was read with an emphasis span | Text: a bare span that holds its own delimiter between two word characters does not form | C2-I-053. |
+| Final line feed of a save | `serializeToCarve` returned `x{*a*} here` with no line ending | `x{*a*} here` and a line feed | Every written document ends with one line ending (C2-W-022). Compare saved source without the final line feed. |
+| Escapes beside a mark | Text `x ` before a bold `a` wrote `x \*{*a*} y`; text `a/` before an underlined `b` wrote `a\/{_b_} c` | `x *{*a*} y` and `a/{_b_} c`; both read back to the same tree and HTML | The writer adds only the escapes the text needs to read back (C2-W-008, C2-W-088). |
+| A comment fence folded into a term | The `degraded` map of the save named the folded `%%%` fence | `writeWithDiagnostics` reports `structure-unspellable` and `field-unspellable` at `comment.form` | Read the write diagnostics (C2-A-074, C2-W-117). |
+| Unknown editor attributes and foreign nodes | The 0.1 serializer reported an unknown mark or document attribute as ignored, and `unsupported: 'omit'` left out a foreign node or mark | The save keeps the text, and the tree conversion with origins lists the attribute as ignored; a foreign node or mark needs a host mapping, with no `omit` policy | Map application nodes and marks as `docs/tiptap.md` of carve-grammars describes. |
 
 #### Source envelope
 
