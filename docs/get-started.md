@@ -5,7 +5,7 @@ description: Try Carve in the playground, then render it in your own project.
 
 # Get Started
 
-Carve 0.2 is in development on the `main` branches of the engines. The released packages on npm, Packagist and crates.io are the 0.1 line, which reads different syntax. This page shows how to try 0.2 now and where each engine stands.
+This page shows how to try Carve 0.2 in the browser, render a first document, and install an engine for JavaScript, PHP or Rust.
 
 ## Try Carve
 
@@ -58,7 +58,7 @@ The Rendered tab shows the HTML the engine writes, styled by this site. Headings
 
 ## Render it
 
-The reference engine is `carve-js`. Its command is `carve`:
+The reference engine is `carve-js`. Install its `carve` command with `npm install -g @markup-carve/carve`, then run:
 
 ```sh
 carve render hello.crv > hello.html
@@ -72,12 +72,12 @@ If you have Carve 0.1 documents, `carve upgrade` rewrites them for 0.2. See [Upg
 
 ## Install a renderer
 
-The JavaScript, PHP and Rust engines are tested against the same Carve documents and expected output. Until 0.2.0 is released, install them from their `main` branches as shown below; a plain registry install gives you 0.1.
+The JavaScript, PHP and Rust engines are tested against the same Carve documents and expected output. Version 0.2.0 of each package reads Carve 0.2; the 0.1.x releases read 0.1 syntax.
 
 ### JavaScript and TypeScript: [carve-js](https://github.com/markup-carve/carve-js)
 
 ```sh
-npm install github:markup-carve/carve-js#main
+npm install @markup-carve/carve
 ```
 
 ```js
@@ -86,12 +86,12 @@ import { format, lint, parse, render } from '@markup-carve/carve'
 const html = render('= Hello\n\nSome /emphasis/ and *strong* text.\n')
 ```
 
-The package root runs in browsers, Node, Deno and bundlers. It exports `parse`, `render`, `format` and `lint`. Separate entries hold the importers (`@markup-carve/carve/import`), the optional extensions (`@markup-carve/carve/extensions`), the 0.1 upgrade (`@markup-carve/carve/upgrade`) and a Prettier plugin (`@markup-carve/carve/prettier`). The package's `carve` command is the CLI shown above.
+The package root runs in browsers, Node, Deno and bundlers. It exports `parse`, `render`, `format` and `lint`. Separate entries hold the importers (`@markup-carve/carve/import`), the Markdown, plain text and ANSI exporters (`@markup-carve/carve/export`), the file system include resolver for Node (`@markup-carve/carve/node`), the optional extensions (`@markup-carve/carve/extensions`), the 0.1 upgrade (`@markup-carve/carve/upgrade`) and a Prettier plugin (`@markup-carve/carve/prettier`). The package's `carve` command is the CLI shown above.
 
 ### PHP: [carve-php](https://github.com/markup-carve/carve-php)
 
 ```sh
-composer require markup-carve/carve-php:dev-main
+composer require markup-carve/carve-php
 ```
 
 ```php
@@ -106,7 +106,7 @@ Every entry point is a static method on `MarkupCarve\Carve\Carve` that takes one
 
 ```toml
 [dependencies]
-carve = { package = "carve-lang", git = "https://github.com/markup-carve/carve-rs" }
+carve = { package = "carve-lang", version = "0.2" }
 ```
 
 ```rust
@@ -115,7 +115,7 @@ use carve::api::{self, Options};
 let html = api::render("= Hello\n\nSome /emphasis/ and *strong* text.\n", &Options::default())?;
 ```
 
-The crate is published as `carve-lang` and imported as `carve`; its 0.2 calls live in `carve::api`. The crate also builds the `carve` command: `cargo install --git https://github.com/markup-carve/carve-rs carve-lang`.
+The crate is published as `carve-lang` and imported as `carve`; its 0.2 calls live in `carve::api`. The crate also builds the `carve` command: `cargo install carve-lang`.
 
 ### Browser and Node through WebAssembly: [carve-wasm](https://github.com/markup-carve/carve-wasm)
 
@@ -141,7 +141,7 @@ These bindings use `carve-rs`. Check each project for the engine version it bund
 | Export a report to DOCX, EPUB or Typst | [Pandoc bridge](https://github.com/markup-carve/pandoc-carve): `npm install @markup-carve/pandoc-carve`, then `npx pandoc-carve` | Install Pandoc 3.x separately. Use `--diagnostics report.json` to inspect conversion losses. |
 | Add Carve tools to an MCP client | [Carve MCP](https://github.com/markup-carve/carve-mcp): `npx -y @markup-carve/carve-mcp` | Node.js 20 or newer. Filesystem access needs an explicit workspace root. |
 
-These integrations run a released engine, which is the 0.1 line today. Check the engine version each one documents before you feed it 0.2 source. The [Ecosystem](./ecosystem) lists other editors, site generators and output paths. The packages above solve different tasks and do not need to be installed together.
+Each integration bundles or calls its own engine, and some still run the 0.1 line. Check the engine version each one documents before you feed it 0.2 source. The [Ecosystem](./ecosystem) lists other editors, site generators and output paths. The packages above solve different tasks and do not need to be installed together.
 
 ## Editor support
 

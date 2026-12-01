@@ -4,8 +4,7 @@ description: How the 0.2 conformance corpus checks implementations.
 
 # Conformance
 
-Carve 0.2 is still a freeze candidate, and no engine has a 0.2 release yet, so
-this page has no table of released engines and match rates. The table that
+This page has no table of released engines and match rates. The table that
 stood here for 0.1 measured 0.1 engines against the 0.1 conformance pack, a
 different corpus with different rules, and does not describe 0.2. What 0.2 has
 instead is one shared corpus that every engine runs, and a readiness gate in this

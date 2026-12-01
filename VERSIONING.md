@@ -14,27 +14,16 @@ repository version so its tag identifies the same grammar snapshot everywhere.
 
 ## Stored documents
 
-This file is about repository and release versioning. The companion question -
-what a spec change means for `.crv` files that already exist - is answered by the
-[versioning and changelog page](docs/versioning.md), which is the source of truth
-for "did the language change in a way that affects my documents?".
+This file is about repository and release versioning. What a spec change means
+for `.crv` files that already exist is answered by the
+[versioning page](docs/versioning.md).
 
-The short version: every changelog entry is tagged `[behavior]`,
-`[clarification]` or `[addition]`, and only `[behavior]` entries can require
-document migration. A document records the spec version it was last processed
-under via `carve fmt --stamp`, so upgrading means reviewing the `[behavior]`
-entries between that stamp and the target version.
-
-Tooling can read the marker back. `carve --stamp-check` exits non-zero for a
-document that predates the engine's spec version, so it works as a CI gate over a
-directory of stored documents. All three engines implement it - `Stamp::read()` /
-`Stamp::needsReview()` in carve-php, `readStamp()` / `needsReview()` in carve-js,
-`read_stamp()` / `needs_review()` in carve-rs - behind the same two flags with the
-same output, so any of them can check what another wrote.
-
-Every implementation reads it, including the Go, Ruby and Python bindings over
-carve-rs. The [versioning page](docs/versioning.md) carries the
-per-implementation table of what each one calls it.
+In 0.2 a document can declare the version it targets with the `carve` key in
+its line-1 frontmatter, and `carve lint` reports `carve-version-unsupported`
+when the engine does not implement that version. The 0.1 provenance stamp
+(`carve fmt --stamp`, `--stamp-check`, `readStamp()`) has no 0.2 counterpart;
+an existing stamp is an ordinary comment. To move a 0.1 document to 0.2, run
+`carve upgrade` and follow the [upgrade guide](spec/0.2/UPGRADING.md).
 
 ## Stability scope (0.1)
 
@@ -71,7 +60,7 @@ The four core repositories advance together on every coordinated feature release
 
 | Repository | Role |
 |------------|------|
-| `markup-carve/carve` | Normative grammar (`resources/grammar.ebnf`) + conformance corpus |
+| `markup-carve/carve` | Specification (`spec/0.2/`) and conformance corpus |
 | `markup-carve/carve-js` | JavaScript / TypeScript engine |
 | `markup-carve/carve-rs` | Rust engine |
 | `markup-carve/carve-php` | PHP engine |

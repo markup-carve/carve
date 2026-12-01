@@ -8,9 +8,9 @@ This page explains which version numbers Carve uses, what each one covers, and h
 
 ## Status of 0.2
 
-Carve 0.2 is developed on the `main` branch. It is a freeze candidate, not a published release: the 0.2 status file in the specification records each candidate and the rulings that produced it. Once a text is frozen, it changes only by a ruling recorded with its reason, and a ruling on a frozen clause makes a new revision of the candidate. The extension mechanism is still labeled provisional; the other parts of the specification are frozen subject to such rulings.
+Carve 0.2 is the current version, released as 0.2.0 by the specification and the JavaScript, PHP and Rust engines together. The 0.2 status file in the specification records the freeze candidates and the rulings that produced the text. A frozen clause changes only by a ruling recorded with its reason. The extension mechanism is still labeled provisional and may change in a 0.2.x release; the other parts of the specification are frozen subject to such rulings.
 
-These pages describe that candidate. Until 0.2.0 is tagged, keep your engine and the specification revision you test against pinned together.
+A 0.2.x release may change what `carve fmt` writes for the same input, while the writer's escape procedure is rebuilt. Two things hold in every 0.2.x release: the output parses to the same tree, and `fmt` is idempotent, unless it reports a loss or refuses the input. If you run `carve fmt --check` in CI, pin the engine version and expect to reformat after an upgrade. The [command line upgrade page](./upgrade-0-2/cli) has the details.
 
 Carve is pre-1.0, so a minor version (0.1 to 0.2) can change what existing documents render to. 0.2 is such a change; the [upgrade guide](./upgrade-0-2) lists every difference.
 
@@ -32,7 +32,7 @@ A 0.2 tree carries `astVersion: "2.0"`. The AST version has the form `major.mino
 - A **minor** version within 2.x adds only optional declared extensions, extension nodes with a fallback, and namespaced `data`. It adds no core field and no core node type, so a new construct first arrives as an extension node with a fallback and becomes a core node at the next major version.
 - A reader refuses a higher major version, an unknown core field or node type, an unknown required extension and an extension node without a valid fallback. It accepts every 2.x minor version it can read under those rules.
 
-Until the 0.2.0 release, contract 2.0 itself may still change; these stability rules apply from that release on. See [AST JSON](./ast-json).
+These stability rules apply from the 0.2.0 release on. See [AST JSON](./ast-json).
 
 ### Extension versions
 

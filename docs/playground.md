@@ -72,4 +72,4 @@ This example is read from a `.crv` file and rendered by the pinned 0.2 JavaScrip
 
 ## Engine revision
 
-The browser bundles used here are built from the carve-js revision named in `docs/.vitepress/build-engine.mjs`. The import, export, and upgrade tools load on first use.
+The first line of each browser bundle, `docs/.vitepress/engine.js` and `docs/.vitepress/engine-tools.js`, names the carve-js revision it was built from. The import, export, and upgrade tools load on first use.
