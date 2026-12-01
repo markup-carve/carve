@@ -111,7 +111,8 @@ jobs:
         run: carve/scripts/engine-gates.sh sweep "$SAMPLE"
       - name: Store the main replay for pull requests
         if: env.IS_PR != 'true'
-        run: node -e 'const fs = require("fs"); const [file, carve] = process.argv.slice(1); fs.writeFileSync(`${process.env.GATES}/ratchet-base.json`, JSON.stringify({ ...JSON.parse(fs.readFileSync(file, "utf8")), carveHead: carve }))' "$GATES/head.json" "$(git -C carve rev-parse HEAD)"
+        run: |
+          node -e 'const fs = require("fs"); const [file, carve] = process.argv.slice(1); fs.writeFileSync(`${process.env.GATES}/ratchet-base.json`, JSON.stringify({ ...JSON.parse(fs.readFileSync(file, "utf8")), carveHead: carve }))' "$GATES/head.json" "$(git -C carve rev-parse HEAD)"
       - name: Save the main replay
         if: env.IS_PR != 'true' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@v4
