@@ -104184,6 +104184,28 @@
    },
    "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
    "from": []
+  },
+  {
+   "id": "CC-2708",
+   "clauses": [
+    "C2-X-059"
+   ],
+   "why": "C2-X-059: Its trusted sanitizer removes unsafe elements with their descendants and unsafe attributes, then accepts only a single well-formed SVG root it can reduce to a bounded image without scripts, event attributes, active or external references, or foreign content.",
+   "summary": "a safe aria-label stays on the encoded SVG image (carve-rs#5176)",
+   "kind": "render",
+   "input": "```img\n<svg aria-label=\"1&gt;2\"><rect/></svg>\n```\n",
+   "options": {
+    "extensions": [
+     "carve.imgFence.img"
+    ],
+    "renderers": {
+     "carve.imgFence.img": "standard"
+    }
+   },
+   "expected": {
+    "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-label%3D%221%26gt%3B2%22%3E%3Crect%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+   },
+   "from": []
   }
  ]
 }
