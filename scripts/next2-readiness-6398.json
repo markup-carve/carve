@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "id": "REG-6398",
+      "summary": "HTML import reports the text value a lengthened tag name takes after the name",
+      "kind": "import",
+      "html": "<p>{<span class=\"tag\"><strong>#ins</strong></span>ztall .featured}\n## Setup</p>",
+      "expected": {
+        "carve": "\\{#insztall .featured}\n## Setup\n",
+        "diagnostics": [
+          {
+            "code": "field-unspellable",
+            "path": "/children/0/children/1/name"
+          },
+          {
+            "code": "field-unspellable",
+            "path": "/children/0/children/2/value"
+          }
+        ],
+        "diagnosticsComplete": true,
+        "diagnosticsOrdered": true
+      }
+    }
+  ]
+}
