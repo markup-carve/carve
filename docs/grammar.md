@@ -7,9 +7,9 @@ description: Where to find the 0.2 syntax and processing rules.
 
 The Carve 0.2 specification is a set of ten documents of numbered clauses, plus
 JSON tables and schemas for the rules that have the shape of a table. It lives
-in `spec/0.2/` on the `main` branch of this repository. It is a freeze
-candidate, not a released standard: the status page names the current
-candidate, what is frozen, and what is still open.
+in `spec/0.2/` on the `main` branch of this repository and is released as
+0.2.0. The status page names what is frozen, what is provisional, and what is
+still open.
 
 0.2 has no single formal grammar. The 0.1 specification was a layered EBNF
 grammar (`resources/spec/*.ebnf`, concatenated into `resources/grammar.ebnf`),

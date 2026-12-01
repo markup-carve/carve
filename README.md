@@ -28,7 +28,7 @@ INLINE
   {^superscript^}  {,subscript,}  `code`
 
 HEADINGS AND LINKS
-  # Heading
+  = Heading                    == Section, === Subsection (# also works)
   [text](https://example.com)  ![alt](image.jpg)
   [Heading][]                  link to a heading
   </#heading-id>               cross-reference with generated text
@@ -46,8 +46,9 @@ LISTS
   - [>] deferred task
   - [?] uncertain task
   - item
-  +                            continuation marker: attaches the next
-  > note                       block at its column to the item
+
+    > note                     a block indented to the item's content
+                               column belongs to the item
 
 CODE AND CONTAINERS
   ```js

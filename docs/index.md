@@ -92,7 +92,7 @@ Carve 0.2 is a source break: some 0.1 documents render differently. [What's new 
 
 ## Scope
 
-Carve 0.2 is a development version. Its freeze status identifies the current candidate. The block and inline chapters define source syntax, and the HTML chapter defines output; the [specification map](./grammar) introduces all ten documents.
+Carve 0.2 is the current version. Before 1.0 a minor release may change the grammar; see [Versioning](./versioning). The block and inline chapters define source syntax, and the HTML chapter defines output; the [specification map](./grammar) introduces all ten documents.
 
 A `.crv` file is Carve source. The 0.2 output contract is HTML. Every engine also exports Markdown, plain text, and ANSI, but that output is engine behavior outside the specification. See [security](./security) and the [specification map](./grammar#the-ten-documents) for the tooling chapter.
 

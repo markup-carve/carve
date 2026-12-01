@@ -23,7 +23,7 @@ The Carve 0.2 command line has one specified render target, HTML, and one specif
 
 The 0.2 specification does not require BBCode, Djot, or PDF routes. Every engine offers Markdown, plain text and ANSI export (`carve render --to markdown`, `--to plain`, `--to ansi`), but their output, options and export-only loss codes are engine behavior outside the specification. The one exception is `headingShift`, which the Markdown export reads and the plain-text and ANSI exports refuse.
 
-The JavaScript reference engine also imports Markdown, GFM and Djot (`carve import --from markdown`, `gfm` or `djot`) and ships `carve upgrade` for 0.1 documents. Their behavior is outside the specified path inventory. A target or bridge owned by another application should report any fields it cannot carry. See [format conversion](./format-bridges) and [Upgrading from 0.1](./upgrade-0-2).
+The JavaScript reference engine also imports Markdown, GFM, Djot and BBCode (`carve import --from markdown`, `gfm`, `djot` or `bbcode`) and ships `carve upgrade` for 0.1 documents. Their behavior is outside the specified path inventory. A target or bridge owned by another application should report any fields it cannot carry. See [format conversion](./format-bridges) and [Upgrading from 0.1](./upgrade-0-2).
 
 ## Measured on 0.1 engines
 

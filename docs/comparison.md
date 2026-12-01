@@ -4,7 +4,7 @@ description: A feature-by-feature comparison against Markdown, Djot and MDX, for
 
 # Carve, Markdown, Djot, and MDX
 
-This page compares the syntax and implementation characteristics of Carve 0.2 as specified on `main` with Markdown, Djot and MDX. Carve 0.2 is a freeze candidate, not a released standard; its development status is recorded in the specification's status document. For conversion instructions, see [Coming from Markdown](./migrate-from-markdown). For parser differences, see [Divergence from Djot](./divergence-from-djot). For 0.1 documents, use [Upgrading from 0.1](./upgrade-0-2).
+This page compares the syntax and implementation characteristics of Carve 0.2 with Markdown, Djot and MDX. For conversion instructions, see [Coming from Markdown](./migrate-from-markdown). For parser differences, see [Divergence from Djot](./divergence-from-djot). For 0.1 documents, use [Upgrading from 0.1](./upgrade-0-2).
 
 The table is maintained by the Carve project. See [Markup languages](./markup-languages) for AsciiDoc, reStructuredText, Textile and other languages.
 

@@ -6,7 +6,7 @@ description: A reading and test path for a Carve 0.2 implementation.
 
 Carve is designed to be re-implementable. The role of a block line depends only on that line, the open blocks and five facts about the lines directly above it, so a block parser reads the source in one forward pass and never waits for a later line except for a pending attribute line. Document-wide references resolve in a later pass, so a use can precede its definition. A shared conformance corpus gives reviewed inputs and expected output for every engine. This page is the starting point for writing a new parser, an editor integration or a framework plugin, and for getting it adopted into the [markup-carve](https://github.com/markup-carve) organization.
 
-The 0.2 specification is a freeze candidate, not a released standard; its status page names what is frozen, what is provisional and what is open. The extension interface is provisional and not frozen with the core. Do not use the 0.1 aggregate EBNF or its `scripts/spec` model as a 0.2 oracle: both describe 0.1 syntax.
+The 0.2 specification is released as 0.2.0; its status page names what is frozen, what is provisional and what is open. The extension interface is provisional and not frozen with the core. Do not use the 0.1 aggregate EBNF or its `scripts/spec` model as a 0.2 oracle: both describe 0.1 syntax.
 
 ## The spec surface
 
@@ -35,7 +35,7 @@ A partial tool (highlighting only, an editor grammar, a one-way converter) is st
 
 ## Test against the shared cases
 
-Pin a specific `main` commit and record that pin in your engine. The corpus in `spec/0.2/conformance/` is three JSON files with one schema:
+Pin a release tag such as `0.2.0`, or a specific `main` commit, and record that pin in your engine. The corpus in `spec/0.2/conformance/` is three JSON files with one schema:
 
 - `examples.json` holds every example of the ten documents, generated from them.
 - `clause-cases.json` holds hand-curated inputs a clause decides that no example covers.

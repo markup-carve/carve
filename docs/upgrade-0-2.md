@@ -6,7 +6,7 @@ description: Every change from Carve 0.1 to 0.2, by construct, with the 0.1 and 
 
 # Upgrading from 0.1
 
-Carve 0.2 is a source break, and it is still a development version. A 0.1 document can parse in 0.2 without an error and still render different HTML, so anyone who keeps 0.1 files has to act: authors run `carve upgrade` on each file, and hosts review their render options and stored trees. The tool rewrites what has one safe 0.2 spelling, checks each rewrite against the 0.1 HTML, and reports the rest for a person to review.
+Carve 0.2 is a source break. A 0.1 document can parse in 0.2 without an error and still render different HTML, so anyone who keeps 0.1 files has to act: authors run `carve upgrade` on each file, and hosts review their render options and stored trees. The tool rewrites what has one safe 0.2 spelling, checks each rewrite against the 0.1 HTML, and reports the rest for a person to review.
 
 The largest changes:
 
@@ -17,13 +17,13 @@ The largest changes:
 
 ## Run the rewrite tool {#tool}
 
-Start with a copy of each 0.1 `.crv` file. Build `carve-js` on `main` with `npm ci` and `npm run build`. Its CLI is `node dist/cli.js` (installed as `carve`). In a working copy of a 0.1 document:
+Start with a copy of each 0.1 `.crv` file. Install the JavaScript engine's `carve` command with `npm install -g @markup-carve/carve`. In a working copy of a 0.1 document:
 
 ```sh
-node dist/cli.js upgrade --check page.crv
-node dist/cli.js upgrade --json page.crv
-node dist/cli.js upgrade --write page.crv
-node dist/cli.js fmt --write page.crv
+carve upgrade --check page.crv
+carve upgrade --json page.crv
+carve upgrade --write page.crv
+carve fmt --write page.crv
 ```
 
 `--check` writes nothing and exits 1 when a change or human review is needed. `--json` writes a structured report. Without `--write`, upgraded source goes to standard output and the report to standard error. `--write` replaces the input after checking the old and proposed HTML. A usage error exits 2. `--force` does not bypass an HTML mismatch. Run the tool **once per 0.1 file**: it is not idempotent on already upgraded source. This `upgrade` command is specific to the JavaScript reference engine; the shared 0.2 tooling contract does not require it.

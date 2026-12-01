@@ -16,6 +16,30 @@ Releases before 0.1.6 are archived in
 - Docs highlight `carve` and `crv` fences with the carve-grammars `carve` grammar; the `carve2` grammar alias is gone.
 - The 0.1 oracle is gone from this line: `resources/` (grammar, clauses, schemas, conformance pack, drift ledgers), the `scripts/spec` model, the 0.1 corpus and fixtures under `tests/`, their scripts and npm scripts, and their CI jobs. The docs no longer publish the 0.1 rule index or the 0.1 JSON schemas. The 0.1 oracle stays on branch `0.1` for 0.1.x patch releases.
 
+### Fixes
+
+- Lint: `block-opener-without-blank-line` no longer reports the second of two stacked attribute lines above a paragraph, and it exempts only the attribute block itself (#6895, #6899).
+- Lint: `deprecated-cell-alignment` reports an alignment run before an empty cell (#6912), and `table-row-cell-count` reports a continuation row that adds a cell past the last column (#7131).
+- Lint: a footnote key defined twice and never used is reported once, and a footnote reference inside a snippet definition counts as resolved (#7118, #6926).
+- Lint: the overindented-opener messages use the 0.1 owner wording again, a footnote body is measured from the marker column plus two, and a footnote starts on its marker line, not on the attribute line above it (#7128, #7139).
+- Tooling positions count line 1 after a leading byte-order mark (C2-T-041, #6938).
+- A one-cell row of a list table gives a tight cell list (C2-M-112, #6902).
+- A frontmatter id is a lookup key and no anchor (C2-A-039, #6981), and `tabsGroup` is among the label keys only extensions write (C2-H-125, #6984).
+- `headingIds: 'ascii'` keeps the case and the characters its table cannot map; the clause no longer promises the 0.1 ids byte for byte (C2-H-022, #7173).
+- The upgrade map corrects eight rows and adds U-445 for attributed bracket spans at the 0.1 depth cap (#6909, #6951).
+
+### Improvements
+
+- A block snippet use takes no attribute line (C2-B-096, #6897).
+- HTML import: a bare `<picture>` around one `<img>` gives an image paragraph (C2-M-013, #6986); an empty `<li>` or `<dd>` holds an empty line comment, so `carve import` no longer refuses it (C2-M-116, #7161); a multi-line display formula gets no `math` role (C2-M-023, #7187); the caller's `maxNodes` budget and a 1,000-cell `colspan` clamp are specified (C2-M-114, C2-M-115, #7093).
+- Extensions: `carve.colorSwatch` claims every `:color[value]` and writes the fallback for a value that is no color (EXT-124, #6985), and an SVG child in a foreign default namespace loses its subtree (C2-X-059, #7019).
+- The apostrophe is its own smart punctuation kind, so a locale no longer turns it into a closing single quote (C2-I-105, #7160).
+- A resolved reference takes `tooltip` from its definition, `colon-fence-length-mismatch` leaves a nested anonymous div with its own closer alone, and an imported `<img>` without `src` is an image the writer reports as `image-src-unknown` (#6978).
+- The diagnostic catalog adds `migration-loss` and states the boundary of the directory migration report (#6936). The Rust engine drops its `render --to carve` value: use `carve fmt`, or `carve flatten` to expand includes (#6949, #6952).
+- Shared cases: AST limits, URL probes, `s`, `u` and `strike` import and the standard extensions (#7012); the 34 lint authoring documents of 0.1 as clause cases, with a parity job across the three engines (#7014); writer cases for 19 migrated trees (#7181); whitespace-only tails after a bare fence opener (#6916).
+- Upgrade guide: PHP and Rust API sections and the PHP `--xhtml` flag (#6906, #6954), rows for the 0.1 import modes `safe` and `semantic` (#6947), the carve-js output changes the 0.1.17 tests found (#7171), and a note that `carve fmt` output may change within 0.2.x (#7025).
+- Docs: the upgrade guide has one page per area (#6967), broken site links, navigation entries and in-site anchors are repaired (#6904, #6925), and the docs, the README and the upgrade guide describe 0.2.0 as released, with registry install lines and `carve upgrade` from the npm package (#7190).
+
 ## [0.1.14] - 2026-11-12
 
 The spec settles one attach rule for `+`, a four-step block layout, a braced table alignment spelling and a canonical `***` thematic break. The executable spec model now follows the layout clauses across lists, descriptions, quotes, notes and comments, and the corpus pins the readings the engines owe.

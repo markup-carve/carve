@@ -6,17 +6,17 @@ description: Projects that work with Carve, with their version boundaries.
 
 Everything that parses, displays, edits or converts Carve, grouped by role. All of it lives under the [markup-carve](https://github.com/markup-carve) organization.
 
-Most existing integrations target released 0.1 engines. A link here does not claim 0.2 support, and the project descriptions below were written for the 0.1 line unless a row says otherwise. Check each project's branch and engine pin before using it with 0.2 documents. The 0.2 reference implementation is [carve-js on `main`](https://github.com/markup-carve/carve-js/tree/main), and its portable contract is in the [0.2 specification](./grammar). For how engines are compared against one spec pin, and the dated 0.1 measurements, see [Implementation comparison methodology](./implementation-comparison-methodology).
+The JavaScript, PHP and Rust engines read 0.2 from their 0.2.0 release on. Many other integrations were written for 0.1 engines: a link here does not claim 0.2 support, and the project descriptions below were written for the 0.1 line unless a row says otherwise. Check each project's engine version before using it with 0.2 documents. The 0.2 reference implementation is [carve-js](https://github.com/markup-carve/carve-js), and its portable contract is in the [0.2 specification](./grammar). For how engines are compared against one spec pin, and the dated 0.1 measurements, see [Implementation comparison methodology](./implementation-comparison-methodology).
 
 ## Parsers
 
-The engines that turn Carve source into an AST and HTML. Conformance is measured against the shared [0.2 conformance cases](./conformance); the bar for "a Carve implementation" is the core (native syntax), see [Implementing Carve](./implementing-carve). Released PHP, Rust and JavaScript packages remain on the 0.1 line unless their project documents a 0.2 build. The "Tier-1 corpus passing" notes below were measured against the 0.1 corpus.
+The engines that turn Carve source into an AST and HTML. Conformance is measured against the shared [0.2 conformance cases](./conformance); the bar for "a Carve implementation" is the core (native syntax), see [Implementing Carve](./implementing-carve). Their 0.2.0 packages read 0.2; their 0.1.x packages read 0.1.
 
 | Project | Language | Status |
 |---|---|---|
-| [carve-js](https://github.com/markup-carve/carve-js) | TypeScript | Reference implementation. `main` is the 0.2 reference engine; released packages are 0.1. Tier-1 0.1 corpus passing. |
-| [carve-rs](https://github.com/markup-carve/carve-rs) | Rust | Parser and HTML renderer with a `carve` CLI. Tier-1 0.1 corpus passing. |
-| [carve-php](https://github.com/markup-carve/carve-php) | PHP | Forked from djot-php; Carve syntax implemented, 0.1 corpus passing. Powers the [PHP sandbox](https://sandbox.dereuromark.de/sandbox/carve) and wp-carve. |
+| [carve-js](https://github.com/markup-carve/carve-js) | TypeScript | Reference implementation of 0.2, with the `carve` CLI and the 0.1 upgrade tool. |
+| [carve-rs](https://github.com/markup-carve/carve-rs) | Rust | Parser, HTML renderer, importer and writer with a `carve` CLI. Crate `carve-lang`. |
+| [carve-php](https://github.com/markup-carve/carve-php) | PHP | Forked from djot-php; parser, HTML renderer, importer and writer with a `carve` CLI. Powers the [PHP sandbox](https://sandbox.dereuromark.de/sandbox/carve) and wp-carve. |
 | [carve-wasm](https://github.com/markup-carve/carve-wasm) | WASM | Browser and Node bindings for carve-rs. *Early.* |
 
 ## Language bindings
