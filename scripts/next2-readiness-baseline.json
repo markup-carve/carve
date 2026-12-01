@@ -3,7 +3,7 @@
   "engineHeads": {
     "js": "6395cb4111133b7f9d6e1911c304d1436dbbb969",
     "php": "3adda7126aa11ba905ca60e04db781dd360a5edd",
-    "rs": "3ec06d3a9d24d97b2d904d29b9a629cf43811ec3"
+    "rs": "9c4e1f1e1b1f18a226c212ea991823ad3fcc6723"
   },
   "cases": {
     "clauses/render/CC-001": "9472afcc6dd08244",
@@ -4177,9 +4177,6 @@
       "extensions/render/EXT-136": "fail"
     },
     "rs": {
-      "clauses/render/CC-2438": "fail",
-      "clauses/tree/CC-2482": "fail",
-      "clauses/tree/CC-2484": "fail",
       "clauses/import/CC-2660": "fail",
       "clauses/import/CC-2661": "fail",
       "clauses/import/CC-2662": "fail",
@@ -4192,8 +4189,7 @@
       "clauses/export/REG-7246-REF": "fail",
       "clauses/export/REG-7246-AUTO": "fail",
       "clauses/export/REG-7248": "fail",
-      "clauses/export/REG-7249": "fail",
-      "extensions/render/EXT-136": "fail"
+      "clauses/export/REG-7249": "fail"
     }
   },
   "counts": {
@@ -4280,37 +4276,37 @@
     },
     "rs": {
       "clauses": {
-        "pass": 2588,
-        "fail": 15,
+        "pass": 2605,
+        "fail": 21,
         "unsupported": 0,
         "excluded": 0,
-        "engineLocal": 4
+        "engineLocal": 10
       },
       "examples": {
-        "pass": 667,
-        "fail": 1,
+        "pass": 671,
+        "fail": 4,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0
       },
       "trees": {
         "pass": 730,
-        "fail": 0,
+        "fail": 3,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0
       },
       "extensions": {
-        "pass": 136,
-        "fail": 1,
+        "pass": 143,
+        "fail": 0,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0
       },
       "catalog": {
-        "pass": 180,
+        "pass": 181,
         "fail": 1,
-        "unsupported": 1,
+        "unsupported": 0,
         "excluded": 17,
         "engineLocal": 1
       }
@@ -4334,12 +4330,12 @@
       "messageProbes": 691
     },
     "rs": {
-      "idPercent": 99.08,
+      "idPercent": 99.09,
       "rangePercent": 100,
-      "messagePercent": 99.71,
-      "probes": 764,
+      "messagePercent": 99.57,
+      "probes": 771,
       "rangeProbes": 541,
-      "messageProbes": 691
+      "messageProbes": 698
     }
   },
   "catalogRules": {
@@ -7607,8 +7603,8 @@
         "messagePercent": 100
       },
       "migration-loss": {
-        "status": "unsupported",
-        "idPercent": 0,
+        "status": "pass",
+        "idPercent": 100,
         "rangePercent": 0,
         "messagePercent": 0
       },
