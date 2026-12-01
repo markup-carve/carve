@@ -103861,6 +103861,30 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-2694",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve-js#6048: GFM import writes a footnote definition nested in another one after its parent",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "gfm",
+    "-"
+   ],
+   "stdin": "x[^a]\n\n[^a]: outer[^b]\n\n    [^b]: inner\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "x[^a]\n\n[^a]: outer[^b]\n\n[^b]: inner\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "GFM import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
   }
  ]
 }
