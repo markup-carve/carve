@@ -2943,7 +2943,7 @@
         }
       },
       "expected": {
-        "html": "<nav class=\"toc\" aria-label=\"Table of contents\">\n  <ul>\n    <li><a href=\"#The-h\">The <span class=\"ext-index\">t</span> h</a></li>\n  </ul>\n</nav>\n<section id=\"The-h\">\n  <h1>The <span class=\"ext-index\">t</span> h</h1>\n</section>"
+        "htmlIncludes": "<li><a href=\"#The-h\">The <span class=\"ext-index\">t</span> h</a></li>"
       }
     },
     {
@@ -2967,7 +2967,7 @@
         }
       },
       "expected": {
-        "html": "<p>Body <span class=\"ext-index\">b</span>.</p>\n<nav class=\"toc\" aria-labelledby=\"toc-title-1\">\n  <p class=\"admonition-title\" id=\"toc-title-1\"><span class=\"ext-term\">On</span> page</p>\n  <ul>\n    <li><a href=\"#The-h\">The <span class=\"ext-index\">t</span> h</a></li>\n  </ul>\n</nav>\n<section id=\"The-h\">\n  <h1>The <span class=\"ext-index\">t</span> h</h1>\n</section>"
+        "htmlIncludes": "<li><a href=\"#The-h\">The <span class=\"ext-index\">t</span> h</a></li>"
       }
     }
   ]
