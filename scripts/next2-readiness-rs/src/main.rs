@@ -3,6 +3,12 @@ use serde::Deserialize;
 use std::io::{self, Read};
 use std::sync::Arc;
 use std::collections::BTreeMap;
+use std::cell::RefCell;
+
+thread_local! {
+    /// The include resolver of the current case's `files`, for the boundary calls.
+    static INCLUDES: RefCell<Option<carve::include::Includes>> = const { RefCell::new(None) };
+}
 
 fn diagnostics(items: Vec<carve::diagnostic::Diagnostic>) -> Value {
     Value::Array(items.into_iter().map(|d| json!({
@@ -146,7 +152,11 @@ fn invoke(req: Value) -> Result<Value, Value> {
 }
 
 fn invoke_text(req: &str) -> Result<Value, Value> {
-    let out = decode(&carve::api::json::call(req))?;
+    let answer = match INCLUDES.with(|slot| slot.borrow().clone()) {
+        Some(includes) => carve::api::json::call_with_includes(req, includes),
+        None => carve::api::json::call(req),
+    };
+    let out = decode(&answer)?;
     match out.get("ok") {
         Some(ok) => Ok(ok.clone()),
         None => {
@@ -318,6 +328,15 @@ fn run(c: &Value) -> Value {
             } else { refused }
         });
     }
+    if boundary && c.get("files").is_some() && c.get("host").is_some() {
+        // Host transforms run only through the boundary, so the case's files go in as its resolver.
+        let mut case = c.clone();
+        if let Some(options) = case["options"].as_object_mut() { options.remove("includes"); }
+        INCLUDES.with(|slot| *slot.borrow_mut() = options(&c["options"], c.get("files")).includes);
+        let result = run_boundary(&case, kind).unwrap_or_else(|refused| refused);
+        INCLUDES.with(|slot| *slot.borrow_mut() = None);
+        return result;
+    }
     if boundary && c.get("files").is_none() {
         return if matches!(kind, "diff" | "patch" | "fingerprint") {
             patch_case(c, kind).unwrap_or_else(|refused| refused)
@@ -414,31 +433,17 @@ fn run(c: &Value) -> Value {
             Err(error) => error,
         },
         "tree" | "refused-tree" | "supplied-tree" => {
-            if let Some(annotations) = c.get("annotations") {
-                let source = c["json"].as_str().map(str::to_owned)
-                    .unwrap_or_else(|| c["tree"].to_string());
-                if let Err(error) = carve::api::decode_tree_with(&source, carve::api::TreeReadOptions {
-                    annotations: Some(annotations),
-                }) {
-                    return json!({"accepted":false,"error":error.spec_name(),"path":error.path()});
-                }
-            }
-            let result = if let Some(source) = c["json"].as_str() { carve::reader::read_tree_json(source) }
-                else { carve::reader::read_tree_value(c["tree"].clone()) };
-            match result {
-                Ok(read) => match decode(&carve::reader::write_tree_json(&read)) {
+            // The public decoder lifts envelope declarations onto the root (C2-A-013).
+            let source = c["json"].as_str().map(str::to_owned).unwrap_or_else(|| c["tree"].to_string());
+            let read = carve::api::decode_tree_with(&source, carve::api::TreeReadOptions {
+                annotations: c.get("annotations"),
+            });
+            match read {
+                Ok(tree) => match decode(&carve::api::encode_tree(&tree)) {
                     Ok(tree) => json!({"accepted":true,"tree":tree}),
                     Err(error) => error,
                 },
-                Err(e) => {
-                    let path = match &e {
-                        carve::reader::TreeError::Schema { path, .. }
-                        | carve::reader::TreeError::Reader { path, .. }
-                        | carve::reader::TreeError::Decode { path, .. } => path.as_str(),
-                        carve::reader::TreeError::Json(_) => "",
-                    };
-                    json!({"accepted":false,"error":"CarveTreeError","path":path})
-                },
+                Err(error) => json!({"accepted":false,"error":error.spec_name(),"path":error.path()}),
             }
         }
         _ => json!({"unsupported":format!("{kind} has no 0.2 Rust API")}),
@@ -459,6 +464,26 @@ fn main() {
 mod tests {
     use super::{run, decode};
     use serde_json::json;
+
+    #[test]
+    fn host_transforms_run_with_fixture_files() {
+        let output = run(&json!({
+            "kind":"render", "input":"{{ d.crv }}\n", "options":{},
+            "files":{"d.crv":{"text":"{$x}: Hi\n"}},
+            "host":{"documentTransforms":[{"name":"sample.a","after":"/children/0",
+                "insert":{"type":"paragraph","children":[{"type":"text","value":"e"}]}}]}
+        }));
+        assert_eq!(output["html"], "<p>e</p>", "{output}");
+    }
+
+    #[test]
+    fn tree_case_returns_the_decoded_envelope_document() {
+        let envelope = r#"{"astVersion":"2.0","extensions":[{"name":"x.b","version":"1","required":false,"slots":[]}],
+            "document":{"type":"document","astVersion":"2.0","children":[]}}"#;
+        let output = run(&json!({"kind":"tree", "json":envelope, "options":{}}));
+        assert_eq!(output["tree"]["type"], "document", "{output}");
+        assert_eq!(output["tree"]["extensions"][0]["name"], "x.b", "{output}");
+    }
 
     #[test]
     fn host_code_renderer_reaches_the_rust_boundary() {
