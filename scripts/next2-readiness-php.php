@@ -130,11 +130,8 @@ function hostTransforms(array $host): array
         return new DocumentTransform($entry['name'], static function ($view) use ($entry) {
             $steps = explode('/', substr($entry['after'], 1));
             $index = (int)array_pop($steps);
-            $key = array_pop($steps);
-            $parent = $view;
-            foreach (array_chunk($steps, 2) as [$field, $at]) {
-                $parent = $field === 'children' ? $parent->children[(int)$at] : $parent->f[$field][(int)$at];
-            }
+            $parent = nativeParent($view, $steps);
+            $key = end($steps);
             if ($key === 'children') {
                 $list = &$parent->children;
             } else {
@@ -145,28 +142,17 @@ function hostTransforms(array $host): array
             } elseif (isset($entry['setValue'])) {
                 $list[$index]->f['value'] = $entry['setValue'];
             } else {
-                $inline = isset(\MarkupCarve\Carve2\Node::INLINE_PARENTS[$parent->type]);
-                $wrapped = $inline ? ['type' => 'paragraph', 'children' => [$entry['insert']]] : $entry['insert'];
-                // The wrapper declares the qualified extensions of the insert so the reader accepts it alone.
-                $declared = [];
-                $collect = static function (array $node) use (&$collect, &$declared): void {
-                    if (str_contains((string)($node['name'] ?? ''), '.') && isset($node['version'])) {
-                        $declared[$node['name']] = ['name' => $node['name'], 'version' => $node['version'], 'required' => false,
-                            'slots' => array_keys($node['slots'] ?? [])];
-                    }
-                    foreach ($node as $value) {
-                        if (is_array($value)) {
-                            $collect($value);
-                        }
-                    }
-                };
-                $collect($entry['insert']);
-                $wrapper = ['type' => 'document', 'astVersion' => '2.0', 'children' => [$wrapped]];
-                if ($declared !== []) {
-                    $wrapper['extensions'] = array_values($declared);
+                // The insert is read inside a copy of the whole view, so its context and the declarations hold.
+                $tree = (new TreeEncoder())->encode($view, null);
+                $at = &$tree;
+                foreach ($steps as $step) {
+                    $at = &$at[$step];
                 }
-                $doc = TreeReader::read(json_encode($wrapper, JSON_THROW_ON_ERROR));
-                $node = $inline ? $doc->children[0]->children[0] : $doc->children[0];
+                array_splice($at, $index + 1, 0, [$entry['insert']]);
+                unset($at);
+                $read = TreeReader::read(json_encode($tree, JSON_THROW_ON_ERROR));
+                $readParent = nativeParent($read, $steps);
+                $node = $key === 'children' ? $readParent->children[$index + 1] : $readParent->f[$key][$index + 1];
                 array_splice($list, $index + 1, 0, [$node]);
             }
             unset($list);
@@ -174,6 +160,19 @@ function hostTransforms(array $host): array
             return $view;
         });
     }, $host['documentTransforms'] ?? []);
+}
+
+/**
+ * The node that holds the list a pointer's steps end in; the last step names the list.
+ */
+function nativeParent($root, array $steps)
+{
+    $parent = $root;
+    foreach (array_chunk(array_slice($steps, 0, -1), 2) as [$field, $at]) {
+        $parent = $field === 'children' ? $parent->children[(int)$at] : $parent->f[$field][(int)$at];
+    }
+
+    return $parent;
 }
 
 function findings(array $items): array
