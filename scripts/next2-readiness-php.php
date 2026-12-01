@@ -121,29 +121,62 @@ function optionsOf(array $case): array
 }
 
 /**
- * conformance/schema.json `host.documentTransforms`: insert after a pointer or set a heading level.
+ * conformance/schema.json `host.documentTransforms`: insert after a pointer, set a heading level or a text value.
+ * The steps edit the native view in place, so the marks the engine keeps on it (authored snippet nodes) survive.
  */
 function hostTransforms(array $host): array
 {
     return array_map(static function (array $entry): DocumentTransform {
         return new DocumentTransform($entry['name'], static function ($view) use ($entry) {
-            $tree = (new TreeEncoder())->encode($view, null);
             $steps = explode('/', substr($entry['after'], 1));
             $index = (int)array_pop($steps);
-            $list = &$tree;
-            foreach ($steps as $step) {
-                $list = &$list[$step];
-            }
+            $list = &nativeList($view, $steps);
             if (isset($entry['setLevel'])) {
-                $list[$index]['level'] = $entry['setLevel'];
+                $list[$index]->f['level'] = $entry['setLevel'];
+            } elseif (isset($entry['setValue'])) {
+                $list[$index]->f['value'] = $entry['setValue'];
             } else {
-                array_splice($list, $index + 1, 0, [$entry['insert']]);
+                // The insert is read inside a copy of the whole view, so its context and the declarations hold.
+                $tree = (new TreeEncoder())->encode($view, null);
+                $at = &$tree;
+                foreach ($steps as $step) {
+                    $at = &$at[$step];
+                }
+                array_splice($at, $index + 1, 0, [$entry['insert']]);
+                unset($at);
+                $read = TreeReader::read(json_encode($tree, JSON_THROW_ON_ERROR));
+                $readList = &nativeList($read, $steps);
+                array_splice($list, $index + 1, 0, [$readList[$index + 1]]);
+                unset($readList);
             }
             unset($list);
 
-            return TreeReader::read(json_encode($tree, JSON_THROW_ON_ERROR));
+            return $view;
         });
     }, $host['documentTransforms'] ?? []);
+}
+
+/**
+ * The list of the native tree that a pointer's steps name: `children` and fields of a node, keys of a field value.
+ */
+function &nativeList($root, array $steps): array
+{
+    $at = $root;
+    $ref = null;
+    foreach ($steps as $step) {
+        if (is_object($at)) {
+            if ($step === 'children') {
+                $ref = &$at->children;
+            } else {
+                $ref = &$at->f[$step];
+            }
+        } else {
+            $ref = &$ref[ctype_digit($step) ? (int)$step : $step];
+        }
+        $at = $ref;
+    }
+
+    return $ref;
 }
 
 function findings(array $items): array
