@@ -38,7 +38,7 @@ Releases before 0.1.6 are archived in
 - The diagnostic catalog adds `migration-loss` and states the boundary of the directory migration report (#6936). The Rust engine drops its `render --to carve` value: use `carve fmt`, or `carve flatten` to expand includes (#6949, #6952).
 - Shared cases: AST limits, URL probes, `s`, `u` and `strike` import and the standard extensions (#7012); the 34 lint authoring documents of 0.1 as clause cases, with a parity job across the three engines (#7014); writer cases for 19 migrated trees (#7181); whitespace-only tails after a bare fence opener (#6916).
 - Upgrade guide: PHP and Rust API sections and the PHP `--xhtml` flag (#6906, #6954), rows for the 0.1 import modes `safe` and `semantic` (#6947), the carve-js output changes the 0.1.17 tests found (#7171), and a note that `carve fmt` output may change within 0.2.x (#7025).
-- Docs: the upgrade guide has one page per area (#6967), and broken site links, navigation entries and in-site anchors are repaired (#6904, #6925).
+- Docs: the upgrade guide has one page per area (#6967), broken site links, navigation entries and in-site anchors are repaired (#6904, #6925), and the docs, the README and the upgrade guide describe 0.2.0 as released, with registry install lines and `carve upgrade` from the npm package (#7190).
 
 ## [0.1.14] - 2026-11-12
 
