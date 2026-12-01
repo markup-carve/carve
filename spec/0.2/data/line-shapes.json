@@ -288,6 +288,17 @@
               }
             ],
             [
+              { "part": "ref", "ref": "div_name" },
+              {
+                "part": "optional",
+                "sequence": [{ "part": "space", "min": 1 }, { "part": "ref", "ref": "quoted_title" }]
+              },
+              {
+                "part": "optional",
+                "sequence": [{ "part": "space", "min": 1 }, { "part": "ref", "ref": "bracket_label" }]
+              }
+            ],
+            [
               { "part": "space", "min": 1 },
               { "part": "ref", "ref": "div_sigil" }
             ],

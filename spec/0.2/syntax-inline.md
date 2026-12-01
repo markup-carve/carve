@@ -519,7 +519,7 @@ Raw inline is no host, so the attribute block behind its marker attaches to noth
 
 **C2-I-039** Glued attribute blocks after one host merge, in the order written: classes add up, a later id or key replaces an earlier one of the same name, and a later language part replaces an earlier one.
 
-**Exception C2-I-040** The block with no part, `{}` or braces around spaces, is valid only in the glued run after a bracket pair, where it adds nothing: `[a]{}` is a span with no attributes. Everywhere else it is text. It is read only behind a pair that is a span, also behind another block of that span; behind a link, an inline footnote or an inline extension it is text.
+**Exception C2-I-040** The block with no part, `{}` or braces around spaces, is valid only in the glued run after a bracket pair, where it adds nothing: `[a]{}` is a span with no attributes, and `:x[a]{}` an inline extension with none. Everywhere else it is text. It is read only behind a pair that is a span or an inline extension, also behind another block of that host; behind a link or an inline footnote it is text.
 
 The order inside a block is that of C2-B-098, and the tree keeps no order between the kinds of parts (C2-A-033).
 
@@ -563,6 +563,22 @@ Example 23 (generated)
 
 ```html
 <p><strong class="c">bold</strong> <code class="c">code</code> <a href="https://a.b" class="c">https://a.b</a> <span class="ext-note c">x</span></p>
+```
+
+:::
+
+An empty block behind an inline extension adds nothing, as behind a span (C2-I-040).
+
+Example 133 (unverified, C2-I-040)
+
+::: compare
+
+```carve
+:x[a]{} and :x[a]{}{.c} and [a](u){}
+```
+
+```html
+<p><span class="ext-x">a</span> and <span class="ext-x c">a</span> and <a href="u">a</a>{}</p>
 ```
 
 :::
@@ -1894,7 +1910,9 @@ These four forms start with a sigil: the at-sign for a mention, `#` for a tag, `
 
 **C2-I-093** A symbol is `:`, a name and `:`. The name is a letter, a digit, `+` or `-`, then letters, digits, `_`, `+` and `-`. It does not end with a hyphen.
 
-**C2-I-094** An inline extension is `:`, a name, `[`, content and the matching `]`. The name is a letter or `_`, then letters, digits, `_` and `-`, and the bracket is glued to it. The content is inline content. Unclosed, the form is text.
+**C2-I-094** An inline extension is `:`, a name, `[`, content and the matching `]`. The name is a letter or `_`, then letters, digits, `_` and `-`, and does not end with `_` or `-`; the bracket is glued to it. The content is inline content. Unclosed, the form is text.
+
+**Exception C2-I-129** An inline extension does not start directly behind a colon, unless that colon is a backslash escape. So `std::vec[0]` and `::name[x]` hold no extension, and `\::name[x]` holds the extension `name` behind a literal colon. A braced comment between the two colons counts as nothing (C2-I-026).
 
 **C2-I-095** A mention, a tag and a symbol are atoms. An inline extension is a bracket construct.
 
@@ -1986,6 +2004,22 @@ Example 87 (unverified)
 
 ```html
 <p>é@user and _<span class="mention"><strong>@user</strong></span></p>
+```
+
+:::
+
+An extension name does not end with a hyphen or an underscore, and an extension does not start behind a colon. A backslash before the first colon leaves the second one free (C2-I-094, C2-I-129).
+
+Example 132 (unverified, C2-I-094, C2-I-129)
+
+::: compare
+
+```carve
+std::vec[0] and ::name[x] and \::name[x] and :a-[x] and :a_b[x]
+```
+
+```html
+<p>std::vec[0] and ::name[x] and :<span class="ext-name">x</span> and :a-[x] and <span class="ext-a_b">x</span></p>
 ```
 
 :::
@@ -2517,7 +2551,7 @@ There is no fixed budget for the inline chapter.
 | Math spans | 1 | 0 | 1 | 1 |
 | Raw inline | 1 | 0 | 2 | 1 |
 | Comments | 4 | 1 | 4 | 2 |
-| Attribute blocks | 12 | 2 | 7 | 5 |
+| Attribute blocks | 12 | 2 | 7 | 6 |
 | The opening brace | 2 | 0 | 3 | 1 |
 | Emphasis and strong | 8 | 3 | 7 | 6 |
 | Braced delimiters | 9 | 1 | 6 | 4 |
@@ -2525,7 +2559,7 @@ There is no fixed budget for the inline chapter.
 | Links and images | 12 | 1 | 6 | 2 |
 | Reference resolution | 13 | 3 | 5 | 17 |
 | Footnotes | 3 | 0 | 1 | 2 |
-| Mention, tag, symbol and inline extension | 6 | 0 | 3 | 3 |
+| Mention, tag, symbol and inline extension | 7 | 1 | 3 | 4 |
 | Cross-references | 2 | 0 | 1 | 1 |
 | Abbreviations | 3 | 1 | 1 | 0 |
 | Citations | 1 | 0 | 0 | 1 |
@@ -2534,9 +2568,9 @@ There is no fixed budget for the inline chapter.
 | The depth limit | 1 | 0 | 0 | 3 |
 | The fallback rule | 2 | 0 | 2 | 0 |
 | The display math line | 1 | 0 | 1 | 0 |
-| **Total** | **110** | **14** | **69** | **62** |
+| **Total** | **111** | **15** | **69** | **64** |
 
-The chapter has 110 clauses, 14 of them exceptions, and 131 examples. The clause count includes the exceptions. Freeze candidate 4 deleted C2-I-027, C2-I-037, C2-I-038, C2-I-044, C2-I-054 and C2-I-065, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-I-022, C2-I-041 and C2-I-045, whose rule other clauses state or give; their ids are not reused.
+The chapter has 111 clauses, 15 of them exceptions, and 133 examples. The clause count includes the exceptions. Freeze candidate 4 deleted C2-I-027, C2-I-037, C2-I-038, C2-I-044, C2-I-054 and C2-I-065, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-I-022, C2-I-041 and C2-I-045, whose rule other clauses state or give; their ids are not reused.
 
 For comparison, counted with the rubric of the inline review (one atomic statement per rule):
 

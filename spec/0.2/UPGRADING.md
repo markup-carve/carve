@@ -742,6 +742,19 @@ A ruling of 26 November decides #6832: a paragraph that a tight list item writes
 | --- | --- | --- | --- |
 | U-444 | The first paragraph of a tight item or of a one-block description that holds only images, `- ![a](a.png)` ⏎ `  ![b](b.png)` ⏎ `- c`, or `: ![a](a.png) ![b](b.png)` below a term; or the first paragraph of a tight item that a bare block image follows, `- a` ⏎ `+` ⏎ `![x](i.png)` ⏎ `- b`, which U-014 rewrites to a blank line **SILENT** | The paragraph keeps its `<p>` (C2-H-018, Exception C2-M-013, C2-M-012): `<li><p><img src="a.png" alt="a">` ⏎ `<img src="b.png" alt="b"></p></li>`, and `<li><p>a</p>` before the bare `<img>`. 0.1 wrote both bare. A first paragraph with text and no block image after it, `- a b`, stays bare. | Review by hand: no 0.2 source writes the paragraph bare, so a style or script that expects the `<img>` directly in `<li>` or `<dd>` finds a `<p>` around it; report |
 
+### Ruling of 1 December 2026: inline extension names and glued div names
+
+A ruling of 1 December settles four points against the remark directive syntax, so that documents written for it read closer to what their authors meant.
+
+| You write | 0.1 | 0.2 | Clause |
+| --- | --- | --- | --- |
+| `std::vec[0]`, `::name[x]` | `std:` and an inline extension | text; `\::name[x]` keeps the extension behind a literal colon | C2-I-129 |
+| `:a-[x]`, `:a_[x]` | an extension named `a-` or `a_` | text | C2-I-094 |
+| `:x[a]{}` | the extension, then the text `{}` | the extension with no attributes | C2-I-040 |
+| `:::note` | text, reported by `block-marker-as-text` | the admonition `note`; `carve fmt` writes `::: note` | C2-B-119 |
+
+A title or a label glued to the colons, as `:::[x]` or `:::"T"`, stays text, and a sigil still needs the space: `:::>` is text.
+
 ### Ruling audit of 26 November 2026: lint
 
 The ruling audit of 26 November (#6812, group 6) settles four lint points for 0.2.0:

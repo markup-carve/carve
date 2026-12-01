@@ -42,7 +42,7 @@
       "content": "inline",
       "host": true,
       "unclosed": "text",
-      "clauses": ["C2-I-036", "C2-I-094", "C2-I-095"]
+      "clauses": ["C2-I-036", "C2-I-040", "C2-I-094", "C2-I-095", "C2-I-129"]
     },
     {
       "name": "inline_footnote",
