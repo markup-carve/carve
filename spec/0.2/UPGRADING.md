@@ -1287,6 +1287,7 @@ Porting the carve-js 0.1.17 test suite to 0.2 turned up these changes in what th
 | Empty reference destination | `text` ⏎ `[p]: <>` writes `text` ⏎ `\[p]: <>` | `text` ⏎ `[p]: <>` | GFM reads the line as paragraph text, since it directly follows `text`. A Carve definition needs a nonempty destination, so the text needs no escape (C2-B-083). |
 | HTML link inside a link label | `[x <a href="/y">y</a>](/z)` writes `[x y](/z)` | The inner tags stay raw HTML spans and show as escaped text while `rawHtml` is off | Remove the inner anchor: a link inside a link is invalid HTML, so `rawHtml: true` is no replacement. |
 | Hyphens in a table cell | `\|---\|x\|` as a body row writes `\| \-\-\- \| x \|` | `\| -\-- \| x \|` | Canonical spelling (C2-W-099). |
+| Line break inside an angle destination | `[a](<a\` ⏎ `b>)` is a link, `[a](a\%0Ab)` | Text: `[a](<a\` ⏎ `b>)`, one paragraph with a hard break | GFM allows no line ending inside `<...>`. Write the destination on one line. |
 
 #### Djot import
 
