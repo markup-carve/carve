@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-01T18:30:39.375Z",
+  "generatedAt": "2026-12-01T18:45:47.645Z",
   "engineHeads": {
-    "carve-js": "6bc43de8b0ce92de08b3ca469afa312751b0ec83",
-    "carve-php": "6a47888e7a8d58a8f64c7d0bd72a220febe32cfe",
+    "carve-js": "691da36d61ab0dfd74d477e1bd10940d76b5cda4",
+    "carve-php": "c4b6c54d821bc5fe87cb4ace989ea369a1f82487",
     "carve-rs": "514c927c698b0f2a43e1a788491502bf0455bdfb"
   },
   "areas": [
@@ -66,10 +66,10 @@
         "rate": 100
       },
       "cli": {
-        "pass": 182,
+        "pass": 187,
         "fail": 0,
         "unsupported": 0,
-        "total": 182,
+        "total": 187,
         "rate": 100
       },
       "lint": {
@@ -246,10 +246,10 @@
         "rate": 100
       },
       "cli": {
-        "pass": 174,
+        "pass": 178,
         "fail": 0,
         "unsupported": 0,
-        "total": 174,
+        "total": 178,
         "rate": 100
       },
       "lint": {
