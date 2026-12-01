@@ -11,6 +11,23 @@ publishes the pass rate per engine and area below.
 ## Current numbers
 
 <!-- conformance-table:start -->
+Measured 2026-12-01 against the main heads of carve-js [`161471775`](https://github.com/markup-carve/carve-js/commit/161471775b15fd3ae7ec47a6db0b88afb3c2d8d2), carve-php [`3adda7126`](https://github.com/markup-carve/carve-php/commit/3adda7126aa11ba905ca60e04db781dd360a5edd), carve-rs [`3ec06d3a9`](https://github.com/markup-carve/carve-rs/commit/3ec06d3a9d24d97b2d904d29b9a629cf43811ec3).
+
+| Area | carve-js | carve-php | carve-rs |
+|---|---:|---:|---:|
+| render | 100.00% (829 / 829) | 99.76% (827 / 829) | 99.88% (828 / 829) |
+| import | 100.00% (204 / 204) | 100.00% (204 / 204) | 100.00% (204 / 204) |
+| export | 100.00% (4 / 4) | 100.00% (4 / 4) | 100.00% (4 / 4) |
+| format | 100.00% (150 / 150) | 100.00% (150 / 150) | 100.00% (150 / 150) |
+| write | 100.00% (131 / 131) | 100.00% (131 / 131) | 100.00% (131 / 131) |
+| parse | 100.00% (178 / 178) | 100.00% (178 / 178) | 100.00% (178 / 178) |
+| cli | 100.00% (172 / 172) | 100.00% (172 / 172) | 100.00% (172 / 172) |
+| lint | 99.77% (850 / 852) | 100.00% (852 / 852) | 100.00% (852 / 852) |
+| tree | 100.00% (794 / 794) | 100.00% (794 / 794) | 99.75% (792 / 794) |
+| examples | 100.00% (666 / 666) | 100.00% (666 / 666) | 100.00% (666 / 666) |
+| extensions | 100.00% (135 / 135) | 100.00% (135 / 135) | 100.00% (135 / 135) |
+| catalog | 98.90% (180 / 182) | 99.45% (181 / 182) | 99.45% (181 / 182) |
+| upgrade | 100.00% (3100 / 3100) | not measured | not measured |
 <!-- conformance-table:end -->
 
 A cell shows the pass rate to two decimals and the passing cases over all cases
