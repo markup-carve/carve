@@ -64,6 +64,7 @@
     { "name": "footnote_definition", "stanza": false, "clauses": ["C2-B-012", "C2-B-024"] },
     { "name": "heading", "stanza": false, "clauses": ["C2-B-012", "C2-B-024"] },
     { "name": "include", "stanza": true, "clauses": ["C2-B-012", "C2-B-024", "C2-B-123"] },
+    { "name": "leaf_extension", "stanza": true, "clauses": ["C2-B-024", "C2-B-239"] },
     { "name": "link_definition", "stanza": false, "clauses": ["C2-B-012", "C2-B-024"] },
     { "name": "ordered", "stanza": true, "clauses": ["C2-B-012", "C2-B-024", "C2-B-123"] },
     { "name": "quote", "stanza": false, "clauses": ["C2-B-012", "C2-B-024"] }

@@ -23322,7 +23322,7 @@
    "clauses": [
     "C2-X-012"
    ],
-   "why": "C2-X-012: A name without a declared and enabled matcher stays the core node that the parser built: an inline source extension, a div with its first class, or a code block.",
+   "why": "C2-X-012: A name without a declared and enabled matcher stays the core node that the parser built: an inline source extension, a leaf extension, a div with its first class, or a code block.",
    "summary": "with only the tabs extension enabled, an inline tabs extension, a tabs code block and a top-level tab div stay core nodes",
    "kind": "parse",
    "input": ":tabs[x]\n\n```tabs\ny\n```\n\n::: tab \"A\"\nz\n:::\n",
@@ -23387,7 +23387,7 @@
    "clauses": [
     "C2-X-012"
    ],
-   "why": "C2-X-012: A name without a declared and enabled matcher stays the core node that the parser built: an inline source extension, a div with its first class, or a code block.",
+   "why": "C2-X-012: A name without a declared and enabled matcher stays the core node that the parser built: an inline source extension, a leaf extension, a div with its first class, or a code block.",
    "summary": "without the extension option a tabs div stays a core div",
    "kind": "parse",
    "input": ":::: tabs\n::: tab \"A\"\nx\n:::\n::::\n",
@@ -24053,7 +24053,7 @@
    "clauses": [
     "C2-X-027"
    ],
-   "why": "C2-X-027: A Carve writer with a source record writes the canonical `:name[body]`, colon-run div or fenced code block form under C2-W-039 and C2-W-040",
+   "why": "C2-X-027: A Carve writer with a source record writes the canonical `:name[body]`, `::name[body]`, colon-run div or fenced code block form under C2-W-039 and C2-W-040",
    "summary": "the tabs tree is written back as the colon-run div of its source record",
    "kind": "write",
    "tree": {
@@ -103857,6 +103857,153 @@
         "box"
        ]
       }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2694",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A leaf extension line is decided by its shape and not by inline parsing: the line consists of `::`, a name glued to it, `[`, a label, the matching `]`, optional attribute blocks glued to it (C2-I-039, C2-I-040), and trailing spaces or tabs.",
+   "summary": "a leaf extension line with inline content in its label and an empty attribute block",
+   "kind": "render",
+   "input": "::a[x *y*]{}\n",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"ext-a\">x <strong>y</strong></div>",
+    "children": [
+     {
+      "type": "leaf_extension",
+      "name": "a",
+      "children": [
+       {
+        "type": "text",
+        "value": "x "
+       },
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "y"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2695",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A label that does not close on the line, or any other text behind the closing bracket and its attribute blocks, makes the line no leaf extension line.",
+   "summary": "text behind the bracket makes the line a paragraph",
+   "kind": "render",
+   "input": "::a[x] y\n",
+   "options": {},
+   "expected": {
+    "html": "<p>::a[x] y</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "::a[x] y"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2696",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A leaf extension line is decided by its shape and not by inline parsing: the line consists of `::`, a name glued to it, `[`, a label, the matching `]`, optional attribute blocks glued to it (C2-I-039, C2-I-040), and trailing spaces or tabs.",
+   "summary": "a name with no bracket is paragraph text",
+   "kind": "render",
+   "input": "::a\n",
+   "options": {},
+   "expected": {
+    "html": "<p>::a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "::a"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2697",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: The name has the shape of an inline extension name (C2-I-094).",
+   "summary": "a name that ends with a hyphen is no leaf extension name",
+   "kind": "render",
+   "input": "::a-[x]\n",
+   "options": {},
+   "expected": {
+    "html": "<p>::a-[x]</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "::a-[x]"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2698",
+   "clauses": [
+    "C2-B-239"
+   ],
+   "why": "C2-B-239: A line that an open paragraph or stanza takes as a lazy line (C2-B-024), and a line of a line block, is text, in which the second colon starts no inline extension (C2-I-129).",
+   "summary": "a leaf extension line below paragraph text is a lazy line",
+   "kind": "render",
+   "input": "p\n::a[x]\n",
+   "options": {},
+   "expected": {
+    "html": "<p>p\n::a[x]</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "p"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "::a[x]"
+       }
+      ]
      }
     ]
    },

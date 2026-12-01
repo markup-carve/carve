@@ -55,7 +55,7 @@ The `qr` extension is not part of the standard catalog. It is off unless a host 
 
 ## The extension surface
 
-Carve 0.2 keeps its syntax fixed. An extension cannot add a delimiter or line shape. Instead it claims one of three existing core forms after the core parser has finished: an inline `:name[content]`, a named div (`::: name`), or a fenced code block by its language. The QR extension needs no new parser at all: core already parses a fenced code block and records its language.
+Carve 0.2 keeps its syntax fixed. An extension cannot add a delimiter or line shape. Instead it claims one of four existing core forms after the core parser has finished: an inline `:name[content]`, a one-line leaf `::name[label]`, a named div (`::: name`), or a fenced code block by its language. The QR extension needs no new parser at all: core already parses a fenced code block and records its language.
 
 An extension has two parts. The definition claims core nodes and transforms each into an extension node; the renderer turns that node into HTML. This excerpt shows the fields of the JavaScript types that this page uses:
 

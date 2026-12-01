@@ -28,7 +28,9 @@ This document defines the extension interface for Carve 0.2.0.
 
 **C2-X-011** The fence matcher receives that language, the title, the bracket label, parsed attributes and the code text value.
 
-**C2-X-012** A name without a declared and enabled matcher stays the core node that the parser built: an inline source extension, a div with its first class, or a code block.
+**C2-X-080** A block leaf matcher claims a `leaf_extension` by its name (C2-B-238) and receives that name, the parsed label as inline children and the parsed attributes.
+
+**C2-X-012** A name without a declared and enabled matcher stays the core node that the parser built: an inline source extension, a leaf extension, a div with its first class, or a code block.
 
 **C2-X-013** An extension adds no sigil, line shape or delimiter in 0.2.0.
 
@@ -56,11 +58,11 @@ This document defines the extension interface for Carve 0.2.0.
 
 **C2-X-024** A source transform carries a `source` record with `form`, `name`, canonical `body` text, and any quoted title or bracket label, plus the core node's attributes on the extension node. The class a div takes from its name (C2-B-119) is no attribute of the extension node: `{#t .k}` above `:::: tabs` gives the attributes `id` `t` and the class `k`. Where the fallback is the claimed core node, it is that node without these attributes, which the extension node holds, so the fallback HTML of C2-X-035 writes each of them once.
 
-**C2-X-025** `source.form` is `inline`, `div` or `fence`, and `source.name` is the claimed source name. A reader refuses a `source.name` that no matcher of its form can claim: for `div` a name that makes no plain div (C2-B-127), for `fence` a language that opens no `code_block`, for `inline` a name that is no inline extension name (C2-I-094).
+**C2-X-025** `source.form` is `inline`, `leaf`, `div` or `fence`, and `source.name` is the claimed source name. A reader refuses a `source.name` that no matcher of its form can claim: for `div` a name that makes no plain div (C2-B-127), for `fence` a language that opens no `code_block`, for `inline` and `leaf` a name that is no inline extension name (C2-I-094).
 
 **C2-X-026** `source.body` is the canonical Carve spelling of the claimed node's content, without its opener, closer or attached outer attributes.
 
-**C2-X-027** A Carve writer with a source record writes the canonical `:name[body]`, colon-run div or fenced code block form under C2-W-039 and C2-W-040 and writes the extension node's attributes in the core attribute form.
+**C2-X-027** A Carve writer with a source record writes the canonical `:name[body]`, `::name[body]`, colon-run div or fenced code block form under C2-W-039 and C2-W-040 and writes the extension node's attributes in the core attribute form.
 
 **C2-X-028** A Carve writer without a source record writes the fallback and reports `structure-unspellable` at the extension node.
 
@@ -339,11 +341,11 @@ A Pandoc bridge can carry a quoted span as matching opening and closing `smart_p
 
 | Section | Clauses |
 | --- | ---: |
-| Registration and matching | 14 |
+| Registration and matching | 15 |
 | Transformation and carriage | 17 |
 | Resolution, rendering and equality | 14 |
 | Standard extension: tabs | 11 |
 | Standard extension source forms | 4 |
 | Standard extensions of the 0.1 catalog | 18 |
 | Writing consistency | 1 |
-| **Total** | **79** |
+| **Total** | **80** |

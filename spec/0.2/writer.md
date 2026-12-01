@@ -873,6 +873,8 @@ Written:
 
 **C2-W-116** Every other inline node is written in the one spelling its syntax clause gives: a mention as `@name` and a tag as `#name` (C2-I-090), a symbol as `:name:` (C2-I-093), an unqualified inline extension as `:name[content]` (C2-I-094), superscript as `{^text^}` and subscript as `{,text,}` (C2-I-057), an insertion as `{+text+}` and a deletion as `{-text-}`, an editorial comment as `{#text#}` (C2-I-063), an inline footnote as `^[content]` (C2-I-089), a footnote reference as `[^label]` (C2-I-087), a cross-reference as `</#id>` (C2-I-096), an autolink as its target in angle brackets, which for the email form is its `text` (C2-I-073, C2-A-216), a no-break space as a backslash and a space (C2-I-011), a literal-text span as `!` glued to a code span (C2-I-018), raw inline as a code span with `{=format}` glued to it (C2-I-021), and an `abbreviation` as its `key`, the word as typed. A `caption_number` is written as `#`, the mark of C2-B-207; only its number is a resolution result (C2-A-133, C2-A-162) and is not written. An inline node that needs content and has none in a supplied tree, such as an emphasis, a span or a link text with no children where the syntax needs at least one character, has no spelling: the writer leaves it out and reports `structure-unspellable`. A `cell_paragraph` is written as the content of its cell (C2-W-062).
 
+**C2-W-160** A `leaf_extension` is written as one line: `::`, its name, `[`, its label written as the content of an inline extension (C2-W-116), `]`, and its attributes as one attribute block glued to the bracket, with no attribute line. A label that holds a line break has no spelling on one line, and the writer reports `field-unspellable`.
+
 An email autolink is written as its visible text, and a `mailto:` URL as its URL (C2-W-116, C2-A-216).
 
 Example 10 (unverified)
@@ -983,6 +985,7 @@ Written:
 - a run of three or more stars alone on any line of a paragraph (C2-B-159, C2-B-200);
 - a brace block with content alone on a line, which would be an attribute line (C2-B-090, C2-B-193);
 - `{{` and `}}` around a whole line (C2-B-156);
+- `::`, a name and a bracketed label that fill the first line of a paragraph, which would be a leaf extension line (C2-B-238);
 - `---` on line 1 of the document (C2-B-161), and a typed `---` opener after a blank line or pending top-level attribute lines (C2-B-232, C2-B-233);
 - `%%` at the start of a line or after whitespace (C2-B-133).
 
@@ -1642,11 +1645,11 @@ Totals over the 82 clauses: 28 ported, 8 simplified, 6 removed, 40 out of scope.
 | Layout | 23 | 3 | 0 | 4 |
 | Canonical forms: blocks | 25 | 0 | 0 | 22 |
 | Canonical forms: tables | 13 | 0 | 2 | 2 |
-| Canonical forms: inline | 14 | 1 | 0 | 2 |
+| Canonical forms: inline | 15 | 1 | 0 | 2 |
 | The sidecar | 6 | 0 | 0 | 1 |
 | Escaping | 17 | 0 | 1 | 1 |
 | `carve fmt` | 3 | 0 | 3 | 2 |
 | Diagnostics and lint | 25 | 0 | 0 | 3 |
-| **Total** | **150** | **6** | **6** | **41** |
+| **Total** | **151** | **6** | **6** | **41** |
 
-The document has 150 clauses, 6 of them marked with the word "Exception", and 47 examples, 6 generated and 41 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.
+The document has 151 clauses, 6 of them marked with the word "Exception", and 47 examples, 6 generated and 41 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.

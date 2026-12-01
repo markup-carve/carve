@@ -248,7 +248,7 @@ An *interrupter* is a line that ends an open paragraph without a blank line. The
 
 **Exception C2-B-022** A description list is not a list for interrupter (b): a list marker at its column, directly after term or description text, is a lazy line, and `list-marker-without-blank-line` reports it.
 
-**C2-B-024** Every line that is not one of the six interrupters and not a region marker line (C2-B-137) is a lazy line of an open paragraph. These lines are no interrupters and so are lazy lines: a heading, a quote, an attribute line, a definition, an include directive, a block snippet use (C2-B-237), a `%%` comment other than a region marker (C2-B-137), and a list marker that interrupter (b) does not take (C2-B-015). An open stanza of a line block takes lazy lines as an open paragraph does, as in 0.1, except a heading, a quote, an attribute line and a definition, which end the stanza: `- ::: |`, `  a`, `b` is one stanza of two lines in the item. A lazy include directive or list marker is a line of text of the stanza (C2-B-123). So is a lazy snippet use, whose use is an inline use (C2-I-128). A lazy `%%` line, one that the container of the line block does not own, is a comment-only line (C2-B-137) and no line of the stanza: its comment is an inline child at the end of the `line` above it, and the stanza goes on below it. A `%%` line that the container owns is a line of the body and is text (C2-B-135).
+**C2-B-024** Every line that is not one of the six interrupters and not a region marker line (C2-B-137) is a lazy line of an open paragraph. These lines are no interrupters and so are lazy lines: a heading, a quote, an attribute line, a definition, an include directive, a leaf extension line (C2-B-239), a block snippet use (C2-B-237), a `%%` comment other than a region marker (C2-B-137), and a list marker that interrupter (b) does not take (C2-B-015). An open stanza of a line block takes lazy lines as an open paragraph does, as in 0.1, except a heading, a quote, an attribute line and a definition, which end the stanza: `- ::: |`, `  a`, `b` is one stanza of two lines in the item. A lazy include directive or list marker is a line of text of the stanza (C2-B-123). So is a lazy snippet use, whose use is an inline use (C2-I-128). A lazy `%%` line, one that the container of the line block does not own, is a comment-only line (C2-B-137) and no line of the stanza: its comment is an inline child at the end of the `line` above it, and the stanza goes on below it. A `%%` line that the container owns is a line of the body and is text (C2-B-135).
 
 `b` is not indented, so the item does not own it, but it is a lazy line of the open stanza, and the item stays open (C2-B-024).
 
@@ -5138,6 +5138,30 @@ Example 179 (generated)
 
 **C2-B-198** A display math line is decided by its shape and not by inline parsing: the line consists of exactly one display math span, `$$` glued to a code span, optional attribute blocks glued to it, and trailing spaces or tabs. A span that closes on a later line is not such a line.
 
+**C2-B-238** A leaf extension line is decided by its shape and not by inline parsing: the line consists of `::`, a name glued to it, `[`, a label, the matching `]`, optional attribute blocks glued to it (C2-I-039, C2-I-040), and trailing spaces or tabs. The name has the shape of an inline extension name (C2-I-094). The label is inline content on that line: a bracket pair inside it nests as in an inline extension, and a bracket that a backslash escapes does not count. A label that does not close on the line, or any other text behind the closing bracket and its attribute blocks, makes the line no leaf extension line. A term mark is `::` and a space (C2-B-067), so a leaf extension line never opens a term.
+
+**C2-B-239** A leaf extension line is a block of one line and not an interrupter, a `leaf_extension` (C2-A-222) whose name is the name of the line and whose children are its label. It stands wherever a block may start, at the top level and in a list item, a quote, a div, a footnote and a description after the prefixes of its containers. A line that an open paragraph or stanza takes as a lazy line (C2-B-024), and a line of a line block, is text, in which the second colon starts no inline extension (C2-I-129). An attribute line above it attaches to it as to any block (C2-B-090), and the blocks glued to its bracket merge after that line, in the order written (C2-I-039).
+
+The name is glued to `::`, the attribute line and the glued block merge, and an empty label gives an empty element (C2-B-238, C2-B-239, C2-H-218).
+
+Example 297 (unverified, C2-B-238, C2-B-239, C2-H-218)
+
+::: compare
+
+```carve
+{#v}
+::youtube[Launch *video*]{.wide v=dQw4w9WgXcQ}
+
+::embed[]
+```
+
+```html
+<div id="v" class="ext-youtube wide" v="dQw4w9WgXcQ">Launch <strong>video</strong></div>
+<div class="ext-embed"></div>
+```
+
+:::
+
 A table row (C2-B-166) is one line as well; a heading may continue on indented lines (C2-B-154). The reference engine that generated the two include examples reports the include as unresolved and prints the directive.
 
 Example 180 (generated)
@@ -7000,15 +7024,15 @@ Budget: at most 25 exceptions. Every normative statement of the chapter has a cl
 | Comments | 12 | 2 | 14 | 10 |
 | Captions | 6 | 0 | 12 | 3 |
 | Headings | 5 | 0 | 3 | 6 |
-| One-line constructs | 12 | 0 | 8 | 5 |
+| One-line constructs | 14 | 0 | 8 | 6 |
 | Thematic break | 2 | 0 | 4 | 1 |
 | Frontmatter | 8 | 0 | 5 | 2 |
 | Tables | 35 | 0 | 22 | 21 |
 | The fallback rule | 2 | 0 | 3 | 1 |
 | Facts set at close | 1 | 0 | 2 | 0 |
-| **Total** | **216** | **8** | **170** | **126** |
+| **Total** | **218** | **8** | **170** | **127** |
 
-The chapter has 216 clauses, and 8 exceptions against a budget of 25. The clause count includes the exceptions. Clause ids are stable: a clause added after id 191 takes the next free number and stands at the end of its section, so ids are not in document order from there on. Freeze candidate 4 deleted C2-B-006, C2-B-023, C2-B-047, C2-B-056, C2-B-134, C2-B-139, C2-B-142, C2-B-143 and C2-B-177, and freeze candidate 5 deleted C2-B-086, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-B-002, C2-B-063, C2-B-064, C2-B-094, C2-B-099, C2-B-103, C2-B-114, C2-B-129, C2-B-144 and C2-B-150, whose rule other clauses state or give; their ids are not reused.
+The chapter has 218 clauses, and 8 exceptions against a budget of 25. The clause count includes the exceptions. Clause ids are stable: a clause added after id 191 takes the next free number and stands at the end of its section, so ids are not in document order from there on. Freeze candidate 4 deleted C2-B-006, C2-B-023, C2-B-047, C2-B-056, C2-B-134, C2-B-139, C2-B-142, C2-B-143 and C2-B-177, and freeze candidate 5 deleted C2-B-086, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-B-002, C2-B-063, C2-B-064, C2-B-094, C2-B-099, C2-B-103, C2-B-114, C2-B-129, C2-B-144 and C2-B-150, whose rule other clauses state or give; their ids are not reused.
 
 ## Not covered
 

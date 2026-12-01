@@ -755,6 +755,15 @@ A ruling of 1 December settles four points against the remark directive syntax, 
 
 A title or a label glued to the colons, as `:::[x]` or `:::"T"`, stays text, and a sigil still needs the space: `:::>` is text.
 
+### Ruling of 1 December 2026: the leaf extension line
+
+A ruling of 1 December adds a one-line block form for extensions, the counterpart of the inline `:name[content]` and of the remark leaf directive: `::name[label]{attrs}` alone on its line (C2-B-238, C2-B-239). It gives a `leaf_extension` node (C2-A-222), renders as `<div class="ext-NAME">` around the label without a handler (C2-H-218), and a block leaf matcher can claim it (C2-X-080).
+
+| You write | 0.1 | 0.2 |
+| --- | --- | --- |
+| `::youtube[Launch video]{v=x}` alone on a line | `:` and an inline extension in a paragraph | a leaf extension: `<div class="ext-youtube" v="x">Launch video</div>` |
+| `::a[x] y`, or `::a[x]` below paragraph text | `:` and an inline extension | paragraph text (C2-I-129) |
+
 ### Ruling audit of 26 November 2026: lint
 
 The ruling audit of 26 November (#6812, group 6) settles four lint points for 0.2.0:

@@ -53,6 +53,7 @@ H<sub>2</sub>O and mc<sup>2</sup>, and a <strong>bold</strong>face word.</p>
 | `[^1]` and `^[inline note]` | footnote | reference and inline form |
 | `[span]{.class}` | span | `{...}` adds a class, id or attributes |
 | `:name[content]{attrs}` | inline extension | the syntax is core; a handler is an extension ✦ |
+| `::name[label]{attrs}` | leaf extension: a block of one line, such as an embed | the syntax is core; a handler is an extension ✦ |
 | `@user`, `#tag` | mention, tag | |
 
 ::: compare

@@ -26,7 +26,7 @@ Carve 0.2 has three kinds of behavior:
 
 The 0.1 names Tier 1, Tier 2 and Tier 3 are gone. In 0.1 a tier said which engines shipped a feature. In 0.2 the line is simpler: core behavior is the same everywhere, and every extension, standard or not, is something a host turns on.
 
-An extension never adds syntax. It claims a node that core parsing already built: an inline `:name[content]`, a named div, or a fenced code block. A document that uses an extension therefore parses the same way with or without it, and a reader without the extension still gets readable output.
+An extension never adds syntax. It claims a node that core parsing already built: an inline `:name[content]`, a leaf `::name[label]`, a named div, or a fenced code block. A document that uses an extension therefore parses the same way with or without it, and a reader without the extension still gets readable output.
 
 ### Standard catalog (quick reference) {#feature-tiers-quick-reference}
 
