@@ -2921,6 +2921,54 @@
       "expected": {
         "htmlIncludes": "<nav class=\"toc\" aria-label=\"Table of contents\"></nav>"
       }
+    },
+    {
+      "id": "EXT-137",
+      "extension": "carve.toc",
+      "summary": "a heading holding an inline extension keeps its entry with the extension rendered",
+      "clauses": [
+        "C2-X-022",
+        "C2-X-053",
+        "C2-X-072"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= The :index[t] h\n",
+      "options": {
+        "extensions": [
+          "carve.toc"
+        ],
+        "renderers": {
+          "carve.toc": "standard"
+        }
+      },
+      "expected": {
+        "htmlIncludes": "<li><a href=\"#The-h\">The <span class=\"ext-index\">t</span> h</a></li>"
+      }
+    },
+    {
+      "id": "EXT-138",
+      "extension": "carve.tocPlacement",
+      "summary": "inline extensions in a heading, the placement title and its body keep the placed table",
+      "clauses": [
+        "C2-X-022",
+        "C2-X-053",
+        "C2-X-072"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "::: toc \":term[On] page\"\nBody :index[b].\n:::\n\n= The :index[t] h\n",
+      "options": {
+        "extensions": [
+          "carve.tocPlacement"
+        ],
+        "renderers": {
+          "carve.tocPlacement": "standard"
+        }
+      },
+      "expected": {
+        "htmlIncludes": "<li><a href=\"#The-h\">The <span class=\"ext-index\">t</span> h</a></li>"
+      }
     }
   ]
 }
