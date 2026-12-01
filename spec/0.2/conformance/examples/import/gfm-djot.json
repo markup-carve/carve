@@ -17,6 +17,22 @@
    "expected": {
     "carve": "!\\[T\\[^a[b\\]c\\]](/i)\n"
    }
+  },
+  {
+   "id": "import-html-title-quoted-code-span-6041",
+   "importFormat": "html",
+   "input": "<aside class=\"admonition note\"><p class=\"admonition-title\"><code>x\"y</code> <strong>s</strong> tail</p><p>b</p></aside>",
+   "options": {},
+   "expected": {
+    "carve": "::: note \"`x\\\"y` *s* tail\"\nb\n:::\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/title/0/value"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
   }
  ]
 }
