@@ -463,10 +463,15 @@ function spawnAsync(file, argv, { cwd, input, timeout }) {
   return new Promise(done => {
     const child = spawn(file, argv, { cwd })
     const out = [], err = []
-    let error
+    let error, bytes = 0
     const timer = setTimeout(() => { error ??= Object.assign(new Error(`${file} timed out`), { code: 'ETIMEDOUT' }); child.kill('SIGKILL') }, timeout)
-    child.stdout.on('data', chunk => out.push(chunk))
-    child.stderr.on('data', chunk => err.push(chunk))
+    // The 20 MB cap spawnSync's maxBuffer gave: a runaway engine is a case failure, not an exhausted runner.
+    const collect = into => chunk => {
+      bytes += chunk.length
+      if (bytes > 20 * 1024 * 1024) { error ??= Object.assign(new Error(`${file} output over 20 MB`), { code: 'ENOBUFS' }); child.kill('SIGKILL') } else into.push(chunk)
+    }
+    child.stdout.on('data', collect(out))
+    child.stderr.on('data', collect(err))
     child.stdin.on('error', e => { error ??= e })
     child.on('error', e => { error ??= e })
     child.on('close', status => { clearTimeout(timer); done({ status, stdout: Buffer.concat(out).toString('utf8'), stderr: Buffer.concat(err).toString('utf8'), error }) })
@@ -716,6 +721,7 @@ if (regressions.length) console.error(`Readiness regressions:\n${regressions.joi
 if (regressions.length && args.has('--report-only') && process.env.GITHUB_ACTIONS) for (const line of regressions) console.log(`::warning title=Readiness regression::${line}`)
 if (forbiddenReports.length) process.exitCode = 1
 if (args.has('--write-baseline') && engineList.length < 3) throw new Error('--write-baseline needs all three engines; drop --engines')
+if (args.has('--write-baseline') && !upgrade) throw new Error('--write-baseline needs the upgrade replay; drop --skip-upgrade')
 if (args.has('--write-baseline') && !sampled) {
   if (regressions.length && !args.has('--force')) throw new Error('Cannot write the readiness baseline over regressions; fix them, or pass --force and give the reason in the commit')
   writeFileSync(baselinePath, nextBaseline())
