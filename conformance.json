@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-01T23:36:06.137Z",
+  "generatedAt": "2026-12-01T23:57:53.253Z",
   "engineHeads": {
     "carve-js": "d1b8358c516acb4e714f9cfa2cf1deedacc1620c",
     "carve-php": "f146538b2461f9e84ee9a91a8a467570ef3dab39",
-    "carve-rs": "028f7a2bb0aeea54e5a334b4b37c70f01e9b4062"
+    "carve-rs": "594d4fc53b0592fb8b221f62087004f8daddf558"
   },
   "areas": [
     "render",
@@ -31,17 +31,17 @@
         "rate": 100
       },
       "import": {
-        "pass": 222,
+        "pass": 224,
         "fail": 0,
         "unsupported": 0,
-        "total": 222,
+        "total": 224,
         "rate": 100
       },
       "export": {
-        "pass": 11,
+        "pass": 15,
         "fail": 0,
         "unsupported": 0,
-        "total": 11,
+        "total": 15,
         "rate": 100
       },
       "format": {
@@ -125,16 +125,16 @@
       },
       "import": {
         "pass": 222,
-        "fail": 0,
+        "fail": 2,
         "unsupported": 0,
-        "total": 222,
-        "rate": 100
+        "total": 224,
+        "rate": 99.11
       },
       "export": {
-        "pass": 11,
+        "pass": 15,
         "fail": 0,
         "unsupported": 0,
-        "total": 11,
+        "total": 15,
         "rate": 100
       },
       "format": {
@@ -211,18 +211,18 @@
         "rate": 99.76
       },
       "import": {
-        "pass": 219,
-        "fail": 3,
+        "pass": 220,
+        "fail": 4,
         "unsupported": 0,
-        "total": 222,
-        "rate": 98.65
+        "total": 224,
+        "rate": 98.21
       },
       "export": {
-        "pass": 6,
-        "fail": 5,
+        "pass": 7,
+        "fail": 8,
         "unsupported": 0,
-        "total": 11,
-        "rate": 54.55
+        "total": 15,
+        "rate": 46.67
       },
       "format": {
         "pass": 152,
@@ -246,10 +246,10 @@
         "rate": 100
       },
       "cli": {
-        "pass": 185,
+        "pass": 186,
         "fail": 0,
         "unsupported": 0,
-        "total": 185,
+        "total": 186,
         "rate": 100
       },
       "lint": {
