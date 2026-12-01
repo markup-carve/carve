@@ -103865,6 +103865,30 @@
   {
    "id": "CC-2694",
    "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve-js#6048: GFM import writes a footnote definition nested in another one after its parent",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "gfm",
+    "-"
+   ],
+   "stdin": "x[^a]\n\n[^a]: outer[^b]\n\n    [^b]: inner\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "x[^a]\n\n[^a]: outer[^b]\n\n[^b]: inner\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "GFM import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2695",
+   "clauses": [
     "C2-B-238"
    ],
    "why": "C2-B-238: A leaf extension line is decided by its shape and not by inline parsing: the line consists of `::`, a name glued to it, `[`, a label, the matching `]`, optional attribute blocks glued to it (C2-I-039, C2-I-040), and trailing spaces or tabs.",
@@ -103899,7 +103923,7 @@
    "from": []
   },
   {
-   "id": "CC-2695",
+   "id": "CC-2696",
    "clauses": [
     "C2-B-238"
    ],
@@ -103925,7 +103949,7 @@
    "from": []
   },
   {
-   "id": "CC-2696",
+   "id": "CC-2697",
    "clauses": [
     "C2-B-238"
    ],
@@ -103951,7 +103975,7 @@
    "from": []
   },
   {
-   "id": "CC-2697",
+   "id": "CC-2698",
    "clauses": [
     "C2-B-238"
    ],
@@ -103977,7 +104001,7 @@
    "from": []
   },
   {
-   "id": "CC-2698",
+   "id": "CC-2699",
    "clauses": [
     "C2-B-239"
    ],

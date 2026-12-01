@@ -33,6 +33,33 @@
     ],
     "diagnosticsComplete": true
    }
+  },
+  {
+   "id": "import-markdown-angle-autolink-6046",
+   "importFormat": "markdown",
+   "input": "<https://example.org/0>\n",
+   "options": {},
+   "expected": {
+    "carve": "<https://example.org/0>\n"
+   }
+  },
+  {
+   "id": "import-markdown-full-reference-6046",
+   "importFormat": "markdown",
+   "input": "[x][k]\n\n[k]: /u\n",
+   "options": {},
+   "expected": {
+    "carve": "[x][k]\n\n[k]: /u\n"
+   }
+  },
+  {
+   "id": "import-gfm-nested-definition-carriers-6046",
+   "importFormat": "gfm",
+   "input": "<!-- carve: :: Outer -->\n**Outer**\n\n<!-- carve: : -->\nbody\n\n<!-- carve:2 :: Inner -->\n**Inner**\n\n<!-- carve:2 : -->\ninner body\n\n<!-- carve:2 -->\n\n<!-- carve: -->\n",
+   "options": {},
+   "expected": {
+    "carve": ":: Outer\n: body\n\n  :: Inner\n  : inner body\n"
+   }
   }
  ]
 }
