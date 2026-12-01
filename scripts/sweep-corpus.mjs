@@ -11,6 +11,11 @@
 //   freeze --candidates=<file> --report=<file> --fmt=<dir> --import=<dir> --export=<dir>
 //                                                 keep cases the three engine mains agree on, or where one engine differs
 //                                                 under a ticket the bundle names; write corpus, allow list and manifest
+//   accept --report=<file>[,<file>...] --ticket=<repo#N>
+//                                                 a ruled change carve-js main implements: the carve-js output of every
+//                                                 case the carve-js report lists becomes its expected output
+//   allow  --report=<file>[,<file>...] --engine=e --ticket=<repo#N>
+//                                                 every unallowed difference in the report goes on the allow list
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
@@ -148,13 +153,60 @@ function freeze({ candidates: file, report: reportFile, ...bundles }) {
   }
   corpus.sort((a, b) => a.id.split('/').slice(1).join('/').localeCompare(b.id.split('/').slice(1).join('/')) || a.id.localeCompare(b.id))
   mkdirSync(dir, { recursive: true })
-  writeFileSync(corpusFile, gzipSync(corpus.map(c => JSON.stringify(c)).join('\n') + '\n', { level: 9 }))
-  const sorted = Object.fromEntries(Object.entries(allow).map(([engine, rows]) => [engine, Object.fromEntries(Object.entries(rows).sort(([a], [b]) => a.localeCompare(b)))]))
-  writeFileSync(allowFile, JSON.stringify(sorted, null, 2) + '\n')
+  writeCorpus(corpus)
+  writeAllow(allow)
   const surfaces = Object.fromEntries(Object.entries(Object.groupBy(corpus, c => surfaceOf(c.id))).map(([s, rows]) => [s, rows.length]))
   const manifest = { frozen: new Date().toISOString().slice(0, 10), bundles: ['sweep-fmt-2026-12-01', 'sweep-import-2026-12-01', 'sweep-export-2026-12-01'], engineHeads: report.engineHeads, maxInputBytes, candidates: cases.length, cases: corpus.length, surfaces, excluded, allowed: Object.fromEntries(Object.entries(allow).map(([e, rows]) => [e, Object.keys(rows).length])), sample: defaultSample }
   writeFileSync(resolve(dir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
   return manifest
+}
+
+function writeCorpus(corpus) {
+  writeFileSync(corpusFile, gzipSync(corpus.map(c => JSON.stringify(c)).join('\n') + '\n', { level: 9 }))
+}
+function writeAllow(allow) {
+  const sorted = Object.fromEntries(Object.entries(allow).map(([engine, rows]) => [engine, Object.fromEntries(Object.entries(rows).sort(([a], [b]) => a.localeCompare(b)))]))
+  writeFileSync(allowFile, JSON.stringify(sorted, null, 2) + '\n')
+}
+const readFailures = (files, engine) => {
+  const reports = files.split(',').map(file => JSON.parse(readFileSync(resolve(file), 'utf8')))
+  if (reports.some(r => !r.failures?.[engine])) throw new Error(`sweep-corpus: a report has no ${engine} results`)
+  return { failures: Object.assign({}, ...reports.map(r => r.failures[engine])), cases: reports.reduce((n, r) => n + (r.cases ?? 0), 0) }
+}
+const ticketOption = ticket => {
+  if (!/^carve(?:-js|-php|-rs)?#\d+$/.test(ticket ?? '')) throw new Error('sweep-corpus: --ticket=<carve|carve-js|carve-php|carve-rs>#N is required')
+  return ticket
+}
+const updateManifest = change => {
+  const file = resolve(dir, 'manifest.json')
+  const manifest = JSON.parse(readFileSync(file, 'utf8'))
+  writeFileSync(file, JSON.stringify(change(manifest), null, 2) + '\n')
+}
+
+// The frozen expected output moves only with a ruled change carve-js main already implements.
+export function accept({ corpus, failures, ticket }) {
+  const changed = []
+  const next = corpus.map(c => {
+    const row = failures[c.id]
+    if (!row) return c
+    if (row.error !== undefined) throw new Error(`sweep-corpus: ${c.id} fails with ${row.error}; an error is not an expected output`)
+    const value = c.kind === 'export' ? row.output : row.carve
+    if (typeof value !== 'string') throw new Error(`sweep-corpus: ${c.id} has no output in the report`)
+    changed.push(c.id)
+    return { ...c, expected: c.kind === 'export' ? { output: value } : { carve: value } }
+  })
+  const ids = new Set(corpus.map(c => c.id))
+  const unknown = Object.keys(failures).filter(id => !ids.has(id))
+  if (unknown.length) throw new Error(`sweep-corpus: the report names cases outside the corpus: ${unknown.slice(0, 5).join(', ')}`)
+  return { corpus: next, changed, ticket }
+}
+
+export function allowDifferences({ allow, failures, engine, ticket, corpus }) {
+  const ids = new Set(corpus.map(c => c.id))
+  const unknown = Object.keys(failures).filter(id => !ids.has(id))
+  if (unknown.length) throw new Error(`sweep-corpus: the report names cases outside the corpus: ${unknown.slice(0, 5).join(', ')}`)
+  const added = Object.keys(failures).filter(id => !allow[engine]?.[id])
+  return { allow: { ...allow, [engine]: { ...allow[engine], ...Object.fromEntries(added.map(id => [id, ticket])) } }, added }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -186,7 +238,26 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const out = candidates(bundles)
     writeFileSync(resolve(option('out')), JSON.stringify(out.map(c => ({ ...c, area: 'sweep' }))))
     console.log(`sweep-corpus: ${out.length} candidates`)
+  } else if (command === 'accept') {
+    const ticket = ticketOption(option('ticket'))
+    const corpus = loadCorpus()
+    const { failures, cases } = readFailures(option('report'), 'js')
+    // A sampled replay would leave the other changed cases on the old output.
+    if (cases !== corpus.length) throw new Error(`sweep-corpus: accept needs a full replay (${corpus.length} cases), the reports cover ${cases}`)
+    const result = accept({ corpus, failures, ticket })
+    if (!result.changed.length) throw new Error('sweep-corpus: the carve-js replay matches the corpus; nothing to accept')
+    writeCorpus(result.corpus)
+    updateManifest(m => ({ ...m, accepted: [...(m.accepted ?? []), { ticket, cases: result.changed.length }] }))
+    console.log(`sweep-corpus: ${result.changed.length} expected outputs moved to the carve-js output under ${ticket}`)
+  } else if (command === 'allow') {
+    const engine = option('engine')
+    if (!engines.includes(engine)) throw new Error('sweep-corpus: --engine=js|php|rs is required')
+    const ticket = ticketOption(option('ticket'))
+    const result = allowDifferences({ allow: JSON.parse(readFileSync(allowFile, 'utf8')), failures: readFailures(option('report'), engine).failures, engine, ticket, corpus: loadCorpus() })
+    writeAllow(result.allow)
+    updateManifest(m => ({ ...m, allowed: { ...m.allowed, [engine]: Object.keys(result.allow[engine]).length } }))
+    console.log(`sweep-corpus: ${result.added.length} ${engine} differences allowed under ${ticket}`)
   } else if (command === 'freeze') {
     console.log(JSON.stringify(freeze({ candidates: option('candidates'), report: option('report'), ...bundles }), null, 2))
-  } else throw new Error('usage: sweep-corpus.mjs cases|check|candidates|freeze (see the header)')
+  } else throw new Error('usage: sweep-corpus.mjs cases|check|accept|allow|candidates|freeze (see the header)')
 }

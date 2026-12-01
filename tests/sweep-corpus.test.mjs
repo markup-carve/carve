@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { check, sample, loadCorpus, markdown } from '../scripts/sweep-corpus.mjs'
+import { check, sample, loadCorpus, markdown, accept, allowDifferences } from '../scripts/sweep-corpus.mjs'
 
 const cases = Array.from({ length: 50 }, (_, i) => ({ id: `format/case-${i}` }))
 
@@ -36,4 +36,28 @@ test('the committed corpus is valid and every allow entry names a corpus case an
     assert.ok(ids.has(id), `${engine} allow entry ${id} is not a corpus case`)
     assert.match(ticket, /^carve(-js|-php|-rs)?#\d+$/)
   }
+})
+
+test('accept moves the expected output of the reported cases to the carve-js output', () => {
+  const corpus = [
+    { id: 'import/a', kind: 'import', expected: { carve: 'old\n' } },
+    { id: 'export-plain/b', kind: 'export', expected: { output: 'old\n' } },
+    { id: 'format/c', kind: 'format', expected: { carve: 'same\n' } },
+  ]
+  const failures = { 'import/a': { status: 'fail', carve: 'new\n' }, 'export-plain/b': { status: 'fail', output: 'new\n' } }
+  const result = accept({ corpus, failures, ticket: 'carve#1' })
+  assert.deepEqual(result.changed, ['import/a', 'export-plain/b'])
+  assert.deepEqual(result.corpus.map(c => c.expected), [{ carve: 'new\n' }, { output: 'new\n' }, { carve: 'same\n' }])
+  assert.throws(() => accept({ corpus, failures: { 'import/a': { status: 'fail', error: 'Boom' } }, ticket: 'carve#1' }), /not an expected output/)
+  assert.throws(() => accept({ corpus, failures: { 'format/x': { status: 'fail', carve: '' } }, ticket: 'carve#1' }), /outside the corpus/)
+})
+
+test('allow adds only the differences not already allowed, under the given ticket', () => {
+  const allow = { js: {}, php: {}, rs: { 'format/a': 'carve-rs#1' } }
+  const failures = { 'format/a': { status: 'fail' }, 'import/b': { status: 'fail' } }
+  const corpus = [{ id: 'format/a' }, { id: 'import/b' }]
+  const result = allowDifferences({ allow, failures, engine: 'rs', ticket: 'carve#2', corpus })
+  assert.deepEqual(result.added, ['import/b'])
+  assert.deepEqual(result.allow.rs, { 'format/a': 'carve-rs#1', 'import/b': 'carve#2' })
+  assert.throws(() => allowDifferences({ allow, failures: { 'format/x': {} }, engine: 'rs', ticket: 'carve#2', corpus }), /outside the corpus/)
 })
