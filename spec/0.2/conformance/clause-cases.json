@@ -102902,6 +102902,265 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-2660",
+   "clauses": [
+    "C2-M-066",
+    "C2-M-030"
+   ],
+   "why": "C2-M-066: With it off, every comment, every element of the treatment `raw` and every `data-carve-raw` span (C2-H-186) is dropped with its content and attributes, and each is reported with one `import-element-dropped` entry whose `foreignType` is its tag name or `#comment` (C2-M-081).",
+   "summary": "carve#7236: raw script inside code is dropped and reported",
+   "kind": "import",
+   "html": "<pre><code>a<script>secret</script>b</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "ab\n"
+     }
+    ],
+    "carve": "```\nab\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2661",
+   "clauses": [
+    "C2-M-066",
+    "C2-M-030"
+   ],
+   "why": "C2-M-066: With it off, every comment, every element of the treatment `raw` and every `data-carve-raw` span (C2-H-186) is dropped with its content and attributes, and each is reported with one `import-element-dropped` entry whose `foreignType` is its tag name or `#comment` (C2-M-081).",
+   "summary": "carve#7236: raw style inside code is dropped and reported",
+   "kind": "import",
+   "html": "<pre><code>a<style>secret</style>b</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "ab\n"
+     }
+    ],
+    "carve": "```\nab\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2662",
+   "clauses": [
+    "C2-M-066",
+    "C2-M-030"
+   ],
+   "why": "C2-M-066: With it off, every comment, every element of the treatment `raw` and every `data-carve-raw` span (C2-H-186) is dropped with its content and attributes, and each is reported with one `import-element-dropped` entry whose `foreignType` is its tag name or `#comment` (C2-M-081).",
+   "summary": "carve#7236: raw noscript inside code is dropped and reported",
+   "kind": "import",
+   "html": "<pre><code>a<noscript>secret</noscript>b</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "ab\n"
+     }
+    ],
+    "carve": "```\nab\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2663",
+   "clauses": [
+    "C2-M-066",
+    "C2-M-030"
+   ],
+   "why": "C2-M-066: With it off, every comment, every element of the treatment `raw` and every `data-carve-raw` span (C2-H-186) is dropped with its content and attributes, and each is reported with one `import-element-dropped` entry whose `foreignType` is its tag name or `#comment` (C2-M-081).",
+   "summary": "carve#7236: raw script inside code is dropped and reported",
+   "kind": "import",
+   "html": "<pre>a<script>secret</script>b</pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "ab\n"
+     }
+    ],
+    "carve": "```\nab\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2664",
+   "clauses": [
+    "C2-M-066",
+    "C2-M-030"
+   ],
+   "why": "C2-M-066: With it off, every comment, every element of the treatment `raw` and every `data-carve-raw` span (C2-H-186) is dropped with its content and attributes, and each is reported with one `import-element-dropped` entry whose `foreignType` is its tag name or `#comment` (C2-M-081).",
+   "summary": "carve#7236: raw style inside code is dropped and reported",
+   "kind": "import",
+   "html": "<p><code>a<style>s</style>b</code></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "ab"
+       }
+      ]
+     }
+    ],
+    "carve": "`ab`\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2665",
+   "clauses": [
+    "C2-M-066",
+    "C2-M-030"
+   ],
+   "why": "C2-M-066: With it off, every comment, every element of the treatment `raw` and every `data-carve-raw` span (C2-H-186) is dropped with its content and attributes, and each is reported with one `import-element-dropped` entry whose `foreignType` is its tag name or `#comment` (C2-M-081).",
+   "summary": "carve#7236: raw template inside code is dropped and reported",
+   "kind": "import",
+   "html": "<pre><code>a<template>secret</template>b</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "ab\n"
+     }
+    ],
+    "carve": "```\nab\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2666",
+   "clauses": [
+    "C2-M-066",
+    "C2-M-030"
+   ],
+   "why": "C2-M-066: With it off, every comment, every element of the treatment `raw` and every `data-carve-raw` span (C2-H-186) is dropped with its content and attributes, and each is reported with one `import-element-dropped` entry whose `foreignType` is its tag name or `#comment` (C2-M-081).",
+   "summary": "carve#7236: raw #comment inside code is dropped and reported",
+   "kind": "import",
+   "html": "<pre><code>a<!-- c -->b</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "ab\n"
+     }
+    ],
+    "carve": "```\nab\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+,
+  {
+   "clauses": [
+    "C2-M-066"
+   ],
+   "why": "C2-M-066: With it off, every comment, every element of the treatment `raw` and every `data-carve-raw` span (C2-H-186) is dropped with its content and attributes, and each is reported with one `import-element-dropped` entry whose `foreignType` is its tag name or `#comment` (C2-M-081).",
+   "kind": "import",
+   "from": [],
+   "id": "CC-2667",
+   "summary": "carve#7236: raw script outside code is dropped and reported",
+   "html": "<p>a<script>secret</script>b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "ab"
+       }
+      ]
+     }
+    ],
+    "carve": "ab\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "clauses": [
+    "C2-M-066"
+   ],
+   "why": "C2-M-066: With it off, every comment, every element of the treatment `raw` and every `data-carve-raw` span (C2-H-186) is dropped with its content and attributes, and each is reported with one `import-element-dropped` entry whose `foreignType` is its tag name or `#comment` (C2-M-081).",
+   "kind": "import",
+   "from": [],
+   "id": "CC-2668",
+   "summary": "carve#7236: rawHtml on keeps the former code value without a drop report",
+   "html": "<pre><code>a<script>secret</script>b</code></pre>",
+   "options": {
+    "rawHtml": true
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "asecretb\n"
+     }
+    ],
+    "carve": "```\nasecretb\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
   }
  ]
 }
