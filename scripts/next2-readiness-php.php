@@ -121,27 +121,57 @@ function optionsOf(array $case): array
 }
 
 /**
- * conformance/schema.json `host.documentTransforms`: insert after a pointer or set a heading level.
+ * conformance/schema.json `host.documentTransforms`: insert after a pointer, set a heading level or a text value.
+ * The steps edit the native view in place, so the marks the engine keeps on it (authored snippet nodes) survive.
  */
 function hostTransforms(array $host): array
 {
     return array_map(static function (array $entry): DocumentTransform {
         return new DocumentTransform($entry['name'], static function ($view) use ($entry) {
-            $tree = (new TreeEncoder())->encode($view, null);
             $steps = explode('/', substr($entry['after'], 1));
             $index = (int)array_pop($steps);
-            $list = &$tree;
-            foreach ($steps as $step) {
-                $list = &$list[$step];
+            $key = array_pop($steps);
+            $parent = $view;
+            foreach (array_chunk($steps, 2) as [$field, $at]) {
+                $parent = $field === 'children' ? $parent->children[(int)$at] : $parent->f[$field][(int)$at];
+            }
+            if ($key === 'children') {
+                $list = &$parent->children;
+            } else {
+                $list = &$parent->f[$key];
             }
             if (isset($entry['setLevel'])) {
-                $list[$index]['level'] = $entry['setLevel'];
+                $list[$index]->f['level'] = $entry['setLevel'];
+            } elseif (isset($entry['setValue'])) {
+                $list[$index]->f['value'] = $entry['setValue'];
             } else {
-                array_splice($list, $index + 1, 0, [$entry['insert']]);
+                $inline = isset(\MarkupCarve\Carve2\Node::INLINE_PARENTS[$parent->type]);
+                $wrapped = $inline ? ['type' => 'paragraph', 'children' => [$entry['insert']]] : $entry['insert'];
+                // The wrapper declares the qualified extensions of the insert so the reader accepts it alone.
+                $declared = [];
+                $collect = static function (array $node) use (&$collect, &$declared): void {
+                    if (str_contains((string)($node['name'] ?? ''), '.') && isset($node['version'])) {
+                        $declared[$node['name']] = ['name' => $node['name'], 'version' => $node['version'], 'required' => false,
+                            'slots' => array_keys($node['slots'] ?? [])];
+                    }
+                    foreach ($node as $value) {
+                        if (is_array($value)) {
+                            $collect($value);
+                        }
+                    }
+                };
+                $collect($entry['insert']);
+                $wrapper = ['type' => 'document', 'astVersion' => '2.0', 'children' => [$wrapped]];
+                if ($declared !== []) {
+                    $wrapper['extensions'] = array_values($declared);
+                }
+                $doc = TreeReader::read(json_encode($wrapper, JSON_THROW_ON_ERROR));
+                $node = $inline ? $doc->children[0]->children[0] : $doc->children[0];
+                array_splice($list, $index + 1, 0, [$node]);
             }
             unset($list);
 
-            return TreeReader::read(json_encode($tree, JSON_THROW_ON_ERROR));
+            return $view;
         });
     }, $host['documentTransforms'] ?? []);
 }
