@@ -104247,6 +104247,44 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2705",
+   "clauses": [
+    "C2-A-027",
+    "C2-M-046",
+    "C2-M-052",
+    "C2-I-036",
+    "C2-W-117"
+   ],
+   "why": "C2-A-027: Every typed node may carry the common fields `attrs`, `data`, `pos`, `segments`, `metadata`, `dir` and `lang`, as far as its schema definition allows. C2-M-046: `<br>` is a `hard_break`. C2-M-052: Where the row says `key`, the attribute is a key of `attrs` with its name and its value as they stand, in the order the parser gives, except the attribute that C2-M-047 spells in upper case. C2-I-036: The hosts are: a span, a link, an image, an autolink, a reference, a code span without a raw marker (C2-I-021), a literal-text span, a math span, a footnote reference, an inline footnote, a symbol, an inline extension, an editorial comment, and every closed emphasis, strong or braced span. C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "carve#7250: a harmless attribute on br stays on the hard_break and the writer reports it as unspellable",
+   "kind": "import",
+   "html": "<p>a<br aria-label=\"KEPT\">b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       { "type": "text", "value": "a" },
+       { "type": "hard_break", "attrs": { "keyValues": [["aria-label", "KEPT"]] } },
+       { "type": "text", "value": "b" }
+      ]
+     }
+    ],
+    "carve": "a\\\nb\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/attrs",
+      "severity": "warning",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
