@@ -333,6 +333,9 @@ function hostTransforms(host) {
 }
 const parseOptions = options => Object.fromEntries(Object.entries(options).filter(([key]) => ['includes', 'extensions', 'headingIds', 'positions'].includes(key)))
 const lintOptions = options => Object.fromEntries(Object.entries(options).filter(([key]) => ['includes', 'extensions', 'rules', 'platforms', 'headingIds'].includes(key)))
+// A catalog extension adds `renderers` and `transforms` for rendering; lint refuses both (C2-H-137) unless the case gave them.
+const withoutBundleKeys = (options, given = {}) => Object.fromEntries(Object.entries(options)
+  .filter(([key]) => !['renderers', 'transforms'].includes(key) || key in given))
 function jsRun(c) {
   if (c.host?.limits && typeof jsLimitHook?.withSnippetLimits !== 'function') return { unsupported: 'host limits are not offered' }
   return jsLimitHook ? jsLimitHook.withSnippetLimits(c.host?.limits, () => jsRunCase(c)) : jsRunCase(c)
@@ -396,7 +399,7 @@ function jsRunCase(c) {
     }
     if (kind === 'layout') { const r = js.parseWithLayout(input, options); return { tree: r.document, layout: r.layout, diagnostics: r.diagnostics } }
     if (kind === 'parse') { const r = js.parseWithDiagnostics(input, options); return { tree: r.document, diagnostics: r.diagnostics, suppressed: r.suppressedDiagnostics } }
-    if (kind === 'lint') return { diagnostics: js.lint(typeof input === 'string' ? input : input.toString('utf8'), options), ...(c.area === 'examples' ? { tree: js.parse(input, parseOptions(options)) } : {}) }
+    if (kind === 'lint') return { diagnostics: js.lint(typeof input === 'string' ? input : input.toString('utf8'), withoutBundleKeys(options, c.options)), ...(c.area === 'examples' ? { tree: js.parse(input, parseOptions(options)) } : {}) }
     if (kind === 'render' || kind === 'include') {
       if (c.host && typeof js.renderWithDocumentTransforms !== 'function') return { unsupported: 'renderWithDocumentTransforms is not offered' }
       const { transforms = [], ...renderOptions } = options
