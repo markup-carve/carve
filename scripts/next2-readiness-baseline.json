@@ -4121,7 +4121,8 @@
     "extensions/render/EXT-133": "ce8ac146706cc209",
     "extensions/render/EXT-134": "6877318aff8c3635",
     "extensions/render/EXT-135": "4c13ccd6a463420b",
-    "clauses/export/REG-7244": "0381a82257a33d4d"
+    "clauses/export/REG-7244": "0381a82257a33d4d",
+    "extensions/render/REG-6027": "003b712fc968de28"
   },
   "caseFailures": {
     "js": {
@@ -4164,7 +4165,7 @@
         "engineLocal": 0
       },
       "extensions": {
-        "pass": 135,
+        "pass": 136,
         "fail": 0,
         "unsupported": 0,
         "excluded": 0,
@@ -4208,7 +4209,7 @@
         "engineLocal": 0
       },
       "extensions": {
-        "pass": 135,
+        "pass": 136,
         "fail": 0,
         "unsupported": 0,
         "excluded": 0,
@@ -4245,7 +4246,7 @@
         "engineLocal": 0
       },
       "extensions": {
-        "pass": 135,
+        "pass": 136,
         "fail": 0,
         "unsupported": 0,
         "excluded": 0,

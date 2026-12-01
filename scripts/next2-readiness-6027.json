@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "id": "REG-6027",
+      "summary": "imgFence renderer failure reports only its failure diagnostic",
+      "kind": "render",
+      "extension": "carve.imgFence.img",
+      "input": "```img\n<svg><script>x</script>\n```\n",
+      "options": {
+        "extensions": ["carve.imgFence.img"],
+        "renderers": { "carve.imgFence.img": "standard" }
+      },
+      "expected": {
+        "html": "<pre><code class=\"language-img\">&lt;svg&gt;&lt;script&gt;x&lt;/script&gt;\n</code></pre>",
+        "diagnostics": [{ "code": "extension-renderer-failed", "channel": "render-loss", "severity": "warning" }],
+        "diagnosticsComplete": true
+      }
+    }
+  ]
+}

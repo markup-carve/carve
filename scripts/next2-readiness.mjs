@@ -36,7 +36,10 @@ const cases = [
     .map(c => ({ ...c, area: 'clauses' })),
 ]
 // Extension cases share the core readiness gate and have their own report section.
-const extensionCases = read('conformance/extensions.json').cases.map(c => ({ ...c, area: 'extensions', kind: c.kind ?? 'render' }))
+const extensionCases = [
+  ...read('conformance/extensions.json').cases,
+  ...JSON.parse(readFileSync(resolve(root, 'scripts/next2-readiness-6027.json'), 'utf8')).cases,
+].map(c => ({ ...c, area: 'extensions', kind: c.kind ?? 'render' }))
 const extensionsOnly = args.has('--extensions-only')
 const isExtension = c => c.area === 'extensions'
 const core = extensionsOnly ? [] : Number.isFinite(limit) ? cases.slice(0, limit) : cases
