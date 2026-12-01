@@ -103247,6 +103247,174 @@
    },
    "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
    "from": []
+  },
+  {
+   "id": "CC-2677",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve-php#6389: a Djot colon run with an attached attribute block is an attributed span, not a div",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": ":::{.note}\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "[:::]{.note}\nx\n\\:::\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2678",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve-php#6390: each Djot definition marker starts its own item",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": ": a\n: b\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": ":: a\n: %%\n:: b\n: %%\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2679",
+   "clauses": [
+    "C2-M-004",
+    "C2-W-117"
+   ],
+   "why": "C2-M-004: The `lang` of `<body>`, or else of `<html>`, is the `lang` of the document node, and the same holds for a `dir` read as the attribute row `dir` reads it (C2-M-052).",
+   "summary": "carve-php#6392: the lang of a fragment's body opener reaches the document and is reported as unspellable",
+   "kind": "import",
+   "html": "<body lang=\"de\"><p>a</p></body>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     }
+    ],
+    "carve": "a\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/lang"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2680",
+   "clauses": [
+    "C2-W-125",
+    "C2-M-068"
+   ],
+   "why": "C2-W-125: Nine: where a braced opener reads as the key of a valid attribute block, the first character of its content that makes the block valid gets the backslash: an underline of the text `=.` is written `{_\\=._}`.",
+   "summary": "carve-php#6393: an imported underline of `=.` escapes its equals",
+   "kind": "import",
+   "html": "<p><u>=.</u></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "underline",
+        "children": [
+         {
+          "type": "text",
+          "value": "=."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "{_\\=._}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2681",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-016"
+   ],
+   "why": "C2-B-016: Interrupter (c): a description mark or a term mark with content at an open description list's column, or a definition line at column 0 while a definition is open.",
+   "summary": "carve-php#6394: a colon paragraph below a description list keeps its escape when a later reference needs repair",
+   "kind": "import",
+   "html": "<dl><dt>t</dt></dl><p>:  a</p><p>[r][]</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": ":  a"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "[r][]"
+       }
+      ]
+     }
+    ],
+    "carve": ":: t\n\n\\:  a\n\n\\[r]\\[]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
