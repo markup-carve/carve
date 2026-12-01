@@ -104152,6 +104152,38 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-2706",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "Djot import reports a blank-separated footnote attribute with CR-only line endings",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "{.a}\r\r[^n]: note\r\rx[^n]\r",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "[^n]: note\n\nx[^n]\n",
+    "stderrCategory": null,
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
   }
  ]
 }
