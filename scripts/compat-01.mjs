@@ -3,8 +3,9 @@
 //
 //   npm run compat:01 -- [--engines <dir>] [--base <git-ref>] [--release] [--no-engines]
 //
-// Fails on a broken reference, on more open rows than a file's baseline, on a
-// baseline above the one at --base, and with --release on any open row.
+// Fails on a broken reference, on more open rows than a file's baseline, and
+// with --release on any open row. With --base it also fails on a row removed
+// since that ref, and on more open rows or a higher baseline than there.
 // Engine references resolve against <engines>/<repo> (default: siblings of
 // this checkout); --no-engines skips them.
 import { execFileSync } from 'node:child_process'
@@ -68,16 +69,36 @@ function checkRow(row, ctx) {
   return checkTarget(row.ref, ctx)
 }
 
-function baseBaseline(root, base, file) {
+function baseData(root, base, file) {
   try {
     return JSON.parse(execFileSync('git', ['-C', root, 'show', `${base}:${DATA_DIR}/${file}`], {
       encoding: 'utf8',
       maxBuffer: 1 << 28,
       stdio: ['ignore', 'pipe', 'ignore'],
-    })).baseline.open
+    }))
   } catch {
     return null
   }
+}
+
+const rowKey = (row) => JSON.stringify([row.file, row.test, row.input])
+
+// Rows may change status but never disappear, and the open count only goes down.
+function compareWithBase(file, data, openNow, before) {
+  const errors = []
+  const left = new Map()
+  for (const row of data.rows) left.set(rowKey(row), (left.get(rowKey(row)) ?? 0) + 1)
+  for (const row of before.rows) {
+    const n = left.get(rowKey(row)) ?? 0
+    if (n === 0) errors.push(`${file}: row removed since base: ${row.file} ${row.test}`)
+    else left.set(rowKey(row), n - 1)
+  }
+  const openBefore = before.rows.filter((r) => r.status === 'open').length
+  if (openNow > openBefore) errors.push(`${file}: ${openNow} open rows, ${openBefore} at base`)
+  if (data.baseline?.open > before.baseline?.open) {
+    errors.push(`${file}: baseline.open rose from ${before.baseline.open} to ${data.baseline.open}`)
+  }
+  return errors
 }
 
 export function checkCompat({ root = repo, engines = dirname(root), base = null, release = false } = {}) {
@@ -101,10 +122,8 @@ export function checkCompat({ root = repo, engines = dirname(root), base = null,
     const baseline = data.baseline?.open
     if (!Number.isInteger(baseline)) errors.push(`${file}: baseline.open is not an integer`)
     else if (counts.open > baseline) errors.push(`${file}: ${counts.open} open rows, baseline allows ${baseline}`)
-    if (base && Number.isInteger(baseline)) {
-      const before = baseBaseline(root, base, file)
-      if (before !== null && baseline > before) errors.push(`${file}: baseline.open rose from ${before} to ${baseline}`)
-    }
+    const before = base ? baseData(root, base, file) : null
+    if (before) errors.push(...compareWithBase(file, data, counts.open, before))
     if (release && counts.open > 0) errors.push(`${file}: ${counts.open} open rows block a release`)
     summary.push({ file, rows: data.rows.length, ...counts, baseline, reasons })
   }

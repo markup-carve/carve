@@ -73,6 +73,22 @@ test('the baseline may not rise above the one at --base', () => {
   assert.match(checkCompat({ root, engines, base: 'HEAD' }).errors[0], /rose from 1 to 3/)
 })
 
+test('against --base, no row disappears and the open count does not rise', () => {
+  const a = { ...row('removed', 'carve:spec/0.2/UPGRADING.md#U-001'), test: 'a' }
+  const b = { ...row('open', 'unclear'), test: 'b' }
+  const { root, engines, write } = fixture([a, b], 3)
+  const git = (...x) => execFileSync('git', ['-C', root, ...x], { stdio: 'ignore' })
+  git('init', '-q')
+  git('add', '.')
+  git('-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-qm', 'base')
+  write({ repo: 'carve-js', tag: '0.1.17', baseline: { open: 0 }, rows: [a] })
+  assert.match(checkCompat({ root, engines, base: 'HEAD' }).errors[0], /row removed since base: test\/x.test.ts b/)
+  write({ repo: 'carve-js', tag: '0.1.17', baseline: { open: 3 }, rows: [{ ...a, status: 'open', ref: 'unclear' }, b] })
+  assert.match(checkCompat({ root, engines, base: 'HEAD' }).errors[0], /2 open rows, 1 at base/)
+  write({ repo: 'carve-js', tag: '0.1.17', baseline: { open: 0 }, rows: [a, { ...b, status: 'removed', ref: a.ref }] })
+  assert.deepEqual(checkCompat({ root, engines, base: 'HEAD' }).errors, [])
+})
+
 test('the committed data has no broken repo-local reference and keeps its baselines', () => {
   const { errors, summary } = checkCompat({ engines: null })
   assert.deepEqual(errors, [])

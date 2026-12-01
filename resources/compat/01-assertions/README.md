@@ -24,8 +24,10 @@ the 0.1 release tag (`carve-js` 0.1.17, `carve-php` 0.1.18, `carve-rs` 0.1.14,
 `npm run compat:01` checks that every `ported` and `removed` reference exists,
 reading engine files from sibling checkouts (`--engines <dir>` to point
 elsewhere, `--no-engines` to skip them). It fails when a file has more `open`
-rows than its `baseline.open`, and with `--base <ref>` when a baseline is higher
-than at that ref: the count only goes down. Lower `baseline.open` in the same
+rows than its `baseline.open`. With `--base <ref>` (CI passes the PR base) it
+also fails when a row was deleted since that ref, or the open count or a
+baseline is higher than there: rows change status, they never disappear, and
+the open count only goes down. Lower `baseline.open` in the same
 PR that closes rows. With `--release` it fails on any `open` row; the release
 workflow runs it that way.
 
