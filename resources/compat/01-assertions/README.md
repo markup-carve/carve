@@ -34,7 +34,8 @@ The release workflow runs `--release --version <version>`, which picks its mode
 from the version being tagged (default: `package.json`):
 
 - **0.2.0 and earlier: ratchet.** The checks above, with `--base` defaulting to
-  the latest tag. Open rows pass as long as no file has more than its
+  the latest tag, or to the commit that added this directory when that tag
+  predates it. Open rows pass as long as no file has more than its
   `baseline.open`, no row was deleted and every reference resolves.
 - **After 0.2.0: hard.** Any `open` row fails the release.
 

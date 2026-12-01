@@ -10,7 +10,8 @@
 //
 // --release picks its mode from the version being tagged (--version, default
 // package.json). Up to and including 0.2.0 it is the ratchet above, with --base
-// defaulting to the latest tag (Mark's ruling on carve PR 7209, 2026-12-01).
+// defaulting to the latest tag holding the ledger, else the commit that
+// added it (maintainer ruling on carve PR 7209, 2026-12-01).
 // Every later version is hard: any open row fails. No edit is needed to switch.
 // Engine references resolve against <engines>/<repo> (default: siblings of
 // this checkout); --no-engines skips them.
@@ -47,22 +48,28 @@ export function releaseMode(version) {
   return i >= 0 && a[i] > b[i] ? 'hard' : 'ratchet'
 }
 
-function latestTag(root) {
+function git(root, ...args) {
   try {
-    return execFileSync('git', ['-C', root, 'describe', '--tags', '--abbrev=0', 'HEAD'], {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim() || null
+    return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null
   } catch {
     return null
   }
+}
+
+// The latest tag, or the commit that added the ledger when that tag predates it.
+function ratchetBase(root) {
+  const tag = git(root, 'describe', '--tags', '--abbrev=0', 'HEAD')
+  if (tag && git(root, 'cat-file', '-t', `${tag}:${DATA_DIR}`)) return tag
+  const added = git(root, 'log', '--diff-filter=A', '--format=%H', '--reverse', '--', DATA_DIR)
+  if (!added) throw new Error(`no tag or commit holds ${DATA_DIR}; the ratchet needs one (full clone?)`)
+  return added.split('\n')[0]
 }
 
 // Resolves --release into checkCompat options.
 export function releaseOptions({ root = repo, version = null, base = null } = {}) {
   const v = version ?? JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version
   const mode = releaseMode(v)
-  return { version: v, mode, release: mode === 'hard', base: base ?? (mode === 'ratchet' ? latestTag(root) : null) }
+  return { version: v, mode, release: mode === 'hard', base: base ?? (mode === 'ratchet' ? ratchetBase(root) : null) }
 }
 
 function readTarget(root, engines, repoName, path, cache) {
