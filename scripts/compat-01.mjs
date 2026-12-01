@@ -1,0 +1,135 @@
+// Checks resources/compat/01-assertions/: every 0.1 test assertion group is
+// ported to a 0.2 test, removed with an upgrade-guide line, or open.
+//
+//   npm run compat:01 -- [--engines <dir>] [--base <git-ref>] [--release] [--no-engines]
+//
+// Fails on a broken reference, on more open rows than a file's baseline, on a
+// baseline above the one at --base, and with --release on any open row.
+// Engine references resolve against <engines>/<repo> (default: siblings of
+// this checkout); --no-engines skips them.
+import { execFileSync } from 'node:child_process'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+export const DATA_DIR = 'resources/compat/01-assertions'
+export const STATUSES = ['ported', 'removed', 'open']
+export const OPEN_REASONS = ['not-audited', 'unpinned', 'undocumented', 'unclear', 'unfiled']
+const TICKET = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(issues|pull)\/\d+$/
+const TARGET = /^([\w.-]+):([^:#]+)(?:::(.+)|#(.+))?$/
+
+// One row per line keeps diffs per row.
+export function serializeData(data) {
+  const head = JSON.stringify({ repo: data.repo, tag: data.tag, baseline: data.baseline })
+  const rows = data.rows.map((r) => `    ${JSON.stringify(r)}`).join(',\n')
+  return `${head.slice(0, -1)},\n  "rows": [\n${rows}\n  ]\n}\n`
+}
+
+function readTarget(root, engines, repoName, path, cache) {
+  const base = repoName === 'carve' ? root : engines ? join(engines, repoName) : null
+  if (!base) return { skipped: true }
+  if (!existsSync(base)) return { error: `no checkout of ${repoName} at ${base}` }
+  const file = join(base, path)
+  if (!cache.has(file)) cache.set(file, existsSync(file) ? readFileSync(file, 'utf8') : null)
+  const text = cache.get(file)
+  return text === null ? { error: `${repoName}:${path} does not exist` } : { text }
+}
+
+function checkTarget(ref, ctx) {
+  const m = TARGET.exec(ref)
+  if (!m) return `malformed target ${JSON.stringify(ref)}`
+  const [, repoName, path, name, anchor] = m
+  const t = readTarget(ctx.root, ctx.engines, repoName, path, ctx.cache)
+  if (t.skipped) return null
+  if (t.error) return t.error
+  if (name && !t.text.includes(name)) return `${repoName}:${path} has no ${name}`
+  if (anchor) {
+    const found = /^U-\d+$/.test(anchor)
+      ? new RegExp(`^\\| ${anchor} \\|`, 'm').test(t.text)
+      : t.text.includes(anchor)
+    if (!found) return `${repoName}:${path} has no ${anchor}`
+  }
+  return null
+}
+
+function checkRow(row, ctx) {
+  if (typeof row.file !== 'string' || !row.file) return 'row without a file'
+  if (typeof row.test !== 'string' || !row.test) return 'row without a test'
+  if (!STATUSES.includes(row.status)) return `unknown status ${JSON.stringify(row.status)}`
+  if (typeof row.ref !== 'string' || !row.ref) return 'row without a ref'
+  if (row.status === 'open') {
+    return TICKET.test(row.ref) || OPEN_REASONS.includes(row.ref)
+      ? null
+      : `open row needs a ticket URL or one of ${OPEN_REASONS.join(', ')}, not ${JSON.stringify(row.ref)}`
+  }
+  if (row.status === 'ported' && !/::|#/.test(row.ref)) return `ported row names no test: ${row.ref}`
+  if (row.status === 'removed' && !row.ref.includes('#')) return `removed row names no guide line: ${row.ref}`
+  return checkTarget(row.ref, ctx)
+}
+
+function baseBaseline(root, base, file) {
+  try {
+    return JSON.parse(execFileSync('git', ['-C', root, 'show', `${base}:${DATA_DIR}/${file}`], {
+      encoding: 'utf8',
+      maxBuffer: 1 << 28,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })).baseline.open
+  } catch {
+    return null
+  }
+}
+
+export function checkCompat({ root = repo, engines = dirname(root), base = null, release = false } = {}) {
+  const dir = join(root, DATA_DIR)
+  const errors = []
+  const summary = []
+  const ctx = { root, engines, cache: new Map() }
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
+    const data = JSON.parse(readFileSync(join(dir, file), 'utf8'))
+    const counts = { ported: 0, removed: 0, open: 0 }
+    const reasons = {}
+    data.rows.forEach((row, i) => {
+      const error = checkRow(row, ctx)
+      if (error) errors.push(`${file} row ${i + 1} (${row.file} ${row.test}): ${error}`)
+      if (STATUSES.includes(row.status)) counts[row.status]++
+      if (row.status === 'open') {
+        const key = TICKET.test(row.ref) ? 'ticket' : row.ref
+        reasons[key] = (reasons[key] ?? 0) + 1
+      }
+    })
+    const baseline = data.baseline?.open
+    if (!Number.isInteger(baseline)) errors.push(`${file}: baseline.open is not an integer`)
+    else if (counts.open > baseline) errors.push(`${file}: ${counts.open} open rows, baseline allows ${baseline}`)
+    if (base && Number.isInteger(baseline)) {
+      const before = baseBaseline(root, base, file)
+      if (before !== null && baseline > before) errors.push(`${file}: baseline.open rose from ${before} to ${baseline}`)
+    }
+    if (release && counts.open > 0) errors.push(`${file}: ${counts.open} open rows block a release`)
+    summary.push({ file, rows: data.rows.length, ...counts, baseline, reasons })
+  }
+  return { errors, summary }
+}
+
+function cli() {
+  const argv = process.argv.slice(2)
+  const value = (flag) => {
+    const i = argv.indexOf(flag)
+    return i >= 0 ? argv[i + 1] : undefined
+  }
+  const engines = argv.includes('--no-engines') ? null : resolve(value('--engines') ?? dirname(repo))
+  const { errors, summary } = checkCompat({ engines, base: value('--base') ?? null, release: argv.includes('--release') })
+  let open = 0
+  for (const s of summary) {
+    open += s.open
+    const why = Object.entries(s.reasons).map(([k, v]) => `${k} ${v}`).join(', ')
+    console.log(`${s.file}: ${s.rows} rows, ${s.ported} ported, ${s.removed} removed, ${s.open} open (baseline ${s.baseline})${why ? `: ${why}` : ''}`)
+    if (s.open < s.baseline) console.log(`  lower baseline.open in ${s.file} to ${s.open}`)
+  }
+  console.log(`open rows: ${open}`)
+  for (const e of errors.slice(0, 200)) console.error(`error: ${e}`)
+  if (errors.length > 200) console.error(`... ${errors.length - 200} more errors`)
+  process.exit(errors.length ? 1 : 0)
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) cli()
