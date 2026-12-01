@@ -3015,6 +3015,50 @@
       "expected": {
         "html": "<details nonce=\"n\" srcset=\"https://x/a 1x\">\n  <summary>T</summary>\n  <p>body</p>\n</details>"
       }
+    },
+    {
+      "id": "EXT-141",
+      "extension": "carve.details",
+      "summary": "a repeated class is written once",
+      "clauses": [
+        "C2-H-012"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{.c1 .c2 .c1}\n::: details \"T\"\nb\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.details"
+        ],
+        "renderers": {
+          "carve.details": "standard"
+        }
+      },
+      "expected": {
+        "html": "<details class=\"c1 c2\">\n  <summary>T</summary>\n  <p>b</p>\n</details>"
+      }
+    },
+    {
+      "id": "EXT-142",
+      "extension": "carve.spoiler",
+      "summary": "a base class written again and a repeated class are written once",
+      "clauses": [
+        "C2-H-012"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "p :spoiler[a]{.x .spoiler .x}\n",
+      "options": {
+        "extensions": [
+          "carve.spoiler"
+        ],
+        "renderers": {
+          "carve.spoiler": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>p <span class=\"spoiler x\">a</span></p>"
+      }
     }
   ]
 }
