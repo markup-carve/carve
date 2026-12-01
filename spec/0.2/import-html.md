@@ -994,6 +994,7 @@ A `class` of spaces only leaves no class, and a tree holds no empty `classes`.
 | directive | `div` | first class a directive kind: `bibliography`, `footnotes`, `glossary`, `index`, `references`, `toc` | directive (C2-H-195 row 8) |
 | div-label | `p` | class exactly `div-label`, after the title | groupLabel |
 | ext | `span` | first class `ext-NAME`, where NAME is an inline extension name (C2-I-094) | inline_extension NAME (C2-H-195 row 9) |
+| ext | `div` | first class `ext-NAME`, where NAME is an inline extension name (C2-I-094), and only inline content | leaf_extension NAME (C2-H-218) |
 | figure-group | `figure` | first class `carve-figure-group` | figure_group |
 | math | `span` | classes `math inline` or `math display`, text between `\(` and `\)` or `\[` and `\]` | math |
 | mention | `span` | first class `mention`, one `strong` child whose text starts with the sigil | mention |

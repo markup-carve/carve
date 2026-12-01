@@ -261,6 +261,13 @@
       "metadata.bibliography.title",
       "metadata.bibliography.containerTitle"
     ],
+    "leaf_extension": [
+      "children",
+      "metadata.title",
+      "metadata.subtitle",
+      "metadata.bibliography.title",
+      "metadata.bibliography.containerTitle"
+    ],
     "line": [
       "children",
       "metadata.title",

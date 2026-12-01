@@ -26554,6 +26554,113 @@
    "reason": "the HTML was produced by the 0.1 reference engine, because the 0.2 rule equals 0.1 behavior for that input (conventions of the document)"
   },
   {
+   "id": "syntax-blocks-297",
+   "document": "syntax-blocks.md",
+   "number": 297,
+   "section": "One-line constructs",
+   "clauses": [
+    "C2-B-238",
+    "C2-B-239",
+    "C2-H-218"
+   ],
+   "clauseScope": "example",
+   "kind": "render",
+   "input": "{#v}\n::youtube[Launch *video*]{.wide v=dQw4w9WgXcQ}\n\n::embed[]",
+   "options": {},
+   "expected": {
+    "html": "<div id=\"v\" class=\"ext-youtube wide\" v=\"dQw4w9WgXcQ\">Launch <strong>video</strong></div>\n<div class=\"ext-embed\"></div>",
+    "tree": {
+     "type": "document",
+     "astVersion": "2.0",
+     "children": [
+      {
+       "type": "leaf_extension",
+       "name": "youtube",
+       "children": [
+        {
+         "type": "text",
+         "value": "Launch ",
+         "pos": {
+          "startLine": 2,
+          "endLine": 2,
+          "startColumn": 11,
+          "endColumn": 18,
+          "startOffset": 15,
+          "endOffset": 22
+         }
+        },
+        {
+         "type": "strong",
+         "children": [
+          {
+           "type": "text",
+           "value": "video",
+           "pos": {
+            "startLine": 2,
+            "endLine": 2,
+            "startColumn": 19,
+            "endColumn": 24,
+            "startOffset": 23,
+            "endOffset": 28
+           }
+          }
+         ],
+         "pos": {
+          "startLine": 2,
+          "endLine": 2,
+          "startColumn": 18,
+          "endColumn": 25,
+          "startOffset": 22,
+          "endOffset": 29
+         }
+        }
+       ],
+       "attrs": {
+        "id": "v",
+        "classes": [
+         "wide"
+        ],
+        "keyValues": [
+         [
+          "v",
+          "dQw4w9WgXcQ"
+         ]
+        ]
+       },
+       "pos": {
+        "startLine": 1,
+        "endLine": 2,
+        "startColumn": 1,
+        "endColumn": 47,
+        "startOffset": 0,
+        "endOffset": 51
+       }
+      },
+      {
+       "type": "leaf_extension",
+       "name": "embed",
+       "children": [],
+       "pos": {
+        "startLine": 4,
+        "endLine": 4,
+        "startColumn": 1,
+        "endColumn": 10,
+        "startOffset": 53,
+        "endOffset": 62
+       }
+      }
+     ],
+     "srcByteLength": 62,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ]
+    }
+   },
+   "status": "unverified",
+   "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
+  },
+  {
    "id": "syntax-blocks-180",
    "document": "syntax-blocks.md",
    "number": 180,
@@ -26564,6 +26671,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -26644,6 +26753,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -26732,6 +26843,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -26799,6 +26912,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -26888,6 +27003,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -26960,6 +27077,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -27051,6 +27170,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -27118,6 +27239,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -27207,6 +27330,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -27264,6 +27389,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -27320,6 +27447,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -27390,6 +27519,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -27478,6 +27609,8 @@
     "C2-B-158",
     "C2-B-197",
     "C2-B-198",
+    "C2-B-238",
+    "C2-B-239",
     "C2-B-201",
     "C2-B-202",
     "C2-B-203",
@@ -71201,6 +71334,7 @@
     "C2-H-074",
     "C2-H-075",
     "C2-H-076",
+    "C2-H-218",
     "C2-H-077",
     "C2-H-078",
     "C2-H-142",
@@ -71582,6 +71716,7 @@
     "C2-H-074",
     "C2-H-075",
     "C2-H-076",
+    "C2-H-218",
     "C2-H-077",
     "C2-H-078",
     "C2-H-142",
@@ -71710,6 +71845,7 @@
     "C2-H-074",
     "C2-H-075",
     "C2-H-076",
+    "C2-H-218",
     "C2-H-077",
     "C2-H-078",
     "C2-H-142",
@@ -83164,6 +83300,7 @@
     "C2-W-077",
     "C2-W-078",
     "C2-W-116",
+    "C2-W-160",
     "C2-W-079",
     "C2-W-080",
     "C2-W-081",
@@ -83268,6 +83405,7 @@
     "C2-W-077",
     "C2-W-078",
     "C2-W-116",
+    "C2-W-160",
     "C2-W-079",
     "C2-W-080",
     "C2-W-081",

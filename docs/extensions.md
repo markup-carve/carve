@@ -6,7 +6,7 @@ description: How extensions claim existing Carve forms without adding new syntax
 
 Carve documents remain readable when an optional feature is unavailable. The source still parses; only the richer behavior may be missing. Use this page to choose features for an application and to understand what a reader sees without them.
 
-Carve 0.2 keeps core syntax fixed. An extension claims an existing core form after core parsing: an inline `:name[content]`, a named div (`::: name`), or a fenced code block by its language. It cannot add a new delimiter or line shape. A form that no registered extension claims stays the core node the parser built.
+Carve 0.2 keeps core syntax fixed. An extension claims an existing core form after core parsing: an inline `:name[content]`, a one-line leaf `::name[label]`, a named div (`::: name`), or a fenced code block by its language. It cannot add a new delimiter or line shape. A form that no registered extension claims stays the core node the parser built.
 
 For the API rules used to implement an extension, read the [extension contract](./extension-contract). For a complete worked example, see [Write an extension](./extension-tutorial).
 
@@ -731,7 +731,7 @@ npx carve render --extensions '["carve.smartQuotes"]' --extension-options '{"car
 
 ## Unknown extension names
 
-The inline form `:name[text]` and the block form `::: name` are core syntax. If no extension claims `name`, Carve writes a generic span or container. This keeps the content present and gives applications a stable place to add behavior.
+The inline form `:name[text]`, the leaf form `::name[label]` and the block form `::: name` are core syntax. If no extension claims `name`, Carve writes a generic span, a `<div class="ext-name">` or a container. This keeps the content present and gives applications a stable place to add behavior.
 
 ::: compare
 ```crv

@@ -1373,6 +1373,8 @@ Reported: `include-unresolved`.
 
 **C2-H-076** The names `samp`, `var`, `cite` and `dfn` are not core. Without their extension, `[x]{samp}` is a span with the attribute `samp=""`. An unqualified inline extension with no renderer is `<span class="ext-NAME">` around its content. The core never turns an extension name into an element name. In 0.2.0 an extension may give qualified `inline_extension` and `block_extension` nodes. A matching trusted renderer writes its returned HTML string unchanged under C2-X-034. An unknown optional extension renders through its fallback, inside an element that carries the node's attributes where it has any (C2-X-035), and is reported with the code `extension-fallback-rendered`.
 
+**C2-H-218** An unqualified leaf extension with no renderer is `<div class="ext-NAME">` around its label as inline content, on its own line as a block. The class `ext-NAME` comes before the classes of its attributes, as on an inline extension (C2-H-076). An empty label gives an empty element: `::embed[]` is `<div class="ext-embed"></div>`.
+
 **C2-H-077** A math block is a paragraph that holds nothing but one display math span. The fact is set when the paragraph closes (C2-B-158, C2-B-198) and is the mark `role: "math"` (C2-A-184), as for a block image. It is written as `<p>` around the display form of C2-H-072, and it takes a caption (C2-H-062).
 
 **C2-H-078** A smart-punctuation node is written as its glyph. With `smartTypography` off it is written as its `source` (C2-A-098).
@@ -2841,7 +2843,7 @@ A paged renderer or a print stylesheet starts a new page at that break, for exam
 | Tables | 8 | 0 | 2 | 1 |
 | Captions and figures | 11 | 0 | 4 | 1 |
 | Comments, frontmatter and definitions | 6 | 0 | 1 | 3 |
-| Inline elements | 9 | 0 | 1 | 2 |
+| Inline elements | 10 | 0 | 1 | 2 |
 | Links, images and references | 9 | 0 | 1 | 2 |
 | Footnotes | 9 | 0 | 3 | 4 |
 | Cross-references and abbreviations | 5 | 1 | 1 | 1 |
@@ -2852,6 +2854,6 @@ A paged renderer or a print stylesheet starts a new page at that break, for exam
 | Options | 29 | 0 | 3 | 11 |
 | The option list | 1 | 0 | 0 | 0 |
 | Further clauses | 4 | 0 | 0 | 3 |
-| **Total** | **209** | **6** | **33** | **53** |
+| **Total** | **210** | **6** | **33** | **53** |
 
-The document has 209 clauses, 6 of them marked with the word "Exception", and 86 examples, 33 generated and 53 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted C2-H-028, C2-H-059, Exception C2-H-084, C2-H-097, C2-H-118 and C2-H-135, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-H-023, whose rule other clauses state or give; its id is not reused.
+The document has 210 clauses, 6 of them marked with the word "Exception", and 86 examples, 33 generated and 53 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted C2-H-028, C2-H-059, Exception C2-H-084, C2-H-097, C2-H-118 and C2-H-135, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-H-023, whose rule other clauses state or give; its id is not reused.

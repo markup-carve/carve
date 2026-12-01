@@ -324,6 +324,20 @@
       "clauses": ["C2-B-108", "C2-B-119", "C2-B-122", "C2-B-126", "C2-B-196", "C2-B-189"]
     },
     {
+      "name": "leaf_extension",
+      "first": [":"],
+      "role": "leaf",
+      "sequence": [
+        { "part": "literal", "text": "::" },
+        { "part": "ref", "ref": "leaf_extension_name" },
+        { "part": "ref", "ref": "leaf_label" },
+        { "part": "optional", "sequence": [{ "part": "ref", "ref": "brace_blocks" }] },
+        { "part": "trailing_whitespace" },
+        { "part": "end" }
+      ],
+      "clauses": ["C2-B-238", "C2-B-239"]
+    },
+    {
       "name": "term",
       "first": [":"],
       "role": "leaf",
@@ -562,6 +576,12 @@
       "chars": ["#", "+", "-", ".", "/", "0-9", "A-Z", "_", "a-z"],
       "min": 1,
       "clauses": ["C2-B-117", "C2-B-225"]
+    },
+    { "name": "leaf_extension_name", "file": "inline-sigils.json", "clauses": ["C2-B-238", "C2-I-094"] },
+    {
+      "name": "leaf_label",
+      "forms": ["`[`, inline content on the same line in which bracket pairs nest and an escaped bracket does not count, and the matching `]`"],
+      "clauses": ["C2-B-238"]
     },
     {
       "name": "letter_or_roman_number",

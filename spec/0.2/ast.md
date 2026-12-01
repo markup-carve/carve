@@ -204,6 +204,7 @@ The table is written from the schema. "blocks" and "inlines" mean any block node
 | `inline_extension` | inline | inlines | `name`; when `name` is qualified also `version`, `fallback`, `props`?, `slots`?, `payload`?, `resourceIds`?, `source`? (C2-A-124) |
 | `inline_footnote` | inline | inlines | `number`? |
 | `insert` | inline | inlines | none |
+| `leaf_extension` | block | inlines | `name` |
 | `line` | `line_block` | inlines | none |
 | `line_block` | block | `line`, `comment` | none |
 | `link` | inline | inlines | `href`?, `tooltip`?, `targetKind`?, `key`?, `namespace`?, `refForm`? |
@@ -496,7 +497,9 @@ The comment of a comment-only line belongs to the open leaf, if any, or else to 
 
 **C2-A-124** A name without a dot is the name of an inline extension written in Carve source when no declared matcher claims it. `:kbd[Ctrl]` gives `"name": "kbd"`, needs no declaration, and its `children` are its fallback. Such a node carries `name`, `children` and the common fields, and a reader refuses any other field on it. A matcher may transform that core node to a qualified extension under C2-X-006.
 
-**C2-A-125** A `block_extension` has a qualified name and a mandatory fallback. A 0.2.0 transform may produce one from a core div or code block under C2-X-008 to C2-X-011. This replaces the earlier phase 6 deferral and the prohibition on produced block extensions.
+**C2-A-125** A `block_extension` has a qualified name and a mandatory fallback. A 0.2.0 transform may produce one from a core div, leaf extension or code block under C2-X-008 to C2-X-011 and C2-X-080. This replaces the earlier phase 6 deferral and the prohibition on produced block extensions.
+
+**C2-A-222** A `leaf_extension` is the block that a leaf extension line gives (C2-B-239). Its `name` is the source name and is never qualified, and its `children` are the label, which may be empty. It carries `name`, `children` and the common fields, and a reader refuses any other field on it. A matcher may transform it to a qualified `block_extension` under C2-X-080.
 
 **C2-A-128** Reading a tree never runs anything in `payload`, `props` or `data`. An application enables active content only through a separate capability outside this contract.
 
@@ -784,11 +787,11 @@ The fixtures of `spec/0.2/trees/`, including the typed metadata block trees of `
 
 | Section | Clauses | Exceptions |
 | --- | ---: | ---: |
-| Existing AST contract | 168 | 2 |
+| Existing AST contract | 169 | 2 |
 | Further clauses and standard data namespaces | 35 | 1 |
-| **Total** | **203** | **3** |
+| **Total** | **204** | **3** |
 
-The clause count includes the exceptions. Ids run to C2-A-221; C2-A-020, C2-A-055, C2-A-057, C2-A-075, C2-A-076, C2-A-083, C2-A-085, C2-A-087, C2-A-090, C2-A-126, C2-A-127, C2-A-137, C2-A-147, C2-A-163, C2-A-164, C2-A-166, C2-A-169 and C2-A-185 are deleted.
+The clause count includes the exceptions. Ids run to C2-A-222; C2-A-020, C2-A-055, C2-A-057, C2-A-075, C2-A-076, C2-A-083, C2-A-085, C2-A-087, C2-A-090, C2-A-126, C2-A-127, C2-A-137, C2-A-147, C2-A-163, C2-A-164, C2-A-166, C2-A-169 and C2-A-185 are deleted.
 
 ## Schema
 
