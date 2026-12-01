@@ -979,3 +979,9 @@ C2-M-117 removes spaces and tabs beside each line feed of a math value and repor
 
 - `carve-js`: C2-M-117 (CC-2642 to CC-2645, CC-2647, CC-2649), then `carve-php` and `carve-rs`.
 - `carve-rs`: the C2-M-023 condition, in its port of 1797736.
+
+## Engine gaps from the TOC placement budget of 1 December (#7241)
+
+C2-X-081 restores the 0.1 output budget of repeated `::: toc` placements: they share 1,000,000 bytes or 8 times the source bytes, and a placement past it writes its named `<nav>` without a list, with nothing reported. Readiness case EXT-136 (1,000 placements, 50 headings). `carve-js` main passes it since 97f2fcd5.
+
+- `carve-php` and `carve-rs`: port 97f2fcd5 (EXT-136).
