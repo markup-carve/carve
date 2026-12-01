@@ -103580,6 +103580,182 @@
    "from": []
   },
   {
+   "id": "CC-2682",
+   "clauses": [
+    "C2-W-040",
+    "C2-B-119"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "carve-js#6035: an imported link tooltip in an admonition title keeps its quote escapes",
+   "kind": "import",
+   "html": "<aside class=\"admonition note\"><p class=\"admonition-title\"><a href=\"/x\" title=\"t\">l</a></p><p>b</p></aside>",
+   "options": {},
+   "expected": {
+    "carve": "::: note \"[l](/x \\\"t\\\")\"\nb\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2683",
+   "clauses": [
+    "C2-W-040"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "carve-js#6035: a link tooltip in an admonition title is written with escaped quotes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "title": [
+       {
+        "type": "link",
+        "href": "/x",
+        "tooltip": "t",
+        "children": [
+         {
+          "type": "text",
+          "value": "l"
+         }
+        ]
+       }
+      ],
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: note \"[l](/x \\\"t\\\")\"\nb\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/title/0"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2684",
+   "clauses": [
+    "C2-W-040"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "carve-js#6035: a quoted span attribute value in an admonition title is written with escaped quotes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "title": [
+       {
+        "type": "span",
+        "attrs": {
+         "keyValues": [
+          [
+           "k",
+           "v w"
+          ]
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "s"
+         }
+        ]
+       }
+      ],
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: note \"[s]{k=\\\"v w\\\"}\"\nb\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/title/0"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2685",
+   "clauses": [
+    "C2-W-040",
+    "C2-B-119"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "carve-js#6035: an admonition title with escaped quotes is a fixed point of fmt",
+   "kind": "format",
+   "input": "::: note \"[l](/x \\\"t\\\")\"\nb\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: note \"[l](/x \\\"t\\\")\"\nb\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2676",
+   "clauses": [
+    "C2-M-106",
+    "C2-M-110"
+   ],
+   "why": "C2-M-106: A backlink of a note is an `<a>` inside it whose `href` is `#` and the identity of one of its references, whose identity is the fragment of one of its references, or whose classes include `footnote-back`. It leaves the tree with its content, and so does a `<sup>` or `<span>` that it leaves holding only whitespace. C2-M-110: The pass reports nothing. The references, the backlinks, the separator and the elements it empties are the navigation and the layout of the export, and the attributes of the notes and of the replaced references are its ids and its styling.",
+   "summary": "carve#7253: the space a removed Word backlink leaves is not reported",
+   "kind": "import",
+   "html": "<div id=\"note\"><p><a name=\"target\" href=\"#ref\">1</a> The note.</p></div><p>Body<a href=\"#target\" name=\"ref\" class=\"footnote-ref\"><sup>1</sup></a> tail.</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "carve": "Body[^1] tail.\n\n[^1]: The note.\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
    "id": "CC-2691",
    "clauses": [
     "C2-B-119"
