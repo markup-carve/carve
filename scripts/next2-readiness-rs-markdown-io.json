@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "id": "REG-7226",
+      "summary": "Markdown export keeps one blank line after an escaped raw HTML block",
+      "kind": "export",
+      "to": "markdown",
+      "input": "```=html\nb\n\n```\n\nafter\n",
+      "expected": {
+        "output": "b\n\nafter\n"
+      }
+    },
+    {
+      "id": "REG-7226-QUOTE",
+      "summary": "Markdown export keeps the 0.1 quote blank count after an escaped raw HTML block",
+      "kind": "export",
+      "to": "markdown",
+      "input": "> ```=html\n> b\n>\n> ```\n>\n> after\n",
+      "expected": {
+        "output": "> b\n>\n>\n> after\n"
+      }
+    },
+    {
+      "id": "REG-RS5180",
+      "summary": "Markdown export keeps the inline sentinel after a lone hard break (carve-rs#5180)",
+      "kind": "export",
+      "to": "markdown",
+      "input": "\\",
+      "expected": {
+        "output": "<br><!---->\n",
+        "diagnostics": [],
+        "diagnosticsComplete": true
+      }
+    },
+    {
+      "id": "REG-RS5183",
+      "summary": "Markdown export keeps a hard break at the end of a definition term (carve-rs#5183)",
+      "kind": "export",
+      "to": "markdown",
+      "input": ":: a\\\n: d",
+      "expected": {
+        "output": "**a<br>**\n\nd\n",
+        "diagnostics": [],
+        "diagnosticsComplete": true
+      }
+    },
+    {
+      "id": "REG-RS5178",
+      "summary": "GFM import keeps note labels distinct that differ only by a character reference (carve-rs#5178)",
+      "kind": "import",
+      "importFormat": "gfm",
+      "input": "X[^a&#49;] Y[^a1]\n\n[^a&#49;]: One.\n\n[^a1]: Two.\n",
+      "expected": {
+        "carve": "X[^a&#49;] Y[^a1]\n\n[^a&#49;]: One.\n\n[^a1]: Two.\n"
+      }
+    },
+    {
+      "id": "REG-RS5181",
+      "summary": "GFM import keeps an escaped-pipe note label in a table cell as text (carve-rs#5181)",
+      "kind": "import",
+      "importFormat": "gfm",
+      "input": "Para[^a|b]\n[^a|b]: Note.\n\n| T[^a\\|b] |\n|---|\n",
+      "expected": {
+        "carve": "Para[^a|b]\n\n|= T\\[^a\\|b] |\n\n[^a|b]: Note.\n"
+      }
+    }
+  ]
+}
