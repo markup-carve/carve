@@ -2969,6 +2969,52 @@
       "expected": {
         "htmlIncludes": "<li><a href=\"#The-h\">The <span class=\"ext-index\">t</span> h</a></li>"
       }
+    },
+    {
+      "id": "EXT-139",
+      "extension": "carve.imgFence.img",
+      "summary": "an authored srcset goes on the img",
+      "clauses": [
+        "C2-X-059",
+        "C2-H-161"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{srcset=\"https://example.test/i.svg 1x\"}\n```img\n<svg><rect/></svg>\n```\n",
+      "options": {
+        "extensions": [
+          "carve.imgFence.img"
+        ],
+        "renderers": {
+          "carve.imgFence.img": "standard"
+        }
+      },
+      "expected": {
+        "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%2F%3E%3C%2Fsvg%3E\" alt=\"\" srcset=\"https://example.test/i.svg 1x\">"
+      }
+    },
+    {
+      "id": "EXT-140",
+      "extension": "carve.details",
+      "summary": "authored nonce and srcset go on the details element",
+      "clauses": [
+        "C2-H-009",
+        "C2-H-161"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{nonce=n srcset=\"https://x/a 1x\"}\n::: details \"T\"\nbody\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.details"
+        ],
+        "renderers": {
+          "carve.details": "standard"
+        }
+      },
+      "expected": {
+        "html": "<details nonce=\"n\" srcset=\"https://x/a 1x\">\n  <summary>T</summary>\n  <p>body</p>\n</details>"
+      }
     }
   ]
 }
