@@ -416,7 +416,7 @@ Header and label together: header first, label second.
 
 Two strictness rules:
 
-- The header must use straight double quotes. A bare title (`::: note Custom Title`), typographic quotes or a brace block after the type word are not metadata. The container still opens, the extra words are dropped, and `carve lint` reports `fence-title-syntax` (or `fence-opener-fallback` for a glued brace block such as `::: note{.x}`). A type word glued to the colons (`:::note`) opens nothing, and the line stays paragraph text.
+- The header must use straight double quotes. A bare title (`::: note Custom Title`), typographic quotes or a brace block after the type word are not metadata. The container still opens, the extra words are dropped, and `carve lint` reports `fence-title-syntax` (or `fence-opener-fallback` for a glued brace block such as `::: note{.x}`). A type word may be glued to the colons: `:::note` opens the same admonition as `::: note`, and `carve fmt` writes the spaced form. A title or label glued to the colons (`:::[x]`) opens nothing, and the line stays paragraph text.
 - The quoted header is the only thing that produces the visible `<p class="admonition-title">`. A `title` key on the attribute line above is an ordinary HTML `title` attribute (a hover tooltip), as on any block.
 
 <!-- carve-sample {"lint":"shows a title without quotes","fmtSkip":"fmt drops the bare words"} -->
@@ -842,6 +842,8 @@ A name is reserved only where Carve has no other inline spelling for that elemen
 - An abbreviation definition (`*[HTML]: HyperText Markup Language`) also writes `<abbr>`, through a different mechanism: it expands every occurrence in the document, while `[HTML]{abbr="…"}` marks one occurrence with its own title, and can mark a term no definition declares.
 
 The `:name[content]` form is generic inline extension syntax. Without an extension that claims the name, `:kbd[Tab]` renders as `<span class="ext-kbd">Tab</span>`; write `[Tab]{kbd}` instead.
+
+The name starts with a letter or `_`, goes on with letters, digits, `_` and `-`, and does not end with `_` or `-`. The form does not start directly behind a colon, so `std::vec[0]` stays text; write `\::name[x]` for a literal colon before an extension. An empty `{}` behind the bracket adds nothing, as on a span.
 
 ::: compare
 ```crv

@@ -16,6 +16,11 @@ Releases before 0.1.6 are archived in
 - Docs highlight `carve` and `crv` fences with the carve-grammars `carve` grammar; the `carve2` grammar alias is gone.
 - The 0.1 oracle is gone from this line: `resources/` (grammar, clauses, schemas, conformance pack, drift ledgers), the `scripts/spec` model, the 0.1 corpus and fixtures under `tests/`, their scripts and npm scripts, and their CI jobs. The docs no longer publish the 0.1 rule index or the 0.1 JSON schemas. The 0.1 oracle stays on branch `0.1` for 0.1.x patch releases.
 
+### Changes
+
+- Inline extensions: the name does not end with `-` or `_` (C2-I-094), the form does not start directly behind a colon, so `std::vec[0]` stays text (C2-I-129), and an empty `{}` behind the bracket adds nothing, as on a span (C2-I-040).
+- A div name may be glued to the colon run: `:::note` opens the same admonition as `::: note`; the writer keeps the spaced form (C2-B-119).
+
 ### Fixes
 
 - Lint: `block-opener-without-blank-line` no longer reports the second of two stacked attribute lines above a paragraph, and it exempts only the attribute block itself (#6895, #6899).

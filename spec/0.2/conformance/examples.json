@@ -43028,6 +43028,175 @@
    "reason": "the HTML was produced by the 0.1 reference engine, because the 0.2 rule equals 0.1 behavior for that input (conventions of the document)"
   },
   {
+   "id": "syntax-inline-133",
+   "document": "syntax-inline.md",
+   "number": 133,
+   "section": "Attribute blocks",
+   "clauses": [
+    "C2-I-040"
+   ],
+   "clauseScope": "example",
+   "kind": "render",
+   "input": ":x[a]{} and :x[a]{}{.c} and [a](u){}",
+   "options": {},
+   "expected": {
+    "html": "<p><span class=\"ext-x\">a</span> and <span class=\"ext-x c\">a</span> and <a href=\"u\">a</a>{}</p>",
+    "tree": {
+     "type": "document",
+     "astVersion": "2.0",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "inline_extension",
+         "name": "x",
+         "children": [
+          {
+           "type": "text",
+           "value": "a",
+           "pos": {
+            "startLine": 1,
+            "endLine": 1,
+            "startColumn": 4,
+            "endColumn": 5,
+            "startOffset": 3,
+            "endOffset": 4
+           }
+          }
+         ],
+         "pos": {
+          "startLine": 1,
+          "endLine": 1,
+          "startColumn": 1,
+          "endColumn": 8,
+          "startOffset": 0,
+          "endOffset": 7
+         }
+        },
+        {
+         "type": "text",
+         "value": " and ",
+         "pos": {
+          "startLine": 1,
+          "endLine": 1,
+          "startColumn": 8,
+          "endColumn": 13,
+          "startOffset": 7,
+          "endOffset": 12
+         }
+        },
+        {
+         "type": "inline_extension",
+         "name": "x",
+         "children": [
+          {
+           "type": "text",
+           "value": "a",
+           "pos": {
+            "startLine": 1,
+            "endLine": 1,
+            "startColumn": 16,
+            "endColumn": 17,
+            "startOffset": 15,
+            "endOffset": 16
+           }
+          }
+         ],
+         "attrs": {
+          "classes": [
+           "c"
+          ]
+         },
+         "pos": {
+          "startLine": 1,
+          "endLine": 1,
+          "startColumn": 13,
+          "endColumn": 24,
+          "startOffset": 12,
+          "endOffset": 23
+         }
+        },
+        {
+         "type": "text",
+         "value": " and ",
+         "pos": {
+          "startLine": 1,
+          "endLine": 1,
+          "startColumn": 24,
+          "endColumn": 29,
+          "startOffset": 23,
+          "endOffset": 28
+         }
+        },
+        {
+         "type": "link",
+         "href": "u",
+         "children": [
+          {
+           "type": "text",
+           "value": "a",
+           "pos": {
+            "startLine": 1,
+            "endLine": 1,
+            "startColumn": 30,
+            "endColumn": 31,
+            "startOffset": 29,
+            "endOffset": 30
+           }
+          }
+         ],
+         "pos": {
+          "startLine": 1,
+          "endLine": 1,
+          "startColumn": 29,
+          "endColumn": 35,
+          "startOffset": 28,
+          "endOffset": 34
+         }
+        },
+        {
+         "type": "text",
+         "value": "{}",
+         "pos": {
+          "startLine": 1,
+          "endLine": 1,
+          "startColumn": 35,
+          "endColumn": 37,
+          "startOffset": 34,
+          "endOffset": 36
+         }
+        }
+       ],
+       "pos": {
+        "startLine": 1,
+        "endLine": 1,
+        "startColumn": 1,
+        "endColumn": 37,
+        "startOffset": 0,
+        "endOffset": 36
+       }
+      }
+     ],
+     "pos": {
+      "startLine": 1,
+      "endLine": 1,
+      "startColumn": 1,
+      "endColumn": 37,
+      "startOffset": 0,
+      "endOffset": 36
+     },
+     "srcByteLength": 36,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ]
+    }
+   },
+   "status": "unverified",
+   "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
+  },
+  {
    "id": "syntax-inline-24",
    "document": "syntax-inline.md",
    "number": 24,
@@ -52812,6 +52981,7 @@
     "C2-I-092",
     "C2-I-093",
     "C2-I-094",
+    "C2-I-129",
     "C2-I-095"
    ],
    "clauseScope": "section",
@@ -52909,6 +53079,7 @@
     "C2-I-092",
     "C2-I-093",
     "C2-I-094",
+    "C2-I-129",
     "C2-I-095"
    ],
    "clauseScope": "section",
@@ -53040,6 +53211,7 @@
     "C2-I-092",
     "C2-I-093",
     "C2-I-094",
+    "C2-I-129",
     "C2-I-095"
    ],
    "clauseScope": "section",
@@ -53198,6 +53370,7 @@
     "C2-I-092",
     "C2-I-093",
     "C2-I-094",
+    "C2-I-129",
     "C2-I-095"
    ],
    "clauseScope": "section",
@@ -53332,6 +53505,7 @@
     "C2-I-092",
     "C2-I-093",
     "C2-I-094",
+    "C2-I-129",
     "C2-I-095"
    ],
    "clauseScope": "section",
@@ -53391,6 +53565,7 @@
     "C2-I-092",
     "C2-I-093",
     "C2-I-094",
+    "C2-I-129",
     "C2-I-095"
    ],
    "clauseScope": "section",
@@ -53443,6 +53618,133 @@
       }
      ],
      "srcByteLength": 18,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ]
+    }
+   },
+   "status": "unverified",
+   "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
+  },
+  {
+   "id": "syntax-inline-132",
+   "document": "syntax-inline.md",
+   "number": 132,
+   "section": "Mention, tag, symbol and inline extension",
+   "clauses": [
+    "C2-I-094",
+    "C2-I-129"
+   ],
+   "clauseScope": "example",
+   "kind": "render",
+   "input": "std::vec[0] and ::name[x] and \\::name[x] and :a-[x] and :a_b[x]",
+   "options": {},
+   "expected": {
+    "html": "<p>std::vec[0] and ::name[x] and :<span class=\"ext-name\">x</span> and :a-[x] and <span class=\"ext-a_b\">x</span></p>",
+    "tree": {
+     "type": "document",
+     "astVersion": "2.0",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "std::vec[0] and ::name[x] and :",
+         "pos": {
+          "startLine": 1,
+          "endLine": 1,
+          "startColumn": 1,
+          "endColumn": 33,
+          "startOffset": 0,
+          "endOffset": 32
+         }
+        },
+        {
+         "type": "inline_extension",
+         "name": "name",
+         "children": [
+          {
+           "type": "text",
+           "value": "x",
+           "pos": {
+            "startLine": 1,
+            "endLine": 1,
+            "startColumn": 39,
+            "endColumn": 40,
+            "startOffset": 38,
+            "endOffset": 39
+           }
+          }
+         ],
+         "pos": {
+          "startLine": 1,
+          "endLine": 1,
+          "startColumn": 33,
+          "endColumn": 41,
+          "startOffset": 32,
+          "endOffset": 40
+         }
+        },
+        {
+         "type": "text",
+         "value": " and :a-[x] and ",
+         "pos": {
+          "startLine": 1,
+          "endLine": 1,
+          "startColumn": 41,
+          "endColumn": 57,
+          "startOffset": 40,
+          "endOffset": 56
+         }
+        },
+        {
+         "type": "inline_extension",
+         "name": "a_b",
+         "children": [
+          {
+           "type": "text",
+           "value": "x",
+           "pos": {
+            "startLine": 1,
+            "endLine": 1,
+            "startColumn": 62,
+            "endColumn": 63,
+            "startOffset": 61,
+            "endOffset": 62
+           }
+          }
+         ],
+         "pos": {
+          "startLine": 1,
+          "endLine": 1,
+          "startColumn": 57,
+          "endColumn": 64,
+          "startOffset": 56,
+          "endOffset": 63
+         }
+        }
+       ],
+       "pos": {
+        "startLine": 1,
+        "endLine": 1,
+        "startColumn": 1,
+        "endColumn": 64,
+        "startOffset": 0,
+        "endOffset": 63
+       }
+      }
+     ],
+     "pos": {
+      "startLine": 1,
+      "endLine": 1,
+      "startColumn": 1,
+      "endColumn": 64,
+      "startOffset": 0,
+      "endOffset": 63
+     },
+     "srcByteLength": 63,
      "stages": [
       "referenceResolution",
       "tableAlignment"

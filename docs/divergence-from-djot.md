@@ -531,13 +531,12 @@ Djot makes this item loose and wraps `a` and `c` in `<p>`. Carve 0.1 loosened it
 | `` ``` a b `` with spaces in the info is inline code | a code block with language `a`; lint reports the extra words | C2-B-122. |
 | a colon fence shorter than the open div is text | it opens a nested div | C2-B-108. |
 | `:::` closes every open div | it closes the innermost one | C2-B-109. |
-| `:::note` opens a div | text; write `::: note` | C2-B-119. |
 | `::: note` is `<div class="note">` | `<aside class="admonition note">` for `danger`, `example`, `info`, `note`, `quote`, `success`, `tip` and `warning` | C2-H-154. |
 | `::: toc`, `::: footnotes`, `::: figure` are divs | directives and figure groups | C2-B-127. |
 
 ### Colon fences
 
-Both languages spell a div `:::`, close it with a bare colon fence at least as long as its opener, and close a div that never got a closer at the end of its container. Carve 0.1 required a closer of exactly the opener's length; 0.2 returned to Djot's rule (C2-B-109). Three differences remain.
+Both languages spell a div `:::`, close it with a bare colon fence at least as long as its opener, and close a div that never got a closer at the end of its container. Carve 0.1 required a closer of exactly the opener's length; 0.2 returned to Djot's rule (C2-B-109), and like Djot it accepts a name glued to the colons, `:::note` (C2-B-119). Two differences remain.
 
 **A bare closer closes one div.** Djot's closes every div open above it at once:
 
@@ -573,8 +572,6 @@ after
 Give each div its own closer. `unclosed-container-fence` reports the one that has none.
 
 **A fence shorter than the innermost div.** Under `:::: a`, a bare `:::` is content in Djot, and the div runs to the end of the input. In Carve it is too short to close `a`, so it opens an anonymous div, and `colon-fence-length-mismatch` reports it.
-
-**The glued name.** Djot accepts `:::note` with no space before the name. Carve requires the space and reads the glued form as a paragraph.
 
 The canonical writer gives each div the shortest colon run of at least three that is longer than the run of every div inside it (C2-W-039), so the outermost fence is the widest, the form both languages read the same way.
 

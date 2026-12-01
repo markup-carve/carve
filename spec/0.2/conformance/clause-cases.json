@@ -49341,20 +49341,14 @@
     "C2-W-106",
     "C2-B-119"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-119: a name glued to the run, as in `:::note`, makes the line text.",
-   "summary": "a div opener with the name glued to the colon run",
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-119: A name stands glued to the run, as in `:::note`, or after one or more spaces, as in `::: note`, and both open the same div; the writer gives the spaced form (C2-W-039).",
+   "summary": "a div opener with the name glued to the colon run opens the div",
    "kind": "lint",
-   "input": ":::note\nx\n",
+   "input": ":::note\nx\n:::\n",
    "options": {},
    "expected": {
-    "diagnostics": [
-     {
-      "code": "block-marker-as-text",
-      "line": 1,
-      "column": 1,
-      "channel": "lint",
-      "severity": "warning"
-     }
+    "notReported": [
+     "block-marker-as-text"
     ]
    },
    "from": []
@@ -49365,7 +49359,7 @@
     "C2-W-106",
     "C2-B-119"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-119: a name glued to the run, as in `:::note`, makes the line text.",
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-119: A name stands glued to the run, as in `:::note`, or after one or more spaces, as in `::: note`, and both open the same div; the writer gives the spaced form (C2-W-039).",
    "summary": "near miss: a div opener with a space before the name",
    "kind": "lint",
    "input": "::: note\nx\n:::\n",
@@ -55363,7 +55357,7 @@
     "C2-B-119",
     "C2-B-090"
    ],
-   "why": "Catalog block-marker-as-text: a paragraph whose first text, after leading spaces and tabs, starts with a run of three or more colons, a run of three or more tildes (a refused code fence candidate under C2-B-108), or with `{.` or `{#`, a div opener or an attribute line that did not open, as `:::note` with the name glued to the run (C2-B-119), once per paragraph on its first line; and, by the row's change, a paragraph line that, after leading spaces and tabs, starts with `{` followed by `.`, `#`, `_` or an ASCII letter and is no valid attribute line, as `{a=}` (C2-B-090), once per line; a colon line that `fence-title-syntax` reports and a line that a list-indent rule reports are left to those rules (C2-B-108, C2-B-119, C2-B-090)",
+   "why": "Catalog block-marker-as-text: a paragraph whose first text, after leading spaces and tabs, starts with a run of three or more colons, a run of three or more tildes (a refused code fence candidate under C2-B-108), or with `{.` or `{#`, a div opener or an attribute line that did not open, as `:::[x]` with the label glued to the run (C2-B-119), once per paragraph on its first line; and, by the row's change, a paragraph line that, after leading spaces and tabs, starts with `{` followed by `.`, `#`, `_` or an ASCII letter and is no valid attribute line, as `{a=}` (C2-B-090), once per line; a colon line that `fence-title-syntax` reports and a line that a list-indent rule reports are left to those rules (C2-B-108, C2-B-119, C2-B-090)",
    "summary": "refused tilde fence candidate is paragraph text",
    "kind": "lint",
    "input": "~~~js\n",
@@ -93068,7 +93062,7 @@
    "C2-H-042",
    "C2-H-157"
   ],
-  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a name does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-H-042: A title on its opener is written as its first child, `<p class=\"admonition-title\">`, as in 0.1. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
+  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-H-042: A title on its opener is written as its first child, `<p class=\"admonition-title\">`, as in 0.1. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
   "summary": "a quoted title two spaces behind the run, with no name, opens a plain div with a title",
   "kind": "render",
   "input": ":::  \"T\"\nx\n:::\n",
@@ -93107,7 +93101,7 @@
    "C2-H-042",
    "C2-H-157"
   ],
-  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a name does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-H-042: A title on its opener is written as its first child, `<p class=\"admonition-title\">`, as in 0.1. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
+  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-H-042: A title on its opener is written as its first child, `<p class=\"admonition-title\">`, as in 0.1. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
   "summary": "a quoted title one space behind the run, with no name, opens a plain div with a title",
   "kind": "render",
   "input": "::: \"T\"\nx\n:::\n",
@@ -93146,7 +93140,7 @@
    "C2-H-154",
    "C2-H-157"
   ],
-  "why": "C2-B-119: After the run, a div opener holds an optional name or sigil, an optional quoted title and an optional label in brackets, in that order. C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a name does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-H-154: A title on the opener is its first child, `<p class=\"admonition-title\">`, and a label in brackets follows as `<p class=\"div-label\">`. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
+  "why": "C2-B-119: After the run, a div opener holds an optional name or sigil, an optional quoted title and an optional label in brackets, in that order. C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-H-154: A title on the opener is its first child, `<p class=\"admonition-title\">`, and a label in brackets follows as `<p class=\"div-label\">`. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
   "summary": "a quoted title and a label with no name open a plain div with both paragraphs",
   "kind": "render",
   "input": "::: \"T\" [l]\nx\n:::\n",
@@ -93186,7 +93180,7 @@
    "C2-H-154",
    "C2-H-157"
   ],
-  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a name does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-H-154: A title on the opener is its first child, `<p class=\"admonition-title\">`, and a label in brackets follows as `<p class=\"div-label\">`. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
+  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-H-154: A title on the opener is its first child, `<p class=\"admonition-title\">`, and a label in brackets follows as `<p class=\"div-label\">`. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
   "summary": "a label with no name opens a plain div with a label paragraph",
   "kind": "render",
   "input": "::: [l]\nx\n:::\n",
@@ -93218,7 +93212,7 @@
   "clauses": [
    "C2-B-119"
   ],
-  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a name does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text.",
+  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text.",
   "summary": "near miss: a label glued to the run makes the line text",
   "kind": "render",
   "input": ":::[x]\n",
@@ -93245,7 +93239,7 @@
    "C2-B-119",
    "C2-I-104"
   ],
-  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a name does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-I-104: Opening punctuation is one of `(`, `[`, `{`, `=`, `:`, `“` and `‘`, or a straight quote that opens.",
+  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-I-104: Opening punctuation is one of `(`, `[`, `{`, `=`, `:`, `“` and `‘`, or a straight quote that opens.",
   "summary": "near miss: a quoted title glued to the run makes the line text, with smart quotes",
   "kind": "render",
   "input": ":::\"T\"\n",
@@ -103527,6 +103521,113 @@
     "carve": ":: t\n\n\\:  a\n\n\\[r]\\[]\n",
     "diagnostics": [],
     "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2682",
+   "clauses": [
+    "C2-B-119"
+   ],
+   "why": "C2-B-119: A name stands glued to the run, as in `:::note`, or after one or more spaces, as in `::: note`, and both open the same div; the writer gives the spaced form (C2-W-039).",
+   "summary": "a name glued to the colon run opens an admonition",
+   "kind": "render",
+   "input": ":::note\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>x</p>\n</aside>",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2683",
+   "clauses": [
+    "C2-B-119"
+   ],
+   "why": "C2-B-119: A name stands glued to the run, as in `:::note`, or after one or more spaces, as in `::: note`, and both open the same div; the writer gives the spaced form (C2-W-039).",
+   "summary": "a name glued to the colon run takes a title and a label",
+   "kind": "render",
+   "input": ":::tip \"T\" [l]\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition tip\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\">T</p>\n  <p class=\"div-label\">l</p>\n  <p>x</p>\n</aside>",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "tip",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "title": [
+       {
+        "type": "text",
+        "value": "T"
+       }
+      ],
+      "groupLabel": "l"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2684",
+   "clauses": [
+    "C2-B-119"
+   ],
+   "why": "C2-B-119: A name stands glued to the run, as in `:::note`, or after one or more spaces, as in `::: note`, and both open the same div; the writer gives the spaced form (C2-W-039).",
+   "summary": "a glued name on a plain div",
+   "kind": "render",
+   "input": "::::box\nx\n::::\n",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"box\">\n  <p>x</p>\n</div>",
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "box"
+       ]
+      }
+     }
+    ]
    },
    "from": []
   }

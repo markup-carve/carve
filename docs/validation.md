@@ -543,7 +543,7 @@ doc.crv:1:1: warning blank-reference-label This label holds only spaces, tabs or
 
 ### `block-marker-as-text`
 
-Severity `warning`, on by default. Reports a paragraph whose first text, after leading spaces and tabs, starts with a run of three or more colons, a run of three or more tildes (a refused code fence candidate under C2-B-108), or with `{.` or `{#`, a div opener or an attribute line that did not open, as `:::note` with the name glued to the run, once per paragraph on its first line; and, by the row's change, a paragraph line that, after leading spaces and tabs, starts with `{` followed by `.`, `#`, `_` or an ASCII letter and is no valid attribute line, as `{a=}`, once per line; a colon line that `fence-title-syntax` reports and a line that a list-indent rule reports are left to those rules.
+Severity `warning`, on by default. Reports a paragraph whose first text, after leading spaces and tabs, starts with a run of three or more colons, a run of three or more tildes (a refused code fence candidate under C2-B-108), or with `{.` or `{#`, a div opener or an attribute line that did not open, as `:::[x]` with the label glued to the run, once per paragraph on its first line; and, by the row's change, a paragraph line that, after leading spaces and tabs, starts with `{` followed by `.`, `#`, `_` or an ASCII letter and is no valid attribute line, as `{a=}`, once per line; a colon line that `fence-title-syntax` reports and a line that a list-indent rule reports are left to those rules.
 
 <!-- carve-sample {"lint":"shows block-marker-as-text"} -->
 ```crv

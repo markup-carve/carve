@@ -100,6 +100,12 @@
             "enum": ["unicode_letter_number_or_mark"],
             "description": "The longest run of `chars` and `joiner` behind the sigil, taken before `not_last` is applied, must not be directly followed by a character of the Unicode general category L, N or M; where it is, the sigil starts no form and the sigil and the run are text."
           },
+          "not_after": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 1 },
+            "uniqueItems": true,
+            "description": "Characters directly behind which the sigil starts no form, in addition to the boundary, unless that character is a backslash escape."
+          },
           "host": { "type": "boolean", "description": "True when an attribute block glued to the end attaches to it." },
           "clauses": {
             "type": "array",
