@@ -103299,6 +103299,70 @@
    "from": []
   },
   {
+   "id": "CC-2674",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "Djot import reports a dropped footnote attribute inside a list",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "- {.c}\n  [^n]: note\n\nx[^n]\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "- %%\n\n[^n]: note\n\nx[^n]\n",
+    "stderrCategory": null,
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 1,
+      "column": 3
+     }
+    ]
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2675",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "Djot import reports only the dropped footnote attribute inside a quote",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "{.a}\n> {.b}\n> [^n]: note\n>\n> x[^n]\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "{.a}\n> x[^n]\n\n[^n]: note\n",
+    "stderrCategory": null,
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 2,
+      "column": 3
+     }
+    ]
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
    "id": "CC-2677",
    "clauses": [
     "C2-T-003"
