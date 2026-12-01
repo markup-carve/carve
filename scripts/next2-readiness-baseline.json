@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "engineHeads": {
-    "js": "59b4fe2f81a7ffef6b563446d5c045bb7c908477",
+    "js": "6395cb4111133b7f9d6e1911c304d1436dbbb969",
     "php": "3adda7126aa11ba905ca60e04db781dd360a5edd",
     "rs": "3ec06d3a9d24d97b2d904d29b9a629cf43811ec3"
   },
@@ -2590,6 +2590,23 @@
     "clauses/lint/CC-2657": "5c8cfa5aab9d560c",
     "clauses/lint/CC-2658": "836625b1c74da1d5",
     "clauses/lint/CC-2659": "3163f5f300591086",
+    "clauses/import/CC-2660": "608e7217473ed22e",
+    "clauses/import/CC-2661": "9deda26bb0ad13fb",
+    "clauses/import/CC-2662": "64ec175b50ee61da",
+    "clauses/import/CC-2663": "10c65b4b97a18e22",
+    "clauses/import/CC-2664": "2f36cad5db8bcd29",
+    "clauses/import/CC-2665": "115717fc6b8f48d5",
+    "clauses/import/CC-2666": "e749ef584dd9b3f5",
+    "clauses/import/CC-2667": "9eeb349782877976",
+    "clauses/import/CC-2668": "17049ca0f33cc85c",
+    "clauses/cli/CC-2669": "a53452b8ddc7f8b5",
+    "clauses/cli/CC-2670": "71c14cc79c9a9a0f",
+    "clauses/cli/CC-2671": "5f9bc60a6720cfc0",
+    "clauses/cli/CC-2677": "f82df401c9cec717",
+    "clauses/cli/CC-2678": "38d6e64b775351a9",
+    "clauses/import/CC-2679": "07e2cb7124156a6e",
+    "clauses/import/CC-2680": "9f543644bf6fc836",
+    "clauses/import/CC-2681": "b3b6e38863ced32c",
     "examples/render/syntax-blocks-1": "e8fa59723ee6544d",
     "examples/render/syntax-blocks-2": "6786111604464735",
     "examples/render/syntax-blocks-3": "4517290d2293a0fa",
@@ -3256,6 +3273,8 @@
     "examples/import/import-html-39": "bd3803cf2048e84e",
     "examples/import/import-html-40": "7e2ab5d695984313",
     "examples/import/import-html-65": "309aff2004df0b74",
+    "examples/import/import-gfm-escaped-pipe-footnote-6031": "3fbf32b03271d00b",
+    "examples/import/import-djot-malformed-nested-image-6029": "0b0d9aa17565fa8f",
     "trees/tree-fixture/html-1": "bac15d3c8bf966d0",
     "trees/tree-fixture/html-74": "0b6529708a85cf8d",
     "trees/tree-fixture/html-62": "e955a73ed59826ed",
@@ -3986,6 +4005,12 @@
     "trees/layout-fixture/include-option-spelling-unknown-key": "46e6d172637d9f72",
     "trees/layout-fixture/layout-wrap-columns": "10267f8d86ddde16",
     "trees/layout-fixture/unsorted-layout-wrap-columns": "d3bcd5b61ad358f6",
+    "clauses/export/REG-7244": "0381a82257a33d4d",
+    "clauses/export/REG-7246-REF": "68ed3014675640ed",
+    "clauses/export/REG-7246-AUTO": "0267d5d876cf3852",
+    "clauses/export/REG-7248": "0f9142322e7ab1d2",
+    "clauses/export/REG-7249": "e5aeb54cde26389e",
+    "clauses/export/REG-6030": "b3e43224e25dede3",
     "extensions/render/EXT-001": "a825a3d623812163",
     "extensions/render/EXT-002": "cf1a73b3c861be04",
     "extensions/render/EXT-003": "a78a5fd93f76f777",
@@ -4121,7 +4146,7 @@
     "extensions/render/EXT-133": "ce8ac146706cc209",
     "extensions/render/EXT-134": "6877318aff8c3635",
     "extensions/render/EXT-135": "4c13ccd6a463420b",
-    "clauses/export/REG-7244": "0381a82257a33d4d",
+    "extensions/render/EXT-136": "f9e1009e96f38e83",
     "extensions/render/REG-6027": "003b712fc968de28"
   },
   "caseFailures": {
@@ -4132,26 +4157,56 @@
     "php": {
       "clauses/render/CC-2372": "fail",
       "clauses/render/CC-2438": "fail",
-      "clauses/export/REG-7244": "fail"
+      "clauses/import/CC-2660": "fail",
+      "clauses/import/CC-2661": "fail",
+      "clauses/import/CC-2662": "fail",
+      "clauses/import/CC-2663": "fail",
+      "clauses/import/CC-2664": "fail",
+      "clauses/import/CC-2665": "fail",
+      "clauses/import/CC-2666": "fail",
+      "clauses/import/CC-2679": "fail",
+      "clauses/import/CC-2680": "fail",
+      "clauses/import/CC-2681": "fail",
+      "examples/import/import-gfm-escaped-pipe-footnote-6031": "fail",
+      "examples/import/import-djot-malformed-nested-image-6029": "fail",
+      "clauses/export/REG-7244": "fail",
+      "clauses/export/REG-7246-REF": "fail",
+      "clauses/export/REG-7246-AUTO": "fail",
+      "clauses/export/REG-7248": "fail",
+      "clauses/export/REG-7249": "fail",
+      "extensions/render/EXT-136": "fail"
     },
     "rs": {
       "clauses/render/CC-2438": "fail",
       "clauses/tree/CC-2482": "fail",
       "clauses/tree/CC-2484": "fail",
-      "clauses/export/REG-7244": "fail"
+      "clauses/import/CC-2660": "fail",
+      "clauses/import/CC-2661": "fail",
+      "clauses/import/CC-2662": "fail",
+      "clauses/import/CC-2663": "fail",
+      "clauses/import/CC-2664": "fail",
+      "clauses/import/CC-2665": "fail",
+      "clauses/import/CC-2666": "fail",
+      "examples/import/import-gfm-escaped-pipe-footnote-6031": "fail",
+      "clauses/export/REG-7244": "fail",
+      "clauses/export/REG-7246-REF": "fail",
+      "clauses/export/REG-7246-AUTO": "fail",
+      "clauses/export/REG-7248": "fail",
+      "clauses/export/REG-7249": "fail",
+      "extensions/render/EXT-136": "fail"
     }
   },
   "counts": {
     "js": {
       "clauses": {
-        "pass": 2583,
+        "pass": 2605,
         "fail": 2,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0
       },
       "examples": {
-        "pass": 666,
+        "pass": 668,
         "fail": 0,
         "unsupported": 0,
         "excluded": 0,
@@ -4165,7 +4220,7 @@
         "engineLocal": 0
       },
       "extensions": {
-        "pass": 136,
+        "pass": 137,
         "fail": 0,
         "unsupported": 0,
         "excluded": 0,
@@ -4188,15 +4243,15 @@
     },
     "php": {
       "clauses": {
-        "pass": 2582,
-        "fail": 3,
+        "pass": 2585,
+        "fail": 17,
         "unsupported": 0,
         "excluded": 0,
-        "engineLocal": 0
+        "engineLocal": 5
       },
       "examples": {
         "pass": 666,
-        "fail": 0,
+        "fail": 2,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0
@@ -4210,14 +4265,14 @@
       },
       "extensions": {
         "pass": 136,
-        "fail": 0,
+        "fail": 1,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0
       },
       "catalog": {
-        "pass": 181,
-        "fail": 0,
+        "pass": 179,
+        "fail": 2,
         "unsupported": 1,
         "excluded": 17,
         "engineLocal": 1
@@ -4225,15 +4280,15 @@
     },
     "rs": {
       "clauses": {
-        "pass": 2581,
-        "fail": 4,
+        "pass": 2588,
+        "fail": 15,
         "unsupported": 0,
         "excluded": 0,
-        "engineLocal": 0
+        "engineLocal": 4
       },
       "examples": {
-        "pass": 666,
-        "fail": 0,
+        "pass": 667,
+        "fail": 1,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0
@@ -4247,14 +4302,14 @@
       },
       "extensions": {
         "pass": 136,
-        "fail": 0,
+        "fail": 1,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0
       },
       "catalog": {
-        "pass": 181,
-        "fail": 0,
+        "pass": 180,
+        "fail": 1,
         "unsupported": 1,
         "excluded": 17,
         "engineLocal": 1
@@ -4266,25 +4321,25 @@
       "idPercent": 99.87,
       "rangePercent": 99.82,
       "messagePercent": 97.97,
-      "probes": 755,
+      "probes": 764,
       "rangeProbes": 541,
-      "messageProbes": 690
+      "messageProbes": 691
     },
     "php": {
-      "idPercent": 100,
+      "idPercent": 98.95,
       "rangePercent": 100,
-      "messagePercent": 99.42,
-      "probes": 755,
+      "messagePercent": 99.28,
+      "probes": 764,
       "rangeProbes": 541,
-      "messageProbes": 690
+      "messageProbes": 691
     },
     "rs": {
-      "idPercent": 100,
+      "idPercent": 99.08,
       "rangePercent": 100,
       "messagePercent": 99.71,
-      "probes": 755,
+      "probes": 764,
       "rangeProbes": 541,
-      "messageProbes": 690
+      "messageProbes": 691
     }
   },
   "catalogRules": {
@@ -5936,10 +5991,10 @@
         "messagePercent": 100
       },
       "field-unspellable": {
-        "status": "pass",
-        "idPercent": 100,
+        "status": "fail",
+        "idPercent": 95.65,
         "rangePercent": 0,
-        "messagePercent": 100
+        "messagePercent": 95.65
       },
       "figure-group-empty": {
         "status": "pass",
@@ -6080,8 +6135,8 @@
         "messagePercent": null
       },
       "import-element-dropped": {
-        "status": "pass",
-        "idPercent": 100,
+        "status": "fail",
+        "idPercent": 63.16,
         "rangePercent": 100,
         "messagePercent": null
       },
@@ -7282,8 +7337,8 @@
         "messagePercent": null
       },
       "import-element-dropped": {
-        "status": "pass",
-        "idPercent": 100,
+        "status": "fail",
+        "idPercent": 63.16,
         "rangePercent": 100,
         "messagePercent": null
       },

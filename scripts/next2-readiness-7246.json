@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "id": "REG-7246-REF",
+      "summary": "Markdown export keeps the effective title of a link reference definition",
+      "kind": "export",
+      "to": "markdown",
+      "input": "[a][r]\n\n[r]: /u {title=\"T\"}\n",
+      "expected": { "output": "[a](/u \"T\")\n", "diagnostics": [], "diagnosticsComplete": true }
+    },
+    {
+      "id": "REG-7246-AUTO",
+      "summary": "Markdown export keeps an autolink title",
+      "kind": "export",
+      "to": "markdown",
+      "input": "<https://x>{title=\"T\"}\n",
+      "expected": { "output": "[https://x](https://x \"T\")\n", "diagnostics": [], "diagnosticsComplete": true }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "id": "REG-7248",
+      "summary": "Markdown export escapes literal entity-looking text in an image title",
+      "kind": "export",
+      "to": "markdown",
+      "input": "![a](/i \"a&#124;b\")\n",
+      "expected": { "output": "![a](/i \"a&amp;#124;b\")\n", "diagnostics": [], "diagnosticsComplete": true }
+    }
+  ]
+}
