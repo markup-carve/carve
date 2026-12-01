@@ -44,6 +44,11 @@ test('prose edits keep the fingerprint; input, options and expected change it', 
   assert.notEqual(fp(base), fp({ ...base, options: { headingIds: true } }))
 })
 
+test('an import format change changes its baseline fingerprint', () => {
+  const c = { area: 'examples', kind: 'import', id: 'foreign', from: 'gfm', input: 'x', expected: { carve: 'x\n' } }
+  assert.notEqual(fp(c), fp({ ...c, from: 'djot' }))
+})
+
 test('a changed message template of an expected rule changes the fingerprint', () => {
   const lint = { ...base, kind: 'lint', expected: { diagnostics: [{ code: 'r1', line: 1 }] } }
   const a = caseFingerprint(lint, new Map([['r1', { messages: ['one'] }]]))

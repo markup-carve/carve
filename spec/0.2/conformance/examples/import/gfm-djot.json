@@ -1,0 +1,13 @@
+{
+ "cases": [
+  {
+   "id": "import-gfm-escaped-pipe-footnote-6031",
+   "from": "gfm",
+   "input": "| [^a\\|b] |\n|---|\n\n[^a\\|b]: Note.\n",
+   "options": {},
+   "expected": {
+    "carve": "|= [^a\\|b] |\n\n[^a\\|b]: Note.\n"
+   }
+  }
+ ]
+}
