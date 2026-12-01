@@ -1593,6 +1593,7 @@ The carve-rs 0.1.14 test suite turned up these changes beyond the rows above. Ea
 | Change | 0.1.14 | 0.2 | Migration |
 | --- | --- | --- | --- |
 | Stored 0.1 editor document | `from_prosemirror` read a 0.1 kit table cell and the other 0.1 nodes | Not read: `api::prosemirror` reads the 0.2 kit schema only | Load the document with carve-rs 0.1, write its Carve source, and load that source. |
+| Literal text and a line comment written for the editor | `` !`A B` and %% note `` wrote a `carveLiteral` node and a `carveCommentInline` node, each holding its text as child content | One `carveInline` atom each, with the tree node in `attrs.carve`: `literal_inline` with `value` `A B`, and `comment` with `form` `line` and `value` `note` | The 0.2 kit schema has no node per 0.1 inline type (C2-A-050). The 0.1 nodes are still read (carve#7049). |
 
 #### Rendering and parsing
 

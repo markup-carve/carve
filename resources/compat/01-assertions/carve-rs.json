@@ -4814,7 +4814,7 @@
     {"file":"tests/prosemirror_bridge.rs","test":"unknown_inbound_name_is_an_error [line 438]","input":"281223bd83dfc48b","status":"open","ref":"unpinned"},
     {"file":"tests/prosemirror_bridge.rs","test":"stock_mention_is_accepted_but_never_emitted [line 445]","input":"d7d9dae5ab604878","status":"open","ref":"https://github.com/markup-carve/carve/issues/7049"},
     {"file":"tests/prosemirror_bridge.rs","test":"*","input":null,"status":"open","ref":"not-audited"},
-    {"file":"tests/prosemirror_literal_and_comment_text_is_child_content.rs","test":"ProseMirror literal/comment 1. the_text_is_written_as_child_content","input":null,"status":"removed","ref":"carve:spec/0.2/UPGRADING.md#Saving 0.1 kit nodes"},
+    {"file":"tests/prosemirror_literal_and_comment_text_is_child_content.rs","test":"ProseMirror literal/comment 1. the_text_is_written_as_child_content","input":null,"status":"removed","ref":"carve:spec/0.2/UPGRADING.md#Literal text and a line comment written for the editor"},
     {"file":"tests/prosemirror_literal_and_comment_text_is_child_content.rs","test":"ProseMirror literal/comment 2. both_forms_read_back","input":"de746115ad0b5371","status":"ported","ref":"carve-rs:tests/prosemirror_legacy_editor_nodes.rs::both_literal_and_comment_forms_read_back"},
     {"file":"tests/prosemirror_literal_and_comment_text_is_child_content.rs","test":"ProseMirror literal/comment 3. both_forms_read_back","input":"5404012085ed03f7","status":"ported","ref":"carve-rs:tests/prosemirror_legacy_editor_nodes.rs::both_literal_and_comment_forms_read_back"},
     {"file":"tests/prosemirror_literal_and_comment_text_is_child_content.rs","test":"ProseMirror literal/comment 4. an_empty_literal_writes_no_text_node","input":null,"status":"open","ref":"unpinned"},
