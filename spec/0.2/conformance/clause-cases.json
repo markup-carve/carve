@@ -103550,8 +103550,7 @@
         "type": "math",
         "display": false,
         "content": "E",
-        "label": "Eq",
-        "number": 2
+        "label": "Eq"
        }
       ]
      }
