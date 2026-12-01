@@ -105685,6 +105685,138 @@
     "diagnosticsComplete": true
    },
    "from": []
-  }
+  },
+  {
+  "id": "CC-2755",
+  "clauses": [
+   "C2-M-012",
+   "C2-M-016",
+   "C2-M-018",
+   "C2-M-029"
+  ],
+  "why": "C2-M-012: A run that holds only whitespace gives nothing. C2-M-016: Whitespace here is the ASCII whitespace of the HTML Standard: space, tab, line feed, form feed and carriage return. C2-M-018: A no-break space is no whitespace and stays. C2-M-029: A `<div>` is a `div`, unless C2-M-024 or the table \"Conventions\" makes it something else.",
+  "summary": "carve#7243: a bare no-break space entity is a paragraph in a div",
+  "kind": "import",
+  "html": "<div>&nbsp;</div>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "div",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": " "
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "carve": ":::\n \n:::\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2756",
+  "clauses": [
+   "C2-M-012",
+   "C2-M-016",
+   "C2-M-018",
+   "C2-M-029"
+  ],
+  "why": "C2-M-012: A run that holds only whitespace gives nothing. C2-M-016: Whitespace here is the ASCII whitespace of the HTML Standard: space, tab, line feed, form feed and carriage return. C2-M-018: A no-break space is no whitespace and stays. C2-M-029: A `<div>` is a `div`, unless C2-M-024 or the table \"Conventions\" makes it something else.",
+  "summary": "carve#7243: a bare narrow no-break space is a paragraph in a div",
+  "kind": "import",
+  "html": "<div> </div>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "div",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": " "
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "carve": ":::\n \n:::\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2757",
+  "clauses": [
+   "C2-M-012",
+   "C2-M-016",
+   "C2-M-029"
+  ],
+  "why": "C2-M-012: A run that holds only whitespace gives nothing. C2-M-016: Whitespace here is the ASCII whitespace of the HTML Standard: space, tab, line feed, form feed and carriage return. C2-M-029: A `<div>` is a `div`, unless C2-M-024 or the table \"Conventions\" makes it something else.",
+  "summary": "carve#7243: a bare ideographic space is a paragraph in a div",
+  "kind": "import",
+  "html": "<div>　</div>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "div",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "　"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "carve": ":::\n　\n:::\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2758",
+  "clauses": [
+   "C2-M-012",
+   "C2-M-016",
+   "C2-M-029"
+  ],
+  "why": "C2-M-012: A run that holds only whitespace gives nothing. C2-M-016: Whitespace here is the ASCII whitespace of the HTML Standard: space, tab, line feed, form feed and carriage return. C2-M-029: A `<div>` is a `div`, unless C2-M-024 or the table \"Conventions\" makes it something else.",
+  "summary": "carve#7243: an ASCII-space-only bare run gives no paragraph",
+  "kind": "import",
+  "html": "<div> </div>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "div",
+     "children": []
+    }
+   ],
+   "carve": ":::\n\n:::\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
  ]
 }
