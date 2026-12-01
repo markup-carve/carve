@@ -103363,6 +103363,58 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2681",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-016"
+   ],
+   "why": "C2-B-016: Interrupter (c): a description mark or a term mark with content at an open description list's column, or a definition line at column 0 while a definition is open.",
+   "summary": "carve-php#6394: a colon paragraph below a description list keeps its escape when a later reference needs repair",
+   "kind": "import",
+   "html": "<dl><dt>t</dt></dl><p>:  a</p><p>[r][]</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": ":  a"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "[r][]"
+       }
+      ]
+     }
+    ],
+    "carve": ":: t\n\n\\:  a\n\n\\[r]\\[]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
