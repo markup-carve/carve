@@ -28,6 +28,7 @@ const treeFiles = readdirSync(resolve(spec, 'trees')).filter(name => name.endsWi
 const cases = [
   ...clauses.map(c => ({ ...c, area: 'clauses', kind: c.kind ?? 'render' })),
   ...examples.map(c => ({ ...c, area: 'examples', kind: c.kind === 'write' ? 'write-example' : c.kind })),
+  ...read('conformance/examples/import/gfm-djot.json').cases.map(c => ({ ...c, area: 'examples', kind: 'import' })),
   ...treeFiles.flatMap(file => read(`trees/${file}`).trees.map(c => ({ ...c, area: 'trees', kind: 'tree-fixture', input: c.source, expected: { tree: c.tree, accepted: true } }))),
   ...read('trees/nodes.json').trees.map(c => ({ ...c, area: 'trees', kind: 'supplied-tree', expected: { accepted: true } })),
   ...read('trees/refused.json').trees.map(c => ({ ...c, area: 'trees', kind: 'refused-tree', expected: { accepted: false } })),
@@ -356,7 +357,7 @@ function jsRunCase(c) {
       return { output: r.output, diagnostics: r.diagnostics }
     }
     if (kind === 'migrate') { const r = js.migrateTree(c.tree, options); return { tree: r.document, diagnostics: r.diagnostics } }
-    if (kind === 'import') { const r = importer.importDocument(c.html, { from: 'html', ...options }); return { tree: r.document, carve: r.source, diagnostics: r.diagnostics, suppressed: r.suppressedDiagnostics } }
+    if (kind === 'import') { const r = importer.importDocument(c.input ?? c.html, { from: c.importFormat ?? 'html', ...options }); return { tree: r.document, carve: r.source, diagnostics: r.diagnostics, suppressed: r.suppressedDiagnostics } }
     if (kind === 'position') {
       if (typeof js.positionOf !== 'function') return { unsupported: 'positionOf is not offered' }
       const r = js.positionOf(input, c.offset)

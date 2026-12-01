@@ -286,7 +286,7 @@ function runCase(array $case): array
                     return ['accepted' => false, 'error' => $error::class];
                 }
             case 'import':
-                $result = Carve2::importHtml($case['html'], $options);
+                $result = Carve2::importDocument($case['input'] ?? $case['html'], ['from' => $case['importFormat'] ?? 'html', ...$options]);
                 return ['tree' => $result->document, 'carve' => $result->source, 'diagnostics' => findings($result->diagnostics), 'suppressed' => suppressedOf($result)];
             case 'tree':
             case 'refused-tree':

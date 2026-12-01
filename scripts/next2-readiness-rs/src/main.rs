@@ -128,8 +128,8 @@ fn call(c: &Value, name: &str, options: Value) -> Result<Value, Value> {
     if let Some(host) = c.get("host") { req["host"] = host.clone(); }
     if let Some(offset) = c.get("offset") { req["offset"] = offset.clone(); }
     if name == "importDocument" {
-        req["from"] = json!("html");
-        req["source"] = c["html"].clone();
+        req["from"] = c.get("importFormat").cloned().unwrap_or_else(|| json!("html"));
+        req["source"] = c.get("input").unwrap_or(&c["html"]).clone();
     } else if c.get("tree").is_some() && !name.starts_with("parse") && !name.starts_with("format") {
         req["tree"] = c["tree"].clone();
     } else if let Some(hex) = c["inputBytes"].as_str() {
