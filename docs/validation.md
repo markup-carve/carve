@@ -323,8 +323,9 @@ tag such as `#release-1` is not an issue reference.
 Both rules read prose and code spans, for the reason given above. They skip
 what a host never shows as prose: code blocks, raw blocks, comments,
 frontmatter, definitions, an unreferenced footnote, and a link destination or
-URL. Each finding names the host, quotes the token, and suggests moving the
-example into a code block. A mention finding also suggests stripping the sigil,
+URL. Inside a code span, both rules also mask the destination of a balanced
+`](...)` that follows a `[` of the same span. Each finding names the host,
+quotes the token, and suggests moving the example into a code block. A mention finding also suggests stripping the sigil,
 and an issue-reference finding suggests a rewrite such as "item 1".
 
 ## A rule id is a contract

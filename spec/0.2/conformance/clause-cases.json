@@ -102779,6 +102779,129 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-2655",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-mention-token: inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a mention token in the destination of a link sample inside a code span is masked",
+   "kind": "lint",
+   "input": "Use `[x](@bob)` here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "notReported": [
+     "platform-mention-token"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2656",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-mention-token: inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a balanced destination after a bracket of the same code span is masked",
+   "kind": "lint",
+   "input": "Use `[a] b ](@bob)` here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "notReported": [
+     "platform-mention-token"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2657",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-mention-token: with inline code expressly included ... inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a destination in prose after a bracket inside a code span is not masked",
+   "kind": "lint",
+   "input": "Use `[x` then ](@bob) here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "platform-mention-token",
+      "line": 1,
+      "column": 17,
+      "endLine": 1,
+      "endColumn": 21
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2658",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-mention-token: with inline code expressly included ... inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a destination in a code span after a bracket of another code span is not masked",
+   "kind": "lint",
+   "input": "Use `[x` then `](@bob)` here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "platform-mention-token",
+      "line": 1,
+      "column": 18,
+      "endLine": 1,
+      "endColumn": 22
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2659",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-mention-token: with inline code expressly included ... inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a destination in a code span with no bracket before it is not masked",
+   "kind": "lint",
+   "input": "Use `x](@bob)` here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "platform-mention-token",
+      "line": 1,
+      "column": 9,
+      "endLine": 1,
+      "endColumn": 13
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }
