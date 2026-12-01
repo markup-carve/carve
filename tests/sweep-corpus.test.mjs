@@ -55,7 +55,9 @@ test('accept moves the expected output of the reported cases to the carve-js out
 test('allow adds only the differences not already allowed, under the given ticket', () => {
   const allow = { js: {}, php: {}, rs: { 'format/a': 'carve-rs#1' } }
   const failures = { 'format/a': { status: 'fail' }, 'import/b': { status: 'fail' } }
-  const result = allowDifferences({ allow, failures, engine: 'rs', ticket: 'carve#2' })
+  const corpus = [{ id: 'format/a' }, { id: 'import/b' }]
+  const result = allowDifferences({ allow, failures, engine: 'rs', ticket: 'carve#2', corpus })
   assert.deepEqual(result.added, ['import/b'])
   assert.deepEqual(result.allow.rs, { 'format/a': 'carve-rs#1', 'import/b': 'carve#2' })
+  assert.throws(() => allowDifferences({ allow, failures: { 'format/x': {} }, engine: 'rs', ticket: 'carve#2', corpus }), /outside the corpus/)
 })

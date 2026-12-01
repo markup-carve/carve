@@ -171,7 +171,7 @@ function writeAllow(allow) {
 const readFailures = (files, engine) => {
   const reports = files.split(',').map(file => JSON.parse(readFileSync(resolve(file), 'utf8')))
   if (reports.some(r => !r.failures?.[engine])) throw new Error(`sweep-corpus: a report has no ${engine} results`)
-  return Object.assign({}, ...reports.map(r => r.failures[engine]))
+  return { failures: Object.assign({}, ...reports.map(r => r.failures[engine])), cases: reports.reduce((n, r) => n + (r.cases ?? 0), 0) }
 }
 const ticketOption = ticket => {
   if (!/^carve(?:-js|-php|-rs)?#\d+$/.test(ticket ?? '')) throw new Error('sweep-corpus: --ticket=<carve|carve-js|carve-php|carve-rs>#N is required')
@@ -201,7 +201,10 @@ export function accept({ corpus, failures, ticket }) {
   return { corpus: next, changed, ticket }
 }
 
-export function allowDifferences({ allow, failures, engine, ticket }) {
+export function allowDifferences({ allow, failures, engine, ticket, corpus }) {
+  const ids = new Set(corpus.map(c => c.id))
+  const unknown = Object.keys(failures).filter(id => !ids.has(id))
+  if (unknown.length) throw new Error(`sweep-corpus: the report names cases outside the corpus: ${unknown.slice(0, 5).join(', ')}`)
   const added = Object.keys(failures).filter(id => !allow[engine]?.[id])
   return { allow: { ...allow, [engine]: { ...allow[engine], ...Object.fromEntries(added.map(id => [id, ticket])) } }, added }
 }
@@ -237,7 +240,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`sweep-corpus: ${out.length} candidates`)
   } else if (command === 'accept') {
     const ticket = ticketOption(option('ticket'))
-    const result = accept({ corpus: loadCorpus(), failures: readFailures(option('report'), 'js'), ticket })
+    const corpus = loadCorpus()
+    const { failures, cases } = readFailures(option('report'), 'js')
+    // A sampled replay would leave the other changed cases on the old output.
+    if (cases !== corpus.length) throw new Error(`sweep-corpus: accept needs a full replay (${corpus.length} cases), the reports cover ${cases}`)
+    const result = accept({ corpus, failures, ticket })
+    if (!result.changed.length) throw new Error('sweep-corpus: the carve-js replay matches the corpus; nothing to accept')
     writeCorpus(result.corpus)
     updateManifest(m => ({ ...m, accepted: [...(m.accepted ?? []), { ticket, cases: result.changed.length }] }))
     console.log(`sweep-corpus: ${result.changed.length} expected outputs moved to the carve-js output under ${ticket}`)
@@ -245,7 +253,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const engine = option('engine')
     if (!engines.includes(engine)) throw new Error('sweep-corpus: --engine=js|php|rs is required')
     const ticket = ticketOption(option('ticket'))
-    const result = allowDifferences({ allow: JSON.parse(readFileSync(allowFile, 'utf8')), failures: readFailures(option('report'), engine), engine, ticket })
+    const result = allowDifferences({ allow: JSON.parse(readFileSync(allowFile, 'utf8')), failures: readFailures(option('report'), engine).failures, engine, ticket, corpus: loadCorpus() })
     writeAllow(result.allow)
     updateManifest(m => ({ ...m, allowed: { ...m.allowed, [engine]: Object.keys(result.allow[engine]).length } }))
     console.log(`sweep-corpus: ${result.added.length} ${engine} differences allowed under ${ticket}`)
