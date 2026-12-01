@@ -43178,14 +43178,6 @@
        }
       }
      ],
-     "pos": {
-      "startLine": 1,
-      "endLine": 1,
-      "startColumn": 1,
-      "endColumn": 37,
-      "startOffset": 0,
-      "endOffset": 36
-     },
      "srcByteLength": 36,
      "stages": [
       "referenceResolution",
@@ -53736,14 +53728,6 @@
        }
       }
      ],
-     "pos": {
-      "startLine": 1,
-      "endLine": 1,
-      "startColumn": 1,
-      "endColumn": 64,
-      "startOffset": 0,
-      "endOffset": 63
-     },
      "srcByteLength": 63,
      "stages": [
       "referenceResolution",
