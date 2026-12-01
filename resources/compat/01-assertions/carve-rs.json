@@ -2429,7 +2429,7 @@
     {"file":"tests/a_plus_skips_a_note_definition_with_its_body.rs","test":"plus skips note row 2","input":null,"status":"removed","ref":"carve:spec/0.2/UPGRADING.md#The 0.1 continuation marker `+` no longer owns a following block in 0.2 under C2-B-059."},
     {"file":"tests/a_plus_skips_a_note_definition_with_its_body.rs","test":"plus skips note row 3","input":null,"status":"removed","ref":"carve:spec/0.2/UPGRADING.md#The 0.1 continuation marker `+` no longer owns a following block in 0.2 under C2-B-059."},
     {"file":"tests/a_plus_skips_every_invisible_line_its_host_keeps.rs","test":"*","input":null,"status":"open","ref":"not-audited"},
-    {"file":"tests/a_pointy_autolink_holding_a_control_imports_as_a_bare_url.rs","test":"pointy autolink control row 1","input":null,"status":"open","ref":"https://github.com/markup-carve/carve/issues/4929"},
+    {"file":"tests/a_pointy_autolink_holding_a_control_imports_as_a_bare_url.rs","test":"pointy autolink control row 1","input":null,"status":"open","ref":"https://github.com/markup-carve/carve/issues/7212"},
     {"file":"tests/a_pointy_autolink_holding_a_control_imports_as_a_bare_url.rs","test":"pointy autolink control row 2","input":null,"status":"open","ref":"unpinned"},
     {"file":"tests/a_pointy_autolink_holding_a_control_imports_as_a_bare_url.rs","test":"pointy autolink control row 3","input":null,"status":"open","ref":"unpinned"},
     {"file":"tests/a_pointy_autolink_holding_a_control_imports_as_a_bare_url.rs","test":"pointy autolink control row 4","input":null,"status":"open","ref":"unpinned"},

@@ -13091,7 +13091,7 @@
     {"file":"test/bbcode-migrate.test.ts","test":"maps the four basic tags to their Carve spelling [row 1, line 13]","input":null,"status":"open","ref":"unpinned"},
     {"file":"test/bbcode-migrate.test.ts","test":"maps the four basic tags to their Carve spelling [row 1, line 14]","input":null,"status":"ported","ref":"carve-js:import/test/bbcode-strike-5817.test.ts::keeps the BBCode s tag as strike"},
     {"file":"test/bbcode-migrate.test.ts","test":"measures the bound in UTF-8 bytes like the other engines [row 1, line 212]","input":null,"status":"open","ref":"unpinned"},
-    {"file":"test/bbcode-migrate.test.ts","test":"nests without recursing, and drops a stray closer [row 1, line 110]","input":null,"status":"open","ref":"undocumented"},
+    {"file":"test/bbcode-migrate.test.ts","test":"nests without recursing, and drops a stray closer [row 1, line 110]","input":null,"status":"open","ref":"https://github.com/markup-carve/carve-js/issues/6007"},
     {"file":"test/bbcode-migrate.test.ts","test":"reads a quoted phpBB timestamp the same as a bare one [row 1, line 75]","input":null,"status":"open","ref":"unpinned"},
     {"file":"test/bbcode-migrate.test.ts","test":"reads a vBulletin post id after the name [row 1, line 70]","input":null,"status":"open","ref":"unpinned"},
     {"file":"test/bbcode-migrate.test.ts","test":"reads a vBulletin post id after the name [row 1, line 71]","input":null,"status":"open","ref":"unpinned"},
