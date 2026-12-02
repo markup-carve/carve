@@ -269,4 +269,15 @@ stray
 ```
 :::::
 
-**Specification (external):** [upgrade guide, Extension rulings of 18 November](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#extension-rulings-of-18-november); [upgrade guide, Extension rulings of 19 November](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#extension-rulings-of-19-november).
+**U-446** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:a_[x]`, or an extension name ending in `-` or `_`, with optional attributes
+
+::: compare no-render
+```text
+:a_[x]
+```
+```crv
+[x]{.ext-a_}
+```
+:::
+
+**Specification (external):** [upgrade guide, Extension rulings of 18 November](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#extension-rulings-of-18-november); [upgrade guide, Extension rulings of 19 November](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#extension-rulings-of-19-november); [upgrade guide, Ruling of 1 December 2026: inline extension names and glued div names](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#ruling-of-1-december-2026-inline-extension-names-and-glued-div-names).

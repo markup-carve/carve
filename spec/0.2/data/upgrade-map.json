@@ -3400,6 +3400,26 @@
       "meaning02": "The 0.1 shared block and inline depth cap leaves the innermost [x]{.a} literal while 199 outer attributed spans form. In 0.2 each inline content starts at depth zero (C2-I-118), so the inner span forms too. Escape both brackets that 0.1 left as text, keeping the attribute block behind the closer. Write only when the complete 0.1 and 0.2 HTML compare equal; otherwise report U-445 at the bracket range.",
       "toolEntry": "U-445",
       "silent": true
+    },
+    {
+      "id": "U-446",
+      "kind": "rewrite",
+      "group": "ruling of 1 December",
+      "from": ":a_[x]\n",
+      "to": "[x]{.ext-a_}\n",
+      "meaning02": "C2-I-094 reads an inline extension name ending in a hyphen or underscore as text. A bracketed span with the original extension class and any attributes preserves the 0.1 default HTML. Write that span only when the complete 0.1 and 0.2 HTML compare equal.",
+      "toolEntry": "U-446",
+      "silent": true
+    },
+    {
+      "id": "U-447",
+      "kind": "report",
+      "group": "ruling of 1 December",
+      "from": "a `x\n:::note\ny`\n",
+      "to": "a `x\n:::note\ny`\n",
+      "meaning02": "C2-B-119 opens a glued div before inline parsing on a line inside a 0.1 multiline code span. Escaping or indenting that line changes the code value, so the source has no preserving 0.2 spelling. Keep the source and report the opener line for manual review.",
+      "toolEntry": "U-447",
+      "silent": true
     }
   ],
   "tree": [

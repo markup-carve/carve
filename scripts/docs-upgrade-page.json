@@ -77,7 +77,7 @@
       "title": "Quotes, divs and admonitions",
       "summary": "Quotes, divs and line blocks follow the top-level paragraph and column rules.",
       "why": "Quotes, divs and line blocks follow the same paragraph and column rules as the top level, so a `+` line no longer joins blocks inside a quote, and a line belongs to the container whose column it reaches. Div labels and titles are read only in their metadata slot (C2-B-119, C2-B-121).",
-      "rows": ["U-016", "U-052", "U-125", "U-130", "U-178", "U-186", "U-195", "U-209", "U-219", "U-222", "U-241", "U-247", "U-263", "U-264", "U-265", "U-276", "U-380", "U-381", "U-382", "U-383", "U-384", "U-385", "U-386", "U-437"]
+      "rows": ["U-016", "U-052", "U-125", "U-130", "U-178", "U-186", "U-195", "U-209", "U-219", "U-222", "U-241", "U-247", "U-263", "U-264", "U-265", "U-276", "U-380", "U-381", "U-382", "U-383", "U-384", "U-385", "U-386", "U-437", "U-447"]
     },
     {
       "key": "attributes",
@@ -133,7 +133,7 @@
       "title": "Extensions and tabs",
       "summary": "Extensions get explicit source forms, and tab groups claim only blocks that are all tabs.",
       "why": "The 18 November rulings D3 to D7 give extensions explicit source forms such as `:wiki[...]` and `:cite[...]`, and a tabs contract with `selected` and static output, in place of host extensions that read core syntax ([#6070](https://github.com/markup-carve/carve/pull/6070)). The extension mechanism is still provisional.",
-      "rows": ["U-408", "U-409", "U-410", "U-411", "U-412", "U-413", "U-414", "U-415", "U-416", "U-417", "U-418", "U-419", "U-423", "U-424", "U-425", "U-427", "U-428"]
+      "rows": ["U-408", "U-409", "U-410", "U-411", "U-412", "U-413", "U-414", "U-415", "U-416", "U-417", "U-418", "U-419", "U-423", "U-424", "U-425", "U-427", "U-428", "U-446"]
     },
     {
       "key": "api",
