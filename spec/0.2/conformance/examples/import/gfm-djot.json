@@ -75,6 +75,39 @@
     ],
     "diagnosticsComplete": true
    }
+  },
+  {
+   "id": "import-djot-empty-heading-link-7304",
+   "importFormat": "djot",
+   "input": "# [][]",
+   "options": {},
+   "expected": {
+    "carve": "= [][]\n",
+    "diagnostics": [{ "code": "structure-unspellable" }],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-empty-heading-image-7304",
+   "importFormat": "djot",
+   "input": "# ![][]",
+   "options": {},
+   "expected": {
+    "carve": "= ![][]\n",
+    "diagnostics": [{ "code": "structure-unspellable" }],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-blank-heading-image-7304",
+   "importFormat": "djot",
+   "input": "# ![x][ ]",
+   "options": {},
+   "expected": {
+    "carve": "= ![x][ ]\n",
+    "diagnostics": [{ "code": "structure-unspellable" }],
+    "diagnosticsComplete": true
+   }
   }
  ]
 }
