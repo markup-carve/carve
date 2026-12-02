@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-02T05:02:36.829Z",
+  "generatedAt": "2026-12-02T05:35:46.745Z",
   "engineHeads": {
-    "carve-js": "fc21a377365e0d8725fbf011c70bce8a2db54299",
-    "carve-php": "0295970f2914a98305c29df7ee073c70ab17d222",
+    "carve-js": "d3a6c033a069cceadcc6b12153de7f69e62242e9",
+    "carve-php": "a48d8cad825d707cdb688313c759b8435ff58eb9",
     "carve-rs": "53eaf9d49edc898e2f05d2d071b0958da9ade0f5"
   },
   "areas": [
@@ -24,18 +24,18 @@
   "engines": {
     "carve-js": {
       "render": {
-        "pass": 843,
-        "fail": 3,
+        "pass": 846,
+        "fail": 0,
         "unsupported": 0,
         "total": 846,
-        "rate": 99.65
+        "rate": 100
       },
       "import": {
-        "pass": 251,
-        "fail": 2,
+        "pass": 253,
+        "fail": 0,
         "unsupported": 0,
         "total": 253,
-        "rate": 99.21
+        "rate": 100
       },
       "export": {
         "pass": 15,
@@ -52,11 +52,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 133,
-        "fail": 1,
+        "pass": 134,
+        "fail": 0,
         "unsupported": 0,
         "total": 134,
-        "rate": 99.25
+        "rate": 100
       },
       "parse": {
         "pass": 178,
@@ -87,11 +87,11 @@
         "rate": 100
       },
       "examples": {
-        "pass": 683,
-        "fail": 1,
+        "pass": 686,
+        "fail": 0,
         "unsupported": 0,
-        "total": 684,
-        "rate": 99.85
+        "total": 686,
+        "rate": 100
       },
       "extensions": {
         "pass": 149,
@@ -181,10 +181,10 @@
       },
       "examples": {
         "pass": 674,
-        "fail": 10,
+        "fail": 12,
         "unsupported": 0,
-        "total": 684,
-        "rate": 98.54
+        "total": 686,
+        "rate": 98.25
       },
       "extensions": {
         "pass": 149,
@@ -267,10 +267,10 @@
         "rate": 100
       },
       "examples": {
-        "pass": 681,
+        "pass": 683,
         "fail": 3,
         "unsupported": 0,
-        "total": 684,
+        "total": 686,
         "rate": 99.56
       },
       "extensions": {
