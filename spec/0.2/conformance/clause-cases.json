@@ -105495,6 +105495,21 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2745",
+   "clauses": [
+    "C2-W-069"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`.",
+   "summary": "fmt keeps a strong braced when its inner mark precedes a smart punctuation node",
+   "kind": "format",
+   "input": "{*a *\"x\"*}\n~s~\n[r]: /i.png\n",
+   "options": {},
+   "expected": {
+    "carve": "{*a *\"x\"*}\n\\~s~\n[r]: /i.png\n"
+   },
+   "from": []
   }
  ]
 }
