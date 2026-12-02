@@ -10,6 +10,7 @@ import { caseKey, caseFingerprint, classify, settle, classifyUpgrade, groupDiges
 import { catalogRole, forbiddenCatalogReports } from './next2-readiness-catalog.mjs'
 import { verifyPreparedHeads } from './next2-readiness-heads.mjs'
 import { extensionFailures, extensionGate, extensionReport } from './next2-readiness-extensions.mjs'
+import { positionsAsExpected } from './next2-readiness-match.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const spec = resolve(root, 'spec/0.2')
@@ -72,11 +73,6 @@ const normalize = value => {
   return value
 }
 const same = (a, b) => isDeepStrictEqual(normalize(a), normalize(b))
-const noPositions = value => {
-  if (Array.isArray(value)) return value.map(noPositions)
-  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).filter(([k]) => !['pos', 'segments'].includes(k)).map(([k, v]) => [k, noPositions(v)]))
-  return value
-}
 // C2-A-162: tree equality skips srcByteLength, so it is compared only where the case states it.
 const noLength = value => value && typeof value === 'object' && !Array.isArray(value) ? Object.fromEntries(Object.entries(value).filter(([k]) => k !== 'srcByteLength')) : value
 // C2-N-017 and C2-N-081: an include's expansion is a resolution result, not tree content.
@@ -88,15 +84,11 @@ const noIncludeResolution = value => {
   return value
 }
 const matchTree = (actual, expected) => {
-  const text = JSON.stringify(noIncludeResolution(expected))
-  const keepPositions = text.includes('"pos"')
-  const keepLength = text.includes('"srcByteLength"')
-  const comparable = value => {
-    const withoutResolution = noIncludeResolution(value)
-    const withoutPositions = keepPositions ? withoutResolution : noPositions(withoutResolution)
-    return keepLength ? withoutPositions : noLength(withoutPositions)
-  }
-  return same(comparable(actual), comparable(expected))
+  const expectedTree = noIncludeResolution(expected)
+  const actualTree = noIncludeResolution(actual)
+  const keepLength = JSON.stringify(expectedTree).includes('"srcByteLength"')
+  const comparable = value => keepLength ? value : noLength(value)
+  return same(comparable(positionsAsExpected(actualTree, expectedTree)), comparable(positionsAsExpected(expectedTree, expectedTree)))
 }
 function sourceOf(c) { return c.inputBytes ? Buffer.from(c.inputBytes.replaceAll(' ', ''), 'hex') : c.input ?? '' }
 function resolver(files) {
