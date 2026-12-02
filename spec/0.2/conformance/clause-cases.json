@@ -106337,6 +106337,24 @@
     "diagnosticsComplete": true
    },
    "from": []
-  }
+  },
+  {
+  "id": "CC-2779",
+  "clauses": [
+   "C2-B-218",
+   "C2-W-067"
+  ],
+  "why": "C2-B-218: A U+0000 in the source is read as U+FFFD, in text, in code and in every other value, so a tree from a parse never holds U+0000 (C2-A-044). Offsets count the bytes of the source as it stands. C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020).",
+  "summary": "fmt keeps a continuation split after a NUL in its first table cell (carve#6677)",
+  "kind": "format",
+  "input": "|\u0000x|\n+b|\n",
+  "options": {},
+  "expected": {
+   "carve": "| �x |\n+ b |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
  ]
 }
