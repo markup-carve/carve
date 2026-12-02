@@ -985,3 +985,9 @@ C2-M-117 removes spaces and tabs beside each line feed of a math value and repor
 C2-X-081 restores the 0.1 output budget of repeated `::: toc` placements: they share 1,000,000 bytes or 8 times the source bytes, and a placement past it writes its named `<nav>` without a list, with nothing reported. Readiness case EXT-136 (1,000 placements, 50 headings). `carve-js` main passes it since 97f2fcd5.
 
 - `carve-php` and `carve-rs`: port 97f2fcd5 (EXT-136).
+
+## Engine gaps from the nested figure ruling of 2 December (#7300)
+
+C2-M-043 names `figure_group` among the blocks that carry a caption, so a figure around one figure group collapses into it, and C2-M-118 repairs a figure group that an import places inside another one into a div with the class `figure`, its caption as the div's last blocks, reported with `import-structure-repaired`. Examples 66 to 69 of `import-html.md` and clause cases CC-2736 to CC-2744. Today every engine leaves `figure_group` out of its caption-slot test and stacks two groups: `carve-js` and `carve-rs` refuse the import with `structure-unspellable`, and `carve-php` writes nested fences with no report.
+
+- `carve-js` first, then `carve-php` and `carve-rs`: count `figure_group` in the caption-slot test and repair nested groups.

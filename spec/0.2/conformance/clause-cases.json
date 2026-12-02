@@ -104777,6 +104777,724 @@
     "carve": "::: note \"x --\\\\> y\"\nb\n:::\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-2736",
+   "clauses": [
+    "C2-M-043"
+   ],
+   "why": "C2-M-043: The blocks C2-A-082 lets carry a caption are an image or math paragraph, a `code_block`, a `block_quote`, a `table` and a `figure_group`, so a figure around one figure group, of Carve's own markup or of this clause, is that group with the attributes merged in, and with the figure's caption where the group has none.",
+   "summary": "a figure around an uncaptioned figure group is that group with the figure's caption",
+   "kind": "import",
+   "html": "<figure><figure><p>x</p></figure><figcaption>z</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "z"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": "::: figure\nx\n:::\n^ z\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2737",
+   "clauses": [
+    "C2-M-043"
+   ],
+   "why": "C2-M-043: The blocks C2-A-082 lets carry a caption are an image or math paragraph, a `code_block`, a `block_quote`, a `table` and a `figure_group`, so a figure around one figure group, of Carve's own markup or of this clause, is that group with the attributes merged in, and with the figure's caption where the group has none.",
+   "summary": "a figure with no caption around a captioned figure group is that group",
+   "kind": "import",
+   "html": "<figure><figure><p>x</p><figcaption>y</figcaption></figure></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "y"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": "::: figure\nx\n:::\n^ y\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2738",
+   "clauses": [
+    "C2-M-043"
+   ],
+   "why": "C2-M-043: The blocks C2-A-082 lets carry a caption are an image or math paragraph, a `code_block`, a `block_quote`, a `table` and a `figure_group`, so a figure around one figure group, of Carve's own markup or of this clause, is that group with the attributes merged in, and with the figure's caption where the group has none.",
+   "summary": "a figure around a figure group of two paragraphs merges its id into the group and gives it its caption",
+   "kind": "import",
+   "html": "<figure id=\"o\"><figure class=\"g\"><p>x</p><p>w</p></figure><figcaption>z</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "w"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "id": "o",
+       "classes": [
+        "g"
+       ]
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "z"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": "{#o .g}\n::: figure\nx\n\nw\n:::\n^ z\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2739",
+   "clauses": [
+    "C2-M-118"
+   ],
+   "why": "C2-M-118: A `figure_group` that C2-M-042 and C2-M-043 place anywhere inside another `figure_group`, also in a quote, a list item or any other container of its body, is repaired into what source reads for that nesting: a `div` whose classes are `figure` and then the group's classes, with the group's other attributes, that holds the group's children unchanged and then the blocks of its caption.",
+   "summary": "a figure of two figure groups, each two images and a caption, repairs both inner groups into divs",
+   "kind": "import",
+   "html": "<figure><figure><img src=\"a.png\" alt=\"a\"><img src=\"b.png\" alt=\"b\"><figcaption>row 1</figcaption></figure><figure><img src=\"c.png\" alt=\"c\"><img src=\"d.png\" alt=\"d\"><figcaption>row 2</figcaption></figure><figcaption>All</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "image",
+            "src": "a.png",
+            "alt": "a"
+           }
+          ],
+          "role": "image"
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "image",
+            "src": "b.png",
+            "alt": "b"
+           }
+          ],
+          "role": "image"
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "row 1"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "figure"
+         ]
+        }
+       },
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "image",
+            "src": "c.png",
+            "alt": "c"
+           }
+          ],
+          "role": "image"
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "image",
+            "src": "d.png",
+            "alt": "d"
+           }
+          ],
+          "role": "image"
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "row 2"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "figure"
+         ]
+        }
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "All"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": ":::: figure\n{.figure}\n:::\n![a](a.png)\n\n![b](b.png)\n\nrow 1\n:::\n\n{.figure}\n:::\n![c](c.png)\n\n![d](d.png)\n\nrow 2\n:::\n::::\n^ All\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "line": 1,
+      "column": 9
+     },
+     {
+      "code": "import-structure-repaired",
+      "line": 1,
+      "column": 106
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2740",
+   "clauses": [
+    "C2-M-118",
+    "C2-M-042"
+   ],
+   "why": "C2-M-118: A `figure_group` that C2-M-042 and C2-M-043 place anywhere inside another `figure_group`, also in a quote, a list item or any other container of its body, is repaired into what source reads for that nesting: a `div` whose classes are `figure` and then the group's classes, with the group's other attributes, that holds the group's children unchanged and then the blocks of its caption.",
+   "summary": "a panel of Carve's group markup that holds a plain paragraph is a group, repaired into a div",
+   "kind": "import",
+   "html": "<figure class=\"carve-figure-group\"><figure class=\"carve-figure-panel\"><p>x</p></figure><figcaption>G</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "figure"
+         ]
+        }
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "G"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": ":::: figure\n{.figure}\n:::\nx\n:::\n::::\n^ G\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "line": 1,
+      "column": 36
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2741",
+   "clauses": [
+    "C2-M-118"
+   ],
+   "why": "C2-M-118: A `figure_group` that C2-M-042 and C2-M-043 place anywhere inside another `figure_group`, also in a quote, a list item or any other container of its body, is repaired into what source reads for that nesting: a `div` whose classes are `figure` and then the group's classes, with the group's other attributes, that holds the group's children unchanged and then the blocks of its caption.",
+   "summary": "a figure group inside a quote of a figure group is repaired into a div",
+   "kind": "import",
+   "html": "<figure class=\"carve-figure-group\"><figure class=\"carve-figure-panel\"><img src=\"a.png\" alt=\"a\"><figcaption>a</figcaption></figure><blockquote><figure><p>x</p><figcaption>y</figcaption></figure></blockquote><figcaption>G</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "image",
+          "src": "a.png",
+          "alt": "a"
+         }
+        ],
+        "role": "image",
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "a"
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "type": "block_quote",
+        "children": [
+         {
+          "type": "div",
+          "children": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "x"
+             }
+            ]
+           },
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "y"
+             }
+            ]
+           }
+          ],
+          "attrs": {
+           "classes": [
+            "figure"
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "G"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": ":::: figure\n![a](a.png)\n^ a\n\n> {.figure}\n> :::\n> x\n>\n> y\n> :::\n::::\n^ G\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "line": 1,
+      "column": 143
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2742",
+   "clauses": [
+    "C2-M-118"
+   ],
+   "why": "C2-M-118: A `figure_group` that C2-M-042 and C2-M-043 place anywhere inside another `figure_group`, also in a quote, a list item or any other container of its body, is repaired into what source reads for that nesting: a `div` whose classes are `figure` and then the group's classes, with the group's other attributes, that holds the group's children unchanged and then the blocks of its caption.",
+   "summary": "every figure group at any depth inside another one is repaired, each reported once",
+   "kind": "import",
+   "html": "<figure><figure><p>x</p><figcaption>y</figcaption></figure><figure><figure><p>u</p><figcaption>v</figcaption></figure><p>w</p></figure><figcaption>z</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "y"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "figure"
+         ]
+        }
+       },
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "div",
+          "children": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "u"
+             }
+            ]
+           },
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "v"
+             }
+            ]
+           }
+          ],
+          "attrs": {
+           "classes": [
+            "figure"
+           ]
+          }
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "w"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "figure"
+         ]
+        }
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "z"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": "::::: figure\n{.figure}\n:::\nx\n\ny\n:::\n\n{.figure}\n::::\n{.figure}\n:::\nu\n\nv\n:::\n\nw\n::::\n:::::\n^ z\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "line": 1,
+      "column": 9
+     },
+     {
+      "code": "import-structure-repaired",
+      "line": 1,
+      "column": 60
+     },
+     {
+      "code": "import-structure-repaired",
+      "line": 1,
+      "column": 68
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2743",
+   "clauses": [
+    "C2-M-118"
+   ],
+   "why": "C2-M-118: A `figure_group` that C2-M-042 and C2-M-043 place anywhere inside another `figure_group`, also in a quote, a list item or any other container of its body, is repaired into what source reads for that nesting: a `div` whose classes are `figure` and then the group's classes, with the group's other attributes, that holds the group's children unchanged and then the blocks of its caption.",
+   "summary": "a repaired group keeps its id, its classes after figure and its lang on the div",
+   "kind": "import",
+   "html": "<figure class=\"carve-figure-group\"><figure id=\"n\" class=\"carve-figure-group k\" lang=\"de\"><figure class=\"carve-figure-panel\"><img src=\"a.png\" alt=\"a\"></figure><figcaption>in</figcaption></figure><p>p</p><figcaption>out</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "image",
+            "src": "a.png",
+            "alt": "a"
+           }
+          ],
+          "role": "image"
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "in"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "id": "n",
+         "classes": [
+          "figure",
+          "k"
+         ]
+        },
+        "lang": "de"
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "p"
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "out"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": ":::: figure\n{#n .figure .k :de}\n:::\n![a](a.png)\n\nin\n:::\n\np\n::::\n^ out\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "line": 1,
+      "column": 36
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2744",
+   "clauses": [
+    "C2-M-118",
+    "C2-M-043"
+   ],
+   "why": "C2-M-118: Each repaired group is reported with one `import-structure-repaired` entry at its `<figure>`.",
+   "summary": "a group that a wrapper figure collapses into, inside a figure group, is repaired and reported once",
+   "kind": "import",
+   "html": "<figure class=\"carve-figure-group\"><figure><figure><p>x</p></figure></figure></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "figure"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "carve": ":::: figure\n{.figure}\n:::\nx\n:::\n::::\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "line": 1,
+      "column": 36
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

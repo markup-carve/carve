@@ -831,7 +831,7 @@ Reported: `import-attribute-dropped`.
 
 **C2-M-042** A `<figure>` whose first class is `carve-figure-group` is a `figure_group` whose panels are its `<figure>` children, and whose `<figcaption>` is its caption (C2-H-063, C2-H-064).
 
-**C2-M-043** Any other `<figure>` that holds one block, which C2-A-082 lets carry a caption and which has none yet, and a `<figcaption>` is that block with the caption in its `caption` slot, and with the attributes of the `<figure>` and of the block element as its attributes, merged as consecutive attribute blocks are (C2-A-035), the figure's first: classes add up, and an id, a key, a `lang` or a `dir` of the block element replaces that of the figure, which is dropped and reported with `import-attribute-dropped` (C2-H-199, C2-A-183). A figure with no `<figcaption>` that holds one block which C2-A-082 lets carry a caption is that block, with the attributes merged in the same way. Every other figure is a `figure_group`: one that holds no block or more than one block, one whose block C2-A-082 does not let carry a caption, and one with a `<figcaption>` whose block has a caption already.
+**C2-M-043** Any other `<figure>` that holds one block, which C2-A-082 lets carry a caption and which has none yet, and a `<figcaption>` is that block with the caption in its `caption` slot, and with the attributes of the `<figure>` and of the block element as its attributes, merged as consecutive attribute blocks are (C2-A-035), the figure's first: classes add up, and an id, a key, a `lang` or a `dir` of the block element replaces that of the figure, which is dropped and reported with `import-attribute-dropped` (C2-H-199, C2-A-183). A figure with no `<figcaption>` that holds one block which C2-A-082 lets carry a caption is that block, with the attributes merged in the same way. Every other figure is a `figure_group`: one that holds no block or more than one block, one whose block C2-A-082 does not let carry a caption, and one with a `<figcaption>` whose block has a caption already. The blocks C2-A-082 lets carry a caption are an image or math paragraph, a `code_block`, a `block_quote`, a `table` and a `figure_group`, so a figure around one figure group, of Carve's own markup or of this clause, is that group with the attributes merged in, and with the figure's caption where the group has none. C2-M-118 repairs a group that still stands inside another one.
 
 Example 18 (verified)
 
@@ -981,6 +981,135 @@ x
 :::
 
 A `class` of spaces only leaves no class, and a tree holds no empty `classes`.
+
+Example 66 (unverified)
+
+::: compare
+
+```html
+<figure class="wide"><figure class="carve-figure-group"><figure class="carve-figure-panel"><img src="a.png" alt="a"><figcaption>a</figcaption></figure><figcaption>G</figcaption></figure></figure>
+```
+
+```json
+[
+  {"type":"figure_group","children":[{"type":"paragraph","children":[{"type":"image","src":"a.png","alt":"a"}],"role":"image","caption":{"type":"caption","children":[{"type":"paragraph","children":[{"type":"text","value":"a"}]}]}}],"attrs":{"classes":["wide"]},"caption":{"type":"caption","children":[{"type":"paragraph","children":[{"type":"text","value":"G"}]}]}}
+]
+```
+
+```carve
+{.wide}
+::: figure
+![a](a.png)
+^ a
+:::
+^ G
+```
+
+:::
+
+The outer figure holds one block, Carve's own figure group, which has no caption yet, so the figure is that group: its class comes first and its caption fills the group's slot.
+
+**C2-M-118** Figure groups do not nest in source (C2-B-127). A `figure_group` that C2-M-042 and C2-M-043 place anywhere inside another `figure_group`, also in a quote, a list item or any other container of its body, is repaired into what source reads for that nesting: a `div` whose classes are `figure` and then the group's classes, with the group's other attributes, that holds the group's children unchanged and then the blocks of its caption. The caption's own attributes are dropped with it. Each repaired group is reported with one `import-structure-repaired` entry at its `<figure>`. This covers a `carve-figure-group` inside another one, a panel that C2-M-043 reads as a group, and a figure that holds a figure group beside another block. A figure group inside no other figure group is not changed.
+
+Example 67 (unverified)
+
+::: compare
+
+```html
+<figure><figure><p>x</p><figcaption>y</figcaption></figure><figcaption>z</figcaption></figure>
+```
+
+```json
+[
+  {"type":"figure_group","children":[{"type":"div","children":[{"type":"paragraph","children":[{"type":"text","value":"x"}]},{"type":"paragraph","children":[{"type":"text","value":"y"}]}],"attrs":{"classes":["figure"]}}],"caption":{"type":"caption","children":[{"type":"paragraph","children":[{"type":"text","value":"z"}]}]}}
+]
+```
+
+```carve
+:::: figure
+{.figure}
+:::
+x
+
+y
+:::
+::::
+^ z
+```
+
+:::
+
+The inner figure holds a plain paragraph, so it is a group (C2-M-043); the outer figure holds that group and has a caption while the group has one too, so it is a group as well. The inner group becomes a div with the class `figure`, and its caption `y` becomes the div's last paragraph.
+
+Reported: `import-structure-repaired`.
+
+Example 68 (unverified)
+
+::: compare
+
+```html
+<figure class="wp-block-gallery"><figure class="wp-block-image"><a href="a.jpg"><img src="a.jpg" alt="a"></a></figure><figure class="wp-block-image"><img src="b.jpg" alt="b"><figcaption>B</figcaption></figure><figcaption>Gallery</figcaption></figure>
+```
+
+```json
+[
+  {"type":"figure_group","children":[{"type":"div","children":[{"type":"paragraph","children":[{"type":"link","href":"a.jpg","children":[{"type":"image","src":"a.jpg","alt":"a"}]}]}],"attrs":{"classes":["figure","wp-block-image"]}},{"type":"paragraph","children":[{"type":"image","src":"b.jpg","alt":"b"}],"role":"image","attrs":{"classes":["wp-block-image"]},"caption":{"type":"caption","children":[{"type":"paragraph","children":[{"type":"text","value":"B"}]}]}}],"attrs":{"classes":["wp-block-gallery"]},"caption":{"type":"caption","children":[{"type":"paragraph","children":[{"type":"text","value":"Gallery"}]}]}}
+]
+```
+
+```carve
+{.wp-block-gallery}
+:::: figure
+{.figure .wp-block-image}
+:::
+[![a](a.jpg)](a.jpg)
+:::
+
+{.wp-block-image}
+![b](b.jpg)
+^ B
+::::
+^ Gallery
+```
+
+:::
+
+A linked image is no image paragraph and carries no caption (C2-A-082), so the first inner figure is a group and the gallery holds two blocks. The nested group becomes a div with the class `figure` before its own class; the import writes source instead of refusing it.
+
+Reported: `import-structure-repaired`.
+
+Example 69 (unverified)
+
+::: compare
+
+```html
+<figure class="carve-figure-group"><figure class="carve-figure-group"><figure class="carve-figure-panel"><img src="a.png" alt="a"><figcaption>a</figcaption></figure><figcaption>inner</figcaption></figure><figcaption>outer</figcaption></figure>
+```
+
+```json
+[
+  {"type":"figure_group","children":[{"type":"div","children":[{"type":"paragraph","children":[{"type":"image","src":"a.png","alt":"a"}],"role":"image","caption":{"type":"caption","children":[{"type":"paragraph","children":[{"type":"text","value":"a"}]}]}},{"type":"paragraph","children":[{"type":"text","value":"inner"}]}],"attrs":{"classes":["figure"]}}],"caption":{"type":"caption","children":[{"type":"paragraph","children":[{"type":"text","value":"outer"}]}]}}
+]
+```
+
+```carve
+:::: figure
+{.figure}
+:::
+![a](a.png)
+^ a
+
+inner
+:::
+::::
+^ outer
+```
+
+:::
+
+Carve's own group markup nested in itself repairs in the same way: the inner panel keeps its caption, and the inner group's caption follows it as a paragraph.
+
+Reported: `import-structure-repaired`.
 
 ## Conventions
 
@@ -1842,6 +1971,6 @@ The reference names `_ftn1`, the marker anchor of the note, whose nearest block 
 
 ## Counts
 
-**C2-M-099** This document holds 101 clauses: 100 rules and 1 exception. It holds 65 examples: 46 verified and 19 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 24 loss rows and 7 adapter rows.
+**C2-M-099** This document holds 102 clauses: 101 rules and 1 exception. It holds 69 examples: 46 verified and 23 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 24 loss rows and 7 adapter rows.
 
 The reduction of 17 November 2026 deleted C2-M-073, whose rule other clauses state or give; its id is not reused.
