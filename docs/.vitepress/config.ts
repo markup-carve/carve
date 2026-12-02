@@ -329,6 +329,7 @@ export default defineConfig({
           text: 'Integrate',
           collapsed: true,
           items: [
+            { text: 'Command Line', link: '/command-line' },
             { text: 'Content Profiles', link: '/profiles' },
             { text: 'Validation', link: '/validation' },
             { text: 'Security', link: '/security' },

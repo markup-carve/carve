@@ -6,7 +6,7 @@ description: "Upgrading from 0.1: Extensions get explicit source forms, and tab 
 
 # Extensions and tabs {#extensions}
 
-The 18 November rulings D3 to D7 give extensions explicit source forms such as `:wiki[...]` and `:cite[...]`, and a tabs contract with `selected` and static output, in place of host extensions that read core syntax ([#6070](https://github.com/markup-carve/carve/pull/6070)). The extension mechanism is still provisional.
+The 18 November rulings D3 to D7 give extensions explicit source forms such as `:wiki[...]` and `:cite[...]`, and a tabs contract with `selected` and static output, in place of host extensions that read core syntax ([#6070](https://github.com/markup-carve/carve/pull/6070)). The later leaf form `::name[label]` alone on a line is a block in 0.2 (C2-B-238, C2-H-218). In 0.1 its first colon stayed text and the rest was an inline extension, so inspect existing lines before upgrading. An unclaimed leaf still keeps its label in a `<div class="ext-NAME">`. The extension mechanism is still provisional.
 
 **U-408** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> See [Page][].
 Tool: Review by hand.

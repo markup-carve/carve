@@ -24,6 +24,8 @@ Carve versions three things independently:
 | AST version | The JSON tree contract, such as `2.0` | `astVersion` on the tree root and envelope |
 | Extension version | One qualified extension, such as `carve.tabs` version `1` | The extension declaration on the root and on each extension node |
 
+In the JavaScript package, `VERSION` is the package release version. `SPEC_VERSION.version` is the Carve language version it implements, and `SPEC_VERSION.commit` identifies the specification revision. Import both from `@markup-carve/carve` when a host records the engine and spec behind stored output.
+
 ### AST versions
 
 A 0.2 tree carries `astVersion: "2.0"`. The AST version has the form `major.minor` and versions the tree contract, not the language:

@@ -63,7 +63,7 @@ An extension has two parts. The definition claims core nodes and transforms each
 interface ExtensionDefinition {
   name: string                       // qualified, e.g. 'org.example.qr.qr'
   version: string                    // exact; the node carries the same version
-  matcher?: { form: 'inline' | 'div' | 'fence'; name: string }
+  matcher?: { form: 'inline' | 'leaf' | 'div' | 'fence'; name: string }
   props: Record<string, 'string' | 'number' | 'boolean' | 'object' | 'array'>
   slots: Record<string, ExtensionSlot>
   children?: 'none'

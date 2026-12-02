@@ -61,10 +61,12 @@ The catalog lives in `data/extensions.json` in the specification repository. Eac
 
 ### A name nobody claims stays core
 
-When no registered matcher claims a source form, the parser's core node is what renders. This is the floor every extension falls back to, and it is the same in every engine. A `:name[...]` becomes a `<span class="ext-NAME">`; a named div becomes a `<div>` with the name as its class; a fence stays a code block.
+When no registered matcher claims a source form, the parser's core node is what renders. This is the floor every extension falls back to, and it is the same in every engine. A `:name[...]` becomes a `<span class="ext-NAME">`; a one-line `::name[...]` becomes a `<div class="ext-NAME">`; a named div becomes a `<div>` with the name as its class; a fence stays a code block.
 
 ```crv
 The killer is :spoiler[the butler].
+
+::video[Launch video]
 
 ::: spoiler
 The butler did it.
@@ -73,6 +75,7 @@ The butler did it.
 
 ```html
 <p>The killer is <span class="ext-spoiler">the butler</span>.</p>
+<div class="ext-video">Launch video</div>
 <div class="spoiler">
   <p>The butler did it.</p>
 </div>
@@ -179,6 +182,7 @@ The Carve writer reads the tree before the document transforms, so they never ch
 | Matcher form | Claims | The transform receives |
 | --- | --- | --- |
 | `inline` | `:name[content]{attributes}` | the name, the parsed inline children, the attributes |
+| `leaf` | `::name[label]{attributes}` alone on a line | the name, the parsed inline children of the label, the attributes |
 | `div` | a div opened with `::: name` | the name, the quoted title, the bracket label, the attributes, the parsed body blocks |
 | `fence` | a code block whose language is `name` | the language, the title, the bracket label, the attributes, the code text |
 

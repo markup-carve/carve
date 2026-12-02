@@ -470,7 +470,7 @@ becomes
 | 山田太郎 | 10     | a longer note |
 ```
 
-Padding goes after the content, also in right-aligned columns, and wide characters such as CJK count as two columns. Both forms render the same table. `carve fmt --align-tables --check` is the matching CI gate.
+Padding goes after the content, also in right-aligned columns, and wide characters such as CJK count as two columns. Both forms render the same table. `carve fmt --align-tables --check` is the matching CI gate; the library option is `format(source, { alignTables: true })`. The JavaScript Prettier plugin uses `carveAlignTables: true` for the same padding and `carveNormalize: true` for normalized formatting.
 
 ## Captions
 

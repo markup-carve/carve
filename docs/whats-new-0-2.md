@@ -142,6 +142,23 @@ Text.
 
 See [Metadata blocks](./metadata-blocks).
 
+### Extension forms
+
+An extension can claim inline `:name[text]`, a one-line block `::name[label]`, a named div, or a code fence. The source remains readable when no extension is registered. For example, the core renderer writes:
+
+````carve
+:badge[New]
+
+::video[Launch video]
+````
+
+```html
+<p><span class="ext-badge">New</span></p>
+<div class="ext-video">Launch video</div>
+```
+
+The leaf form `::name[label]` is new. A 0.1 reader treats its first colon as text and the rest as an inline extension. A div name may now touch its opening colons (`:::note`); `carve fmt` writes the spaced form (`::: note`). See [Optional features and extensions](./extensions) and the [extension upgrade notes](./upgrade-0-2/extensions).
+
 ### One spelling per construct
 
 0.2 drops several 0.1 spellings that meant the same thing as another one or surprised authors. A list or quote directly under a paragraph line needs a blank line before it, `~~~` fences, `+` continuation lines and GFM separator rows are gone, and only `/` and `*` pair as bare emphasis delimiters. These are the changes `carve upgrade` rewrites; [Upgrading from 0.1](./upgrade-0-2) lists each one with the old and the new source.
@@ -162,6 +179,10 @@ See [headings under a page title](./static-rendering-recipes#headings-under-a-pa
 
 Explicit raw HTML now needs `rawHtml: true` or `carve render --raw-html`; in 0.1 the matching option was on unless a host turned it off. Bare HTML tags in the source render as text. See [Security](./security).
 
+### A caller limit for HTML import
+
+`importDocument` accepts `maxNodes` to bound the parsed HTML nodes and table slots covered by spans. An input over the caller's budget raises `ImportLimitError` before returning a tree. The importers also keep their fixed depth limit. See [HTML import](./html-import#choose-the-options).
+
 ### Soft breaks and code highlighting
 
 `softBreak` writes a line break inside a paragraph as a line break, one space or `<br>`, for chat and other output that shows source line breaks (`--soft-break`). `codeBlockRenderer(node, defaultHtml)` hands every code block to the host, so a highlighter can replace the default `<pre>` HTML. See [static rendering recipes](./static-rendering-recipes).
@@ -170,6 +191,8 @@ Explicit raw HTML now needs `rawHtml: true` or `carve render --raw-html`; in 0.1
 
 - `positionOf(source, offset)` turns a byte offset into a line and column.
 - `diffTree` returns a standard JSON Patch (RFC 6902), and `applyPatch` applies one. Given a `treeFingerprint`, `applyPatch` refuses a patch made against another tree. The 0.1 change format and three-way merge are gone.
+- `prepareLint` lets a caller parse once and reuse the result for lint; `includeRegion` selects a named region from a string. See [Validation](./validation) and [Includes](./includes).
+- `headingId`, `NODE_TYPES`, `VERSION` and `SPEC_VERSION` help tools inspect generated heading ids, AST types and the engine's spec revision. See [AST JSON](./ast-json) and [Versioning](./versioning).
 
 ## For tools
 
@@ -185,7 +208,9 @@ The 0.2 specification defines the library calls and the `carve` program that eve
 | `carve fix` | applies the lint fixes |
 | `carve migrate-ast` | converts a stored 1.x tree to AST 2.0 |
 
-The JavaScript engine also ships `carve upgrade`, which rewrites a 0.1 document and checks each rewrite against the 0.1 HTML. See the [tooling specification](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md).
+The JavaScript engine also ships `carve upgrade`, which rewrites a 0.1 document and checks each rewrite against the 0.1 HTML. See the [Command line](./command-line) page for commands and flags.
+
+For JavaScript integrations, the [Cheat Sheet](./cheatsheet) names the Prettier plugin's normalization and table alignment options. ANSI export also accepts `--no-color` or `toAnsi(tree, { useColors: false })`; see [Format bridges](./format-bridges).
 
 ### Lint
 

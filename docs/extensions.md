@@ -731,11 +731,13 @@ npx carve render --extensions '["carve.smartQuotes"]' --extension-options '{"car
 
 ## Unknown extension names
 
-The inline form `:name[text]`, the leaf form `::name[label]` and the block form `::: name` are core syntax. If no extension claims `name`, Carve writes a generic span, a `<div class="ext-name">` or a container. This keeps the content present and gives applications a stable place to add behavior.
+The inline form `:name[text]`, the leaf form `::name[label]` and the block form `::: name` are core syntax. If no extension claims `name`, Carve writes a generic span, a one-line `<div class="ext-name">` or a container. This keeps the content present and gives applications a stable place to add behavior.
 
 ::: compare
 ```crv
 :product[Trail shoes]{sku=TR-42}
+
+::video[Launch video]
 
 ::: product-card
 Trail shoes come in three sizes.
@@ -743,6 +745,7 @@ Trail shoes come in three sizes.
 ```
 ```html
 <p><span class="ext-product" sku="TR-42">Trail shoes</span></p>
+<div class="ext-video">Launch video</div>
 <div class="product-card">
   <p>Trail shoes come in three sizes.</p>
 </div>
