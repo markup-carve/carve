@@ -2,11 +2,15 @@
 // Writes redirect stubs so a version path stays valid while that version is latest.
 // GitHub Pages cannot send a 301, so each stub is a canonical link + instant meta refresh,
 // and the root 404.html rewrites any path the stubs do not cover.
-// Usage: write-docs-redirects.mjs <latest dist> <combined dist> <latest base> <redirect base>...
+// With --legacy=<base>, a page of that legacy build that the latest build lacks keeps its old
+// latest URL as a stub to the legacy copy, so links from before the switch do not 404.
+// Usage: write-docs-redirects.mjs [--legacy=<legacy base>] <latest dist> <combined dist> <latest base> <redirect base>...
 import fs from 'node:fs'
 import path from 'node:path'
 
-const [latestDist, dist, latestBase, ...redirectBases] = process.argv.slice(2)
+const args = process.argv.slice(2)
+const legacyBase = args.find((a) => a.startsWith('--legacy='))?.slice('--legacy='.length)
+const [latestDist, dist, latestBase, ...redirectBases] = args.filter((a) => !a.startsWith('--legacy='))
 if (!latestDist || !dist || !latestBase?.endsWith('/') || redirectBases.length === 0) {
   console.error('Usage: write-docs-redirects.mjs <latest dist> <combined dist> <latest base ending in /> <redirect base>...')
   process.exit(2)
@@ -33,18 +37,18 @@ const subpathOf = (base) => {
 const subpaths = redirectBases.map(subpathOf)
 
 // Pages of the latest side's own build, so no stub mirrors another version.
-const pages = []
-const walk = (dir, rel = '') => {
+const walk = (dir, pages, rel = '') => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const relPath = rel ? path.join(rel, entry.name) : entry.name
     if (entry.isDirectory()) {
-      walk(path.join(dir, entry.name), relPath)
+      walk(path.join(dir, entry.name), pages, relPath)
     } else if (entry.name.endsWith('.html') && relPath !== '404.html') {
       pages.push(relPath)
     }
   }
+  return pages
 }
-walk(latestDist)
+const pages = walk(latestDist, [])
 
 const stub = (target) => {
   const href = escapeAttr(target)
@@ -77,6 +81,19 @@ for (const sub of subpaths) {
   }
 }
 
+let legacyWritten = 0
+if (legacyBase) {
+  const legacyRoot = path.join(dist, subpathOf(legacyBase))
+  const latestPages = new Set(pages)
+  for (const rel of walk(legacyRoot, [])) {
+    if (latestPages.has(rel)) continue
+    const file = path.join(dist, rel)
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, stub(legacyBase + pageUrl(rel)))
+    legacyWritten++
+  }
+}
+
 // Catch-all for URLs no stub covers (removed pages, typos). People follow it; crawlers still see 404.
 const notFound = path.join(dist, '404.html')
 if (fs.existsSync(notFound)) {
@@ -90,3 +107,4 @@ if (fs.existsSync(notFound)) {
 }
 
 console.log(`Redirect stubs: ${written} pages under ${redirectBases.join(', ')} -> ${latestBase}`)
+if (legacyBase) console.log(`Legacy stubs: ${legacyWritten} pages only in ${legacyBase} -> ${legacyBase}`)
