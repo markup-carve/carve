@@ -60,6 +60,21 @@
    "expected": {
     "carve": ":: Outer\n: body\n\n  :: Inner\n  : inner body\n"
    }
+  },
+  {
+   "id": "import-djot-formatted-collapsed-shadow-7298",
+   "importFormat": "djot",
+   "input": "# a\u0000\n\n[_a_�][]\n",
+   "options": {},
+   "expected": {
+    "carve": "= a�\n\n\\[/a/�]\\[]\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
   }
  ]
 }
