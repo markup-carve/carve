@@ -19,7 +19,7 @@ Releases before 0.1.6 are archived in
 ### Changes
 
 - Inline extensions: the name does not end with `-` or `_` (C2-I-094), the form does not start directly behind a colon, so `std::vec[0]` stays text (C2-I-129), and an empty `{}` behind the bracket adds nothing, as on a span (C2-I-040).
-- A leaf extension line, `::name[label]{attrs}` alone on its line, is a one-line block for embeds and placeholders: a `leaf_extension` node that renders as `<div class="ext-NAME">` without a handler, and that a block leaf matcher can claim (C2-B-238, C2-B-239, C2-A-222, C2-X-080, C2-H-218).
+- A leaf extension line, `::name[label]{attrs}` alone on its line, is a one-line block for embeds and placeholders: a `leaf_extension` node that renders as `<div class="ext-NAME">` without a handler, and that a block leaf matcher can claim (C2-B-238, C2-B-239, C2-A-222, C2-X-080, C2-H-218). Brackets inside a code span in the label do not count, as in an inline extension.
 - A div name may be glued to the colon run: `:::note` opens the same admonition as `::: note`; the writer keeps the spaced form (C2-B-119).
 
 ### Fixes
