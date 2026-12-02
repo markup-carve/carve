@@ -106355,6 +106355,24 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-2780",
+  "clauses": [
+   "C2-B-137",
+   "C2-W-155"
+  ],
+  "why": "C2-B-137: Such a line is not seen by block structure: no rule that opens, continues, interrupts or closes a block sees it, and it counts neither as a content line nor as a blank line. C2-W-155: Where such a paragraph follows a list whose last block takes a lazy line, every line of the list is written indented by one space, and the paragraph follows it below a blank line with its first line indented by one space, which leaves it outside the item",
+  "summary": "fmt indents a list whose last substantive block takes a lazy line despite a trailing comment (carve#6673)",
+  "kind": "format",
+  "input": " . q\n\n%% x\n ---toml\n",
+  "options": {},
+  "expected": {
+   "carve": " . q\n\n   %% x\n\n ---toml\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
