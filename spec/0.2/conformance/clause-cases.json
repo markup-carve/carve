@@ -107184,6 +107184,118 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-2798",
+   "clauses": [
+    "C2-M-051",
+    "C2-M-015",
+    "C2-M-018",
+    "C2-M-020",
+    "C2-M-069",
+    "C2-M-116"
+   ],
+   "why": "C2-M-051: an image whose `src` fails is its alternative text, in a span when it has attributes. C2-M-015: Each line feed in it is a `soft_break`. C2-M-018: At the start and at the end of the inline content of a block, whitespace of every kind is removed, and so is a `soft_break`. C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`. C2-M-069: A `paragraph`, `heading` or `definition_term` with no content after the rules of this document is dropped. C2-M-116: A `list_item` or `definition_description` that holds no block after the rules of this document, as when C2-M-069 or C2-M-070 drops every block it held, holds one line comment with an empty value, as a parse of `- %%` or `: %%` gives (C2-A-186, C2-W-057), and nothing is reported.",
+   "summary": "denied image with only a line feed in alt leaves an empty item comment (carve#7363)",
+   "kind": "import",
+   "html": "<ul><li><img src=\"javascript:x\" alt=\"\n\"></li></ul>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "comment",
+          "form": "line",
+          "value": ""
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight"
+     }
+    ],
+    "carve": "- %%\n",
+    "diagnostics": [
+     {
+      "code": "import-destination-denied",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2799",
+   "clauses": [
+    "C2-M-051",
+    "C2-M-015"
+   ],
+   "why": "C2-M-051: an image whose `src` fails is its alternative text, in a span when it has attributes. C2-M-015: Each line feed in it is a `soft_break`.",
+   "summary": "denied image with an interior line feed in alt gives a soft break (carve#7363)",
+   "kind": "import",
+   "html": "<ul><li><img src=\"javascript:x\" alt=\"a\nb\"></li></ul>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight"
+     }
+    ],
+    "carve": "- a\n  b\n",
+    "diagnostics": [
+     {
+      "code": "import-destination-denied",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
