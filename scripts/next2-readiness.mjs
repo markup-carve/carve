@@ -130,6 +130,7 @@ function messageMatches(d, wanted) {
 function diagMatches(d, wanted, c) {
   if (d.code !== wanted.code) return false
   for (const key of ['channel', 'severity', 'path', 'file']) if (wanted[key] !== undefined && d[key] !== wanted[key]) return false
+  for (const key of ['foreignType', 'range']) if (wanted[key] !== undefined && !same(d[key], wanted[key])) return false
   const source = d.file ? c.files?.[d.file]?.text : (c.html ?? sourceOf(c))
   const place = diagPlace(d, source)
   for (const key of ['line', 'column', 'endLine', 'endColumn']) if (wanted[key] !== undefined && place[key] !== wanted[key]) return false
