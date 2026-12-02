@@ -106009,6 +106009,31 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2777",
+   "clauses": ["C2-H-089", "C2-M-029", "C2-M-061", "C2-M-068"],
+   "why": "C2-H-089: then `<hr>`, then `<ol>` with one `<li id=\"fnN\">` per note in number order C2-M-029: All three take their attributes. C2-M-061: A heading element among the children of the section before that `<ol>`, the label other renderers write for their notes, gives no node and is dropped without a report. C2-M-068: The importer returns a tree that the 0.2 reader accepts and that the writer can spell wherever the HTML holds a fact Carve can hold.",
+   "summary": "an attributed hr next to an endnotes list is authored, not the generated separator",
+   "kind": "import",
+   "html": "<p>Ref<a role=\"doc-noteref\" href=\"#fn1\">1</a></p><section role=\"doc-endnotes\"><h2>Notes</h2><hr class=\"rule\"><ol><li id=\"fn1\"><p>Note</p></li></ol></section>",
+   "options": {},
+   "expected": {
+    "children": [
+     {"type": "paragraph", "children": [
+      {"type": "text", "value": "Ref"},
+      {"type": "footnote_ref", "key": "1", "namespace": "footnote"}
+     ]},
+     {"type": "thematic_break", "attrs": {"classes": ["rule"]}},
+     {"type": "footnote", "key": "1", "namespace": "footnote", "children": [
+      {"type": "paragraph", "children": [{"type": "text", "value": "Note"}]}
+     ]}
+    ],
+    "carve": "Ref[^1]\n\n{.rule}\n***\n\n[^1]: Note\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
