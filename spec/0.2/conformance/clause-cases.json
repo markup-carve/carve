@@ -105510,6 +105510,38 @@
     "carve": "{*a *\"x\"*}\n\\~s~\n[r]: /i.png\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-2746",
+   "clauses": [
+    "C2-W-128",
+    "C2-B-067"
+   ],
+   "why": "C2-W-128: Continuation lines of an ordered item with a task box are indented to the width of its marker and marker padding, as for every other item. The task box does not increase that indent.",
+   "summary": "a block after a term opened behind a task box stands at the content column of the item (carve#6608)",
+   "kind": "format",
+   "input": "- [ ] :: m\n q\n",
+   "options": {},
+   "expected": {
+    "carve": "- [ ] :: m\n\n  q\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2747",
+   "clauses": [
+    "C2-W-128",
+    "C2-B-067"
+   ],
+   "why": "C2-W-128: Continuation lines of an ordered item with a task box are indented to the width of its marker and marker padding, as for every other item. The task box does not increase that indent.",
+   "summary": "the descriptions of a term behind a task box keep their column and the later block moves to the item (carve#6608)",
+   "kind": "format",
+   "input": "- [x] :: m\n      : d\n\n      q\n",
+   "options": {},
+   "expected": {
+    "carve": "- [x] :: m\n      : d\n\n  q\n"
+   },
+   "from": []
   }
  ]
 }
