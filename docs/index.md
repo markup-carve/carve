@@ -2,9 +2,9 @@
 layout: home
 
 hero:
-  name: Carve 0.2
-  text: Plain text documents
-  tagline: Headings, tables, captions, references, snippets, and includes in plain text, with one specification and three engines.
+  name: Carve
+  text: A markup language for documents
+  tagline: Syntax for headings, tables, captions, references, math, snippets, includes, and optional extensions.
   image:
     src: /logo.svg
     alt: Carve logo
@@ -25,17 +25,21 @@ hero:
 features:
   - title: Specified behavior
     details: Ten specification documents define source, trees, HTML, includes, and canonical writing. Every example in them is a test case for the engines.
-  - title: Three engines
-    details: JavaScript, PHP, and Rust engines share the same test cases and the same carve command line, with the same flags and exit codes.
-  - title: HTML and exports
-    details: HTML is the specified output. Every engine also exports Markdown, plain text, and ANSI terminal text.
+  - title: Three engines and more
+    details: JavaScript, PHP, and Rust engines share the same test cases and the same carve command line, with the same flags and exit codes. Bindings, editor plugins, and framework integrations build on them.
+    link: /ecosystem
+    linkText: Ecosystem
+  - title: HTML, PDF, and more
+    details: HTML is the specified output. Every engine also exports Markdown, plain text, and ANSI terminal text. Ecosystem tools add PDF, and pandoc-carve reaches LaTeX, Typst, DOCX, and every other pandoc format.
+    link: /ecosystem#pdf-output
+    linkText: Output tools
   - title: Reuse without copying
     details: Snippets repeat a value inside a document. Includes pull in sections, lines, regions, or code from other files.
   - title: Safe by default
     details: Bare HTML renders as text. Raw HTML needs an explicit raw form and a host that turns it on.
   - title: Tools included
     details: The shared command line covers fmt, lint, fix, flatten, and HTML import. The JavaScript engine's carve upgrade rewrites 0.1 documents.
-description: Carve 0.2 authoring guide and reference.
+description: Carve syntax, specification, engines, and tools.
 ---
 
 ## Write a document
