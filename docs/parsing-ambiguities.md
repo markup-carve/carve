@@ -77,6 +77,26 @@ foo*bar*baz and foo{*bar*}baz, snake_case and a/b/c, (/x/) and a./b/
 ```
 :::
 
+Chinese ideographs and Japanese kana are word characters too. In a sentence without spaces, bare delimiters touch those letters and remain literal. Braces make the intended span explicit for both strong and emphasis:
+
+::: compare
+```crv
+中文*强调*中文
+
+中文{*强调*}中文
+
+日本語/強調/日本語
+
+日本語{/強調/}日本語
+```
+```html
+<p>中文*强调*中文</p>
+<p>中文<strong>强调</strong>中文</p>
+<p>日本語/強調/日本語</p>
+<p>日本語<em>強調</em>日本語</p>
+```
+:::
+
 ## The caret `^`
 
 The caret has four meanings:
