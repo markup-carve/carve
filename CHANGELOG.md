@@ -21,6 +21,9 @@ Releases before 0.1.6 are archived in
 - Inline extensions: the name does not end with `-` or `_` (C2-I-094), the form does not start directly behind a colon, so `std::vec[0]` stays text (C2-I-129), and an empty `{}` behind the bracket adds nothing, as on a span (C2-I-040).
 - A leaf extension line, `::name[label]{attrs}` alone on its line, is a one-line block for embeds and placeholders: a `leaf_extension` node that renders as `<div class="ext-NAME">` without a handler, and that a block leaf matcher can claim (C2-B-238, C2-B-239, C2-A-222, C2-X-080, C2-H-218). Brackets inside a code span in the label do not count, as in an inline extension.
 - A div name may be glued to the colon run: `:::note` opens the same admonition as `::: note`; the writer keeps the spaced form (C2-B-119).
+- The 0.2 AST schema makes snippet-use references follow their slot mode, carries annotation data and envelope declarations, and keeps body header lists in attributes without adding body keys (#7375, #7372, #6886, #6889, #6875).
+- HTML import spells empty collapsed and shortcut references as full references, preserves empty links and their destinations, and collapses or repairs nested figure groups (#7374, #7356, #7328, #7312).
+- Leaf labels ignore brackets inside code spans, diagram renderers preserve quoted fence titles, and repeated table-of-contents placements share an output budget (#7303, #7294, #7283).
 
 ### Fixes
 
@@ -45,6 +48,7 @@ Releases before 0.1.6 are archived in
 - Shared cases: AST limits, URL probes, `s`, `u` and `strike` import and the standard extensions (#7012); the 34 lint authoring documents of 0.1 as clause cases, with a parity job across the three engines (#7014); writer cases for 19 migrated trees (#7181); whitespace-only tails after a bare fence opener (#6916).
 - Upgrade guide: PHP and Rust API sections and the PHP `--xhtml` flag (#6906, #6954), rows for the 0.1 import modes `safe` and `semantic` (#6947), the carve-js output changes the 0.1.17 tests found (#7171), and a note that `carve fmt` output may change within 0.2.x (#7025).
 - Docs: the upgrade guide has one page per area (#6967), broken site links, navigation entries and in-site anchors are repaired (#6904, #6925), and the docs, the README and the upgrade guide describe 0.2.0 as released, with registry install lines and `carve upgrade` from the npm package (#7190).
+- The upgrade guide covers additional 0.1 forms, mention destination and code-span masks, Djot word attributes, and compatibility decisions (#7364, #7242, #7211, #7201, #7207, #7206, #7200, #6893, #6892).
 
 ## [0.1.14] - 2026-11-12
 
