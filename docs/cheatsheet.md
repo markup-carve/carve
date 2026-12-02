@@ -28,6 +28,8 @@ Every Carve 0.2 construct on one page. Rows marked **✦** need an extension the
 
 Bare `_`, `~` and `=` are ordinary characters in 0.2: underline, strike and highlight always use the braced form. Emphasis and strong also have braced forms, `{/x/}` and `{*x*}`, which work inside a word. The braces need content: an empty pair such as `{^^}` is text.
 
+In text without spaces between words, such as Chinese or Japanese, use `{/…/}` for emphasis and `{*…*}` for strong. A bare `/` or `*` next to a CJK letter stays literal because CJK letters count as word characters. See [Syntax edge cases](./parsing-ambiguities) for a worked example.
+
 ::: compare
 ```crv
 /Emphasis/, *strong*, {_underline_}, {~strike~} and {=highlight=}.
