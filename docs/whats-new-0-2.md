@@ -18,8 +18,6 @@ Carve 0.2 adds snippets, `=` headings, multi-line headings, terms and definition
 
 ::: warning Before you upgrade
 Some 0.1 documents look different in 0.2, without any error. Run `carve upgrade --check` on each file and read the report, then run `carve upgrade --write` once. [Upgrading from 0.1](./upgrade-0-2) has the details.
-
-`carve fmt` output can still change in a 0.2.x release and differ between engines. If CI runs `carve fmt --check`, pin the exact Carve version.
 :::
 
 ## For authors
