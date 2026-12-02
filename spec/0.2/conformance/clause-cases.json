@@ -104730,6 +104730,21 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2733",
+   "clauses": [
+    "C2-W-017"
+   ],
+   "why": "C2-W-017: One blank line stands between two sibling blocks.",
+   "summary": "fmt keeps one sibling gap when a later paragraph needs writer repair (carve-php#6388)",
+   "kind": "format",
+   "input": "    [^n]: y\n[^n]: # H\n\n---\n[H][]\n",
+   "options": {},
+   "expected": {
+    "carve": "[^n]\\: y\n[^n]\\: # H\n\n---\n[H][]\n"
+   },
+   "from": []
   }
  ]
 }
