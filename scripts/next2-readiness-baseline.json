@@ -7948,9 +7948,9 @@
   },
   "upgrade": {
     "total": 15100,
-    "blocked": 979,
-    "mismatches": 979,
-    "noMappedRow": 70,
+    "blocked": 981,
+    "mismatches": 981,
+    "noMappedRow": 71,
     "blockedIds": [
       "pack/attributes-01.json/attributes-000ce3108871",
       "pack/attributes-01.json/attributes-062ef6761cb2",
@@ -8260,6 +8260,7 @@
       "pack/lazy-01.json/lazy-0572526408f8",
       "pack/lazy-01.json/lazy-0633ef039e57",
       "pack/lazy-01.json/lazy-0fc5d26cd7bb",
+      "pack/lazy-01.json/lazy-1141c96037a7",
       "pack/lazy-01.json/lazy-1a666c86318e",
       "pack/lazy-01.json/lazy-2679054c11ee",
       "pack/lazy-01.json/lazy-2b1e5fe17edc",
@@ -8930,13 +8931,14 @@
       "example/tests/upgrade-replay/examples/edge-cases/1073-a-verse-lead-under-an-indented-opener-is-measured-per-frame.md/1",
       "example/tests/upgrade-replay/examples/edge-cases/1073-a-verse-lead-under-an-indented-opener-is-measured-per-frame.md/2",
       "example/tests/upgrade-replay/examples/edge-cases/1073-a-verse-lead-under-an-indented-opener-is-measured-per-frame.md/3",
-      "example/tests/upgrade-replay/examples/edge-cases/1073-a-verse-lead-under-an-indented-opener-is-measured-per-frame.md/4"
+      "example/tests/upgrade-replay/examples/edge-cases/1073-a-verse-lead-under-an-indented-opener-is-measured-per-frame.md/4",
+      "example/tests/upgrade-replay/examples/extensions.md/15"
     ],
     "classes": {
       "a": 639,
       "b": 1,
-      "c": 339,
-      "d": 0
+      "c": 340,
+      "d": 1
     },
     "blockedClasses": {
       "pack/attributes-01.json/attributes-000ce3108871": "a",
@@ -9247,6 +9249,7 @@
       "pack/lazy-01.json/lazy-0572526408f8": "c",
       "pack/lazy-01.json/lazy-0633ef039e57": "c",
       "pack/lazy-01.json/lazy-0fc5d26cd7bb": "a",
+      "pack/lazy-01.json/lazy-1141c96037a7": "c",
       "pack/lazy-01.json/lazy-1a666c86318e": "c",
       "pack/lazy-01.json/lazy-2679054c11ee": "c",
       "pack/lazy-01.json/lazy-2b1e5fe17edc": "c",
@@ -9917,7 +9920,8 @@
       "example/tests/upgrade-replay/examples/edge-cases/1073-a-verse-lead-under-an-indented-opener-is-measured-per-frame.md/1": "c",
       "example/tests/upgrade-replay/examples/edge-cases/1073-a-verse-lead-under-an-indented-opener-is-measured-per-frame.md/2": "c",
       "example/tests/upgrade-replay/examples/edge-cases/1073-a-verse-lead-under-an-indented-opener-is-measured-per-frame.md/3": "c",
-      "example/tests/upgrade-replay/examples/edge-cases/1073-a-verse-lead-under-an-indented-opener-is-measured-per-frame.md/4": "c"
+      "example/tests/upgrade-replay/examples/edge-cases/1073-a-verse-lead-under-an-indented-opener-is-measured-per-frame.md/4": "c",
+      "example/tests/upgrade-replay/examples/extensions.md/15": "d"
     },
     "noMappedIds": [
       "pack/attributes-01.json/attributes-066d7ce22719",
@@ -9989,7 +9993,8 @@
       "pack/roundtrip-01.json/roundtrip-68ec40b6d1cd",
       "pack/roundtrip-01.json/roundtrip-8b406fe2fa4a",
       "pack/roundtrip-01.json/roundtrip-cf313303938e",
-      "pack/roundtrip-01.json/roundtrip-ec4921ccf123"
+      "pack/roundtrip-01.json/roundtrip-ec4921ccf123",
+      "example/tests/upgrade-replay/examples/extensions.md/15"
     ],
     "sourceDigests": {
       "example/tests/upgrade-replay/examples/core.md": "051c41f33172399a",
