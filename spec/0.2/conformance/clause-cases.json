@@ -105839,6 +105839,44 @@
    "options": {},
    "expected": {"carve": "| b\r |\n", "diagnostics": [], "diagnosticsComplete": true},
    "from": []
+  },
+  {
+    "id": "CC-2763",
+    "clauses": [
+      "C2-B-238",
+      "C2-W-160",
+      "C2-W-088"
+    ],
+    "why": "C2-B-238: The label is inline content on that line: a bracket pair inside it nests as in an inline extension, and a bracket that a backslash escapes or that stands inside a code span does not count.",
+    "summary": "a text backtick before a code span in a leaf label keeps its escape (carve-js#6076)",
+    "kind": "write",
+    "tree": {
+      "type": "document",
+      "astVersion": "2.0",
+      "children": [
+        {
+          "type": "leaf_extension",
+          "name": "a",
+          "children": [
+            {
+              "type": "text",
+              "value": "`"
+            },
+            {
+              "type": "code",
+              "value": "]"
+            }
+          ]
+        }
+      ]
+    },
+    "options": {},
+    "expected": {
+      "carve": "::a[\\``]`]\n",
+      "diagnostics": [],
+      "diagnosticsComplete": true
+    },
+    "from": []
   }
  ]
 }
