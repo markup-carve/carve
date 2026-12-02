@@ -43,7 +43,7 @@ For ANSI output, the reference engine's `carve render --to ansi --no-color` leav
 
 ## Files, reports and status
 
-`render`, `ast`, `lint` and `diagnostics` expand includes when a resolver and root are available. `--no-includes` turns expansion off; `--include-root PATH` supplies the root. `--report-includes PATH` records the files read. `--report-losses PATH` writes render or import losses, and `--strict` makes reported findings fail a `render` or `lint` run.
+`render`, `ast`, `lint` and `diagnostics` expand includes when a resolver and root are available. `--no-includes` turns expansion off; `--include-root PATH` supplies the root. On `render`, `ast` and `diagnostics`, `--report-includes PATH` records the files read. `--report-losses PATH` writes render or import losses, and `--strict` makes reported findings fail a `render` or `lint` run.
 
 Status 0 means the command succeeded, 1 means a document failed a check or reported a required finding, and 2 means usage or input prevented the command from proceeding. A `lint` hint alone leaves status 0; `lint --strict` makes hints fail too. `fmt --check` returns 1 when output would change. For automation, check the status and use the JSON report rather than matching message text.
 
