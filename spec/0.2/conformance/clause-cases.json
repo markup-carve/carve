@@ -87692,7 +87692,7 @@
     "C2-H-195",
     "C2-I-102"
    ],
-   "why": "C2-H-195: Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22 and 23. C2-I-102: A backslash at the end of a line is a hard break, also where the space behind it that C2-I-002 keeps ends the line.",
+   "why": "C2-H-195: Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22, 23 and 28. C2-I-102: A backslash at the end of a line is a hard break, also where the space behind it that C2-I-002 keeps ends the line.",
    "summary": "a space before the hard break of a line-block line keeps the break on import (CC-156, carve#6786)",
    "kind": "import",
    "html": "<div class=\"line-block\" data-carve-line-block>\n  <p>a <br>\nb</p>\n</div>",
@@ -87736,7 +87736,7 @@
     "C2-H-195",
     "C2-A-069"
    ],
-   "why": "C2-H-195: Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22 and 23. C2-A-069: An empty line of the body is a `line` with no children, and it ends a stanza.",
+   "why": "C2-H-195: Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22, 23 and 28. C2-A-069: An empty line of the body is a `line` with no children, and it ends a stanza.",
    "summary": "a line-block line that holds only a hard break keeps it on import, so the stanza stays one (CC-157, carve#6786)",
    "kind": "import",
    "html": "<div class=\"line-block\" data-carve-line-block>\n  <p>a<br>\n<br>\nb</p>\n</div>",
@@ -87785,7 +87785,7 @@
     "C2-H-195",
     "C2-I-102"
    ],
-   "why": "C2-H-195: Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22 and 23. C2-I-102: A backslash at the end of a line is a hard break, also where the space behind it that C2-I-002 keeps ends the line.",
+   "why": "C2-H-195: Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22, 23 and 28. C2-I-102: A backslash at the end of a line is a hard break, also where the space behind it that C2-I-002 keeps ends the line.",
    "summary": "a space after a code span before the hard break of a line-block line keeps the break on import (carve#6786)",
    "kind": "import",
    "html": "<div class=\"line-block\" data-carve-line-block>\n  <p>a <code>x</code> <br>\nb</p>\n</div>",
@@ -87837,7 +87837,7 @@
     "C2-H-195",
     "C2-I-102"
    ],
-   "why": "C2-H-195: Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22 and 23. C2-I-102: A backslash at the end of a line is a hard break, also where the space behind it that C2-I-002 keeps ends the line.",
+   "why": "C2-H-195: Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22, 23 and 28. C2-I-102: A backslash at the end of a line is a hard break, also where the space behind it that C2-I-002 keeps ends the line.",
    "summary": "the no-break spaces a tab writes before the hard break of a line-block line come back as spaces and keep the break (carve#6786)",
    "kind": "import",
    "html": "<div class=\"line-block\" data-carve-line-block>\n  <p>a&nbsp;&nbsp;&nbsp;<br>\nb</p>\n</div>",
@@ -96487,7 +96487,7 @@
    "C2-H-075",
    "C2-M-047"
   ],
-  "why": "C2-H-195: Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22 and 23. C2-H-075: Several keys nest in the fixed order `abbr`, `time`, `kbd` from inside out, and the remaining attributes go on the outermost element. C2-M-047: `<kbd>` is a `span` with the key `kbd` and an empty value",
+  "why": "C2-H-195: Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22, 23 and 28. C2-H-075: Several keys nest in the fixed order `abbr`, `time`, `kbd` from inside out, and the remaining attributes go on the outermost element. C2-M-047: `<kbd>` is a `span` with the key `kbd` and an empty value",
   "summary": "nested kbd and abbr elements import as nested spans, one key each",
   "kind": "import",
   "html": "<p><kbd><abbr>v</abbr></kbd></p>",
@@ -105569,6 +105569,61 @@
     "diagnostics": [],
     "diagnosticsComplete": true
    },
+   "from": []
+  },
+  {
+   "id": "CC-2749",
+   "clauses": ["C2-H-053", "C2-H-189", "C2-H-195"],
+   "why": "C2-H-053: A raw block is written at column 0 on its own lines, with no element around it. C2-H-189: The importer cannot tell the two apart and reads them alike. C2-H-195: 0.2.0 adds no carrier for them.",
+   "summary": "a passed-through raw HTML block in a quote imports as its content, without a block carrier (carve#7317)",
+   "kind": "import",
+   "html": "<blockquote>\n  <p>a</p>\n<b>x</b>\n</blockquote>",
+   "options": {"rawHtml": true},
+   "expected": {"carve": "> a\n>\n> *x*\n"},
+   "from": []
+  },
+  {
+   "id": "CC-2750",
+   "clauses": ["C2-H-169", "C2-M-064", "C2-H-195"],
+   "why": "C2-H-169: The blocks inside the directive that places the footnote section are written before the section, in their order. C2-M-064: A footnote section with a title or a label, or with blocks after it, gives a `footnotes` directive at its place (C2-H-158). C2-H-195: 0.2.0 adds no carrier for them.",
+   "summary": "blocks of a placing footnotes directive import as ordinary blocks before the section (carve#7320)",
+   "kind": "import",
+   "html": "<p>x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\" data-carve-footnote-label=\"n\"><sup>1</sup></a></p>\n<p>a</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\" data-carve-footnote-label=\"n\">\n      <p>y<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+   "options": {},
+   "expected": {"carve": "x[^n]\n\na\n\n[^n]: y\n", "diagnostics": [], "diagnosticsComplete": true},
+   "from": []
+  },
+  {
+   "id": "CC-2751",
+   "clauses": ["C2-H-081", "C2-H-188"],
+   "why": "C2-H-081: A direct link, a reference link, or an autolink inside link text is unwrapped: its content is written and its anchor is not (C2-A-111). C2-H-188: It does not recover what has no carrier",
+   "summary": "a nested link writes its text inside the outer anchor without a render diagnostic (carve#7318)",
+   "kind": "render",
+   "input": "[[x](y)](z)\n",
+   "options": {"roundtrip": true},
+   "expected": {"html": "<p><a href=\"z\">x</a></p>", "diagnostics": [], "diagnosticsComplete": true},
+   "from": []
+  },
+  {
+   "id": "CC-2752",
+   "clauses": ["C2-H-081"],
+   "why": "C2-H-081: A resolved cross-reference inside link text writes its generated plain text without an anchor.",
+   "summary": "a cross-reference inside link text writes plain text without a render diagnostic (carve#7318)",
+   "kind": "render",
+   "input": "# H\n\n[see </#H>](/outer)\n",
+   "options": {"roundtrip": true},
+   "expected": {"html": "<section data-carve-generated-id id=\"H\">\n  <h1>H</h1>\n  <p><a href=\"/outer\">see H</a></p>\n</section>", "diagnostics": [], "diagnosticsComplete": true},
+   "from": []
+  },
+  {
+   "id": "CC-2753",
+   "clauses": ["C2-H-088"],
+   "why": "C2-H-088: The marks are written directly after the closing `</a>` of the outermost rendered link in source order.",
+   "summary": "an inline note in link text moves after the anchor without a render diagnostic (carve#7318)",
+   "kind": "render",
+   "input": "a [t^[n]](/u) b\n",
+   "options": {"roundtrip": true},
+   "expected": {"html": "<p>a <a href=\"/u\">t</a><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> b</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\" data-carve-inline-footnote>\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>", "diagnostics": [], "diagnosticsComplete": true},
    "from": []
   }
  ]
