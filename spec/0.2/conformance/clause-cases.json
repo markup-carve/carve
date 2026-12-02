@@ -105581,6 +105581,17 @@
    "options": {"rawHtml": true},
    "expected": {"carve": "> a\n>\n> *x*\n"},
    "from": []
+  },
+  {
+   "id": "CC-2750",
+   "clauses": ["C2-H-169", "C2-M-064", "C2-H-195"],
+   "why": "C2-H-169: The blocks inside the directive that places the footnote section are written before the section, in their order. C2-M-064: A footnote section with a title or a label, or with blocks after it, gives a `footnotes` directive at its place (C2-H-158). C2-H-195: 0.2.0 adds no carrier for them.",
+   "summary": "blocks of a placing footnotes directive import as ordinary blocks before the section (carve#7320)",
+   "kind": "import",
+   "html": "<p>x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\" data-carve-footnote-label=\"n\"><sup>1</sup></a></p>\n<p>a</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\" data-carve-footnote-label=\"n\">\n      <p>y<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+   "options": {},
+   "expected": {"carve": "x[^n]\n\na\n\n[^n]: y\n", "diagnostics": [], "diagnosticsComplete": true},
+   "from": []
   }
  ]
 }
