@@ -105445,6 +105445,56 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2744",
+   "clauses": [
+    "C2-M-118",
+    "C2-M-043"
+   ],
+   "why": "C2-M-118: Each repaired group is reported with one `import-structure-repaired` entry at its `<figure>`.",
+   "summary": "a group that a wrapper figure collapses into, inside a figure group, is repaired and reported once",
+   "kind": "import",
+   "html": "<figure class=\"carve-figure-group\"><figure><figure><p>x</p></figure></figure></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "figure"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "carve": ":::: figure\n{.figure}\n:::\nx\n:::\n::::\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "line": 1,
+      "column": 36
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
