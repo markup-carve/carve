@@ -4150,13 +4150,8 @@
     "extensions/render/REG-6027": "003b712fc968de28"
   },
   "caseFailures": {
-    "js": {
-      "clauses/lint/CC-2337": "fail",
-      "clauses/lint/CC-2340": "fail"
-    },
+    "js": {},
     "php": {
-      "clauses/render/CC-2372": "fail",
-      "clauses/render/CC-2438": "fail",
       "clauses/import/CC-2660": "fail",
       "clauses/import/CC-2661": "fail",
       "clauses/import/CC-2662": "fail",
@@ -4195,8 +4190,8 @@
   "counts": {
     "js": {
       "clauses": {
-        "pass": 2605,
-        "fail": 2,
+        "pass": 2607,
+        "fail": 0,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0
@@ -4239,8 +4234,8 @@
     },
     "php": {
       "clauses": {
-        "pass": 2585,
-        "fail": 17,
+        "pass": 2587,
+        "fail": 15,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 5
