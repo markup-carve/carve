@@ -31,6 +31,22 @@ so a bridge written for 0.1 needs a port before it reads 0.2 trees; check each
 bridge's own release notes for its 0.2 status. For HTML input, the
 [Import HTML](./html-import) page has the workflow and the options.
 
+### Reference Markdown and GFM importer options
+
+The reference JavaScript importer keeps the 0.1 dialect switches as options of `importDocument` from `@markup-carve/carve/import`. They apply only when `from` is `markdown` or `gfm`:
+
+| Option | Default | Result |
+|---|---|---|
+| `math` | off | Read dollar-delimited math; command line: `--math`. |
+| `highlight` | off | Read opt-in highlight pairs; command line: `--highlight`. |
+| `superscript` | off | Read opt-in superscript pairs; command line: `--superscript`. |
+| `fencedDivs` | off | Read `::: name` as a div. |
+| `attributes` | off | Read Carve attribute blocks and bracketed spans. |
+| `inlineFootnotes` | off | Read `^[body]` as an inline footnote. |
+| `abbreviations` | on for GFM, off for Markdown | Read `*[ABBR]: expansion` definitions. |
+
+`preserveHeadingIds` is a library-only list of published heading ids in document order. Pass it when migrating a page whose existing fragment links must keep their targets; a list with the wrong number of ids is refused. These import options are reference-engine behavior outside the 0.2 specification. See [Coming from Markdown](./migrate-from-markdown) for the file and directory workflows.
+
 ## Why conversion does not go through rendered HTML
 
 Rendered HTML has already discarded facts that another document format may be
