@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { verdict, block, withBlock, failureLines, start, end } from '../scripts/engine-gates-report.mjs'
+import { verdict, block, fittedBlock, withBlock, failureLines, start, end } from '../scripts/engine-gates-report.mjs'
 
 const ratchet = drops => ({ drops })
 const sweep = unexpected => ({ unexpected })
@@ -32,4 +32,13 @@ test('the block replaces only the marked region and is appended when missing', (
 test('the failure log lists every drop and sweep difference', () => {
   const lines = failureLines({ ratchet: ratchet([{ key: 'clauses/lint/CC-2', area: 'lint', old: 'pass', now: 'fail' }]), sweep: sweep([{ id: 'format/x' }, { id: 'import/y', error: 'timeout' }]) })
   assert.deepEqual(lines, ['ratchet drop (lint): clauses/lint/CC-2 pass -> fail', 'sweep corpus difference: format/x', 'sweep corpus difference: import/y (error timeout)'])
+})
+
+test('the block is cut to fit the body limit next to the author text', () => {
+  const body = 'x'.repeat(60000)
+  const updated = withBlock(body, fittedBlock(body, 'passed', 'r'.repeat(30000)))
+  assert.ok(updated.length <= 65536)
+  assert.match(updated, /\(cut; the full report is in the job summary\)/)
+  assert.ok(updated.startsWith(body))
+  assert.equal(fittedBlock('short', 'passed', 'small'), block('passed', 'small'))
 })

@@ -2,7 +2,8 @@
 // Report of the engine conformance gates (.github/workflows/engine-gates.yml), read from $GATES:
 // ratchet.md/.json (conformance-ratchet.mjs) and sweep.md/.json (sweep-corpus.mjs check).
 //   summary   write report.md and append it to $GITHUB_STEP_SUMMARY
-//   pr-body   replace the marked block at the end of the PR body (PR, REPO, GH_TOKEN); never posts a comment
+//   pr-body   replace the marked block at the end of the PR body (PR, REPO, GH_TOKEN); never posts a comment.
+//             Runs in its own job on the downloaded artifact, so no engine build shares the write token.
 //   failures  print every dropped ratchet case and new sweep difference, for the failure log
 import { readFileSync, writeFileSync, appendFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -10,7 +11,8 @@ import { fileURLToPath } from 'node:url'
 
 export const start = '<!-- conformance-gates:start -->'
 export const end = '<!-- conformance-gates:end -->'
-// GitHub caps a PR body at 65,536 characters; leave room for the author's text.
+// GitHub caps a PR body at 65,536 characters; the report gets what the author's text leaves.
+const bodyLimit = 65536
 const maxReport = 40000
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
@@ -23,9 +25,18 @@ export function verdict({ engine, ratchet, sweep, isPr }) {
   return `${red ? 'failed' : 'passed'} for carve-${engine}: ${parts.join(', ')}`
 }
 
-export function block(line, report) {
-  const text = report.length > maxReport ? `${report.slice(0, maxReport)}\n\n(cut; the full report is in the job summary)\n` : report
+export function block(line, report, budget = maxReport) {
+  const cut = '\n\n(cut; the full report is in the job summary)'
+  const limit = Math.max(0, Math.min(maxReport, budget))
+  const text = report.length > limit ? `${report.slice(0, Math.max(0, limit - cut.length))}${cut}` : report
   return `${start}\n<details><summary>Conformance gates: ${line}</summary>\n\n${text.trim()}\n\n</details>\n${end}`
+}
+
+// The block sized to fit next to the body's text outside the markers.
+export function fittedBlock(body, line, report) {
+  const outside = withBlock(body, `${start}${end}`).length
+  const frame = block(line, '', 0).length
+  return block(line, report, bodyLimit - outside - frame - 100)
 }
 
 // Replace the block between the markers, or append it; text outside the markers is kept as it is.
@@ -80,11 +91,10 @@ async function main() {
   } else if (command === 'pr-body') {
     const { PR: pr, REPO: repo } = process.env
     if (!pr || !repo) throw new Error('engine-gates-report: PR and REPO are required')
-    const next = block(line, report)
     try {
       // Read the live body right before the write so edits made while the gates ran are kept.
       const { body } = await api(`/repos/${repo}/pulls/${pr}`)
-      const updated = withBlock(body, next)
+      const updated = withBlock(body, fittedBlock(body, line, report))
       if (updated === body) return console.log('engine-gates-report: the PR body already holds this report')
       await api(`/repos/${repo}/pulls/${pr}`, { method: 'PATCH', body: JSON.stringify({ body: updated }) })
       console.log(`engine-gates-report: report written to the end of ${repo}#${pr}`)

@@ -12,15 +12,20 @@ on:
         description: js, php or rs
         required: true
         type: string
+      carve-ref:
+        description: carve ref the report job takes engine-gates-report.mjs from (a carve branch while testing this workflow)
+        required: false
+        type: string
+        default: main
 
 jobs:
   gates:
     name: Conformance ratchet and sweep corpus
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Read-only: this job builds and runs the engine under test. The PR body is written by the report job.
     permissions:
       contents: read
-      pull-requests: write # the report block at the end of the PR body
     concurrency:
       group: engine-gates-${{ inputs.engine }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
       # A main run stores the replay pull requests compare with; only a newer PR push makes a run obsolete.
@@ -126,14 +131,6 @@ jobs:
       - name: Report
         if: always()
         run: node carve/scripts/engine-gates-report.mjs summary
-      # The report goes to the end of the PR body (between conformance-gates markers), not to a comment.
-      - name: Report in the PR body
-        if: always() && env.IS_PR == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-          REPO: ${{ github.repository }}
-        run: node carve/scripts/engine-gates-report.mjs pr-body
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -146,3 +143,41 @@ jobs:
           echo "ratchet ${{ steps.ratchet.outcome }}, sweep corpus ${{ steps.sweep.outcome }}"
           node carve/scripts/engine-gates-report.mjs failures
           exit 1
+
+  # The report goes to the end of the PR body (between conformance-gates markers), not to a comment. A separate job,
+  # so the write token never meets engine code; it reads the gates artifact as data only.
+  report:
+    name: Conformance gates report in the PR body
+    needs: gates
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve
+          ref: ${{ inputs.carve-ref }}
+          path: carve
+          sparse-checkout: scripts/engine-gates-report.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: engine-gates-${{ inputs.engine }}
+          path: _gates
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Write the report block
+        env:
+          GATES: ${{ github.workspace }}/_gates
+          ENGINE: ${{ inputs.engine }}
+          IS_PR: 'true'
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: node carve/scripts/engine-gates-report.mjs pr-body
