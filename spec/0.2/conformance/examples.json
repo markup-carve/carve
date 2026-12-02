@@ -92307,7 +92307,8 @@
    "section": "Figures",
    "clauses": [
     "C2-M-042",
-    "C2-M-043"
+    "C2-M-043",
+    "C2-M-118"
    ],
    "clauseScope": "section",
    "kind": "import",
@@ -92358,7 +92359,8 @@
    "section": "Figures",
    "clauses": [
     "C2-M-042",
-    "C2-M-043"
+    "C2-M-043",
+    "C2-M-118"
    ],
    "clauseScope": "section",
    "kind": "import",
@@ -92428,7 +92430,8 @@
    "section": "Figures",
    "clauses": [
     "C2-M-042",
-    "C2-M-043"
+    "C2-M-043",
+    "C2-M-118"
    ],
    "clauseScope": "section",
    "kind": "import",
@@ -92477,7 +92480,8 @@
    "section": "Figures",
    "clauses": [
     "C2-M-042",
-    "C2-M-043"
+    "C2-M-043",
+    "C2-M-118"
    ],
    "clauseScope": "section",
    "kind": "import",
@@ -92557,7 +92561,8 @@
    "section": "Figures",
    "clauses": [
     "C2-M-042",
-    "C2-M-043"
+    "C2-M-043",
+    "C2-M-118"
    ],
    "clauseScope": "section",
    "kind": "import",
@@ -92605,7 +92610,8 @@
    "section": "Figures",
    "clauses": [
     "C2-M-042",
-    "C2-M-043"
+    "C2-M-043",
+    "C2-M-118"
    ],
    "clauseScope": "section",
    "kind": "import",
@@ -92624,6 +92630,343 @@
      }
     ],
     "carve": "x\n"
+   },
+   "status": "unverified",
+   "reason": "the reference importer differs: the tree and the report were written by hand from the clauses, and the source was produced by the 0.2 writer from that tree (import-html.md, conventions)"
+  },
+  {
+   "id": "import-html-66",
+   "document": "import-html.md",
+   "number": 66,
+   "section": "Figures",
+   "clauses": [
+    "C2-M-042",
+    "C2-M-043",
+    "C2-M-118"
+   ],
+   "clauseScope": "section",
+   "kind": "import",
+   "html": "<figure class=\"wide\"><figure class=\"carve-figure-group\"><figure class=\"carve-figure-panel\"><img src=\"a.png\" alt=\"a\"><figcaption>a</figcaption></figure><figcaption>G</figcaption></figure></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "image",
+          "src": "a.png",
+          "alt": "a"
+         }
+        ],
+        "role": "image",
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "a"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "wide"
+       ]
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "G"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": "{.wide}\n::: figure\n![a](a.png)\n^ a\n:::\n^ G\n"
+   },
+   "status": "unverified",
+   "reason": "the reference importer differs: the tree and the report were written by hand from the clauses, and the source was produced by the 0.2 writer from that tree (import-html.md, conventions)"
+  },
+  {
+   "id": "import-html-67",
+   "document": "import-html.md",
+   "number": 67,
+   "section": "Figures",
+   "clauses": [
+    "C2-M-042",
+    "C2-M-043",
+    "C2-M-118"
+   ],
+   "clauseScope": "section",
+   "kind": "import",
+   "html": "<figure><figure><p>x</p><figcaption>y</figcaption></figure><figcaption>z</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "y"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "figure"
+         ]
+        }
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "z"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": ":::: figure\n{.figure}\n:::\nx\n\ny\n:::\n::::\n^ z\n",
+    "diagnostics": [
+     "import-structure-repaired"
+    ]
+   },
+   "status": "unverified",
+   "reason": "the reference importer differs: the tree and the report were written by hand from the clauses, and the source was produced by the 0.2 writer from that tree (import-html.md, conventions)"
+  },
+  {
+   "id": "import-html-68",
+   "document": "import-html.md",
+   "number": 68,
+   "section": "Figures",
+   "clauses": [
+    "C2-M-042",
+    "C2-M-043",
+    "C2-M-118"
+   ],
+   "clauseScope": "section",
+   "kind": "import",
+   "html": "<figure class=\"wp-block-gallery\"><figure class=\"wp-block-image\"><a href=\"a.jpg\"><img src=\"a.jpg\" alt=\"a\"></a></figure><figure class=\"wp-block-image\"><img src=\"b.jpg\" alt=\"b\"><figcaption>B</figcaption></figure><figcaption>Gallery</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "link",
+            "href": "a.jpg",
+            "children": [
+             {
+              "type": "image",
+              "src": "a.jpg",
+              "alt": "a"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "figure",
+          "wp-block-image"
+         ]
+        }
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "image",
+          "src": "b.jpg",
+          "alt": "b"
+         }
+        ],
+        "role": "image",
+        "attrs": {
+         "classes": [
+          "wp-block-image"
+         ]
+        },
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "B"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "wp-block-gallery"
+       ]
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Gallery"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": "{.wp-block-gallery}\n:::: figure\n{.figure .wp-block-image}\n:::\n[![a](a.jpg)](a.jpg)\n:::\n\n{.wp-block-image}\n![b](b.jpg)\n^ B\n::::\n^ Gallery\n",
+    "diagnostics": [
+     "import-structure-repaired"
+    ]
+   },
+   "status": "unverified",
+   "reason": "the reference importer differs: the tree and the report were written by hand from the clauses, and the source was produced by the 0.2 writer from that tree (import-html.md, conventions)"
+  },
+  {
+   "id": "import-html-69",
+   "document": "import-html.md",
+   "number": 69,
+   "section": "Figures",
+   "clauses": [
+    "C2-M-042",
+    "C2-M-043",
+    "C2-M-118"
+   ],
+   "clauseScope": "section",
+   "kind": "import",
+   "html": "<figure class=\"carve-figure-group\"><figure class=\"carve-figure-group\"><figure class=\"carve-figure-panel\"><img src=\"a.png\" alt=\"a\"><figcaption>a</figcaption></figure><figcaption>inner</figcaption></figure><figcaption>outer</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "image",
+            "src": "a.png",
+            "alt": "a"
+           }
+          ],
+          "role": "image",
+          "caption": {
+           "type": "caption",
+           "children": [
+            {
+             "type": "paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "a"
+              }
+             ]
+            }
+           ]
+          }
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "inner"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "figure"
+         ]
+        }
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "outer"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": ":::: figure\n{.figure}\n:::\n![a](a.png)\n^ a\n\ninner\n:::\n::::\n^ outer\n",
+    "diagnostics": [
+     "import-structure-repaired"
+    ]
    },
    "status": "unverified",
    "reason": "the reference importer differs: the tree and the report were written by hand from the clauses, and the source was produced by the 0.2 writer from that tree (import-html.md, conventions)"

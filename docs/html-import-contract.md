@@ -891,6 +891,28 @@ Reported: nothing.
 
 The second figure above has no caption and holds one code block, so it is just that code block with the figure's class. `carve lint` reports `figure-group-empty` on the first one, because a group is meant to hold captioned panels; the import writes it anyway, since it is the only spelling that keeps both the paragraph and its caption.
 
+### Nested figures
+
+A figure around one figure group is that group: the figure's classes come first, and its caption fills the group's caption when the group has none. Carve source cannot nest figure groups, so a group that still ends up inside another one becomes a div with the class `figure`, with its caption as the div's last paragraph:
+
+```html
+<figure><figure><p>x</p><figcaption>y</figcaption></figure><figcaption>z</figcaption></figure>
+```
+
+```crv
+:::: figure
+{.figure}
+:::
+x
+
+y
+:::
+::::
+^ z
+```
+
+Reported: `import-structure-repaired` on the inner `<figure>`.
+
 ### A caption is blocks; its source line is not
 
 A caption in the tree holds blocks. A caption line in Carve source holds one paragraph, so a `<figcaption>` with two paragraphs is joined with one space in the source, and the writer reports it:
