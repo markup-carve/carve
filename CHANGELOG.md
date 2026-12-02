@@ -42,11 +42,12 @@ Carve 0.2 replaces 0.1 as the current language. The specification is written fre
 
 ### Improvements
 
-- Inline extensions: the name does not end with `-` or `_` (C2-I-094), the form does not start directly behind a colon, so `std::vec[0]` stays text (C2-I-129), and an empty `{}` behind the bracket adds nothing, as on a span (C2-I-040).
-- A leaf extension line, `::name[label]{attrs}` alone on its line, is a one-line block for embeds and placeholders: a `leaf_extension` node that renders as `<div class="ext-NAME">` without a handler, and that a block leaf matcher can claim (C2-B-238, C2-B-239, C2-A-222, C2-X-080, C2-H-218). Brackets inside a code span in the label do not count, as in an inline extension.
-- A div name may be glued to the colon run: `:::note` opens the same admonition as `::: note`; the writer keeps the spaced form (C2-B-119).
+- Inline extensions: the name does not end with `-` or `_` (C2-I-094), the form does not start directly behind a colon, so `std::vec[0]` stays text (C2-I-129), and an empty `{}` behind the bracket adds nothing, as on a span (C2-I-040, #7271).
+- A leaf extension line, `::name[label]{attrs}` alone on its line, is a one-line block for embeds and placeholders: a `leaf_extension` node that renders as `<div class="ext-NAME">` without a handler, and that a block leaf matcher can claim (C2-B-238, C2-B-239, C2-A-222, C2-X-080, C2-H-218, #7274). Brackets inside a code span in the label do not count, as in an inline extension.
+- A div name may be glued to the colon run: `:::note` opens the same admonition as `::: note`; the writer keeps the spaced form (C2-B-119, #7271).
 - The 0.2 AST schema makes snippet-use references follow their slot mode, carries annotation data and envelope declarations, and keeps body header lists in attributes without adding body keys (#7375, #7372, #6886, #6889, #6875).
-- HTML import spells empty collapsed and shortcut references as full references, preserves empty links and their destinations, and collapses or repairs nested figure groups (#7374, #7356, #7328, #7312).
+- HTML import spells empty collapsed and shortcut references as full references, preserves empty links and their destinations, collapses or repairs nested figure groups, and keeps an authored admonition `aria-label` (#7374, #7356, #7328, #7312, #7296).
+- The HTML round-trip loss table covers passed-through raw HTML blocks and the blocks a `footnotes` directive places (C2-H-195, #7329).
 - Leaf labels ignore brackets inside code spans, diagram renderers preserve quoted fence titles, and repeated table-of-contents placements share an output budget (#7303, #7294, #7283).
 - Snippets: a `{$name}: value` definition and `{{ $name }}` uses, across included files, with lint for unknown, unused and duplicate names (#6395, #6830, #6865, #6866, #6868).
 - `=` headings beside `#`; headings, terms and captions continue on indented lines; link titles, abbreviation expansions and reference labels may wrap (#6881, #6882, #6883, #6589).
