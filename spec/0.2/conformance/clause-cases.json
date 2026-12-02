@@ -105625,6 +105625,66 @@
    "options": {"roundtrip": true},
    "expected": {"html": "<p>a <a href=\"/u\">t</a><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> b</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\" data-carve-inline-footnote>\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>", "diagnostics": [], "diagnosticsComplete": true},
    "from": []
+  },
+  {
+   "id": "CC-2754",
+   "clauses": [
+    "C2-M-061",
+    "C2-M-064",
+    "C2-M-082"
+   ],
+   "why": "C2-M-061: A heading element among the children of the section before that `<ol>`, the label other renderers write for their notes, gives no node and is dropped without a report. C2-M-064: The footnote definitions stand after the blocks of the document and after the rebuilt link definitions (C2-H-194), in the order of the notes. C2-M-082: Every fact of the input that the tree does not hold, and every change of a fact, is reported, except where a clause says the drop is not reported.",
+   "summary": "carve#7327: a visible paragraph inside an endnotes section survives before the list",
+   "kind": "import",
+   "html": "<p>Ref<a role=\"doc-noteref\" href=\"#fn1\">1</a></p><section role=\"doc-endnotes\"><p>Visible</p><hr><ol><li id=\"fn1\"><p>Note</p></li></ol></section>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Ref"
+       },
+       {
+        "type": "footnote_ref",
+        "key": "1",
+        "namespace": "footnote"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Visible"
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "1",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "Note"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "Ref[^1]\n\nVisible\n\n[^1]: Note\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
