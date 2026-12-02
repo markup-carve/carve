@@ -106373,6 +106373,60 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-2781",
+  "clauses": [
+   "C2-M-017",
+   "C2-M-020",
+   "C2-M-049",
+   "C2-M-081"
+  ],
+  "why": "C2-M-049: A `<math>` with no TeX source is its text, reported with `import-element-mapped`. C2-M-017: In inline content, spaces and tabs directly before or after a line feed are removed, and a run of line feeds with only spaces and tabs between them is one `soft_break`. C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`. C2-M-081: The entry names that node in the field `foreignType` (C2-A-173): its lower-case tag name, or `#comment`, `#text` or `#doctype`.",
+  "summary": "import: MathML fallback text removes space before line feed and reports its text node (carve#7368)",
+  "kind": "import",
+  "html": "<math><mi>c \nd</mi></math>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "c"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "d"
+      }
+     ]
+    }
+   ],
+   "carve": "c\nd\n",
+   "diagnostics": [
+    {
+     "code": "import-element-mapped",
+     "channel": "render-loss",
+     "severity": "warning"
+    },
+    {
+     "code": "import-whitespace-normalized",
+     "channel": "render-loss",
+     "severity": "hint",
+     "foreignType": "#text",
+     "range": {
+      "startOffset": 10,
+      "endOffset": 14
+     }
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
