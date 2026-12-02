@@ -2,12 +2,12 @@
   "cases": [
     {
       "id": "REG-RS5212",
-      "summary": "Djot import keeps a pending attribute past a closed div for a reference link (carve-rs#5212)",
+      "summary": "Djot import drops a pending attribute at a div close instead of giving it to a reference link (carve-rs#5212, carve#7402)",
       "kind": "import",
       "importFormat": "djot",
       "input": "::: box\n{.a}\n:::\n[r]: /u\n\n[x][r]\n",
       "expected": {
-        "carve": "::: box\n\n:::\n\n[x](/u){.a}\n"
+        "carve": "::: box\n\n:::\n\n[x](/u)\n"
       }
     },
     {

@@ -103948,7 +103948,7 @@
     "C2-T-003"
    ],
    "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
-   "summary": "carve-js#6045: a block attribute before a div closer applies to the paragraph after the div",
+   "summary": "carve#7402: a block attribute before a div closer stays in the div and is dropped with a loss",
    "kind": "cli",
    "args": [
     "import",
@@ -103960,7 +103960,16 @@
    "options": {},
    "expected": {
     "status": 0,
-    "stdout": "::: box\n\n:::\n\n{.a}\nnext\n",
+    "stdout": "::: box\n\n:::\n\nnext\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 2,
+      "column": 1,
+      "severity": "warning"
+     }
+    ],
     "stderrCategory": null
    },
    "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
@@ -103972,7 +103981,7 @@
     "C2-T-003"
    ],
    "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
-   "summary": "carve-js#6045: a block attribute before a div closer applies to the quote after the div",
+   "summary": "carve#7402: a block attribute before a div closer does not reach the quote after the div",
    "kind": "cli",
    "args": [
     "import",
@@ -103984,7 +103993,16 @@
    "options": {},
    "expected": {
     "status": 0,
-    "stdout": "::: box\n\n:::\n\n{.a}\n> q\n",
+    "stdout": "::: box\n\n:::\n\n> q\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 2,
+      "column": 1,
+      "severity": "warning"
+     }
+    ],
     "stderrCategory": null
    },
    "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
@@ -103996,7 +104014,7 @@
     "C2-T-003"
    ],
    "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
-   "summary": "carve-js#6045: a block attribute after div content applies to the paragraph after the div",
+   "summary": "carve#7402: a block attribute after div content does not reach the paragraph after the div",
    "kind": "cli",
    "args": [
     "import",
@@ -104008,7 +104026,16 @@
    "options": {},
    "expected": {
     "status": 0,
-    "stdout": "::: box\npara\n:::\n\n{.a}\nnext\n",
+    "stdout": "::: box\npara\n:::\n\nnext\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 4,
+      "column": 1,
+      "severity": "warning"
+     }
+    ],
     "stderrCategory": null
    },
    "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
@@ -104020,7 +104047,7 @@
     "C2-T-003"
    ],
    "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
-   "summary": "carve-js#6045: a block attribute before a div closer passes a comment to the next paragraph",
+   "summary": "carve#7402: a block attribute before a div closer is dropped, not passed over a comment to the next paragraph",
    "kind": "cli",
    "args": [
     "import",
@@ -104032,7 +104059,16 @@
    "options": {},
    "expected": {
     "status": 0,
-    "stdout": "::: box\n\n:::\n\n{.a}\nnext\n",
+    "stdout": "::: box\n\n:::\n\nnext\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 2,
+      "column": 1,
+      "severity": "warning"
+     }
+    ],
     "stderrCategory": null
    },
    "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
@@ -104044,7 +104080,7 @@
     "C2-T-003"
    ],
    "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
-   "summary": "carve-js#6045: a block attribute followed by a blank line inside a div is still dropped",
+   "summary": "carve#7402: a block attribute followed by a blank line inside a div is dropped with a loss",
    "kind": "cli",
    "args": [
     "import",
@@ -104057,6 +104093,15 @@
    "expected": {
     "status": 0,
     "stdout": "::: box\n\n:::\n\nnext\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 2,
+      "column": 1,
+      "severity": "warning"
+     }
+    ],
     "stderrCategory": null
    },
    "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
@@ -107295,6 +107340,309 @@
     ],
     "diagnosticsComplete": true
    },
+   "from": []
+  },
+  {
+   "id": "CC-2800",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve#7402: a block attribute in a quote is dropped at the quote end",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "> {.a}\n\nnext\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": ">\n\nnext\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 1,
+      "column": 3,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2801",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve#7402: a block attribute in a list item is dropped at the item end",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "- {.a}\n\nnext\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "- %%\n\nnext\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 1,
+      "column": 3,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2802",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve#7402: a block attribute in a div in a list item does not reach the next item",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "- ::: w\n  {.a}\n  :::\n- next\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "- ::: w\n\n  :::\n\n- next\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 2,
+      "column": 3,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2803",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve#7402: a block attribute in a definition is dropped at the definition end",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": ": term\n\n  {.a}\n\nnext\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": ":: term\n: %%\n\nnext\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 3,
+      "column": 3,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2804",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve#7402: a block attribute in a footnote body is dropped at the footnote end; the note placement is left to the engine",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "ref[^n]\n\n[^n]: {.a}\n\nnext\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 3,
+      "column": 7,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2805",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve#7402: a block attribute in a quote in a div is dropped at the quote end",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "::: box\n> {.a}\n:::\n\nnext\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "::: box\n>\n:::\n\nnext\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 2,
+      "column": 3,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2806",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve#7402: two block attribute groups before one div closer are two losses",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "::: box\n{.a}\n{.b}\n:::\n\nnext\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "::: box\n\n:::\n\nnext\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 2,
+      "column": 1,
+      "severity": "warning"
+     },
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 3,
+      "column": 1,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2807",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve#7402: only the block attribute written after the div closer attaches to the next paragraph",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "::: box\n{.a}\n:::\n{.b}\nnext\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "::: box\n\n:::\n\n{.b}\nnext\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 2,
+      "column": 1,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2808",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve#7402: a block attribute at the end of the document is dropped with a loss",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "djot",
+    "-"
+   ],
+   "stdin": "para\n\n{.a}\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "para\n",
+    "stderrDiagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "file": "<stdin>",
+      "line": 3,
+      "column": 1,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
    "from": []
   }
  ]

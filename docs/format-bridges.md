@@ -215,6 +215,12 @@ into HTML by the engine itself. These importers are outside the 0.2
 specification, and the other engines offer their own subsets, if any; the HTML
 import they rely on is specified.
 
+Djot is read with djot.js 0.3.2 with one deliberate exception: a block
+attribute applies only to the next block in its own container. djot.js 0.3.2
+carries a pending attribute past the close of a div, quote, list item,
+definition or footnote onto the next block outside; the importers drop it at
+the close and report `import-attribute-dropped` (carve#7402).
+
 ### Use `gfm` for ordinary Markdown
 
 `--from markdown` reads strict CommonMark. `--from gfm` adds the GitHub
