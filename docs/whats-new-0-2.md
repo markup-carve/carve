@@ -6,6 +6,22 @@ description: What Carve 0.2 adds for authors, hosts and tools, with a link to th
 
 Carve 0.2 adds snippets, `=` headings, multi-line headings, terms and definitions, references that resolve in more places, ordered task lists, typed metadata blocks later in a document, a heading shift for page templates, safer rendering defaults and one command line shared by every engine. It is also a source break: some 0.1 documents render differently. If you keep 0.1 files, read [Upgrading from 0.1](./upgrade-0-2) and run `carve upgrade` on each one.
 
+## Why 0.2 {#why}
+
+0.1 had too many surprises. 0.2 fixes their causes:
+
+- **Paragraphs stay paragraphs.** In 0.1, a wrapped line that started with `-` or `#` could turn into a list or a heading. In 0.2, a list, quote or heading after paragraph text needs a blank line before it.
+- **Fewer ways to write the same thing.** `---` and `___` breaks, `~~~` fences and `+` continuation lines are gone.
+- **A cleaned-up specification.** The specification was rewritten from scratch, shorter and clearer.
+- **Safer by default.** Raw HTML is off unless you turn it on.
+- **Faster.** Every engine is 2 to 10 times faster than 0.1 ([benchmarks](https://github.com/markup-carve/carve-bench)).
+
+::: warning Before you upgrade
+Some 0.1 documents look different in 0.2, without any error. Run `carve upgrade --check` on each file and read the report, then run `carve upgrade --write` once. [Upgrading from 0.1](./upgrade-0-2) has the details.
+
+`carve fmt` output can still change in a 0.2.x release and differ between engines. If CI runs `carve fmt --check`, pin the exact Carve version.
+:::
+
 ## For authors
 
 ### Snippets
