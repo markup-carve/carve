@@ -107684,6 +107684,118 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2809",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-129"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds and, where this clause names one, the mark of its kind, and a node that holds no text and has no such mark writes nothing. C2-H-129: A construct outside the profile renders in its degraded form and is reported.",
+   "summary": "a leaf extension line degraded under comment writes its label as one paragraph",
+   "kind": "render",
+   "input": "::badge[New *x*]{.c}\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>New x</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 1,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2810",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-129"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds and, where this clause names one, the mark of its kind, and a node that holds no text and has no such mark writes nothing. C2-H-129: A construct outside the profile renders in its degraded form and is reported.",
+   "summary": "a media embed line degraded under minimal writes its label as one paragraph",
+   "kind": "render",
+   "input": "::youtube[ID]{title=\"T t\"}\n",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "<p>ID</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 1,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2811",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-129"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds and, where this clause names one, the mark of its kind, and a node that holds no text and has no such mark writes nothing. C2-H-129: A construct outside the profile renders in its degraded form and is reported.",
+   "summary": "a degraded leaf extension line with an empty label writes nothing",
+   "kind": "render",
+   "input": "::embed[]\n",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 1,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2812",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-129"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds and, where this clause names one, the mark of its kind, and a node that holds no text and has no such mark writes nothing. C2-H-129: A construct outside the profile renders in its degraded form and is reported.",
+   "summary": "an inline extension inside a degraded span keeps the text of its label",
+   "kind": "render",
+   "input": "a [:kbd[K] r]{.c}\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>a K r</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 3,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
