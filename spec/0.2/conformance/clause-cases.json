@@ -107825,6 +107825,111 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-2818",
+   "clauses": [
+    "C2-B-012",
+    "C2-B-025"
+   ],
+   "why": "C2-B-012: An open paragraph takes every line that is not blank, whatever its indent or prefix, and such a line is a *lazy line*. C2-B-025: With no paragraph open, a line belongs to the innermost open item, description or footnote body whose marker it is indented past, measured from that item's own marker column, also when the item joined its list at another column (C2-B-054, C2-B-055), and to a quote when it carries the quote mark.",
+   "summary": "a thematic break leaves no paragraph open, so an unquoted line below it closes the quote and opens a paragraph",
+   "input": "> ***\nlazy",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <hr>\n</blockquote>\n<p>lazy</p>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "thematic_break"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "lazy"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2816",
+   "clauses": [
+    "C2-B-012",
+    "C2-B-024"
+   ],
+   "why": "C2-B-012: An open paragraph takes every line that is not blank, whatever its indent or prefix, and such a line is a *lazy line*. C2-B-024: These lines are no interrupters and so are lazy lines: a heading, a quote, an attribute line, a definition, an include directive, a leaf extension line (C2-B-239), a block snippet use (C2-B-237), a `%%` comment other than a region marker (C2-B-137), and a list marker that interrupter (b) does not take (C2-B-015).",
+   "summary": "an unindented quote line below item text is a lazy line of the item's paragraph, not a quote after the list",
+   "input": "- one\n> q",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>one\n&gt; q</li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "one"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "> q"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2817",
+   "clauses": [
+    "C2-B-024"
+   ],
+   "why": "Catalog block-opener-without-blank-line: a line that no open container owns is a lazy line of the paragraph and its candidate is its first marker, a quote mark included C2-B-024: These lines are no interrupters and so are lazy lines: a heading, a quote, an attribute line, a definition, an include directive, a leaf extension line (C2-B-239), a block snippet use (C2-B-237), a `%%` comment other than a region marker (C2-B-137), and a list marker that interrupter (b) does not take (C2-B-015).",
+   "summary": "an unindented quote line below item text is reported as a lazy block opener",
+   "kind": "lint",
+   "input": "- one\n> q\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "block-opener-without-blank-line",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }
