@@ -106924,6 +106924,174 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2791",
+   "clauses": [
+    "C2-M-063"
+   ],
+   "why": "C2-M-063: A note that then holds no block, as one whose only content is its backlink, holds one paragraph whose only child is a braced comment with an empty value, as a parse of `[^1]: {%%}` gives, and nothing is reported: a footnote body is never empty (C2-B-082, C2-W-057).",
+   "summary": "an endnote whose only content is its backlink imports as a note holding an empty braced comment paragraph (carve#7321)",
+   "kind": "import",
+   "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "footnote_ref",
+        "key": "1",
+        "namespace": "footnote"
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "1",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "comment",
+          "form": "braced",
+          "value": ""
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "a[^1]\n\n[^1]: {%%}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2792",
+   "clauses": [
+    "C2-M-063"
+   ],
+   "why": "C2-M-063: A note that then holds no block, as one whose only content is its backlink, holds one paragraph whose only child is a braced comment with an empty value, as a parse of `[^1]: {%%}` gives, and nothing is reported: a footnote body is never empty (C2-B-082, C2-W-057).",
+   "summary": "the plain render of an empty inline note imports as a note holding an empty braced comment paragraph (carve#7321)",
+   "kind": "import",
+   "html": "<p>x <a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x "
+       },
+       {
+        "type": "footnote_ref",
+        "key": "1",
+        "namespace": "footnote"
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "1",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "comment",
+          "form": "braced",
+          "value": ""
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "x [^1]\n\n[^1]: {%%}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2793",
+   "clauses": [
+    "C2-M-063"
+   ],
+   "why": "C2-M-063: A note that then holds no block, as one whose only content is its backlink, holds one paragraph whose only child is a braced comment with an empty value, as a parse of `[^1]: {%%}` gives, and nothing is reported: a footnote body is never empty (C2-B-082, C2-W-057).",
+   "summary": "an endnote item with no content imports as a note holding an empty braced comment paragraph (carve#7321)",
+   "kind": "import",
+   "html": "<p>a<a href=\"#fn1\" role=\"doc-noteref\">1</a></p><section role=\"doc-endnotes\"><ol><li id=\"fn1\"></li></ol></section>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "footnote_ref",
+        "key": "1",
+        "namespace": "footnote"
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "1",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "comment",
+          "form": "braced",
+          "value": ""
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "a[^1]\n\n[^1]: {%%}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2794",
+   "clauses": [
+    "C2-M-063",
+    "C2-W-057"
+   ],
+   "why": "C2-W-057: An imported note with no content holds the paragraph of `[^1]: {%%}` instead (C2-M-063).",
+   "summary": "the footnote definition with an empty braced comment formats unchanged (carve#7321)",
+   "kind": "format",
+   "input": "a[^1]\n\n[^1]: {%%}\n",
+   "options": {},
+   "expected": {
+    "carve": "a[^1]\n\n[^1]: {%%}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
