@@ -191,6 +191,8 @@ Explicit raw HTML now needs `rawHtml: true` or `carve render --raw-html`; in 0.1
 
 - `positionOf(source, offset)` turns a byte offset into a line and column.
 - `diffTree` returns a standard JSON Patch (RFC 6902), and `applyPatch` applies one. Given a `treeFingerprint`, `applyPatch` refuses a patch made against another tree. The 0.1 change format and three-way merge are gone.
+- `prepareLint` lets a caller parse once and reuse the result for lint; `includeRegion` selects a named region from a string. See [Validation](./validation) and [Includes](./includes).
+- `headingId`, `NODE_TYPES`, `VERSION` and `SPEC_VERSION` help tools inspect generated heading ids, AST types and the engine's spec revision. See [AST JSON](./ast-json) and [Versioning](./versioning).
 
 ## For tools
 
@@ -207,6 +209,8 @@ The 0.2 specification defines the library calls and the `carve` program that eve
 | `carve migrate-ast` | converts a stored 1.x tree to AST 2.0 |
 
 The JavaScript engine also ships `carve upgrade`, which rewrites a 0.1 document and checks each rewrite against the 0.1 HTML. See the [Command line](./command-line) page for commands and flags.
+
+For JavaScript integrations, the [Cheat Sheet](./cheatsheet) names the Prettier plugin's normalization and table alignment options. ANSI export also accepts `--no-color` or `toAnsi(tree, { useColors: false })`; see [Format bridges](./format-bridges).
 
 ### Lint
 
