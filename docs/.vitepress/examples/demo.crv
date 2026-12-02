@@ -116,9 +116,9 @@ This callout is a container with a title.
 Try the Format button to rewrite this document with the 0.2 writer.
 :::
 
-An inline extension names a role for a handler to render: :youtube[dQw4w9WgXcQ]
-becomes an embed where a handler is registered, and degrades to its content where it is not.
-The leaf form puts the same extension on a line of its own, as a block:
+An inline extension names a role inside a sentence: the culprit is :spoiler[the butler].
+A registered handler hides that text; without one it degrades to its content.
+An embed such as a video is a block, so it takes the leaf form on a line of its own:
 
 ::youtube[dQw4w9WgXcQ]{title="Never gonna give you up"}
 
