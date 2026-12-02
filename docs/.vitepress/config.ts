@@ -187,7 +187,12 @@ export default defineConfig({
               { text: 'Diagrams & Charts', link: '/diagrams' },
               { text: 'SVG Images', link: '/svg-images' },
               { text: 'Styling Recipes', link: '/recipes' },
-              { text: 'Optional Features & Extensions', link: '/extensions' },
+              {
+                text: 'Optional Features & Extensions',
+                link: '/extensions',
+                collapsed: true,
+                items: [{ text: 'Leaf Extension Line', link: '/extensions#leaf-extension-line' }],
+              },
             ],
           },
           {
@@ -322,7 +327,12 @@ export default defineConfig({
             { text: 'Diagrams & Charts', link: '/diagrams' },
             { text: 'SVG Images', link: '/svg-images' },
             { text: 'Styling Recipes', link: '/recipes' },
-            { text: 'Optional Features & Extensions', link: '/extensions' },
+            {
+              text: 'Optional Features & Extensions',
+              link: '/extensions',
+              collapsed: true,
+              items: [{ text: 'Leaf Extension Line', link: '/extensions#leaf-extension-line' }],
+            },
           ],
         },
         {

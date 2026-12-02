@@ -770,7 +770,7 @@ A ruling of 1 December adds a one-line block form for extensions, the counterpar
 
 | You write | 0.1 | 0.2 |
 | --- | --- | --- |
-| `::youtube[Launch video]{v=x}` alone on a line | `:` and an inline extension in a paragraph | a leaf extension: `<div class="ext-youtube" v="x">Launch video</div>` |
+| `::youtube[dQw4w9WgXcQ]{title="Never gonna give you up" width=640}` alone on a line | `:` and an inline extension in a paragraph | a leaf extension: `<div class="ext-youtube" title="Never gonna give you up" width="640">dQw4w9WgXcQ</div>` |
 | `::a[x] y`, or `::a[x]` below paragraph text | `:` and an inline extension | paragraph text (C2-I-129) |
 
 ### Ruling audit of 26 November 2026: lint
