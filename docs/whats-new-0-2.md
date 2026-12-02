@@ -142,6 +142,30 @@ Text.
 
 See [Metadata blocks](./metadata-blocks).
 
+### Block embeds: the leaf extension line
+
+A line that holds only `::name[label]`, with optional attributes glued to the bracket, is a block of its own: the leaf extension line. It is meant for content that has no body, such as a video, a map or a widget. The form is new in 0.2: a 0.1 reader treats the first colon as text and the rest as an inline extension. An attribute line above it works as on any other block. When no extension claims the name, core Carve keeps the label visible in a `<div>` named after it:
+
+<!-- carve-sample {"fmtSkip":"shows the attribute line above the leaf line, which fmt merges into the glued block"} -->
+````carve
+{#intro}
+::youtube[dQw4w9WgXcQ]{title="Never gonna give you up" width=640}
+````
+
+```html
+<div id="intro" class="ext-youtube" title="Never gonna give you up" width="640">dQw4w9WgXcQ</div>
+```
+
+A host that registers an extension for the name decides what the line becomes. With [carve-php-media-embed](https://github.com/markup-carve/carve-php-media-embed) registered, the same source renders as a YouTube player:
+
+```html
+<iframe data-carve-source="::youtube[dQw4w9WgXcQ]{#intro title=&quot;Never gonna give you up&quot; width=&quot;640&quot;}" src="//www.youtube.com/embed/dQw4w9WgXcQ?wmode=transparent" type="text/html" title="Never gonna give you up" width="640" height="295" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; picture-in-picture" frameborder="0" allowfullscreen></iframe>
+```
+
+The extension forwards only the attributes it knows, such as `title`, `width` and `loading`, so the `id` is kept in `data-carve-source` but not set on the iframe.
+
+`:youtube[ID]` inside running text is an inline extension and renders where it stands, inside the paragraph; `::youtube[ID]` stands alone on its line and renders as a block with no paragraph around it. Use the leaf line when the content has no body. When it holds paragraphs, lists or code, open a div with `::: name` instead. In editors, tree-sitter-carve highlights the leaf line. See [Leaf extension line](./extensions#leaf-extension-line).
+
 ### Extension forms
 
 An extension can claim inline `:name[text]`, a one-line block `::name[label]`, a named div, or a code fence. The source remains readable when no extension is registered. For example, the core renderer writes:
@@ -156,8 +180,6 @@ An extension can claim inline `:name[text]`, a one-line block `::name[label]`, a
 <p><span class="ext-badge">New</span></p>
 <div class="ext-youtube" title="Never gonna give you up" width="640">dQw4w9WgXcQ</div>
 ```
-
-The [leaf extension line](./extensions#leaf-extension-line) `::name[label]` is new: a block of one line, such as a video embed. A 0.1 reader treats its first colon as text and the rest as an inline extension.
 
 Extension names are stricter than in 0.1. A name never ends in `-` or `_`, so `:a-[x]` is text. An inline extension does not start directly behind a colon, so `std::vec[0]` stays text; write `\::name[x]` for a literal colon in front of an extension. An empty `{}` behind the bracket adds nothing. A div name may now touch its opening colons (`:::note`); `carve fmt` writes the spaced form (`::: note`). See [Optional features and extensions](./extensions) and the [extension upgrade notes](./upgrade-0-2/extensions).
 

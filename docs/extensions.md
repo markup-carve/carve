@@ -744,6 +744,12 @@ A leaf extension line is a block of one line for content that has no body: a vid
 
 Without an extension that claims the name, the line renders as `<div class="ext-NAME">` around the label, so the label stays visible. An extension such as a media embed claims it and writes the player instead. The name follows the rules of an inline extension name: it starts with a letter or `_`, goes on with letters, digits, `_` and `-`, and does not end with `_` or `-`.
 
+With [carve-php-media-embed](https://github.com/markup-carve/carve-php-media-embed) registered, the line above renders as a YouTube player:
+
+```html
+<iframe data-carve-source="::youtube[dQw4w9WgXcQ]{title=&quot;Never gonna give you up&quot; width=&quot;640&quot;}" src="//www.youtube.com/embed/dQw4w9WgXcQ?wmode=transparent" type="text/html" title="Never gonna give you up" width="640" height="295" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; picture-in-picture" frameborder="0" allowfullscreen></iframe>
+```
+
 Pick the form by what the content is:
 
 - `:name[text]` sits inside running text and renders inline, as a span.
