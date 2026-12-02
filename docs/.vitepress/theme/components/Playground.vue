@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick, defineAsyncComponent } from 'vue'
 import { withBase } from 'vitepress'
-import { carveToCarve, carveToHtml, markdownToCarve } from '@markup-carve/carve'
+import { carveToCarve, carveToHtml, carveToAstJson, carveToMarkdownWithReport, carveToPlainTextWithReport, carveToAnsiWithReport, headingLevelShift, lintCarve, migrateBbcode, migrateDjot, migrateHtml, migrateMarkdown, Profile, type LintWarning } from '@markup-carve/carve'
 import { diffCodeTransformer } from '@markup-carve/carve-grammars/shiki/diff'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { carveExtensions } from '../../carve-extensions.js'
@@ -14,6 +14,12 @@ import { encodeShare, decodeShare } from '../../share-link.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { formatCarve, wasmWriter } from '../../playground-format.js'
 import { isDiffPre } from '../../diff-fences.js'
+// @ts-expect-error - local ESM helper without TS resolution context
+import { ansiToHtml } from '../../ansi-html.js'
+// @ts-expect-error - local ESM helper without TS resolution context
+import { diffLines, foldDiff } from '../../line-diff.js'
+// @ts-expect-error - local ESM helper without TS resolution context
+import { SNIPPETS } from '../../examples/snippets.js'
 
 // Render the JS engine with every documented extension enabled, so the demo
 // showcases the full feature set (real Mermaid extension, wikilinks, tabs,
@@ -36,23 +42,44 @@ const fullscreen = ref(false)
 const wrapLines = ref(false)
 const WRAP_KEY = 'carve-playground-wrap'
 
-// --- Share links ---
-//
-// The document lives in the URL fragment, so a playground state is
-// bookmarkable and sendable with no server involved. The fragment is written
-// with history.replaceState (never pushState): editing is not navigation, and
-// a per-keystroke history entry would make Back unusable.
-//
-// SECURITY. A shared document is written by whoever sent the link, so it
-// renders with raw HTML DISABLED - otherwise a link would be a way to run
-// script on this origin. That stays off for the rest of the session: once the
-// textarea has held someone else's document, "did the visitor rewrite all of
-// it?" is not a question this component can answer. Reloading the playground
-// without a fragment gives a normal, raw-HTML-enabled session back.
+type HeadingIds = 'keep-case' | 'lower' | 'ascii' | 'ascii-lower' | 'ascii-strict' | 'ascii-strict-lower'
+type ProfileChoice = 'full' | 'article' | 'comment' | 'minimal'
+type Output = 'html' | 'tree' | 'lint' | 'fmt' | 'markdown' | 'plain' | 'ansi'
+const headingValues: HeadingIds[] = ['keep-case', 'lower', 'ascii', 'ascii-lower', 'ascii-strict', 'ascii-strict-lower']
+const profileValues: ProfileChoice[] = ['full', 'article', 'comment', 'minimal']
+const headingShiftValues = [0, 1, 2, 3, 4, 5]
+const outputTabs: { id: Output; label: string }[] = [
+  { id: 'html', label: 'HTML source' }, { id: 'tree', label: 'Tree JSON' },
+  { id: 'lint', label: 'Lint' }, { id: 'fmt', label: 'Formatted source' },
+  { id: 'markdown', label: 'Markdown' }, { id: 'plain', label: 'Plain text' },
+  { id: 'ansi', label: 'ANSI' },
+]
+const headingIds = ref<HeadingIds>('keep-case')
+const profile = ref<ProfileChoice>('full')
+const selectedProfile = computed(() => Profile[profile.value]())
+const headingShift = ref(0)
+const sections = ref(true)
+const smartTypography = ref(true)
+// On for the visitor's own documents, as 0.1 always rendered them; received links turn it off.
+const rawHtmlEnabled = ref(true)
+const optionsOpen = ref(false)
+const output = ref<Output>('html')
+const renderOptions = computed(() => ({
+  profile: selectedProfile.value,
+  lowercaseHeadingIds: headingIds.value.includes('lower'),
+  asciiHeadingIds: (headingIds.value.includes('strict') ? 'strict' : headingIds.value.includes('ascii') ? 'fold' : 'off') as 'strict' | 'fold' | 'off',
+  sections: sections.value,
+  smartTypography: smartTypography.value,
+  allowRawHtml: rawHtmlEnabled.value && !fromSharedLink.value,
+}))
+const htmlExtensions = computed(() => headingShift.value ? [...JS_EXTENSIONS, headingLevelShift({ shift: headingShift.value })] : JS_EXTENSIONS)
+function safeValue<T extends string>(value: unknown, allowed: T[], fallback: T): T {
+  return allowed.includes(value as T) ? value as T : fallback
+}
+
+
+// Received documents keep raw HTML off, including after draft restoration.
 const fromSharedLink = ref(false)
-// The engine the sender was on. A link made in Rust mode still opens on JS
-// (see applyShareLink), so the preview has to say that rather than let the
-// recipient assume they are looking at what the sender saw.
 const sharedEngine = ref<Engine | null>(null)
 // Feedback for the share button. It reports through the icon (plus an
 // aria-live line for screen readers) rather than a text label beside it: a
@@ -61,20 +88,23 @@ const shareState = ref<'idle' | 'copied' | 'error'>('idle')
 const shareMessage = ref('')
 let shareStatusTimer: ReturnType<typeof setTimeout> | undefined
 
-async function applyShareLink(): Promise<void> {
-  if (typeof window === 'undefined') return
+async function applyShareLink(): Promise<boolean> {
+  if (typeof window === 'undefined') return false
   const state = await decodeShare(window.location.hash)
-  if (!state) return
+  if (!state) return false
   fromSharedLink.value = true
   source.value = state.source
-  // The sender's engine is honored where it can be. The WASM build gained a
-  // `rawHtml` option (markup-carve/carve-wasm#70), so a shared document no
-  // longer has to leave the Rust engine to have its passthrough escaped. A
-  // vendored build predating that option still cannot, and `rustMayRender`
-  // decides which case this is by measuring the build rather than trusting a
-  // version number.
   sharedEngine.value = state.engine === 'rust' ? 'rust' : 'js'
   engine.value = sharedEngine.value
+  const saved = state.options ?? {}
+  profile.value = safeValue(saved.profile, profileValues, 'full')
+  headingIds.value = safeValue(saved.headingIds, headingValues, 'keep-case')
+  headingShift.value = typeof saved.headingShift === 'number' && headingShiftValues.includes(saved.headingShift) ? saved.headingShift : 0
+  sections.value = saved.sections === undefined ? true : saved.sections === true
+  smartTypography.value = saved.smartTypography === undefined ? true : saved.smartTypography === true
+  rawHtmlEnabled.value = false
+  output.value = safeValue(state.output, outputTabs.map(tab => tab.id), 'html')
+  return true
 }
 
 // The note reports a fallback only when one happened. Once the vendored build
@@ -118,7 +148,7 @@ const shareTitle = computed<string>(() =>
 )
 
 async function copyShareLink(): Promise<void> {
-  const encoded = await encodeShare({ source: source.value, engine: engine.value })
+  const encoded = await encodeShare({ source: source.value, engine: engine.value, output: output.value, options: { profile: profile.value, headingIds: headingIds.value, headingShift: headingShift.value, sections: sections.value, smartTypography: smartTypography.value, rawHtml: renderOptions.value.allowRawHtml } })
   if (encoded === null) {
     flashShareStatus('error', 'Too long to share as a link')
     return
@@ -135,37 +165,111 @@ async function copyShareLink(): Promise<void> {
   }
 }
 
-// Import from Markdown: open a paste dialog, then markdownToCarve() rewrites
-// the pasted Markdown into Carve and replaces the source (so it flows through
-// the normal render pipeline). A modal keeps multi-line paste usable and never
-// disrupts the toolbar/grid.
-const showImport = ref(false)
+const DRAFT_KEY = 'carve-playground-draft'
+let draftReady = false
+let draftTimer: ReturnType<typeof setTimeout> | undefined
+function readDraft(): { source: string; shared: boolean } | null {
+  try {
+    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? 'null')
+    if (!draft || typeof draft !== 'object' || typeof draft.source !== 'string') return null
+    return { source: draft.source, shared: draft.shared !== false }
+  } catch {
+    return null
+  }
+}
+function writeDraft(): void {
+  clearTimeout(draftTimer)
+  draftTimer = undefined
+  if (!draftReady) return
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ v: 1, source: source.value, shared: fromSharedLink.value })) }
+  catch { /* Storage blocked or full: the draft is not kept. */ }
+}
+function saveDraft(): void {
+  if (!draftReady) return
+  clearTimeout(draftTimer)
+  draftTimer = setTimeout(writeDraft, 400)
+}
+// Leaving the page or the playground inside the save delay still keeps the last edit.
+function flushDraft(): void {
+  if (draftTimer !== undefined) writeDraft()
+}
+watch([source, fromSharedLink], saveDraft)
+// A share link in the URL wins over the saved draft.
+async function restoreState(): Promise<void> {
+  if (await applyShareLink()) return
+  const draft = readDraft()
+  if (!draft) return
+  fromSharedLink.value = draft.shared
+  if (draft.shared) rawHtmlEnabled.value = false
+  if (draft.source === source.value) return
+  formattedText = draft.source
+  source.value = draft.source
+  formatNote.value = 'draft restored'
+}
+function resetToDemo(): void {
+  clearTimeout(draftTimer)
+  draftReady = false
+  try { localStorage.removeItem(DRAFT_KEY) } catch { /* nothing stored */ }
+  // A reload, not an edit: undo could otherwise bring a shared document back into an untainted session.
+  window.location.replace(`${window.location.pathname}${window.location.search}`)
+}
+type ImportFormat = 'markdown' | 'djot' | 'bbcode' | 'html'
+const importFormats: { id: ImportFormat; label: string }[] = [
+  { id: 'markdown', label: 'Markdown / GFM' },
+  { id: 'djot', label: 'Djot' },
+  { id: 'bbcode', label: 'BBCode' },
+  { id: 'html', label: 'HTML' },
+]
+const IMPORTERS = { markdown: migrateMarkdown, djot: migrateDjot, bbcode: migrateBbcode, html: migrateHtml }
+type ImportDiagnostic = { code: string; severity: string; message: string }
+const importOpen = ref(false)
 const importText = ref('')
-const importEl = ref<HTMLTextAreaElement | null>(null)
-
+const importFormat = ref<ImportFormat>('markdown')
+const importResult = ref<{ source: string; diagnostics: ImportDiagnostic[] } | null>(null)
+const importError = ref('')
+const importConfirm = ref(false)
+const importInput = ref<HTMLTextAreaElement | null>(null)
+const importButton = ref<HTMLButtonElement | null>(null)
 function openImport(): void {
-  importText.value = ''
-  showImport.value = true
-  void nextTick(() => importEl.value?.focus())
+  importOpen.value = true
+  importConfirm.value = false
+  void nextTick(() => importInput.value?.focus())
 }
-function cancelImport(): void {
-  showImport.value = false
+function closeImport(): void {
+  importOpen.value = false
+  importConfirm.value = false
+  void nextTick(() => (importButton.value?.offsetParent ? importButton.value : moreButton.value)?.focus())
 }
-function confirmImport(): void {
-  source.value = markdownToCarve(importText.value)
-  showImport.value = false
-  void nextTick(() => editorRef.value?.focus())
+watch([importText, importFormat], () => { importResult.value = null; importError.value = ''; importConfirm.value = false })
+function convertImport(): void {
+  importError.value = ''
+  importConfirm.value = false
+  try {
+    const result = IMPORTERS[importFormat.value](importText.value)
+    importResult.value = { source: result.value, diagnostics: [...result.report.diagnostics] }
+  } catch (error) {
+    importResult.value = null
+    importError.value = error instanceof Error ? error.message : String(error)
+  }
+}
+function applyImport(): void {
+  if (!importResult.value) return
+  replaceSource(importResult.value.source)
+  const label = importFormats.find(f => f.id === importFormat.value)?.label ?? importFormat.value
+  formatNote.value = `imported from ${label} (Ctrl+Z restores)`
+  closeImport()
 }
 
 function clearSource(): void {
-  const editor = editorRef.value
-  if (editor) {
-    editor.replaceAll('')
-    editor.focus()
-  } else {
-    source.value = ''
-    void nextTick(() => editorRef.value?.focus())
-  }
+  editorRef.value?.replaceAll('')
+  source.value = ''
+  formattedText = ''
+  if (typeof window !== 'undefined' && window.location.hash) window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+  shareState.value = 'idle'
+  shareMessage.value = ''
+  formatNote.value = 'cleared (Ctrl+Z restores)'
+  editorRef.value?.focus()
+  if (!editorRef.value) void nextTick(() => editorRef.value?.focus())
 }
 
 // --- Format: rewrite the source through the selected engine's canonical writer. ---
@@ -175,27 +279,19 @@ const formatNote = ref('')
 let formattedText: string | null = null
 const FORMAT_FALLBACK_NOTE = 'formatted with the JS engine: the bundled Rust build has no writer'
 
+function formatResultFor(text: string, writer = wasmFormat) {
+  return formatCarve(text, { engine: engine.value, alignTables: alignTables.value, jsFormat: carveToCarve, wasmFormat: writer })
+}
 async function formatSource(): Promise<void> {
   if (engine.value === 'rust') await ensureWasm()
   const before = source.value
   try {
-    const result = formatCarve(before, {
-      engine: engine.value,
-      alignTables: alignTables.value,
-      jsFormat: carveToCarve,
-      wasmFormat,
-    })
+    const result = formatResultFor(before)
     formattedText = result.text
     editorRef.value?.replaceAll(result.text)
-    // The view may still be mounting; it then starts from `source`.
     source.value = result.text
-    formatNote.value = result.fellBack
-      ? FORMAT_FALLBACK_NOTE
-      : result.text === before
-        ? 'already formatted'
-        : 'formatted'
+    formatNote.value = result.fellBack ? FORMAT_FALLBACK_NOTE : result.text === before ? 'already formatted' : 'formatted'
   } catch (err) {
-    formattedText = before
     formatNote.value = `format failed: ${err instanceof Error ? err.message : String(err)}`
   }
 }
@@ -257,11 +353,9 @@ async function ensureWasm(): Promise<void> {
   }
 }
 
-// Whether the Rust engine may render THIS document. A shared document is written
-// by whoever sent the link, so it may only render where raw HTML can be turned
-// off - a property of the vendored build, not of the engine.
+// Rust may render with raw HTML off only if this WASM build honors that option.
 const rustMayRender = computed<boolean>(
-  () => !fromSharedLink.value || wasmCanDisableRawHtml.value,
+  () => (rawHtmlEnabled.value && !fromSharedLink.value) || wasmCanDisableRawHtml.value,
 )
 
 watch(engine, (e) => {
@@ -280,6 +374,7 @@ const editorRef = ref<{
   scroller: () => HTMLElement | null
   topLine: () => number
   lineOffset: (line: number) => number
+  select: (from: number, to: number) => void
 } | null>(null)
 // The editor's scroll container stands in for the old textarea in scroll sync.
 const sourceEl = computed<HTMLElement | null>(() => editorRef.value?.scroller() ?? null)
@@ -446,20 +541,24 @@ const rendered = computed<{ html: string; ms: number | null }>(() => {
     }
   }
   try {
-    const useWasm = engine.value === 'rust' && wasmRender && rustMayRender.value
+    const useWasm = engine.value === 'rust' && wasmRender && rustMayRender.value && headingShift.value === 0
     const t0 = performance.now()
     let out = (
       useWasm
         ? wasmRender!(previewSource.value ?? source.value, {
             full: true,
-            // A document that arrived in a URL is not this visitor's document.
-            rawHtml: !fromSharedLink.value,
+            rawHtml: renderOptions.value.allowRawHtml,
+            sections: sections.value,
+            smartTypography: smartTypography.value,
+            lowercaseHeadingIds: renderOptions.value.lowercaseHeadingIds,
+            asciiHeadingIds: renderOptions.value.asciiHeadingIds,
+            profile: profile.value,
           })
         : carveToHtml(previewSource.value ?? source.value, {
-            extensions: JS_EXTENSIONS,
+            extensions: htmlExtensions.value,
+            ...renderOptions.value,
             // Block anchors for scroll sync and cursor follow; the HTML pane strips them.
             sourceLine: true,
-            allowRawHtml: !fromSharedLink.value,
           })
     ) as string
     const ms = performance.now() - t0
@@ -478,9 +577,10 @@ const html = computed<string>(() => rendered.value.html)
 // document spells the attribute itself, which then needs a render without them.
 const rawHtml = computed<string>(() => {
   const text = previewSource.value ?? source.value
-  if (engine.value === 'rust' || !text.includes('data-source-line')) return html.value.replace(/ data-source-line="\d+"/g, '')
+  if (engine.value === 'rust' && rustMayRender.value && headingShift.value === 0) return html.value.replace(/ data-source-line="\d+"/g, '')
+  if (!text.includes('data-source-line')) return html.value.replace(/ data-source-line="\d+"/g, '')
   try {
-    return carveToHtml(text, { extensions: JS_EXTENSIONS, allowRawHtml: !fromSharedLink.value })
+    return carveToHtml(text, { extensions: htmlExtensions.value, ...renderOptions.value })
   } catch {
     return html.value
   }
@@ -491,15 +591,105 @@ const rawHtml = computed<string>(() => {
 // the server-rendered build and the client, so showing it during SSR causes a
 // Vue hydration mismatch. Pre-mount renders just the engine label (stable on
 // both sides); the timing appears once the client takes over.
+const tree = computed(() => {
+  try { return JSON.stringify(carveToAstJson(source.value, { extensions: htmlExtensions.value, profile: selectedProfile.value, lowercaseHeadingIds: renderOptions.value.lowercaseHeadingIds, asciiHeadingIds: renderOptions.value.asciiHeadingIds }), null, 2) }
+  catch (error) { return error instanceof Error ? error.message : String(error) }
+})
+const lintResult = computed<{ findings: LintWarning[]; error: string | null }>(() => {
+  try { return { findings: lintCarve(source.value, { lowercaseHeadingIds: renderOptions.value.lowercaseHeadingIds, asciiHeadingIds: renderOptions.value.asciiHeadingIds }), error: null } }
+  catch (error) { return { findings: [], error: error instanceof Error ? error.message : String(error) } }
+})
+const findingsJson = computed(() => lintResult.value.error ?? JSON.stringify(lintResult.value.findings, null, 2))
+function selectFinding(finding: LintWarning): void { editorRef.value?.select(finding.start, finding.end) }
+function replaceSource(next: string): void {
+  formattedText = next
+  editorRef.value?.replaceAll(next)
+  source.value = next
+}
+const formatResult = computed(() => {
+  try { return { ...formatResultFor(source.value, wasmReady.value ? wasmFormat : null), error: false } }
+  catch (error) { return { text: error instanceof Error ? error.message : String(error), fellBack: false, error: true } }
+})
+const formatted = computed(() => formatResult.value.text)
+type DiffEntry = { kind: 'same' | 'add' | 'del'; text: string } | { kind: 'skip'; count: number }
+const formatDiff = computed<{ entries: DiffEntry[]; added: number; removed: number } | null>(() => {
+  if (output.value !== 'fmt' || formatResult.value.error) return null
+  const entries = diffLines(source.value, formatted.value) as DiffEntry[]
+  return { entries: foldDiff(entries, 3), added: entries.filter(e => e.kind === 'add').length, removed: entries.filter(e => e.kind === 'del').length }
+})
+const exported = computed<{ text: string; losses: number } | null>(() => {
+  try {
+    const text = source.value
+    const result = output.value === 'markdown'
+      ? carveToMarkdownWithReport(text, { profile: selectedProfile.value, smartTypography: smartTypography.value, lowercaseHeadingIds: renderOptions.value.lowercaseHeadingIds, asciiHeadingIds: renderOptions.value.asciiHeadingIds })
+      : output.value === 'plain' ? carveToPlainTextWithReport(text, { profile: selectedProfile.value })
+      : output.value === 'ansi' ? carveToAnsiWithReport(text, { profile: selectedProfile.value }) : null
+    return result ? { text: result.value, losses: result.totalLosses } : null
+  } catch (error) { return { text: error instanceof Error ? error.message : String(error), losses: 0 } }
+})
+const OUTPUT_FILES: Record<Output, { name: string; type: string }> = {
+  html: { name: 'document.html', type: 'text/html' },
+  tree: { name: 'document.json', type: 'application/json' },
+  lint: { name: 'lint.json', type: 'application/json' },
+  fmt: { name: 'formatted.crv', type: 'text/plain' },
+  markdown: { name: 'document.md', type: 'text/markdown' },
+  plain: { name: 'document.txt', type: 'text/plain' },
+  ansi: { name: 'document.ansi.txt', type: 'text/plain' },
+}
+const copied = ref<'source' | 'output' | null>(null)
+let copiedTimer: ReturnType<typeof setTimeout> | undefined
+function settledOutput(tab: Output): string | null { return output.value === tab ? activeOutput.value : null }
+async function copyText(which: 'source' | 'output'): Promise<void> {
+  try {
+    const text = which === 'source' ? source.value : settledOutput(output.value)
+    if (text === null) return
+    await navigator.clipboard.writeText(text)
+    copied.value = which
+    clearTimeout(copiedTimer)
+    copiedTimer = setTimeout(() => { copied.value = null }, 1500)
+  } catch {
+    copied.value = null
+  }
+}
+async function download(which: 'source' | 'output'): Promise<void> {
+  const tab = output.value
+  const file = which === 'source' ? { name: 'document.crv', type: 'text/plain' } : OUTPUT_FILES[tab]
+  const text = which === 'source' ? source.value : settledOutput(tab)
+  if (text === null) return
+  const blob = new Blob([text], { type: `${file.type};charset=utf-8` })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = file.name
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 0)
+}
+const ansiHtml = computed(() => output.value === 'ansi' && exported.value ? ansiToHtml(exported.value.text) : '')
+const activeOutput = computed(() => output.value === 'html' ? rawHtml.value : output.value === 'tree' ? tree.value : output.value === 'lint' ? findingsJson.value : output.value === 'fmt' ? formatted.value : exported.value?.text ?? '')
+const outputEngine = computed(() => output.value === 'html' ? renderStatus.value : output.value === 'fmt' ? (formatResult.value.fellBack ? 'JS (Rust writer unavailable)' : engine.value === 'rust' ? 'Rust (WASM)' : 'JS') : 'JS (0.1 API)')
+const exampleChoice = ref('')
+function loadExample(id: string): void {
+  exampleChoice.value = ''
+  const snippet = SNIPPETS.find(s => s.id === id)
+  if (!snippet) return
+  replaceSource(snippet.source)
+  formatNote.value = `example: ${snippet.label} (Ctrl+Z restores)`
+}
+const moreOpen = ref(false)
+const moreEl = ref<HTMLElement | null>(null)
+const moreButton = ref<HTMLButtonElement | null>(null)
+function closeMore(refocus = false): void { moreOpen.value = false; if (refocus) moreButton.value?.focus() }
+function onDocumentPointer(event: PointerEvent): void {
+  if (moreOpen.value && moreEl.value && !moreEl.value.contains(event.target as Node)) moreOpen.value = false
+}
 const mounted = ref(false)
 const renderStatus = computed<string>(() => {
   if (engine.value === 'rust') {
     if (wasmError.value) return 'Rust (WASM): load failed'
     if (!wasmReady.value) return 'Rust (WASM): loading…'
   }
-  // The engine that RENDERED, which is not always the one selected: a shared
-  // document falls back when the vendored build cannot turn raw HTML off.
-  const label = engine.value === 'rust' && rustMayRender.value ? 'Rust (WASM)' : 'JS'
+  // The renderer can fall back to JS for raw HTML safety or heading shift.
+  const label = engine.value === 'rust' && rustMayRender.value && headingShift.value === 0 ? 'Rust (WASM)' : 'JS'
   const ms = mounted.value ? rendered.value.ms : null
   return ms === null ? label : `${label}: ${ms < 1 ? ms.toFixed(3) : ms.toFixed(2)} ms`
 })
@@ -782,7 +972,9 @@ onMounted(() => {
   mounted.value = true
   // Before the first post-process, so a shared document is what gets
   // highlighted, mermaid-rendered and math-rendered.
-  void applyShareLink().then(() => nextTick(postProcessOutput))
+  void restoreState().then(() => { draftReady = true; return nextTick(postProcessOutput) })
+  window.addEventListener('beforeunload', flushDraft)
+  document.addEventListener('pointerdown', onDocumentPointer)
   window.addEventListener('keydown', onKeydown)
   try {
     wrapLines.value = localStorage.getItem(WRAP_KEY) === '1'
@@ -792,6 +984,9 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   clearTimeout(shareStatusTimer)
+  flushDraft()
+  window.removeEventListener('beforeunload', flushDraft)
+  document.removeEventListener('pointerdown', onDocumentPointer)
   window.removeEventListener('keydown', onKeydown)
   clearTimeout(debounce)
 })
@@ -812,7 +1007,8 @@ function toggleFullscreen(): void {
 function onKeydown(e: KeyboardEvent): void {
   // The editor handled it already (closing a completion list or a lint tooltip).
   if (e.key !== 'Escape' || e.defaultPrevented) return
-  if (showImport.value) { showImport.value = false; return }
+  if (importOpen.value) { closeImport(); return }
+  if (moreOpen.value) { closeMore(true); return }
   if (fullscreen.value) fullscreen.value = false
 }
 // Avoid an "unused" warning while keeping the flag meaningful to tooling.
@@ -859,30 +1055,6 @@ void mermaidInit
         </a>
       </div>
       <div class="pg-toolbar-right">
-        <button
-          class="pg-btn pg-icon-btn"
-          type="button"
-          title="Clear"
-          aria-label="Clear"
-          @click="clearSource"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="15"
-            height="15"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M3 6h18" />
-            <path d="M8 6V4h8v2" />
-            <path d="M6 6l1 14h10l1-14" />
-            <path d="M10 10v6m4-6v6" />
-          </svg>
-        </button>
         <button
           class="pg-btn pg-icon-btn"
           type="button"
@@ -969,9 +1141,45 @@ void mermaidInit
             </svg>
           </button>
         </div>
-        <button class="pg-btn pg-import" type="button" @click="openImport">
-          Import Markdown
-        </button>
+        <div class="pg-secondary">
+          <select
+            class="pg-btn pg-select"
+            :value="exampleChoice"
+            aria-label="Load an example"
+            title="Replace the source with a short example (Ctrl+Z restores)"
+            @change="loadExample(($event.target as HTMLSelectElement).value)"
+          >
+            <option value="" disabled>Examples</option>
+            <option v-for="snippet in SNIPPETS" :key="snippet.id" :value="snippet.id">{{ snippet.label }}</option>
+          </select>
+          <button
+            ref="importButton"
+            class="pg-btn"
+            type="button"
+            title="Import Markdown, GFM, Djot, BBCode or HTML as Carve"
+            aria-label="Import a document from another format"
+            aria-haspopup="dialog"
+            @click="openImport"
+          >
+            Import
+          </button>
+          <button class="pg-btn" type="button" title="Empty the editor (Ctrl+Z restores)" aria-label="Clear the source" @click="clearSource">Clear</button>
+          <button class="pg-btn" type="button" title="Discard the saved draft and reload the demo document" aria-label="Reset to the demo document" @click="resetToDemo">Reset to demo</button>
+        </div>
+        <div ref="moreEl" class="pg-more" @keydown.esc.stop="closeMore(true)">
+          <button ref="moreButton" class="pg-btn" type="button" :aria-expanded="moreOpen" aria-controls="pg-more-menu" aria-label="More actions" @click="moreOpen = !moreOpen">More</button>
+          <div v-if="moreOpen" id="pg-more-menu" class="pg-more-menu" role="group" aria-label="More actions">
+            <select class="pg-btn pg-select" :value="exampleChoice" aria-label="Load an example" @change="closeMore(); loadExample(($event.target as HTMLSelectElement).value)">
+              <option value="" disabled>Examples</option>
+              <option v-for="snippet in SNIPPETS" :key="snippet.id" :value="snippet.id">{{ snippet.label }}</option>
+            </select>
+            <button class="pg-btn" type="button" aria-label="Import a document from another format" aria-haspopup="dialog" @click="closeMore(); openImport()">Import</button>
+            <button class="pg-btn" type="button" @click="closeMore(); clearSource()">Clear</button>
+            <button class="pg-btn" type="button" @click="resetToDemo">Reset to demo</button>
+            <button class="pg-btn pg-more-narrow" type="button" :aria-expanded="optionsOpen" aria-controls="pg-options" @click="closeMore(); optionsOpen = !optionsOpen">Options</button>
+          </div>
+        </div>
+        <button class="pg-btn pg-options-btn" type="button" :aria-expanded="optionsOpen" aria-controls="pg-options" @click="optionsOpen = !optionsOpen">Options</button>
         <button
           class="pg-btn pg-icon-btn"
           type="button"
@@ -1024,11 +1232,40 @@ void mermaidInit
         </button>
       </div>
     </div>
+    <fieldset v-if="optionsOpen" id="pg-options" class="pg-options">
+      <legend>Render options</legend>
+      <label>Profile <select v-model="profile"><option v-for="value in profileValues" :key="value" :value="value">{{ value }}</option></select></label>
+      <label>Heading IDs <select v-model="headingIds"><option v-for="value in headingValues" :key="value" :value="value">{{ value }}</option></select></label>
+      <label title="Moves each heading down">Heading shift <select v-model.number="headingShift"><option v-for="value in headingShiftValues" :key="value" :value="value">{{ value }}</option></select></label>
+      <label><input v-model="sections" type="checkbox"> Sections</label>
+      <label><input v-model="smartTypography" type="checkbox"> Smart typography</label>
+      <label title="Received links always keep raw HTML off"><input v-model="rawHtmlEnabled" type="checkbox" :disabled="fromSharedLink"> Raw HTML</label>
+    </fieldset>
     <div class="pg-grid">
       <div class="pane">
         <div class="pane-label-row">
           <label>Carve source</label>
           <span v-if="formatNote" class="pg-shared-note" role="status">{{ formatNote }}</span>
+          <span class="pg-pane-actions">
+          <button
+            class="pg-pane-btn"
+            type="button"
+            :aria-label="copied === 'source' ? 'Copied' : 'Copy the source'"
+            :title="copied === 'source' ? 'Copied' : 'Copy the source'"
+            @click="copyText('source')"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline v-if="copied === 'source'" points="20 6 9 17 4 12" />
+              <template v-else><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></template>
+            </svg>
+          </button>
+          <button class="pg-pane-btn" type="button" :aria-label="'Download the source as document.crv'" :title="'Download the source as document.crv'" @click="download('source')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v11" /><polyline points="7 10 12 15 17 10" /><path d="M5 20h14" />
+            </svg>
+          </button>
+          </span>
+
         </div>
         <div
           class="carve-editor-wrap"
@@ -1075,28 +1312,119 @@ void mermaidInit
       </div>
       <div class="pane pane-full">
         <div class="pane-label-row">
-          <label>HTML source</label>
-          <span class="pg-status" aria-live="polite">{{ renderStatus }}</span>
+          <div class="pg-output-tabs" role="group" aria-label="Output type">
+            <button v-for="tab in outputTabs" :key="tab.id" class="pg-output-tab" type="button" :aria-pressed="output === tab.id" @click="output = tab.id">{{ tab.label }}</button>
+          </div>
+          <span v-if="output === 'ansi'" class="pg-shared-note">escape codes shown as styles</span>
+          <span v-if="exported?.losses" class="pg-shared-note" :title="`The ${output} export cannot spell ${exported.losses} construct(s)`">{{ exported.losses }} {{ exported.losses === 1 ? 'loss' : 'losses' }}</span>
+          <span class="pg-status" aria-live="polite">{{ outputEngine }}</span>
+          <span class="pg-pane-actions">
+          <button
+            class="pg-pane-btn"
+            type="button"
+            :aria-label="copied === 'output' ? 'Copied' : 'Copy this output'"
+            :title="copied === 'output' ? 'Copied' : 'Copy this output'"
+            @click="copyText('output')"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline v-if="copied === 'output'" points="20 6 9 17 4 12" />
+              <template v-else><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></template>
+            </svg>
+          </button>
+          <button class="pg-pane-btn" type="button" :aria-label="`Download as ${OUTPUT_FILES[output].name}`" :title="`Download as ${OUTPUT_FILES[output].name}`" @click="download('output')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v11" /><polyline points="7 10 12 15 17 10" /><path d="M5 20h14" />
+            </svg>
+          </button>
+          </span>
         </div>
-        <pre class="raw">{{ rawHtml }}</pre>
+        <div v-if="output === 'lint'" class="raw pg-lint">
+          <p v-if="lintResult.error" class="pg-lint-empty">{{ lintResult.error }}</p>
+          <p v-else-if="!lintResult.findings.length" class="pg-lint-empty">No lint findings.</p>
+          <template v-else>
+            <div class="pg-lint-head">
+              <span>{{ lintResult.findings.length }} {{ lintResult.findings.length === 1 ? 'finding' : 'findings' }}</span>
+            </div>
+            <ul class="pg-lint-list">
+              <li v-for="(finding, index) in lintResult.findings" :key="index" :class="`pg-sev-${(finding.severity ?? 'warning').toLowerCase()}`">
+                <button
+                  class="pg-lint-item"
+                  type="button"
+                  :title="`Select line ${finding.line}, column ${finding.column} in the editor`"
+                  @click="selectFinding(finding)"
+                >
+                  <span class="pg-lint-sev">{{ finding.severity ?? 'warning' }}</span>
+                  <code class="pg-lint-code">{{ finding.rule }}</code>
+                  <span class="pg-lint-msg">{{ finding.message }}</span>
+                  <span class="pg-lint-pos">{{ finding.line }}:{{ finding.column }}</span>
+                </button>
+              </li>
+            </ul>
+          </template>
+        </div>
+        <div v-else-if="output === 'fmt' && formatDiff" class="raw pg-diff">
+          <div class="pg-lint-head">
+            <span v-if="formatDiff.added || formatDiff.removed">
+              <span class="pg-diff-count-add">+{{ formatDiff.added }}</span> <span class="pg-diff-count-del">-{{ formatDiff.removed }}</span> lines against the current source
+            </span>
+            <span v-else-if="source === formatted">Already formatted.</span>
+            <span v-else>Only the final newline differs.</span>
+            <button
+              v-if="source !== formatted"
+              class="pg-btn pg-btn-small"
+              type="button"
+              title="Replace the source with the formatted source (Ctrl+Z undoes it)"
+              aria-label="Apply the formatted source"
+              @click="formatSource"
+            >
+              Apply
+            </button>
+          </div>
+          <div v-if="formatDiff.added || formatDiff.removed" class="pg-diff-lines" role="table" aria-label="Changes the formatter makes">
+            <template v-for="(entry, index) in formatDiff.entries" :key="index">
+              <div v-if="entry.kind === 'skip'" class="pg-diff-skip" role="row"><span role="cell">... {{ entry.count }} unchanged {{ entry.count === 1 ? 'line' : 'lines' }}</span></div>
+              <div v-else :class="`pg-diff-${entry.kind}`" role="row">
+                <span class="pg-diff-sign" role="cell" :aria-label="entry.kind === 'add' ? 'added' : entry.kind === 'del' ? 'removed' : 'unchanged'">{{ entry.kind === 'add' ? '+' : entry.kind === 'del' ? '-' : ' ' }}</span>
+                <span role="cell">{{ entry.text || ' ' }}</span>
+              </div>
+            </template>
+          </div>
+        </div>
+        <pre v-else-if="output === 'ansi'" class="raw pg-ansi" aria-label="ANSI output, escape codes shown as styles" v-html="ansiHtml" />
+        <pre v-else class="raw" aria-live="polite">{{ activeOutput }}</pre>
       </div>
     </div>
 
-    <div v-if="showImport" class="pg-modal-backdrop" @click.self="cancelImport">
-      <div class="pg-modal" role="dialog" aria-modal="true" aria-label="Import Markdown">
-        <label for="pg-import-text">Paste Markdown to convert to Carve</label>
-        <textarea
-          id="pg-import-text"
-          ref="importEl"
-          v-model="importText"
-          spellcheck="false"
-          placeholder="# Hello&#10;&#10;Paste your **Markdown** here…"
-        />
+    <div v-if="importOpen" class="pg-modal-backdrop" @click.self="closeImport">
+      <div class="pg-modal" role="dialog" aria-modal="true" aria-labelledby="pg-import-title">
+        <h2 id="pg-import-title" class="pg-modal-title">Import a document</h2>
+        <label class="pg-modal-row">Format
+          <select v-model="importFormat" aria-label="Input format">
+            <option v-for="f in importFormats" :key="f.id" :value="f.id">{{ f.label }}</option>
+          </select>
+        </label>
+        <label for="pg-import-text">Input</label>
+        <textarea id="pg-import-text" ref="importInput" v-model="importText" spellcheck="false" placeholder="Paste the document here" />
+        <p v-if="importError" class="pg-import-error" role="alert">{{ importError }}</p>
+        <template v-if="importResult">
+          <label for="pg-import-out">Carve result</label>
+          <pre id="pg-import-out" class="pg-import-out" tabindex="0">{{ importResult.source || '(empty)' }}</pre>
+          <ul v-if="importResult.diagnostics.length" class="pg-import-diags" aria-label="Import diagnostics">
+            <li v-for="(d, i) in importResult.diagnostics" :key="i"><span class="pg-lint-sev">{{ d.severity }}</span> <code>{{ d.code }}</code> {{ d.message }}</li>
+          </ul>
+          <p v-else class="pg-import-clean">No import diagnostics.</p>
+        </template>
         <div class="pg-modal-actions">
-          <button class="pg-btn" type="button" @click="cancelImport">Cancel</button>
-          <button class="pg-btn pg-btn-primary" type="button" @click="confirmImport">
-            Convert &amp; replace
-          </button>
+          <template v-if="importConfirm">
+            <span class="pg-confirm-text" role="alert">Replace the current document? Ctrl+Z restores it.</span>
+            <button class="pg-btn" type="button" @click="importConfirm = false">Back</button>
+            <button class="pg-btn pg-btn-primary" type="button" @click="applyImport">Yes, replace</button>
+          </template>
+          <template v-else>
+            <button class="pg-btn" type="button" @click="closeImport">Cancel</button>
+            <button class="pg-btn" type="button" :disabled="!importText" @click="convertImport">Convert</button>
+            <button class="pg-btn pg-btn-primary" type="button" :disabled="!importResult" @click="importConfirm = true">Replace document</button>
+          </template>
         </div>
       </div>
     </div>
@@ -1263,7 +1591,7 @@ void mermaidInit
     border-color: var(--vp-c-brand-1);
     color: var(--vp-c-brand-1);
   }
-  .pg-btn-primary:hover {
+  .pg-btn.pg-btn-primary:not(:disabled):not(.is-error):hover {
     background: var(--vp-c-brand-2);
     border-color: var(--vp-c-brand-2);
     color: var(--vp-c-white, #fff);
@@ -1452,5 +1780,103 @@ textarea:focus {
   .pane-full {
     grid-column: 1;
   }
+  /* One column holds three panes: the desktop two-row split left the editor at 0px. */
+  .carve-playground.fullscreen {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .carve-playground.fullscreen .pg-grid {
+    flex: none;
+    grid-template-rows: minmax(240px, 55dvh) minmax(200px, 45dvh) minmax(260px, 60dvh);
+  }
+}
+
+.pg-options { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; border: 1px solid var(--vp-c-divider); border-radius: 8px; margin: 0 0 .6rem; padding: .4rem .7rem .6rem; }
+.pg-options legend { color: var(--vp-c-text-2); font-size: .75rem; font-weight: 600; }
+.pg-options label { display: inline-flex; align-items: center; gap: .25rem; font-size: .8rem; }
+.pg-options select { appearance: auto; min-width: 4.5rem; max-width: 10rem; padding: .1rem .3rem; border: 1px solid var(--vp-c-divider); border-radius: 4px; background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); }
+.pg-options input { margin: 0; }
+.pg-options input { margin: 0; }
+.pg-modal-title { margin: 0; padding: 0; border: 0; font-size: 1.05rem; }
+.pg-modal-row { display: flex; align-items: center; gap: .5rem; }
+.pg-modal select { appearance: auto; border: 1px solid var(--vp-c-divider); border-radius: 6px; background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); padding: .2rem .4rem; }
+.pg-modal textarea { min-height: 180px; }
+.pg-import-out { max-height: 200px; overflow: auto; margin: 0; padding: .6rem; border: 1px solid var(--vp-c-divider); border-radius: 8px; background: var(--vp-c-bg-soft); font-size: .78rem; white-space: pre-wrap; }
+.pg-import-diags { max-height: 120px; overflow: auto; margin: 0; padding-left: 1rem; font-size: .78rem; }
+.pg-import-clean, .pg-import-error { margin: 0; font-size: .8rem; color: var(--vp-c-text-2); }
+.pg-import-error { color: var(--vp-c-danger-1, #d64550); }
+.pg-confirm-text { margin-right: auto; align-self: center; font-size: .8rem; font-weight: 600; }
+.pg-btn:disabled { opacity: .5; cursor: not-allowed; }
+.pg-modal { max-height: calc(100vh - 2rem); overflow: auto; }
+.pg-ansi { color: var(--vp-c-text-1); }
+.pg-ansi :deep(.ansi-bold) { font-weight: 700; }
+.pg-ansi :deep(.ansi-dim) { opacity: .7; }
+.pg-ansi :deep(.ansi-italic) { font-style: italic; }
+.pg-ansi :deep(.ansi-underline) { text-decoration: underline; }
+.pg-ansi :deep(.ansi-strike) { text-decoration: line-through; }
+.pg-ansi :deep(.ansi-inverse) { background: var(--vp-c-text-1); color: var(--vp-c-bg); }
+.pg-ansi :deep(.ansi-fg-black) { color: #555; }
+.pg-ansi :deep(.ansi-fg-red), .pg-ansi :deep(.ansi-fg-bright-red) { color: #d64550; }
+.pg-ansi :deep(.ansi-fg-green), .pg-ansi :deep(.ansi-fg-bright-green) { color: #2f9e44; }
+.pg-ansi :deep(.ansi-fg-yellow), .pg-ansi :deep(.ansi-fg-bright-yellow) { color: #b8860b; }
+.pg-ansi :deep(.ansi-fg-blue), .pg-ansi :deep(.ansi-fg-bright-blue) { color: #3b6fd8; }
+.pg-ansi :deep(.ansi-fg-magenta), .pg-ansi :deep(.ansi-fg-bright-magenta) { color: #b04ec9; }
+.pg-ansi :deep(.ansi-fg-cyan), .pg-ansi :deep(.ansi-fg-bright-cyan) { color: #138a9e; }
+.pg-ansi :deep(.ansi-fg-white), .pg-ansi :deep(.ansi-fg-bright-white), .pg-ansi :deep(.ansi-fg-bright-black) { color: var(--vp-c-text-2); }
+.pg-ansi :deep([class*="ansi-bg-"]) { background: var(--vp-c-default-soft); }
+.pg-select { appearance: auto; width: 8.5rem; padding-right: .4rem; }
+.pg-secondary { display: contents; }
+.pg-more { position: relative; display: none; }
+.pg-more-menu { position: absolute; right: 0; top: calc(100% + .3rem); z-index: 20; display: flex; flex-direction: column; gap: .3rem; min-width: 11rem; padding: .4rem; border: 1px solid var(--vp-c-divider); border-radius: 10px; background: var(--vp-c-bg); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.pg-more-menu > * { width: 100%; justify-content: flex-start; }
+@media (max-width: 900px) {
+  .pg-secondary { display: none; }
+  .pg-more { display: inline-block; }
+}
+.pg-more-narrow { display: none; }
+@media (max-width: 480px) {
+  .pg-options-btn { display: none; }
+  .pg-more-menu > .pg-more-narrow { display: inline-flex; }
+}
+.pg-pane-actions { display: inline-flex; gap: .2rem; margin-left: auto; }
+.pg-status + .pg-pane-actions { margin-left: 0; }
+.pg-pane-btn { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border: 1px solid var(--vp-c-divider); border-radius: 6px; background: var(--vp-c-bg-soft); color: var(--vp-c-text-2); cursor: pointer; }
+.pg-pane-btn:focus-visible { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); }
+.pg-diff { display: flex; flex-direction: column; gap: .4rem; }
+.pg-diff-lines { display: flex; flex-direction: column; }
+.pg-diff-lines > div { display: flex; gap: .5rem; white-space: pre-wrap; padding: 0 .3rem; }
+.pg-diff-sign { flex: none; width: 1ch; user-select: none; }
+.pg-diff-add { background: rgba(46, 160, 67, .16); color: var(--vp-c-text-1); }
+.pg-diff-del { background: rgba(248, 81, 73, .16); color: var(--vp-c-text-1); }
+.pg-diff-skip { color: var(--vp-c-text-3); font-style: italic; }
+.pg-diff-count-add { color: #2f9e44; }
+.pg-diff-count-del { color: #d64550; }
+.pg-btn-small { height: 1.6rem; padding: 0 .55rem; font-size: .72rem; }
+.pg-lint { display: flex; flex-direction: column; gap: .4rem; white-space: normal; }
+.pg-lint-empty { margin: 0; }
+.pg-lint-head { display: flex; align-items: center; gap: .75rem; font-family: var(--vp-font-family-base); font-weight: 600; }
+.pg-lint-head > button { margin-left: auto; }
+.pg-lint-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .2rem; }
+.pg-lint-list li { display: flex; align-items: center; gap: .4rem; }
+.pg-lint-item { flex: 1; display: grid; grid-template-columns: 4.5rem minmax(8rem, max-content) 1fr auto; gap: .6rem; align-items: baseline; min-width: 0; padding: .3rem .45rem; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--vp-c-text-1); font: inherit; text-align: left; cursor: pointer; }
+.pg-lint-item:focus-visible { border-color: var(--vp-c-brand-1); background: var(--vp-c-bg); }
+.pg-lint-sev { font-weight: 700; text-transform: uppercase; font-size: .68rem; }
+.pg-sev-error .pg-lint-sev { color: var(--vp-c-danger-1, #d64550); }
+.pg-sev-warning .pg-lint-sev { color: var(--vp-c-warning-1, #b8860b); }
+.pg-sev-hint .pg-lint-sev, .pg-sev-info .pg-lint-sev { color: var(--vp-c-text-2); }
+.pg-lint-code { font-size: .72rem; overflow-wrap: anywhere; }
+.pg-lint-msg { min-width: 0; overflow-wrap: anywhere; }
+.pg-lint-pos { font-variant-numeric: tabular-nums; color: var(--vp-c-text-2); }
+@media (max-width: 640px) {
+  .pg-lint-item { grid-template-columns: auto 1fr auto; }
+  .pg-lint-msg { grid-column: 1 / -1; }
+}
+.pg-output-tabs { display: flex; flex-wrap: wrap; gap: .25rem; }
+.pg-output-tab { padding: .18rem .4rem; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--vp-c-text-2); font: 600 .72rem/1.2 var(--vp-font-family-base); cursor: pointer; }
+.pg-output-tab[aria-pressed="true"] { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
+@media (hover: hover) {
+  .pg-pane-btn:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); }
+  .pg-lint-item:hover { border-color: var(--vp-c-brand-1); background: var(--vp-c-bg); }
+  .pg-output-tab:hover { color: var(--vp-c-brand-1); }
 }
 </style>
