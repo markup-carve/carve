@@ -10,6 +10,7 @@
   "scripts": {
     "spec2:data": "node scripts/spec2-data-check.mjs",
     "spec2:unicode": "node scripts/spec2-unicode.mjs --check",
+    "spec2:status": "node scripts/spec2-status-counts.mjs --check",
     "expected:check": "node scripts/expected-check.mjs",
     "compat:01": "node scripts/compat-01.mjs",
     "docs:dev": "npm run docs:pages && vitepress dev docs",
