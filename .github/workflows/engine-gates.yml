@@ -12,12 +12,20 @@ on:
         description: js, php or rs
         required: true
         type: string
+      carve-ref:
+        description: carve ref engine-gates-report.mjs is taken from (a carve branch while testing this workflow)
+        required: false
+        type: string
+        default: main
 
 jobs:
   gates:
     name: Conformance ratchet and sweep corpus
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Read-only: this job builds and runs the engine under test. The PR body is written by the report job.
+    permissions:
+      contents: read
     concurrency:
       group: engine-gates-${{ inputs.engine }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
       # A main run stores the replay pull requests compare with; only a newer PR push makes a run obsolete.
@@ -60,6 +68,15 @@ jobs:
           repository: markup-carve/carve
           ref: ${{ steps.carve.outputs.ref }}
           path: carve
+      # The report script from carve-ref: the carve checkout above follows the stored replay and can predate it.
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve
+          ref: ${{ inputs.carve-ref }}
+          path: carve-gates
+          sparse-checkout: scripts/engine-gates-report.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - uses: actions/checkout@v6
         with:
           path: carve/engines/carve-${{ inputs.engine }}
@@ -103,7 +120,7 @@ jobs:
         if: env.IS_PR == 'true'
         id: ratchet
         continue-on-error: true
-        run: node carve/scripts/conformance-ratchet.mjs --base="$GATES/ratchet-base.json" --head="$GATES/head.json" --engine="$ENGINE" --markdown="$GATES/ratchet.md"
+        run: node carve/scripts/conformance-ratchet.mjs --base="$GATES/ratchet-base.json" --head="$GATES/head.json" --engine="$ENGINE" --markdown="$GATES/ratchet.md" --json="$GATES/ratchet.json"
       - name: Sweep corpus
         id: sweep
         continue-on-error: true
@@ -123,19 +140,9 @@ jobs:
       - name: Report
         if: always()
         env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-          REPO: ${{ github.repository }}
-        run: |
-          # Main pushes and the schedule run no ratchet, so ratchet.md is missing there.
-          { echo '<!-- conformance-gates -->'; for f in ratchet.md sweep.md; do if test -f "$GATES/$f"; then cat "$GATES/$f"; fi; done; } > "$GATES/comment.md"
-          cat "$GATES/comment.md" >> "$GITHUB_STEP_SUMMARY"
-          if test "$IS_PR" = true; then
-            # Fork PRs get a read-only token; the job summary still has the report.
-            id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate --jq '.[] | select(.body | startswith("<!-- conformance-gates -->")) | .id' | head -n 1) || true
-            if test -n "$id"; then gh api "repos/$REPO/issues/comments/$id" -X PATCH -F body=@"$GATES/comment.md" > /dev/null || true
-            else gh api "repos/$REPO/issues/$PR/comments" -F body=@"$GATES/comment.md" > /dev/null || true; fi
-          fi
+          RATCHET_OUTCOME: ${{ steps.ratchet.outcome }}
+          SWEEP_OUTCOME: ${{ steps.sweep.outcome }}
+        run: node carve-gates/scripts/engine-gates-report.mjs summary
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -145,5 +152,45 @@ jobs:
       - name: Gate verdict
         if: steps.ratchet.outcome == 'failure' || steps.sweep.outcome == 'failure'
         run: |
-          echo "::error::ratchet ${{ steps.ratchet.outcome }}, sweep corpus ${{ steps.sweep.outcome }}; see the job summary"
+          echo "ratchet ${{ steps.ratchet.outcome }}, sweep corpus ${{ steps.sweep.outcome }}"
+          node carve-gates/scripts/engine-gates-report.mjs failures
           exit 1
+
+  # The report goes to the end of the PR body (between conformance-gates markers), not to a comment. A separate job,
+  # so the write token never meets engine code; it reads the gates artifact as data only.
+  report:
+    name: Conformance gates report in the PR body
+    needs: gates
+    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve
+          ref: ${{ inputs.carve-ref }}
+          path: carve
+          sparse-checkout: scripts/engine-gates-report.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: engine-gates-${{ inputs.engine }}
+          path: _gates
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Write the report block
+        env:
+          GATES: ${{ github.workspace }}/_gates
+          ENGINE: ${{ inputs.engine }}
+          IS_PR: 'true'
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node carve/scripts/engine-gates-report.mjs pr-body

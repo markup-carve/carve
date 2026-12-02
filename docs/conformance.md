@@ -257,9 +257,12 @@ change fails the check until a carve pull request allows its differences with
 `allow --engine=js`; after it merges, `accept` moves the expected output and the
 carve-js entries drop off the allow list.
 
-Each pull request gets one comment with the per-area delta and the sweep result,
-updated on every push. The full report is in the job summary and the
-`engine-gates-<engine>` artifact.
+The report (per-area delta and sweep result) goes to the job summary and to the
+end of the pull request body, as a collapsed block between
+`<!-- conformance-gates:start -->` and `<!-- conformance-gates:end -->` that each
+run replaces; the rest of the body is left alone, and no comment is posted. A
+red check lists the dropped cases and new sweep differences in its log. The raw
+results are in the `engine-gates-<engine>` artifact.
 
 ## What the corpus does not measure
 

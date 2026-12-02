@@ -2,7 +2,7 @@
 # Steps of .github/workflows/engine-gates.yml for one engine ($ENGINE, checked out at $ENGINE_DIR).
 #   build            build or install the engine
 #   replay <stem>    readiness replay of the engine: <stem>.json (per-case outcomes), <stem>.md, <stem>-report.json
-#   sweep sample|all replay the frozen sweep corpus (fixed sample or all of it) and check it: $GATES/sweep.md
+#   sweep sample|all replay the frozen sweep corpus (fixed sample or all of it) and check it: $GATES/sweep.md and sweep.json
 set -euo pipefail
 carve=$(cd "$(dirname "$0")/.." && pwd)
 : "${ENGINE:?}" "${ENGINE_DIR:?}" "${GATES:?}"
@@ -38,6 +38,6 @@ case "${1:-}" in
       reports+=${reports:+,}$GATES/sweep-report-$i.json
     done
     echo "sweep corpus replay of $ENGINE: $((SECONDS - start)) s"
-    node "$carve/scripts/sweep-corpus.mjs" check $sample --report="$reports" --engine="$ENGINE" --markdown="$GATES/sweep.md" ;;
+    node "$carve/scripts/sweep-corpus.mjs" check $sample --report="$reports" --engine="$ENGINE" --markdown="$GATES/sweep.md" --json="$GATES/sweep.json" ;;
   *) echo "usage: engine-gates.sh build | replay <stem> | sweep sample|all" >&2; exit 2 ;;
 esac
