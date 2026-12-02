@@ -172,6 +172,16 @@ const findings = lint(source, {
 })
 ```
 
+When a tool needs both the resolved tree and lint results, `prepareLint(source, options)` parses once and returns `{ document }`. Pass that prepared value to `lint(prepared)` to reuse the parse:
+
+```ts
+import { lint, prepareLint } from '@markup-carve/carve'
+
+const prepared = prepareLint(source)
+const tree = prepared.document
+const findings = lint(prepared)
+```
+
 Each entry is a diagnostic as described above: `code`, `severity`, `channel`,
 `message`, and `range` (UTF-8 byte offsets) and `path` where they apply.
 `positionOf(source, offset)` turns an offset into the `line` and `column` the

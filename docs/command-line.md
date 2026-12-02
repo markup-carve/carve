@@ -39,6 +39,8 @@ For example, `carve render --no-sections --source-lines page.crv` writes source 
 
 The Rust engine also offers `render --quote-locale LOCALE` to select the `carve.smartQuotes` extension's locale. It is an engine flag, outside the shared 0.2 CLI.
 
+For ANSI output, the reference engine's `carve render --to ansi --no-color` leaves out terminal styling. The JavaScript `toAnsi` library call takes `{ useColors: false }` for the same result.
+
 ## Files, reports and status
 
 `render`, `ast`, `lint` and `diagnostics` expand includes when a resolver and root are available. `--no-includes` turns expansion off; `--include-root PATH` supplies the root. `--report-includes PATH` records the files read. `--report-losses PATH` writes render or import losses, and `--strict` makes reported findings fail a `render` or `lint` run.

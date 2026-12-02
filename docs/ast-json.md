@@ -92,6 +92,8 @@ const again = decodeTree(json) // runs the schema and every reader check
 
 Consumers dispatch on `type` and read only the fields that type defines. Nodes are closed: a reader refuses a field the schema does not name, so do not attach your own fields to a node. Put application data under a declared `data` namespace instead (see the [complete contract](/ast-json-contract#extensions-data-and-the-envelope)).
 
+The JavaScript root entry exports `NODE_TYPES.block` and `NODE_TYPES.inline` for callers that need the current type names. The schema still decides which fields each type may carry.
+
 ## Walk the tree
 
 `children` is not the only place nodes live. A caption, a code block title, a citation locator, ruby pairs, and extension slots are named slots, and a walker that only follows `children` misses them. The specification lists every slot of every node type, in walk order, in the generated file `spec/0.2/data/node-slots.json`. Read that file instead of writing the list by hand:
@@ -145,6 +147,8 @@ Read this first.
 ```
 
 A tool that needs the id the HTML will carry reads `attrs.id` first and falls back to `generatedId`. The default `headingIds` setting is `keep-case`, which is why the generated id keeps its capitals.
+
+For text outside a parsed tree, the JavaScript helper `headingId(text, { headingIds })` gives the generated id under that mode, or `null` when the mode is `off`. It does not add the suffix that repeated ids receive in a document; read `generatedId` from a parsed heading when duplicates matter.
 
 ## Links and references
 

@@ -534,6 +534,8 @@ output for the constructs your documents use. In the library, `toMarkdown`,
 `toPlainText` and `toAnsi` return `output` and `diagnostics`, and
 `strictLosses` makes them throw `CarveExportError` instead.
 
+For ANSI without terminal escape codes, use `carve render --to ansi --no-color`, or `toAnsi(tree, { useColors: false })` in the JavaScript library.
+
 ## Check conversion in both directions
 
 Before storing converted content, test both directions on documents that matter

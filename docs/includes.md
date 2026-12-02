@@ -422,6 +422,8 @@ different error `include-selection-conflict`. The selected lines keep their
 positions in the file. A region selects from the source and never writes back
 to it.
 
+In JavaScript, `includeRegion(text, name)` applies the same selection to a string and returns `{ ok: true, text, start, end }`, with 1-based line numbers. It returns `{ ok: false, reason }` for a refused region. Pass `{ code: true }` to use the code-include marker forms.
+
 ## Code includes (`@code`)
 
 With `@code:lang` the include has one child: the code block an authored fence
@@ -1124,6 +1126,8 @@ inside the root. A path that starts with a URI scheme (letters and `:` before
 any `/`) is always `outside_root`, so nothing remote is fetched. The library
 resolver takes `allowAbsolute: false` to refuse every absolute path; the
 command line keeps it on (`C2-N-012`).
+
+`fileSystemResolver(root, { maxFileBytes })` can lower the reference engine's 8 MiB file limit. A larger file is reported as `unreadable`. The option cannot raise that limit.
 
 ```
 book/            <- root (the directory of main.crv)
