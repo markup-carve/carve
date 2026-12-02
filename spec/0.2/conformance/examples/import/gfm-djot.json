@@ -1,6 +1,24 @@
 {
  "cases": [
   {
+   "id": "import-gfm-quoted-task-box-js6112",
+   "importFormat": "gfm",
+   "input": "> - [x] a\n> - [ ] b\n",
+   "options": {},
+   "expected": {
+    "carve": "> - [x] a\n> - [ ] b\n"
+   }
+  },
+  {
+   "id": "import-gfm-nested-task-box-js6112",
+   "importFormat": "gfm",
+   "input": "- > 1. [x] a\n",
+   "options": {},
+   "expected": {
+    "carve": "- > . [x] a\n"
+   }
+  },
+  {
    "id": "import-gfm-escaped-pipe-footnote-6031",
    "importFormat": "gfm",
    "input": "| [^a\\|b] |\n|---|\n\n[^a\\|b]: Note.\n",
