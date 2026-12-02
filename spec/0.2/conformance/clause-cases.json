@@ -105817,6 +105817,28 @@
    "diagnosticsComplete": true
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-2759",
+   "clauses": ["C2-B-010", "C2-W-062", "C2-W-117"],
+   "why": "C2-B-010: A line ends at LF, a CR directly before that LF is not part of the line, and a lone CR is not a line end. C2-W-062: A cell is written as its prefix glued to the opening pipe, one space, its content and one space before the next pipe. C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a lone CR at the end of a pipe cell stays inside the row line without a loss (carve#6714)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [{
+     "type": "table",
+     "columns": [{"type": "table_column"}],
+     "children": [{"type": "table_body", "children": [{"type": "table_row", "children": [{
+      "type": "table_cell", "header": false,
+      "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "b\r"}]}]
+     }]}]}]
+    }]
+   },
+   "options": {},
+   "expected": {"carve": "| b\r |\n", "diagnostics": [], "diagnosticsComplete": true},
+   "from": []
+  }
  ]
 }
