@@ -16,10 +16,12 @@
 //                                                 case the carve-js report lists becomes its expected output
 //   allow  --report=<file>[,<file>...] --engine=e --ticket=<repo#N>
 //                                                 every unallowed difference in the report goes on the allow list
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+//   prune  --report=<file>[,<file>...] --engine=e
+//                                                 drop the allow entries of cases the full replay of e now matches
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
-import { resolve, dirname } from 'node:path'
+import { resolve, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -209,6 +211,13 @@ export function allowDifferences({ allow, failures, engine, ticket, corpus }) {
   return { allow: { ...allow, [engine]: { ...allow[engine], ...Object.fromEntries(added.map(id => [id, ticket])) } }, added }
 }
 
+export function pruneAllow({ allow, failures, engine, corpus }) {
+  const { stale } = check({ report: { failures: { [engine]: failures } }, engine, allow, cases: corpus })
+  const dropped = new Set(stale.map(row => row.id))
+  const rows = Object.fromEntries(Object.entries(allow[engine] ?? {}).filter(([id]) => !dropped.has(id)))
+  return { allow: { ...allow, [engine]: rows }, stale }
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [command] = process.argv.slice(2)
   const option = name => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3)
@@ -261,7 +270,30 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     writeAllow(result.allow)
     updateManifest(m => ({ ...m, allowed: { ...m.allowed, [engine]: Object.keys(result.allow[engine]).length } }))
     console.log(`sweep-corpus: ${result.added.length} ${engine} differences allowed under ${ticket}`)
+  } else if (command === 'prune') {
+    const engine = option('engine')
+    if (!engines.includes(engine)) throw new Error('sweep-corpus: --engine=js|php|rs is required')
+    const corpus = loadCorpus()
+    const files = option('report').split(',')
+    const { failures } = readFailures(files.join(','), engine)
+    // A case the replay skipped looks fixed; every corpus case has to be in a replayed case file.
+    // A downloaded artifact keeps the case files beside the reports, not at the runner's path.
+    const caseFile = file => {
+      const recorded = JSON.parse(readFileSync(resolve(file), 'utf8')).corpus
+      const beside = resolve(dirname(resolve(file)), basename(recorded))
+      return existsSync(beside) ? beside : recorded
+    }
+    // A case replayed against an older input or expected output (before an accept) proves nothing now.
+    const key = ({ area, ...c }) => JSON.stringify(c)
+    const replayed = new Map(files.flatMap(file => JSON.parse(readFileSync(caseFile(file), 'utf8')).map(c => [c.id, key(c)])))
+    const missing = corpus.filter(c => replayed.get(c.id) !== key(c))
+    if (missing.length) throw new Error(`sweep-corpus: prune needs a full replay of the current corpus, the reports skip or predate ${missing.length} cases (${missing[0].id}, ...)`)
+    const { allow, stale } = pruneAllow({ allow: JSON.parse(readFileSync(allowFile, 'utf8')), failures, engine, corpus })
+    writeAllow(allow)
+    updateManifest(m => ({ ...m, allowed: { ...m.allowed, [engine]: Object.keys(allow[engine]).length } }))
+    const byTicket = Object.entries(Object.groupBy(stale, row => row.ticket)).map(([t, rows]) => `${t} ${rows.length}`).join(', ')
+    console.log(`sweep-corpus: ${stale.length} ${engine} allow entries dropped${byTicket ? ` (${byTicket})` : ''}`)
   } else if (command === 'freeze') {
     console.log(JSON.stringify(freeze({ candidates: option('candidates'), report: option('report'), ...bundles }), null, 2))
-  } else throw new Error('usage: sweep-corpus.mjs cases|check|accept|allow|candidates|freeze (see the header)')
+  } else throw new Error('usage: sweep-corpus.mjs cases|check|accept|allow|prune|candidates|freeze (see the header)')
 }
