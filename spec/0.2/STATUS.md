@@ -62,21 +62,23 @@ The ruling of 21 November on `headingShift` (#6325) makes the heading shift a co
 
 ## Documents
 
-Clauses are the paragraphs that start with a clause id. Rules and exceptions are counted by one rubric for all documents (an atomic normative statement that decides the tree, the output, the source written, a refusal or a report; an exception is a carve-out or a named interaction). *Labeled* is the number of clauses that start with the word "Exception", which each document counts at its end. The syntax chapters were counted construct by construct; the other documents were read more finely, so their rule counts are not comparable with the two chapters.
+Every column is written by `node scripts/spec2-status-counts.mjs --write`, and `--check` fails when the table differs from the chapters. Clauses are the paragraphs that start with a clause id, with or without the word "Exception", as each chapter counts them at its end. *Labeled* is the number of those that start with "Exception". Rules and Exceptions follow one mechanical rubric for all documents: a rule is a sentence of a clause, split after a semicolon and after an end mark or colon before a capital, a digit or a code span; an exception is a rule of a labeled clause or a rule that names a carve-out (except, unless, other than, but not, otherwise, whatever, only when, only if, instead of, may). Examples are the lines that start an example.
+
+The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Rules and Exceptions are not comparable with theirs: on `tooling.md` at candidate 8 the script reads 98 rules and 7 exceptions, where the hand recount read 105 and 7. The paragraph below records how the hand-read columns moved before the recount.
 
 | Document | Prefix | Clauses | Rules | Exceptions | Labeled | Examples |
 |---|---|---|---|---|---|---|
-| `syntax-blocks.md` | C2-B | 209 | 217 | 31 | 8 | 289 |
-| `syntax-inline.md` | C2-I | 109 | 136 | 30 | 14 | 131 |
-| `ast.md` | C2-A | 199 | 422 | 65 | 3 | 0 |
-| `html.md` | C2-H | 205 | 470 | 98 | 6 | 86 |
-| `writer.md` | C2-W | 131 | 295 | 87 | 6 | 46 |
-| `source-layout.md` | C2-L | 54 | 95 | 23 | 0 | 0 |
-| `includes.md` | C2-N | 88 | 219 | 54 | 2 | 41 |
-| `extensions.md` | C2-X | 70 | 89 | 9 | 0 | 0 |
-| `import-html.md` | C2-M | 85 | 239 | 46 | 1 | 64 |
-| `tooling.md` | C2-T | 46 | 105 | 7 | 0 | 0 |
-| **Total** | | **1,196** | **2,287** | **450** | **40** | **657** |
+| `syntax-blocks.md` | C2-B | 218 | 616 | 78 | 8 | 297 |
+| `syntax-inline.md` | C2-I | 111 | 339 | 66 | 15 | 133 |
+| `ast.md` | C2-A | 204 | 579 | 68 | 3 | 0 |
+| `html.md` | C2-H | 210 | 838 | 58 | 6 | 86 |
+| `writer.md` | C2-W | 151 | 732 | 69 | 6 | 47 |
+| `source-layout.md` | C2-L | 54 | 144 | 7 | 0 | 0 |
+| `includes.md` | C2-N | 96 | 329 | 25 | 2 | 41 |
+| `extensions.md` | C2-X | 81 | 297 | 21 | 0 | 0 |
+| `import-html.md` | C2-M | 102 | 365 | 25 | 1 | 69 |
+| `tooling.md` | C2-T | 53 | 183 | 10 | 0 | 0 |
+| **Total** | | **1,280** | **4,422** | **427** | **41** | **673** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
