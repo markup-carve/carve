@@ -108,6 +108,17 @@
     "diagnostics": [{ "code": "structure-unspellable" }],
     "diagnosticsComplete": true
    }
+  },
+  {
+   "id": "import-html-empty-heading-link-7316",
+   "importFormat": "html",
+   "input": "<h1><a href=\"\"></a></h1>",
+   "options": {},
+   "expected": {
+    "carve": "= []()\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
   }
  ]
 }

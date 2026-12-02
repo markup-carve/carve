@@ -105542,6 +105542,34 @@
     "carve": "- [x] :: m\n      : d\n\n  q\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-2748",
+   "clauses": [
+    "C2-M-050",
+    "C2-M-069"
+   ],
+   "why": "C2-M-050: `<a>` with an `href` is a `link` whose `href` is the value C2-M-069: or a `link` with `href`, which Carve spells as `[](URL)` even with no content.",
+   "summary": "an empty HTML anchor with href imports as a spellable empty link (carve#7316)",
+   "kind": "import",
+   "html": "<p>a <a href=\"/u\"></a> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       { "type": "text", "value": "a " },
+       { "type": "link", "href": "/u", "children": [] },
+       { "type": "text", "value": " b" }
+      ]
+     }
+    ],
+    "carve": "a [](/u) b\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
