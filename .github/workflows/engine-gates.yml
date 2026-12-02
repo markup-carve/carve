@@ -18,6 +18,9 @@ jobs:
     name: Conformance ratchet and sweep corpus
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write # the report block at the end of the PR body
     concurrency:
       group: engine-gates-${{ inputs.engine }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
       # A main run stores the replay pull requests compare with; only a newer PR push makes a run obsolete.
@@ -103,7 +106,7 @@ jobs:
         if: env.IS_PR == 'true'
         id: ratchet
         continue-on-error: true
-        run: node carve/scripts/conformance-ratchet.mjs --base="$GATES/ratchet-base.json" --head="$GATES/head.json" --engine="$ENGINE" --markdown="$GATES/ratchet.md"
+        run: node carve/scripts/conformance-ratchet.mjs --base="$GATES/ratchet-base.json" --head="$GATES/head.json" --engine="$ENGINE" --markdown="$GATES/ratchet.md" --json="$GATES/ratchet.json"
       - name: Sweep corpus
         id: sweep
         continue-on-error: true
@@ -122,20 +125,15 @@ jobs:
           key: conformance-ratchet-v1-${{ inputs.engine }}-${{ github.sha }}-${{ github.run_id }}
       - name: Report
         if: always()
+        run: node carve/scripts/engine-gates-report.mjs summary
+      # The report goes to the end of the PR body (between conformance-gates markers), not to a comment.
+      - name: Report in the PR body
+        if: always() && env.IS_PR == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
-        run: |
-          # Main pushes and the schedule run no ratchet, so ratchet.md is missing there.
-          { echo '<!-- conformance-gates -->'; for f in ratchet.md sweep.md; do if test -f "$GATES/$f"; then cat "$GATES/$f"; fi; done; } > "$GATES/comment.md"
-          cat "$GATES/comment.md" >> "$GITHUB_STEP_SUMMARY"
-          if test "$IS_PR" = true; then
-            # Fork PRs get a read-only token; the job summary still has the report.
-            id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate --jq '.[] | select(.body | startswith("<!-- conformance-gates -->")) | .id' | head -n 1) || true
-            if test -n "$id"; then gh api "repos/$REPO/issues/comments/$id" -X PATCH -F body=@"$GATES/comment.md" > /dev/null || true
-            else gh api "repos/$REPO/issues/$PR/comments" -F body=@"$GATES/comment.md" > /dev/null || true; fi
-          fi
+        run: node carve/scripts/engine-gates-report.mjs pr-body
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -145,5 +143,6 @@ jobs:
       - name: Gate verdict
         if: steps.ratchet.outcome == 'failure' || steps.sweep.outcome == 'failure'
         run: |
-          echo "::error::ratchet ${{ steps.ratchet.outcome }}, sweep corpus ${{ steps.sweep.outcome }}; see the job summary"
+          echo "ratchet ${{ steps.ratchet.outcome }}, sweep corpus ${{ steps.sweep.outcome }}"
+          node carve/scripts/engine-gates-report.mjs failures
           exit 1
