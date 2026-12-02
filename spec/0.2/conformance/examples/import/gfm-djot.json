@@ -119,6 +119,28 @@
     "diagnostics": [],
     "diagnosticsComplete": true
    }
+  },
+  {
+   "id": "CC-2760",
+   "importFormat": "djot",
+   "input": "# a\n\n[{=a=}][{=a=}]",
+   "options": {},
+   "expected": {
+    "carve": "= a\n\n\\[{=a=}]\\[\\{\\=a=}]\n",
+    "diagnostics": [{ "code": "structure-unspellable" }],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "CC-2762",
+   "importFormat": "djot",
+   "input": "# a\n\n[{=a=}][{=a=}]\n\n[{=a=}]: /u",
+   "options": {},
+   "expected": {
+    "carve": "= a\n\n[{=a=}](/u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
   }
  ]
 }
