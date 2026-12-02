@@ -106427,6 +106427,734 @@
    "diagnosticsComplete": true
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-2782",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-186",
+    "C2-M-009"
+   ],
+   "why": "C2-H-185: A collapsed or shortcut form carrier contradicts the text of its element when the element, written in that form beside a definition of its key where the document has one, does not parse back to a reference of that form with that key; this read-back decides, not a comparison of the HTML text with the key (C2-H-186). C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "an HTML anchor whose text does not spell its key, with the collapsed reference carrier, imports as a full reference (carve#7358)",
+   "kind": "import",
+   "html": "<p>a <a data-carve-ref=\"u\" data-carve-ref-collapsed href=\"/u\">x</a> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "link",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "href": "/u",
+        "key": "u",
+        "namespace": "link",
+        "refForm": "full"
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "a [x][u] b\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2783",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-186",
+    "C2-M-009"
+   ],
+   "why": "C2-H-185: A collapsed or shortcut form carrier contradicts the text of its element when the element, written in that form beside a definition of its key where the document has one, does not parse back to a reference of that form with that key; this read-back decides, not a comparison of the HTML text with the key (C2-H-186). C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "an HTML anchor whose text does not spell its key, with the shortcut reference carrier, imports as a full reference (carve#7358)",
+   "kind": "import",
+   "html": "<p>a <a data-carve-ref=\"u\" data-carve-ref-shortcut href=\"/u\">x</a> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "link",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "href": "/u",
+        "key": "u",
+        "namespace": "link",
+        "refForm": "full"
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "a [x][u] b\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2784",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-186",
+    "C2-M-009"
+   ],
+   "why": "C2-H-185: A collapsed or shortcut form carrier contradicts the text of its element when the element, written in that form beside a definition of its key where the document has one, does not parse back to a reference of that form with that key; this read-back decides, not a comparison of the HTML text with the key (C2-H-186). C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "an HTML image whose alt does not spell its key, with the collapsed reference carrier, imports as a full reference (carve#7358)",
+   "kind": "import",
+   "html": "<p>a <img data-carve-ref=\"u\" data-carve-ref-collapsed src=\"/u\" alt=\"x\"> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "image",
+        "src": "/u",
+        "alt": "x",
+        "key": "u",
+        "namespace": "link",
+        "refForm": "full"
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "a ![x][u] b\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2785",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-186",
+    "C2-M-009"
+   ],
+   "why": "C2-H-185: A collapsed or shortcut form carrier contradicts the text of its element when the element, written in that form beside a definition of its key where the document has one, does not parse back to a reference of that form with that key; this read-back decides, not a comparison of the HTML text with the key (C2-H-186). C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "an HTML anchor that holds only a line break, with the collapsed reference carrier, imports as a full reference (carve#7358)",
+   "kind": "import",
+   "html": "<p>a <a data-carve-ref=\"u\" data-carve-ref-collapsed href=\"/u\"><br></a> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "link",
+        "children": [
+         {
+          "type": "hard_break"
+         }
+        ],
+        "href": "/u",
+        "key": "u",
+        "namespace": "link",
+        "refForm": "full"
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "a [\\\n][u] b\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2786",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-186",
+    "C2-M-009"
+   ],
+   "why": "C2-H-185: A collapsed or shortcut form carrier contradicts the text of its element when the element, written in that form beside a definition of its key where the document has one, does not parse back to a reference of that form with that key; this read-back decides, not a comparison of the HTML text with the key (C2-H-186). C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "an HTML anchor that holds only an empty emphasis, with the collapsed reference carrier, imports as a full reference (carve#7358)",
+   "kind": "import",
+   "html": "<p>a <a data-carve-ref=\"u\" data-carve-ref-collapsed href=\"/u\"><em></em></a> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "link",
+        "children": [],
+        "href": "/u",
+        "key": "u",
+        "namespace": "link",
+        "refForm": "full"
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "a [][u] b\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2787",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-186",
+    "C2-M-009",
+    "C2-I-072"
+   ],
+   "why": "C2-H-185: A collapsed or shortcut form carrier contradicts the text of its element when the element, written in that form beside a definition of its key where the document has one, does not parse back to a reference of that form with that key; this read-back decides, not a comparison of the HTML text with the key (C2-H-186). C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator. C2-I-072: A pair without another bracket construct glued to it is a shortcut reference when the folded source of its text is a key of a link definition in the document.",
+   "summary": "an HTML anchor with no href and the shortcut reference carrier has no definition to resolve against and imports as a full reference (carve#7358)",
+   "kind": "import",
+   "html": "<p><a data-carve-ref=\"x\" data-carve-ref-shortcut>x</a></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "key": "x",
+        "namespace": "link",
+        "refForm": "full"
+       }
+      ]
+     }
+    ],
+    "carve": "[x][x]\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 4
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2788",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-186"
+   ],
+   "why": "C2-H-185: A collapsed or shortcut form carrier contradicts the text of its element when the element, written in that form beside a definition of its key where the document has one, does not parse back to a reference of that form with that key; this read-back decides, not a comparison of the HTML text with the key (C2-H-186).",
+   "summary": "an HTML anchor whose strong text is written as its key keeps the collapsed reference form (carve#7358)",
+   "kind": "import",
+   "html": "<p><a href=\"/u\" data-carve-ref=\"*x*\" data-carve-ref-collapsed><strong>x</strong></a></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ],
+        "href": "/u",
+        "key": "*x*",
+        "namespace": "link",
+        "refForm": "collapsed"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "*x*",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "[*x*][]\n\n[*x*]: /u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2789",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-186",
+    "C2-M-009"
+   ],
+   "why": "C2-H-185: A collapsed or shortcut form carrier contradicts the text of its element when the element, written in that form beside a definition of its key where the document has one, does not parse back to a reference of that form with that key; this read-back decides, not a comparison of the HTML text with the key (C2-H-186). C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "an HTML anchor whose text holds the en dash glyph of its key imports as a full reference (carve#7358)",
+   "kind": "import",
+   "html": "<p><a href=\"/u\" data-carve-ref=\"a -- b\" data-carve-ref-shortcut>a – b</a></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "children": [
+         {
+          "type": "text",
+          "value": "a – b"
+         }
+        ],
+        "href": "/u",
+        "key": "a -- b",
+        "namespace": "link",
+        "refForm": "full"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "a -- b",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "[a – b][a -- b]\n\n[a -- b]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 4
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2790",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-186",
+    "C2-M-009"
+   ],
+   "why": "C2-H-185: A collapsed or shortcut form carrier contradicts the text of its element when the element, written in that form beside a definition of its key where the document has one, does not parse back to a reference of that form with that key; this read-back decides, not a comparison of the HTML text with the key (C2-H-186). C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "a lone HTML image in a quote whose shortcut form does not spell its key imports as a full reference block image (carve#7358)",
+   "kind": "import",
+   "html": "<blockquote><p><img data-carve-ref=\"u\" data-carve-ref-shortcut src=\"/u\" alt=\"x\"></p></blockquote>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "image",
+          "src": "/u",
+          "alt": "x",
+          "key": "u",
+          "namespace": "link",
+          "refForm": "full"
+         }
+        ],
+        "role": "image"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "> ![x][u]\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 16
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2791",
+   "clauses": [
+    "C2-M-063"
+   ],
+   "why": "C2-M-063: A note that then holds no block, as one whose only content is its backlink, holds one paragraph whose only child is a braced comment with an empty value, as a parse of `[^1]: {%%}` gives, and nothing is reported: a footnote body is never empty (C2-B-082, C2-W-057).",
+   "summary": "an endnote whose only content is its backlink imports as a note holding an empty braced comment paragraph (carve#7321)",
+   "kind": "import",
+   "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "footnote_ref",
+        "key": "1",
+        "namespace": "footnote"
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "1",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "comment",
+          "form": "braced",
+          "value": ""
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "a[^1]\n\n[^1]: {%%}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2792",
+   "clauses": [
+    "C2-M-063"
+   ],
+   "why": "C2-M-063: A note that then holds no block, as one whose only content is its backlink, holds one paragraph whose only child is a braced comment with an empty value, as a parse of `[^1]: {%%}` gives, and nothing is reported: a footnote body is never empty (C2-B-082, C2-W-057).",
+   "summary": "the plain render of an empty inline note imports as a note holding an empty braced comment paragraph (carve#7321)",
+   "kind": "import",
+   "html": "<p>x <a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x "
+       },
+       {
+        "type": "footnote_ref",
+        "key": "1",
+        "namespace": "footnote"
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "1",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "comment",
+          "form": "braced",
+          "value": ""
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "x [^1]\n\n[^1]: {%%}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2793",
+   "clauses": [
+    "C2-M-063"
+   ],
+   "why": "C2-M-063: A note that then holds no block, as one whose only content is its backlink, holds one paragraph whose only child is a braced comment with an empty value, as a parse of `[^1]: {%%}` gives, and nothing is reported: a footnote body is never empty (C2-B-082, C2-W-057).",
+   "summary": "an endnote item with no content imports as a note holding an empty braced comment paragraph (carve#7321)",
+   "kind": "import",
+   "html": "<p>a<a href=\"#fn1\" role=\"doc-noteref\">1</a></p><section role=\"doc-endnotes\"><ol><li id=\"fn1\"></li></ol></section>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "footnote_ref",
+        "key": "1",
+        "namespace": "footnote"
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "1",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "comment",
+          "form": "braced",
+          "value": ""
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "a[^1]\n\n[^1]: {%%}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2794",
+   "clauses": [
+    "C2-M-063",
+    "C2-W-057"
+   ],
+   "why": "C2-W-057: An imported note with no content holds the paragraph of `[^1]: {%%}` instead (C2-M-063).",
+   "summary": "the footnote definition with an empty braced comment formats unchanged (carve#7321)",
+   "kind": "format",
+   "input": "a[^1]\n\n[^1]: {%%}\n",
+   "options": {},
+   "expected": {
+    "carve": "a[^1]\n\n[^1]: {%%}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2795",
+   "clauses": [
+    "C2-W-044",
+    "C2-W-005"
+   ],
+   "why": "C2-W-044: A decimal list is written with digits, too, when the first paragraph of one of its items starts with a dot and a space on the marker line, as `1. . . x` for the item `. . x`: behind a bare dot that text would leave the dot no marker (C2-B-043), and the escape procedure (C2-W-088) places no backslash before the dot of the text, so the digits are the departure of C2-W-005.",
+   "summary": "a bare-dot item whose text starts with a dot and a space is written with digits (carve#6666)",
+   "kind": "format",
+   "input": ". \\. . x\n",
+   "options": {},
+   "expected": {
+    "carve": "1. . . x\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2796",
+   "clauses": [
+    "C2-W-044",
+    "C2-W-005"
+   ],
+   "why": "C2-W-044: A decimal list is written with digits, too, when the first paragraph of one of its items starts with a dot and a space on the marker line, as `1. . . x` for the item `. . x`: behind a bare dot that text would leave the dot no marker (C2-B-043), and the escape procedure (C2-W-088) places no backslash before the dot of the text, so the digits are the departure of C2-W-005.",
+   "summary": "an HTML ordered list item whose text starts with a dot and a space imports with digits (carve#6666)",
+   "kind": "import",
+   "html": "<ol><li>. . x</li></ol>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": ". . x"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "ordered",
+       "style": "1",
+       "delimiter": "."
+      },
+      "spacing": "tight"
+     }
+    ],
+    "carve": "1. . . x\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
  ]
 }
