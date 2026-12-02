@@ -107155,6 +107155,35 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2797",
+   "clauses": [
+    "C2-M-017",
+    "C2-M-020",
+    "C2-M-081"
+   ],
+   "why": "C2-M-017: In inline content, spaces and tabs directly before or after a line feed are removed C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+   "summary": "line-ending whitespace in a line block is reported at the text node it was removed from, not the first text node of the line (carve#7373)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>a<picture> b </picture>\nc</p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\na b\nc\n:::\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "foreignType": "#text",
+      "range": {
+       "startOffset": 62,
+       "endOffset": 65
+      }
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }
