@@ -105877,6 +105877,62 @@
       "diagnosticsComplete": true
     },
     "from": []
-  }
+  },
+  {
+  "id": "CC-2764",
+  "clauses": [
+   "C2-W-011",
+   "C2-W-117",
+   "C2-W-158"
+  ],
+  "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-117: No such loss is silent. C2-W-158: The writer lists its entries on a supplied tree in document order of their paths",
+  "summary": "two unspellable HTML links in one paragraph have separate ordered writer losses (carve#7342)",
+  "kind": "import",
+  "html": "<p><a href=\"x y\"> </a><a href=\"x y\"> </a></p>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "link",
+       "children": [
+        {
+         "type": "text",
+         "value": " "
+        }
+       ],
+       "href": "x y"
+      },
+      {
+       "type": "link",
+       "children": [
+        {
+         "type": "text",
+         "value": " "
+        }
+       ],
+       "href": "x y"
+      }
+     ]
+    }
+   ],
+   "carve": "[ ](x y)[ ](x y)\n",
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/0/children/0"
+    },
+    {
+     "code": "structure-unspellable",
+     "path": "/children/0/children/1"
+    }
+   ],
+   "diagnosticsComplete": true,
+   "diagnosticsOrdered": true
+  },
+  "from": []
+ }
  ]
 }
