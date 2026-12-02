@@ -899,6 +899,7 @@ A figure around one figure group is that group: the figure's classes come first,
 <figure><figure><p>x</p><figcaption>y</figcaption></figure><figcaption>z</figcaption></figure>
 ```
 
+<!-- carve-sample {"lint":"importer output shown verbatim; the finding is part of the example"} -->
 ```crv
 :::: figure
 {.figure}
