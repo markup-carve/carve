@@ -476,7 +476,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -484,7 +484,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "kind": {
@@ -579,7 +595,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -614,7 +630,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "groupLabel": {
@@ -1011,7 +1043,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -1019,7 +1051,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "name": {
@@ -1287,7 +1335,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -1295,7 +1343,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "payload": {
@@ -1715,7 +1779,7 @@
                           "$ref": "#/$defs/smart_punctuation"
                         },
                         {
-                          "$ref": "#/definitions/inlineSnippetUse"
+                          "$ref": "#/$defs/snippet_use"
                         },
                         {
                           "$ref": "#/$defs/soft_break"
@@ -1750,7 +1814,23 @@
                         {
                           "$ref": "#/$defs/xref"
                         }
-                      ]
+                      ],
+                      "not": {
+                        "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "const": "snippet_use"
+                          },
+                          "mode": {
+                            "const": "block"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "mode"
+                        ]
+                      }
                     }
                   },
                   "body": {
@@ -1809,7 +1889,7 @@
                           "$ref": "#/$defs/section"
                         },
                         {
-                          "$ref": "#/definitions/blockSnippetUse"
+                          "$ref": "#/$defs/snippet_use"
                         },
                         {
                           "$ref": "#/$defs/table"
@@ -1817,7 +1897,23 @@
                         {
                           "$ref": "#/$defs/thematic_break"
                         }
-                      ]
+                      ],
+                      "not": {
+                        "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "const": "snippet_use"
+                          },
+                          "mode": {
+                            "const": "inline"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "mode"
+                        ]
+                      }
                     }
                   }
                 }
@@ -1905,7 +2001,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -1913,7 +2009,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "caption": {
@@ -2139,7 +2251,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -2147,7 +2259,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "short": {
@@ -2230,7 +2358,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -2265,7 +2393,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -2680,7 +2824,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -2715,7 +2859,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -2965,7 +3125,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -3000,7 +3160,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "locator": {
@@ -3089,7 +3265,7 @@
                     "$ref": "#/$defs/smart_punctuation"
                   },
                   {
-                    "$ref": "#/definitions/inlineSnippetUse"
+                    "$ref": "#/$defs/snippet_use"
                   },
                   {
                     "$ref": "#/$defs/soft_break"
@@ -3124,7 +3300,23 @@
                   {
                     "$ref": "#/$defs/xref"
                   }
-                ]
+                ],
+                "not": {
+                  "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "snippet_use"
+                    },
+                    "mode": {
+                      "const": "block"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "mode"
+                  ]
+                }
               }
             }
           },
@@ -3213,7 +3405,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -3248,7 +3440,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "mode": {
@@ -3514,7 +3722,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -3549,7 +3757,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "key": {
@@ -4158,7 +4382,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -4193,7 +4417,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "groupLabel": {
@@ -4761,7 +5001,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -4769,7 +5009,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -5196,7 +5452,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -5231,7 +5487,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -5478,7 +5750,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -5513,7 +5785,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -5736,7 +6024,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -5744,7 +6032,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "kind": {
@@ -5837,7 +6141,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -5872,7 +6176,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "groupLabel": {
@@ -6107,7 +6427,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -6115,7 +6435,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "title": {
@@ -6198,7 +6534,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -6233,7 +6569,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "groupLabel": {
@@ -6462,7 +6814,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -6485,7 +6837,23 @@
               {
                 "$ref": "#/$defs/citation_definition"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "astVersion": {
@@ -6817,7 +7185,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -6852,7 +7220,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -7075,7 +7459,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -7083,7 +7467,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "caption": {
@@ -7309,7 +7709,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -7317,7 +7717,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "key": {
@@ -8082,7 +8498,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -8117,7 +8533,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "level": {
@@ -8373,7 +8805,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -8408,7 +8840,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -8819,7 +9267,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -8830,7 +9278,23 @@
               {
                 "$ref": "#/$defs/cell_paragraph"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         }
       },
@@ -9034,7 +9498,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -9057,7 +9521,23 @@
               {
                 "$ref": "#/$defs/citation_definition"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           },
           "$comment": "resolution result"
         },
@@ -9311,7 +9791,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -9346,7 +9826,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "name": {
@@ -9444,7 +9940,7 @@
                   "$ref": "#/$defs/smart_punctuation"
                 },
                 {
-                  "$ref": "#/definitions/inlineSnippetUse"
+                  "$ref": "#/$defs/snippet_use"
                 },
                 {
                   "$ref": "#/$defs/soft_break"
@@ -9479,7 +9975,23 @@
                 {
                   "$ref": "#/$defs/xref"
                 }
-              ]
+              ],
+              "not": {
+                "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "snippet_use"
+                  },
+                  "mode": {
+                    "const": "block"
+                  }
+                },
+                "required": [
+                  "type",
+                  "mode"
+                ]
+              }
             }
           },
           "propertyNames": {
@@ -9563,7 +10075,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -9598,7 +10110,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "payload": {
@@ -9959,7 +10487,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -9994,7 +10522,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "number": {
@@ -10246,7 +10790,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -10281,7 +10825,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -10528,7 +11088,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -10563,7 +11123,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "name": {
@@ -10815,7 +11391,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -10850,7 +11426,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -11274,7 +11866,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -11309,7 +11901,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "href": {
@@ -11995,7 +12603,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -12003,7 +12611,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "task": {
@@ -13004,7 +13628,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -13039,7 +13663,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "caption": {
@@ -13898,7 +14538,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -13906,7 +14546,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "level": {
@@ -14157,7 +14813,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -14192,7 +14848,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -14638,7 +15310,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -14673,7 +15345,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           },
           "minItems": 1
         },
@@ -15208,7 +15896,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -15243,7 +15931,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -15490,7 +16194,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -15525,7 +16229,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -15772,7 +16492,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -15807,7 +16527,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -16054,7 +16790,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -16089,7 +16825,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -16336,7 +17088,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -16371,7 +17123,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -17135,7 +17903,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -17146,7 +17914,23 @@
               {
                 "$ref": "#/$defs/cell_paragraph"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "header": {
@@ -18667,7 +19451,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -18702,7 +19486,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -19138,7 +19938,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -19173,7 +19973,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "annotation": {
@@ -19256,7 +20072,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -19291,7 +20107,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "attrs": {
@@ -19454,34 +20286,6 @@
     }
   },
   "definitions": {
-    "blockSnippetUse": {
-      "description": "C2-A-221: a snippet use in a list of blocks has the mode block",
-      "type": "object",
-      "allOf": [
-        {
-          "$ref": "#/$defs/snippet_use"
-        }
-      ],
-      "properties": {
-        "mode": {
-          "const": "block"
-        }
-      }
-    },
-    "inlineSnippetUse": {
-      "description": "C2-A-221: a snippet use in a list of inline nodes has the mode inline",
-      "type": "object",
-      "allOf": [
-        {
-          "$ref": "#/$defs/snippet_use"
-        }
-      ],
-      "properties": {
-        "mode": {
-          "const": "inline"
-        }
-      }
-    },
     "metadata": {
       "type": "object",
       "properties": {
@@ -19565,7 +20369,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -19600,7 +20404,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "subtitle": {
@@ -19683,7 +20503,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -19718,7 +20538,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "authors": {
@@ -19813,7 +20649,7 @@
                     "$ref": "#/$defs/smart_punctuation"
                   },
                   {
-                    "$ref": "#/definitions/inlineSnippetUse"
+                    "$ref": "#/$defs/snippet_use"
                   },
                   {
                     "$ref": "#/$defs/soft_break"
@@ -19848,7 +20684,23 @@
                   {
                     "$ref": "#/$defs/xref"
                   }
-                ]
+                ],
+                "not": {
+                  "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "snippet_use"
+                    },
+                    "mode": {
+                      "const": "block"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "mode"
+                  ]
+                }
               }
             },
             "containerTitle": {
@@ -19931,7 +20783,7 @@
                     "$ref": "#/$defs/smart_punctuation"
                   },
                   {
-                    "$ref": "#/definitions/inlineSnippetUse"
+                    "$ref": "#/$defs/snippet_use"
                   },
                   {
                     "$ref": "#/$defs/soft_break"
@@ -19966,7 +20818,23 @@
                   {
                     "$ref": "#/$defs/xref"
                   }
-                ]
+                ],
+                "not": {
+                  "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "snippet_use"
+                    },
+                    "mode": {
+                      "const": "block"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "mode"
+                  ]
+                }
               }
             },
             "authors": {
@@ -20330,7 +21198,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -20365,7 +21233,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "subtitle": {
@@ -20448,7 +21332,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/definitions/inlineSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -20483,7 +21367,23 @@
               {
                 "$ref": "#/$defs/xref"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "block"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "authors": {
@@ -20578,7 +21478,7 @@
                     "$ref": "#/$defs/smart_punctuation"
                   },
                   {
-                    "$ref": "#/definitions/inlineSnippetUse"
+                    "$ref": "#/$defs/snippet_use"
                   },
                   {
                     "$ref": "#/$defs/soft_break"
@@ -20613,7 +21513,23 @@
                   {
                     "$ref": "#/$defs/xref"
                   }
-                ]
+                ],
+                "not": {
+                  "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "snippet_use"
+                    },
+                    "mode": {
+                      "const": "block"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "mode"
+                  ]
+                }
               }
             },
             "containerTitle": {
@@ -20696,7 +21612,7 @@
                     "$ref": "#/$defs/smart_punctuation"
                   },
                   {
-                    "$ref": "#/definitions/inlineSnippetUse"
+                    "$ref": "#/$defs/snippet_use"
                   },
                   {
                     "$ref": "#/$defs/soft_break"
@@ -20731,7 +21647,23 @@
                   {
                     "$ref": "#/$defs/xref"
                   }
-                ]
+                ],
+                "not": {
+                  "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "snippet_use"
+                    },
+                    "mode": {
+                      "const": "block"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "mode"
+                  ]
+                }
               }
             },
             "authors": {
@@ -20825,7 +21757,7 @@
                       "$ref": "#/$defs/section"
                     },
                     {
-                      "$ref": "#/definitions/blockSnippetUse"
+                      "$ref": "#/$defs/snippet_use"
                     },
                     {
                       "$ref": "#/$defs/table"
@@ -20833,7 +21765,23 @@
                     {
                       "$ref": "#/$defs/thematic_break"
                     }
-                  ]
+                  ],
+                  "not": {
+                    "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "const": "snippet_use"
+                      },
+                      "mode": {
+                        "const": "inline"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "mode"
+                    ]
+                  }
                 }
               }
             }
@@ -20912,7 +21860,7 @@
                       "$ref": "#/$defs/section"
                     },
                     {
-                      "$ref": "#/definitions/blockSnippetUse"
+                      "$ref": "#/$defs/snippet_use"
                     },
                     {
                       "$ref": "#/$defs/table"
@@ -20920,7 +21868,23 @@
                     {
                       "$ref": "#/$defs/thematic_break"
                     }
-                  ]
+                  ],
+                  "not": {
+                    "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "const": "snippet_use"
+                      },
+                      "mode": {
+                        "const": "inline"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "mode"
+                    ]
+                  }
                 }
               }
             }
@@ -20982,7 +21946,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/definitions/blockSnippetUse"
+                "$ref": "#/$defs/snippet_use"
               },
               {
                 "$ref": "#/$defs/table"
@@ -20990,7 +21954,23 @@
               {
                 "$ref": "#/$defs/thematic_break"
               }
-            ]
+            ],
+            "not": {
+              "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "snippet_use"
+                },
+                "mode": {
+                  "const": "inline"
+                }
+              },
+              "required": [
+                "type",
+                "mode"
+              ]
+            }
           }
         },
         "keywords": {
@@ -21152,7 +22132,7 @@
                     "$ref": "#/$defs/smart_punctuation"
                   },
                   {
-                    "$ref": "#/definitions/inlineSnippetUse"
+                    "$ref": "#/$defs/snippet_use"
                   },
                   {
                     "$ref": "#/$defs/soft_break"
@@ -21187,7 +22167,23 @@
                   {
                     "$ref": "#/$defs/xref"
                   }
-                ]
+                ],
+                "not": {
+                  "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "snippet_use"
+                    },
+                    "mode": {
+                      "const": "block"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "mode"
+                  ]
+                }
               }
             }
           },
@@ -21259,7 +22255,7 @@
                     "$ref": "#/$defs/section"
                   },
                   {
-                    "$ref": "#/definitions/blockSnippetUse"
+                    "$ref": "#/$defs/snippet_use"
                   },
                   {
                     "$ref": "#/$defs/table"
@@ -21267,7 +22263,23 @@
                   {
                     "$ref": "#/$defs/thematic_break"
                   }
-                ]
+                ],
+                "not": {
+                  "$comment": "C2-A-221: a snippet use takes the mode of its slot",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "snippet_use"
+                    },
+                    "mode": {
+                      "const": "inline"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "mode"
+                  ]
+                }
               }
             }
           },
