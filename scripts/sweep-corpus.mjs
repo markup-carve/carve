@@ -282,9 +282,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const recorded = JSON.parse(readFileSync(resolve(file), 'utf8')).corpus
       return existsSync(recorded) ? recorded : resolve(dirname(resolve(file)), basename(recorded))
     }
-    const replayed = new Set(files.flatMap(file => JSON.parse(readFileSync(caseFile(file), 'utf8')).map(c => c.id)))
-    const missing = corpus.filter(c => !replayed.has(c.id))
-    if (missing.length) throw new Error(`sweep-corpus: prune needs a full replay, the reports skip ${missing.length} cases (${missing[0].id}, ...)`)
+    // A case replayed against an older input or expected output (before an accept) proves nothing now.
+    const key = c => JSON.stringify([c.input, c.expected])
+    const replayed = new Map(files.flatMap(file => JSON.parse(readFileSync(caseFile(file), 'utf8')).map(c => [c.id, key(c)])))
+    const missing = corpus.filter(c => replayed.get(c.id) !== key(c))
+    if (missing.length) throw new Error(`sweep-corpus: prune needs a full replay of the current corpus, the reports skip or predate ${missing.length} cases (${missing[0].id}, ...)`)
     const { allow, stale } = pruneAllow({ allow: JSON.parse(readFileSync(allowFile, 'utf8')), failures, engine, corpus })
     writeAllow(allow)
     updateManifest(m => ({ ...m, allowed: { ...m.allowed, [engine]: Object.keys(allow[engine]).length } }))
