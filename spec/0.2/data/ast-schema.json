@@ -476,7 +476,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -579,7 +579,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -1011,7 +1011,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -1287,7 +1287,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -1715,7 +1715,7 @@
                           "$ref": "#/$defs/smart_punctuation"
                         },
                         {
-                          "$ref": "#/$defs/snippet_use"
+                          "$ref": "#/definitions/inlineSnippetUse"
                         },
                         {
                           "$ref": "#/$defs/soft_break"
@@ -1809,7 +1809,7 @@
                           "$ref": "#/$defs/section"
                         },
                         {
-                          "$ref": "#/$defs/snippet_use"
+                          "$ref": "#/definitions/blockSnippetUse"
                         },
                         {
                           "$ref": "#/$defs/table"
@@ -1905,7 +1905,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -2139,7 +2139,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -2230,7 +2230,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -2680,7 +2680,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -2965,7 +2965,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -3089,7 +3089,7 @@
                     "$ref": "#/$defs/smart_punctuation"
                   },
                   {
-                    "$ref": "#/$defs/snippet_use"
+                    "$ref": "#/definitions/inlineSnippetUse"
                   },
                   {
                     "$ref": "#/$defs/soft_break"
@@ -3213,7 +3213,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -3514,7 +3514,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -4158,7 +4158,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -4761,7 +4761,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -5196,7 +5196,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -5478,7 +5478,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -5736,7 +5736,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -5837,7 +5837,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -6107,7 +6107,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -6198,7 +6198,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -6462,7 +6462,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -6817,7 +6817,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -7075,7 +7075,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -7309,7 +7309,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -8082,7 +8082,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -8373,7 +8373,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -8819,7 +8819,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -9034,7 +9034,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -9311,7 +9311,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -9444,7 +9444,7 @@
                   "$ref": "#/$defs/smart_punctuation"
                 },
                 {
-                  "$ref": "#/$defs/snippet_use"
+                  "$ref": "#/definitions/inlineSnippetUse"
                 },
                 {
                   "$ref": "#/$defs/soft_break"
@@ -9563,7 +9563,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -9959,7 +9959,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -10246,7 +10246,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -10528,7 +10528,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -10815,7 +10815,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -11274,7 +11274,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -11995,7 +11995,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -13004,7 +13004,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -13898,7 +13898,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -14157,7 +14157,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -14638,7 +14638,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -15208,7 +15208,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -15490,7 +15490,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -15772,7 +15772,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -16054,7 +16054,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -16336,7 +16336,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -17135,7 +17135,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -18667,7 +18667,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -19138,7 +19138,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -19256,7 +19256,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -19454,6 +19454,34 @@
     }
   },
   "definitions": {
+    "blockSnippetUse": {
+      "description": "C2-A-221: a snippet use in a list of blocks has the mode block",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/snippet_use"
+        }
+      ],
+      "properties": {
+        "mode": {
+          "const": "block"
+        }
+      }
+    },
+    "inlineSnippetUse": {
+      "description": "C2-A-221: a snippet use in a list of inline nodes has the mode inline",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/snippet_use"
+        }
+      ],
+      "properties": {
+        "mode": {
+          "const": "inline"
+        }
+      }
+    },
     "metadata": {
       "type": "object",
       "properties": {
@@ -19537,7 +19565,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -19655,7 +19683,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -19785,7 +19813,7 @@
                     "$ref": "#/$defs/smart_punctuation"
                   },
                   {
-                    "$ref": "#/$defs/snippet_use"
+                    "$ref": "#/definitions/inlineSnippetUse"
                   },
                   {
                     "$ref": "#/$defs/soft_break"
@@ -19903,7 +19931,7 @@
                     "$ref": "#/$defs/smart_punctuation"
                   },
                   {
-                    "$ref": "#/$defs/snippet_use"
+                    "$ref": "#/definitions/inlineSnippetUse"
                   },
                   {
                     "$ref": "#/$defs/soft_break"
@@ -20302,7 +20330,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -20420,7 +20448,7 @@
                 "$ref": "#/$defs/smart_punctuation"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/inlineSnippetUse"
               },
               {
                 "$ref": "#/$defs/soft_break"
@@ -20550,7 +20578,7 @@
                     "$ref": "#/$defs/smart_punctuation"
                   },
                   {
-                    "$ref": "#/$defs/snippet_use"
+                    "$ref": "#/definitions/inlineSnippetUse"
                   },
                   {
                     "$ref": "#/$defs/soft_break"
@@ -20668,7 +20696,7 @@
                     "$ref": "#/$defs/smart_punctuation"
                   },
                   {
-                    "$ref": "#/$defs/snippet_use"
+                    "$ref": "#/definitions/inlineSnippetUse"
                   },
                   {
                     "$ref": "#/$defs/soft_break"
@@ -20797,7 +20825,7 @@
                       "$ref": "#/$defs/section"
                     },
                     {
-                      "$ref": "#/$defs/snippet_use"
+                      "$ref": "#/definitions/blockSnippetUse"
                     },
                     {
                       "$ref": "#/$defs/table"
@@ -20884,7 +20912,7 @@
                       "$ref": "#/$defs/section"
                     },
                     {
-                      "$ref": "#/$defs/snippet_use"
+                      "$ref": "#/definitions/blockSnippetUse"
                     },
                     {
                       "$ref": "#/$defs/table"
@@ -20954,7 +20982,7 @@
                 "$ref": "#/$defs/section"
               },
               {
-                "$ref": "#/$defs/snippet_use"
+                "$ref": "#/definitions/blockSnippetUse"
               },
               {
                 "$ref": "#/$defs/table"
@@ -21124,7 +21152,7 @@
                     "$ref": "#/$defs/smart_punctuation"
                   },
                   {
-                    "$ref": "#/$defs/snippet_use"
+                    "$ref": "#/definitions/inlineSnippetUse"
                   },
                   {
                     "$ref": "#/$defs/soft_break"
@@ -21231,7 +21259,7 @@
                     "$ref": "#/$defs/section"
                   },
                   {
-                    "$ref": "#/$defs/snippet_use"
+                    "$ref": "#/definitions/blockSnippetUse"
                   },
                   {
                     "$ref": "#/$defs/table"
