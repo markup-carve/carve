@@ -106034,6 +106034,242 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2768",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-009",
+    "C2-I-072"
+   ],
+   "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator. C2-I-072: A collapsed reference whose own text folds to an empty key (C2-I-079) is no reference: its brackets are text.",
+   "summary": "an empty HTML anchor with the collapsed reference carrier imports as a full reference (carve#7341)",
+   "kind": "import",
+   "html": "<p>a <a data-carve-ref=\"u\" data-carve-ref-collapsed href=\"/u\"></a> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "link",
+        "href": "/u",
+        "key": "u",
+        "namespace": "link",
+        "refForm": "full",
+        "children": []
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "a [][u] b\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2769",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-009",
+    "C2-I-072"
+   ],
+   "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator. C2-I-072: A collapsed reference whose own text folds to an empty key (C2-I-079) is no reference: its brackets are text.",
+   "summary": "an empty HTML anchor with the shortcut reference carrier imports as a full reference (carve#7341)",
+   "kind": "import",
+   "html": "<p>a <a data-carve-ref=\"u\" data-carve-ref-shortcut href=\"/u\"></a> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "link",
+        "href": "/u",
+        "key": "u",
+        "namespace": "link",
+        "refForm": "full",
+        "children": []
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "a [][u] b\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2770",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-009",
+    "C2-I-072"
+   ],
+   "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator. C2-I-072: A collapsed reference whose own text folds to an empty key (C2-I-079) is no reference: its brackets are text.",
+   "summary": "an HTML anchor that holds only a space, with the collapsed reference carrier, imports as a full reference in a list item (carve#7341)",
+   "kind": "import",
+   "html": "<ul><li><a data-carve-ref=\"u\" data-carve-ref-collapsed href=\"/u\"> </a></li></ul>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "link",
+            "href": "/u",
+            "key": "u",
+            "namespace": "link",
+            "refForm": "full",
+            "children": [
+             {
+              "type": "text",
+              "value": " "
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "- [ ][u]\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 9
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2771",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-009",
+    "C2-I-072"
+   ],
+   "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator. C2-I-072: A collapsed reference whose own text folds to an empty key (C2-I-079) is no reference: its brackets are text.",
+   "summary": "an HTML image with an empty alt and the shortcut reference carrier imports as a full reference (carve#7341)",
+   "kind": "import",
+   "html": "<p>a <img data-carve-ref=\"u\" data-carve-ref-shortcut src=\"/u\" alt=\"\"> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "image",
+        "src": "/u",
+        "decorative": true,
+        "key": "u",
+        "namespace": "link",
+        "refForm": "full"
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "a ![][u] b\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
