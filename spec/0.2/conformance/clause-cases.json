@@ -107480,7 +107480,7 @@
     "C2-T-003"
    ],
    "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
-   "summary": "carve#7402: a block attribute in a footnote body is dropped at the footnote end",
+   "summary": "carve#7402: a block attribute in a footnote body is dropped at the footnote end; the note placement is left to the engine",
    "kind": "cli",
    "args": [
     "import",
@@ -107492,7 +107492,6 @@
    "options": {},
    "expected": {
     "status": 0,
-    "stdout": "ref[^n]\n\n[^n]: %%\n\nnext\n",
     "stderrDiagnostics": [
      {
       "code": "import-attribute-dropped",
