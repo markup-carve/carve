@@ -104745,6 +104745,38 @@
     "carve": "[^n]\\: y\n[^n]\\: # H\n\n---\n[H][]\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-2734",
+   "clauses": [
+    "C2-W-040",
+    "C2-B-119"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "carve-rs#5244: an admonition title ending in an escaped backslash is a fixed point of fmt",
+   "kind": "format",
+   "input": "::: note \"a\\\\\"\nb\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: note \"a\\\\\"\nb\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2735",
+   "clauses": [
+    "C2-W-040",
+    "C2-B-119"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "carve-rs#5244: an escaped backslash before punctuation in an admonition title is a fixed point of fmt",
+   "kind": "format",
+   "input": "::: note \"x --\\\\> y\"\nb\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: note \"x --\\\\> y\"\nb\n:::\n"
+   },
+   "from": []
   }
  ]
 }
