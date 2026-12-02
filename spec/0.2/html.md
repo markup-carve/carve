@@ -2276,7 +2276,7 @@ Middle.
 
 Importing this HTML gives the paragraphs `A[^n], B[^m] and ^[inline] C[^n].` and `Middle.`, then `[^n]: N.` and `[^m]: M.` in the order of the notes. The definition of `u` is gone, and so are the places of the two others.
 
-**C2-H-188** Round trip is promised only for HTML that the renderer wrote with `roundtrip` on and that was not changed afterwards. For such HTML the importer recovers each fact that a carrier names. It does not recover what has no carrier: the sidecar facts of C2-H-119 and the facts that HTML and the carriers do not hold.
+**C2-H-188** Round trip is promised only for HTML that the renderer wrote with `roundtrip` on and that was not changed afterwards. For such HTML the importer recovers each fact that a carrier names. It does not recover what has no carrier: the sidecar facts of C2-H-119 and the facts that HTML and the carriers do not hold. Comments (C2-H-069) and frontmatter (C2-H-070) are examples of facts the render does not write.
 
 **C2-H-195** The facts of this table are known not to survive a render with `roundtrip` and an import, in addition to the sidecar facts of C2-H-119 and the definitions of C2-H-193 and C2-H-194. 0.2.0 adds no carrier for them. Each row gives a minimal input, in which `⏎` stands for a line break, and the source that the import gives back as the canonical writer spells it. Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22, 23 and 28.
 
