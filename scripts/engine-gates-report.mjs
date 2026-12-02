@@ -62,6 +62,7 @@ export function failureLines({ ratchet = {}, sweep = {} }) {
     if (row && / and \d+ more\.$/.test(row)) lines.push(`ratchet: ${row.match(/and \d+ more/)[0]} in ratchet.md of the job artifact`)
   }
   if (sweep.json) for (const row of sweep.json.unexpected) lines.push(`sweep corpus difference: ${row.id}${row.error ? ` (error ${row.error})` : ''}`)
+  // Without sweep.json (a stored replay's carve commit from before it) the markdown lists 25; the artifact has all.
   else for (const m of sweep.md?.matchAll(/^- (`[^`]+`.*|and \d+ more.*)$/gm) ?? []) lines.push(`sweep corpus difference: ${m[1]}`)
   return lines
 }
@@ -103,9 +104,12 @@ async function main() {
     const report = readText(resolve(gates, 'report.md')) || 'No report: the gates job stopped before it wrote one.'
     try {
       // Read the live body right before the write so edits made while the gates ran are kept.
-      const { body } = await api(`/repos/${repo}/pulls/${pr}`)
+      const { body, head } = await api(`/repos/${repo}/pulls/${pr}`)
+      // A newer push has its own run; an older run finishing late must not overwrite that report.
+      if (process.env.HEAD_SHA && head?.sha !== process.env.HEAD_SHA) return console.log(`engine-gates-report: ${repo}#${pr} moved to ${head?.sha}; this run's report stays in the job summary`)
       const updated = withBlock(body, fittedBlock(body, line, report))
       if (updated === body) return console.log('engine-gates-report: the PR body already holds this report')
+      if (updated.length > bodyLimit) return console.log('::warning::the PR body leaves no room for the conformance gates report; see the job summary')
       await api(`/repos/${repo}/pulls/${pr}`, { method: 'PATCH', body: JSON.stringify({ body: updated }) })
       console.log(`engine-gates-report: report written to the end of ${repo}#${pr}`)
     } catch (error) {
