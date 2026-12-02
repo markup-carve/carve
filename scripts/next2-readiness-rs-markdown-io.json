@@ -56,12 +56,42 @@
     },
     {
       "id": "REG-RS5181",
-      "summary": "GFM import keeps an escaped-pipe note label in a table cell as text (carve-rs#5181)",
+      "summary": "GFM import resolves an escaped-pipe note call in a table cell to a definition that interrupts a paragraph (carve-rs#5181, carve#7386)",
       "kind": "import",
       "importFormat": "gfm",
       "input": "Para[^a|b]\n[^a|b]: Note.\n\n| T[^a\\|b] |\n|---|\n",
       "expected": {
-        "carve": "Para[^a|b]\n\n|= T\\[^a\\|b] |\n\n[^a|b]: Note.\n"
+        "carve": "Para[^a%7Cb]\n\n|= T[^a%7Cb] |\n\n[^a%7Cb]: Note.\n"
+      }
+    },
+    {
+      "id": "REG-7386-QUOTE",
+      "summary": "GFM import resolves an escaped-pipe note call in a quoted table cell (carve#7386)",
+      "kind": "import",
+      "importFormat": "gfm",
+      "input": "[^a|b]: Note.\n\n> | T[^a\\|b] |\n> |---|\n",
+      "expected": {
+        "carve": "> |= T[^a%7Cb] |\n\n[^a%7Cb]: Note.\n"
+      }
+    },
+    {
+      "id": "REG-7386-LIST",
+      "summary": "GFM import resolves an escaped-pipe note call in a listed table cell (carve#7386)",
+      "kind": "import",
+      "importFormat": "gfm",
+      "input": "[^a|b]: Note.\n\n- | T[^a\\|b] |\n  |---|\n",
+      "expected": {
+        "carve": "- |= T[^a%7Cb] |\n\n[^a%7Cb]: Note.\n"
+      }
+    },
+    {
+      "id": "REG-7386-BREAK",
+      "summary": "GFM import resolves an escaped-pipe note call in a table cell to a definition after a thematic break (carve#7386)",
+      "kind": "import",
+      "importFormat": "gfm",
+      "input": "---\n[^a|b]: Note.\n\n| [^a\\|b] |\n|---|\n",
+      "expected": {
+        "carve": "***\n\n|= [^a%7Cb] |\n\n[^a%7Cb]: Note.\n"
       }
     }
   ]
