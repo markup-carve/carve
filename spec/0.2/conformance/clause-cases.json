@@ -105953,6 +105953,37 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2766",
+   "clauses": ["C2-B-146", "C2-W-117", "C2-W-015", "C2-W-011"],
+   "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss C2-W-015: A paragraph promoted to a block image is written as its source spelling, the image alone on its line. C2-W-011: a decorative image, `decorative: true` and no `alt` (C2-A-115), which is written with empty brackets and not reported",
+   "summary": "carve#7345: imported empty figure caption is omitted without losing the image role",
+   "kind": "import",
+   "html": "<figure><img src=\"i.png\" alt=\"\"><figcaption><a></a></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [{"type": "paragraph", "role": "image", "children": [{"type": "image", "src": "i.png", "decorative": true}], "caption": {"type": "caption", "children": []}}],
+    "carve": "![](i.png)\n",
+    "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/caption"}],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2767",
+   "clauses": ["C2-B-146", "C2-W-117"],
+   "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "carve#7345: an empty code caption is omitted with one caption loss",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "2.0", "children": [{"type": "code_block", "value": "x\n", "caption": {"type": "caption", "children": []}}]},
+   "options": {},
+   "expected": {
+    "carve": "```\nx\n```\n",
+    "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/caption"}],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
