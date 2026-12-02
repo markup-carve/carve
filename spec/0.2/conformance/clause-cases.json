@@ -107644,6 +107644,46 @@
    },
    "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
    "from": []
+  },
+  {
+   "id": "CC-2813",
+   "clauses": [
+    "C2-W-005",
+    "C2-W-154",
+    "C2-W-155",
+    "C2-B-137"
+   ],
+   "why": "C2-W-005: Where the spelling a clause names would not parse back to the tree it was written from, the writer takes the smallest departure that restores the tree, and another spelling of the same construct is preferred over a different construct. C2-B-137: Such a line is not seen by block structure: no rule that opens, continues, interrupts or closes a block sees it, and it counts neither as a content line nor as a blank line.",
+   "summary": "fmt takes the one-space departure for a list ending in a table and a blank-separated comment before a typed opener (carve#7367)",
+   "kind": "format",
+   "input": " . q\n   | x |\n\n%% x\n ---toml\n",
+   "options": {},
+   "expected": {
+    "carve": " . q\n\n   | x |\n\n   %% x\n\n ---toml\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2814",
+   "clauses": [
+    "C2-W-005",
+    "C2-W-154",
+    "C2-W-155",
+    "C2-B-137"
+   ],
+   "why": "C2-W-005: Where the spelling a clause names would not parse back to the tree it was written from, the writer takes the smallest departure that restores the tree, and another spelling of the same construct is preferred over a different construct. C2-B-137: Such a line is not seen by block structure: no rule that opens, continues, interrupts or closes a block sees it, and it counts neither as a content line nor as a blank line.",
+   "summary": "fmt takes the one-space departure for a description list ending in a table and a blank-separated comment before a typed opener (carve#7367)",
+   "kind": "format",
+   "input": " :: t\n : q\n   | x |\n\n %% x\n ---toml\n",
+   "options": {},
+   "expected": {
+    "carve": " :: t\n : q\n\n   | x |\n\n   %% x\n\n ---toml\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
