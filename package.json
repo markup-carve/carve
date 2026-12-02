@@ -29,7 +29,7 @@
     "test": "node scripts/run-tests.mjs"
   },
   "devDependencies": {
-    "@markup-carve/carve": "github:markup-carve/carve-js#06565335d761f16d82c76c439bfdeb915027aa75",
+    "@markup-carve/carve": "github:markup-carve/carve-js#72629c520a4f814b7e352428d3867454c81f8d33",
     "@markup-carve/carve-css": "github:markup-carve/carve-css#ad402980774f107c239cc03afc13f8e18c634eb8",
     "@markup-carve/carve-grammars": "github:markup-carve/carve-grammars#e70587fdb7bb1babe5c1acca8f19875623869826",
     "@markup-carve/vite-plugin-carve": "git+https://github.com/markup-carve/vite-plugin-carve.git#ac9ff163a480e602dd066abb8e0b9bd06b9fe3b7",

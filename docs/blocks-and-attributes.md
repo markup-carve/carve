@@ -856,11 +856,14 @@ The name starts with a letter or `_`, goes on with letters, digits, `_` and `-`,
 
 The leaf form `::name[label]{attrs}` is the block counterpart: one line with nothing else on it, for embeds and placeholders that have no body. Without an extension that claims the name, it renders as `<div class="ext-name">` around the label. An attribute line above it works as on any block. The line has to stand on its own: below paragraph text it is part of that paragraph, and text behind the bracket makes the whole line a paragraph.
 
+::: compare
 ```crv
 ::youtube[Launch video]{v=dQw4w9WgXcQ}
 ```
-
-renders as `<div class="ext-youtube" v="dQw4w9WgXcQ">Launch video</div>`.
+```html
+<div class="ext-youtube" v="dQw4w9WgXcQ">Launch video</div>
+```
+:::
 
 ## Consumed structural keys
 
