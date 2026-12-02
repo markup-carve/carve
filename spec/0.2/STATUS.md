@@ -993,3 +993,10 @@ C2-X-081 restores the 0.1 output budget of repeated `::: toc` placements: they s
 C2-M-043 names `figure_group` among the blocks that carry a caption, so a figure around one figure group collapses into it, and C2-M-118 repairs a figure group that an import places inside another one into a div with the class `figure`, its caption as the div's last blocks, reported with `import-structure-repaired`. Examples 66 to 69 of `import-html.md` and clause cases CC-2736 to CC-2744. Today every engine leaves `figure_group` out of its caption-slot test and stacks two groups: `carve-js` and `carve-rs` refuse the import with `structure-unspellable`, and `carve-php` writes nested fences with no report.
 
 - `carve-js` first, then `carve-php` and `carve-rs`: count `figure_group` in the caption-slot test and repair nested groups.
+
+## Engine gaps from the Djot block attribute ruling of 2 December (#7402)
+
+On Djot import a block attribute applies only to the next block in its own container. A group that a container close, a blank line or the end of the document leaves pending is dropped and reported as `import-attribute-dropped` with `foreignType` `block_attributes`, where djot.js 0.3.2 carries it onto the next block outside. Clause cases CC-2695 to CC-2699 and CC-2800 to CC-2808, readiness case REG-RS5212.
+
+- `carve-js`: markup-carve/carve-js#6105.
+- `carve-php` and `carve-rs`: port it (CC-2695 to CC-2699, CC-2800 to CC-2808, REG-RS5212).
