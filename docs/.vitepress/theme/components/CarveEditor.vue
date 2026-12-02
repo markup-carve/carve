@@ -513,6 +513,12 @@ defineExpose({
       userEvent: 'input.format',
     })
   },
+  select(from: number, to: number): void {
+    const v = view.value
+    if (!v) return
+    v.dispatch({ selection: { anchor: from, head: to }, scrollIntoView: true })
+    v.focus()
+  },
   scroller: () => view.value?.scrollDOM ?? null,
   // Fractional 1-based source line at the top of the visible area.
   topLine(): number {
