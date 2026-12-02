@@ -1,0 +1,121 @@
+{
+  "cases": [
+    {
+      "id": "REG-RS5212",
+      "summary": "Djot import keeps a pending attribute past a closed div for a reference link (carve-rs#5212)",
+      "kind": "import",
+      "importFormat": "djot",
+      "input": "::: box\n{.a}\n:::\n[r]: /u\n\n[x][r]\n",
+      "expected": {
+        "carve": "::: box\n\n:::\n\n[x](/u){.a}\n"
+      }
+    },
+    {
+      "id": "REG-RS5212-CLASS",
+      "summary": "Djot import lets a link's own class replace its definition's (carve-rs#5212)",
+      "kind": "import",
+      "importFormat": "djot",
+      "input": "{.a title=\"a|b\"}\n[^n]:/u\n\n[x][^n]{.b}\n",
+      "expected": {
+        "carve": "[x](/u \"a|b\"){.b}\n"
+      }
+    },
+    {
+      "id": "REG-RS5213",
+      "summary": "Djot import reads a row with a pipe inside a quoted attribute as a paragraph (carve-rs#5213)",
+      "kind": "import",
+      "importFormat": "djot",
+      "input": "| a{title=\"`x|y`\"} |\n",
+      "expected": {
+        "carve": "\\| [a]{title=\"`x|y`\"} |\n"
+      }
+    },
+    {
+      "id": "REG-RS5214",
+      "summary": "Djot import keeps nested note paragraphs with their own note (carve-rs#5214)",
+      "kind": "import",
+      "importFormat": "djot",
+      "input": "[^a]: a\n\n  [^m]: m\n\n   {.c}\n   [^n]: note\n\n   more\n\n  tail\n\nx[^n][^m][^a]\n",
+      "expected": {
+        "carve": "[^a]: a\n\n  tail\n\n[^m]: m\n\n  more\n\n[^n]: note\n\nx[^n][^m][^a]\n"
+      }
+    },
+    {
+      "id": "REG-RS5215",
+      "summary": "Djot import continues a listed quote after a finished attribute line (carve-rs#5215)",
+      "kind": "import",
+      "importFormat": "djot",
+      "input": "- > {.c}\n  > [^n]: note\n\nx[^n]\n",
+      "expected": {
+        "carve": "- >\n\n[^n]: note\n\nx[^n]\n"
+      }
+    },
+    {
+      "id": "REG-RS5216",
+      "summary": "Djot import ends a definition destination at its line (carve-rs#5216)",
+      "kind": "import",
+      "importFormat": "djot",
+      "input": "- [r]:/u_r`d\n  _tail\n\n[x][r]\n",
+      "expected": {
+        "carve": "- _tail\n\n[x](/u_r%60d)\n"
+      }
+    },
+    {
+      "id": "REG-RS5217",
+      "summary": "Djot import refuses a raw format holding a backtick (carve-rs#5217)",
+      "kind": "import",
+      "importFormat": "djot",
+      "input": "![`x`{=a`b}](u)\n",
+      "expected": {
+        "carve": "![`x`{=a`b}](u)`\n"
+      }
+    },
+    {
+      "id": "REG-RS5219",
+      "summary": "Djot import keeps an image whose alt holds a form feed line (carve-rs#5219)",
+      "kind": "import",
+      "importFormat": "djot",
+      "input": "![*a*\n\f\nb](/u)",
+      "expected": {
+        "children": [
+          {
+            "type": "paragraph",
+            "role": "image",
+            "children": [
+              {
+                "type": "image",
+                "src": "/u",
+                "alt": "a\n\f\nb"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "field-unspellable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "REG-RS5220",
+      "summary": "Djot import reads a bare caret label as a link label (carve-rs#5220)",
+      "kind": "import",
+      "importFormat": "djot",
+      "input": "[r]: /u\n\n[^][r]\n",
+      "expected": {
+        "carve": "[\\^](/u)\n"
+      }
+    },
+    {
+      "id": "REG-RS5239",
+      "summary": "Djot import keeps a hard break before CRLF (carve-rs#5239)",
+      "kind": "import",
+      "importFormat": "djot",
+      "input": "a\\\r\nb\r\n",
+      "expected": {
+        "carve": "a\\\nb\n"
+      }
+    }
+  ]
+}
