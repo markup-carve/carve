@@ -105936,8 +105936,8 @@
  },
   {
    "id": "CC-2765",
-   "clauses": ["C2-M-050", "C2-M-023"],
-   "why": "C2-M-050: `<a>` without an `href` is its content C2-M-023: A paragraph whose only content is one image is an image paragraph",
+   "clauses": ["C2-M-050", "C2-M-013"],
+   "why": "C2-M-050: `<a>` without an `href` is its content C2-M-013: A run that holds only `<img>` elements, whitespace and comments gives one image paragraph per `<img>`",
    "summary": "carve#7343: a transparent anchor around a list image imports without writer loss",
    "kind": "import",
    "html": "<ul><li><a><img src=\"i.png\" alt=\"a\"></a></li></ul>",
