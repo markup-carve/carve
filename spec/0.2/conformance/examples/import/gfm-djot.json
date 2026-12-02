@@ -30,6 +30,32 @@
    }
   },
   {
+   "id": "CC-2775",
+   "importFormat": "djot",
+   "input": "[[a](u) b](v)",
+   "options": {},
+   "expected": {
+    "carve": "[[a](u) b](v)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "CC-2776",
+   "importFormat": "djot",
+   "input": "> [[b][k2] y][] and [z](u)",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {"code": "structure-unspellable"},
+     {"code": "structure-unspellable"},
+     {"code": "field-unspellable", "path": "/children/0/children/0/children/0/key"}
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   }
+  },
+  {
    "id": "import-html-title-quoted-code-span-6041",
    "importFormat": "html",
    "input": "<aside class=\"admonition note\"><p class=\"admonition-title\"><code>x\"y</code> <strong>s</strong> tail</p><p>b</p></aside>",
