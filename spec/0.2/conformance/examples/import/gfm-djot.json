@@ -30,6 +30,17 @@
    }
   },
   {
+   "id": "import-djot-nested-braced-php6489",
+   "importFormat": "djot",
+   "input": "{*a {*b*} c*}\n\n{_a {_b_} c_}\n",
+   "options": {},
+   "expected": {
+    "carve": "{*a {*b*} c*}\n\n{/a {/b/} c/}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "CC-2775",
    "importFormat": "djot",
    "input": "[[a](u) b](v)",

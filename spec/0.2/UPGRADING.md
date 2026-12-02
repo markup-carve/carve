@@ -1581,6 +1581,7 @@ The carve-php 0.1.18 test suite turned up these changes beyond the JavaScript ro
 | --- | --- | --- | --- |
 | Blank line before a list in a description | `:: t` ⏎ `: e` ⏎ ⏎ `  - a` formats to `:: t` ⏎ `: e` ⏎ `  - a` | The blank line stays | The blank line stands inside the description, before its later block (C2-W-030, C2-W-060). The HTML is the same. |
 | Code span line that opens a fence | A code value whose later line is ```` ```! ```` or `::: !` is written as is and reads back | The writer refuses the value with `field-unspellable`, since that line now opens a code block or a div | A later line of a code span that opens a block has no spelling (C2-W-016); a fence run opens with any word behind it (C2-B-119, C2-B-122, C2-B-225). |
+| Lone CR at the end of a line | `a` and a CR formats to `a` | `fmt` reports `field-unspellable` at the text and writes no source | The writer ends every line with LF, and a CR before an LF is no content, so the CR has no spelling (C2-B-010, C2-W-016). Convert CR line endings to LF first. |
 
 ### Rust output changes found by the 0.1.14 tests
 
