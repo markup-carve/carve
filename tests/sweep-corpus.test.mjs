@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { check, sample, loadCorpus, markdown, accept, allowDifferences } from '../scripts/sweep-corpus.mjs'
+import { check, sample, loadCorpus, markdown, accept, allowDifferences, pruneAllow } from '../scripts/sweep-corpus.mjs'
 
 const cases = Array.from({ length: 50 }, (_, i) => ({ id: `format/case-${i}` }))
 
@@ -60,4 +60,12 @@ test('allow adds only the differences not already allowed, under the given ticke
   assert.deepEqual(result.added, ['import/b'])
   assert.deepEqual(result.allow.rs, { 'format/a': 'carve-rs#1', 'import/b': 'carve#2' })
   assert.throws(() => allowDifferences({ allow, failures: { 'format/x': {} }, engine: 'rs', ticket: 'carve#2', corpus }), /outside the corpus/)
+})
+
+test('prune drops only the allow entries of the engine whose cases match again', () => {
+  const allow = { php: { 'format/case-1': 'carve-php#1', 'format/case-2': 'carve-php#2' }, rs: { 'format/case-2': 'carve-rs#3' } }
+  const failures = { 'format/case-1': { status: 'fail', carve: 'x\n' } }
+  const result = pruneAllow({ allow, failures, engine: 'php', corpus: cases })
+  assert.deepEqual(result.allow, { php: { 'format/case-1': 'carve-php#1' }, rs: { 'format/case-2': 'carve-rs#3' } })
+  assert.deepEqual(result.stale.map(r => r.id), ['format/case-2'])
 })

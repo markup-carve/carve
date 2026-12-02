@@ -244,7 +244,8 @@ is listed with its ticket in `tests/sweep-corpus/allow.json`. Pull requests and
 main pushes replay a fixed sample of 2,000 cases, the nightly run replays all of
 them, and a case that matched when frozen and differs now fails the check. The
 report lists allowed differences that match again, so the allow list shrinks as
-fixes land. `scripts/sweep-corpus.mjs` documents how the corpus was built.
+fixes land: `sweep-corpus.mjs prune --engine=<engine>` drops them, given the
+reports of a full replay of that engine. `scripts/sweep-corpus.mjs` documents how the corpus was built.
 
 A ruled change can move output the engines agreed on when the corpus was
 frozen. Once carve-js main implements it, a carve pull request moves the
