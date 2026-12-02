@@ -26565,96 +26565,72 @@
    ],
    "clauseScope": "example",
    "kind": "render",
-   "input": "{#v}\n::youtube[Launch *video*]{.wide v=dQw4w9WgXcQ}\n\n::embed[]",
+   "input": "{#intro}\n::youtube[dQw4w9WgXcQ]{title=\"Never gonna give you up\" width=640}\n\n::embed[]",
    "options": {},
    "expected": {
-    "html": "<div id=\"v\" class=\"ext-youtube wide\" v=\"dQw4w9WgXcQ\">Launch <strong>video</strong></div>\n<div class=\"ext-embed\"></div>",
+    "html": "<div id=\"intro\" class=\"ext-youtube\" title=\"Never gonna give you up\" width=\"640\">dQw4w9WgXcQ</div>\n<div class=\"ext-embed\"></div>",
     "tree": {
-     "type": "document",
      "astVersion": "2.0",
      "children": [
       {
-       "type": "leaf_extension",
-       "name": "youtube",
-       "children": [
-        {
-         "type": "text",
-         "value": "Launch ",
-         "pos": {
-          "startLine": 2,
-          "endLine": 2,
-          "startColumn": 11,
-          "endColumn": 18,
-          "startOffset": 15,
-          "endOffset": 22
-         }
-        },
-        {
-         "type": "strong",
-         "children": [
-          {
-           "type": "text",
-           "value": "video",
-           "pos": {
-            "startLine": 2,
-            "endLine": 2,
-            "startColumn": 19,
-            "endColumn": 24,
-            "startOffset": 23,
-            "endOffset": 28
-           }
-          }
-         ],
-         "pos": {
-          "startLine": 2,
-          "endLine": 2,
-          "startColumn": 18,
-          "endColumn": 25,
-          "startOffset": 22,
-          "endOffset": 29
-         }
-        }
-       ],
        "attrs": {
-        "id": "v",
-        "classes": [
-         "wide"
-        ],
+        "id": "intro",
         "keyValues": [
          [
-          "v",
-          "dQw4w9WgXcQ"
+          "title",
+          "Never gonna give you up"
+         ],
+         [
+          "width",
+          "640"
          ]
         ]
        },
+       "children": [
+        {
+         "pos": {
+          "endColumn": 22,
+          "endLine": 2,
+          "endOffset": 30,
+          "startColumn": 11,
+          "startLine": 2,
+          "startOffset": 19
+         },
+         "type": "text",
+         "value": "dQw4w9WgXcQ"
+        }
+       ],
+       "name": "youtube",
        "pos": {
-        "startLine": 1,
+        "endColumn": 66,
         "endLine": 2,
+        "endOffset": 74,
         "startColumn": 1,
-        "endColumn": 47,
-        "startOffset": 0,
-        "endOffset": 51
-       }
+        "startLine": 1,
+        "startOffset": 0
+       },
+       "type": "leaf_extension"
       },
       {
-       "type": "leaf_extension",
-       "name": "embed",
        "children": [],
+       "name": "embed",
        "pos": {
-        "startLine": 4,
-        "endLine": 4,
-        "startColumn": 1,
         "endColumn": 10,
-        "startOffset": 53,
-        "endOffset": 62
-       }
+        "endLine": 4,
+        "endOffset": 85,
+        "startColumn": 1,
+        "startLine": 4,
+        "startOffset": 76
+       },
+       "type": "leaf_extension"
       }
      ],
-     "srcByteLength": 62,
+     "srcByteLength": 85,
      "stages": [
       "referenceResolution",
       "tableAlignment"
-     ]
+     ],
+     "type": "document"
     }
    },
    "status": "unverified",

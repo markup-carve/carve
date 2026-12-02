@@ -5149,14 +5149,14 @@ Example 297 (unverified, C2-B-238, C2-B-239, C2-H-218)
 ::: compare
 
 ```carve
-{#v}
-::youtube[Launch *video*]{.wide v=dQw4w9WgXcQ}
+{#intro}
+::youtube[dQw4w9WgXcQ]{title="Never gonna give you up" width=640}
 
 ::embed[]
 ```
 
 ```html
-<div id="v" class="ext-youtube wide" v="dQw4w9WgXcQ">Launch <strong>video</strong></div>
+<div id="intro" class="ext-youtube" title="Never gonna give you up" width="640">dQw4w9WgXcQ</div>
 <div class="ext-embed"></div>
 ```
 

@@ -6,7 +6,7 @@ description: How extensions claim existing Carve forms without adding new syntax
 
 Carve documents remain readable when an optional feature is unavailable. The source still parses; only the richer behavior may be missing. Use this page to choose features for an application and to understand what a reader sees without them.
 
-Carve 0.2 keeps core syntax fixed. An extension claims an existing core form after core parsing: an inline `:name[content]`, a one-line leaf `::name[label]`, a named div (`::: name`), or a fenced code block by its language. It cannot add a new delimiter or line shape. A form that no registered extension claims stays the core node the parser built.
+Carve 0.2 keeps core syntax fixed. An extension claims an existing core form after core parsing: an inline `:name[content]`, a one-line [leaf](#leaf-extension-line) `::name[label]`, a named div (`::: name`), or a fenced code block by its language. It cannot add a new delimiter or line shape. A form that no registered extension claims stays the core node the parser built.
 
 For the API rules used to implement an extension, read the [extension contract](./extension-contract). For a complete worked example, see [Write an extension](./extension-tutorial).
 
@@ -729,6 +729,67 @@ npx carve render --extensions '["carve.smartQuotes"]' --extension-options '{"car
 <p>Er sagte „hallo“ und ging.</p>
 ```
 
+## Leaf extension line
+
+A leaf extension line is a block of one line for content that has no body: a video, a map, a widget, a placeholder that a host fills in. It is `::`, a name glued to it, a label in brackets, and optional attributes glued to the bracket. The line holds nothing else.
+
+::: compare
+```crv
+::youtube[dQw4w9WgXcQ]{title="Never gonna give you up" width=640}
+```
+```html
+<div class="ext-youtube" title="Never gonna give you up" width="640">dQw4w9WgXcQ</div>
+```
+:::
+
+Without an extension that claims the name, the line renders as `<div class="ext-NAME">` around the label, so the label stays visible. An extension such as a media embed claims it and writes the player instead. The name follows the rules of an inline extension name: it starts with a letter or `_`, goes on with letters, digits, `_` and `-`, and does not end with `_` or `-`.
+
+Pick the form by what the content is:
+
+- `:name[text]` sits inside running text and renders inline, as a span.
+- `::name[label]` stands alone on its line and renders as a block, with no paragraph around it.
+- `::: name` opens a div that holds other blocks: paragraphs, lists, code.
+
+An attribute line above the leaf line works as on any block, and the attributes glued to the bracket merge after it. `carve fmt` writes the merged form, with everything glued to the bracket.
+
+<!-- carve-sample {"fmtSkip":"shows the attribute line above the leaf line, which fmt merges into the glued block"} -->
+::: compare
+```crv
+{#intro}
+::youtube[dQw4w9WgXcQ]{title="Never gonna give you up" width=640}
+```
+```html
+<div id="intro" class="ext-youtube" title="Never gonna give you up" width="640">dQw4w9WgXcQ</div>
+```
+:::
+
+The line has to stand on its own. Directly below paragraph text, with no blank line between, it is a line of that paragraph. Any text behind the closing bracket or its attributes makes the whole line a paragraph too. A leaf line also works inside a list item, a quote, a div, a footnote or a description.
+
+::: compare
+```crv
+Watch this:
+::youtube[dQw4w9WgXcQ]
+
+::youtube[dQw4w9WgXcQ] for the tutorial
+```
+```html
+<p>Watch this:
+::youtube[dQw4w9WgXcQ]</p>
+<p>::youtube[dQw4w9WgXcQ] for the tutorial</p>
+```
+:::
+
+The label is inline content, and a bracket pair inside it nests. A bracket inside a code span or behind a backslash does not end the label:
+
+::: compare
+```crv
+::code[`items[0]`]
+```
+```html
+<div class="ext-code"><code>items[0]</code></div>
+```
+:::
+
 ## Unknown extension names
 
 The inline form `:name[text]`, the leaf form `::name[label]` and the block form `::: name` are core syntax. If no extension claims `name`, Carve writes a generic span, a one-line `<div class="ext-name">` or a container. This keeps the content present and gives applications a stable place to add behavior.
@@ -737,7 +798,7 @@ The inline form `:name[text]`, the leaf form `::name[label]` and the block form 
 ```crv
 :product[Trail shoes]{sku=TR-42}
 
-::video[Launch video]
+::youtube[dQw4w9WgXcQ]{title="Never gonna give you up" width=640}
 
 ::: product-card
 Trail shoes come in three sizes.
@@ -745,14 +806,14 @@ Trail shoes come in three sizes.
 ```
 ```html
 <p><span class="ext-product" sku="TR-42">Trail shoes</span></p>
-<div class="ext-video">Launch video</div>
+<div class="ext-youtube" title="Never gonna give you up" width="640">dQw4w9WgXcQ</div>
 <div class="product-card">
   <p>Trail shoes come in three sizes.</p>
 </div>
 ```
 :::
 
-An application can later attach meaning to `product` and `product-card`; a plain processor still keeps their words and attributes.
+An application can later attach meaning to `product`, `youtube` and `product-card`; a plain processor still keeps their words and attributes.
 
 ## What a document carries
 

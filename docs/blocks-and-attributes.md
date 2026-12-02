@@ -854,16 +854,7 @@ The name starts with a letter or `_`, goes on with letters, digits, `_` and `-`,
 ```
 :::
 
-The leaf form `::name[label]{attrs}` is the block counterpart: one line with nothing else on it, for embeds and placeholders that have no body. Without an extension that claims the name, it renders as `<div class="ext-name">` around the label. An attribute line above it works as on any block. The line has to stand on its own: below paragraph text it is part of that paragraph, and text behind the bracket makes the whole line a paragraph.
-
-::: compare
-```crv
-::youtube[Launch video]{v=dQw4w9WgXcQ}
-```
-```html
-<div class="ext-youtube" v="dQw4w9WgXcQ">Launch video</div>
-```
-:::
+Its block counterpart, `::name[label]{attrs}` alone on a line, is the [leaf extension line](./extensions.md#leaf-extension-line).
 
 ## Consumed structural keys
 

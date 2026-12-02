@@ -66,7 +66,7 @@ When no registered matcher claims a source form, the parser's core node is what 
 ```crv
 The killer is :spoiler[the butler].
 
-::video[Launch video]
+::youtube[dQw4w9WgXcQ]{title="Never gonna give you up" width=640}
 
 ::: spoiler
 The butler did it.
@@ -75,7 +75,7 @@ The butler did it.
 
 ```html
 <p>The killer is <span class="ext-spoiler">the butler</span>.</p>
-<div class="ext-video">Launch video</div>
+<div class="ext-youtube" title="Never gonna give you up" width="640">dQw4w9WgXcQ</div>
 <div class="spoiler">
   <p>The butler did it.</p>
 </div>

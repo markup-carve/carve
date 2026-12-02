@@ -149,15 +149,17 @@ An extension can claim inline `:name[text]`, a one-line block `::name[label]`, a
 ````carve
 :badge[New]
 
-::video[Launch video]
+::youtube[dQw4w9WgXcQ]{title="Never gonna give you up" width=640}
 ````
 
 ```html
 <p><span class="ext-badge">New</span></p>
-<div class="ext-video">Launch video</div>
+<div class="ext-youtube" title="Never gonna give you up" width="640">dQw4w9WgXcQ</div>
 ```
 
-The leaf form `::name[label]` is new. A 0.1 reader treats its first colon as text and the rest as an inline extension. A div name may now touch its opening colons (`:::note`); `carve fmt` writes the spaced form (`::: note`). See [Optional features and extensions](./extensions) and the [extension upgrade notes](./upgrade-0-2/extensions).
+The [leaf extension line](./extensions#leaf-extension-line) `::name[label]` is new: a block of one line, such as a video embed. A 0.1 reader treats its first colon as text and the rest as an inline extension.
+
+Extension names are stricter than in 0.1. A name never ends in `-` or `_`, so `:a-[x]` is text. An inline extension does not start directly behind a colon, so `std::vec[0]` stays text; write `\::name[x]` for a literal colon in front of an extension. An empty `{}` behind the bracket adds nothing. A div name may now touch its opening colons (`:::note`); `carve fmt` writes the spaced form (`::: note`). See [Optional features and extensions](./extensions) and the [extension upgrade notes](./upgrade-0-2/extensions).
 
 ### One spelling per construct
 
