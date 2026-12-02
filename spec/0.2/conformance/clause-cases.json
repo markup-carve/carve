@@ -104679,6 +104679,57 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-2731",
+   "clauses": [
+    "C2-M-002",
+    "C2-M-065"
+   ],
+   "why": "C2-M-002: A document is parsed with the HTML Standard's parsing algorithm for documents. Any other input is a fragment and is parsed with the HTML fragment parsing algorithm with a `body` element as the context element. C2-M-065: An element of the treatment `raw` is the same, with its outer HTML as serialized by the HTML Standard as the value.",
+   "summary": "carve-js#6062: an element inside select stays where the current HTML parser puts it",
+   "kind": "import",
+   "html": "<select><a href=\"/u\">t</a></select>",
+   "options": {
+    "rawHtml": true
+   },
+   "expected": {
+    "children": [
+     { "type": "raw_block", "format": "html", "value": "<select><a href=\"/u\">t</a></select>\n" }
+    ],
+    "carve": "```=html\n<select><a href=\"/u\">t</a></select>\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2732",
+   "clauses": [
+    "C2-M-002",
+    "C2-M-003"
+   ],
+   "why": "C2-M-002: A document is parsed with the HTML Standard's parsing algorithm for documents. Any other input is a fragment and is parsed with the HTML fragment parsing algorithm with a `body` element as the context element. C2-M-003: The importer reads the tree the parser builds, not the input text.",
+   "summary": "carve-js#6062: an open select is a scope boundary, so a div end tag inside it is ignored",
+   "kind": "import",
+   "html": "<div><select><br></div>after",
+   "options": {
+    "rawHtml": true
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       { "type": "raw_block", "format": "html", "value": "<select><br>after</select>\n" }
+      ]
+     }
+    ],
+    "carve": ":::\n```=html\n<select><br>after</select>\n```\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
