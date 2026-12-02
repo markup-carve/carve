@@ -18,10 +18,10 @@
 //                                                 every unallowed difference in the report goes on the allow list
 //   prune  --report=<file>[,<file>...] --engine=e
 //                                                 drop the allow entries of cases the full replay of e now matches
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
-import { resolve, dirname } from 'node:path'
+import { resolve, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -277,7 +277,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const files = option('report').split(',')
     const { failures } = readFailures(files.join(','), engine)
     // A case the replay skipped looks fixed; every corpus case has to be in a replayed case file.
-    const replayed = new Set(files.flatMap(file => JSON.parse(readFileSync(JSON.parse(readFileSync(resolve(file), 'utf8')).corpus, 'utf8')).map(c => c.id)))
+    // A downloaded artifact keeps the case files beside the reports, not at the runner's path.
+    const caseFile = file => {
+      const recorded = JSON.parse(readFileSync(resolve(file), 'utf8')).corpus
+      return existsSync(recorded) ? recorded : resolve(dirname(resolve(file)), basename(recorded))
+    }
+    const replayed = new Set(files.flatMap(file => JSON.parse(readFileSync(caseFile(file), 'utf8')).map(c => c.id)))
     const missing = corpus.filter(c => !replayed.has(c.id))
     if (missing.length) throw new Error(`sweep-corpus: prune needs a full replay, the reports skip ${missing.length} cases (${missing[0].id}, ...)`)
     const { allow, stale } = pruneAllow({ allow: JSON.parse(readFileSync(allowFile, 'utf8')), failures, engine, corpus })
