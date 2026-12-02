@@ -152,6 +152,22 @@
     "diagnostics": [],
     "diagnosticsComplete": true
    }
+  },
+  {
+   "id": "import-html-implied-head-range-7346",
+   "importFormat": "html",
+   "input": "<!doctype html><title>x</title> leading <p>x</p>",
+   "options": {},
+   "expected": {
+    "carve": "leading\n\nx\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "foreignType": "#text",
+      "range": { "startOffset": 32, "endOffset": 40 }
+     }
+    ]
+   }
   }
  ]
 }
