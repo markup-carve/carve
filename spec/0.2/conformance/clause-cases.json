@@ -106270,6 +106270,43 @@
     "diagnosticsComplete": true
    },
    "from": []
-  }
+  },
+  {
+  "id": "CC-2773",
+  "clauses": ["C2-B-120", "C2-A-151"],
+  "why": "C2-B-120: Its value, the text between the quotes, is an inline content of one line, read once the opener is split into its parts, so a `%%` after whitespace in it starts a line comment that ends at the closing quote (C2-I-023). C2-A-151: A node that holds text ends after its last kept character.",
+  "summary": "a quoted admonition title keeps its leading space and source span (carve#7332)",
+  "kind": "parse",
+  "input": "::: note \" leading\"\nx\n:::",
+  "options": {},
+  "expected": {
+   "children": [{
+    "type": "admonition",
+    "kind": "note",
+    "title": [{
+     "type": "text",
+     "value": " leading",
+     "pos": {"startLine": 1, "endLine": 1, "startColumn": 11, "endColumn": 19, "startOffset": 10, "endOffset": 18}
+    }],
+    "children": [{"type": "paragraph", "children": [{"type": "text", "value": "x"}]}]
+   }]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2774",
+  "clauses": ["C2-M-020", "C2-M-081"],
+  "why": "C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+  "summary": "a character-reference text diagnostic ends at its own text node (carve#7333)",
+  "kind": "import",
+  "html": "<div> &amp;<p>after</p></div>",
+  "options": {},
+  "expected": {
+   "carve": ":::\n&\n\nafter\n:::\n",
+   "diagnostics": [{"code": "import-whitespace-normalized", "line": 1, "column": 6, "endLine": 1, "endColumn": 12, "severity": "hint", "channel": "render-loss"}],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
  ]
 }
