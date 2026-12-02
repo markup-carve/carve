@@ -104570,6 +104570,115 @@
     "html": "<table>\n  <tbody>\n    <tr><td>&lt;</td><th scope=\"row\">a</th><td>c</td></tr>\n  </tbody>\n</table>"
    },
    "from": []
+  },
+  {
+   "id": "CC-2727",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A backtick run in the label opens a code span when a backtick run of the same length follows later on the line (C2-I-014, C2-I-015): no escape is read inside it, and the count goes on behind its closing run.",
+   "summary": "a closing bracket inside a code span does not end the label",
+   "kind": "render",
+   "input": "::kbd[`]`]\n",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"ext-kbd\"><code>]</code></div>",
+    "children": [
+     {
+      "type": "leaf_extension",
+      "name": "kbd",
+      "children": [
+       {
+        "type": "code",
+        "value": "]"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2728",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A backtick run in the label opens a code span when a backtick run of the same length follows later on the line (C2-I-014, C2-I-015): no escape is read inside it, and the count goes on behind its closing run.",
+   "summary": "an opening bracket inside a code span needs no partner",
+   "kind": "render",
+   "input": "::a[`x[`]\n",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"ext-a\"><code>x[</code></div>",
+    "children": [
+     {
+      "type": "leaf_extension",
+      "name": "a",
+      "children": [
+       {
+        "type": "code",
+        "value": "x["
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2729",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A run with no such partner is text (C2-I-017), so its brackets count, and a `$` or `!` glued before a span does not change where it ends.",
+   "summary": "a math span keeps its brackets, as the code span it is made of",
+   "kind": "render",
+   "input": "::m[$`a]`]\n",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"ext-m\"><span class=\"math inline\" role=\"math\">\\(a]\\)</span></div>",
+    "children": [
+     {
+      "type": "leaf_extension",
+      "name": "m",
+      "children": [
+       {
+        "type": "math",
+        "display": false,
+        "value": "a]"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2730",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A run with no such partner is text (C2-I-017), so its brackets count, and a `$` or `!` glued before a span does not change where it ends.",
+   "summary": "a backtick run with no partner is text and its brackets count",
+   "kind": "render",
+   "input": "::a[`x]\n",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"ext-a\">`x</div>",
+    "children": [
+     {
+      "type": "leaf_extension",
+      "name": "a",
+      "children": [
+       {
+        "type": "text",
+        "value": "`x"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }

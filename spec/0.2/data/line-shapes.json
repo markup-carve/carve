@@ -580,7 +580,7 @@
     { "name": "leaf_extension_name", "file": "inline-sigils.json", "clauses": ["C2-B-238", "C2-I-094"] },
     {
       "name": "leaf_label",
-      "forms": ["`[`, inline content on the same line in which bracket pairs nest and an escaped bracket does not count, and the matching `]`"],
+      "forms": ["`[`, inline content on the same line in which bracket pairs nest and a bracket that is escaped or inside a code span does not count, and the matching `]`"],
       "clauses": ["C2-B-238"]
     },
     {
