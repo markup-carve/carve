@@ -93,6 +93,16 @@
       "expected": {
         "carve": "***\n\n|= [^a%7Cb] |\n\n[^a%7Cb]: Note.\n"
       }
+    },
+    {
+      "id": "REG-7404",
+      "summary": "Markdown export keeps the task box of an ordered list item (carve#7404)",
+      "kind": "export",
+      "to": "markdown",
+      "input": "1. [x] a\n2. [ ] b\n\n- [x] c\n",
+      "expected": {
+        "output": "1. [x] a\n2. [ ] b\n\n- [x] c\n"
+      }
     }
   ]
 }
