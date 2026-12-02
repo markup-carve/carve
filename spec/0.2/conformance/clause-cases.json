@@ -107796,6 +107796,35 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2815",
+   "clauses": [
+    "C2-M-018",
+    "C2-M-020",
+    "C2-M-081"
+   ],
+   "why": "C2-M-018: At the start and at the end of the inline content of a block, whitespace of every kind is removed, and so is a `soft_break`. C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+   "summary": "a space at the end of a line-block stanza is removed and reported at its text node, as in a paragraph (carve#7384)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>z </p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\nz\n:::\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "foreignType": "#text",
+      "range": {
+       "startOffset": 52,
+       "endOffset": 54
+      }
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }
