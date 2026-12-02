@@ -93,6 +93,16 @@
         "channel": { "enum": ["parse", "render-loss", "lint"] },
         "path": { "type": "string" },
         "file": { "type": "string" },
+        "foreignType": { "type": "string" },
+        "range": {
+          "type": "object",
+          "required": ["startOffset", "endOffset"],
+          "properties": {
+            "startOffset": { "type": "integer", "minimum": 0 },
+            "endOffset": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
         "messageWhen": { "type": "string", "description": "Exact when condition of the selected catalog message variant." },
         "includedBy": {
           "type": "array",
