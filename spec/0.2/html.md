@@ -2278,7 +2278,7 @@ Importing this HTML gives the paragraphs `A[^n], B[^m] and ^[inline] C[^n].` and
 
 **C2-H-188** Round trip is promised only for HTML that the renderer wrote with `roundtrip` on and that was not changed afterwards. For such HTML the importer recovers each fact that a carrier names. It does not recover what has no carrier: the sidecar facts of C2-H-119 and the facts that HTML and the carriers do not hold.
 
-**C2-H-195** The facts of this table are known not to survive a render with `roundtrip` and an import, in addition to the sidecar facts of C2-H-119 and the definitions of C2-H-193 and C2-H-194. 0.2.0 adds no carrier for them. Each row gives a minimal input, in which `⏎` stands for a line break, and the source that the import gives back as the canonical writer spells it. Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22 and 23.
+**C2-H-195** The facts of this table are known not to survive a render with `roundtrip` and an import, in addition to the sidecar facts of C2-H-119 and the definitions of C2-H-193 and C2-H-194. 0.2.0 adds no carrier for them. Each row gives a minimal input, in which `⏎` stands for a line break, and the source that the import gives back as the canonical writer spells it. Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22, 23 and 28.
 
 | Row | Fact | Input | Comes back as |
 |---|---|---|---|
@@ -2309,6 +2309,7 @@ Importing this HTML gives the paragraphs `A[^n], B[^m] and ^[inline] C[^n].` and
 | 25 | a U+00A0 in a line of a line block that leads the line, stands beside another U+00A0, or stands beside a run of spaces and tabs of two or more columns, unless its run of U+00A0 stands beside a run of spaces and tabs of one column, which C2-H-043 writes as one space (C2-M-111) | `::: \|⏎a`, U+00A0, U+00A0, `b⏎:::` | `::: \|⏎a  b⏎:::`: spaces, which C2-H-043 writes as the same `&nbsp;` |
 | 26 | a run of spaces and tabs of two or more columns in a line of a line block that stands beside a U+00A0, where a run of spaces and tabs of one column stands beside the same U+00A0 run | `::: \|⏎x`, two spaces, U+00A0, a space, `y⏎:::` | `::: \|⏎x`, three U+00A0, a space, `y⏎:::`: U+00A0, one per column, which C2-H-043 writes as the same `&nbsp;`; the one-column run beside them keeps the whole `&nbsp;` run a literal (C2-M-111) |
 | 27 | a span with two or more of the keys `abbr`, `time` and `kbd` | `[v]{abbr kbd}` | `[[v]{abbr}]{kbd}`: one span per element, nested as C2-H-075 writes them, the remaining attributes on the outermost span (C2-M-047) |
+| 28 | the type of a raw block in the format `html` with `rawHtml` on | ```` ```=html⏎<b>x</b>⏎``` ```` | `*x*`: the passed-through HTML imports as content (C2-H-053, C2-H-189); a comment or an element of the treatment `raw` in it comes back as a raw node (C2-M-065), and a raw block with an empty value writes nothing and is gone |
 
 **C2-H-196** The list of C2-H-195 is complete as far as known. A tree fact that neither the table of C2-H-186, nor C2-H-119, C2-H-193, C2-H-194 or the table of C2-H-195 names, nor a fact the render does not write (C2-H-188), is expected to survive a render with `roundtrip` and an import of the unchanged HTML. A round trip that loses such a fact is a defect of this specification or of the engine, and the fix is a row in that table or a fix of the engine.
 
