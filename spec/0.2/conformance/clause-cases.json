@@ -105592,6 +105592,39 @@
    "options": {},
    "expected": {"carve": "x[^n]\n\na\n\n[^n]: y\n", "diagnostics": [], "diagnosticsComplete": true},
    "from": []
+  },
+  {
+   "id": "CC-2751",
+   "clauses": ["C2-H-081", "C2-H-188"],
+   "why": "C2-H-081: A direct link, a reference link, or an autolink inside link text is unwrapped: its content is written and its anchor is not (C2-A-111). C2-H-188: It does not recover what has no carrier",
+   "summary": "a nested link writes its text inside the outer anchor without a render diagnostic (carve#7318)",
+   "kind": "render",
+   "input": "[[x](y)](z)\n",
+   "options": {"roundtrip": true},
+   "expected": {"html": "<p><a href=\"z\">x</a></p>", "diagnostics": [], "diagnosticsComplete": true},
+   "from": []
+  },
+  {
+   "id": "CC-2752",
+   "clauses": ["C2-H-081"],
+   "why": "C2-H-081: A resolved cross-reference inside link text writes its generated plain text without an anchor.",
+   "summary": "a cross-reference inside link text writes plain text without a render diagnostic (carve#7318)",
+   "kind": "render",
+   "input": "# H\n\n[see </#H>](/outer)\n",
+   "options": {"roundtrip": true},
+   "expected": {"html": "<section data-carve-generated-id id=\"H\">\n  <h1>H</h1>\n  <p><a href=\"/outer\">see H</a></p>\n</section>", "diagnostics": [], "diagnosticsComplete": true},
+   "from": []
+  },
+  {
+   "id": "CC-2753",
+   "clauses": ["C2-H-088"],
+   "why": "C2-H-088: The marks are written directly after the closing `</a>` of the outermost rendered link in source order.",
+   "summary": "an inline note in link text moves after the anchor without a render diagnostic (carve#7318)",
+   "kind": "render",
+   "input": "a [t^[n]](/u) b\n",
+   "options": {"roundtrip": true},
+   "expected": {"html": "<p>a <a href=\"/u\">t</a><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> b</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\" data-carve-inline-footnote>\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>", "diagnostics": [], "diagnosticsComplete": true},
+   "from": []
   }
  ]
 }
