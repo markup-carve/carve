@@ -485,4 +485,18 @@ Tool: Report from the line-block closer through the shifted code opener.
 ```
 :::
 
-**Specification (external):** [upgrade guide, Lists](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#lists); [upgrade guide, Fences, quotes, comments](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#fences-quotes-comments); [upgrade guide, Measured continuation rewrites](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#measured-continuation-rewrites); [upgrade guide, Measured rendering changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#measured-rendering-changes); [upgrade guide, Further measured rewrites](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#further-measured-rewrites); [upgrade guide, Remaining measured source changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#remaining-measured-source-changes); [upgrade guide, Differences to 0.1 that stay, 17 November 2026](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#differences-to-01-that-stay-17-november-2026); [upgrade guide, Replay gap rulings](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#replay-gap-rulings); [upgrade guide, Upgrade replay rows of 19 November](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#upgrade-replay-rows-of-19-november).
+**U-447** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A glued div opener on a line inside a 0.1 multiline code span, such as `` a `x `` then `:::note` then `` y` ``
+Tool: Keep the source and report the opener line: an escape or leading space there would become literal code text.
+
+:::: compare no-render
+```text
+a `x
+:::note
+y`
+```
+```text
+C2-B-119 opens a glued div before inline parsing on a line inside a 0.1 multiline code span. Escaping or indenting that line changes the code value, so the source has no preserving 0.2 spelling. Keep the source and report the opener line for manual review.
+```
+::::
+
+**Specification (external):** [upgrade guide, Lists](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#lists); [upgrade guide, Fences, quotes, comments](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#fences-quotes-comments); [upgrade guide, Measured continuation rewrites](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#measured-continuation-rewrites); [upgrade guide, Measured rendering changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#measured-rendering-changes); [upgrade guide, Further measured rewrites](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#further-measured-rewrites); [upgrade guide, Remaining measured source changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#remaining-measured-source-changes); [upgrade guide, Differences to 0.1 that stay, 17 November 2026](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#differences-to-01-that-stay-17-november-2026); [upgrade guide, Replay gap rulings](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#replay-gap-rulings); [upgrade guide, Upgrade replay rows of 19 November](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#upgrade-replay-rows-of-19-november); [upgrade guide, Ruling of 1 December 2026: inline extension names and glued div names](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#ruling-of-1-december-2026-inline-extension-names-and-glued-div-names).
