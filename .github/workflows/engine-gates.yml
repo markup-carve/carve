@@ -13,7 +13,7 @@ on:
         required: true
         type: string
       carve-ref:
-        description: carve ref the report job takes engine-gates-report.mjs from (a carve branch while testing this workflow)
+        description: carve ref engine-gates-report.mjs is taken from (a carve branch while testing this workflow)
         required: false
         type: string
         default: main
@@ -68,6 +68,15 @@ jobs:
           repository: markup-carve/carve
           ref: ${{ steps.carve.outputs.ref }}
           path: carve
+      # The report script from carve-ref: the carve checkout above follows the stored replay and can predate it.
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve
+          ref: ${{ inputs.carve-ref }}
+          path: carve-gates
+          sparse-checkout: scripts/engine-gates-report.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - uses: actions/checkout@v6
         with:
           path: carve/engines/carve-${{ inputs.engine }}
@@ -130,7 +139,10 @@ jobs:
           key: conformance-ratchet-v1-${{ inputs.engine }}-${{ github.sha }}-${{ github.run_id }}
       - name: Report
         if: always()
-        run: node carve/scripts/engine-gates-report.mjs summary
+        env:
+          RATCHET_OUTCOME: ${{ steps.ratchet.outcome }}
+          SWEEP_OUTCOME: ${{ steps.sweep.outcome }}
+        run: node carve-gates/scripts/engine-gates-report.mjs summary
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -141,7 +153,7 @@ jobs:
         if: steps.ratchet.outcome == 'failure' || steps.sweep.outcome == 'failure'
         run: |
           echo "ratchet ${{ steps.ratchet.outcome }}, sweep corpus ${{ steps.sweep.outcome }}"
-          node carve/scripts/engine-gates-report.mjs failures
+          node carve-gates/scripts/engine-gates-report.mjs failures
           exit 1
 
   # The report goes to the end of the PR body (between conformance-gates markers), not to a comment. A separate job,

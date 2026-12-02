@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 // Report of the engine conformance gates (.github/workflows/engine-gates.yml), read from $GATES:
-// ratchet.md/.json (conformance-ratchet.mjs) and sweep.md/.json (sweep-corpus.mjs check).
-//   summary   write report.md and append it to $GITHUB_STEP_SUMMARY
+// ratchet.md (conformance-ratchet.mjs) and sweep.md (sweep-corpus.mjs check), plus their .json when written.
+//   summary   write report.md and verdict.txt, append the report to $GITHUB_STEP_SUMMARY
+//             (RATCHET_OUTCOME, SWEEP_OUTCOME: the step outcomes)
 //   pr-body   replace the marked block at the end of the PR body (PR, REPO, GH_TOKEN); never posts a comment.
 //             Runs in its own job on the downloaded artifact, so no engine build shares the write token.
 //   failures  print every dropped ratchet case and new sweep difference, for the failure log
+// The gates job checks carve out at the commit of the stored main replay, which can predate this script and the
+// .json outputs, so the verdict reads the markdown headings and the failure list falls back to the markdown.
 import { readFileSync, writeFileSync, appendFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,13 +18,15 @@ export const end = '<!-- conformance-gates:end -->'
 const bodyLimit = 65536
 const maxReport = 40000
 
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
+const heading = (md, title) => md?.match(new RegExp(`^## ${title}: (.+)$`, 'm'))?.[1]
 
-export function verdict({ engine, ratchet, sweep, isPr }) {
-  const parts = []
-  if (isPr) parts.push(ratchet ? (ratchet.drops.length ? plural(ratchet.drops.length, 'drop') : 'no drops') : 'ratchet did not run')
-  parts.push(sweep ? (sweep.unexpected.length ? `${plural(sweep.unexpected.length, 'new sweep difference')}` : 'no new sweep differences') : 'sweep corpus did not run')
-  const red = (isPr && (!ratchet || ratchet.drops.length)) || !sweep || sweep.unexpected.length
+export function verdict({ engine, isPr, ratchet = {}, sweep = {} }) {
+  const gates = [...(isPr ? [['ratchet', 'Conformance ratchet', ratchet]] : []), ['sweep corpus', 'Sweep corpus', sweep]]
+  const parts = gates.map(([name, title, gate]) => {
+    const text = heading(gate.md, title)
+    return text ? `${name} ${text}` : `${name} did not run`
+  })
+  const red = gates.some(([, title, gate]) => gate.outcome === 'failure' || !heading(gate.md, title))
   return `${red ? 'failed' : 'passed'} for carve-${engine}: ${parts.join(', ')}`
 }
 
@@ -30,13 +35,6 @@ export function block(line, report, budget = maxReport) {
   const limit = Math.max(0, Math.min(maxReport, budget))
   const text = report.length > limit ? `${report.slice(0, Math.max(0, limit - cut.length))}${cut}` : report
   return `${start}\n<details><summary>Conformance gates: ${line}</summary>\n\n${text.trim()}\n\n</details>\n${end}`
-}
-
-// The block sized to fit next to the body's text outside the markers.
-export function fittedBlock(body, line, report) {
-  const outside = withBlock(body, `${start}${end}`).length
-  const frame = block(line, '', 0).length
-  return block(line, report, bodyLimit - outside - frame - 100)
 }
 
 // Replace the block between the markers, or append it; text outside the markers is kept as it is.
@@ -48,10 +46,23 @@ export function withBlock(body, next) {
   return text.trimEnd() ? `${text.trimEnd()}\n\n${next}\n` : `${next}\n`
 }
 
-export function failureLines({ ratchet, sweep }) {
+// The block sized to fit next to the body's text outside the markers.
+export function fittedBlock(body, line, report) {
+  const outside = withBlock(body, `${start}${end}`).length
+  const frame = block(line, '', 0).length
+  return block(line, report, bodyLimit - outside - frame - 100)
+}
+
+export function failureLines({ ratchet = {}, sweep = {} }) {
   const lines = []
-  for (const d of ratchet?.drops ?? []) lines.push(`ratchet drop (${d.area}): ${d.key} ${d.old} -> ${d.now ?? 'fail'}`)
-  for (const row of sweep?.unexpected ?? []) lines.push(`sweep corpus difference: ${row.id}${row.error ? ` (error ${row.error})` : ''}`)
+  if (ratchet.json) for (const d of ratchet.json.drops) lines.push(`ratchet drop (${d.area}): ${d.key} ${d.old} -> ${d.now ?? 'fail'}`)
+  else {
+    const row = ratchet.md?.split('\n').find(l => l.startsWith('Drops ('))
+    for (const m of row?.matchAll(/`([^`]+)` \(([^)]+)\)/g) ?? []) lines.push(`ratchet drop: ${m[1]} ${m[2]}`)
+    if (row && / and \d+ more\.$/.test(row)) lines.push(`ratchet: ${row.match(/and \d+ more/)[0]} in ratchet.md of the job artifact`)
+  }
+  if (sweep.json) for (const row of sweep.json.unexpected) lines.push(`sweep corpus difference: ${row.id}${row.error ? ` (error ${row.error})` : ''}`)
+  else for (const m of sweep.md?.matchAll(/^- (`[^`]+`.*|and \d+ more.*)$/gm) ?? []) lines.push(`sweep corpus difference: ${m[1]}`)
   return lines
 }
 
@@ -59,11 +70,8 @@ const readJson = file => existsSync(file) ? JSON.parse(readFileSync(file, 'utf8'
 const readText = file => existsSync(file) ? readFileSync(file, 'utf8') : ''
 
 function load(gates) {
-  return {
-    ratchet: readJson(resolve(gates, 'ratchet.json')),
-    sweep: readJson(resolve(gates, 'sweep.json')),
-    report: ['ratchet.md', 'sweep.md'].map(f => readText(resolve(gates, f))).filter(Boolean).join('\n'),
-  }
+  const gate = (name, outcome) => ({ md: readText(resolve(gates, `${name}.md`)), json: readJson(resolve(gates, `${name}.json`)), outcome })
+  return { ratchet: gate('ratchet', process.env.RATCHET_OUTCOME), sweep: gate('sweep', process.env.SWEEP_OUTCOME) }
 }
 
 async function api(path, init = {}) {
@@ -79,18 +87,20 @@ async function main() {
   const [command] = process.argv.slice(2)
   const gates = process.env.GATES
   if (!gates) throw new Error('engine-gates-report: GATES is not set')
-  const engine = process.env.ENGINE
-  const isPr = process.env.IS_PR === 'true'
-  const { ratchet, sweep, report } = load(gates)
-  const line = verdict({ engine, ratchet, sweep, isPr })
+  const { ratchet, sweep } = load(gates)
   if (command === 'summary') {
+    const line = verdict({ engine: process.env.ENGINE, isPr: process.env.IS_PR === 'true', ratchet, sweep })
+    const report = [ratchet.md, sweep.md].filter(Boolean).join('\n')
+    writeFileSync(resolve(gates, 'verdict.txt'), `${line}\n`)
+    writeFileSync(resolve(gates, 'report.md'), report)
     const text = `## Conformance gates: ${line}\n\n${report}`
-    writeFileSync(resolve(gates, 'report.md'), text)
     if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text)
     console.log(text)
   } else if (command === 'pr-body') {
     const { PR: pr, REPO: repo } = process.env
     if (!pr || !repo) throw new Error('engine-gates-report: PR and REPO are required')
+    const line = readText(resolve(gates, 'verdict.txt')).trim() || `did not finish for carve-${process.env.ENGINE}; see the job log`
+    const report = readText(resolve(gates, 'report.md')) || 'No report: the gates job stopped before it wrote one.'
     try {
       // Read the live body right before the write so edits made while the gates ran are kept.
       const { body } = await api(`/repos/${repo}/pulls/${pr}`)
@@ -103,9 +113,8 @@ async function main() {
       console.log(`::warning::conformance gates report not written to the PR body (${error.message}); see the job summary`)
     }
   } else if (command === 'failures') {
-    const lines = failureLines({ ratchet, sweep })
-    for (const l of lines) console.log(l)
-    console.log(`::error::conformance gates ${line}`)
+    for (const l of failureLines({ ratchet, sweep })) console.log(l)
+    console.log(`::error::conformance gates ${readText(resolve(gates, 'verdict.txt')).trim() || 'failed'}; full report in the job summary`)
   } else throw new Error('usage: engine-gates-report.mjs summary | pr-body | failures')
 }
 

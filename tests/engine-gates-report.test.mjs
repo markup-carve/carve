@@ -2,14 +2,15 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { verdict, block, fittedBlock, withBlock, failureLines, start, end } from '../scripts/engine-gates-report.mjs'
 
-const ratchet = drops => ({ drops })
-const sweep = unexpected => ({ unexpected })
+const ratchetMd = '<!-- conformance-ratchet:php -->\n## Conformance ratchet: 2 drops\n\nDrops (a case that passes on main and not here): `clauses/lint/CC-2` (pass -> fail), `clauses/render/CC-1` (pass -> fail).\n'
+const sweepMd = '## Sweep corpus: 1 new difference\n\nCases that matched when frozen and differ now (format 1):\n\n- `format/x`: got "a"\n'
+const clean = { ratchet: { md: '## Conformance ratchet: no drops\n', outcome: 'success' }, sweep: { md: '## Sweep corpus: no new differences\n', outcome: 'success' } }
 
-test('the verdict names drops and sweep differences', () => {
-  assert.equal(verdict({ engine: 'php', ratchet: ratchet([]), sweep: sweep([]), isPr: true }), 'passed for carve-php: no drops, no new sweep differences')
-  assert.equal(verdict({ engine: 'rs', ratchet: ratchet([{}, {}]), sweep: sweep([{}]), isPr: true }), 'failed for carve-rs: 2 drops, 1 new sweep difference')
-  assert.equal(verdict({ engine: 'js', ratchet: null, sweep: sweep([]), isPr: false }), 'passed for carve-js: no new sweep differences')
-  assert.match(verdict({ engine: 'js', ratchet: null, sweep: null, isPr: true }), /^failed .*ratchet did not run, sweep corpus did not run/)
+test('the verdict reads the gate headings and outcomes', () => {
+  assert.equal(verdict({ engine: 'php', isPr: true, ...clean }), 'passed for carve-php: ratchet no drops, sweep corpus no new differences')
+  assert.equal(verdict({ engine: 'rs', isPr: true, ratchet: { md: ratchetMd, outcome: 'failure' }, sweep: { md: sweepMd, outcome: 'failure' } }), 'failed for carve-rs: ratchet 2 drops, sweep corpus 1 new difference')
+  assert.equal(verdict({ engine: 'js', isPr: false, sweep: clean.sweep }), 'passed for carve-js: sweep corpus no new differences')
+  assert.equal(verdict({ engine: 'js', isPr: true, sweep: clean.sweep }), 'failed for carve-js: ratchet did not run, sweep corpus no new differences')
 })
 
 test('the block is a collapsed details element between the markers', () => {
@@ -30,8 +31,20 @@ test('the block replaces only the marked region and is appended when missing', (
 })
 
 test('the failure log lists every drop and sweep difference', () => {
-  const lines = failureLines({ ratchet: ratchet([{ key: 'clauses/lint/CC-2', area: 'lint', old: 'pass', now: 'fail' }]), sweep: sweep([{ id: 'format/x' }, { id: 'import/y', error: 'timeout' }]) })
-  assert.deepEqual(lines, ['ratchet drop (lint): clauses/lint/CC-2 pass -> fail', 'sweep corpus difference: format/x', 'sweep corpus difference: import/y (error timeout)'])
+  const json = failureLines({
+    ratchet: { json: { drops: [{ key: 'clauses/lint/CC-2', area: 'lint', old: 'pass', now: 'fail' }] } },
+    sweep: { json: { unexpected: [{ id: 'format/x' }, { id: 'import/y', error: 'timeout' }] } },
+  })
+  assert.deepEqual(json, ['ratchet drop (lint): clauses/lint/CC-2 pass -> fail', 'sweep corpus difference: format/x', 'sweep corpus difference: import/y (error timeout)'])
+})
+
+test('without json the failure log falls back to the markdown lists', () => {
+  assert.deepEqual(failureLines({ ratchet: { md: ratchetMd }, sweep: { md: `${sweepMd}- and 3 more in the job artifact\n` } }), [
+    'ratchet drop: clauses/lint/CC-2 pass -> fail',
+    'ratchet drop: clauses/render/CC-1 pass -> fail',
+    'sweep corpus difference: `format/x`: got "a"',
+    'sweep corpus difference: and 3 more in the job artifact',
+  ])
 })
 
 test('the block is cut to fit the body limit next to the author text', () => {
