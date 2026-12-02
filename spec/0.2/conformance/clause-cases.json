@@ -107930,6 +107930,63 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-2819",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-143"
+   ],
+   "why": "C2-H-165: Inside a block that is degraded as a whole, the plain text is that of C2-H-143 for every node except an image, which keeps `[img: ALT]`, and a `raw_inline`, an `xref` and a `symbol`, which give the text of the inline forms, so a node with no children writes the same text at both levels. C2-H-143: An inline extension named `index` gives nothing.",
+   "summary": "an index entry gives no text in a div degraded as a whole",
+   "kind": "render",
+   "input": "::: note\n:badge[:index[s] t]\n:::\n",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "<p> t</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 1,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2820",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-143",
+    "C2-H-019"
+   ],
+   "why": "C2-H-165: Inside a block that is degraded as a whole, the plain text is that of C2-H-143 for every node except an image, which keeps `[img: ALT]`, and a `raw_inline`, an `xref` and a `symbol`, which give the text of the inline forms, so a node with no children writes the same text at both levels. C2-H-143: An inline extension named `index` gives nothing. C2-H-019: A paragraph whose content, after the breaks that C2-H-069 does not write, holds only comments renders nothing as well, and so does a paragraph whose content writes nothing once the profile has degraded it (C2-H-165).",
+   "summary": "a degraded div holding only an index entry writes nothing",
+   "kind": "render",
+   "input": "::: note\n:index[secret]\n:::\n",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 1,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
