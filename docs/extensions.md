@@ -752,6 +752,7 @@ Pick the form by what the content is:
 
 An attribute line above the leaf line works as on any block, and the attributes glued to the bracket merge after it. `carve fmt` writes the merged form, with everything glued to the bracket.
 
+<!-- carve-sample {"fmtSkip":"shows the attribute line above the leaf line, which fmt merges into the glued block"} -->
 ::: compare
 ```crv
 {#intro}
