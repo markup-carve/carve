@@ -274,9 +274,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const engine = option('engine')
     if (!engines.includes(engine)) throw new Error('sweep-corpus: --engine=js|php|rs is required')
     const corpus = loadCorpus()
-    const { failures, cases } = readFailures(option('report'), engine)
-    // A sampled replay cannot tell a fixed case from one it skipped.
-    if (cases !== corpus.length) throw new Error(`sweep-corpus: prune needs a full replay (${corpus.length} cases), the reports cover ${cases}`)
+    const files = option('report').split(',')
+    const { failures } = readFailures(files.join(','), engine)
+    // A case the replay skipped looks fixed; every corpus case has to be in a replayed case file.
+    const replayed = new Set(files.flatMap(file => JSON.parse(readFileSync(JSON.parse(readFileSync(resolve(file), 'utf8')).corpus, 'utf8')).map(c => c.id)))
+    const missing = corpus.filter(c => !replayed.has(c.id))
+    if (missing.length) throw new Error(`sweep-corpus: prune needs a full replay, the reports skip ${missing.length} cases (${missing[0].id}, ...)`)
     const { allow, stale } = pruneAllow({ allow: JSON.parse(readFileSync(allowFile, 'utf8')), failures, engine, corpus })
     writeAllow(allow)
     updateManifest(m => ({ ...m, allowed: { ...m.allowed, [engine]: Object.keys(allow[engine]).length } }))
