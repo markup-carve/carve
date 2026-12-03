@@ -1282,6 +1282,33 @@
    "expected": {
     "carve": "{a=b}\n::: note\nx\n:::\n"
    }
+  },
+  {
+   "id": "import-gfm-note-no-separator-6575",
+   "importFormat": "gfm",
+   "input": "see[^n]\n\n[^n]:a\n",
+   "options": {},
+   "expected": {
+    "carve": "see[^n]\n\n[^n]: a\n"
+   }
+  },
+  {
+   "id": "import-gfm-note-no-separator-words-6575",
+   "importFormat": "gfm",
+   "input": "see[^n]\n\n[^n]:a b c\n",
+   "options": {},
+   "expected": {
+    "carve": "see[^n]\n\n[^n]: a b c\n"
+   }
+  },
+  {
+   "id": "import-gfm-note-wide-separator-6575",
+   "importFormat": "gfm",
+   "input": "see[^n]\n\n[^n]:      a\n",
+   "options": {},
+   "expected": {
+    "carve": "see[^n]\n\n[^n]: a\n"
+   }
   }
  ]
 }
