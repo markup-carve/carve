@@ -48,6 +48,10 @@
     {
       "ticket": "carve#7321",
       "cases": 17
+    },
+    {
+      "ticket": "carve#7404",
+      "cases": 8
     }
   ]
 }
