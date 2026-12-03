@@ -110883,6 +110883,101 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2914",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-191"
+   ],
+   "why": "C2-H-185: So is a `data-carve-ref` on the first element of its key where that element has an empty `href` or `src`: it would give the definition (C2-H-191), and a definition has a destination (C2-B-083).",
+   "summary": "an HTML reference with an empty destination imports as an inline link (carve#7510)",
+   "kind": "import",
+   "html": "<p>x <a href=\"\" data-carve-ref=\"k\">t</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t]()\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2915",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-191"
+   ],
+   "why": "C2-H-185: So is a `data-carve-ref` on the first element of its key where that element has an empty `href` or `src`: it would give the definition (C2-H-191), and a definition has a destination (C2-B-083).",
+   "summary": "an HTML image reference with an empty source imports as an inline image (carve#7510)",
+   "kind": "import",
+   "html": "<p>x <img src=\"\" alt=\"t\" data-carve-ref=\"k\"></p>",
+   "options": {},
+   "expected": {
+    "carve": "x ![t]()\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2916",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-191"
+   ],
+   "why": "C2-H-185: So is a `data-carve-ref` on the first element of its key where that element has an empty `href` or `src`: it would give the definition (C2-H-191), and a definition has a destination (C2-B-083).",
+   "summary": "a later HTML reference with a destination defines the key (carve#7510)",
+   "kind": "import",
+   "html": "<p><a href=\"\" data-carve-ref=\"k\">t</a> <a href=\"/o\" data-carve-ref=\"k\">u</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "[t]() [u][k]\n\n[k]: /o\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 4
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2917",
+   "clauses": [
+    "C2-H-192"
+   ],
+   "why": "C2-H-192: A later element is still read as a reference with the key, so it resolves through that definition: its own `href` and `title` are not read.",
+   "summary": "a later HTML reference does not read its own destination (carve#7510)",
+   "kind": "import",
+   "html": "<p><a href=\"/u\" data-carve-ref=\"r\">a</a> <a href=\"/v\" data-carve-ref=\"r\">b</a> <a href=\"\" data-carve-ref=\"r\">c</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "[a][r] [b][r] [c][r]\n\n[r]: /u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
