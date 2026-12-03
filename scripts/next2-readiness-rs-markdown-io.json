@@ -95,6 +95,46 @@
       }
     },
     {
+      "id": "REG-JS6113-QUOTE",
+      "summary": "GFM import resolves an escaped-pipe note call in a table cell behind an unclosed fence in a block quote (carve-js#6113)",
+      "kind": "import",
+      "importFormat": "gfm",
+      "input": "> ```\n> x\n\n[^a|b]: Note.\n\n| T[^a\\|b] |\n|---|\n",
+      "expected": {
+        "carve": "> ```\n> x\n> ```\n\n|= T[^a%7Cb] |\n\n[^a%7Cb]: Note.\n"
+      }
+    },
+    {
+      "id": "REG-JS6113-INDENT",
+      "summary": "GFM import resolves an escaped-pipe note call in a table cell behind indented ticks (carve-js#6113)",
+      "kind": "import",
+      "importFormat": "gfm",
+      "input": "    ```\n\n[^a|b]: Note.\n\n| T[^a\\|b] |\n|---|\n",
+      "expected": {
+        "carve": "````\n```\n````\n\n|= T[^a%7Cb] |\n\n[^a%7Cb]: Note.\n"
+      }
+    },
+    {
+      "id": "REG-JS6113-ESCAPE",
+      "summary": "GFM import resolves an escaped-pipe note call in a table cell behind an escaped backtick (carve-js#6113)",
+      "kind": "import",
+      "importFormat": "gfm",
+      "input": "[^a|b]: Note.\n\n| \\`[^a\\|b]` |\n|---|\n",
+      "expected": {
+        "carve": "|= \\`[^a%7Cb]\\` |\n\n[^a%7Cb]: Note.\n"
+      }
+    },
+    {
+      "id": "REG-JS6113-LIST",
+      "summary": "GFM import resolves an escaped-pipe note call in a table cell behind a fence on a list marker line (carve-js#6113)",
+      "kind": "import",
+      "importFormat": "gfm",
+      "input": "- ```\n  x\n  ```\n\n[^a|b]: Note.\n\n| T[^a\\|b] |\n|---|\n",
+      "expected": {
+        "carve": "- ```\n  x\n  ```\n\n|= T[^a%7Cb] |\n\n[^a%7Cb]: Note.\n"
+      }
+    },
+    {
       "id": "REG-7404",
       "summary": "Markdown export keeps the task box of an ordered list item (carve#7404)",
       "kind": "export",
