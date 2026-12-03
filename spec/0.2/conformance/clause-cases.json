@@ -109247,6 +109247,23 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2844",
+   "clauses": [
+    "C2-H-217"
+   ],
+   "why": "C2-H-217: An accepted `data-carve-snippet` replaces its element with one `snippet_use` with the name and mode of the value; the content of the element is generated and is not read, carriers inside it included, as for the text of a cross-reference (C2-H-096).",
+   "summary": "a snippet use that a dropped element carries after a stanza's last <br> is the next line, so the <br> is not the last hard break (carve#7426)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>z<br><wbr data-carve-snippet=\"1:inline:$x\"></p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\nz\n{{ $x }}\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
