@@ -135,6 +135,16 @@
       }
     },
     {
+      "id": "REG-JS6116",
+      "summary": "GFM import keeps the definition's label on an escaped-pipe note call in a table cell (carve-js#6116)",
+      "kind": "import",
+      "importFormat": "gfm",
+      "input": "[^A|B]: Note.\n\n| T[^a\\|b] |\n|---|\n",
+      "expected": {
+        "carve": "|= T[^A%7CB] |\n\n[^A%7CB]: Note.\n"
+      }
+    },
+    {
       "id": "REG-7404",
       "summary": "Markdown export keeps the task box of an ordered list item (carve#7404)",
       "kind": "export",
