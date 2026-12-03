@@ -40,6 +40,10 @@
     {
       "ticket": "carve#7271",
       "cases": 194
+    },
+    {
+      "ticket": "carve#7316",
+      "cases": 8
     }
   ]
 }
