@@ -1054,6 +1054,50 @@
     "diagnostics": [],
     "diagnosticsComplete": true
    }
+  },
+  {
+   "id": "import-gfm-image-alt-lines-7516",
+   "importFormat": "gfm",
+   "input": "![a\nb](/o)\n",
+   "options": {},
+   "expected": {
+    "carve": "![a\nb](/o)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-image-alt-lines-7516",
+   "importFormat": "djot",
+   "input": "![a\nb](/o)\n",
+   "options": {},
+   "expected": {
+    "carve": "![a\nb](/o)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-gfm-image-alt-lines-reference-7516",
+   "importFormat": "gfm",
+   "input": "![a\nb][r]\n\n[r]: /o\n",
+   "options": {},
+   "expected": {
+    "carve": "![a\nb][r]\n\n[r]: /o\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-gfm-image-alt-lines-item-7516",
+   "importFormat": "gfm",
+   "input": "- ![a\n  b](/o)\n- x\n",
+   "options": {},
+   "expected": {
+    "carve": "- ![a\n  b](/o)\n- x\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
   }
  ]
 }

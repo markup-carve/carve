@@ -80,7 +80,6 @@
         "children": [
           {
             "type": "paragraph",
-            "role": "image",
             "children": [
               {
                 "type": "image",
@@ -90,11 +89,9 @@
             ]
           }
         ],
-        "diagnostics": [
-          {
-            "code": "field-unspellable"
-          }
-        ]
+        "carve": "![a\n\f\nb](/u)\n",
+        "diagnostics": [],
+        "diagnosticsComplete": true
       }
     },
     {

@@ -76,9 +76,9 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `source-layout.md` | C2-L | 54 | 144 | 7 | 0 | 0 |
 | `includes.md` | C2-N | 96 | 329 | 25 | 2 | 41 |
 | `extensions.md` | C2-X | 81 | 297 | 21 | 0 | 0 |
-| `import-html.md` | C2-M | 103 | 385 | 27 | 1 | 69 |
+| `import-html.md` | C2-M | 103 | 391 | 27 | 1 | 69 |
 | `tooling.md` | C2-T | 53 | 183 | 10 | 0 | 0 |
-| **Total** | | **1,281** | **4,460** | **429** | **41** | **673** |
+| **Total** | | **1,281** | **4,466** | **429** | **41** | **673** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1008,6 +1008,13 @@ On Djot import a block attribute applies only to the next block in its own conta
 C2-M-039 gives an HTML `rowspan="0"` the remaining rows of its HTML row group. If C2-M-037 moves leading rows into the head, the span stops at the last row of its Carve group and is reported with `import-structure-repaired`, also when it is cut to one row. A `rowspan` of 0 in the last row of its HTML group gives no span and no report. Clause cases CC-2833 to CC-2837 cover an implied body, the last row, an explicit head, and a body split by head promotion, once to two rows and once to one.
 
 - `carve-js`, `carve-php` and `carve-rs`: implement the HTML row group span and the head promotion clamp (CC-2833 to CC-2837).
+
+## Engine gaps from the wrapped alt text ruling of 3 December (#7516)
+
+An imported image whose alt text holds a line feed is no block image (C2-M-023, C2-B-197), and its alt text is read in a form that source spells (C2-M-038, C2-M-043, C2-M-050). Clause cases CC-2922 to CC-2928, and four GFM and Djot import examples that end in `7516`.
+
+- `carve-js`: the importer change is in markup-carve/carve-js#6176.
+- `carve-php` and `carve-rs`: all of them.
 
 ## Engine gaps from the Djot link definition ruling of 3 December (#7495)
 
