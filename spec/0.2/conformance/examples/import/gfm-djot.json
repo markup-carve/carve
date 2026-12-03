@@ -109,6 +109,204 @@
    }
   },
   {
+   "id": "import-gfm-01-destination-1",
+   "importFormat": "gfm",
+   "input": "<https://example.com?find=\\*>\n",
+   "options": {},
+   "expected": {
+    "carve": "[https://example.com?find=\\\\*](https://example.com?find=\\*)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-2",
+   "importFormat": "gfm",
+   "input": "<https://example.com/\\[\\>\n",
+   "options": {},
+   "expected": {
+    "carve": "[https://example.com/\\\\\\[\\\\](https://example.com/\\[\\\\)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-3",
+   "importFormat": "gfm",
+   "input": "\\\\<https://example.com/\\*>",
+   "options": {},
+   "expected": {
+    "carve": "\\\\[https://example.com/\\\\*](https://example.com/\\*)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-4",
+   "importFormat": "gfm",
+   "input": "[a](</u\\>>)",
+   "options": {},
+   "expected": {
+    "carve": "[a](/u>)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-5",
+   "importFormat": "gfm",
+   "input": "<https://x/\\`a`>",
+   "options": {},
+   "expected": {
+    "carve": "[https://x/\\\\\\`a\\`](https://x/\\`a`)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-6",
+   "importFormat": "gfm",
+   "input": "<https://a.b/a\"b>",
+   "options": {},
+   "expected": {
+    "carve": "[https://a.b/a\\\"b](https://a.b/a\"b)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-7",
+   "importFormat": "gfm",
+   "input": "<https://a.b/a^b>",
+   "options": {},
+   "expected": {
+    "carve": "[https://a.b/a^b](https://a.b/a^b)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-8",
+   "importFormat": "gfm",
+   "input": "<https://a.b/a{b>",
+   "options": {},
+   "expected": {
+    "carve": "[https://a.b/a{b](https://a.b/a{b)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-9",
+   "importFormat": "gfm",
+   "input": "<https://a.b/a}b>",
+   "options": {},
+   "expected": {
+    "carve": "[https://a.b/a}b](https://a.b/a}b)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-10",
+   "importFormat": "gfm",
+   "input": "[link](foo\\bar)\n",
+   "options": {},
+   "expected": {
+    "carve": "[link](foo\\bar)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-11",
+   "importFormat": "gfm",
+   "input": "[link](foo%20b&auml;)\n",
+   "options": {},
+   "expected": {
+    "carve": "[link](foo%20bä)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-12",
+   "importFormat": "gfm",
+   "input": "[link](\"title\")\n",
+   "options": {},
+   "expected": {
+    "carve": "[link](\"title\")\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-13",
+   "importFormat": "gfm",
+   "input": "<https://example.com/\\[\\>",
+   "options": {},
+   "expected": {
+    "carve": "[https://example.com/\\\\\\[\\\\](https://example.com/\\[\\\\)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-14",
+   "importFormat": "gfm",
+   "input": "<foo\\+@bar.example.com>",
+   "options": {},
+   "expected": {
+    "carve": "<[foo+\\@bar.example.com](mailto:foo+@bar.example.com)>\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-15",
+   "importFormat": "gfm",
+   "input": "<http://a.b/x][Foo]>\n\n[foo]: /u\n[bar]: /v",
+   "options": {},
+   "expected": {
+    "carve": "<http://a.b/x][Foo]>\n\n[foo]: /u\n\n[bar]: /v\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-16",
+   "importFormat": "gfm",
+   "input": "[x](/f&ouml;&ouml; \"f&ouml;&ouml;\")",
+   "options": {},
+   "expected": {
+    "carve": "[x](/föö \"föö\")\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-17",
+   "importFormat": "gfm",
+   "input": "[x]\n\n[x]: /f&ouml;&ouml;",
+   "options": {},
+   "expected": {
+    "carve": "[x]\n\n[x]: /föö\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-18",
+   "importFormat": "gfm",
+   "input": "[ΑΓΩ]: /φου\n\n[αγω]",
+   "options": {},
+   "expected": {
+    "carve": "[αγω][ΑΓΩ]\n\n[ΑΓΩ]: /φου\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-19",
+   "importFormat": "gfm",
+   "input": "[x](foo\\bar)",
+   "options": {},
+   "expected": {
+    "carve": "[x](foo\\bar)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-20",
+   "importFormat": "gfm",
+   "input": "[x](foo%20b&auml;)",
+   "options": {},
+   "expected": {
+    "carve": "[x](foo%20bä)\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-21",
+   "importFormat": "gfm",
+   "input": "[x](\"title\")",
+   "options": {},
+   "expected": {
+    "carve": "[x](\"title\")\n"
+   }
+  },
+  {
+   "id": "import-gfm-01-destination-22",
+   "importFormat": "gfm",
+   "input": "a ![x](f&ouml;&ouml;)",
+   "options": {},
+   "expected": {
+    "carve": "a ![x](föö)\n"
+   }
+  },
+  {
    "id": "import-gfm-note-heading-definition-rs5318",
    "importFormat": "gfm",
    "input": "[^x]: # H\n[a]: /u\n\nX\n",
