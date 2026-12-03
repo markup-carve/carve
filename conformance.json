@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T18:00:36.454Z",
+  "generatedAt": "2026-12-03T18:21:17.283Z",
   "engineHeads": {
-    "carve-js": "a6d31f555b411ed0f3fb581b4b831c8e2e3e0111",
-    "carve-php": "ec4a231752e51a97b2b67e6c2e80910eaf5dd4e6",
-    "carve-rs": "8c068630ab62340cbd973620d131c80b7520855b"
+    "carve-js": "0a92bf4bdd6e952ff91f9f3072c0ec7bf0cd62b7",
+    "carve-php": "47d8cd6457905f629273707a017368c825e7e19c",
+    "carve-rs": "45283472ffec621be0b1cf759cf9560ea0fffc57"
   },
   "areas": [
     "render",
@@ -31,11 +31,11 @@
         "rate": 100
       },
       "import": {
-        "pass": 367,
-        "fail": 3,
+        "pass": 370,
+        "fail": 0,
         "unsupported": 0,
         "total": 370,
-        "rate": 99.19
+        "rate": 100
       },
       "export": {
         "pass": 16,
@@ -87,10 +87,10 @@
         "rate": 100
       },
       "examples": {
-        "pass": 792,
+        "pass": 795,
         "fail": 3,
         "unsupported": 0,
-        "total": 795,
+        "total": 798,
         "rate": 99.62
       },
       "extensions": {
@@ -180,11 +180,11 @@
         "rate": 100
       },
       "examples": {
-        "pass": 787,
-        "fail": 8,
+        "pass": 795,
+        "fail": 3,
         "unsupported": 0,
-        "total": 795,
-        "rate": 98.99
+        "total": 798,
+        "rate": 99.62
       },
       "extensions": {
         "pass": 149,
@@ -225,11 +225,11 @@
         "rate": 100
       },
       "format": {
-        "pass": 185,
-        "fail": 1,
+        "pass": 186,
+        "fail": 0,
         "unsupported": 0,
         "total": 186,
-        "rate": 99.46
+        "rate": 100
       },
       "write": {
         "pass": 138,
@@ -267,11 +267,11 @@
         "rate": 100
       },
       "examples": {
-        "pass": 787,
+        "pass": 790,
         "fail": 8,
         "unsupported": 0,
-        "total": 795,
-        "rate": 98.99
+        "total": 798,
+        "rate": 99
       },
       "extensions": {
         "pass": 149,
