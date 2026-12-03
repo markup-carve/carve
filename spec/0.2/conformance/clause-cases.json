@@ -110300,7 +110300,7 @@
     "C2-H-185",
     "C2-M-009"
    ],
-   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the collapsed form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
+   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
    "summary": "an HTML reference whose key holds a line comment imports as an inline link (carve#7492)",
    "kind": "import",
    "html": "<p><a href=\"/o\" data-carve-ref=\"a %% b\">t</a></p>",
@@ -110326,7 +110326,7 @@
     "C2-H-185",
     "C2-M-009"
    ],
-   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the collapsed form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
+   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
    "summary": "an HTML reference whose key holds a closing bracket imports as an inline link (carve#7492)",
    "kind": "import",
    "html": "<p><a href=\"/o\" data-carve-ref=\"a]b\">t</a></p>",
@@ -110352,7 +110352,7 @@
     "C2-H-185",
     "C2-M-009"
    ],
-   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the collapsed form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
+   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
    "summary": "an HTML reference whose key needs a definition that its opening bracket rules out imports as an inline link (carve#7492)",
    "kind": "import",
    "html": "<p><a href=\"/o\" data-carve-ref=\"a[b\">t</a></p>",
@@ -110378,7 +110378,7 @@
     "C2-H-185",
     "C2-M-009"
    ],
-   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the collapsed form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
+   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
    "summary": "an HTML image whose reference key holds a line comment imports as an inline image (carve#7492)",
    "kind": "import",
    "html": "<p><img src=\"/o\" alt=\"t\" data-carve-ref=\"a %% b\"></p>",
@@ -110404,7 +110404,7 @@
     "C2-H-185",
     "C2-H-198"
    ],
-   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the collapsed form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
+   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
    "summary": "an HTML reference whose key holds an opening bracket and finds a heading keeps its carrier (carve#7492)",
    "kind": "import",
    "html": "<h1 id=\"a-b\">a[b</h1><p><a href=\"#a-b\" data-carve-ref=\"a[b\">t</a></p>",
@@ -110422,7 +110422,7 @@
     "C2-H-185",
     "C2-H-198"
    ],
-   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the collapsed form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
+   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
    "summary": "a collapsed HTML reference whose text spells a key with brackets keeps its carrier (carve#7492)",
    "kind": "import",
    "html": "<h1 id=\"A-b\">A [b]</h1><p><a href=\"#A-b\" data-carve-ref=\"A [b]\" data-carve-ref-collapsed>A [b]</a></p>",
@@ -110441,7 +110441,7 @@
     "C2-B-169",
     "C2-M-009"
    ],
-   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the collapsed form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
+   "why": "C2-H-185: A `data-carve-ref` whose key has no spelling is ignored, and no definition is rebuilt for it: the element, written as a full reference or in the form it carries, beside the definition of its key where the document has one, does not parse back to that reference and that definition.",
    "summary": "an HTML reference in a table cell whose key holds an escaped pipe imports as an inline link (carve#7492)",
    "kind": "import",
    "html": "<table><tr><td><a href=\"/o\" data-carve-ref=\"a\\|b\">t</a></td></tr></table>",
