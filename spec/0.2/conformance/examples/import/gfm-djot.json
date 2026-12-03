@@ -938,6 +938,50 @@
     "diagnostics": [],
     "diagnosticsComplete": true
    }
+  },
+  {
+   "id": "import-gfm-note-tight-item-7486",
+   "importFormat": "gfm",
+   "input": "- a\n  [^x]: # H\n  b\n- c\n",
+   "options": {},
+   "expected": {
+    "carve": "- a\n\n  b\n- c\n\n[^x]: = H\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-gfm-nested-note-outer-text-6151",
+   "importFormat": "gfm",
+   "input": "[^o]: Outer[^x]\n\n    [^x]: > q\n    > r\n\nT[^o]\n",
+   "options": {},
+   "expected": {
+    "carve": "T[^o]\n\n[^o]: Outer[^x]\n\n  > r\n\n[^x]: > q\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-gfm-quoted-note-next-lines-7486",
+   "importFormat": "gfm",
+   "input": "> [^x]: q\n> - r\n>   s\n",
+   "options": {},
+   "expected": {
+    "carve": "> - r\n>   s\n\n[^x]: q\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-gfm-lazy-tag-line-7503",
+   "importFormat": "gfm",
+   "input": "> text\n<br>\nmore\n",
+   "options": {},
+   "expected": {
+    "carve": "> text\n> `<br>`{=html}\n> more\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
   }
  ]
 }
