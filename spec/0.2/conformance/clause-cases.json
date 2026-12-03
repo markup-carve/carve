@@ -111166,6 +111166,54 @@
    },
    "engineLocal": "GFM import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
    "from": []
+  },
+  {
+   "id": "CC-2939",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "markup-carve/carve-js#6183: an HTML block of a CRLF Markdown file holds line feeds",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "markdown",
+    "-"
+   ],
+   "stdin": "a\r\n\r\n<div>\r\nb\r\n</div>\r\n\r\nc\r\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a\n\n```=html\n<div>\nb\n</div>\n```\n\nc\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Markdown import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2940",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "markup-carve/carve-js#6183: an HTML block in a quote of a CRLF file holds line feeds",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "gfm",
+    "-"
+   ],
+   "stdin": "> <div>\r\n> b\r\n> </div>\r\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "> ```=html\n> <div>\n> b\n> </div>\n> ```\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "Markdown import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
   }
  ]
 }
