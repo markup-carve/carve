@@ -30,7 +30,7 @@ Conventions:
 
 **C2-M-006** An input that would give a tree deeper than the nesting limits a reader accepts (C2-A-171, C2-B-190, C2-I-118) is refused. The importer returns no tree, and the command line fails with status 2 and the category `import-input-invalid`, in the form of C2-W-101.
 
-**C2-M-114** The caller may set `maxNodes`, a nonnegative count of parsed HTML nodes and extra table slots covered by spans. An import that would exceed it is refused with a typed import-limit error before a tree is returned.
+**C2-M-114** The caller may set `maxNodes`, a nonnegative count of parsed HTML nodes and extra table slots covered by spans. An import that would exceed it is refused with a typed import-limit error before a tree is returned. Each later copy that C2-M-119 makes counts as one more node.
 
 Example 1 (verified)
 
@@ -250,6 +250,8 @@ b
 **C2-M-117** In the value of a `math` node, spaces and tabs directly before or after a line feed are removed. A space behind an odd run of backslashes directly before a line feed stays: a parse keeps it (C2-I-002). A line after the first of a math span is a line of its paragraph, and a parse keeps no other space or tab at either edge of such a line (C2-I-002, C2-W-016, C2-W-151), so no source spells them. The removal changes no line of the formula and is reported with `import-whitespace-normalized`.
 
 **C2-M-111** In a line block read from `data-carve-line-block` (C2-H-186), a run of U+00A0 in a `text` node of a line, with no space or tab of that node beside it, reads as that many spaces when it leads the line or holds two or more characters: it is the whitespace C2-H-043 writes. A lone U+00A0 inside the line stays (C2-H-195 row 3), and so does the value of a code span, a math node and a raw node (C2-M-022). These spaces are content of the line: C2-M-018 does not remove them, and they are not reported.
+
+**C2-M-119** The copies that C2-H-186 makes of an inline node at the line ends of a stanza draw on one budget per import, with the numbers of C2-H-201; the source length is the length of the imported text in UTF-8 bytes. The first copy of a node that is written draws nothing. Each later one costs what C2-N-094 counts for a copy of the node without its `children`, so a later copy of `<em title="T">` costs 32 + 8 + 5 + 1 = 46 bytes. The copies of a node draw in line order, after those of the nodes it holds. A copy that costs more than what remains draws nothing and is not made: its content stands in the line without the node. A later copy that fits is still made. The first copy of an import that is not made is reported with `import-structure-repaired` at its element, and the later ones are not reported.
 
 Example 3 (verified)
 
@@ -1971,6 +1973,6 @@ The reference names `_ftn1`, the marker anchor of the note, whose nearest block 
 
 ## Counts
 
-**C2-M-099** This document holds 102 clauses: 101 rules and 1 exception. It holds 69 examples: 46 verified and 23 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 24 loss rows and 7 adapter rows.
+**C2-M-099** This document holds 103 clauses: 102 rules and 1 exception. It holds 69 examples: 46 verified and 23 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 24 loss rows and 7 adapter rows.
 
 The reduction of 17 November 2026 deleted C2-M-073, whose rule other clauses state or give; its id is not reused.

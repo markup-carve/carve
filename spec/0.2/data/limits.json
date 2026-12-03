@@ -15,7 +15,8 @@
       "unit": "bytes",
       "clauses": [
         "C2-H-201",
-        "C2-I-098"
+        "C2-I-098",
+        "C2-M-119"
       ]
     },
     {
@@ -24,7 +25,8 @@
       "unit": "bytes_per_source_byte",
       "clauses": [
         "C2-H-201",
-        "C2-I-098"
+        "C2-I-098",
+        "C2-M-119"
       ]
     },
     {
