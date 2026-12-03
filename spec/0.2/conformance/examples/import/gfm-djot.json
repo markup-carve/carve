@@ -609,6 +609,28 @@
    }
   },
   {
+   "id": "import-djot-tight-attributes-after-heading-7472",
+   "importFormat": "djot",
+   "input": "- # h\n  {.c}\n  p\n- n\n",
+   "options": {},
+   "expected": {
+    "carve": "- = h\n\n  {.c}\n  p\n- n\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-tight-attributes-after-code-block-7472",
+   "importFormat": "djot",
+   "input": "- ```\n  x\n  ```\n  {.c}\n  p\n- n\n",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  x\n  ```\n\n  {.c}\n  p\n- n\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "import-djot-loose-after-code-block-5316",
    "importFormat": "djot",
    "input": "- ```\n  x\n  ```\n\n  y\n- next\n",
