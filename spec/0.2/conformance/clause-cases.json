@@ -111873,6 +111873,318 @@
     "html": "<p>API</p>"
    },
    "from": []
+  },
+  {
+   "id": "CC-2963",
+   "clauses": [
+    "C2-X-026",
+    "C2-X-027"
+   ],
+   "why": "C2-X-026: For a div, `source.title` is the canonical Carve spelling of the title as it stands between the quotes of the opener (C2-B-120). C2-X-027: A Carve writer with a source record writes the canonical `:name[body]`, `::name[body]`, colon-run div or fenced code block form under C2-W-039 and C2-W-040",
+   "summary": "the title of a claimed details div keeps its markup (carve#7558)",
+   "kind": "format",
+   "input": "::: details \"The *big* one\"\nx\n:::\n\n::: details \"The `code` in [docs](https://example.com)\"\nx\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "carve": "::: details \"The *big* one\"\nx\n:::\n\n::: details \"The `code` in [docs](https://example.com)\"\nx\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2964",
+   "clauses": [
+    "C2-X-026",
+    "C2-X-027"
+   ],
+   "why": "C2-X-026: For a div, `source.title` is the canonical Carve spelling of the title as it stands between the quotes of the opener (C2-B-120). C2-X-027: A Carve writer with a source record writes the canonical `:name[body]`, `::name[body]`, colon-run div or fenced code block form under C2-W-039 and C2-W-040",
+   "summary": "the title of a claimed spoiler or tab keeps its markup (carve#7558)",
+   "kind": "format",
+   "input": "::: spoiler \"The *big* one\"\nx\n:::\n\n:::: tabs\n::: tab \"The `code`\"\nx\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.spoilerBlock",
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "carve": "::: spoiler \"The *big* one\"\nx\n:::\n\n:::: tabs\n::: tab \"The `code`\"\nx\n:::\n::::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2965",
+   "clauses": [
+    "C2-X-026",
+    "C2-X-027"
+   ],
+   "why": "C2-X-026: For a div, `source.title` is the canonical Carve spelling of the title as it stands between the quotes of the opener (C2-B-120). C2-X-027: A Carve writer with a source record writes the canonical `:name[body]`, `::name[body]`, colon-run div or fenced code block form under C2-W-039 and C2-W-040",
+   "summary": "the title of a claimed div keeps an abbreviation, an apostrophe and an escaped quote (carve#7558)",
+   "kind": "format",
+   "input": "*[API]: Application Programming Interface\n\n::: details \"The API\"\nx\n:::\n\n::: details \"It's a \\\"test\\\" -- or not\"\nx\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "carve": "*[API]: Application Programming Interface\n\n::: details \"The API\"\nx\n:::\n\n::: details \"It's a \\\"test\\\" -- or not\"\nx\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2966",
+   "clauses": [
+    "C2-X-027"
+   ],
+   "why": "C2-X-027: A Carve writer with a source record writes the canonical `:name[body]`, `::name[body]`, colon-run div or fenced code block form under C2-W-039 and C2-W-040",
+   "summary": "a claimed div with no content is written as the empty div (carve#7558)",
+   "kind": "format",
+   "input": "::: details \"More\"\n\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "carve": "::: details \"More\"\n\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2967",
+   "clauses": [
+    "C2-X-024",
+    "C2-X-026"
+   ],
+   "why": "C2-X-026: For a div, `source.title` is the canonical Carve spelling of the title as it stands between the quotes of the opener (C2-B-120).",
+   "summary": "the source record of a claimed div holds the spelling of its title (carve#7558)",
+   "kind": "parse",
+   "input": "::: details \"The *big* one\"\nx\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "tree": {
+     "type": "document",
+     "astVersion": "2.0",
+     "children": [
+      {
+       "type": "block_extension",
+       "name": "carve.details",
+       "version": "1",
+       "children": [],
+       "slots": {
+        "title": [
+         {
+          "type": "text",
+          "value": "The "
+         },
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "big"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": " one"
+         }
+        ],
+        "body": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ]
+       },
+       "fallback": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "children": [
+            {
+             "type": "text",
+             "value": "The "
+            },
+            {
+             "type": "strong",
+             "children": [
+              {
+               "type": "text",
+               "value": "big"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "value": " one"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ],
+       "source": {
+        "form": "div",
+        "name": "details",
+        "body": "x\n",
+        "title": "The *big* one"
+       }
+      }
+     ],
+     "extensions": [
+      {
+       "name": "carve.details",
+       "version": "1",
+       "required": false,
+       "slots": [
+        "title",
+        "body"
+       ]
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2968",
+   "clauses": [
+    "C2-X-023",
+    "C2-X-026"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name",
+   "summary": "a writer without the extension writes the title markup of a source record (carve#7558)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [
+        {
+         "type": "text",
+         "value": "The "
+        },
+        {
+         "type": "strong",
+         "children": [
+          {
+           "type": "text",
+           "value": "big"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": " one"
+        }
+       ],
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "The "
+           },
+           {
+            "type": "strong",
+            "children": [
+             {
+              "type": "text",
+              "value": "big"
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "value": " one"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "details",
+       "body": "x\n",
+       "title": "The *big* one"
+      }
+     }
+    ],
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: details \"The *big* one\"\nx\n:::\n"
+   },
+   "from": []
   }
  ]
 }
