@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 import { execFileSync } from 'node:child_process'
 
 // Same commit as the @markup-carve/carve package pin.
-const ENGINE_REVISION = '72629c520a4f814b7e352428d3867454c81f8d33'
+const ENGINE_REVISION = 'c09f4250a541ad80d8aff0028860c839b2504006'
 
 const checkout = resolve(process.argv[2] ?? '../carve-js')
 const actual = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: checkout, encoding: 'utf8' }).trim()
