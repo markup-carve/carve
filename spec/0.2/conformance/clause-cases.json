@@ -109607,7 +109607,7 @@
     "C2-M-014",
     "C2-W-012"
    ],
-   "why": "C2-M-014: One space of text stands between that span and the content directly before or after it, unless whitespace or a break stands there, so that no word is joined across the edge of the block (C2-W-012).",
+   "why": "C2-M-014: One space of text stands between that span and the content directly before or after it, unless whitespace or a break stands there, inside the span or beside it, so that no word is joined across the edge of the block (C2-W-012).",
    "summary": "two paragraphs in a term are kept apart (carve#7460)",
    "kind": "import",
    "html": "<dl><dt><p>A</p><p>B</p></dt><dd>x</dd></dl>",
@@ -109635,7 +109635,7 @@
    "clauses": [
     "C2-M-014"
    ],
-   "why": "C2-M-014: One space of text stands between that span and the content directly before or after it, unless whitespace or a break stands there, so that no word is joined across the edge of the block (C2-W-012).",
+   "why": "C2-M-014: One space of text stands between that span and the content directly before or after it, unless whitespace or a break stands there, inside the span or beside it, so that no word is joined across the edge of the block (C2-W-012).",
    "summary": "a block in a heading is kept apart from the text before it, and whitespace there stays alone (carve#7460)",
    "kind": "import",
    "html": "<h2>T<div>A</div> <p>B</p></h2>",
