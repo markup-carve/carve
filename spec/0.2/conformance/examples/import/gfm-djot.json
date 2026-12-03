@@ -1013,6 +1013,37 @@
    }
   },
   {
+   "id": "import-gfm-uncalled-note-quote-blocks-5347",
+   "importFormat": "gfm",
+   "input": "> [^b]: fake\n>\n>     two\n",
+   "options": {},
+   "expected": {
+    "carve": ">\n\n[^b]: fake\n\n  two\n",
+    "diagnostics": [
+     {"code": "markdown-block-quote"},
+     {"code": "markdown-gfm-footnote-definition"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-paragraph"}
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-gfm-uncalled-note-fence-definition-5350",
+   "importFormat": "gfm",
+   "input": "[^x]: ```\n    [^y]: N\n    ```\n\nX\n",
+   "options": {},
+   "expected": {
+    "carve": "X\n\n[^x]: ```\n  [^y]: N\n  ```\n",
+    "diagnostics": [
+     {"code": "markdown-gfm-footnote-definition"},
+     {"code": "markdown-code-fenced"},
+     {"code": "markdown-paragraph"}
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "import-gfm-uncalled-note-empty-fence-6145",
    "importFormat": "gfm",
    "input": "[^x]: ```\n[a]: /u\n\nX\n",
