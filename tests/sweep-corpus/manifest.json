@@ -11,10 +11,10 @@
     "rs": "1cb55b445844a70f9aea50e23e502d284065064e"
   },
   "maxInputBytes": 32768,
-  "candidates": 147822,
-  "cases": 151075,
+  "candidates": 147878,
+  "cases": 151131,
   "surfaces": {
-    "import": 32829,
+    "import": 32885,
     "export-ansi": 29565,
     "export-markdown": 29558,
     "export-plain": 29565,
@@ -27,9 +27,9 @@
     "split": 9
   },
   "allowed": {
-    "js": 159,
-    "php": 154,
-    "rs": 181
+    "js": 215,
+    "php": 210,
+    "rs": 237
   },
   "sample": 2000,
   "accepted": [
@@ -102,6 +102,10 @@
     {
       "ticket": "carve-php#6592",
       "cases": 200
+    },
+    {
+      "ticket": "carve#7523",
+      "cases": 56
     }
   ]
 }

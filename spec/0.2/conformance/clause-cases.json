@@ -112180,6 +112180,23 @@
     "carve": "::: details \"The *big* one\"\nx\n:::\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-2979",
+   "clauses": [
+    "C2-W-097"
+   ],
+   "why": "C2-W-097: At the start of each later line of alt text, a list marker with content takes the escape of a text list marker: the bullet or bare dot takes a backslash before it, and an ordered marker takes one before its delimiter, as `- a` becomes `\\- a` and `1. a` becomes `1\\. a`.",
+   "summary": "HTML import keeps a list marker at the start of a continued image alt (carve#7523)",
+   "kind": "import",
+   "html": "<ul><li>x <img src=\"/o\" alt=\"a\n- b\"> y</li></ul>",
+   "options": {},
+   "expected": {
+    "carve": "- x ![a\n  \\- b](/o) y\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
