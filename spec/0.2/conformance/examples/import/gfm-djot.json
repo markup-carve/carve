@@ -604,6 +604,39 @@
      }
     ]
    }
+  },
+  {
+   "id": "import-gfm-uncalled-note-tab-6146",
+   "importFormat": "gfm",
+   "input": "- Para\n\t[^x]: fake\n\n\t  more\n",
+   "options": {},
+   "expected": {
+    "carve": "- Para\n\n[^x]: fake\n\n  more\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-gfm-uncalled-note-tab-code-6146",
+   "importFormat": "gfm",
+   "input": "- Para\n\t[^x]: fake\n\n\t\t  more\n",
+   "options": {},
+   "expected": {
+    "carve": "- Para\n\n[^x]: fake\n\n  ```\n  more\n  ```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-gfm-uncalled-note-empty-fence-6145",
+   "importFormat": "gfm",
+   "input": "[^x]: ```\n[a]: /u\n\nX\n",
+   "options": {},
+   "expected": {
+    "carve": "X\n\n[^x]: ```\n  ```\n\n[a]: /u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
   }
  ]
 }
