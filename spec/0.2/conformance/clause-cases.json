@@ -81027,7 +81027,7 @@
     "C2-M-052",
     "C2-M-020"
    ],
-   "why": "C2-M-052: An attribute block stands on one line (C2-I-028), so each line break in the value of a key or an id is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
    "summary": "a line break in an attribute value of an HTML span is a space (carve#7519)",
    "kind": "import",
    "html": "<p><span title=\"a\nb\">[ x</span></p>",
@@ -81053,7 +81053,7 @@
     "C2-M-052",
     "C2-M-020"
    ],
-   "why": "C2-M-052: An attribute block stands on one line (C2-I-028), so each line break in the value of a key or an id is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
    "summary": "a line break in an attribute value of an HTML paragraph is a space on the attribute line (carve#7519)",
    "kind": "import",
    "html": "<p title=\"a\nb\">x</p>",
@@ -111040,7 +111040,7 @@
     "C2-M-052",
     "C2-M-020"
    ],
-   "why": "C2-M-052: An attribute block stands on one line (C2-I-028), so each line break in the value of a key or an id is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
    "summary": "a line break in an HTML id is a space (carve#7519)",
    "kind": "import",
    "html": "<p id=\"a\nb\">x</p>",
@@ -111066,7 +111066,7 @@
     "C2-M-052",
     "C2-M-020"
    ],
-   "why": "C2-M-052: An attribute block stands on one line (C2-I-028), so each line break in the value of a key or an id is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
    "summary": "two HTML attribute values with line breaks are reported one by one (carve#7519)",
    "kind": "import",
    "html": "<p>x <span data-a=\"a\nb\" data-b=\"c\n\nd\">t</span></p>",
@@ -111099,7 +111099,7 @@
     "C2-M-052",
     "C2-M-020"
    ],
-   "why": "C2-M-052: An attribute block stands on one line (C2-I-028), so each line break in the value of a key or an id is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
    "summary": "a line break in the title of an HTML code block is a space (carve#7519)",
    "kind": "import",
    "html": "<pre title=\"a\nb\"><code>x</code></pre>",
