@@ -566,7 +566,7 @@
     },
     {
       "name": "label",
-      "excluded": ["\n", "]"],
+      "excluded": ["\n", "[", "]"],
       "reads_escapes": true,
       "min": 1,
       "clauses": ["C2-B-082", "C2-B-083", "C2-I-079", "C2-I-087"]
