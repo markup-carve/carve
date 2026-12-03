@@ -1,6 +1,15 @@
 {
  "cases": [
   {
+   "id": "import-gfm-label-case-fold-rs5339",
+   "importFormat": "gfm",
+   "input": "[ẞ]\n\n[SS]: /url\n",
+   "options": {},
+   "expected": {
+    "carve": "[ẞ][SS]\n\n[SS]: /url\n"
+   }
+  },
+  {
    "id": "import-gfm-comment-label-7479",
    "importFormat": "gfm",
    "input": "[a %% b] and [t][a %% b]\n\n[a %% b]: /o\n",
