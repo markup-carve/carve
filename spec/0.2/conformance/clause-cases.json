@@ -108098,6 +108098,69 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-2826",
+   "clauses": [
+    "C2-H-214",
+    "C2-H-016"
+   ],
+   "why": "C2-H-214: The `<p>` of a block use, expanded or not, is the element of the `snippet_use` and carries the line the use starts on under C2-H-016; the nodes of the copy carry none (C2-A-158). C2-H-016: With `sourceLines` on, each block element carries `data-source-line`, the number of the source line it starts on, counted from 1, as its last attribute.",
+   "summary": "the paragraph of a block snippet use carries the line the use starts on, expanded or not (carve#7420)",
+   "kind": "render",
+   "input": "{$v .c}: 1\n\nA {{ $v }}.\n\n{{ $v }}\n\n{{ $nope }}\n",
+   "options": {
+    "sourceLines": true
+   },
+   "expected": {
+    "html": "<p data-source-line=\"3\">A <span class=\"c\">1</span>.</p>\n<p class=\"c\" data-source-line=\"5\">1</p>\n<p data-source-line=\"7\">{{ $nope }}</p>",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "attrs": {
+       "classes": [
+        "c"
+       ]
+      },
+      "children": [
+       {
+        "type": "text",
+        "value": "1"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A "
+       },
+       {
+        "type": "snippet_use",
+        "name": "v",
+        "mode": "inline"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     },
+     {
+      "type": "snippet_use",
+      "name": "v",
+      "mode": "block"
+     },
+     {
+      "type": "snippet_use",
+      "name": "nope",
+      "mode": "block"
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }
