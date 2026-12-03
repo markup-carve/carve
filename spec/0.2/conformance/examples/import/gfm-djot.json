@@ -150,7 +150,7 @@
    "input": "- \\[x] [ ] w\n\n[y]: /u\n",
    "options": {},
    "expected": {
-    "carve": "- \\[x] [ ] w\n\n[y]: /u\n"
+    "carve": "- \\[x] \\[ ] w\n\n[y]: /u\n"
    }
   },
   {
@@ -159,7 +159,16 @@
    "input": "> - \\[x] [z] w\n\n[y]: /u\n",
    "options": {},
    "expected": {
-    "carve": "> - \\[x] [z] w\n\n[y]: /u\n"
+    "carve": "> - \\[x] \\[z] w\n\n[y]: /u\n"
+   }
+  },
+  {
+   "id": "import-gfm-task-pair-before-emphasis-7442",
+   "importFormat": "gfm",
+   "input": "- \\[x] *b* [z](/u)\n",
+   "options": {},
+   "expected": {
+    "carve": "- \\[x] /b/ [z](/u)\n"
    }
   },
   {
