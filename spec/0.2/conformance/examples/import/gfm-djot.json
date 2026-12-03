@@ -1116,6 +1116,50 @@
    }
   },
   {
+   "id": "import-gfm-note-opens-link-definition-rs5360",
+   "importFormat": "gfm",
+   "input": "[^x]: [r]: /z\n",
+   "options": {},
+   "expected": {
+    "carve": "[^x]: {%%}\n\n[r]: /z\n",
+    "diagnostics": [
+     {"code": "markdown-gfm-footnote-definition"},
+     {"code": "markdown-definition"}
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-gfm-note-opens-note-rs5360",
+   "importFormat": "gfm",
+   "input": "[^x]: [^n]: inner\n",
+   "options": {},
+   "expected": {
+    "carve": "[^x]: {%%}\n\n[^n]: inner\n",
+    "diagnostics": [
+     {"code": "markdown-gfm-footnote-definition"},
+     {"code": "markdown-gfm-footnote-definition"},
+     {"code": "markdown-paragraph"}
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-gfm-label-without-destination-rs5360",
+   "importFormat": "gfm",
+   "input": "[r]:\n\n[r]: /y\n",
+   "options": {},
+   "expected": {
+    "carve": "[r]:\n\n[r]: /y\n",
+    "diagnostics": [
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-link"},
+     {"code": "markdown-definition"}
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "import-gfm-uncalled-note-quote-blocks-5347",
    "importFormat": "gfm",
    "input": "> [^b]: fake\n>\n>     two\n",
