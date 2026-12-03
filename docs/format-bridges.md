@@ -182,6 +182,7 @@ fields. Three flags turn the report into a gate:
 
 Without `--strict-losses`, a writer loss still fails the file, with the
 category `writer-refused`, because the written source would not hold the tree.
+The `lang` or `dir` of a whole HTML page is the exception: it is only reported.
 Every other loss is reported while the source is written. An input the importer
 cannot read at all, such as one nested deeper than a reader accepts, ends the
 run with status 2 and the category `import-input-invalid`. In the library the

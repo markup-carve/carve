@@ -134,7 +134,7 @@ The codes you will see most:
 
 An exact import emits no entry for that content.
 
-On the command line, entries go to standard error with a line and column, and `--report-losses` writes them as JSON. When the writer reports `structure-unspellable` or `field-unspellable`, `carve import` writes no source for that file and fails it with the category `writer-refused`. The library call still returns the nearest source with the report, and the tree in `document` keeps the fact.
+On the command line, entries go to standard error with a line and column, and `--report-losses` writes them as JSON. When the writer reports `structure-unspellable` or `field-unspellable`, `carve import` writes no source for that file and fails it with the category `writer-refused`. A `lang` or `dir` of the whole page is reported and does not fail the file. The library call still returns the nearest source with the report, and the tree in `document` keeps the fact.
 
 ## Expected degradation
 
