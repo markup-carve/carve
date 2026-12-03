@@ -107686,6 +107686,42 @@
    "from": []
   },
   {
+   "id": "CC-2824",
+   "clauses": [
+    "C2-W-154",
+    "C2-B-234"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line C2-B-234: A heading (C2-B-154), a caption (C2-B-148) and a term (C2-B-069) are labels.",
+   "summary": "fmt keeps a typed-opener paragraph directly after a list that ends in a captioned table (carve#7367 sibling)",
+   "kind": "format",
+   "input": "- q\n  | x |\n  ^ cap\n---toml\n",
+   "options": {},
+   "expected": {
+    "carve": "- q\n\n  | x |\n  ^ cap\n---toml\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2825",
+   "clauses": [
+    "C2-W-154",
+    "C2-B-137"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line C2-B-137: Such a line is not seen by block structure: no rule that opens, continues, interrupts or closes a block sees it, and it counts neither as a content line nor as a blank line.",
+   "summary": "fmt keeps a typed-opener paragraph directly after a list that ends in a closed code block and a comment line with no blank line before it (carve#7367 sibling)",
+   "kind": "format",
+   "input": "- q\n\n  ```\n  c\n  ```\n  %% x\n---toml\n",
+   "options": {},
+   "expected": {
+    "carve": "- q\n\n  ```\n  c\n  ```\n  %% x\n---toml\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
    "id": "CC-2809",
    "clauses": [
     "C2-H-165",
