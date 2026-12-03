@@ -27,9 +27,9 @@
     "split": 9
   },
   "allowed": {
-    "js": 159,
-    "php": 53,
-    "rs": 69
+    "js": 344,
+    "php": 212,
+    "rs": 228
   },
   "sample": 2000,
   "accepted": [
