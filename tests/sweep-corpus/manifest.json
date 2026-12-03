@@ -12,9 +12,9 @@
   },
   "maxInputBytes": 32768,
   "candidates": 147822,
-  "cases": 147789,
+  "cases": 147886,
   "surfaces": {
-    "import": 29543,
+    "import": 29640,
     "export-ansi": 29565,
     "export-markdown": 29558,
     "export-plain": 29565,
@@ -29,7 +29,7 @@
   "allowed": {
     "js": 159,
     "php": 402,
-    "rs": 418
+    "rs": 419
   },
   "sample": 2000,
   "accepted": [
@@ -56,6 +56,16 @@
     {
       "ticket": "carve-js#6129",
       "cases": 190
+    }
+  ],
+  "added": [
+    {
+      "ticket": "carve#7516",
+      "cases": 96
+    },
+    {
+      "ticket": "carve-rs#5396",
+      "cases": 1
     }
   ]
 }

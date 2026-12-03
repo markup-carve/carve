@@ -978,6 +978,7 @@
     "format/pack/roundtrip-01.json/roundtrip-c5d30c150732": "carve#6579",
     "import/clause-cases.json/CC-2165/rendered-html": "carve#7257",
     "import/clause-cases.json/CC-2166/rendered-html": "carve#7257",
+    "import/generated/5396/gfm-f325481e109d": "carve-rs#5396",
     "import/pack/notes-01.json/notes-661120a09ba7/rendered-html": "carve#7257",
     "import/pack/notes-01.json/notes-70b8d0615667/rendered-html": "carve-rs#5192",
     "import/pack/notes-01.json/notes-ac7d6a615617/rendered-html": "carve-rs#5192",
