@@ -237,7 +237,7 @@ b
 
 **C2-M-017** In inline content, spaces and tabs directly before or after a line feed are removed, and a run of line feeds with only spaces and tabs between them is one `soft_break`. A line feed directly before a `<br>` is removed: it is layout (C2-H-195 row 5).
 
-**C2-M-018** At the start and at the end of the inline content of a block, whitespace of every kind is removed, and so is a `soft_break`. A no-break space is no whitespace and stays.
+**C2-M-018** At the start and at the end of the inline content of a block, whitespace of every kind is removed, and so is a `soft_break`. A no-break space is no whitespace and stays. Whitespace inside an inline node there is the content of that node and stays, except in the `span` a denied image falls back to (C2-M-051).
 
 **C2-M-019** A `<br>` at the end of the inline content of a block is removed: it renders no line.
 

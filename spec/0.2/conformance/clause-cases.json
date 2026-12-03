@@ -109175,6 +109175,78 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2849",
+   "clauses": [
+    "C2-M-018",
+    "C2-H-196",
+    "C2-M-092"
+   ],
+   "why": "C2-M-018: Whitespace inside an inline node there is the content of that node and stays, except in the `span` a denied image falls back to (C2-M-051).",
+   "summary": "a span that starts and ends a paragraph keeps its edge spaces (carve#7454)",
+   "kind": "import",
+   "html": "<p><span class=\"c\"> a </span></p>",
+   "options": {},
+   "expected": {
+    "carve": "[ a ]{.c}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2850",
+   "clauses": [
+    "C2-M-018",
+    "C2-M-020"
+   ],
+   "why": "C2-M-018: Whitespace inside an inline node there is the content of that node and stays, except in the `span` a denied image falls back to (C2-M-051).",
+   "summary": "the space beside a span at a block edge is removed, the one inside stays (carve#7454)",
+   "kind": "import",
+   "html": "<p> <span class=\"c\"> a</span></p>",
+   "options": {},
+   "expected": {
+    "carve": "[ a]{.c}\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2851",
+   "clauses": [
+    "C2-M-018",
+    "C2-M-051"
+   ],
+   "why": "C2-M-018: Whitespace inside an inline node there is the content of that node and stays, except in the `span` a denied image falls back to (C2-M-051).",
+   "summary": "the fallback span of a denied image is trimmed at the block edge, the span around it is not (carve#7454)",
+   "kind": "import",
+   "html": "<p><span class=\"c\"><img src=\"javascript:x\" alt=\" a\" title=\"t\"></span></p>",
+   "options": {},
+   "expected": {
+    "carve": "[[a]{title=t}]{.c}\n",
+    "diagnostics": [
+     {
+      "code": "import-destination-denied",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
