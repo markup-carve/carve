@@ -12,9 +12,9 @@
   },
   "maxInputBytes": 32768,
   "candidates": 147822,
-  "cases": 149438,
+  "cases": 149498,
   "surfaces": {
-    "import": 31192,
+    "import": 31252,
     "export-ansi": 29565,
     "export-markdown": 29558,
     "export-plain": 29565,
@@ -78,6 +78,10 @@
     {
       "ticket": "carve#7129",
       "cases": 48
+    },
+    {
+      "ticket": "carve#7542",
+      "cases": 60
     }
   ]
 }
