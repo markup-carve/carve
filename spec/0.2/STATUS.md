@@ -1037,6 +1037,6 @@ On HTML import, a `lang` whose value is no language tag is the ordinary key `lan
 
 ## Engine gaps from the document language ruling of 3 December (#7545)
 
-`carve import` reports the loss of the document `lang` or `dir` and writes the source; the loss does not fail the file alone (C2-T-034). Clause cases CC-2954 to CC-2957.
+`carve import` reports the loss of the document `lang` or `dir` and writes the source; the loss does not fail the file alone (C2-T-034). Clause cases CC-2954 to CC-2957, CC-2958 and CC-2959.
 
 - `carve-js`, `carve-php` and `carve-rs`: do not refuse a page for its document `lang` or `dir`.
