@@ -985,7 +985,13 @@
    "options": {},
    "expected": {
     "carve": "- Para\n\n[^x]: fake\n\n  more\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {"code": "markdown-list-unordered"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-gfm-footnote-definition"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-paragraph"}
+    ],
     "diagnosticsComplete": true
    }
   },
@@ -996,7 +1002,13 @@
    "options": {},
    "expected": {
     "carve": "- Para\n\n[^x]: fake\n\n  ```\n  more\n  ```\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {"code": "markdown-list-unordered"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-gfm-footnote-definition"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-code-indented"}
+    ],
     "diagnosticsComplete": true
    }
   },
@@ -1007,7 +1019,12 @@
    "options": {},
    "expected": {
     "carve": "X\n\n[^x]: ```\n  ```\n\n[a]: /u\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {"code": "markdown-gfm-footnote-definition"},
+     {"code": "markdown-code-fenced"},
+     {"code": "markdown-definition"},
+     {"code": "markdown-paragraph"}
+    ],
     "diagnosticsComplete": true
    }
   },
@@ -1018,7 +1035,14 @@
    "options": {},
    "expected": {
     "carve": "- a\n\n  b\n- c\n\n[^x]: = H\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {"code": "markdown-list-unordered"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-gfm-footnote-definition"},
+     {"code": "markdown-atx-heading"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-paragraph"}
+    ],
     "diagnosticsComplete": true
    }
   },
@@ -1029,7 +1053,18 @@
    "options": {},
    "expected": {
     "carve": "T[^o]\n\n[^o]: Outer[^x]\n\n  > r\n\n[^x]: > q\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {"code": "markdown-gfm-footnote-definition"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-gfm-footnote-call"},
+     {"code": "markdown-gfm-footnote-definition"},
+     {"code": "markdown-block-quote"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-block-quote"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-gfm-footnote-call"}
+    ],
     "diagnosticsComplete": true
    }
   },
@@ -1040,7 +1075,13 @@
    "options": {},
    "expected": {
     "carve": "> - r\n>   s\n\n[^x]: q\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {"code": "markdown-block-quote"},
+     {"code": "markdown-gfm-footnote-definition"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-list-unordered"},
+     {"code": "markdown-paragraph"}
+    ],
     "diagnosticsComplete": true
    }
   },
@@ -1051,7 +1092,11 @@
    "options": {},
    "expected": {
     "carve": "> text\n> `<br>`{=html}\n> more\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {"code": "markdown-block-quote"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-html-text"}
+    ],
     "diagnosticsComplete": true
    }
   },
