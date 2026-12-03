@@ -111622,6 +111622,194 @@
     "carve": "![`]{`][no]{.c a=b]{d=e}\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-2954",
+   "clauses": [
+    "C2-T-034",
+    "C2-M-004"
+   ],
+   "why": "C2-T-034: Nor does the `field-unspellable` entry of the `lang` or `dir` of the document node (C2-M-004), although it is a writer loss of C2-W-134.",
+   "summary": "a whole HTML page with a lang on html imports, and the lang is reported (carve#7545)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "-"
+   ],
+   "stdin": "<!doctype html>\n<html lang=\"de\"><head><title>T</title></head><body><p>y</p></body></html>\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "y\n",
+    "stderrCategory": null,
+    "stderrDiagnostics": [
+     {
+      "code": "import-element-dropped",
+      "file": "<stdin>",
+      "line": 1,
+      "column": 1,
+      "severity": "warning"
+     },
+     {
+      "code": "import-element-dropped",
+      "file": "<stdin>",
+      "line": 2,
+      "column": 17,
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "file": "<stdin>",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2955",
+   "clauses": [
+    "C2-T-034",
+    "C2-M-004"
+   ],
+   "why": "C2-T-034: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source",
+   "summary": "the same page fails under strict losses (carve#7545)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "--strict-losses",
+    "-"
+   ],
+   "stdin": "<!doctype html>\n<html lang=\"de\"><head><title>T</title></head><body><p>y</p></body></html>\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "render-loss"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2956",
+   "clauses": [
+    "C2-T-034",
+    "C2-M-004"
+   ],
+   "why": "C2-T-034: Nor does the `field-unspellable` entry of the `lang` or `dir` of the document node (C2-M-004), although it is a writer loss of C2-W-134.",
+   "summary": "a page with a lang and a dir on html and on body imports (carve#7545)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "-"
+   ],
+   "stdin": "<html lang=\"en\" dir=\"rtl\"><body lang=\"de\" dir=\"ltr\"><p>y</p></body></html>\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "y\n",
+    "stderrCategory": null,
+    "stderrDiagnostics": [
+     {
+      "code": "field-unspellable",
+      "file": "<stdin>",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2957",
+   "clauses": [
+    "C2-T-034",
+    "C2-M-037"
+   ],
+   "why": "C2-T-034: Without it, a writer loss of C2-W-134 fails the file with the category `writer-refused`.",
+   "summary": "another writer loss still refuses a page with a lang (carve#7545)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "-"
+   ],
+   "stdin": "<html lang=\"en\"><body><table><tr><th>A</th><th scope=\"row\">B</th></tr><tr><td>1</td><td>2</td></tr></table></body></html>\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "writer-refused",
+    "stderrDiagnostics": [
+     {
+      "code": "field-unspellable",
+      "file": "<stdin>",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2958",
+   "clauses": [
+    "C2-T-034",
+    "C2-M-004"
+   ],
+   "why": "C2-T-034: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source",
+   "summary": "a document lang alone fails the file under strict losses (carve#7545)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "--strict-losses",
+    "-"
+   ],
+   "stdin": "<html lang=\"de\"><body><p>y</p></body></html>\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "render-loss"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2959",
+   "clauses": [
+    "C2-T-034",
+    "C2-M-004"
+   ],
+   "why": "C2-T-034: Nor does the `field-unspellable` entry of the `lang` or `dir` of the document node (C2-M-004), although it is a writer loss of C2-W-134.",
+   "summary": "a page with a dir alone imports, and the dir is reported (carve#7545)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "-"
+   ],
+   "stdin": "<html dir=\"rtl\"><body><p>y</p></body></html>\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "y\n",
+    "stderrCategory": null,
+    "stderrDiagnostics": [
+     {
+      "code": "field-unspellable",
+      "file": "<stdin>",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }
