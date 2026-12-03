@@ -108305,6 +108305,601 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2833",
+   "clauses": [
+    "C2-M-037",
+    "C2-M-039",
+    "C2-W-145"
+   ],
+   "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped. C2-M-039: A `rowspan` of 0 spans to the last row of the cell's HTML row group. C2-W-145: A `rowspan` of n adds one cell `| ^ |` in each of the next n - 1 rows of the cell's group, at the place that puts it in the cell's column, counted as a parse counts the columns of a row with spans (C2-B-172).",
+   "summary": "rowspan zero in an implied body spans its remaining rows after the leading header row moves to the head (carve#7438)",
+   "kind": "import",
+   "html": "<table><tr><th>A</th><th>B</th></tr><tr><td rowspan=\"0\">x</td><td>1</td></tr><tr><td>2</td></tr></table>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "B"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               }
+              ]
+             }
+            ],
+            "rowspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ],
+    "carve": "|= A |= B |\n| x | 1 |\n| ^ | 2 |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2834",
+   "clauses": [
+    "C2-M-039"
+   ],
+   "why": "C2-M-039: A `rowspan` of 0 spans to the last row of the cell's HTML row group. C2-M-039: A `rowspan` of 0 on a cell in the last row of its HTML row group gives no span and no report.",
+   "summary": "rowspan zero in the last row gives no span or diagnostic (carve#7438)",
+   "kind": "import",
+   "html": "<table><tr><td rowspan=\"0\">x</td><td>1</td></tr></table>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ],
+    "carve": "| x | 1 |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2835",
+   "clauses": [
+    "C2-M-037",
+    "C2-M-039",
+    "C2-W-145"
+   ],
+   "why": "C2-M-037: `<thead>` is a `table_head`, `<tbody>` a `table_body` and `<tfoot>` a `table_foot`. C2-M-039: A `rowspan` of 0 spans to the last row of the cell's HTML row group. C2-W-145: A `rowspan` of n adds one cell `| ^ |` in each of the next n - 1 rows of the cell's group, at the place that puts it in the cell's column, counted as a parse counts the columns of a row with spans (C2-B-172).",
+   "summary": "rowspan zero in the thead ends at the last head row and does not enter the body (carve#7438)",
+   "kind": "import",
+   "html": "<table><thead><tr><th rowspan=\"0\">A</th><th>B</th></tr><tr><th>C</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ],
+            "rowspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "B"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "C"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ],
+    "carve": "|= A |= B |\n|= ^ |= C |\n| 1 | 2 |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2836",
+   "clauses": [
+    "C2-M-037",
+    "C2-M-039",
+    "C2-A-093"
+   ],
+   "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped. C2-M-039: Where C2-M-037 moves leading rows of that group into the `table_head`, the span is clamped to the last row of the Carve group that holds the cell and reported with `import-structure-repaired`, like any span that reaches past its group. C2-A-093: A `rowspan` that reaches past the last row of its cell's group, head, body or foot, is refused too, since no span crosses a group (C2-B-174).",
+   "summary": "rowspan zero on a promoted header cell is clamped from three rows to two and reported (carve#7438)",
+   "kind": "import",
+   "html": "<table><tbody><tr><th rowspan=\"0\">A</th><th>B</th></tr><tr><th>C</th></tr><tr><td>1</td><td>2</td></tr></tbody></table>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ],
+            "rowspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "B"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "C"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ],
+    "carve": "|= A |= B |\n|= ^ |= C |\n| 1 | 2 |\n",
+    "diagnostics": [
+     "import-structure-repaired"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2837",
+   "clauses": [
+    "C2-M-037",
+    "C2-M-039",
+    "C2-A-093"
+   ],
+   "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped. C2-M-039: Where C2-M-037 moves leading rows of that group into the `table_head`, the span is clamped to the last row of the Carve group that holds the cell and reported with `import-structure-repaired`, like any span that reaches past its group. C2-A-093: A `rowspan` that reaches past the last row of its cell's group, head, body or foot, is refused too, since no span crosses a group (C2-B-174).",
+   "summary": "rowspan zero on a promoted header cell is clamped to one row, which drops the span, and still reported (carve#7438)",
+   "kind": "import",
+   "html": "<table><tbody><tr><th rowspan=\"0\">A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr></tbody></table>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "B"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ],
+    "carve": "|= A |= B |\n| 1 | 2 |\n",
+    "diagnostics": [
+     "import-structure-repaired"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

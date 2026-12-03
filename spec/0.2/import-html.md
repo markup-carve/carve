@@ -668,7 +668,7 @@ Example 49 (unverified)
 
 The empty paragraph is dropped (C2-M-069), and the cell keeps one empty `cell_paragraph`.
 
-**C2-M-039** `colspan` and `rowspan` above 1, read as HTML integers, give the spans. A `rowspan` of 0 gives no span and is reported with `import-structure-repaired`. A row span that reaches past the last row of its group is clamped to it (C2-A-093) and reported in the same way. The table's `columns` holds one `table_column` for each column the cells fill, counted as a parse counts the columns of a row with spans (C2-B-172), with the slots that row spans from above take in each row.
+**C2-M-039** `colspan` and `rowspan` above 1, read as HTML integers, give the spans. A `rowspan` of 0 spans to the last row of the cell's HTML row group. Where C2-M-037 moves leading rows of that group into the `table_head`, the span is clamped to the last row of the Carve group that holds the cell and reported with `import-structure-repaired`, like any span that reaches past its group. A `rowspan` of 0 on a cell in the last row of its HTML row group gives no span and no report. A row span that reaches past the last row of its group is clamped to it (C2-A-093) and reported in the same way. The table's `columns` holds one `table_column` for each column the cells fill, counted as a parse counts the columns of a row with spans (C2-B-172), with the slots that row spans from above take in each row.
 
 **C2-M-115** An HTML `colspan` above 1,000 is clamped to 1,000 before allocation, without a diagnostic.
 

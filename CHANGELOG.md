@@ -22,6 +22,7 @@ Releases before 0.1.6 are archived in
 - A leaf extension line, `::name[label]{attrs}` alone on its line, is a one-line block for embeds and placeholders: a `leaf_extension` node that renders as `<div class="ext-NAME">` without a handler, and that a block leaf matcher can claim (C2-B-238, C2-B-239, C2-A-222, C2-X-080, C2-H-218). Brackets inside a code span in the label do not count, as in an inline extension.
 - A div name may be glued to the colon run: `:::note` opens the same admonition as `::: note`; the writer keeps the spaced form (C2-B-119).
 - The 0.2 AST schema makes snippet-use references follow their slot mode, carries annotation data and envelope declarations, and keeps body header lists in attributes without adding body keys (#7375, #7372, #6886, #6889, #6875).
+- HTML import: a `rowspan` of 0 spans to the last row of its HTML row group, as HTML does, instead of being dropped; a span that head promotion cuts short is clamped and reported (C2-M-039, #7438).
 - HTML import spells empty collapsed and shortcut references as full references, preserves empty links and their destinations, and collapses or repairs nested figure groups (#7374, #7356, #7328, #7312).
 - Leaf labels ignore brackets inside code spans, diagram renderers preserve quoted fence titles, and repeated table-of-contents placements share an output budget (#7303, #7294, #7283).
 
