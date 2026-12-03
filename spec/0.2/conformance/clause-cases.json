@@ -105931,9 +105931,9 @@
    "C2-W-158"
   ],
   "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-117: No such loss is silent. C2-W-158: The writer lists its entries on a supplied tree in document order of their paths",
-  "summary": "two unspellable HTML links in one paragraph have separate ordered writer losses (carve#7342)",
+  "summary": "two HTML links with an unspellable attribute value in one paragraph have separate ordered writer losses (carve#7342)",
   "kind": "import",
-  "html": "<p><a href=\"x y\"> </a><a href=\"x y\"> </a></p>",
+  "html": "<p><a href=\"x\" data-k=\"a\nb\"> </a><a href=\"x\" data-k=\"a\nb\"> </a></p>",
   "options": {},
   "expected": {
    "children": [
@@ -105948,7 +105948,15 @@
          "value": " "
         }
        ],
-       "href": "x y"
+       "href": "x",
+       "attrs": {
+        "keyValues": [
+         [
+          "data-k",
+          "a\nb"
+         ]
+        ]
+       }
       },
       {
        "type": "link",
@@ -105958,20 +105966,28 @@
          "value": " "
         }
        ],
-       "href": "x y"
+       "href": "x",
+       "attrs": {
+        "keyValues": [
+         [
+          "data-k",
+          "a\nb"
+         ]
+        ]
+       }
       }
      ]
     }
    ],
-   "carve": "[ ](x y)[ ](x y)\n",
+   "carve": "[ ](x){data-k=\"a b\"}[ ](x){data-k=\"a b\"}\n",
    "diagnostics": [
     {
-     "code": "structure-unspellable",
-     "path": "/children/0/children/0"
+     "code": "field-unspellable",
+     "path": "/children/0/children/0/attrs/keyValues/0/1"
     },
     {
-     "code": "structure-unspellable",
-     "path": "/children/0/children/1"
+     "code": "field-unspellable",
+     "path": "/children/0/children/1/attrs/keyValues/0/1"
     }
    ],
    "diagnosticsComplete": true,
@@ -110698,6 +110714,269 @@
     "stderrCategory": null
    },
    "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2906",
+   "clauses": [
+    "C2-M-050",
+    "C2-I-067"
+   ],
+   "why": "C2-M-050: Whitespace (C2-I-067) at the start and the end of the `href` or the `src` is removed, and any other whitespace character in it is percent-encoded, since a destination holds none; a no-break space stays.",
+   "summary": "a space in an HTML image source is percent-encoded (carve#7509)",
+   "kind": "import",
+   "html": "<p>x <img src=\"my pic.png\" alt=\"t\"></p>",
+   "options": {},
+   "expected": {
+    "carve": "x ![t](my%20pic.png)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2907",
+   "clauses": [
+    "C2-M-050",
+    "C2-I-067"
+   ],
+   "why": "C2-M-050: Whitespace (C2-I-067) at the start and the end of the `href` or the `src` is removed, and any other whitespace character in it is percent-encoded, since a destination holds none; a no-break space stays.",
+   "summary": "a tab and a line break in an HTML link destination are percent-encoded (carve#7509)",
+   "kind": "import",
+   "html": "<p>x <a href=\"a\tb\nc\">t</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t](a%09b%0Ac)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2908",
+   "clauses": [
+    "C2-M-050",
+    "C2-I-067"
+   ],
+   "why": "C2-M-050: Whitespace (C2-I-067) at the start and the end of the `href` or the `src` is removed, and any other whitespace character in it is percent-encoded, since a destination holds none; a no-break space stays.",
+   "summary": "whitespace around an HTML destination is removed (carve#7509)",
+   "kind": "import",
+   "html": "<p>x <a href=\" /u\n\">t</a> <a href=\"  \">u</a> <img src=\"\t/p \" alt=\"v\"></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t](/u) [u]() ![v](/p)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2909",
+   "clauses": [
+    "C2-M-050",
+    "C2-I-067"
+   ],
+   "why": "C2-M-050: Whitespace (C2-I-067) at the start and the end of the `href` or the `src` is removed, and any other whitespace character in it is percent-encoded, since a destination holds none; a no-break space stays.",
+   "summary": "a no-break space in an HTML destination stays (carve#7509)",
+   "kind": "import",
+   "html": "<p>x <a href=\"a b\">t</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t](a b)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2910",
+   "clauses": [
+    "C2-M-050",
+    "C2-M-020"
+   ],
+   "why": "C2-M-050: Each line break in the `title` is one space in the `tooltip`, since a link tail stands on one line (C2-I-069), and is reported with `import-whitespace-normalized`.",
+   "summary": "a line break in the title of an HTML link is a space (carve#7509)",
+   "kind": "import",
+   "html": "<p>x <a href=\"/o\" title=\"a\nb\">t</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t](/o \"a b\")\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2911",
+   "clauses": [
+    "C2-M-050",
+    "C2-M-023"
+   ],
+   "why": "C2-M-050: Whitespace (C2-I-067) at the start and the end of the `href` or the `src` is removed, and any other whitespace character in it is percent-encoded, since a destination holds none; a no-break space stays.",
+   "summary": "a figure image with a space in its source and a line break in its title imports (carve#7509)",
+   "kind": "import",
+   "html": "<figure><img src=\"my pic.png\" alt=\"t\" title=\"a\nb\"><figcaption>c</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![t](my%20pic.png \"a b\")\n^ c\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 9
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2912",
+   "clauses": [
+    "C2-H-185",
+    "C2-M-050"
+   ],
+   "why": "C2-H-185: A carrier that is ignored sets no tree fact, and the other carriers of its element are read as usual.",
+   "summary": "an HTML autolink carrier with whitespace in its destination is ignored (carve#7509)",
+   "kind": "import",
+   "html": "<p>x <a href=\"/o b\" data-carve-autolink>/o b</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [/o b](/o%20b)\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2913",
+   "clauses": [
+    "C2-H-198",
+    "C2-M-050"
+   ],
+   "why": "C2-M-050: An element whose reference finds a heading (C2-H-198) keeps the `href` as it stands, with the whitespace of the heading's id.",
+   "summary": "an HTML reference to a heading whose id holds a space needs no definition (carve#7509)",
+   "kind": "import",
+   "html": "<h1 id=\"a b\">Kay</h1><p><a href=\"#a b\" data-carve-ref=\"Kay\">t</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "{id=\"a b\"}\n= Kay\n\n[t][Kay]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2914",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-191"
+   ],
+   "why": "C2-H-185: So is a `data-carve-ref` on the first element of its key where that element has an empty `href` or `src`: it would give the definition (C2-H-191), and a definition has a destination (C2-B-083).",
+   "summary": "an HTML reference with an empty destination imports as an inline link (carve#7510)",
+   "kind": "import",
+   "html": "<p>x <a href=\"\" data-carve-ref=\"k\">t</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t]()\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2915",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-191"
+   ],
+   "why": "C2-H-185: So is a `data-carve-ref` on the first element of its key where that element has an empty `href` or `src`: it would give the definition (C2-H-191), and a definition has a destination (C2-B-083).",
+   "summary": "an HTML image reference with an empty source imports as an inline image (carve#7510)",
+   "kind": "import",
+   "html": "<p>x <img src=\"\" alt=\"t\" data-carve-ref=\"k\"></p>",
+   "options": {},
+   "expected": {
+    "carve": "x ![t]()\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2916",
+   "clauses": [
+    "C2-H-185",
+    "C2-H-191"
+   ],
+   "why": "C2-H-185: So is a `data-carve-ref` on the first element of its key where that element has an empty `href` or `src`: it would give the definition (C2-H-191), and a definition has a destination (C2-B-083).",
+   "summary": "a later HTML reference with a destination defines the key (carve#7510)",
+   "kind": "import",
+   "html": "<p><a href=\"\" data-carve-ref=\"k\">t</a> <a href=\"/o\" data-carve-ref=\"k\">u</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "[t]() [u][k]\n\n[k]: /o\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 4
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2917",
+   "clauses": [
+    "C2-H-192"
+   ],
+   "why": "C2-H-192: A later element is still read as a reference with the key, so it resolves through that definition: its own `href` and `title` are not read.",
+   "summary": "a later HTML reference does not read its own destination (carve#7510)",
+   "kind": "import",
+   "html": "<p><a href=\"/u\" data-carve-ref=\"r\">a</a> <a href=\"/v\" data-carve-ref=\"r\">b</a> <a href=\"\" data-carve-ref=\"r\">c</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "[a][r] [b][r] [c][r]\n\n[r]: /u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
    "from": []
   }
  ]
