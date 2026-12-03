@@ -781,6 +781,50 @@
    }
   },
   {
+   "id": "import-djot-link-footnote-attributes-7561",
+   "importFormat": "djot",
+   "input": "a[^1] [x](#n){role=doc-noteref}\n\n[^1]: one [z](#y){.footnote-backref}\n",
+   "options": {},
+   "expected": {
+    "carve": "a[^1] [x](#n){role=doc-noteref}\n\n[^1]: one [z](#y){.footnote-backref}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-superscript-footnote-ref-7561",
+   "importFormat": "djot",
+   "input": "a {^[x](#n)^}{.footnote-ref} b\n",
+   "options": {},
+   "expected": {
+    "carve": "a {^[x](#n)^}{.footnote-ref} b\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-superscript-around-note-7561",
+   "importFormat": "djot",
+   "input": "a {^[^1]^} b\n\n[^1]: one\n",
+   "options": {},
+   "expected": {
+    "carve": "a {^[^1]^} b\n\n[^1]: one\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-note-reference-attributes-7561",
+   "importFormat": "djot",
+   "input": "a[^1]{#x .footnote-backref} b\n\n[^1]: one\n",
+   "options": {},
+   "expected": {
+    "carve": "a[^1]{#x .footnote-backref} b\n\n[^1]: one\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "import-djot-nested-braced-php6489",
    "importFormat": "djot",
    "input": "{*a {*b*} c*}\n\n{_a {_b_} c_}\n",
