@@ -1,6 +1,33 @@
 {
  "cases": [
   {
+   "id": "import-gfm-shortcut-escaped-text-7458",
+   "importFormat": "gfm",
+   "input": "See [What's new] and [What's new][].\n\n[What's new]: /new\n",
+   "options": {},
+   "expected": {
+    "carve": "See [What\\'s new][What's new] and [What\\'s new][What's new].\n\n[What's new]: /new\n"
+   }
+  },
+  {
+   "id": "import-gfm-shortcut-mention-text-7458",
+   "importFormat": "gfm",
+   "input": "See [see @bob].\n\n[see @bob]: /u\n",
+   "options": {},
+   "expected": {
+    "carve": "See [see \\@bob][see @bob].\n\n[see @bob]: /u\n"
+   }
+  },
+  {
+   "id": "import-gfm-lone-shortcut-image-7458",
+   "importFormat": "gfm",
+   "input": "![logo]\n\n[logo]: /logo.png\n",
+   "options": {},
+   "expected": {
+    "carve": "![logo]\n\n[logo]: /logo.png\n"
+   }
+  },
+  {
    "id": "import-gfm-caret-definition-7445",
    "importFormat": "gfm",
    "input": "See[^my ref].\n\n[^my ref]: https://example.com\n",
