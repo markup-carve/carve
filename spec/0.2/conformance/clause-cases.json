@@ -111214,6 +111214,175 @@
    },
    "engineLocal": "Markdown import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
    "from": []
+  },
+  {
+   "id": "CC-2922",
+   "clauses": [
+    "C2-M-023",
+    "C2-B-197"
+   ],
+   "why": "C2-M-023: A block image is one line (C2-B-197), so a paragraph of one image whose `alt` holds a line feed is an ordinary paragraph, also where C2-M-013 gives it. C2-B-197: An image whose form runs over a line ending is not such a line.",
+   "summary": "an HTML image alone in its paragraph keeps the line break of its alt text (carve#7516)",
+   "kind": "import",
+   "html": "<p>a</p><p><img src=\"/o\" alt=\"a\nb\"></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "/o",
+        "alt": "a\nb"
+       }
+      ]
+     }
+    ],
+    "carve": "a\n\n![a\nb](/o)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2923",
+   "clauses": [
+    "C2-M-023",
+    "C2-M-013"
+   ],
+   "why": "C2-M-023: A block image is one line (C2-B-197), so a paragraph of one image whose `alt` holds a line feed is an ordinary paragraph, also where C2-M-013 gives it.",
+   "summary": "an image run with a wrapped alt text gives one paragraph per image (carve#7516)",
+   "kind": "import",
+   "html": "<img src=\"/o\" alt=\"a\nb\"><img src=\"/p\" alt=\"c\">",
+   "options": {},
+   "expected": {
+    "carve": "![a\nb](/o)\n\n![c](/p)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2924",
+   "clauses": [
+    "C2-M-050",
+    "C2-M-117"
+   ],
+   "why": "C2-M-050: In the `alt`, the spaces and tabs at a line edge are removed as C2-M-117 removes them in a math value, and a run of line feeds is one line feed, since a paragraph holds no blank line; this is reported with `import-whitespace-normalized`.",
+   "summary": "the indentation of a wrapped alt text is removed (carve#7516)",
+   "kind": "import",
+   "html": "<p>x <img src=\"/o\" alt=\"a \n    b\"> y</p>",
+   "options": {},
+   "expected": {
+    "carve": "x ![a\nb](/o) y\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2925",
+   "clauses": [
+    "C2-M-050"
+   ],
+   "why": "C2-M-050: In the `alt`, the spaces and tabs at a line edge are removed as C2-M-117 removes them in a math value, and a run of line feeds is one line feed, since a paragraph holds no blank line; this is reported with `import-whitespace-normalized`.",
+   "summary": "a blank line in an alt text is removed (carve#7516)",
+   "kind": "import",
+   "html": "<p><img src=\"/o\" alt=\"a\n\nb\"></p>",
+   "options": {},
+   "expected": {
+    "carve": "![a\nb](/o)\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2926",
+   "clauses": [
+    "C2-M-043",
+    "C2-B-197"
+   ],
+   "why": "C2-M-043: Only a block image takes a caption (C2-B-197), so in a `<figure>` with a `<figcaption>` whose one block is a paragraph of one image, each line feed in its `alt` is one space, reported with `import-whitespace-normalized`, and the block is an image paragraph.",
+   "summary": "the wrapped alt text of a captioned image is written on one line (carve#7516)",
+   "kind": "import",
+   "html": "<figure><img src=\"/o\" alt=\"a\nb\"><figcaption>C</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![a b](/o)\n^ C\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2927",
+   "clauses": [
+    "C2-M-043",
+    "C2-M-023"
+   ],
+   "why": "C2-M-043: In a `<figure>` with no `<figcaption>` that paragraph keeps its line feeds, and the figure is that block as above.",
+   "summary": "a figure without a caption keeps the wrapped alt text (carve#7516)",
+   "kind": "import",
+   "html": "<figure class=\"w\"><img src=\"/o\" alt=\"a\nb\"></figure>",
+   "options": {},
+   "expected": {
+    "carve": "{.w}\n![a\nb](/o)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2928",
+   "clauses": [
+    "C2-M-038"
+   ],
+   "why": "C2-M-038: So does each line feed in the `alt` of an image in it, reported in the same way.",
+   "summary": "the wrapped alt text of an image in a table cell is written on one line (carve#7516)",
+   "kind": "import",
+   "html": "<table><tr><th>h</th></tr><tr><td><img src=\"/o\" alt=\"a\nb\"></td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "|= h |\n| ![a b](/o) |\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
