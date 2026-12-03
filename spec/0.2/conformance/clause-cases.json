@@ -111383,6 +111383,58 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2941",
+   "clauses": [
+    "C2-T-008"
+   ],
+   "why": "C2-T-008: A flag that the table of its command does not list is refused with the category `usage`, unless the engine offers it as a further flag (C2-T-003).",
+   "summary": "carve-php#6538: fmt does not take --rules",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "x <b> y\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--rules",
+    "{\"bare-html-tag\":\"off\"}",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2942",
+   "clauses": [
+    "C2-T-008"
+   ],
+   "why": "C2-T-008: A flag that the table of its command does not list is refused with the category `usage`, unless the engine offers it as a further flag (C2-T-003).",
+   "summary": "carve-php#6538: lint does not take --url-policy",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "x <b> y\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--url-policy",
+    "{}",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
   }
  ]
 }
