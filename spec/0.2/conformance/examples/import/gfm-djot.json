@@ -259,6 +259,50 @@
    }
   },
   {
+   "id": "import-djot-tight-paragraph-attributes-5306",
+   "importFormat": "djot",
+   "input": "- {.a}\n  p\n",
+   "options": {},
+   "expected": {
+    "carve": "- {.a}\n  p\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-tight-ordered-paragraph-attributes-5306",
+   "importFormat": "djot",
+   "input": "1. {.a}\n   p\n",
+   "options": {},
+   "expected": {
+    "carve": ". {.a}\n  p\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-attributes-after-nested-list-5306",
+   "importFormat": "djot",
+   "input": "- a\n\n  - li\n\n  {.c}\n  para\n",
+   "options": {},
+   "expected": {
+    "carve": "- a\n  - li\n\n  {.c}\n  para\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-tight-comment-group-5306",
+   "importFormat": "djot",
+   "input": "- {% c %}\n  {#j}\n  p\n",
+   "options": {},
+   "expected": {
+    "carve": "- {#j}\n  p\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "import-djot-loose-after-code-block-5316",
    "importFormat": "djot",
    "input": "- ```\n  x\n  ```\n\n  y\n- next\n",
