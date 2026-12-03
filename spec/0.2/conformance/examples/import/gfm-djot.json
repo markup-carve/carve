@@ -1,6 +1,42 @@
 {
  "cases": [
   {
+   "id": "import-gfm-comment-label-7479",
+   "importFormat": "gfm",
+   "input": "[a %% b] and [t][a %% b]\n\n[a %% b]: /o\n",
+   "options": {},
+   "expected": {
+    "carve": "[a \\%% b](/o) and [t](/o)\n"
+   }
+  },
+  {
+   "id": "import-gfm-comment-label-forms-7479",
+   "importFormat": "gfm",
+   "input": "See [a %% b][] and ![t][a %% b].\n\n[a %% b]: /o \"T\"\n",
+   "options": {},
+   "expected": {
+    "carve": "See [a \\%% b](/o \"T\") and ![t](/o \"T\").\n"
+   }
+  },
+  {
+   "id": "import-gfm-comment-label-cell-7479",
+   "importFormat": "gfm",
+   "input": "| [a %% b] | [t][a %% b] |\n|---|---|\n\n[a %% b]: /o\n",
+   "options": {},
+   "expected": {
+    "carve": "|= [a \\%% b](/o) |= [t](/o) |\n"
+   }
+  },
+  {
+   "id": "import-gfm-comment-label-glued-7479",
+   "importFormat": "gfm",
+   "input": "[a%% b] and [t][a%% b]\n\n[a%% b]: /o\n",
+   "options": {},
+   "expected": {
+    "carve": "[a%% b] and [t][a%% b]\n\n[a%% b]: /o\n"
+   }
+  },
+  {
    "id": "import-gfm-note-heading-definition-rs5318",
    "importFormat": "gfm",
    "input": "[^x]: # H\n[a]: /u\n\nX\n",
