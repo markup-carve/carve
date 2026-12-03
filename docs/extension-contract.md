@@ -258,6 +258,7 @@ A renderer is registered by qualified name and version and receives the extensio
 | `attributes(node, { block?, bare?, style? })` | the node's authored attributes in core order, each with a leading space; `block: true` adds `data-source-line` when that option is on |
 | `nextId(prefix)` | a generated id that collides with no other id in the document |
 | `labels`, `profile`, `mode`, `urlPolicy`, `sourceLines`, `blockDepth` | the render settings |
+| `captioned` | whether the host writes the output inside the `<figure>` of a captioned fence |
 
 A renderer returns an HTML string, and the host writes it unchanged. That makes every renderer trusted host code: the URL policy and the profile apply only through the helpers, never to the returned string. A renderer that returns `<b onclick="x">` has it written as returned, even under the `comment` profile. A host that renders untrusted documents registers only renderers it trusts and builds every dynamic part with the helpers.
 

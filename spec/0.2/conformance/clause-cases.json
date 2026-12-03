@@ -112197,6 +112197,171 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2972",
+   "clauses": [
+    "C2-X-082",
+    "C2-X-027"
+   ],
+   "why": "C2-X-082: The Carve writer writes the caption line below the source form of C2-X-027",
+   "summary": "the caption of a claimed fence is written back (carve-js#6204)",
+   "kind": "format",
+   "input": "{#f .w}\n```mermaid\nA --> B\n```\n^ Figure #: A *diagram*\n",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.mermaid"
+    ]
+   },
+   "expected": {
+    "carve": "{#f .w}\n```mermaid\nA --> B\n```\n^ Figure #: A *diagram*\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2973",
+   "clauses": [
+    "C2-X-082",
+    "C2-H-062",
+    "C2-H-063"
+   ],
+   "why": "C2-X-082: The HTML renderer writes the `<figure>` and the `<figcaption>` of C2-H-062 to C2-H-065, with the output of the registered renderer in place of the `<pre>`.",
+   "summary": "a captioned fence keeps its figure, its number and its reference (carve-js#6204)",
+   "kind": "render",
+   "input": "{#f .w}\n```mermaid\nA --> B\n```\n^ Figure #: A *diagram*\n\nSee </#f>.\n",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.mermaid"
+    ],
+    "renderers": {
+     "carve.fencedRender.mermaid": "standard"
+    }
+   },
+   "expected": {
+    "html": "<figure id=\"f\" class=\"w\">\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">A --> B</pre>\n  <figcaption>Figure 1: A <strong>diagram</strong></figcaption>\n</figure>\n<p>See <a href=\"#f\">Figure 1</a>.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2974",
+   "clauses": [
+    "C2-X-082",
+    "C2-H-062",
+    "C2-H-063"
+   ],
+   "why": "C2-X-082: The HTML renderer writes the `<figure>` and the `<figcaption>` of C2-H-062 to C2-H-065, with the output of the registered renderer in place of the `<pre>`.",
+   "summary": "a captioned fence keeps its figure and its number (carve-js#6204)",
+   "kind": "render",
+   "input": "```math\ny=2\n```\n^ Equation #: fenced\n",
+   "options": {
+    "extensions": [
+     "carve.mathBlock"
+    ],
+    "renderers": {
+     "carve.mathBlock": "standard"
+    }
+   },
+   "expected": {
+    "html": "<figure>\n  <div class=\"math display\" role=\"math\">\\[y=2\\]</div>\n  <figcaption>Equation 1: fenced</figcaption>\n</figure>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2975",
+   "clauses": [
+    "C2-X-082",
+    "C2-H-062",
+    "C2-H-063"
+   ],
+   "why": "C2-X-082: The HTML renderer writes the `<figure>` and the `<figcaption>` of C2-H-062 to C2-H-065, with the output of the registered renderer in place of the `<pre>`.",
+   "summary": "a captioned fence keeps its figure (carve-js#6204)",
+   "kind": "render",
+   "input": "```chart\n{\"a\":1}\n```\n^ A chart\n",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.chart"
+    ],
+    "renderers": {
+     "carve.fencedRender.chart": "standard"
+    }
+   },
+   "expected": {
+    "html": "<figure>\n  <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"a\":1}</script></div>\n  <figcaption>A chart</figcaption>\n</figure>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2976",
+   "clauses": [
+    "C2-X-082",
+    "C2-H-062",
+    "C2-H-063"
+   ],
+   "why": "C2-X-082: The HTML renderer writes the `<figure>` and the `<figcaption>` of C2-H-062 to C2-H-065, with the output of the registered renderer in place of the `<pre>`.",
+   "summary": "captioned fences are the panels of their figure group (carve-js#6204)",
+   "kind": "render",
+   "input": "::: figure\n{#p}\n```mermaid\nx\n```\n^ one\n\n```mermaid\ny\n```\n^ two\n:::\n^ Figure #: all\n\n</#p>\n",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.mermaid"
+    ],
+    "renderers": {
+     "carve.fencedRender.mermaid": "standard"
+    }
+   },
+   "expected": {
+    "html": "<figure class=\"carve-figure-group\">\n  <figure id=\"p\" class=\"carve-figure-panel\">\n    <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">x</pre>\n    <figcaption>one</figcaption>\n  </figure>\n  <figure class=\"carve-figure-panel\">\n    <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">y</pre>\n    <figcaption>two</figcaption>\n  </figure>\n  <figcaption>Figure 1: all</figcaption>\n</figure>\n<p><a href=\"#p\">Figure 1a</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2977",
+   "clauses": [
+    "C2-X-082",
+    "C2-H-062",
+    "C2-H-063"
+   ],
+   "why": "C2-X-082: The HTML renderer writes the `<figure>` and the `<figcaption>` of C2-H-062 to C2-H-065, with the output of the registered renderer in place of the `<pre>`.",
+   "summary": "static mode without a build function writes the figure of the core code block (carve-js#6204)",
+   "kind": "render",
+   "input": "{#f .w}\n```mermaid\nx\n```\n^ Figure #: cap\n",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.mermaid"
+    ],
+    "renderers": {
+     "carve.fencedRender.mermaid": "standard"
+    },
+    "mode": "static"
+   },
+   "expected": {
+    "html": "<figure id=\"f\" class=\"w\">\n  <pre><code class=\"language-mermaid\">x\n</code></pre>\n  <figcaption>Figure 1: cap</figcaption>\n</figure>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2978",
+   "clauses": [
+    "C2-X-082",
+    "C2-H-062",
+    "C2-H-063"
+   ],
+   "why": "C2-X-082: The HTML renderer writes the `<figure>` and the `<figcaption>` of C2-H-062 to C2-H-065, with the output of the registered renderer in place of the `<pre>`.",
+   "summary": "a captioned fence keeps alt on the image and gives its other attributes to the figure (carve-js#6204)",
+   "kind": "render",
+   "input": "{#i alt=\"Alt\" data-x=1}\n```img\n<svg/>\n```\n^ Figure #: cap\n",
+   "options": {
+    "extensions": [
+     "carve.imgFence.img"
+    ],
+    "renderers": {
+     "carve.imgFence.img": "standard"
+    }
+   },
+   "expected": {
+    "html": "<figure id=\"i\" data-x=\"1\">\n  <img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%2F%3E\" alt=\"Alt\">\n  <figcaption>Figure 1: cap</figcaption>\n</figure>"
+   },
+   "from": []
   }
  ]
 }
