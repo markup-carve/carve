@@ -27,7 +27,7 @@
     "split": 9
   },
   "allowed": {
-    "js": 349,
+    "js": 159,
     "php": 402,
     "rs": 418
   },
@@ -52,6 +52,10 @@
     {
       "ticket": "carve#7404",
       "cases": 8
+    },
+    {
+      "ticket": "carve-js#6129",
+      "cases": 190
     }
   ]
 }
