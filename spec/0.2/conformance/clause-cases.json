@@ -111719,6 +111719,11 @@
       "code": "field-unspellable",
       "file": "<stdin>",
       "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "file": "<stdin>",
+      "severity": "warning"
      }
     ]
    },
@@ -111746,6 +111751,11 @@
     "stdout": "",
     "stderrCategory": "writer-refused",
     "stderrDiagnostics": [
+     {
+      "code": "field-unspellable",
+      "file": "<stdin>",
+      "severity": "warning"
+     },
      {
       "code": "field-unspellable",
       "file": "<stdin>",
