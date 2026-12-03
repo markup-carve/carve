@@ -109748,6 +109748,60 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2870",
+   "clauses": [
+    "C2-T-010"
+   ],
+   "why": "C2-T-010: A value the option refuses is refused with the category `usage`.",
+   "summary": "a rule set to false is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "x <b> y\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--rules",
+    "{\"bare-html-tag\":false}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2871",
+   "clauses": [
+    "C2-T-010"
+   ],
+   "why": "C2-T-010: A value the option refuses is refused with the category `usage`.",
+   "summary": "a platform that is a number is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "x <b> y\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--platforms",
+    "[1]",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage"
+   },
+   "from": []
   }
  ]
 }
