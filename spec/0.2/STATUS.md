@@ -76,9 +76,9 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `source-layout.md` | C2-L | 54 | 144 | 7 | 0 | 0 |
 | `includes.md` | C2-N | 96 | 329 | 25 | 2 | 41 |
 | `extensions.md` | C2-X | 81 | 297 | 21 | 0 | 0 |
-| `import-html.md` | C2-M | 103 | 384 | 27 | 1 | 69 |
+| `import-html.md` | C2-M | 103 | 385 | 27 | 1 | 69 |
 | `tooling.md` | C2-T | 53 | 183 | 10 | 0 | 0 |
-| **Total** | | **1,281** | **4,459** | **429** | **41** | **673** |
+| **Total** | | **1,281** | **4,460** | **429** | **41** | **673** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -508,6 +508,8 @@ The ruling on #6531 numbers headings by depth and has `carve.headingNumbers`, `c
 - `carve-rs`: `table_of_contents()` nests the entry after a skipped level by level, not by depth (EXT-101, carve-rs#4701).
 
 ## Engine gaps from the attribute value line break ruling of 24 November (#6542)
+
+The ruling on #7519 changes the import: the importer reads each line break as a space and reports `import-whitespace-normalized` (C2-M-052), so CC-2010 and CC-2011 expect that hint. The writer rule for a supplied tree (CC-2012) stands.
 
 The ruling on #6542 (option A) gives an attribute value of a supplied tree that holds a line feed its nearest form: one space in place of each line feed, in double quotes, with `field-unspellable` at the path of the value; the node and its other attributes are kept (C2-W-050, C2-W-117). Clause cases CC-2010 to CC-2012 are added. Measured on `carve-js` `next2` `fdd53bf7`: the import refuses with `writer-refused`, and the write reports `structure-unspellable` for the span and the document. The issue measured `carve-php` writing the value over two lines with no report and `carve-rs` writing it unquoted over two lines; both read back as text.
 
@@ -1013,3 +1015,9 @@ On Djot import, spaces and tabs after the destination of a link definition are d
 
 - `carve-js`: the importer change is in markup-carve/carve-js#6163.
 - `carve-php`: the split form (CC-2903, CC-2904). `carve-rs`: all of them.
+
+## Engine gaps from the attribute value line break ruling of 3 December (#7519)
+
+A line break in an HTML attribute value or in a Markdown link title is one space, reported with `import-whitespace-normalized`, and the import goes on (C2-M-052). Clause cases CC-2010, CC-2011 and CC-2934 to CC-2938.
+
+- `carve-js`, `carve-php` and `carve-rs`: read the line break as a space on import.
