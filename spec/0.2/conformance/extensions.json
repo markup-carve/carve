@@ -3195,6 +3195,26 @@
       "expected": {
         "html": "<section id=\"H\">\n  <h1>H</h1>\n  <details>\n    <summary>T</summary>\n    <h1 id=\"H-2\">H</h1>\n    <p>x</p>\n  </details>\n</section>"
       }
+    },
+    {
+      "id": "EXT-149",
+      "extension": "carve.headingPermalinks",
+      "summary": "a reference to a heading keeps its link (carve-rs#5408)",
+      "clauses": [
+        "C2-X-073",
+        "C2-I-084"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Foo\n\nSee [Foo][].\n",
+      "options": {
+        "extensions": [
+          "carve.headingPermalinks"
+        ]
+      },
+      "expected": {
+        "html": "<section id=\"Foo\">\n  <h1>Foo <a href=\"#Foo\" class=\"permalink\" aria-label=\"Permalink\">¶</a></h1>\n  <p>See <a href=\"#Foo\">Foo</a>.</p>\n</section>"
+      }
     }
   ]
 }
