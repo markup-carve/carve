@@ -1309,6 +1309,24 @@
    "expected": {
     "carve": "see[^n]\n\n[^n]: a\n"
    }
+  },
+  {
+   "id": "import-gfm-html-block-tight-item-7129",
+   "importFormat": "gfm",
+   "input": "- text\n  <div>\n\nA\n",
+   "options": {},
+   "expected": {
+    "carve": "- text\n\n  ```=html\n  <div>\n  ```\n\nA\n"
+   }
+  },
+  {
+   "id": "import-gfm-comment-tight-item-7129",
+   "importFormat": "gfm",
+   "input": "- a\n  <!-- x -->\n- b\n",
+   "options": {},
+   "expected": {
+    "carve": "- a\n  %% x\n- b\n"
+   }
   }
  ]
 }
