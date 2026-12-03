@@ -1,6 +1,24 @@
 {
  "cases": [
   {
+   "id": "import-gfm-cell-pipe-reference-7422",
+   "importFormat": "gfm",
+   "input": "[a|b]: /u\n\n| [t][a\\|b] |\n|---|\n",
+   "options": {},
+   "expected": {
+    "carve": "|= [t](/u) |\n\n[a|b]: /u\n"
+   }
+  },
+  {
+   "id": "import-gfm-cell-pipe-short-references-js6121",
+   "importFormat": "gfm",
+   "input": "[a|b]: /u\n\n| [a\\|b][] | [a\\|b] |\n|---|---|\n",
+   "options": {},
+   "expected": {
+    "carve": "|= [a\\|b](/u) |= [a\\|b](/u) |\n\n[a|b]: /u\n"
+   }
+  },
+  {
    "id": "import-gfm-quoted-task-box-js6112",
    "importFormat": "gfm",
    "input": "> - [x] a\n> - [ ] b\n",
