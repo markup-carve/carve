@@ -91,6 +91,33 @@
    }
   },
   {
+   "id": "import-djot-inherited-name-note-js6166",
+   "importFormat": "djot",
+   "input": "n[^__proto__]\n\n[^__proto__]: x\n",
+   "options": {},
+   "expected": {
+    "carve": "n[^__proto__]\n\n[^__proto__]: x\n"
+   }
+  },
+  {
+   "id": "import-djot-inherited-name-reference-js6166",
+   "importFormat": "djot",
+   "input": "{a=b __proto__=v}\n[t][__proto__]\n\n[__proto__]: /u\n",
+   "options": {},
+   "expected": {
+    "carve": "{a=b __proto__=v}\n[t](/u)\n"
+   }
+  },
+  {
+   "id": "import-djot-inherited-name-heading-js6166",
+   "importFormat": "djot",
+   "input": "# constructor\n\n[constructor][]\n",
+   "options": {},
+   "expected": {
+    "carve": "= constructor\n\n[constructor](#constructor)\n"
+   }
+  },
+  {
    "id": "import-markdown-authored-destinations-7461",
    "importFormat": "markdown",
    "input": "[guide](/größe) and [w](C:\\dir\\a.txt)\n\n[g]\n\n[g]: /größe\n",
