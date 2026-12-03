@@ -111810,6 +111810,69 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-2960",
+   "clauses": [
+    "C2-X-051"
+   ],
+   "why": "C2-X-051: If the engine cannot prepare a claim's canonical source record because the writer reports a loss (C2-W-134) or refuses a repair (C2-W-133), the engine retains the core node and reports `extension-transform-failed` naming the extension.",
+   "summary": "a glossary term that is also an abbreviation is claimed (carve#7541)",
+   "kind": "render",
+   "input": "*[API]: exp\n\nSee :term[API].\n",
+   "options": {
+    "extensions": [
+     "carve.term"
+    ],
+    "renderers": {
+     "carve.term": "standard"
+    }
+   },
+   "expected": {
+    "html": "<p>See <span class=\"term\"><abbr title=\"exp\">API</abbr></span>.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2961",
+   "clauses": [
+    "C2-X-051"
+   ],
+   "why": "C2-X-051: If the engine cannot prepare a claim's canonical source record because the writer reports a loss (C2-W-134) or refuses a repair (C2-W-133), the engine retains the core node and reports `extension-transform-failed` naming the extension.",
+   "summary": "a citation key that is also an abbreviation is claimed (carve#7541)",
+   "kind": "render",
+   "input": "*[doe]: exp\n\nSee :cite[doe].\n\n::: references\n:: doe\n: Doe.\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.cite"
+    ],
+    "renderers": {
+     "carve.cite": "standard"
+    }
+   },
+   "expected": {
+    "html": "<p>See [<a href=\"#ref-doe\" data-cite-key=\"doe\">1</a>].</p>\n<div class=\"references\">\n  <ol class=\"references\">\n    <li id=\"ref-doe\">Doe.</li>\n  </ol>\n</div>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2962",
+   "clauses": [
+    "C2-X-051"
+   ],
+   "why": "C2-X-051: If the engine cannot prepare a claim's canonical source record because the writer reports a loss (C2-W-134) or refuses a repair (C2-W-133), the engine retains the core node and reports `extension-transform-failed` naming the extension.",
+   "summary": "a wiki page name that is also an abbreviation is claimed (carve#7541)",
+   "kind": "render",
+   "input": "*[API]: exp\n\n:wiki[API]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "html": "<p>API</p>"
+   },
+   "from": []
   }
  ]
 }
