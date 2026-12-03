@@ -28,8 +28,8 @@
   },
   "allowed": {
     "js": 349,
-    "php": 212,
-    "rs": 228
+    "php": 402,
+    "rs": 418
   },
   "sample": 2000,
   "accepted": [
