@@ -163,6 +163,15 @@
    }
   },
   {
+   "id": "import-gfm-task-pair-before-emphasis-7442",
+   "importFormat": "gfm",
+   "input": "- \\[x] *b* [z](/u)\n",
+   "options": {},
+   "expected": {
+    "carve": "- \\[x] /b/ [z](/u)\n"
+   }
+  },
+  {
    "id": "import-gfm-escaped-pipe-footnote-6031",
    "importFormat": "gfm",
    "input": "| [^a\\|b] |\n|---|\n\n[^a\\|b]: Note.\n",
