@@ -1006,3 +1006,10 @@ On Djot import a block attribute applies only to the next block in its own conta
 C2-M-039 gives an HTML `rowspan="0"` the remaining rows of its HTML row group. If C2-M-037 moves leading rows into the head, the span stops at the last row of its Carve group and is reported with `import-structure-repaired`, also when it is cut to one row. A `rowspan` of 0 in the last row of its HTML group gives no span and no report. Clause cases CC-2833 to CC-2837 cover an implied body, the last row, an explicit head, and a body split by head promotion, once to two rows and once to one.
 
 - `carve-js`, `carve-php` and `carve-rs`: implement the HTML row group span and the head promotion clamp (CC-2833 to CC-2837).
+
+## Engine gaps from the Djot link definition ruling of 3 December (#7495)
+
+On Djot import, spaces and tabs after the destination of a link definition are dropped, on the first line and on each continuation line, where djot.js 0.3.2 reads the line as text. Clause cases CC-2901 to CC-2905.
+
+- `carve-js`: the importer change is in markup-carve/carve-js#6163.
+- `carve-php`: the split form (CC-2903, CC-2904). `carve-rs`: all of them.

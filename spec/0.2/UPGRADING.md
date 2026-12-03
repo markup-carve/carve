@@ -1382,7 +1382,7 @@ Porting the carve-js 0.1.17 test suite to 0.2 turned up these changes in what th
 
 #### Djot import
 
-`djotToCarve(source)` or `migrateDjot(source)` in 0.1, `importDocument(source, { from: 'djot' })` in 0.2. The 0.2 route reads Djot with djot.js 0.3.2 and imports its HTML. One exception: a block attribute applies only to the next block in its own container, where djot.js 0.3.2 carries it past the container's close (carve#7402).
+`djotToCarve(source)` or `migrateDjot(source)` in 0.1, `importDocument(source, { from: 'djot' })` in 0.2. The 0.2 route reads Djot with djot.js 0.3.2 and imports its HTML. Two exceptions: a block attribute applies only to the next block in its own container, where djot.js 0.3.2 carries it past the container's close (carve#7402), and a link definition may have spaces or tabs after its destination, where djot.js 0.3.2 reads the line as text (carve#7495).
 
 | Change | 0.1.17 | 0.2 | Migration |
 | --- | --- | --- | --- |
@@ -1402,6 +1402,7 @@ Porting the carve-js 0.1.17 test suite to 0.2 turned up these changes in what th
 | Djot term over two lines | `: term` ⏎ `  continuation` writes the term on one line | `:: term` ⏎ `   continuation` ⏎ `: %%`: the term keeps its line break | A term may span lines (C2-B-069); an empty description is `: %%` (C2-M-116). |
 | Word attribute after an escaped character | `a\{b{.c}` puts the class on the whole word `a{b` | `a[{b]{.c}`: the attribute covers only the text after the escape, as djot.js reads it | Review the attribute's scope (C2-T-003). |
 | Block attribute at the end of its container | `::: box` ⏎ `{.a}` ⏎ `:::` ⏎ ⏎ `next` puts `{.a}` on `next`, outside the div, as djot.js 0.3.2 does; a quote, list item, definition or footnote carries it out the same way | The attribute stays in its container and is dropped with `import-attribute-dropped` (`foreignType` `block_attributes`): `::: box` ⏎ ⏎ `:::` ⏎ ⏎ `next` | Djot puts attributes on the line immediately before their block; move the line out of the container, below its close (carve#7402). |
+| Link definition that ends in spaces or tabs | `[x][r]` ⏎ ⏎ `[r]: /u ` writes the text `[x][r]` ⏎ ⏎ `[r]\: /u ` | A definition: `[x](/u)`; a destination that continues on an indented `/v` line gives `[x](/u/v)` | None; a line that should stay text needs an escaped bracket, `\[r]: /u` (carve#7495). |
 | Other Djot input read the djot.js way | The 0.1 Djot reader kept a blank line inside an imported paragraph, `<p>word` ⏎ ⏎ `next</p>`, copied a detached attribute line into the source, and resolved `[link][a and` ⏎ `b]` | The source follows the HTML of djot.js 0.3.2: `<p>word` ⏎ `next</p>`, no attribute line, and the text `link` | Compare with the djot.js HTML of the input, not with the 0.1 output (C2-T-003, C2-M-017). |
 | Unresolved collapsed image reference | `![a][]` with no definition imports no image | An image with an empty `src` and `alt`, as djot.js renders it | C2-M-050. |
 | Note labels | `t[^a]` ⏎ ⏎ `[^a]: body` keeps the label `a` | Notes are numbered by reference order: `t[^1]` ⏎ ⏎ `[^1]: body`; a body of only `%%%%` is kept as the text `\%%%%` | C2-H-089, C2-W-055. |
