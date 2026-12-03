@@ -825,6 +825,50 @@
    }
   },
   {
+   "id": "import-djot-heading-id-non-ascii-php6592",
+   "importFormat": "djot",
+   "input": "{#ü}\n# T\n",
+   "options": {},
+   "expected": {
+    "carve": "{id=\"ü\"}\n= T\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-heading-id-apostrophe-php6592",
+   "importFormat": "djot",
+   "input": "{#it's}\n# T\n",
+   "options": {},
+   "expected": {
+    "carve": "{id=\"it's\"}\n= T\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-reference-heading-apostrophe-php6593",
+   "importFormat": "djot",
+   "input": "# it's\n\n[text][it's]\n",
+   "options": {},
+   "expected": {
+    "carve": "= it’s\n\n[text](#it-s)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-reference-heading-dashes-php6593",
+   "importFormat": "djot",
+   "input": "# T--x\n\n[text][T--x]\n",
+   "options": {},
+   "expected": {
+    "carve": "= T–x\n\n[text](#T-x)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "import-djot-nested-braced-php6489",
    "importFormat": "djot",
    "input": "{*a {*b*} c*}\n\n{_a {_b_} c_}\n",
