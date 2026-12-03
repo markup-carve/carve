@@ -247,6 +247,7 @@ fails the check. The report lists allowed differences that match again, so the
 allow list shrinks as fixes land: `sweep-corpus.mjs prune --engine=<engine>`
 drops them, given the reports of a full replay of that engine.
 `scripts/sweep-corpus.mjs` documents how the corpus was built.
+`manifest.json` lists the generated cases that later fixes added, by ticket.
 
 A ruled change can move output the engines agreed on when the corpus was
 frozen. Once carve-js main implements it, a carve pull request moves the
