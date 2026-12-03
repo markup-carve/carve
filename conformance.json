@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T19:02:37.154Z",
+  "generatedAt": "2026-12-03T19:09:35.589Z",
   "engineHeads": {
     "carve-js": "0a92bf4bdd6e952ff91f9f3072c0ec7bf0cd62b7",
     "carve-php": "3a2ab05ede2eca4fbfc4d0a17c3e9afce866fab1",
@@ -87,11 +87,11 @@
         "rate": 100
       },
       "examples": {
-        "pass": 795,
+        "pass": 797,
         "fail": 3,
         "unsupported": 0,
-        "total": 798,
-        "rate": 99.62
+        "total": 800,
+        "rate": 99.63
       },
       "extensions": {
         "pass": 149,
@@ -180,11 +180,11 @@
         "rate": 100
       },
       "examples": {
-        "pass": 795,
+        "pass": 797,
         "fail": 3,
         "unsupported": 0,
-        "total": 798,
-        "rate": 99.62
+        "total": 800,
+        "rate": 99.63
       },
       "extensions": {
         "pass": 149,
@@ -267,11 +267,11 @@
         "rate": 100
       },
       "examples": {
-        "pass": 793,
+        "pass": 795,
         "fail": 5,
         "unsupported": 0,
-        "total": 798,
-        "rate": 99.37
+        "total": 800,
+        "rate": 99.38
       },
       "extensions": {
         "pass": 149,
