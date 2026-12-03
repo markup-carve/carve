@@ -109022,6 +109022,122 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2839",
+   "clauses": [
+    "C2-M-017",
+    "C2-M-018",
+    "C2-M-111"
+   ],
+   "why": "C2-M-017: In inline content, spaces and tabs directly before or after a line feed are removed, and a run of line feeds with only spaces and tabs between them is one `soft_break`. C2-M-111: These spaces are content of the line: C2-M-018 does not remove them, and they are not reported.",
+   "summary": "the spaces after a line feed at the end of a line-block stanza go with it, and the spaces read from no-break spaces before it stay (carve#7423)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>y&nbsp;&nbsp;\n </p></div>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "y  "
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "::: |\ny\n:::\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "foreignType": "#text",
+      "range": {
+       "startOffset": 52,
+       "endOffset": 67
+      }
+     },
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "foreignType": "#text",
+      "range": {
+       "startOffset": 52,
+       "endOffset": 67
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2840",
+   "clauses": [
+    "C2-M-017",
+    "C2-M-020",
+    "C2-H-043"
+   ],
+   "why": "C2-M-017: In inline content, spaces and tabs directly before or after a line feed are removed, and a run of line feeds with only spaces and tabs between them is one `soft_break`. C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`. C2-H-043: Every line break in it is `<br>`.",
+   "summary": "a space between a <br> and a line feed of a line-block stanza is removed with the line feed and adds no line (carve#7431)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>a<br> \nb</p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\na\nb\n:::\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "foreignType": "#text",
+      "range": {
+       "startOffset": 57,
+       "endOffset": 60
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2841",
+   "clauses": [
+    "C2-M-017",
+    "C2-M-020",
+    "C2-H-043"
+   ],
+   "why": "C2-M-017: In inline content, spaces and tabs directly before or after a line feed are removed, and a run of line feeds with only spaces and tabs between them is one `soft_break`. C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`. C2-H-043: Every line break in it is `<br>`.",
+   "summary": "two line feeds after a <br> of a line-block stanza are one line feed and add no line (carve#7431)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>a<br>\n\nb</p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\na\nb\n:::\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "foreignType": "#text",
+      "range": {
+       "startOffset": 57,
+       "endOffset": 60
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
