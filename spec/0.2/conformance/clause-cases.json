@@ -109884,6 +109884,21 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2877",
+   "clauses": ["C2-W-117"],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "carve-rs#5338: a list flattened into a caption beside a paragraph is reported itself",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "2.0", "children": [{"type": "paragraph", "role": "image", "children": [{"type": "image", "src": "i", "alt": "x"}], "caption": {"type": "caption", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "First"}]}, {"type": "list", "marker": {"kind": "bullet", "char": "-"}, "spacing": "tight", "children": [{"type": "list_item", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "Second"}]}]}]}]}}]},
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n^ First Second\n",
+    "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/caption"}, {"code": "structure-unspellable", "path": "/children/0/caption/children/1"}, {"code": "structure-unspellable", "path": "/children/0/caption/children/1/children/0"}, {"code": "structure-unspellable", "path": "/children/0/caption/children/1/children/0/children/0"}],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
