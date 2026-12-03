@@ -3,7 +3,8 @@ name: Engine conformance gates
 # Called by carve-js, carve-php and carve-rs (`uses: markup-carve/carve/.github/workflows/engine-gates.yml@main`).
 # Pull requests: the conformance ratchet (readiness replay of the PR against the engine's main, per area) and a fixed
 # sample of the frozen sweep corpus. Main pushes and the schedule: store the main replay the ratchet compares with,
-# and replay the sweep corpus (in full on the schedule). See docs/conformance.md, "Engine CI gates".
+# and replay the sweep corpus (in full on the schedule and on a manual run on main). See docs/conformance.md,
+# "Engine CI gates".
 
 on:
   workflow_call:
@@ -125,7 +126,7 @@ jobs:
         id: sweep
         continue-on-error: true
         env:
-          SAMPLE: ${{ github.event_name == 'schedule' && 'all' || 'sample' }}
+          SAMPLE: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) && 'all' || 'sample' }}
         run: carve/scripts/engine-gates.sh sweep "$SAMPLE"
       - name: Store the main replay for pull requests
         if: env.IS_PR != 'true'

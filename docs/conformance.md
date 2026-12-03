@@ -241,11 +241,12 @@ plain text, ANSI) cases from the 2026-12-01 discovery sweeps, with the carve-js
 output as the expected result. A case was kept when the three engines agreed on
 it, or when one engine differed under a ticket the sweep named; that difference
 is listed with its ticket in `tests/sweep-corpus/allow.json`. Pull requests and
-main pushes replay a fixed sample of 2,000 cases, the nightly run replays all of
-them, and a case that matched when frozen and differs now fails the check. The
-report lists allowed differences that match again, so the allow list shrinks as
-fixes land: `sweep-corpus.mjs prune --engine=<engine>` drops them, given the
-reports of a full replay of that engine. `scripts/sweep-corpus.mjs` documents how the corpus was built.
+main pushes replay a fixed sample of 2,000 cases, the nightly run and a manual run
+on main replay all of them, and a case that matched when frozen and differs now
+fails the check. The report lists allowed differences that match again, so the
+allow list shrinks as fixes land: `sweep-corpus.mjs prune --engine=<engine>`
+drops them, given the reports of a full replay of that engine.
+`scripts/sweep-corpus.mjs` documents how the corpus was built.
 
 A ruled change can move output the engines agreed on when the corpus was
 frozen. Once carve-js main implements it, a carve pull request moves the
