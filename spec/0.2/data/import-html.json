@@ -137,7 +137,7 @@
     {"name": "dir", "match": "name", "on": "any", "treatment": "dir", "note": "`ltr`, `rtl` or `auto` in any ASCII letter case, kept in lower case; another value is dropped and reported", "clauses": ["C2-M-004", "C2-M-052"]},
     {"name": "formaction", "match": "name", "on": "any", "treatment": "drop", "clauses": ["C2-H-161", "C2-M-052"]},
     {"name": "id", "match": "name", "on": "any", "treatment": "id", "clauses": ["C2-M-025", "C2-M-052", "C2-M-072"]},
-    {"name": "lang", "match": "name", "on": "any", "treatment": "lang", "clauses": ["C2-M-004", "C2-M-052"]},
+    {"name": "lang", "match": "name", "on": "any", "treatment": "lang", "note": "a value that is no language tag by C2-I-030 is a key, except on `html` and `body`", "clauses": ["C2-M-004", "C2-M-052"]},
     {"name": "on", "match": "prefix", "on": "any", "treatment": "drop", "note": "event handlers", "clauses": ["C2-H-161", "C2-M-052"]},
     {"name": "srcdoc", "match": "name", "on": "any", "treatment": "drop", "clauses": ["C2-H-161", "C2-M-052"]},
     {"name": "style", "match": "name", "on": "any", "treatment": "key", "note": "exact alignment declarations are read (C2-M-040, C2-M-075), and the declarations of a `col` style (C2-M-041)", "clauses": ["C2-M-040", "C2-M-041", "C2-M-055", "C2-M-075"]}
