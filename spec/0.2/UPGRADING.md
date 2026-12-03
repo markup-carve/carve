@@ -1360,6 +1360,7 @@ Porting the carve-js 0.1.17 test suite to 0.2 turned up these changes in what th
 | Line break inside an angle destination | `[a](<a\` ⏎ `b>)` is a link, `[a](a\%0Ab)` | Text: `[a](<a\` ⏎ `b>)`, one paragraph with a hard break | GFM allows no line ending inside `<...>`. Write the destination on one line. |
 | Strikethrough | `~a~ _b_~` writes `~a~ /b/~`, which renders `<s>a</s>` | `{-a-} /b/~`, which renders `<del>a</del>` | GFM strikethrough is a deletion: `<del>` maps to `delete` (C2-M-044). |
 | No-break space in a destination | `[a](/b&nbsp;c)` writes `[a](/b%C2%A0c)` | The no-break space stays as written | A Carve destination may hold a no-break space (C2-I-067). |
+| Character reference in an angle autolink | `<https://a.b/?x&amp;y>` links to `https://a.b/?x&amp;y`, read literally | It links to `https://a.b/?x&y` | CommonMark decodes the reference. |
 | Backslash before a letter | `\A` writes `\\A` | `\A` | Canonical spelling (C2-W-097); the text is the same. |
 | Header and delimiter rows of different widths | `\| <http://x/a\\\|b> \| z \|` ⏎ `\|---\|---\|` makes a table | Paragraph text: the header row has three cells and the delimiter row two | A GFM table needs as many header cells as delimiter cells. |
 | Task box after a nested bullet | `- - [ ] > foo` is a nested item with the text `[ ] > foo` | A nested task item with an unchecked box and the text `> foo` | GFM task list item, as for an ordered item. |
