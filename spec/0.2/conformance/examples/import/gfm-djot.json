@@ -59,6 +59,105 @@
    }
   },
   {
+   "id": "import-djot-description-attribute-line-7397",
+   "importFormat": "djot",
+   "input": ":\n  - l\n  {.a}\n: t\n",
+   "options": {},
+   "expected": {
+    "carve": ":: %%\n: - l\n:: t\n: %%\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "foreignType": "block_attributes",
+      "range": {
+       "startOffset": 10,
+       "endOffset": 14
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-attribute-line-lazy-paragraph-7398",
+   "importFormat": "djot",
+   "input": ": t\n\n  - li\n  {k=v}\n$$\nm\n$$\n",
+   "options": {},
+   "expected": {
+    "carve": ":: t\n: - li\n\n$$\nm\n$$\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "foreignType": "block_attributes",
+      "range": {
+       "startOffset": 14,
+       "endOffset": 19
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-item-attribute-line-php6496",
+   "importFormat": "djot",
+   "input": "- item\n  {.a}\n",
+   "options": {},
+   "expected": {
+    "carve": "- item\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "foreignType": "djot"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-description-paragraph-attribute-line-php6496",
+   "importFormat": "djot",
+   "input": ": term\n\n  para\n  {.a}\n",
+   "options": {},
+   "expected": {
+    "carve": ":: term\n: para\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "foreignType": "djot"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-item-quote-comment-php6497",
+   "importFormat": "djot",
+   "input": "- > {% c %}\n  > para\n",
+   "options": {},
+   "expected": {
+    "carve": "- > para\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-item-comment-soft-break-php6499",
+   "importFormat": "djot",
+   "input": "- para\n  {% c %}\n",
+   "options": {},
+   "expected": {
+    "carve": "- para\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "foreignType": "djot"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "CC-2775",
    "importFormat": "djot",
    "input": "[[a](u) b](v)",
