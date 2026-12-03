@@ -150,7 +150,7 @@
    "input": "- \\[x] [ ] w\n\n[y]: /u\n",
    "options": {},
    "expected": {
-    "carve": "- \\[x] [ ] w\n\n[y]: /u\n"
+    "carve": "- \\[x] \\[ ] w\n\n[y]: /u\n"
    }
   },
   {
@@ -159,7 +159,7 @@
    "input": "> - \\[x] [z] w\n\n[y]: /u\n",
    "options": {},
    "expected": {
-    "carve": "> - \\[x] [z] w\n\n[y]: /u\n"
+    "carve": "> - \\[x] \\[z] w\n\n[y]: /u\n"
    }
   },
   {

@@ -109309,7 +109309,55 @@
    "input": "- \\[>] [c] w\n",
    "options": {},
    "expected": {
-    "carve": "- \\[>] [c] w\n"
+    "carve": "- \\[>] \\[c] w\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2855",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-229"
+   ],
+   "why": "C2-W-088: Every construct that the parse holds but the tree does not hold is reported, and its kind is its opener",
+   "summary": "a task box gives the kind `[`, so a bracket later in the text takes a backslash (carve#7464)",
+   "kind": "format",
+   "input": "- \\[x] w [c]\n",
+   "options": {},
+   "expected": {
+    "carve": "- \\[x] w \\[c]\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2856",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-229"
+   ],
+   "why": "C2-W-088: Every construct that the parse holds but the tree does not hold is reported, and its kind is its opener",
+   "summary": "a task box gives the kind `[`, so the bracket right behind it takes a backslash (carve#7464)",
+   "kind": "format",
+   "input": "- \\[x] [c]\n",
+   "options": {},
+   "expected": {
+    "carve": "- \\[x] \\[c]\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2857",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-229"
+   ],
+   "why": "C2-W-088: Every construct that the parse holds but the tree does not hold is reported, and its kind is its opener",
+   "summary": "a task box gives the kind `[`, so a second empty pair takes a backslash (carve#7464)",
+   "kind": "format",
+   "input": "- \\[ ] [ ] w\n",
+   "options": {},
+   "expected": {
+    "carve": "- \\[ ] \\[ ] w\n"
    },
    "from": []
   }
