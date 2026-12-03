@@ -108902,6 +108902,42 @@
    "from": []
   },
   {
+   "id": "CC-2842",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-002"
+   ],
+   "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again.",
+   "summary": "an escaped backtick before a code span with a pipe keeps its escape in a header cell (carve#7433)",
+   "kind": "format",
+   "input": "|= \\``a|b` |\n",
+   "options": {},
+   "expected": {
+    "carve": "|= \\``a|b` |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2843",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-002"
+   ],
+   "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again.",
+   "summary": "the escaped backtick of CC-2842 in the second head row above a body (carve#7433)",
+   "kind": "format",
+   "input": "|= c |\n|= \\``a|b` |\n| x |\n",
+   "options": {},
+   "expected": {
+    "carve": "|= c |\n|= \\``a|b` |\n| x |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
    "id": "CC-2845",
    "clauses": [
     "C2-M-119",
