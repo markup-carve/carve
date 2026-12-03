@@ -718,6 +718,69 @@
    }
   },
   {
+   "id": "import-djot-referenced-heading-id-class-rs5405",
+   "importFormat": "djot",
+   "input": "See [T][].\n\n{#second .a}\n# T\n\n[x](#second)\n",
+   "options": {},
+   "expected": {
+    "carve": "See [T](#second).\n\n{#second}\n= T\n\n[x](#second)\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-referenced-headings-same-text-rs5405",
+   "importFormat": "djot",
+   "input": "{#one .a}\n# T\n\n{#two k=v}\n# T\n\n[T][] and [t][T]\n",
+   "options": {},
+   "expected": {
+    "carve": "{#one}\n= T\n\n{#two}\n= T\n\n[T](#one) and [t](#one)\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped"
+     },
+     {
+      "code": "import-attribute-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-referenced-heading-id-space-rs5405",
+   "importFormat": "djot",
+   "input": "[T][]\n\n{id=\"a b\" .c}\n# T\n",
+   "options": {},
+   "expected": {
+    "carve": "[T](#a%20b)\n\n{id=\"a b\"}\n= T\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-referenced-heading-after-empty-rs5298",
+   "importFormat": "djot",
+   "input": "#\n\n{#s-1}\n# x\n\n[x][]\n",
+   "options": {},
+   "expected": {
+    "carve": "{#s-1}\n= x\n\n[x](#s-1)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "import-djot-nested-braced-php6489",
    "importFormat": "djot",
    "input": "{*a {*b*} c*}\n\n{_a {_b_} c_}\n",
