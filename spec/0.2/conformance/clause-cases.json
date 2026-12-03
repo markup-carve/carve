@@ -108900,6 +108900,128 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2845",
+   "clauses": [
+    "C2-M-119",
+    "C2-N-094"
+   ],
+   "why": "C2-M-119: Each later one costs what C2-N-094 counts for a copy of the node without its `children`, so a later copy of `<em title=\"T\">` costs 32 + 8 + 5 + 1 = 46 bytes.",
+   "summary": "copies of a stanza element that cost exactly the remaining budget are made",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><em title=\"T\">a\nb<br>c</em></p></div>",
+   "options": {},
+   "host": {
+    "limits": {
+     "derivedTextBytes": 92
+    }
+   },
+   "expected": {
+    "carve": "::: |\n/a/{title=T}\n/b/{title=T}\n/c/{title=T}\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2846",
+   "clauses": [
+    "C2-M-119"
+   ],
+   "why": "C2-M-119: A copy that costs more than what remains draws nothing and is not made: its content stands in the line without the node. C2-M-119: The first copy of an import that is not made is reported with `import-structure-repaired` at its element, and the later ones are not reported.",
+   "summary": "the content of a stanza line whose copy is past the budget stands without the element",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><em title=\"T\">a\nb<br>c</em></p></div>",
+   "options": {},
+   "host": {
+    "limits": {
+     "derivedTextBytes": 91
+    }
+   },
+   "expected": {
+    "carve": "::: |\n/a/{title=T}\n/b/{title=T}\nc\n:::\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "channel": "render-loss",
+      "severity": "warning",
+      "foreignType": "em",
+      "range": {
+       "startOffset": 52,
+       "endOffset": 79
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2847",
+   "clauses": [
+    "C2-M-119"
+   ],
+   "why": "C2-M-119: The copies of a node draw in line order, after those of the nodes it holds.",
+   "summary": "the copies of an inner stanza element draw on the budget before those of the outer one",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><em><strong>a\nb</strong></em></p></div>",
+   "options": {},
+   "host": {
+    "limits": {
+     "derivedTextBytes": 40
+    }
+   },
+   "expected": {
+    "carve": "::: |\n/*a*/\n*b*\n:::\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "channel": "render-loss",
+      "severity": "warning",
+      "foreignType": "em",
+      "range": {
+       "startOffset": 52,
+       "endOffset": 81
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2848",
+   "clauses": [
+    "C2-M-119"
+   ],
+   "why": "C2-M-119: A later copy that fits is still made. C2-M-119: The first copy of an import that is not made is reported with `import-structure-repaired` at its element, and the later ones are not reported.",
+   "summary": "the stanzas of an import share one budget, a smaller later copy still fits, and the budget is reported once",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><em title=\"long\">a\nb</em></p></div><div class=\"line-block\" data-carve-line-block=\"\"><p><em>c\nd\ne</em></p></div>",
+   "options": {},
+   "host": {
+    "limits": {
+     "derivedTextBytes": 40
+    }
+   },
+   "expected": {
+    "carve": "::: |\n/a/{title=long}\nb\n:::\n\n::: |\n/c/\n/d/\ne\n:::\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "channel": "render-loss",
+      "severity": "warning",
+      "foreignType": "em",
+      "range": {
+       "startOffset": 52,
+       "endOffset": 77
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
