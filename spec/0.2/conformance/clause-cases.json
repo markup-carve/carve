@@ -110017,7 +110017,7 @@
    "html": "<figure><img src=\"i\" alt=\"x\"><figcaption><ul><li>`a</li><li>b`</li></ul></figcaption></figure>",
    "options": {},
    "expected": {
-    "carve": "![x](i)\n^ \\`a b`\n",
+    "carve": "![x](i)\n^ \\`a b\\`\n",
     "diagnostics": [
      {
       "code": "structure-unspellable",
@@ -110976,6 +110976,51 @@
     "carve": "[a][r] [b][r] [c][r]\n\n[r]: /u\n",
     "diagnostics": [],
     "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2919",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again.",
+   "summary": "a caption escapes every backtick of a reported code span (carve#7513)",
+   "kind": "format",
+   "input": "![x](i)\n^ \\`a b\\`\n\n\\`a b\\`\n",
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n^ \\`a b\\`\n\n\\`a b\\`\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2920",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: For each kind reported in a block, the round escapes every potential opener of that kind in that block, not only the reported ones, and the text is then parsed again.",
+   "summary": "a div title escapes every backtick of a reported code span (carve#7513)",
+   "kind": "format",
+   "input": "::: warning \"\\`a b\\`\"\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: warning \"\\`a b\\`\"\nx\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2921",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+   "summary": "a pair of double tildes in a div title takes its backslashes (carve#7513)",
+   "kind": "format",
+   "input": "::: warning \"a ~~c~~ b\"\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: warning \"a \\~\\~c~~ b\"\nx\n:::\n"
    },
    "from": []
   }
