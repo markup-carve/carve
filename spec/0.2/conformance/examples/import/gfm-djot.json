@@ -1210,6 +1210,78 @@
    "expected": {
     "carve": "> - a\n>\n>   - t\n>\n>     %% c\n>\n> - z\n"
    }
+  },
+  {
+   "id": "import-djot-number-key-php6557",
+   "importFormat": "djot",
+   "input": "[t](/u){0=v}\n",
+   "options": {},
+   "expected": {
+    "carve": "[t](/u)\n"
+   }
+  },
+  {
+   "id": "import-djot-number-key-block-php6557",
+   "importFormat": "djot",
+   "input": "{5=v a=b}\np\n",
+   "options": {},
+   "expected": {
+    "carve": "{a=b}\np\n"
+   }
+  },
+  {
+   "id": "import-djot-underscore-key-php6558",
+   "importFormat": "djot",
+   "input": "{_x=v}\np\n",
+   "options": {},
+   "expected": {
+    "carve": "{_x=v}\np\n"
+   }
+  },
+  {
+   "id": "import-djot-attributes-below-term-php6557",
+   "importFormat": "djot",
+   "input": ": t\n{k=v}\np\n",
+   "options": {},
+   "expected": {
+    "carve": ":: t\n: %%\n\n{k=v}\np\n"
+   }
+  },
+  {
+   "id": "import-djot-caret-note-call-php6577",
+   "importFormat": "djot",
+   "input": "E=mc^2[^1]\n\n[^1]: n\n",
+   "options": {},
+   "expected": {
+    "carve": "E=mc^2[^1]\n\n[^1]: n\n"
+   }
+  },
+  {
+   "id": "import-gfm-note-label-underscores-php6559",
+   "importFormat": "gfm",
+   "input": "n[^a__]\n\n[^a__]: x\n",
+   "options": {},
+   "expected": {
+    "carve": "n[^a__]\n\n[^a__]: x\n"
+   }
+  },
+  {
+   "id": "import-gfm-note-label-counted-php6559",
+   "importFormat": "gfm",
+   "input": "n[^a] m[^a] o[^a__2]\n\n[^a]: y\n\n[^a__2]: x\n",
+   "options": {},
+   "expected": {
+    "carve": "n[^a] m[^a] o[^a__2]\n\n[^a]: y\n\n[^a__2]: x\n"
+   }
+  },
+  {
+   "id": "import-gfm-directive-number-name-php6579",
+   "importFormat": "gfm",
+   "input": ":::note{5=v a=b}\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "{a=b}\n::: note\nx\n:::\n"
+   }
   }
  ]
 }
