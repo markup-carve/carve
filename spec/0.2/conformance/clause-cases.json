@@ -111435,6 +111435,81 @@
     "stderrCategory": "usage"
    },
    "from": []
+  },
+  {
+   "id": "CC-2943",
+   "clauses": [
+    "C2-W-002"
+   ],
+   "why": "C2-W-002: For every document `x` that the writer does not refuse (C2-W-016, C2-W-133), `parse(fmt(x)) == parse(x)` under the tree equality of the AST document (C2-A-161, C2-A-162).",
+   "summary": "a parenthesis behind a shortcut reference keeps its backslash (carve-js#6143)",
+   "kind": "format",
+   "input": "See the [guide]\\(new in 2.0) first.\n\n[guide]: /guide\n",
+   "options": {},
+   "expected": {
+    "carve": "See the [guide]\\(new in 2.0) first.\n\n[guide]: /guide\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2944",
+   "clauses": [
+    "C2-W-002"
+   ],
+   "why": "C2-W-002: For every document `x` that the writer does not refuse (C2-W-016, C2-W-133), `parse(fmt(x)) == parse(x)` under the tree equality of the AST document (C2-A-161, C2-A-162).",
+   "summary": "a parenthesis behind a shortcut reference that nothing closes keeps its backslash (carve-js#6143)",
+   "kind": "format",
+   "input": "[guide]\\(a\n\n[guide]: /guide\n",
+   "options": {},
+   "expected": {
+    "carve": "[guide]\\(a\n\n[guide]: /guide\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2945",
+   "clauses": [
+    "C2-W-002"
+   ],
+   "why": "C2-W-002: For every document `x` that the writer does not refuse (C2-W-016, C2-W-133), `parse(fmt(x)) == parse(x)` under the tree equality of the AST document (C2-A-161, C2-A-162).",
+   "summary": "a parenthesis behind a collapsed reference takes no backslash (carve-js#6143)",
+   "kind": "format",
+   "input": "[guide][]\\(a)\n\n[guide]: /guide\n",
+   "options": {},
+   "expected": {
+    "carve": "[guide][](a)\n\n[guide]: /guide\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2946",
+   "clauses": [
+    "C2-W-002"
+   ],
+   "why": "C2-W-002: For every document `x` that the writer does not refuse (C2-W-016, C2-W-133), `parse(fmt(x)) == parse(x)` under the tree equality of the AST document (C2-A-161, C2-A-162).",
+   "summary": "a bracket behind a shortcut reference keeps its backslash at the end of a table cell (carve#7534)",
+   "kind": "format",
+   "input": "| [guide]\\[a] | b |\n\n[guide]: /guide\n",
+   "options": {},
+   "expected": {
+    "carve": "| [guide]\\[a] | b |\n\n[guide]: /guide\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2947",
+   "clauses": [
+    "C2-W-002"
+   ],
+   "why": "C2-W-002: For every document `x` that the writer does not refuse (C2-W-016, C2-W-133), `parse(fmt(x)) == parse(x)` under the tree equality of the AST document (C2-A-161, C2-A-162).",
+   "summary": "a strong that starts with a shortcut reference and a colon does not read as an abbreviation definition (carve-js#6143)",
+   "kind": "format",
+   "input": "*[guide]\\: x* y\n\n[guide]: /guide\n",
+   "options": {},
+   "expected": {
+    "carve": "{*[guide]: x*} y\n\n[guide]: /guide\n"
+   },
+   "from": []
   }
  ]
 }

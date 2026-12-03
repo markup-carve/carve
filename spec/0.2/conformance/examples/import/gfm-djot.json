@@ -1143,6 +1143,42 @@
     "diagnostics": [],
     "diagnosticsComplete": true
    }
+  },
+  {
+   "id": "import-gfm-comment-nested-list-7527",
+   "importFormat": "gfm",
+   "input": "- a\n  - t\n\n<!-- tocstop -->\n\n# H\n",
+   "options": {},
+   "expected": {
+    "carve": "- a\n  - t\n\n    %% tocstop\n\n= H\n"
+   }
+  },
+  {
+   "id": "import-gfm-comment-deep-list-7527",
+   "importFormat": "gfm",
+   "input": "1. a\n   - t\n     - u\n<!-- c -->\n",
+   "options": {},
+   "expected": {
+    "carve": ". a\n  - t\n    - u\n\n      %% c\n"
+   }
+  },
+  {
+   "id": "import-gfm-quoted-list-loose-7527",
+   "importFormat": "gfm",
+   "input": "> - a\n>   - t\n>\n> - z\n",
+   "options": {},
+   "expected": {
+    "carve": "> - a\n>\n>   - t\n>\n> - z\n"
+   }
+  },
+  {
+   "id": "import-gfm-comment-quoted-list-7527",
+   "importFormat": "gfm",
+   "input": "> - a\n>   - t\n>\n>     <!-- c -->\n>\n> - z\n",
+   "options": {},
+   "expected": {
+    "carve": "> - a\n>\n>   - t\n>\n>     %% c\n>\n> - z\n"
+   }
   }
  ]
 }
