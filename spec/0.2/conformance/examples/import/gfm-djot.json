@@ -37,6 +37,33 @@
    }
   },
   {
+   "id": "import-gfm-fence-note-order-7466",
+   "importFormat": "gfm",
+   "input": "X[^a]\n\n[^a]: ```\n[^z]: N\n",
+   "options": {},
+   "expected": {
+    "carve": "X[^a]\n\n[^a]: ```\n  ```\n\n[^z]: N\n"
+   }
+  },
+  {
+   "id": "import-gfm-fence-note-label-order-7466",
+   "importFormat": "gfm",
+   "input": "X[^x]\n\n[^x]: ```\n[^b]: N\n",
+   "options": {},
+   "expected": {
+    "carve": "X[^x]\n\n[^x]: ```\n  ```\n\n[^b]: N\n"
+   }
+  },
+  {
+   "id": "import-gfm-fence-note-referenced-order-7466",
+   "importFormat": "gfm",
+   "input": "X[^x] Y[^b]\n\n[^x]: ```\n    code\n    ```\n\n[^b]: N\n",
+   "options": {},
+   "expected": {
+    "carve": "X[^x] Y[^b]\n\n[^x]: ```\n  code\n  ```\n\n[^b]: N\n"
+   }
+  },
+  {
    "id": "import-gfm-shortcut-escaped-text-7458",
    "importFormat": "gfm",
    "input": "See [What's new] and [What's new][].\n\n[What's new]: /new\n",
