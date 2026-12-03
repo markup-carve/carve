@@ -37,6 +37,24 @@
    }
   },
   {
+   "id": "import-gfm-task-pair-before-bracket-js6124",
+   "importFormat": "gfm",
+   "input": "- \\[x] [ ] w\n\n[y]: /u\n",
+   "options": {},
+   "expected": {
+    "carve": "- \\[x] [ ] w\n\n[y]: /u\n"
+   }
+  },
+  {
+   "id": "import-gfm-quoted-task-pair-before-bracket-js6124",
+   "importFormat": "gfm",
+   "input": "> - \\[x] [z] w\n\n[y]: /u\n",
+   "options": {},
+   "expected": {
+    "carve": "> - \\[x] [z] w\n\n[y]: /u\n"
+   }
+  },
+  {
    "id": "import-gfm-escaped-pipe-footnote-6031",
    "importFormat": "gfm",
    "input": "| [^a\\|b] |\n|---|\n\n[^a\\|b]: Note.\n",
