@@ -2169,7 +2169,7 @@ Reported: `profile-construct-degraded`.
 
 **C2-H-185** A carrier whose value is malformed, which contradicts the HTML around it or which contradicts another carrier of its element is ignored. The column "Ignored when" of C2-H-186 lists these cases for each name. Where two carriers contradict each other, both are ignored. A carrier that is ignored sets no tree fact, and the other carriers of its element are read as usual. A collapsed or shortcut form carrier contradicts the text of its element when the element, written in that form beside a definition of its key where the document has one, does not parse back to a reference of that form with that key; this read-back decides, not a comparison of the HTML text with the key (C2-H-186).
 
-**C2-H-186** An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. What a reader does with each name:
+**C2-H-186** An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. In a stanza of a `data-carve-line-block`, a `<br>` and a `soft_break` (C2-M-015) end the `line` at any inline depth: each inline node with `children` that is open there has one copy per line, with its fields. A line feed directly after a `<br>` is part of the same line end. A copy that holds nothing is not written, an `attrs.id` stays on the first copy that is written, and a node of which no copy is written reads as one with no content (C2-M-069). What a reader does with each name:
 
 | Name | Element | Tree fact it sets | Ignored when |
 |---|---|---|---|

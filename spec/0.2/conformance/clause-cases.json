@@ -108207,6 +108207,104 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2828",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-015"
+   ],
+   "why": "C2-H-186: In a stanza of a `data-carve-line-block`, a `<br>` and a `soft_break` (C2-M-015) end the `line` at any inline depth: each inline node with `children` that is open there has one copy per line, with its fields. C2-M-015: Each line feed in it is a `soft_break`.",
+   "summary": "a line feed inside an inline element of a line-block stanza ends the line, and each line has its copy of the element (carve#7425)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><em>a\nb</em></p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n/a/\n/b/\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2829",
+   "clauses": [
+    "C2-H-186"
+   ],
+   "why": "C2-H-186: In a stanza of a `data-carve-line-block`, a `<br>` and a `soft_break` (C2-M-015) end the `line` at any inline depth: each inline node with `children` that is open there has one copy per line, with its fields.",
+   "summary": "a <br> inside an inline element of a line-block stanza ends the line, as the line feed of CC-2828 does (carve#7425)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><em>a<br>b</em></p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n/a/\n/b/\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2830",
+   "clauses": [
+    "C2-H-186"
+   ],
+   "why": "C2-H-186: In a stanza of a `data-carve-line-block`, a `<br>` and a `soft_break` (C2-M-015) end the `line` at any inline depth: each inline node with `children` that is open there has one copy per line, with its fields. C2-H-186: A copy that holds nothing is not written, an `attrs.id` stays on the first copy that is written, and a node of which no copy is written reads as one with no content (C2-M-069).",
+   "summary": "a line feed at the end of an inline element of a line-block stanza ends the line, and the copy that holds nothing is not written (carve#7425)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><em>a\n</em>b</p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n/a/\nb\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2831",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-020"
+   ],
+   "why": "C2-H-186: In a stanza of a `data-carve-line-block`, a `<br>` and a `soft_break` (C2-M-015) end the `line` at any inline depth: each inline node with `children` that is open there has one copy per line, with its fields. C2-H-186: A line feed directly after a `<br>` is part of the same line end. C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`.",
+   "summary": "a line feed after a <br> inside an inline element of a line-block stanza is removed and reported once (carve#7425)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>x <em>a<br>\nb</em> y</p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\nx /a/\n/b/ y\n:::\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "foreignType": "#text",
+      "range": {
+       "startOffset": 63,
+       "endOffset": 65
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2832",
+   "clauses": [
+    "C2-H-186"
+   ],
+   "why": "C2-H-186: In a stanza of a `data-carve-line-block`, a `<br>` and a `soft_break` (C2-M-015) end the `line` at any inline depth: each inline node with `children` that is open there has one copy per line, with its fields. C2-H-186: A copy that holds nothing is not written, an `attrs.id` stays on the first copy that is written, and a node of which no copy is written reads as one with no content (C2-M-069).",
+   "summary": "each copy of an inline element split at a line end of a line-block stanza keeps its fields, and the id stays on the first (carve#7425)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><em id=\"i\" class=\"c\">a\nb</em></p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n/a/{#i .c}\n/b/{.c}\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
