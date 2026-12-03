@@ -116,6 +116,26 @@
       "expected": {
         "carve": "a\\\nb\n"
       }
+    },
+    {
+      "id": "REG-PHP6523",
+      "summary": "Djot import reads a link destination on the line after its definition (carve-php#6523)",
+      "kind": "import",
+      "importFormat": "djot",
+      "input": "[link][]\n\n[link]:\n  https://example.com\n",
+      "expected": {
+        "carve": "[link](https://example.com)\n"
+      }
+    },
+    {
+      "id": "REG-PHP6523-TERM",
+      "summary": "Djot import reads a link definition directly after a description marker (carve-php#6523)",
+      "kind": "import",
+      "importFormat": "djot",
+      "input": ": [a]: /u\n\n[a][]\n",
+      "expected": {
+        "carve": ":: %%\n: %%\n\n[a](/u)\n"
+      }
     }
   ]
 }
