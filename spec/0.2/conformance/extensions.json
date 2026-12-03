@@ -3215,6 +3215,95 @@
       "expected": {
         "html": "<section id=\"Foo\">\n  <h1>Foo <a href=\"#Foo\" class=\"permalink\" aria-label=\"Permalink\">¶</a></h1>\n  <p>See <a href=\"#Foo\">Foo</a>.</p>\n</section>"
       }
+    },
+    {
+      "id": "EXT-150",
+      "extension": "carve.headingNumbers",
+      "summary": "a definition whose key differs only in case leaves a reference to a heading (carve#7556)",
+      "clauses": [
+        "C2-I-079",
+        "C2-I-081"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Foo\n\nSee [Foo][] and [foo][].\n\n[foo]: https://e.com\n",
+      "options": {
+        "extensions": [
+          "carve.headingNumbers"
+        ]
+      },
+      "expected": {
+        "html": "<section id=\"Foo\">\n  <h1><span class=\"section-number\">1</span> Foo</h1>\n  <p>See <a href=\"#Foo\">Foo</a> and <a href=\"https://e.com\">foo</a>.</p>\n</section>"
+      }
+    },
+    {
+      "id": "EXT-151",
+      "extension": "carve.headingPermalinks",
+      "summary": "a definition whose key differs only in case leaves a reference to a heading (carve#7556)",
+      "clauses": [
+        "C2-X-073",
+        "C2-I-079",
+        "C2-I-081"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Foo\n\nSee [Foo][] and [foo][].\n\n[foo]: https://e.com\n",
+      "options": {
+        "extensions": [
+          "carve.headingPermalinks"
+        ]
+      },
+      "expected": {
+        "html": "<section id=\"Foo\">\n  <h1>Foo <a href=\"#Foo\" class=\"permalink\" aria-label=\"Permalink\">¶</a></h1>\n  <p>See <a href=\"#Foo\">Foo</a> and <a href=\"https://e.com\">foo</a>.</p>\n</section>"
+      }
+    },
+    {
+      "id": "EXT-152",
+      "extension": "carve.headingReference",
+      "summary": "a definition whose key differs only in case leaves a reference to a heading (carve#7556)",
+      "clauses": [
+        "C2-X-072",
+        "C2-I-079",
+        "C2-I-081"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Foo\n\nSee [Foo][] and [foo][].\n\n[foo]: https://e.com\n",
+      "options": {
+        "extensions": [
+          "carve.headingReference"
+        ],
+        "renderers": {
+          "carve.headingReference": "standard"
+        }
+      },
+      "expected": {
+        "html": "<section id=\"Foo\">\n  <h1>Foo</h1>\n  <p>See <a href=\"#Foo\" class=\"heading-ref\">Foo</a> and <a href=\"https://e.com\">foo</a>.</p>\n</section>"
+      }
+    },
+    {
+      "id": "EXT-153",
+      "extension": "carve.headingNumbers",
+      "summary": "a definition in an included file leaves a reference to a heading in the including file (carve#7571)",
+      "clauses": [
+        "C2-N-054"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Foo\n\nSee [Foo][].\n\n{{ b.crv }}\n",
+      "files": {
+        "b.crv": {
+          "text": "In [Foo][].\n\n[Foo]: https://e.com\n"
+        }
+      },
+      "options": {
+        "extensions": [
+          "carve.headingNumbers"
+        ]
+      },
+      "expected": {
+        "html": "<section id=\"Foo\">\n  <h1><span class=\"section-number\">1</span> Foo</h1>\n  <p>See <a href=\"#Foo\">Foo</a>.</p>\n  <p>In <a href=\"https://e.com\">Foo</a>.</p>\n</section>"
+      }
     }
   ]
 }
