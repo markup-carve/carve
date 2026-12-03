@@ -46,6 +46,51 @@
    }
   },
   {
+   "id": "import-djot-note-comment-label-7491",
+   "importFormat": "djot",
+   "input": "n[^a %% b]\n\n[^a %% b]: x\n",
+   "options": {},
+   "expected": {
+    "carve": "n[^1]\n\n[^1]: x\n"
+   }
+  },
+  {
+   "id": "import-djot-note-comment-label-nested-7491",
+   "importFormat": "djot",
+   "input": "n[^o]\n\n[^o]: y[^a %% b]\n\n[^a %% b]: x\n",
+   "options": {},
+   "expected": {
+    "carve": "n[^o]\n\n[^o]: y[^2]\n\n[^2]: x\n"
+   }
+  },
+  {
+   "id": "import-djot-note-comment-label-taken-7491",
+   "importFormat": "djot",
+   "input": "n[^a %% b] m[^1]\n\n[^a %% b]: x\n\n[^1]: y\n",
+   "options": {},
+   "expected": {
+    "carve": "n[^2] m[^1]\n\n[^2]: x\n\n[^1]: y\n"
+   }
+  },
+  {
+   "id": "import-djot-note-comment-label-glued-7491",
+   "importFormat": "djot",
+   "input": "n[^a%% b]\n\n[^a%% b]: x\n",
+   "options": {},
+   "expected": {
+    "carve": "n[^a%% b]\n\n[^a%% b]: x\n"
+   }
+  },
+  {
+   "id": "import-djot-note-constructor-label-7491",
+   "importFormat": "djot",
+   "input": "n[^constructor]\n\n[^constructor]: x\n",
+   "options": {},
+   "expected": {
+    "carve": "n[^constructor]\n\n[^constructor]: x\n"
+   }
+  },
+  {
    "id": "import-markdown-authored-destinations-7461",
    "importFormat": "markdown",
    "input": "[guide](/größe) and [w](C:\\dir\\a.txt)\n\n[g]\n\n[g]: /größe\n",
