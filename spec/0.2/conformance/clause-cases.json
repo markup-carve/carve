@@ -109802,6 +109802,88 @@
     "stderrCategory": "usage"
    },
    "from": []
+  },
+  {
+   "id": "CC-2872",
+   "clauses": [
+    "C2-W-056",
+    "C2-W-002"
+   ],
+   "why": "C2-W-056: A key that starts with a caret takes one space before it, since `[^` opens a footnote definition (C2-B-083), and one that ends in an odd run of backslashes takes one space behind it (C2-W-075).",
+   "summary": "a link definition keeps the space before the caret of its label (carve#7496)",
+   "kind": "format",
+   "input": "[t][ ^x]\n\n[ ^x]: /o\n",
+   "options": {},
+   "expected": {
+    "carve": "[t][ ^x]\n\n[ ^x]: /o\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2873",
+   "clauses": [
+    "C2-W-056",
+    "C2-W-002"
+   ],
+   "why": "C2-W-056: A key that starts with a caret takes one space before it, since `[^` opens a footnote definition (C2-B-083), and one that ends in an odd run of backslashes takes one space behind it (C2-W-075).",
+   "summary": "a link definition keeps the space behind the last backslash of its label (carve#7496)",
+   "kind": "format",
+   "input": "[t][a\\ ]\n\n[a\\ ]: /o\n",
+   "options": {},
+   "expected": {
+    "carve": "[t][a\\ ]\n\n[a\\ ]: /o\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2874",
+   "clauses": [
+    "C2-W-055",
+    "C2-W-002"
+   ],
+   "why": "C2-W-055: A key that ends in an odd run of backslashes takes one space behind it, as in a reference (C2-W-075).",
+   "summary": "a footnote definition keeps the space behind the last backslash of its label (carve#7496)",
+   "kind": "format",
+   "input": "x[^a\\ ]\n\n[^a\\ ]: n\n",
+   "options": {},
+   "expected": {
+    "carve": "x[^a\\ ]\n\n[^a\\ ]: n\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2875",
+   "clauses": [
+    "C2-W-055",
+    "C2-W-075"
+   ],
+   "why": "C2-W-055: A key that ends in an odd run of backslashes takes one space behind it, as in a reference (C2-W-075).",
+   "summary": "a footnote label that ends in an escaped backslash takes no space (carve#7496)",
+   "kind": "format",
+   "input": "x[^a\\\\]\n\n[^a\\\\]: n\n",
+   "options": {},
+   "expected": {
+    "carve": "x[^a\\\\]\n\n[^a\\\\]: n\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2876",
+   "clauses": [
+    "C2-W-056",
+    "C2-H-185"
+   ],
+   "why": "C2-W-056: A key that starts with a caret takes one space before it, since `[^` opens a footnote definition (C2-B-083), and one that ends in an odd run of backslashes takes one space behind it (C2-W-075).",
+   "summary": "an HTML reference whose key starts with a caret imports with its definition (carve#7496)",
+   "kind": "import",
+   "html": "<p><a href=\"/o\" data-carve-ref=\"^x\">t</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "[t][ ^x]\n\n[ ^x]: /o\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
