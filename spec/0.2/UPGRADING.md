@@ -1617,7 +1617,7 @@ The carve-rs 0.1.14 test suite turned up these changes beyond the rows above. Ea
 | --- | --- | --- | --- |
 | Strike from `<s>` or `<strike>` | `<p>a <s>gone</s> b</p>` writes `a ~gone~ b` | `a {~gone~} b`; the HTML is the same | Canonical spelling: the braced tilde is always strike (C2-I-062, C2-M-044). |
 | Event handler on a kept element | `carve import --from html --raw-html` keeps `<fieldset onfocus="x()">` with its attributes | The element is mapped, and `onfocus`, `onmouseover`, `formaction` and a name such as `9bad` are dropped, each with `import-attribute-dropped` | `--raw-html` keeps elements, not unsafe attributes (C2-M-052, C2-M-054, C2-H-161). |
-| Line feed in an attribute value | `<div class="h" data-copy="a` ⏎ `b"><pre><code>x</code></pre></div>` imports as `::: h` with `attribute-dropped` | `field-unspellable` at the value, and `carve import` exits 1 with `writer-refused` | An attribute block is one line, so the value has no spelling (C2-W-050, C2-W-117). Remove the line feed before import. |
+| Line feed in an attribute value | `<div class="h" data-copy="a` ⏎ `b"><pre><code>x</code></pre></div>` imports as `::: h` with `attribute-dropped` | `{data-copy="a b"}` above `::: h`, with the hint `import-whitespace-normalized` | An attribute block is one line, so the line break is a space (C2-M-052). |
 
 #### Markdown export
 

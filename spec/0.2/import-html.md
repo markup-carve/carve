@@ -1371,7 +1371,7 @@ Inline ![I](/i.png){width=10} and gone
 
 ## Attributes
 
-**C2-M-052** Each attribute of an element is read by the row of `attributes` that matches its name: a row whose match is `name`, `prefix` or `reserved`, and only when none does, the row `*`. Where the row says `key`, the attribute is a key of `attrs` with its name and its value as they stand, in the order the parser gives, except the attribute that C2-M-047 spells in upper case.
+**C2-M-052** Each attribute of an element is read by the row of `attributes` that matches its name: a row whose match is `name`, `prefix` or `reserved`, and only when none does, the row `*`. Where the row says `key`, the attribute is a key of `attrs` with its name and its value as they stand, in the order the parser gives, except the attribute that C2-M-047 spells in upper case. An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.
 
 **C2-M-053** The attributes that a clause of this document reads for an element, such as `href` on `<a>` or `start` on `<ol>`, are fields of its node and are not kept as keys. A `class` that a convention reads is not kept (C2-M-035).
 

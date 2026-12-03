@@ -81024,11 +81024,11 @@
   {
    "id": "CC-2010",
    "clauses": [
-    "C2-W-050",
-    "C2-W-117"
+    "C2-M-052",
+    "C2-M-020"
    ],
-   "why": "C2-W-050: A value of a supplied tree that holds a line feed has no spelling, since an attribute block is one line (C2-I-028): its nearest form writes one space in place of each line feed, in double quotes, and the writer reports `field-unspellable` at the path of that value (C2-W-117). The node and its other attributes are kept",
-   "summary": "an imported span attribute value with a line break is written with a space and reported",
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "summary": "a line break in an attribute value of an HTML span is a space (carve#7519)",
    "kind": "import",
    "html": "<p><span title=\"a\nb\">[ x</span></p>",
    "options": {},
@@ -81036,10 +81036,11 @@
     "carve": "[\\[ x]{title=\"a b\"}\n",
     "diagnostics": [
      {
-      "code": "field-unspellable",
-      "path": "/children/0/children/0/attrs/keyValues/0/1",
+      "code": "import-whitespace-normalized",
       "channel": "render-loss",
-      "severity": "warning"
+      "severity": "hint",
+      "line": 1,
+      "column": 4
      }
     ],
     "diagnosticsComplete": true
@@ -81049,11 +81050,11 @@
   {
    "id": "CC-2011",
    "clauses": [
-    "C2-W-050",
-    "C2-W-117"
+    "C2-M-052",
+    "C2-M-020"
    ],
-   "why": "C2-W-050: A value of a supplied tree that holds a line feed has no spelling, since an attribute block is one line (C2-I-028): its nearest form writes one space in place of each line feed, in double quotes, and the writer reports `field-unspellable` at the path of that value (C2-W-117). The node and its other attributes are kept",
-   "summary": "an imported block attribute value with a line break is written with a space on the attribute line",
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "summary": "a line break in an attribute value of an HTML paragraph is a space on the attribute line (carve#7519)",
    "kind": "import",
    "html": "<p title=\"a\nb\">x</p>",
    "options": {},
@@ -81061,10 +81062,11 @@
     "carve": "{title=\"a b\"}\nx\n",
     "diagnostics": [
      {
-      "code": "field-unspellable",
-      "path": "/children/0/attrs/keyValues/0/1",
+      "code": "import-whitespace-normalized",
       "channel": "render-loss",
-      "severity": "warning"
+      "severity": "hint",
+      "line": 1,
+      "column": 1
      }
     ],
     "diagnosticsComplete": true
@@ -105924,77 +105926,85 @@
     "from": []
   },
   {
-  "id": "CC-2764",
-  "clauses": [
-   "C2-W-011",
-   "C2-W-117",
-   "C2-W-158"
-  ],
-  "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-117: No such loss is silent. C2-W-158: The writer lists its entries on a supplied tree in document order of their paths",
-  "summary": "two HTML links with an unspellable attribute value in one paragraph have separate ordered writer losses (carve#7342)",
-  "kind": "import",
-  "html": "<p><a href=\"x\" data-k=\"a\nb\"> </a><a href=\"x\" data-k=\"a\nb\"> </a></p>",
-  "options": {},
-  "expected": {
-   "children": [
-    {
-     "type": "paragraph",
-     "children": [
-      {
-       "type": "link",
-       "children": [
-        {
-         "type": "text",
-         "value": " "
-        }
-       ],
-       "href": "x",
-       "attrs": {
-        "keyValues": [
-         [
-          "data-k",
-          "a\nb"
-         ]
+   "id": "CC-2764",
+   "clauses": [
+    "C2-W-011",
+    "C2-W-117",
+    "C2-W-158"
+   ],
+   "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-117: No such loss is silent. C2-W-158: The writer lists its entries on a supplied tree in document order of their paths",
+   "summary": "two HTML images with a long description in one paragraph have separate ordered writer losses (carve#7342)",
+   "kind": "import",
+   "html": "<p><img src=\"x\" alt=\"a\" longdesc=\"u\"><img src=\"x\" alt=\"a\" longdesc=\"u\"></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "x",
+        "alt": "a",
+        "longDescription": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "link",
+            "children": [
+             {
+              "type": "text",
+              "value": "u"
+             }
+            ],
+            "href": "u"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "image",
+        "src": "x",
+        "alt": "a",
+        "longDescription": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "link",
+            "children": [
+             {
+              "type": "text",
+              "value": "u"
+             }
+            ],
+            "href": "u"
+           }
+          ]
+         }
         ]
        }
-      },
-      {
-       "type": "link",
-       "children": [
-        {
-         "type": "text",
-         "value": " "
-        }
-       ],
-       "href": "x",
-       "attrs": {
-        "keyValues": [
-         [
-          "data-k",
-          "a\nb"
-         ]
-        ]
-       }
-      }
-     ]
-    }
-   ],
-   "carve": "[ ](x){data-k=\"a b\"}[ ](x){data-k=\"a b\"}\n",
-   "diagnostics": [
-    {
-     "code": "field-unspellable",
-     "path": "/children/0/children/0/attrs/keyValues/0/1"
-    },
-    {
-     "code": "field-unspellable",
-     "path": "/children/0/children/1/attrs/keyValues/0/1"
-    }
-   ],
-   "diagnosticsComplete": true,
-   "diagnosticsOrdered": true
+      ]
+     }
+    ],
+    "carve": "![a](x)![a](x)\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/longDescription"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/longDescription"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   },
-  "from": []
- },
   {
    "id": "CC-2765",
    "clauses": ["C2-M-050", "C2-M-013"],
@@ -111022,6 +111032,139 @@
    "expected": {
     "carve": "::: warning \"a \\~\\~c~~ b\"\nx\n:::\n"
    },
+   "from": []
+  },
+  {
+   "id": "CC-2934",
+   "clauses": [
+    "C2-M-052",
+    "C2-M-020"
+   ],
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "summary": "a line break in an HTML id is a space (carve#7519)",
+   "kind": "import",
+   "html": "<p id=\"a\nb\">x</p>",
+   "options": {},
+   "expected": {
+    "carve": "{id=\"a b\"}\nx\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2935",
+   "clauses": [
+    "C2-M-052",
+    "C2-M-020"
+   ],
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "summary": "two HTML attribute values with line breaks are reported one by one (carve#7519)",
+   "kind": "import",
+   "html": "<p>x <span data-a=\"a\nb\" data-b=\"c\n\nd\">t</span></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t]{data-a=\"a b\" data-b=\"c  d\"}\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 6
+     },
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2936",
+   "clauses": [
+    "C2-M-052",
+    "C2-M-020"
+   ],
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "summary": "a line break in the title of an HTML code block is a space (carve#7519)",
+   "kind": "import",
+   "html": "<pre title=\"a\nb\"><code>x</code></pre>",
+   "options": {},
+   "expected": {
+    "carve": "``` \"a b\"\nx\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2937",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve#7519: a line break in a Markdown link title is a space, and the file imports",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "gfm",
+    "-"
+   ],
+   "stdin": "x [t](/o \"a\nb\")\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "x [t](/o \"a b\")\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "GFM import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
+   "from": []
+  },
+  {
+   "id": "CC-2938",
+   "clauses": [
+    "C2-T-003"
+   ],
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "summary": "carve#7519: a line break in the title of a Markdown definition is a space, and the file imports",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "gfm",
+    "-"
+   ],
+   "stdin": "[l]: /u \"a\nb\"\n\n![l]\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "![l](/u \"a b\")\n",
+    "stderrCategory": null
+   },
+   "engineLocal": "GFM import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
    "from": []
   }
  ]
