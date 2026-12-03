@@ -1287,6 +1287,7 @@ Porting the carve-js 0.1.17 test suite to 0.2 turned up these changes in what th
 | A second destination behind a bound reference label | `<p><a href="/u" data-carve-ref="r">a</a> <a href="/v" data-carve-ref="r">b</a></p>` writes `[a][r] [b](/v)` ⏎ ⏎ `[r]: /u` | `[a][r] [b][r]` ⏎ ⏎ `[r]: /u`, so both links go to `/u` | The first element with a key decides its definition (C2-H-192). Remove `data-carve-ref` from a link that must keep its own destination. |
 | Table row with no cells | `<table><tr></tr><tr><td>a</td></tr></table>` writes `\| a \|` | `\|\|` ⏎ `\| a \|`, with `structure-unspellable` | Each `<tr>` is a row (C2-M-037). |
 | Space at the edge of a link | `<p>a <a href="/x"> x</a></p>` writes `a [x](/x)` | `a [ x](/x)` | Inline text keeps its spaces (C2-M-021). |
+| Space at the edge of a span | `<p><span class="c"> a</span></p>` writes `[a]{.c}` | `[ a]{.c}` | Inline text keeps its spaces, also at the edge of a block (C2-M-018). |
 | Empty heading | `<h1><a href=""></a></h1>` writes `# []()` | `= []()`, with no diagnostic | A heading with no content is dropped (C2-M-069). This link has an `href` and is kept, so the heading has content (C2-M-050, C2-M-069). |
 | Bang run before a link | `<p>!!<a href="/v">u</a></p>` writes `!\![u](/v)` | `\!\![u](/v)`; the HTML is the same | Canonical spelling (C2-W-090). |
 | Backtick in the text of a denied image | `` <p>x <img src="data:x" alt="a`b"> y</p> `` writes ``x a\`b y`` with `attribute-dropped` | ``x a`b y`` with `import-destination-denied` | Canonical spelling (C2-W-088); match the new code. |
