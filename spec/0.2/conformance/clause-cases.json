@@ -111590,6 +111590,38 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2952",
+   "clauses": [
+    "C2-L-049",
+    "C2-W-076"
+   ],
+   "why": "C2-L-049: `rawRef` starts at the opening bracket, without the `!` of an image, and ends at the bracket that closes the reference, without an attribute block. C2-W-076: An attribute block of an inline host is written glued to the host, as one block in the order of C2-W-048.",
+   "summary": "a bracket and a brace in an attribute value do not end the label of a reference, so its attributes are written once (carve-rs#5366)",
+   "kind": "format",
+   "input": "[x][no]{.c}{a=b]{d=e}\n",
+   "options": {},
+   "expected": {
+    "carve": "[x][no]{.c a=b]{d=e}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2953",
+   "clauses": [
+    "C2-L-049",
+    "C2-W-076"
+   ],
+   "why": "C2-L-049: `rawRef` starts at the opening bracket, without the `!` of an image, and ends at the bracket that closes the reference, without an attribute block. C2-W-076: An attribute block of an inline host is written glued to the host, as one block in the order of C2-W-048.",
+   "summary": "the attributes of a reference image with brackets in its alt text and in an attribute value are written once (carve-rs#5366)",
+   "kind": "format",
+   "input": "![`]{`][no]{.c}{a=b]{d=e}\n",
+   "options": {},
+   "expected": {
+    "carve": "![`]{`][no]{.c a=b]{d=e}\n"
+   },
+   "from": []
   }
  ]
 }
