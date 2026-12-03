@@ -177,7 +177,7 @@ Example 63 (unverified)
 :::
 
 
-**C2-M-014** Inside inline content, an element that `elements` maps to a block is read as a `span` of its inline content, with its attributes, and is reported with `import-element-mapped`. The HTML parser already closes a `<p>` before a block element, so this happens only inside other inline elements, as in `<em><p>x</p></em>`.
+**C2-M-014** Inside inline content, an element that `elements` maps to a block is read as a `span` of its inline content, with its attributes, and is reported with `import-element-mapped`. One space of text stands between that span and the content directly before or after it, unless whitespace or a break stands there, so that no word is joined across the edge of the block (C2-W-012). The same holds for the rows and cells of a table read this way, and between two pieces of content with an empty block element between them. The space is not reported. The HTML parser already closes a `<p>` before a block element, so this happens only inside other inline elements, as in `<em><p>x</p></em>`, and in a heading, a term or a title.
 
 The `<p>` inside the `<em>` is read as a span of its inline content (C2-M-014).
 

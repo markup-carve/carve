@@ -109360,6 +109360,364 @@
     "carve": "- \\[ ] \\[ ] w\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-2862",
+   "clauses": [
+    "C2-W-012"
+   ],
+   "why": "C2-W-012: the writer puts a separator between the content of two former blocks, so that no word and no delimiter run is joined across the boundary.",
+   "summary": "the items of a list in a table caption are kept apart (carve#7460)",
+   "kind": "import",
+   "html": "<table><caption>Legend<ul><li>A one</li><li>B two</li></ul></caption><tr><td>x</td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "| x |\n^ Legend A one B two\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/1/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/1/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/1/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/1/children/1/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2863",
+   "clauses": [
+    "C2-W-012"
+   ],
+   "why": "C2-W-012: the writer puts a separator between the content of two former blocks, so that no word and no delimiter run is joined across the boundary.",
+   "summary": "the items of nested lists in a table cell are kept apart (carve#7460)",
+   "kind": "import",
+   "html": "<table><tr><td><ul><li>A<ul><li>B</li></ul></li><li>C</li></ul></td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "| A B C |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/1/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/1/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/1/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2864",
+   "clauses": [
+    "C2-W-012"
+   ],
+   "why": "C2-W-012: the writer puts a separator between the content of two former blocks, so that no word and no delimiter run is joined across the boundary.",
+   "summary": "two strong runs in the paragraphs of a quote in a figure caption do not touch (carve#7460)",
+   "kind": "import",
+   "html": "<figure><img src=\"i\" alt=\"x\"><figcaption><blockquote><p><b>A</b></p><p><b>B</b></p></blockquote></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n^ *A* *B*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2865",
+   "clauses": [
+    "C2-W-012"
+   ],
+   "why": "C2-W-012: the writer puts a separator between the content of two former blocks, so that no word and no delimiter run is joined across the boundary.",
+   "summary": "the terms, descriptions and cells of blocks in a cell are kept apart (carve#7460)",
+   "kind": "import",
+   "html": "<table><tr><td><dl><dt>A</dt><dd>B</dd></dl></td><td><table><tr><td>C</td><td>D</td></tr></table></td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "| A B | C D |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/1/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/1/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/1/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/1/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/1/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/1/children/0/children/0/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/1/children/0/children/0/children/0/children/1/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2866",
+   "clauses": [
+    "C2-M-014",
+    "C2-W-012"
+   ],
+   "why": "C2-M-014: One space of text stands between that span and the content directly before or after it, unless whitespace or a break stands there, so that no word is joined across the edge of the block (C2-W-012).",
+   "summary": "two paragraphs in a term are kept apart (carve#7460)",
+   "kind": "import",
+   "html": "<dl><dt><p>A</p><p>B</p></dt><dd>x</dd></dl>",
+   "options": {},
+   "expected": {
+    "carve": ":: [A]{} [B]{}\n: x\n",
+    "diagnostics": [
+     {
+      "code": "import-element-mapped",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "import-element-mapped",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2867",
+   "clauses": [
+    "C2-M-014"
+   ],
+   "why": "C2-M-014: One space of text stands between that span and the content directly before or after it, unless whitespace or a break stands there, so that no word is joined across the edge of the block (C2-W-012).",
+   "summary": "a block in a heading is kept apart from the text before it, and whitespace there stays alone (carve#7460)",
+   "kind": "import",
+   "html": "<h2>T<div>A</div> <p>B</p></h2>",
+   "options": {},
+   "expected": {
+    "carve": "== T [A]{} [B]{}\n",
+    "diagnostics": [
+     {
+      "code": "import-element-mapped",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "import-element-mapped",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2868",
+   "clauses": [
+    "C2-W-012",
+    "C2-W-117"
+   ],
+   "why": "C2-W-012: the writer puts a separator between the content of two former blocks, so that no word and no delimiter run is joined across the boundary.",
+   "summary": "an empty item of a list in a caption does not take the items behind it (carve#7460)",
+   "kind": "import",
+   "html": "<figure><img src=\"i\" alt=\"x\"><figcaption><ul><li></li><li>B</li><li>C</li></ul></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n^ B C\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/1/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/2"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/2/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
