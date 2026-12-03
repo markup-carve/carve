@@ -109899,6 +109899,400 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2880",
+   "clauses": [
+    "C2-W-012"
+   ],
+   "why": "C2-W-012: the writer puts a separator between the content of two former blocks, so that no word and no delimiter run is joined across the boundary.",
+   "summary": "literal text of a list item in a figure caption keeps its escape (carve#7483)",
+   "kind": "import",
+   "html": "<figure><img src=\"i\" alt=\"x\"><figcaption><ul><li>*a*</li></ul></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n^ \\*a*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2881",
+   "clauses": [
+    "C2-W-012"
+   ],
+   "why": "C2-W-012: the writer puts a separator between the content of two former blocks, so that no word and no delimiter run is joined across the boundary.",
+   "summary": "literal text of a list item in a table cell keeps its escape (carve#7483)",
+   "kind": "import",
+   "html": "<table><tr><td><ul><li>*a*</li></ul></td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "| \\*a* |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2882",
+   "clauses": [
+    "C2-W-012"
+   ],
+   "why": "C2-W-012: the writer puts a separator between the content of two former blocks, so that no word and no delimiter run is joined across the boundary.",
+   "summary": "the stars of two paragraphs in a caption form no strong text (carve#7483)",
+   "kind": "import",
+   "html": "<figure><img src=\"i\" alt=\"x\"><figcaption><p>*a</p><p>b*</p></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n^ \\*a b*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2883",
+   "clauses": [
+    "C2-W-012"
+   ],
+   "why": "C2-W-012: the writer puts a separator between the content of two former blocks, so that no word and no delimiter run is joined across the boundary.",
+   "summary": "the backticks of two list items in a caption form no code span (carve#7483)",
+   "kind": "import",
+   "html": "<figure><img src=\"i\" alt=\"x\"><figcaption><ul><li>`a</li><li>b`</li></ul></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n^ \\`a b`\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/1/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2884",
+   "clauses": [
+    "C2-W-012"
+   ],
+   "why": "C2-W-012: the writer puts a separator between the content of two former blocks, so that no word and no delimiter run is joined across the boundary.",
+   "summary": "the brackets of two list items in a cell form no link (carve#7483)",
+   "kind": "import",
+   "html": "<table><tr><td><ul><li>[a</li><li>b](u)</li></ul></td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "| \\[a b](u) |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/1/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2885",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-012"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a cell keeps the title of an admonition, the text of a code block and the caption of a nested table (carve#7484)",
+   "kind": "import",
+   "html": "<table><tr><td><aside class=\"admonition note\"><p class=\"admonition-title\">T</p><p>b</p></aside></td><td><pre>x = 1</pre></td><td><table><caption>K</caption><tr><td>A</td></tr></table></td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "| T b | x = 1 | K A |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2/children/0/caption"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2/children/0/caption/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2886",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-012"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a caption keeps the text of a code block, with a space for a line ending (carve#7484)",
+   "kind": "import",
+   "html": "<figure><img src=\"i\" alt=\"x\"><figcaption><pre>*a*\nb</pre></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n^ \\*a* b\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2887",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-012"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a figure caption keeps the caption of a nested figure (carve#7484)",
+   "kind": "import",
+   "html": "<figure><img src=\"i\" alt=\"x\"><figcaption><figure><img src=\"j\" alt=\"y\"><figcaption>K</figcaption></figure></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n^ ![y](j) K\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/role"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/caption"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/caption/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2888",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-012"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a hard break of a list item in a cell is a space (carve#7483)",
+   "kind": "import",
+   "html": "<table><tr><td><ul><li>a<br>b</li></ul></td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "| a b |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2889",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a caption with no text left is not written (carve#7484)",
+   "kind": "import",
+   "html": "<figure><img src=\"i\" alt=\"x\"><figcaption><hr></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
