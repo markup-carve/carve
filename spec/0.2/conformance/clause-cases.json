@@ -111980,75 +111980,33 @@
     ]
    },
    "expected": {
-    "tree": {
-     "type": "document",
-     "astVersion": "2.0",
-     "children": [
-      {
-       "type": "block_extension",
-       "name": "carve.details",
-       "version": "1",
-       "children": [],
-       "slots": {
-        "title": [
-         {
-          "type": "text",
-          "value": "The "
-         },
-         {
-          "type": "strong",
-          "children": [
-           {
-            "type": "text",
-            "value": "big"
-           }
-          ]
-         },
-         {
-          "type": "text",
-          "value": " one"
-         }
-        ],
-        "body": [
-         {
-          "type": "paragraph",
-          "children": [
-           {
-            "type": "text",
-            "value": "x"
-           }
-          ]
-         }
-        ]
-       },
-       "fallback": [
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [
         {
-         "type": "paragraph",
+         "type": "text",
+         "value": "The "
+        },
+        {
+         "type": "strong",
          "children": [
           {
-           "type": "strong",
-           "children": [
-            {
-             "type": "text",
-             "value": "The "
-            },
-            {
-             "type": "strong",
-             "children": [
-              {
-               "type": "text",
-               "value": "big"
-              }
-             ]
-            },
-            {
-             "type": "text",
-             "value": " one"
-            }
-           ]
+           "type": "text",
+           "value": "big"
           }
          ]
         },
+        {
+         "type": "text",
+         "value": " one"
+        }
+       ],
+       "body": [
         {
          "type": "paragraph",
          "children": [
@@ -112058,27 +112016,54 @@
           }
          ]
         }
-       ],
-       "source": {
-        "form": "div",
-        "name": "details",
-        "body": "x\n",
-        "title": "The *big* one"
-       }
-      }
-     ],
-     "extensions": [
-      {
-       "name": "carve.details",
-       "version": "1",
-       "required": false,
-       "slots": [
-        "title",
-        "body"
        ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "The "
+           },
+           {
+            "type": "strong",
+            "children": [
+             {
+              "type": "text",
+              "value": "big"
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "value": " one"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "details",
+       "body": "x\n",
+       "title": "The *big* one"
       }
-     ]
-    }
+     }
+    ]
    },
    "from": []
   },
