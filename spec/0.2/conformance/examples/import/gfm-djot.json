@@ -1196,7 +1196,10 @@
    "options": {},
    "expected": {
     "carve": "![a\nb](/o)\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-image"}
+    ],
     "diagnosticsComplete": true
    }
   },
@@ -1218,7 +1221,11 @@
    "options": {},
    "expected": {
     "carve": "![a\nb][r]\n\n[r]: /o\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-image"},
+     {"code": "markdown-definition"}
+    ],
     "diagnosticsComplete": true
    }
   },
@@ -1229,7 +1236,12 @@
    "options": {},
    "expected": {
     "carve": "- ![a\n  b](/o)\n- x\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {"code": "markdown-list-unordered"},
+     {"code": "markdown-paragraph"},
+     {"code": "markdown-image"},
+     {"code": "markdown-paragraph"}
+    ],
     "diagnosticsComplete": true
    }
   },
