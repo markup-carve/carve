@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T15:08:06.437Z",
+  "generatedAt": "2026-12-03T15:24:22.197Z",
   "engineHeads": {
     "carve-js": "653bba0f59888aba51b7f29cceb20abaf1712c6f",
-    "carve-php": "bbee907354c3beca034bacad5322803ede908955",
+    "carve-php": "ab486ed77511b2f7daf9b191053599083dfc36e9",
     "carve-rs": "4446eea303a5a43e27ac2788b60c976abadcab2e"
   },
   "areas": [
@@ -66,10 +66,10 @@
         "rate": 100
       },
       "cli": {
-        "pass": 216,
+        "pass": 218,
         "fail": 0,
         "unsupported": 0,
-        "total": 216,
+        "total": 218,
         "rate": 100
       },
       "lint": {
@@ -87,11 +87,11 @@
         "rate": 100
       },
       "examples": {
-        "pass": 770,
-        "fail": 11,
+        "pass": 777,
+        "fail": 4,
         "unsupported": 0,
         "total": 781,
-        "rate": 98.59
+        "rate": 99.49
       },
       "extensions": {
         "pass": 149,
@@ -159,10 +159,10 @@
         "rate": 100
       },
       "cli": {
-        "pass": 214,
+        "pass": 216,
         "fail": 0,
         "unsupported": 0,
-        "total": 214,
+        "total": 216,
         "rate": 100
       },
       "lint": {
@@ -180,11 +180,11 @@
         "rate": 100
       },
       "examples": {
-        "pass": 770,
-        "fail": 11,
+        "pass": 776,
+        "fail": 5,
         "unsupported": 0,
         "total": 781,
-        "rate": 98.59
+        "rate": 99.36
       },
       "extensions": {
         "pass": 149,
@@ -246,10 +246,10 @@
         "rate": 100
       },
       "cli": {
-        "pass": 210,
+        "pass": 212,
         "fail": 0,
         "unsupported": 0,
-        "total": 210,
+        "total": 212,
         "rate": 100
       },
       "lint": {
@@ -267,11 +267,11 @@
         "rate": 100
       },
       "examples": {
-        "pass": 766,
-        "fail": 15,
+        "pass": 771,
+        "fail": 10,
         "unsupported": 0,
         "total": 781,
-        "rate": 98.08
+        "rate": 98.72
       },
       "extensions": {
         "pass": 149,
