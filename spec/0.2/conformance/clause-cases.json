@@ -110526,6 +110526,59 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-2899",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a caption that holds only a soft break is not written (carve#7502)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "role": "image",
+      "children": [
+       {
+        "type": "image",
+        "src": "i.png",
+        "alt": "x"
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "soft_break"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "![x](i.png)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
