@@ -673,6 +673,51 @@
    }
   },
   {
+   "id": "import-djot-heading-class-footnotes-7549",
+   "importFormat": "djot",
+   "input": "{#notes .footnotes}\n# Notes\n\n1. x\n\npara\n",
+   "options": {},
+   "expected": {
+    "carve": "{#notes}\n= Notes\n\n. x\n\npara\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-heading-role-endnotes-7549",
+   "importFormat": "djot",
+   "input": "{#notes role=doc-endnotes}\n## Notes\n\n1. x\n",
+   "options": {},
+   "expected": {
+    "carve": "{#notes}\n== Notes\n\n. x\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-heading-class-and-notes-7549",
+   "importFormat": "djot",
+   "input": "a[^1]\n\n{#notes .footnotes}\n# Notes\n\n1. x\n\n[^1]: one\n",
+   "options": {},
+   "expected": {
+    "carve": "a[^1]\n\n{#notes}\n= Notes\n\n. x\n\n[^1]: one\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "import-djot-nested-braced-php6489",
    "importFormat": "djot",
    "input": "{*a {*b*} c*}\n\n{_a {_b_} c_}\n",
