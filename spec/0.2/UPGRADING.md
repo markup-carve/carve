@@ -1359,7 +1359,8 @@ Porting the carve-js 0.1.17 test suite to 0.2 turned up these changes in what th
 | Hyphens in a table cell | `\|---\|x\|` as a body row writes `\| \-\-\- \| x \|` | `\| -\-- \| x \|` | Canonical spelling (C2-W-099). |
 | Line break inside an angle destination | `[a](<a\` ⏎ `b>)` is a link, `[a](a\%0Ab)` | Text: `[a](<a\` ⏎ `b>)`, one paragraph with a hard break | GFM allows no line ending inside `<...>`. Write the destination on one line. |
 | Strikethrough | `~a~ _b_~` writes `~a~ /b/~`, which renders `<s>a</s>` | `{-a-} /b/~`, which renders `<del>a</del>` | GFM strikethrough is a deletion: `<del>` maps to `delete` (C2-M-044). |
-| Destination characters | `[a](/ü.png)` keeps the destination as written | `[a](/%C3%BC.png)`, percent-encoded as the GFM HTML holds it; a bare `https://e.com/ü` becomes `[https://e.com/ü](https://e.com/%C3%BC)` | The `href` is percent-encoded; the link target is the same. |
+| No-break space in a destination | `[a](/b&nbsp;c)` writes `[a](/b%C2%A0c)` | The no-break space stays as written | A Carve destination may hold a no-break space (C2-I-067). |
+| Character reference in an angle autolink | `<https://a.b/?x&amp;y>` links to `https://a.b/?x&amp;y`, read literally | It links to `https://a.b/?x&y` | CommonMark decodes the reference. |
 | Backslash before a letter | `\A` writes `\\A` | `\A` | Canonical spelling (C2-W-097); the text is the same. |
 | Header and delimiter rows of different widths | `\| <http://x/a\\\|b> \| z \|` ⏎ `\|---\|---\|` makes a table | Paragraph text: the header row has three cells and the delimiter row two | A GFM table needs as many header cells as delimiter cells. |
 | Task box after a nested bullet | `- - [ ] > foo` is a nested item with the text `[ ] > foo` | A nested task item with an unchecked box and the text `> foo` | GFM task list item, as for an ordered item. |
@@ -1521,12 +1522,9 @@ The carve-php 0.1.18 test suite turned up these changes beyond the JavaScript ro
 | --- | --- | --- | --- |
 | Bare `+` bodies of repeated notes | `[^m]: +` ⏎ `[^n]: +` ⏎ `[^n]: +` ⏎ ⏎ `  para` ⏎ ⏎ `see[^m][^n]` writes `[^m]:` and `[^n]: para` | `para` is a document paragraph, each note holds an empty item, `[^m]: - %%` and `[^n]: - %%`, and the second `[^n]` is dropped | As GitHub renders it (ruling on markup-carve/carve#7106); carve-js 0.1.17 read it the same way. |
 | Column alignment on body cells | `\| A \| B \|` ⏎ `\|:-:\|--:\|` ⏎ `\|   \|   \|` writes `{~}` and `{>}` on every body cell | Only the header cells carry the marks: `\|={~} A \|={>} B \|` ⏎ `\| \| \|` | A column takes the alignment of its header cell (C2-B-213). The HTML is the same. |
-| Escapes in an angle autolink | `<https://example.com/\[\>` links to `https://example.com/\[\`; `<foo\+@bar.example.com>` links `foo+@bar.example.com` | The first destination is percent-encoded, `https://example.com/%5C%5B%5C`; the second is text | The GFM reference reader (micromark) decides. |
-| Link destination spelling | `[link](foo\bar)` and `[link](foo%20b&auml;)` keep the destination as written | Percent-encoded as the HTML holds it, `foo%5Cbar` and `foo%20b%C3%A4`, so the `href` changes | Expected: the importer reads the HTML that the GFM parser writes. |
 | Unbalanced parenthesis in a reference destination | `[x]: (` ⏎ ⏎ `[x]` writes `[x]: (` ⏎ ⏎ `[x]` | `\[x]: (` ⏎ ⏎ `[x]`; the HTML is the same | GFM reads the line as text, and a Carve definition takes that destination, so the bracket is escaped (C2-B-083). |
 | Bare URL before a bracket | `see https://a.b/x][Foo] now` links the whole run `https://a.b/x][Foo]` | The URL ends before `]`, and `[Foo]` is read on its own, as in GFM | Expected GFM autolink reading. |
 | Thematic break on an item continuation line | `- a` ⏎ `  - - -` writes `- a` ⏎ `  ***` | `- a` ⏎ ⏎ `  ***`; the HTML is the same | Canonical spelling (C2-W-001, C2-W-085). |
-| Autolink destination characters | `<https://a.b/a{b>` renders `href="https://a.b/a{b"` | `href="https://a.b/a%7Bb"`; `"`, `^`, `}`, `\`, a backtick and `>` in an autolink or pointy destination are percent-encoded the same way | GFM reference HTML percent-encodes them; compare decoded URLs. |
 | List marker on a lazy line | `a` ⏎ `    - c` imports as `a` ⏎ `\- c` | `a` ⏎ `- c`: below an open paragraph the line is lazy text and needs no escape | Expected (C2-B-012, C2-W-088). |
 
 #### HTML import
