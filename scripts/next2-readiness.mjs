@@ -235,9 +235,11 @@ const treePatch = await load(resolve(jsDir, 'src/tree-patch.ts'))
 const exporter = await load(resolve(jsDir, 'src/export/index.ts'))
 const bundles = [standard.mermaid, standard.imgFence, standard.mathBlock, standard.codeGroup, standard.details,
   standard.spoiler].filter(Boolean).map(create => create())
+// The details and spoiler bundles name the slot of the title `summary`; the catalog names it `title` (C2-X-065).
+const disclosure = await load(resolve(jsDir, 'src/extensions/standard/details.ts'))
 const standardDefinitions = new Map([
   js.tabExtension, js.tabsExtension, js.wikiExtension, js.citeExtension,
-  ...bundles.flatMap(bundle => bundle.extensions),
+  ...bundles.flatMap(bundle => bundle.extensions), disclosure?.detailsExtension, ...disclosure?.spoilerExtensions ?? [],
 ].filter(Boolean).map(definition => [definition.name, definition]))
 const standardRenderers = Object.assign({}, ...bundles.map(bundle => bundle.renderers))
 // A renderer choice `{ standard: options }` builds the standard bundle with those host options.
