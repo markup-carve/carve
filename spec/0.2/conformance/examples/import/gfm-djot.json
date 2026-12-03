@@ -1,6 +1,42 @@
 {
  "cases": [
   {
+   "id": "import-gfm-note-heading-definition-rs5318",
+   "importFormat": "gfm",
+   "input": "[^x]: # H\n[a]: /u\n\nX\n",
+   "options": {},
+   "expected": {
+    "carve": "X\n\n[^x]: = H\n\n[a]: /u\n"
+   }
+  },
+  {
+   "id": "import-gfm-quoted-indented-note-line-rs5319",
+   "importFormat": "gfm",
+   "input": "> Para\n>     [^a\\|b]: fake\n",
+   "options": {},
+   "expected": {
+    "carve": "> Para\n> \\[^a|b]: fake\n"
+   }
+  },
+  {
+   "id": "import-gfm-empty-note-rs5341",
+   "importFormat": "gfm",
+   "input": "X[^x]\n\n[^x]:\n",
+   "options": {},
+   "expected": {
+    "carve": "X[^x]\n\n[^x]: {%%}\n"
+   }
+  },
+  {
+   "id": "import-gfm-list-continuation-note-rs5342",
+   "importFormat": "gfm",
+   "input": "- Para\n    [^b]: fake\n",
+   "options": {},
+   "expected": {
+    "carve": "- Para\n\n[^b]: fake\n"
+   }
+  },
+  {
    "id": "import-gfm-shortcut-escaped-text-7458",
    "importFormat": "gfm",
    "input": "See [What's new] and [What's new][].\n\n[What's new]: /new\n",
