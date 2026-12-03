@@ -615,6 +615,64 @@
    }
   },
   {
+   "id": "import-djot-heading-id-class-7542",
+   "importFormat": "djot",
+   "input": "{#intro .lead}\n# T\n",
+   "options": {},
+   "expected": {
+    "carve": "{#intro}\n= T\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-heading-id-attributes-7542",
+   "importFormat": "djot",
+   "input": "{.a .b #intro k=v title=t}\n# T\n",
+   "options": {},
+   "expected": {
+    "carve": "{#intro}\n= T\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped"
+     },
+     {
+      "code": "import-attribute-dropped"
+     },
+     {
+      "code": "import-attribute-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-heading-class-7542",
+   "importFormat": "djot",
+   "input": "{.lead}\n# T\n",
+   "options": {},
+   "expected": {
+    "carve": "{.lead}\n= T\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-quoted-heading-id-class-7542",
+   "importFormat": "djot",
+   "input": "> {#intro .lead}\n> # T\n",
+   "options": {},
+   "expected": {
+    "carve": "> {#intro .lead}\n> = T\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "import-djot-nested-braced-php6489",
    "importFormat": "djot",
    "input": "{*a {*b*} c*}\n\n{_a {_b_} c_}\n",
