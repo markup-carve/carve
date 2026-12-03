@@ -97,6 +97,28 @@
    }
   },
   {
+   "id": "import-djot-loose-after-code-block-5316",
+   "importFormat": "djot",
+   "input": "- ```\n  x\n  ```\n\n  y\n- next\n",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  x\n  ```\n\n  y\n\n- next\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-loose-after-quote-5316",
+   "importFormat": "djot",
+   "input": "- > q\n\n  y\n- next\n",
+   "options": {},
+   "expected": {
+    "carve": "- > q\n\n  y\n\n- next\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "import-djot-attribute-line-lazy-paragraph-7398",
    "importFormat": "djot",
    "input": ": t\n\n  - li\n  {k=v}\n$$\nm\n$$\n",
