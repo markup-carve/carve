@@ -108161,6 +108161,52 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-2827",
+   "clauses": [
+    "C2-M-111",
+    "C2-H-195"
+   ],
+   "why": "C2-M-111: In a line block read from `data-carve-line-block` (C2-H-186), a run of U+00A0 in a `text` node of a line, with no space or tab of that node beside it, reads as that many spaces when it leads the line or holds two or more characters: it is the whitespace C2-H-043 writes. C2-M-111: These spaces are content of the line: C2-M-018 does not remove them, and they are not reported. C2-H-195: Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22, 23 and 28.",
+   "summary": "a no-break space run before a line feed inside a line-block stanza keeps its spaces and the hard break, the tree CC-2170 pins for the <br> form (carve#7424)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>a&nbsp;&nbsp;\nb</p></div>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a  "
+         },
+         {
+          "type": "hard_break"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "::: |\na  \\\nb\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
