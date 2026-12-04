@@ -112523,6 +112523,24 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-3016",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-091"
+   ],
+   "why": "C2-W-091: The text `x<a:b>=}` is written `x\\<a:b\\>=}`: bare, `<a:b>` reads as an autolink, so `<` is escaped; in the next round `>=` reads as the comparison sign (C2-I-117), so `>` is escaped.",
+   "summary": "writer keeps an earlier escape when a later repair makes it needless (carve#6579)",
+   "kind": "format",
+   "input": "x\\<a:b\\>=}\n",
+   "options": {},
+   "expected": {
+    "carve": "x\\<a:b\\>=}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
