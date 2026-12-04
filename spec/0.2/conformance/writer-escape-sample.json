@@ -1,0 +1,61 @@
+{
+  "source": "markup-carve/carve#6579",
+  "description": "Fixed writer escape repair and divergence sample; the readiness runner compares each case with the spec expectation in all three engines.",
+  "case_ids": [
+    "CC-1409",
+    "CC-1493",
+    "CC-1565",
+    "CC-1566",
+    "CC-1567",
+    "CC-1568",
+    "CC-1631",
+    "CC-1632",
+    "CC-1633",
+    "CC-1662",
+    "CC-1753",
+    "CC-1755",
+    "CC-1756",
+    "CC-1757",
+    "CC-2018",
+    "CC-2019",
+    "CC-2020",
+    "CC-2021",
+    "CC-2079",
+    "CC-2080",
+    "CC-2165",
+    "CC-2166",
+    "CC-2323",
+    "CC-2324",
+    "CC-2426",
+    "CC-2427",
+    "CC-2428",
+    "CC-2429",
+    "CC-2430",
+    "CC-2431",
+    "CC-2432",
+    "CC-2842",
+    "CC-2843",
+    "CC-2855",
+    "CC-2856",
+    "CC-2857",
+    "CC-2919",
+    "CC-2920",
+    "CC-3016",
+    "CC-1642",
+    "CC-2854"
+  ],
+  "divergences": [
+    {
+      "id": "escape-6574",
+      "ticket": "markup-carve/carve#6574",
+      "kind": "format",
+      "input": "{\\#a#} {#z}\n",
+      "options": {},
+      "expected": {
+        "carve": "\\{\\#a\\#} \\{\\#z}\n",
+        "diagnostics": [],
+        "diagnosticsComplete": true
+      }
+    }
+  ]
+}

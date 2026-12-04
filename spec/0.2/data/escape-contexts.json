@@ -262,5 +262,377 @@
       "clauses": ["C2-W-099", "C2-B-159"]
     }
   ],
-  "no_spelling": []
+  "no_spelling": [],
+  "opener_kinds": [
+    {
+      "name": "bare_delimiter",
+      "unit": "opening_mark",
+      "parser": {
+        "file": "inline-delimiters.json",
+        "list": "delimiters",
+        "filter": {
+          "form": "bare"
+        },
+        "field": "can_open"
+      },
+      "candidate": "each_mark_that_can_open",
+      "clauses": [
+        "C2-W-088",
+        "C2-I-047",
+        "C2-I-049"
+      ]
+    },
+    {
+      "name": "brace_dispatch",
+      "unit": "first_character",
+      "parser": {
+        "file": "inline-braces.json",
+        "list": "order",
+        "exclude_names": ["braced_opener"],
+        "field": "opener"
+      },
+      "candidate": "first_character_of_each_unescaped_run",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-096",
+        "C2-I-043"
+      ]
+    },
+    {
+      "name": "braced_opener",
+      "unit": "opening_brace_and_mark",
+      "parser": {
+        "file": "inline-braces.json",
+        "list": "order",
+        "filter": {
+          "name": "braced_opener"
+        },
+        "field": "marks"
+      },
+      "candidate": "first_character_of_each_unescaped_run",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-090",
+        "C2-I-043"
+      ]
+    },
+    {
+      "name": "bracket_opener",
+      "unit": "opening_bracket",
+      "parser": {
+        "file": "inline-brackets.json",
+        "list": "brackets",
+        "field": "opener"
+      },
+      "candidate": "first_character_of_each_unescaped_run",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-090",
+        "C2-W-094",
+        "C2-I-072"
+      ]
+    },
+    {
+      "name": "hyphen_run",
+      "unit": "second_hyphen",
+      "parser": {
+        "file": "smart-punctuation.json",
+        "object": "hyphen_run",
+        "field": "min"
+      },
+      "candidate": "each_run_at_least_parser_min",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-090",
+        "C2-I-111"
+      ]
+    },
+    {
+      "name": "inline_atom_prefix",
+      "unit": "following_backtick",
+      "parser": {
+        "file": "inline-atoms.json",
+        "list": "atoms",
+        "field": "prefix"
+      },
+      "candidate": "first_character_of_each_unescaped_run",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-090",
+        "C2-W-095",
+        "C2-I-005"
+      ]
+    },
+    {
+      "name": "inline_atom_suffix",
+      "unit": "first_character",
+      "parser": {
+        "file": "inline-atoms.json",
+        "list": "atoms",
+        "field": "suffix_opener"
+      },
+      "candidate": "first_character_of_each_unescaped_run",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-090",
+        "C2-I-021"
+      ]
+    },
+    {
+      "name": "inline_run",
+      "unit": "first_character",
+      "parser": {
+        "file": "inline-atoms.json",
+        "list": "atoms",
+        "field": "opener"
+      },
+      "candidate": "first_character_of_each_unescaped_run",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-090",
+        "C2-I-005"
+      ]
+    },
+    {
+      "name": "inline_run_with_count",
+      "unit": "first_character",
+      "parser": {
+        "file": "inline-atoms.json",
+        "list": "atoms",
+        "field": "opener_run"
+      },
+      "candidate": "first_character_of_each_unescaped_run",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-090",
+        "C2-I-005"
+      ]
+    },
+    {
+      "name": "line_first",
+      "unit": "line_first_character",
+      "parser": {
+        "file": "line-shapes.json",
+        "list": "shapes",
+        "field": "first",
+        "exclude_names": ["ordered"]
+      },
+      "candidate": "first_character_of_each_line_of_leaf_block",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-092",
+        "C2-B-012"
+      ]
+    },
+    {
+      "name": "ordered_delimiter",
+      "unit": "delimiter_after_marker",
+      "parser": {
+        "file": "ordered-styles.json",
+        "list": "delimiters",
+        "field": "char"
+      },
+      "candidate": "delimiter_after_each_ordered_marker_of_leaf_block",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-092",
+        "C2-B-036"
+      ]
+    },
+    {
+      "name": "sigil_opener",
+      "unit": "first_character",
+      "parser": {
+        "file": "inline-sigils.json",
+        "list": "sigils",
+        "field": "sigil"
+      },
+      "candidate": "first_character_of_each_unescaped_run",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-090",
+        "C2-W-095",
+        "C2-I-090"
+      ]
+    },
+    {
+      "name": "smart_dash",
+      "unit": "second_hyphen",
+      "parser": {
+        "file": "smart-punctuation.json",
+        "list": "dashes",
+        "field": "source"
+      },
+      "candidate": "each_run_at_least_parser_min",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-090",
+        "C2-W-095",
+        "C2-I-111"
+      ]
+    },
+    {
+      "name": "smart_punctuation_run",
+      "unit": "first_character_with_hyphen_exception",
+      "parser": {
+        "file": "smart-punctuation.json",
+        "list": "runs",
+        "field": "source",
+        "filter": {
+          "replaced": true
+        }
+      },
+      "candidate": "first_character_of_each_unescaped_run",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-090",
+        "C2-W-095",
+        "C2-I-117"
+      ]
+    },
+    {
+      "name": "smart_quote",
+      "unit": "first_character",
+      "parser": {
+        "file": "smart-punctuation.json",
+        "list": "quotes",
+        "field": "source"
+      },
+      "candidate": "first_character_of_each_unescaped_run",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-095",
+        "C2-I-104"
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "rank": 1,
+      "name": "bare_brace_before_node",
+      "action": "escape_brace_glued_to_or_nearest_before_node",
+      "test": "parse_candidate_against_tree",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-089",
+        "C2-W-090",
+        "C2-W-091",
+        "C2-W-125"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "smart_quote_right_neighbor",
+      "action": "escape_neighbor_that_sets_quote_direction",
+      "test": "parse_candidate_against_tree",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-089",
+        "C2-W-090",
+        "C2-W-091",
+        "C2-W-125"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "sigil_before_footnote_reference",
+      "action": "escape_sigil",
+      "test": "parse_candidate_against_tree",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-089",
+        "C2-W-090",
+        "C2-W-091",
+        "C2-W-125"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "dash_followed_by_text_hyphen",
+      "action": "escape_first_hyphen_behind_dash",
+      "test": "parse_candidate_against_tree",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-089",
+        "C2-W-090",
+        "C2-W-091",
+        "C2-W-125"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "closer_or_bracket_in_node",
+      "action": "escape_first_character_that_ends_node_early",
+      "test": "parse_candidate_against_tree",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-089",
+        "C2-W-090",
+        "C2-W-091",
+        "C2-W-125"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "text_lengthens_node",
+      "action": "escape_text_character_behind_node",
+      "test": "parse_candidate_against_tree",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-089",
+        "C2-W-090",
+        "C2-W-091",
+        "C2-W-125"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "smart_quote_before_sigil",
+      "action": "escape_bracket_or_second_character_instead_of_sigil",
+      "test": "parse_candidate_against_tree",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-089",
+        "C2-W-090",
+        "C2-W-091",
+        "C2-W-125"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "early_footnote_closer",
+      "action": "escape_closing_bracket_instead_of_opener",
+      "test": "parse_candidate_against_tree",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-089",
+        "C2-W-090",
+        "C2-W-091",
+        "C2-W-125"
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "attribute_key_in_braced_node",
+      "action": "escape_first_character_that_makes_attribute_valid",
+      "test": "parse_candidate_against_tree",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-089",
+        "C2-W-090",
+        "C2-W-091",
+        "C2-W-125"
+      ]
+    }
+  ],
+  "repair_fallback": {
+    "choice": "first_candidate_that_reads_back",
+    "if_none": "keep_case_six_when_it_fits_else_first_fitting_case",
+    "restart": "run_c2_w_088_from_repaired_span",
+    "clauses": [
+      "C2-W-088",
+      "C2-W-091",
+      "C2-W-125"
+    ]
+  }
 }

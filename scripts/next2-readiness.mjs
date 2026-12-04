@@ -26,6 +26,10 @@ if (!engineList.length || engineList.some(e => !['js', 'php', 'rs'].includes(e))
 const useJs = engineList.includes('js')
 // --corpus=<file> replays a case list (the frozen sweep corpus, scripts/sweep-corpus.mjs) instead of the readiness corpus.
 const corpusPath = process.argv.find(a => a.startsWith('--corpus='))?.slice(9)
+const writerEscapeSample = args.has('--writer-escape-sample')
+if (writerEscapeSample && (corpusPath || Number.isFinite(limit) || args.has('--extensions-only') || args.has('--write-baseline') || baselineOut)) {
+  throw new Error('--writer-escape-sample cannot combine with another workload or baseline output flag')
+}
 const read = path => JSON.parse(readFileSync(resolve(spec, path), 'utf8'))
 const clauses = read('conformance/clause-cases.json').cases
 const examples = read('conformance/examples.json').examples
@@ -65,7 +69,16 @@ const extensionCases = [
 const extensionsOnly = args.has('--extensions-only')
 const isExtension = c => c.area === 'extensions'
 const core = extensionsOnly ? [] : Number.isFinite(limit) ? cases.slice(0, limit) : cases
-const work = corpusPath ? JSON.parse(readFileSync(resolve(corpusPath), 'utf8')) : [...core, ...extensionCases]
+const escapeSample = writerEscapeSample ? read('conformance/writer-escape-sample.json') : null
+const sampleIds = escapeSample?.case_ids
+const byId = new Map(cases.map(c => [c.id, c]))
+const sampleCases = sampleIds?.map(id => {
+  const found = byId.get(id)
+  if (!found || found.kind !== 'format') throw new Error(`writer escape sample: unknown format case ${id}`)
+  return found
+})
+const sampleWork = sampleCases && [...sampleCases, ...escapeSample.divergences.map(c => ({ ...c, area: 'clauses' }))]
+const work = corpusPath ? JSON.parse(readFileSync(resolve(corpusPath), 'utf8')) : sampleWork ?? [...core, ...extensionCases]
 const expectedFields = new Set(['html', 'output', 'htmlIncludes', 'children', 'refusal', 'layout', 'layoutAbsent', 'carve', 'diagnostics', 'notReported', 'accepted', 'tree', 'diagnosticsComplete', 'diagnosticsOrdered', 'status', 'stdout', 'stderrCategory', 'stdoutJson', 'stdoutDiagnostics', 'stderrDiagnostics', 'filesAfter', 'suppressed', 'line', 'column', 'applies', 'patch', 'fingerprint'])
 const normalize = value => {
   if (Array.isArray(value)) return value.map(normalize)
@@ -672,7 +685,7 @@ lines.push('', '| Engine | Lint ID | Range | Message |', '|---|---:|---:|---:|')
 for (const [engine, item] of Object.entries(lintAgreement)) lines.push(`| ${engine} | ${item.idPercent}% | ${item.rangePercent}% | ${item.messagePercent}% |`)
 
 // Gate: compare every conformance case against the baseline. Rule percentages and lint agreement are reported only.
-const sampled = Number.isFinite(limit)
+const sampled = Number.isFinite(limit) || writerEscapeSample
 // --no-baseline: the engine CI ratchet compares two replays of its own (conformance-ratchet.mjs), not this file.
 const stored = existsSync(baselinePath) && !args.has('--no-baseline') ? JSON.parse(readFileSync(baselinePath, 'utf8')) : null
 if (stored && !stored.cases && !args.has('--write-baseline')) throw new Error('The readiness baseline has no per-case fingerprints (schema 1); regenerate it with --write-baseline')

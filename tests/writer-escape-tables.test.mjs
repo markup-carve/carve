@@ -1,0 +1,37 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const table = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/writer-escape-tables.json', import.meta.url), 'utf8'))
+const predicate = (kind, row) => table.opener_kinds.find(entry => entry.name === kind)?.predicates.find(entry => entry.parser_row === row)
+
+test('C2-W-090 places glued-sigil escapes at the bracket or backtick', () => {
+  assert.deepEqual([predicate('bracket_opener', 'image').opener, predicate('bracket_opener', 'image').escape_target, predicate('bracket_opener', 'image').escape_offset], ['![', '[', 1])
+  assert.deepEqual(predicate('bracket_opener', 'image').when_glued_target_is_tree_node, { escape_target: '!', escape_offset: 0 })
+  assert.deepEqual([predicate('bracket_opener', 'inline_footnote').escape_target, predicate('bracket_opener', 'inline_footnote').escape_offset], ['[', 1])
+  assert.deepEqual(predicate('bracket_opener', 'inline_footnote').when_glued_target_is_tree_node, { escape_target: '^', escape_offset: 0 })
+  assert.deepEqual([predicate('inline_atom_prefix', 'math_inline').escape_target, predicate('inline_atom_prefix', 'math_inline').escape_offset], ['`', 1])
+  assert.deepEqual(predicate('inline_atom_prefix', 'math_inline').when_glued_target_is_tree_node, { escape_target: '$', escape_offset: 0 })
+  assert.deepEqual([predicate('inline_atom_prefix', 'math_display').escape_target, predicate('inline_atom_prefix', 'math_display').escape_offset], ['`', 2])
+  assert.deepEqual(predicate('inline_atom_prefix', 'math_display').when_glued_target_is_tree_node, { escape_target: '$', escape_offset: 1 })
+  assert.deepEqual(predicate('inline_atom_prefix', 'literal_text_span').when_glued_target_is_tree_node, { escape_target: '!', escape_offset: 0 })
+  assert.equal(predicate('inline_atom_prefix', 'math_inline').opener, '$`')
+})
+
+test('C2-W-088 treats an ordered opener by its delimiter and a comparison sign by its first character', () => {
+  assert.equal(predicate('line_first', 'ordered'), undefined)
+  assert.equal(predicate('ordered_delimiter', 'dot').escape_target, '.')
+  assert.equal(predicate('smart_punctuation_run', 'greater_than_or_equal').escape_target, '>')
+  assert.equal(predicate('smart_punctuation_run', 'rightwards_arrow').escape_offset, 1)
+  assert.equal(predicate('smart_punctuation_run', 'rightwards_arrow').opener, '-->')
+  assert.equal(predicate('hyphen_run', 'hyphen_run').opener, '--')
+  assert.deepEqual(table.opener_kinds.find(entry => entry.name === 'smart_dash').predicates.map(entry => entry.opener), ['---', '--'])
+  assert.deepEqual(table.opener_kinds.find(entry => entry.name === 'bare_delimiter').predicates.map(entry => entry.opener), ['/', '*'])
+  const bullets = table.opener_kinds.find(entry => entry.name === 'line_first').predicates.filter(entry => entry.parser_row === 'bullet')
+  assert.deepEqual(bullets.map(entry => entry.escape_target), ['*', '-'])
+  const braces = table.opener_kinds.find(entry => entry.name === 'braced_opener').predicates
+  assert.ok(braces.some(entry => entry.opener === '{^' && entry.escape_target === '{'))
+  assert.ok(braces.some(entry => entry.opener === '{_' && entry.escape_target === '{'))
+  assert.equal(predicate('brace_dispatch', 'braced_opener'), undefined)
+  assert.ok(table.opener_kinds.every(kind => kind.predicates.every(entry => typeof entry.escape_target === 'string')))
+})

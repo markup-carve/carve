@@ -37,7 +37,7 @@ const FILES = {
   'close-facts': { facts: ['name', 'name'] },
   containers: { containers: ['name', 'name'] },
   'div-names': { names: ['name', 'name'], sigils: ['name', 'sigil'] },
-  'escape-contexts': { contexts: ['name', 'name'], no_escape: ['name', 'name'], no_spelling: ['name', 'name'] },
+  'escape-contexts': { contexts: ['name', 'name'], no_escape: ['name', 'name'], no_spelling: ['name', 'name'], opener_kinds: ['name', 'name'], repairs: ['name', 'rank'] },
   extensions: { extensions: ['name', 'name'] },
   'heading-slug': { removed: ['code_point', 'code_point'], reversed: ['glyph', 'glyph'] },
   'include-options': { options: ['name', 'rank'] },
@@ -249,6 +249,24 @@ for (const row of data.containers?.containers ?? []) {
 for (const row of data['close-facts']?.facts ?? []) need(shapes, row.shape, `close-facts.json ${row.name}`, 'row of line-shapes.json')
 for (const row of data['div-names']?.sigils ?? []) need(containers, row.name, `div-names.json ${row.name}`, 'row of containers.json')
 for (const row of data['escape-contexts']?.no_spelling ?? []) need(codes, row.report, `escape-contexts.json ${row.name}`, 'id of lint-rules.json')
+// Every opener predicate is taken from parser data, rather than a second handwritten character table.
+for (const row of data['escape-contexts']?.opener_kinds ?? []) {
+  const { file, list, object, field, filter, exclude_names: excluded = [] } = row.parser
+  if (Boolean(list) === Boolean(object)) fail(`escape-contexts.json ${row.name}: parser needs one list or object`)
+  const source = data[file.replace(/\.json$/, '')]
+  const candidates = list ? source?.[list] : [source?.[object]]
+  if (!Array.isArray(candidates) || candidates.length === 0) {
+    fail(`escape-contexts.json ${row.name}: parser source ${file} ${list ?? object} is missing`)
+    continue
+  }
+  for (const name of excluded) if (!candidates.some(entry => entry?.name === name)) fail(`escape-contexts.json ${row.name}: excluded parser row ${name} is missing`)
+  const matches = candidates.filter(entry => entry && !excluded.includes(entry.name) && Object.entries(filter ?? {}).every(([key, value]) => entry[key] === value))
+  if (!matches.length || !matches.some(entry => Object.hasOwn(entry, field))) fail(`escape-contexts.json ${row.name}: parser predicate ${field} is missing`)
+}
+const repairs = data['escape-contexts']?.repairs ?? []
+if (repairs.length !== 9 || repairs.some((row, index) => row.rank !== index + 1 || !row.clauses.includes('C2-W-125'))) {
+  fail('escape-contexts.json repairs: C2-W-125 requires exactly nine ordered cases')
+}
 for (const row of data['inline-braces']?.order ?? []) {
   if (row.name !== 'braced_opener') need(atoms, row.name, 'inline-braces.json', 'row of inline-atoms.json')
 }
@@ -653,6 +671,12 @@ for (const [prefix, chapter] of [['C2-B-', 'syntax-blocks.md'], ['C2-I-', 'synta
   const all = [...defined].filter(id => id.startsWith(prefix)).sort()
   const missing = all.filter(id => !cited.has(id))
   console.log(`${chapter}: ${missing.length} of ${all.length} clauses are cited by no data row${missing.length ? ':\n  ' + missing.join(' ') : '.'}`)
+}
+
+try {
+  execFileSync(process.execPath, [join(root, 'scripts/generate-writer-escape-tables.mjs'), '--check'])
+} catch {
+  fail('writer escape tables are stale; run node scripts/generate-writer-escape-tables.mjs')
 }
 
 if (errors.length) {

@@ -10,6 +10,8 @@ One corpus for every engine. Three plain JSON files, one schema (`schema.json`, 
 
 `npm run spec2:data` runs `node scripts/spec2-conformance.mjs --check`, which fails when a generated file is stale, when a file does not match the schema, when a clause case cites a clause no document defines, when its `why` is not text of the clause it names, when its expected children are not a valid tree, and when it repeats the input and options of an example.
 
+`writer-escape-sample.json` pins 41 format cases covering the C2-W-088 and C2-W-125 repair families for carve#6579, plus the still divergent carve#6574 reproduction. `node scripts/next2-readiness.mjs --writer-escape-sample --skip-upgrade` runs this fixed sample against the three engines. The clause cases are referenced by ID, so their expected bytes are not copied. In the generated writer table, `when_glued_target_is_tree_node` gives the alternate C2-W-090 placement before a sigil when its following bracket or backtick opens a node of the tree.
+
 ## Examples
 
 Each entry:
