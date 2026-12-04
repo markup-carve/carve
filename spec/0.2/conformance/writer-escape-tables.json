@@ -595,13 +595,6 @@
           "value": "{#",
           "escape_target": "{",
           "escape_offset": 0
-        },
-        {
-          "parser_row": "braced_opener",
-          "opener": "{",
-          "value": "{",
-          "escape_target": "{",
-          "escape_offset": 0
         }
       ],
       "clauses": [

@@ -288,6 +288,7 @@
       "parser": {
         "file": "inline-braces.json",
         "list": "order",
+        "exclude_names": ["braced_opener"],
         "field": "opener"
       },
       "candidate": "first_character_of_each_unescaped_run",

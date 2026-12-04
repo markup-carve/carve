@@ -32,5 +32,6 @@ test('C2-W-088 treats an ordered opener by its delimiter and a comparison sign b
   const braces = table.opener_kinds.find(entry => entry.name === 'braced_opener').predicates
   assert.ok(braces.some(entry => entry.opener === '{^' && entry.escape_target === '{'))
   assert.ok(braces.some(entry => entry.opener === '{_' && entry.escape_target === '{'))
+  assert.equal(predicate('brace_dispatch', 'braced_opener'), undefined)
   assert.ok(table.opener_kinds.every(kind => kind.predicates.every(entry => typeof entry.escape_target === 'string')))
 })
