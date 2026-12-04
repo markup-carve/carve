@@ -2,8 +2,9 @@
 // writer of the selected engine. A WASM build without the writer export makes
 // Rust mode fall back to carve-js and say so.
 
-/** The writer export a carve-wasm module offers, or null when the build omits it. */
+/** Use the 0.2 format operation; accept the older compatibility export too. */
 export function wasmWriter(mod) {
+  if (mod && typeof mod.format === 'function') return mod.format
   return mod && typeof mod.toCarveWithOptions === 'function' ? mod.toCarveWithOptions : null
 }
 
