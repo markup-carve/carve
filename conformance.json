@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-04T23:10:03.381Z",
+  "generatedAt": "2026-12-04T23:16:21.745Z",
   "engineHeads": {
     "carve-js": "81d536565782e252d88d28234bf08cdabe03bc10",
     "carve-php": "49ca6559284ad9024bfd8c1509f7a6c98bc16412",
@@ -73,11 +73,11 @@
         "rate": 99.56
       },
       "lint": {
-        "pass": 853,
-        "fail": 0,
+        "pass": 857,
+        "fail": 2,
         "unsupported": 0,
-        "total": 853,
-        "rate": 100
+        "total": 859,
+        "rate": 99.77
       },
       "tree": {
         "pass": 799,
@@ -102,10 +102,10 @@
       },
       "catalog": {
         "pass": 182,
-        "fail": 0,
+        "fail": 1,
         "unsupported": 0,
-        "total": 182,
-        "rate": 100
+        "total": 183,
+        "rate": 99.45
       },
       "upgrade": {
         "pass": 3100,
@@ -166,11 +166,11 @@
         "rate": 99.56
       },
       "lint": {
-        "pass": 853,
-        "fail": 0,
+        "pass": 857,
+        "fail": 2,
         "unsupported": 0,
-        "total": 853,
-        "rate": 100
+        "total": 859,
+        "rate": 99.77
       },
       "tree": {
         "pass": 799,
@@ -195,10 +195,10 @@
       },
       "catalog": {
         "pass": 181,
-        "fail": 1,
+        "fail": 2,
         "unsupported": 0,
-        "total": 182,
-        "rate": 99.45
+        "total": 183,
+        "rate": 98.91
       },
       "upgrade": null
     },
@@ -253,11 +253,11 @@
         "rate": 99.56
       },
       "lint": {
-        "pass": 853,
-        "fail": 0,
+        "pass": 857,
+        "fail": 2,
         "unsupported": 0,
-        "total": 853,
-        "rate": 100
+        "total": 859,
+        "rate": 99.77
       },
       "tree": {
         "pass": 799,
@@ -282,10 +282,10 @@
       },
       "catalog": {
         "pass": 182,
-        "fail": 0,
+        "fail": 1,
         "unsupported": 0,
-        "total": 182,
-        "rate": 100
+        "total": 183,
+        "rate": 99.45
       },
       "upgrade": null
     }
