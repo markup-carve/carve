@@ -159,13 +159,7 @@
     "export-markdown/pack/roundtrip-01.json/roundtrip-cd8ef51da067": "carve-js#6125",
     "export-markdown/pack/roundtrip-01.json/roundtrip-d65f10b971f8": "carve-js#6125",
     "export-markdown/pack/roundtrip-01.json/roundtrip-eaa73879335c": "carve-js#6125",
-    "import/0rs7494-djot-nested-final-item": "carve#7602",
-    "import/generated/6601/CC-2985": "carve#7600",
-    "import/generated/6601/CC-2986": "carve#7600",
-    "import/generated/6601/CC-2989": "carve#7600",
-    "import/generated/6601/CC-2991": "carve#7600",
-    "import/generated/6601/CC-2995": "carve#7600",
-    "import/generated/6601/CC-3001": "carve#7600"
+    "import/0rs7494-djot-nested-final-item": "carve#7602"
   },
   "php": {
     "export-markdown/pack/attributes-01.json/attributes-a1f1bf16b402": "carve-js#6125",
