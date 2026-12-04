@@ -177,8 +177,13 @@ async function copyShareLink(): Promise<void> {
 }
 let formattedText: string | null = null
 async function formatSource(): Promise<void> {
-  if (engine.value === 'rust') await ensureWasm()
   const before = source.value
+  const selectedEngine = engine.value
+  if (selectedEngine === 'rust' && !wasmError.value) await ensureWasm()
+  if (source.value !== before || engine.value !== selectedEngine) {
+    formatNote.value = 'source or engine changed, format again'
+    return
+  }
   try {
     const result = formatCarve(before, { engine: engine.value, alignTables: alignTables.value, jsFormat: format, wasmFormat })
     const next = result.text
@@ -564,8 +569,9 @@ function fixAll(): void {
 }
 watch(source, value => { if (value !== formattedText) lintNote.value = '' })
 const formatResult = computed<{ text: string; error: boolean; fellBack: boolean }>(() => {
-  // Track load completion so the preview switches to Rust's writer.
-  void wasmReady.value
+  if (engine.value === 'rust' && !wasmReady.value && !wasmError.value) {
+    return { text: 'Loading the Rust writer…', error: true, fellBack: false }
+  }
   try { return { ...formatCarve(source.value, { engine: engine.value, alignTables: alignTables.value, jsFormat: format, wasmFormat }), error: false } }
   catch (error) { return { text: error instanceof Error ? error.message : String(error), error: true, fellBack: false } }
 })
@@ -647,6 +653,7 @@ const ansiHtml = computed(() => output.value === 'ansi' && exported.value ? ansi
 const activeOutput = computed(() => output.value === 'html' ? rawHtml.value : output.value === 'tree' ? tree.value : output.value === 'lint' ? findingsJson.value : exported.value ? exported.value.text : formatted.value)
 const mounted = ref(false)
 const renderStatus = computed(() => {
+  if (output.value === 'fmt' && engine.value === 'rust' && !wasmReady.value && !wasmError.value) return 'Rust (WASM): loading…'
   if (output.value === 'fmt') return formatResult.value.fellBack ? 'JS (Rust writer unavailable)' : engine.value === 'rust' && wasmReady.value ? 'Rust (WASM)' : 'JS'
   if (output.value !== 'html') return 'JS'
   if (engine.value === 'rust' && wasmError.value) return 'Rust (WASM): load failed'
