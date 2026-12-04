@@ -1,0 +1,70 @@
+name: Writer escape divergence
+
+on:
+  schedule:
+    - cron: '35 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CARGO_BUILD_JOBS: 4
+      CARGO_TARGET_DIR: ${{ github.workspace }}/.cargo-escape-target
+      CARVE_JS_DIR: ${{ github.workspace }}/engines/carve-js
+      CARVE_PHP_DIR: ${{ github.workspace }}/engines/carve-php
+      CARVE_RS_DIR: ${{ github.workspace }}/engines/carve-rs
+      CARVE_RS_READINESS_BIN: ${{ github.workspace }}/.cargo-escape-target/debug/carve-next2-readiness
+    steps:
+      - uses: actions/checkout@v6
+      - name: Read pinned engine commits
+        id: pins
+        run: node -e 'const p = require("./scripts/writer-escape-divergence-baseline.json"); for (const [k,v] of Object.entries(p.engineHeads)) console.log(`${k}=${v}`)' >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-js
+          ref: ${{ steps.pins.outputs.js }}
+          path: engines/carve-js
+          submodules: recursive
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-php
+          ref: ${{ steps.pins.outputs.php }}
+          path: engines/carve-php
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-rs
+          ref: ${{ steps.pins.outputs.rs }}
+          path: engines/carve-rs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: engines/carve-js/package-lock.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - name: Build JavaScript engine
+        working-directory: engines/carve-js
+        run: npm ci && npm run build
+      - name: Install PHP engine
+        run: scripts/install-carve-php.sh engines/carve-php
+      - uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}/.cargo-escape-target
+          key: writer-escape-${{ runner.os }}-${{ hashFiles('scripts/next2-readiness-rs/Cargo.lock', 'scripts/next2-readiness-rs/src/main.rs', 'engines/carve-rs/Cargo.lock', 'engines/carve-rs/src/**') }}
+          restore-keys: writer-escape-${{ runner.os }}-
+      - name: Build Rust batch adapter
+        run: cargo build --manifest-path scripts/next2-readiness-rs/Cargo.toml
+      - name: Compare written Carve bytes
+        run: node scripts/next2-readiness.mjs --writer-escape-gate --skip-upgrade --escape-report=_writer-escape-report.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: writer-escape-divergence
+          path: _writer-escape-report.json
+          if-no-files-found: warn
