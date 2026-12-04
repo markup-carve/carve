@@ -48,6 +48,7 @@ Carve 0.2 replaces 0.1 as the current language. The specification is written fre
 - Extensions keep their claims, captions, titles, references, and document scope (#7393, #7406, #7557, #7564, #7568, #7585, #7591).
 - The writer and upgrade guidance keep literal content and escapes in captions, cells, references, and definition labels (#7400, #7417, #7451, #7462, #7480, #7499, #7501, #7512, #7520, #7531).
 - Conformance cases and clauses clarify source positions, lint options, and remaining block or inline boundaries (#7407, #7413, #7415, #7428, #7457, #7487, #7498, #7551, #7569, #7578).
+- Djot import readiness keeps caret paragraph text outside tables; the conformance output no longer drops it (#7601).
 
 ### Improvements
 
