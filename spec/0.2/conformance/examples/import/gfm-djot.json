@@ -1779,7 +1779,7 @@
    "input": "> q\n^ cap\n",
    "options": {},
    "expected": {
-    "carve": "> q\n"
+    "carve": "> q\n\n\\^ cap\n"
    }
   },
   {
@@ -1788,7 +1788,7 @@
    "input": "# h\n^ cap\n",
    "options": {},
    "expected": {
-    "carve": "= h\n"
+    "carve": "= h\n\n\\^ cap\n"
    }
   },
   {
@@ -1815,7 +1815,7 @@
    "input": "| a |\n|---|\n^ cap\n\n^\tmore\n",
    "options": {},
    "expected": {
-    "carve": "|= a |\n^ more\n"
+    "carve": "|= a |\n^ cap\n\n^\tmore\n"
    }
   },
   {
@@ -1842,7 +1842,7 @@
    "input": "^ cap\n%%% hi\nnext\n",
    "options": {},
    "expected": {
-    "carve": "\n"
+    "carve": "\\^ cap\n\\%%% hi\nnext\n"
    }
   },
   {
