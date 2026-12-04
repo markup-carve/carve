@@ -2021,8 +2021,7 @@ doc.crv:1:1: warning snippet-definition-id A snippet definition is no anchor and
 
 Severity `warning`, on by default. Reports a heading with no authored id whose slug takes text from a snippet use; once per heading, the range is its first such use.
 
-<!-- carve-sample {"skip":"The pinned engine does not have this rule yet."} -->
-```crv
+```txt
 {$ver}: 2.4.0
 
 = Upgrade to Orbit {{ $ver }}
