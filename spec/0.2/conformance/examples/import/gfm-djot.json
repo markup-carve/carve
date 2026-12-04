@@ -1709,6 +1709,195 @@
    "expected": {
     "carve": "\\\"x\\\"\n\n[a]\n\n[a]: /u\n"
    }
+  },
+  {
+   "id": "CC-2982",
+   "importFormat": "djot",
+   "input": "![i](u)\n^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "![i](u)\n\\^ cap\n"
+   }
+  },
+  {
+   "id": "CC-2983",
+   "importFormat": "djot",
+   "input": "![i](u)\n^\tcap\n",
+   "options": {},
+   "expected": {
+    "carve": "![i](u)\n^\tcap\n"
+   }
+  },
+  {
+   "id": "CC-2984",
+   "importFormat": "djot",
+   "input": "> ![i](u)\n> ^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "> ![i](u)\n> \\^ cap\n"
+   }
+  },
+  {
+   "id": "CC-2985",
+   "importFormat": "djot",
+   "input": "> q\n^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "> q\n"
+   }
+  },
+  {
+   "id": "CC-2986",
+   "importFormat": "djot",
+   "input": "# h\n^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "= h\n"
+   }
+  },
+  {
+   "id": "CC-2987",
+   "importFormat": "djot",
+   "input": "| a |\n|---|\n^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "|= a |\n^ cap\n"
+   }
+  },
+  {
+   "id": "CC-2994",
+   "importFormat": "djot",
+   "input": "| a |\n|---|\n^ cap\n^\tmore\n",
+   "options": {},
+   "expected": {
+    "carve": "|= a |\n^ cap\n  ^\tmore\n"
+   }
+  },
+  {
+   "id": "CC-2995",
+   "importFormat": "djot",
+   "input": "| a |\n|---|\n^ cap\n\n^\tmore\n",
+   "options": {},
+   "expected": {
+    "carve": "|= a |\n^ more\n"
+   }
+  },
+  {
+   "id": "CC-2997",
+   "importFormat": "djot",
+   "input": "| a |\n{% x %}\n^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "| a |\n^ cap\n"
+   }
+  },
+  {
+   "id": "CC-2998",
+   "importFormat": "djot",
+   "input": "| a |\n{% x %}\n{% y %}\n^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "| a |\n^ cap\n"
+   }
+  },
+  {
+   "id": "CC-3001",
+   "importFormat": "djot",
+   "input": "^ cap\n%%% hi\nnext\n",
+   "options": {},
+   "expected": {
+    "carve": "\n"
+   }
+  },
+  {
+   "id": "CC-3002",
+   "importFormat": "djot",
+   "input": "| a |\n|---|\n%%%\nhidden\n%%%\n^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "|= a |\n\n\\%%%\nhidden\n\\%%%\n\\^ cap\n"
+   }
+  },
+  {
+   "id": "CC-3003",
+   "importFormat": "djot",
+   "input": "| a |\n|---|\n%%% hi\n^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "|= a |\n\n\\%%% hi\n\\^ cap\n"
+   }
+  },
+  {
+   "id": "CC-3004",
+   "importFormat": "djot",
+   "input": "word\n%%%\nhidden\n%%%\n^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "word\n\\%%%\nhidden\n\\%%%\n\\^ cap\n"
+   }
+  },
+  {
+   "id": "CC-3005",
+   "importFormat": "djot",
+   "input": "| a |\n|---|\n{% x %}\n^ cap\n  more\n",
+   "options": {},
+   "expected": {
+    "carve": "|= a |\n^ cap\n  more\n"
+   }
+  },
+  {
+   "id": "CC-3006",
+   "importFormat": "djot",
+   "input": "| a |\n|---|\n{% x %}\n\n^ cap\n  more\n",
+   "options": {},
+   "expected": {
+    "carve": "|= a |\n^ cap\n  more\n"
+   }
+  },
+  {
+   "id": "CC-3007",
+   "importFormat": "djot",
+   "input": "| a |\n|---|\n^ cap\n{% x %}  more\n",
+   "options": {},
+   "expected": {
+    "carve": "|= a |\n^ cap\n  {%%}  more\n"
+   }
+  },
+  {
+   "id": "CC-3008",
+   "importFormat": "djot",
+   "input": "| a |\n|---|\n^ cap\n  {% x %}  more\n",
+   "options": {},
+   "expected": {
+    "carve": "|= a |\n^ cap\n  {%%}  more\n"
+   }
+  },
+  {
+   "id": "CC-3009",
+   "importFormat": "djot",
+   "input": "| a |\n|---|\n^ cap\n| b |\n|---|\n",
+   "options": {},
+   "expected": {
+    "carve": "|= a |\n^ cap\n  \\| b |\n  \\|—|\n"
+   }
+  },
+  {
+   "id": "CC-3010",
+   "importFormat": "djot",
+   "input": "| a |\n|---|\n{% x %}\n^ cap\n| b |\n|---|\n",
+   "options": {},
+   "expected": {
+    "carve": "|= a |\n^ cap\n  \\| b |\n  \\|—|\n"
+   }
+  },
+  {
+   "id": "CC-3011",
+   "importFormat": "djot",
+   "input": "| a |\n|---|\n^ cap\n  | b |\n",
+   "options": {},
+   "expected": {
+    "carve": "|= a |\n^ cap\n  \\| b |\n"
+   }
   }
  ]
 }
