@@ -112981,6 +112981,124 @@
    ]
   },
   "from": []
+ },
+ {
+  "id": "CC-3024",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: `snippet-in-heading-id` reports, as a warning, a heading with no authored id whose text holds a snippet use, at the first such use, once per heading.",
+  "summary": "a heading with a snippet use and no authored id is reported at the use",
+  "kind": "lint",
+  "input": "{$v}: 2.4.0\n\n= Upgrade {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "snippet-in-heading-id",
+     "line": 3,
+     "column": 11,
+     "endLine": 3,
+     "endColumn": 19,
+     "channel": "lint"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3025",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: `snippet-in-heading-id` reports, as a warning, a heading with no authored id whose text holds a snippet use, at the first such use, once per heading.",
+  "summary": "near miss: an authored id above the heading is not reported",
+  "kind": "lint",
+  "input": "{$v}: 2.4.0\n\n{#upgrade}\n= Upgrade {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "snippet-in-heading-id"
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3026",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: `snippet-in-heading-id` reports, as a warning, a heading with no authored id whose text holds a snippet use, at the first such use, once per heading.",
+  "summary": "two uses in one heading, the first nested in strong, report once",
+  "kind": "lint",
+  "input": "{$v}: 2.4.0\n\n= A *{{ $v }}* and {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "snippet-in-heading-id",
+     "line": 3,
+     "column": 6,
+     "endLine": 3,
+     "endColumn": 14,
+     "channel": "lint"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3027",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: A use inside a node that gives the slug no text, such as an inline footnote or an index entry, does not count (C2-H-143).",
+  "summary": "near miss: a use inside an inline footnote of a heading",
+  "kind": "lint",
+  "input": "{$v}: 2.4.0\n\n= Upgrade^[from {{ $v }}]\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "snippet-in-heading-id"
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3028",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: With `headingIds` `off` the rule reports nothing.",
+  "summary": "near miss: headingIds off generates no id",
+  "kind": "lint",
+  "input": "{$v}: 2.4.0\n\n= Upgrade {{ $v }}\n",
+  "options": {
+   "headingIds": "off"
+  },
+  "expected": {
+   "notReported": [
+    "snippet-in-heading-id"
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3029",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: A use inside a node that gives the slug no text, such as an inline footnote or an index entry, does not count (C2-H-143).",
+  "summary": "near miss: a use inside an index entry of a heading",
+  "kind": "lint",
+  "input": "{$v}: 2.4.0\n\n= Upgrade :index[{{ $v }}]\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "snippet-in-heading-id"
+   ]
+  },
+  "from": []
  }
  ]
 }

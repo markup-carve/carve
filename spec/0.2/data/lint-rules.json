@@ -1899,6 +1899,22 @@
       "clauses": ["C2-N-093"]
     },
     {
+     "id": "snippet-in-heading-id",
+     "severity": "warning",
+     "channel": "lint",
+     "status": "new",
+     "default": "on",
+     "messages": [
+      "The id of this heading comes from text with the snippet \"$${name}\", so it changes when the snippet does. Put an id line such as {#my-id} above the heading."
+     ],
+     "message_origin": "design",
+     "reports": "a heading with no authored id whose slug takes text from a snippet use; once per heading, the range is its first such use (C2-N-097)",
+     "hand_written": "the finding depends on whether the heading has an authored id and on the uses nested in its inline content, which the line model does not hold",
+     "clauses": [
+      "C2-N-097"
+     ]
+    },
+    {
       "id": "snippet-node-budget",
       "severity": "warning",
       "channel": "render-loss",

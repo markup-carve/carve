@@ -1414,6 +1414,7 @@ Nine findings of the syntax chapters, one of the tree and writer chapters, three
 | `code-span-padding-kept` | warning, migration notice (C2-W-156) | a code, literal-text, math or raw inline span whose value differs from the 0.1 value: 0.1 removed one space from each end when both ends held one, and 0.2 removes only a space between a backtick and the run (C2-I-016, U-441) |
 | `reserved-syntax` | warning | a directive with a section and no path, `{{ #id }}`, inside a sentence or on its own line, which stays text (C2-N-089) |
 | `snippet-definition-id` | warning | a snippet definition line whose marker holds an id, which makes the line text (C2-B-236) |
+| `snippet-in-heading-id` | warning | a heading with no authored id whose text holds a snippet use (C2-N-097) |
 | `unused-snippet` | hint | a winning snippet definition that no use names (C2-N-096) |
 
 A glued attribute run is no finding: glued blocks merge (C2-B-093), `fmt` writes one block, and the tree is the same.
@@ -1500,7 +1501,7 @@ Each topic the rulings name, with the rule that reports it. No id is new here.
 | a list marker directly after term or description text | `list-marker-without-blank-line` |
 | a definition inside a container | `definition-in-container` |
 | `{{ #id }}`, reserved | `reserved-syntax` |
-| a snippet definition with an id, an unused snippet | `snippet-definition-id`, `unused-snippet` |
+| a snippet definition with an id, a heading id that changes with a snippet, an unused snippet | `snippet-definition-id`, `snippet-in-heading-id`, `unused-snippet` |
 | an attribute line after a paragraph line | `block-opener-without-blank-line` |
 | an unclosed fence, div or comment block | `unclosed-code-fence`, `unclosed-container-fence`, `unclosed-comment-fence` |
 | unclosed frontmatter | `unclosed-frontmatter` |

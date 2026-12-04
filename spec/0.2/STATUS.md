@@ -74,15 +74,15 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 |---|---|---|---|---|---|---|
 | `syntax-blocks.md` | C2-B | 218 | 617 | 78 | 8 | 297 |
 | `syntax-inline.md` | C2-I | 111 | 339 | 66 | 15 | 133 |
-| `ast.md` | C2-A | 204 | 580 | 68 | 3 | 0 |
+| `ast.md` | C2-A | 205 | 596 | 68 | 3 | 0 |
 | `html.md` | C2-H | 210 | 851 | 58 | 6 | 86 |
-| `writer.md` | C2-W | 151 | 738 | 69 | 6 | 47 |
+| `writer.md` | C2-W | 151 | 739 | 69 | 6 | 47 |
 | `source-layout.md` | C2-L | 54 | 144 | 7 | 0 | 0 |
-| `includes.md` | C2-N | 96 | 329 | 25 | 2 | 41 |
+| `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
 | `extensions.md` | C2-X | 82 | 314 | 22 | 0 | 0 |
 | `import-html.md` | C2-M | 103 | 392 | 27 | 1 | 69 |
-| `tooling.md` | C2-T | 53 | 184 | 10 | 0 | 0 |
-| **Total** | | **1,282** | **4,488** | **430** | **41** | **673** |
+| `tooling.md` | C2-T | 54 | 196 | 11 | 0 | 0 |
+| **Total** | | **1,285** | **4,521** | **431** | **41** | **673** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1044,3 +1044,9 @@ On HTML import, a `lang` whose value is no language tag is the ordinary key `lan
 `carve import` reports the loss of the document `lang` or `dir` and writes the source; the loss does not fail the file alone (C2-T-034). Clause cases CC-2954 to CC-2957, CC-2958 and CC-2959.
 
 - `carve-js`, `carve-php` and `carve-rs`: do not refuse a page for its document `lang` or `dir`.
+
+## Engine gaps from the heading snippet lint rule of 4 December (#7619)
+
+`snippet-in-heading-id` reports a heading whose generated id changes with a snippet (C2-N-097). Clause cases CC-3024 to CC-3029.
+
+- `carve-js` first, then `carve-php` and `carve-rs`: the rule and its catalog row.
