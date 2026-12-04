@@ -45,7 +45,7 @@ These are the standard extensions of the provisional catalog. "Claims" is the co
 | `carve.toc`, `carve.tocPlacement` | transforms | table of contents (section 8b) |
 | `carve.headingNumbers` | transform | section numbers and numbered cross-references (section 9) |
 | `carve.codeCallouts` | transform | callout marks in code (section 10) |
-| `carve.semanticSpan` | transform | `samp`, `var`, `cite`, `dfn` span keys (section 11) |
+| `carve.semanticSpan` | transform | `samp`, `var`, `cite`, `dfn`, `q` span keys (section 11) |
 | `carve.wiki` | inline `:wiki[...]` | site-internal page links (section 12) |
 | `carve.headingReference` | transform | a class on links a heading resolves (section 12) |
 | `carve.fencedRender.*` | fences `mermaid`, `d2`, `dot`, `graphviz`, `plantuml`, `puml`, `wavedrom`, `abc`, `chart`, `vega-lite` | client-rendered diagrams (section 14) |
@@ -1212,7 +1212,7 @@ The other targets (Markdown, plain text, ANSI) have no callout rendering and kee
 
 ## 11. SemanticSpan
 
-Core gives three span keys a meaning: `abbr`, `time` and `kbd`. `carve.semanticSpan` adds four more, `samp`, `var`, `cite` and `dfn`, each wrapping the span's content in the element of that name. A `dfn` value becomes the `title`.
+Core gives three span keys a meaning: `abbr`, `time` and `kbd`. `carve.semanticSpan` adds five more, `samp`, `var`, `cite`, `dfn` and `q`, each wrapping the span's content in the element of that name. A `dfn` value becomes the `title`. `[hello]{q}` writes `<q>hello</q>`. Beside `q`, a nonempty `cite` value becomes the quote's `cite` attribute; a bare or empty `cite` stays a `<cite>` element inside `<q>`. `cite` without `q` keeps its element meaning even with a value.
 
 ```crv
 [x]{samp} [y]{var} [Dune]{cite} [CSS]{dfn="Cascading Style Sheets"} [K]{kbd}
@@ -1224,7 +1224,7 @@ With `--extensions '["carve.semanticSpan"]'`:
 <p><samp>x</samp> <var>y</var> <cite>Dune</cite> <dfn title="Cascading Style Sheets">CSS</dfn> <kbd>K</kbd></p>
 ```
 
-Without the extension the four keys are ordinary attributes on a `<span>`:
+Without the extension the extension keys are ordinary attributes on a `<span>`:
 
 ```html
 <p><span samp="">x</span> <span var="">y</span> <span cite="">Dune</span> <span dfn="Cascading Style Sheets">CSS</span> <kbd>K</kbd></p>

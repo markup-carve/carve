@@ -523,10 +523,12 @@
       "name": "carve.semanticSpan",
       "version": "1",
       "transform": true,
+      "semanticKeys": ["samp", "var", "cite", "dfn", "q"],
       "props": {},
       "slots": {},
       "clauses": [
         "C2-X-066",
+        "C2-H-076",
         "C2-X-072"
       ],
       "slotOrder": []

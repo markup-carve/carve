@@ -838,7 +838,7 @@ Three things worth knowing:
 A name is reserved only where Carve has no other inline spelling for that element, and only where it belongs in the core: it carries data the author would otherwise lose (`abbr`, `time`), or it is common enough that needing an extension would make no sense (`kbd`).
 
 - `code` and `mark` need no name: `` `x` `` writes `<code>` and `{=x=}` writes `<mark>`.
-- `samp`, `var`, `cite` and `dfn` belong to the [semantic span extension](./extensions.md), with the same spelling and rules, off until a host enables it. Until then they stay ordinary attributes.
+- `samp`, `var`, `cite`, `dfn` and `q` belong to the [semantic span extension](./extensions.md), with the same spelling and rules, off until a host enables it. Until then they stay ordinary attributes. Beside `q`, a valued `cite` supplies the HTML quote's source attribute.
 - An abbreviation definition (`*[HTML]: HyperText Markup Language`) also writes `<abbr>`, through a different mechanism: it expands every occurrence in the document, while `[HTML]{abbr="…"}` marks one occurrence with its own title, and can mark a term no definition declares.
 
 The `:name[content]` form is generic inline extension syntax. Without an extension that claims the name, `:kbd[Tab]` renders as `<span class="ext-kbd">Tab</span>`; write `[Tab]{kbd}` instead.
