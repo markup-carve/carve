@@ -84,6 +84,7 @@ Carve 0.2 replaces 0.1 as the current language. The specification is written fre
 
 - `carve fmt` output, including where escapes go, can differ between engines and may change in any 0.2.x release; pin the exact version where CI runs `carve fmt --check` (#6579).
 - A task item without text gets an unnamed checkbox (#6928).
+- HTML import of deeply nested lists takes superlinear time before the depth limit refuses them (markup-carve/carve#7563).
 
 ## [0.1.14] - 2026-11-12
 
