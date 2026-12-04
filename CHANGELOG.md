@@ -42,11 +42,11 @@ Carve 0.2 replaces 0.1 as the current language. The specification is written fre
 
 - Import and rendering limits bound deeply nested inline content and line-block work (#7449).
 - HTML line-block import keeps authored line feeds, hard breaks, spaces, and accurate loss ranges (#7387, #7410, #7419, #7430, #7434, #7450, #7452, #7489).
-- GFM and Markdown import cases pin references, footnotes, task boxes, escaped titles, and list or table boundaries (#7421, #7432, #7455, #7456, #7467, #7481, #7485, #7490, #7500, #7504, #7505, #7511, #7514, #7532, #7536, #7537, #7540, #7543, #7553, #7559, #7560, #7565, #7574, #7575, #7594, #7597).
+- GFM, Markdown, and related import cases pin references, footnotes, task boxes, escaped titles, and list or table boundaries (#7421, #7432, #7455, #7456, #7467, #7481, #7485, #7490, #7500, #7504, #7505, #7511, #7514, #7532, #7536, #7537, #7540, #7543, #7553, #7559, #7560, #7565, #7574, #7575, #7594, #7597).
 - Djot import cases pin attributes, references, headings, lists, and div labels (#7401, #7403, #7427, #7437, #7482, #7497, #7526, #7552, #7567, #7580, #7588, #7595).
 - HTML import cases pin images, captions, references, attributes, and document language handling (#7391, #7447, #7518, #7525, #7529, #7530, #7538, #7555, #7586, #7593).
 - Extensions keep their claims, captions, titles, references, and document scope (#7393, #7406, #7557, #7564, #7568, #7585, #7591).
-- The writer keeps literal content and escapes in captions, cells, references, and definition labels (#7400, #7417, #7451, #7462, #7480, #7499, #7501, #7512, #7520, #7531).
+- The writer and upgrade guidance keep literal content and escapes in captions, cells, references, and definition labels (#7400, #7417, #7451, #7462, #7480, #7499, #7501, #7512, #7520, #7531).
 - Conformance cases and clauses clarify source positions, lint options, and remaining block or inline boundaries (#7407, #7413, #7415, #7428, #7457, #7487, #7498, #7551, #7569, #7578).
 
 ### Improvements
