@@ -6,6 +6,7 @@ const table = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/writer-es
 const predicate = (kind, row) => table.opener_kinds.find(entry => entry.name === kind)?.predicates.find(entry => entry.parser_row === row)
 
 test('C2-W-090 places glued-sigil escapes at the bracket or backtick', () => {
+  assert.deepEqual([predicate('bracket_opener', 'image').opener, predicate('bracket_opener', 'image').escape_target, predicate('bracket_opener', 'image').escape_offset], ['![', '[', 1])
   assert.deepEqual([predicate('bracket_opener', 'inline_footnote').escape_target, predicate('bracket_opener', 'inline_footnote').escape_offset], ['[', 1])
   assert.deepEqual([predicate('inline_atom_prefix', 'math_inline').escape_target, predicate('inline_atom_prefix', 'math_inline').escape_offset], ['`', 1])
   assert.deepEqual([predicate('inline_atom_prefix', 'math_display').escape_target, predicate('inline_atom_prefix', 'math_display').escape_offset], ['`', 2])

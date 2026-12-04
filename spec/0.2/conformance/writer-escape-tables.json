@@ -717,11 +717,11 @@
         },
         {
           "parser_row": "image",
-          "opener": "[",
+          "opener": "![",
           "prefix": "!",
           "value": "[",
           "escape_target": "[",
-          "escape_offset": 0
+          "escape_offset": 1
         },
         {
           "parser_row": "inline_footnote",

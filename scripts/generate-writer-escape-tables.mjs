@@ -32,7 +32,8 @@ const kinds = catalog.opener_kinds.map(row => {
         ?? entry.sigil ?? entry.char ?? entry.first ?? entry.source
         ?? (object === 'hyphen_run' ? source.dashes?.[0]?.source?.[0]?.repeat(value) : undefined)
       if (baseOpener === undefined) throw new Error(`${row.name}: parser opener is missing`)
-      const parserOpener = row.unit === 'following_backtick' ? `${baseOpener}\`` : baseOpener
+      const parserOpener = row.unit === 'following_backtick' ? `${baseOpener}\``
+        : field === 'opener' && entry.prefix ? `${entry.prefix}${baseOpener}` : baseOpener
       const openers = field === 'first' && Array.isArray(value) ? value
         : field === 'marks' && Array.isArray(value) ? value.map(mark => `${parserOpener}${mark}`)
           : [parserOpener]
