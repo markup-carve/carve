@@ -7,7 +7,7 @@ description: Retired readings and compatibility evidence kept outside the curren
 
 ## Carve 0.2 freeze candidate
 
-Carve 0.2 is a new specification, developed on `main`. Its status page records the freeze candidates and their content commits, and identifies freeze candidate 18; a candidate is not a release. The ten documents, introduced on the [specification map](./grammar#the-ten-documents), replace the 0.1 `CARVE-P` clause namespace with distinct identifiers:
+Carve 0.2 is a new specification, developed on `main`. Its status page records the freeze candidates and their content commits. Carve 0.2.0 was released after that candidate history. The ten documents, introduced on the [specification map](./grammar#the-ten-documents), replace the 0.1 `CARVE-P` clause namespace with distinct identifiers:
 
 | Document | Clause prefix | Subject |
 |---|---|---|
