@@ -1655,6 +1655,60 @@
    "expected": {
     "carve": ":::: outer\n{#i .foo .bar key=v}\n::: sidebar\nx\n:::\n::::\n"
    }
+  },
+  {
+   "id": "import-gfm-escaped-title-link-rs5387",
+   "importFormat": "gfm",
+   "input": "[t](/u \"C:\\dir\\\")\n",
+   "options": {},
+   "expected": {
+    "carve": "\\[t](/u \\\"C:\\dir\\\")\n"
+   }
+  },
+  {
+   "id": "import-gfm-escaped-title-definition-rs5387",
+   "importFormat": "gfm",
+   "input": "[t]: /u \"C:\\dir\\\"\n\n[t]\n",
+   "options": {},
+   "expected": {
+    "carve": "\\[t]: /u \\\"C:\\dir\\\"\n\n[t]\n"
+   }
+  },
+  {
+   "id": "import-gfm-escaped-title-valid-rs5387",
+   "importFormat": "gfm",
+   "input": "[t](/u \"C:\\dir\\\" tail\")\n",
+   "options": {},
+   "expected": {
+    "carve": "[t](/u \"C:\\dir\\\" tail\")\n"
+   }
+  },
+  {
+   "id": "import-gfm-escaped-title-balanced-destination-rs5387",
+   "importFormat": "gfm",
+   "input": "[t](/u(a) \"x\\\")\n",
+   "options": {},
+   "expected": {
+    "carve": "\\[t](/u(a) \\\"x\\\")\n"
+   }
+  },
+  {
+   "id": "import-gfm-escaped-title-next-line-rs5387",
+   "importFormat": "gfm",
+   "input": "[a]: /u\n\"x\\\"\n\n[a]\n",
+   "options": {},
+   "expected": {
+    "carve": "\\\"x\\\"\n\n[a]\n\n[a]: /u\n"
+   }
+  },
+  {
+   "id": "import-gfm-escaped-title-trailing-space-rs5387",
+   "importFormat": "gfm",
+   "input": "[a]: /u  \n\"x\\\"\n\n[a]\n",
+   "options": {},
+   "expected": {
+    "carve": "\\\"x\\\"\n\n[a]\n\n[a]: /u\n"
+   }
   }
  ]
 }
