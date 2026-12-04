@@ -112689,19 +112689,7 @@
      "children": [
       {
        "type": "text",
-       "value": "A ",
-       "origin": {
-        "kind": "snippet",
-        "name": "outer",
-        "use": {
-         "startLine": 4,
-         "endLine": 4,
-         "startColumn": 1,
-         "endColumn": 13,
-         "startOffset": 38,
-         "endOffset": 50
-        }
-       }
+       "value": "A "
       },
       {
        "type": "text",
