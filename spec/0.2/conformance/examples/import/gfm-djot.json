@@ -905,6 +905,32 @@
    }
   },
   {
+   "id": "import-djot-note-below-empty-heading-js6201",
+   "importFormat": "djot",
+   "input": "b[^q]\n\n[^q]: two\n\n# \n\na[^1]\n\np\n\n[^1]: one\n",
+   "options": {},
+   "expected": {
+    "carve": "b[^q]\n\n[^q]: two\n\na[^1]\n\np\n\n[^1]: one\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable"
+     }
+    ],
+    "diagnosticsComplete": true
+   }
+  },
+  {
+   "id": "import-djot-note-below-empty-link-js6201",
+   "importFormat": "djot",
+   "input": "b[^q]\n\n[^q]: two\n\n[](u)\n\na[^1]\n\np\n\n[^1]: one\n\nlast\n",
+   "options": {},
+   "expected": {
+    "carve": "b[^q]\n\n[^q]: two\n\n[](u)\n\na[^1]\n\np\n\n[^1]: one\n\nlast\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "import-djot-nested-braced-php6489",
    "importFormat": "djot",
    "input": "{*a {*b*} c*}\n\n{_a {_b_} c_}\n",

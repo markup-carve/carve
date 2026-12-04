@@ -55,10 +55,10 @@ fn options(v: &Value, files: Option<&Value>) -> carve::Options {
     if let Some(n) = v["maxLosses"].as_u64() { o.max_losses = n as usize; }
     if let Some(n) = v["headingShift"].as_u64() { o.heading_shift = n as u8; }
     if let Some(social) = v["social"].as_object() {
-        o.social = Some(carve::options::Social {
-            mention_url: social.get("mentionUrl").and_then(Value::as_str).map(str::to_owned),
-            tag_url: social.get("tagUrl").and_then(Value::as_str).map(str::to_owned),
-        });
+        let mut urls = carve::options::Social::default();
+        urls.mention_url = social.get("mentionUrl").and_then(Value::as_str).map(str::to_owned);
+        urls.tag_url = social.get("tagUrl").and_then(Value::as_str).map(str::to_owned);
+        o.social = Some(urls);
     }
     if let Some(allow) = v["urlPolicy"]["allow"].as_array() {
         o.url_policy = carve::options::UrlPolicy::Allow(allow.iter().filter_map(Value::as_str).map(str::to_owned).collect());
@@ -435,9 +435,9 @@ fn run(c: &Value) -> Value {
         "tree" | "refused-tree" | "supplied-tree" => {
             // The public decoder lifts envelope declarations onto the root (C2-A-013).
             let source = c["json"].as_str().map(str::to_owned).unwrap_or_else(|| c["tree"].to_string());
-            let read = carve::api::decode_tree_with(&source, carve::api::TreeReadOptions {
-                annotations: c.get("annotations"),
-            });
+            let mut options = carve::api::TreeReadOptions::default();
+            options.annotations = c.get("annotations");
+            let read = carve::api::decode_tree_with(&source, options);
             match read {
                 Ok(tree) => match decode(&carve::api::encode_tree(&tree)) {
                     Ok(tree) => json!({"accepted":true,"tree":tree}),
