@@ -83,9 +83,6 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: engines/carve-js/package-lock.json
-      - name: Build JavaScript 0.2 engine and upgrade tool
-        working-directory: engines/carve-js
-        run: npm ci && npm run build
       - name: Install PHP 0.2 engine
         run: scripts/install-carve-php.sh engines/carve-php
       - uses: actions/cache@v6
@@ -93,10 +90,23 @@ jobs:
           path: ${{ github.workspace }}/.cargo-next2-target
           key: carve-next2-readiness-${{ runner.os }}-${{ hashFiles('scripts/next2-readiness-rs/Cargo.lock', 'scripts/next2-readiness-rs/src/main.rs', 'engines/carve-rs/Cargo.toml', 'engines/carve-rs/Cargo.lock', 'engines/carve-rs/build.rs', 'engines/carve-rs/src/**', 'engines/carve-rs/spec-data/**') }}
           restore-keys: carve-next2-readiness-${{ runner.os }}-
-      - name: Build Rust 0.2 engine and batch adapter
+      - name: Build JavaScript and Rust 0.2 engines
         run: |
-          cargo build --manifest-path engines/carve-rs/Cargo.toml --bin carve
-          cargo build --manifest-path scripts/next2-readiness-rs/Cargo.toml
+          (cd engines/carve-js && npm ci && npm run build) > "$RUNNER_TEMP/carve-js-build.log" 2>&1 &
+          js_pid=$!
+          (cargo build --manifest-path engines/carve-rs/Cargo.toml --bin carve &&
+            cargo build --manifest-path scripts/next2-readiness-rs/Cargo.toml) > "$RUNNER_TEMP/carve-rs-build.log" 2>&1 &
+          rs_pid=$!
+          js_status=0
+          rs_status=0
+          wait "$js_pid" || js_status=$?
+          wait "$rs_pid" || rs_status=$?
+          cat "$RUNNER_TEMP/carve-js-build.log"
+          cat "$RUNNER_TEMP/carve-rs-build.log"
+          if test "$js_status" -ne 0 || test "$rs_status" -ne 0; then
+            echo "Engine build failed: JavaScript=$js_status Rust=$rs_status" >&2
+            exit 1
+          fi
       - name: Baseline classifier tests
         run: node --test tests/next2-readiness-classify.test.mjs tests/next2-readiness-extensions.test.mjs
       # The tests that need carve-js skip in the plain test job.
