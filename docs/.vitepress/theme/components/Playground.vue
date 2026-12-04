@@ -613,9 +613,18 @@ const OUTPUT_FILES: Record<Output, { name: string; type: string }> = {
 }
 const copied = ref<'source' | 'output' | null>(null)
 let copiedTimer: ReturnType<typeof setTimeout> | undefined
-// An export tab reads the tools entry, which may still be loading.
-// Null when the tab changed while the entry loaded, so a file never gets another tab's content.
+// Wait for whichever lazy engine owns the output. A status message is not a document.
+// Null when the tab or engine changed while loading, so a file gets the requested output.
 async function settledOutput(tab: Output): Promise<string | null> {
+  if (engine.value === 'rust' && (tab === 'html' || tab === 'fmt')) {
+    if (!wasmReady.value && !wasmError.value) {
+      await ensureWasm()
+      await nextTick()
+    }
+    if (engine.value !== 'rust') return null
+    if (tab === 'html' && rendered.value.ms === null) return null
+    if (tab === 'fmt' && formatResult.value.error) return null
+  }
   if (exportTargets.includes(tab as ExportTarget)) {
     await loadTools()
     await nextTick()

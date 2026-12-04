@@ -30,6 +30,9 @@ const scopedCarveStyling = {
   ...carveStyling,
   preprocess(code: string, options: { lang?: string }) {
     if (['carve', 'crv'].includes(options.lang?.toLowerCase() ?? '')) {
+      // Scope and color tokenization must finish together. A timed-out scope
+      // pass leaves Shiki with fewer tokens than its color pass and crashes.
+      (options as { tokenizeTimeLimit?: number }).tokenizeTimeLimit = 0
       return carveStyling.preprocess?.(code, options)
     }
   },
