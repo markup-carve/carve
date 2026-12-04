@@ -28,8 +28,8 @@
   },
   "allowed": {
     "js": 215,
-    "php": 240,
-    "rs": 380
+    "php": 236,
+    "rs": 384
   },
   "sample": 2000,
   "accepted": [
@@ -60,6 +60,10 @@
     {
       "ticket": "carve-js#6206",
       "cases": 100
+    },
+    {
+      "ticket": "carve-js#6206",
+      "cases": 4
     }
   ],
   "added": [
