@@ -7,9 +7,14 @@ const predicate = (kind, row) => table.opener_kinds.find(entry => entry.name ===
 
 test('C2-W-090 places glued-sigil escapes at the bracket or backtick', () => {
   assert.deepEqual([predicate('bracket_opener', 'image').opener, predicate('bracket_opener', 'image').escape_target, predicate('bracket_opener', 'image').escape_offset], ['![', '[', 1])
+  assert.deepEqual(predicate('bracket_opener', 'image').when_glued_target_is_tree_node, { escape_target: '!', escape_offset: 0 })
   assert.deepEqual([predicate('bracket_opener', 'inline_footnote').escape_target, predicate('bracket_opener', 'inline_footnote').escape_offset], ['[', 1])
+  assert.deepEqual(predicate('bracket_opener', 'inline_footnote').when_glued_target_is_tree_node, { escape_target: '^', escape_offset: 0 })
   assert.deepEqual([predicate('inline_atom_prefix', 'math_inline').escape_target, predicate('inline_atom_prefix', 'math_inline').escape_offset], ['`', 1])
+  assert.deepEqual(predicate('inline_atom_prefix', 'math_inline').when_glued_target_is_tree_node, { escape_target: '$', escape_offset: 0 })
   assert.deepEqual([predicate('inline_atom_prefix', 'math_display').escape_target, predicate('inline_atom_prefix', 'math_display').escape_offset], ['`', 2])
+  assert.deepEqual(predicate('inline_atom_prefix', 'math_display').when_glued_target_is_tree_node, { escape_target: '$', escape_offset: 0 })
+  assert.deepEqual(predicate('inline_atom_prefix', 'literal_text_span').when_glued_target_is_tree_node, { escape_target: '!', escape_offset: 0 })
   assert.equal(predicate('inline_atom_prefix', 'math_inline').opener, '$`')
 })
 

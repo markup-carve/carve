@@ -41,7 +41,9 @@ const kinds = catalog.opener_kinds.map(row => {
         const placement = escapePlacement(row.unit, opener, value)
         if (placement.escape_offset < 0 || placement.escape_offset >= opener.length) throw new Error(`${row.name}: escape target is missing from ${opener}`)
         const predicateValue = field === 'first' ? opener : field === 'marks' ? opener.slice(parserOpener.length) : value
-        return { parser_row: entry.name ?? entry.kind ?? object, opener, ...(entry.prefix ? { prefix: entry.prefix } : {}), value: predicateValue, ...placement }
+        const treeNodeEscape = (row.unit === 'opening_bracket' || row.unit === 'following_backtick') && placement.escape_offset > 0
+          ? { when_glued_target_is_tree_node: { escape_target: opener[0], escape_offset: 0 } } : {}
+        return { parser_row: entry.name ?? entry.kind ?? object, opener, ...(entry.prefix ? { prefix: entry.prefix } : {}), value: predicateValue, ...placement, ...treeNodeEscape }
       })
     })
   if (!predicates.length) throw new Error(`${row.name}: no parser predicates`)

@@ -721,14 +721,22 @@
           "prefix": "!",
           "value": "[",
           "escape_target": "[",
-          "escape_offset": 1
+          "escape_offset": 1,
+          "when_glued_target_is_tree_node": {
+            "escape_target": "!",
+            "escape_offset": 0
+          }
         },
         {
           "parser_row": "inline_footnote",
           "opener": "^[",
           "value": "^[",
           "escape_target": "[",
-          "escape_offset": 1
+          "escape_offset": 1,
+          "when_glued_target_is_tree_node": {
+            "escape_target": "^",
+            "escape_offset": 0
+          }
         },
         {
           "parser_row": "inline_link",
@@ -800,7 +808,11 @@
           "prefix": "!",
           "value": "!",
           "escape_target": "`",
-          "escape_offset": 1
+          "escape_offset": 1,
+          "when_glued_target_is_tree_node": {
+            "escape_target": "!",
+            "escape_offset": 0
+          }
         },
         {
           "parser_row": "math_display",
@@ -808,7 +820,11 @@
           "prefix": "$$",
           "value": "$$",
           "escape_target": "`",
-          "escape_offset": 2
+          "escape_offset": 2,
+          "when_glued_target_is_tree_node": {
+            "escape_target": "$",
+            "escape_offset": 0
+          }
         },
         {
           "parser_row": "math_inline",
@@ -816,7 +832,11 @@
           "prefix": "$",
           "value": "$",
           "escape_target": "`",
-          "escape_offset": 1
+          "escape_offset": 1,
+          "when_glued_target_is_tree_node": {
+            "escape_target": "$",
+            "escape_offset": 0
+          }
         }
       ],
       "clauses": [
