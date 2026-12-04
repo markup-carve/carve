@@ -113052,7 +113052,7 @@
   "clauses": [
    "C2-N-097"
   ],
-  "why": "C2-N-097: A use inside an inline footnote of the heading does not count, since its text is not in the slug.",
+  "why": "C2-N-097: A use inside a node that gives the slug no text, such as an inline footnote or an index entry, does not count (C2-H-143).",
   "summary": "near miss: a use inside an inline footnote of a heading",
   "kind": "lint",
   "input": "{$v}: 2.4.0\n\n= Upgrade^[from {{ $v }}]\n",
@@ -113076,6 +113076,23 @@
   "options": {
    "headingIds": "off"
   },
+  "expected": {
+   "notReported": [
+    "snippet-in-heading-id"
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3029",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: A use inside a node that gives the slug no text, such as an inline footnote or an index entry, does not count (C2-H-143).",
+  "summary": "near miss: a use inside an index entry of a heading",
+  "kind": "lint",
+  "input": "{$v}: 2.4.0\n\n= Upgrade :index[{{ $v }}]\n",
+  "options": {},
   "expected": {
    "notReported": [
     "snippet-in-heading-id"

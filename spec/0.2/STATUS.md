@@ -1047,6 +1047,6 @@ On HTML import, a `lang` whose value is no language tag is the ordinary key `lan
 
 ## Engine gaps from the heading snippet lint rule of 4 December (#7619)
 
-`snippet-in-heading-id` reports a heading whose generated id changes with a snippet (C2-N-097). Clause cases CC-3024 to CC-3028.
+`snippet-in-heading-id` reports a heading whose generated id changes with a snippet (C2-N-097). Clause cases CC-3024 to CC-3029.
 
 - `carve-js` first, then `carve-php` and `carve-rs`: the rule and its catalog row.
