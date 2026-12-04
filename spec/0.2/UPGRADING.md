@@ -1171,7 +1171,7 @@ The table audits the remaining 0.1 function exports. Many moved to `@markup-carv
 | `applyMigrationFixes` | `fix(source, { rules })` with the `djot-` rules turned on (C2-T-049); `fixEdits` returns the edits of one finding. The fixable `djot-` rules are `djot-emphasis-underscore`, `djot-intraword-underscore`, `djot-subscript-tilde`, `djot-superscript-caret` and `djot-plus-bullet`. |
 | `applyReversibleAstPatch` | Removed: "There is no reversible patch and no three-way merge" (C2-T-044). Keep the old tree to undo a change; `diffTree` and `applyPatch` give a JSON Patch (C2-T-043). |
 | `autolink` | The `autolink()` navigation extension in `@markup-carve/carve/extensions`. Links bare URLs and email addresses; `allowedSchemes` defaults to `https`, `http`, and `mailto`. |
-| `buildMarker` | No 0.2 counterpart; whether the 0.1 stamp returns is open in markup-carve/carve#6263. A 0.1 stamp stays a comment. The frontmatter key `carve` declares the version, which the lint rule `carve-version-unsupported` checks. |
+| `buildMarker` | No 0.2 counterpart. A 0.1 stamp stays a comment. The frontmatter key `carve` declares the version, which the lint rule `carve-version-unsupported` checks. |
 | `canonicalType` | Part of the 0.1 profile object API, which the `profile` string replaces (row `Profile` above). 0.2 has no aliased node types; `NODE_TYPES` lists the vocabulary. No replacement needed. |
 | `carveToAnsiWithReport` | `toAnsi` of `@markup-carve/carve/export` on the tree of `parse(source)`. It returns `output` and `diagnostics`; `strictLosses` throws `CarveExportError` instead (C2-T-003). |
 | `carveToMarkdownWithReport` | `toMarkdown` of `@markup-carve/carve/export` on the tree of `parse(source)`. It returns `output` and `diagnostics`; `strictLosses` throws `CarveExportError` instead (C2-T-003). |
@@ -1181,7 +1181,7 @@ The table audits the remaining 0.1 function exports. Many moved to `@markup-carv
 | `codeCallouts` | The `codeCallouts` factory in `@markup-carve/carve/extensions`. |
 | `codeGroup` | The `codeGroup` factory in `@markup-carve/carve/extensions`. |
 | `colorSwatch` | The `colorSwatch` factory in `@markup-carve/carve/extensions`. |
-| `compareSpecVersions` | No 0.2 counterpart; whether the 0.1 stamp returns is open in markup-carve/carve#6263. A 0.1 stamp stays a comment. The frontmatter key `carve` declares the version, which the lint rule `carve-version-unsupported` checks. |
+| `compareSpecVersions` | No 0.2 counterpart. A 0.1 stamp stays a comment. The frontmatter key `carve` declares the version, which the lint rule `carve-version-unsupported` checks. |
 | `createReversibleAstPatch` | Removed: "There is no reversible patch and no three-way merge" (C2-T-044). Keep the old tree to undo a change; `diffTree` and `applyPatch` give a JSON Patch (C2-T-043). |
 | `d2` | The `d2` fenced-render preset in `@markup-carve/carve/extensions`. |
 | `decisionTraceJsonLines` | No 0.2 counterpart and no `trace` command; the portable trace was dropped (markup-carve/carve#6264). |

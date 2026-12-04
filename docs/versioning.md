@@ -59,6 +59,8 @@ Text.
 
 The key is optional, and frontmatter renders nothing. Only the line-1 block counts; a later metadata block cannot set or override the version.
 
+Declare the version in files that outlive the tool that wrote them: stored content, published documentation, files other people will edit. A later reader or tool can then tell which rules the author used. Short-lived text such as comments and chat messages does not need it.
+
 `carve lint` reads the key and reports `carve-version-unsupported` when the document targets a version the engine does not implement, or a value it does not recognize. Without that warning the failure would be silent: constructs the author relied on parse as something else and nothing says so.
 
 ::: compare
@@ -88,7 +90,9 @@ Neither is a version-string replacement. Review every report entry and the rende
 
 ### The 0.1 provenance stamp
 
-In 0.1, `carve fmt --stamp` wrote a trailing comment such as `%% carve-version: 0.1; generated-by: carve-js 0.1.0`, and `--stamp-info`, `--stamp-check` and the `readStamp` / `needsReview` calls read it back. 0.2 has no counterpart. An existing stamp is now an ordinary comment that renders nothing. Use the frontmatter key above to declare a version, `carve-version-unsupported` to check it, and `carve upgrade --check` to find 0.1 documents that still need work.
+In 0.1, `carve fmt --stamp` wrote a trailing comment such as `%% carve-version: 0.1; generated-by: carve-js 0.1.0`, and `--stamp-info`, `--stamp-check` and the `readStamp` / `needsReview` calls read it back. 0.2 has no counterpart, because the stamp only recorded which Carve version a file was written for, and the frontmatter key above does that in a place authors can see and edit. An existing stamp is now an ordinary comment that renders nothing. Use the frontmatter key above to declare a version, `carve-version-unsupported` to check it, and `carve upgrade --check` to find 0.1 documents that still need work.
+
+One part has no replacement: `--stamp-check` failed CI for a file with an older stamp or none. `carve upgrade --check` is for 0.1 files only, so do not run it over 0.2 documents.
 
 The 0.1 section "Behavior changes inside 0.1.x" described output changes between 0.1 patch releases. That history belongs to the 0.1 line and is in `CHANGELOG-0.1.md` and the 0.1 changelog entries; the per-implementation stamp table went with the stamp.
 
