@@ -175,6 +175,7 @@ The nodes of a copy carry no positions and no ids. A document transform sees the
 | `snippet-definition-id` | warning | the marker holds an id, so the line is text |
 | `duplicate-snippet` | warning | a second definition for a name |
 | `definition-in-container` | warning | a definition line inside a list, quote or div, which stays text |
+| `snippet-in-heading-id` | warning | a heading with no id line uses a snippet, so its generated id changes with the value |
 | `unused-snippet` | hint | a winning definition that no use names |
 | `reserved-syntax` | warning | <code v-pre>{{ #id }}</code>, with `#` in place of `$`, which is reserved and renders as text |
 
