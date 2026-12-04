@@ -12,9 +12,9 @@
   },
   "maxInputBytes": 32768,
   "candidates": 147882,
-  "cases": 151365,
+  "cases": 151367,
   "surfaces": {
-    "import": 33059,
+    "import": 33061,
     "export-ansi": 29565,
     "export-markdown": 29558,
     "export-plain": 29565,
