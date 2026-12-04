@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-04T00:02:21.690Z",
+  "generatedAt": "2026-12-04T00:39:55.123Z",
   "engineHeads": {
-    "carve-js": "754cd7ec9fbb1e08baf2e2fde63207ac9eb8f1d3",
+    "carve-js": "7353729e6cc113b650e0eca62ae3c0d778a8e5bb",
     "carve-php": "43bd5e8e67d8235785187647b473ce57d452ac11",
     "carve-rs": "70274033307a9f483323a7cdc68d3c13e4993113"
   },
@@ -24,10 +24,10 @@
   "engines": {
     "carve-js": {
       "render": {
-        "pass": 858,
+        "pass": 864,
         "fail": 0,
         "unsupported": 0,
-        "total": 858,
+        "total": 864,
         "rate": 100
       },
       "import": {
@@ -45,10 +45,10 @@
         "rate": 100
       },
       "format": {
-        "pass": 192,
+        "pass": 193,
         "fail": 0,
         "unsupported": 0,
-        "total": 192,
+        "total": 193,
         "rate": 100
       },
       "write": {
@@ -118,10 +118,10 @@
     "carve-php": {
       "render": {
         "pass": 858,
-        "fail": 0,
+        "fail": 6,
         "unsupported": 0,
-        "total": 858,
-        "rate": 100
+        "total": 864,
+        "rate": 99.31
       },
       "import": {
         "pass": 370,
@@ -139,10 +139,10 @@
       },
       "format": {
         "pass": 192,
-        "fail": 0,
+        "fail": 1,
         "unsupported": 0,
-        "total": 192,
-        "rate": 100
+        "total": 193,
+        "rate": 99.48
       },
       "write": {
         "pass": 139,
@@ -205,10 +205,10 @@
     "carve-rs": {
       "render": {
         "pass": 858,
-        "fail": 0,
+        "fail": 6,
         "unsupported": 0,
-        "total": 858,
-        "rate": 100
+        "total": 864,
+        "rate": 99.31
       },
       "import": {
         "pass": 370,
@@ -226,10 +226,10 @@
       },
       "format": {
         "pass": 188,
-        "fail": 4,
+        "fail": 5,
         "unsupported": 0,
-        "total": 192,
-        "rate": 97.92
+        "total": 193,
+        "rate": 97.41
       },
       "write": {
         "pass": 139,
