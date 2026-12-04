@@ -11,22 +11,18 @@ To refresh from a carve-wasm checkout at `../carve-wasm`, run:
 npm run sync-carve-wasm
 ```
 
-The build uses `--no-default-features --features other-renderers` and exports
+The sync script runs the source repository's `npm run build` and copies its
+full web entry and shared WASM payload. The root entry forwards to the web
+entry so existing Playground imports stay stable. The Playground calls
 `toHtmlWithOptions` for the preview and `format` for Format.
-The AST JSON, import, lint, report and patch surfaces are omitted.
 
 ## Provenance
 
-This copy was built from carve-wasm `release/0.2.0` at
-`b7680f40cb05f82ab5e084db85b68ecb68a08a69`, with a local API
-compatibility patch and a fix to the slim profile's `other-renderers` feature
-gate. The `v0.2.0` release is still a draft. Replace this bundle with one built
-from the published tag before the Playground PR is merged.
-
-The source checkout pins carve-rs `9c94a72608331979cb4ffff1c620d5b1db95ab08`.
-The 10,927,372-byte `carve_wasm_bg.wasm` is 3,648,368 bytes with gzip (3.48 MiB).
-The branch build's `version()` stamp says `0.2 development`; check the tag
-build's stamp when replacing this copy.
+This copy was built from the published carve-wasm `v0.2.0` tag at
+`fda277b72094be933e41f19761cca63dff1698d8`, with no local source patches.
+The source checkout pins the published `carve-lang` 0.2.0 crate. The
+11,848,832-byte `carve_wasm_bg.wasm` is 3,925,215 bytes with gzip (3.74 MiB).
+The released binding's `version()` API still returns `0.2 development`.
 
 The sync script remaps source paths in panic locations, so the binary contains
 synthetic `/cargo` and `/carve-wasm` paths instead of local build paths.
