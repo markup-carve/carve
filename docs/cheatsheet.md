@@ -548,7 +548,7 @@ CSS is expanded wherever it appears.
 
 - An attribute line attaches to the next block when no blank line separates them. Inline, `{...}` glued to a span, link, image or code span attributes that element.
 - `{:fr}` is short for `lang="fr"`, on a span or on the attribute line of a block, and `{:}` marks an unknown language.
-- `kbd`, `abbr` and `time` are the core semantic span keys. `samp`, `var`, `cite` and `dfn` need the semantic span extension ✦.
+- `kbd`, `abbr` and `time` are the core semantic span keys. `samp`, `var`, `cite`, `dfn` and `q` need the semantic span extension ✦. `[hello]{q cite="https://example.org/a"}` writes a sourced HTML quote when it is enabled.
 - `*[CSS]: ...` defines an abbreviation for the whole document.
 
 Frontmatter is a `---` block on line 1. Its content is kept raw and renders nothing:

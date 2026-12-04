@@ -39,7 +39,7 @@ The JavaScript reference engine ships the standard extensions in `@markup-carve/
 | Wiki links | `:wiki[Page]`, `:wiki[Page\|Text]` | `carve.wiki` | `wikilinks()` | `Page\|Text` as plain text |
 | Citations | `:cite[key]`, `::: references` | `carve.cite` | `citations()` | The key as text, the entries as a description list |
 | Color swatches | `:color[value]` | `carve.colorSwatch` | `colorSwatch()` | The value as text (a hex value reads as a `#tag`) |
-| Semantic spans | `[text]{samp}`, `{var}`, `{cite}`, `{dfn}` | `carve.semanticSpan` | `semanticSpan()` | A span with the attribute |
+| Semantic spans | `[text]{samp}`, `{var}`, `{cite}`, `{dfn}`, `{q}` | `carve.semanticSpan` | `semanticSpan()` | A span with the attribute |
 | Code callouts | `<n>` at line ends, `<n> text` below | `carve.codeCallouts` | `codeCallouts()` | The marks stay in the code and text |
 | Glossary | `:term[word]`, `::: glossary` | `carve.glossary` | `glossary()` | The word as text, the entries as a description list |
 | Index | `:index[term]`, `::: index` | `carve.index` | `index()` | The term as text, and an empty div |
@@ -493,7 +493,7 @@ npx carve render --extensions '["carve.colorSwatch"]' color.crv
 <p>The brand color is <span class="swatch"><span class="swatch-chip" style="background-color:#ff6600"></span> #ff6600</span>.</p>
 ```
 
-`semanticSpan` turns the span keys `samp`, `var`, `cite` and `dfn` into their HTML elements. The core keys `abbr`, `time` and `kbd` need no extension:
+`semanticSpan` turns the span keys `samp`, `var`, `cite`, `dfn` and `q` into their HTML elements. The core keys `abbr`, `time` and `kbd` need no extension. `[hello]{q}` writes `<q>hello</q>`. A valued `cite` beside `q` is the quote's source attribute: `[hello]{q cite="https://example.org/a"}` writes `<q cite="https://example.org/a">hello</q>`. A bare `cite` still writes an element inside the quote, `<q><cite>hello</cite></q>`, and `cite` without `q` keeps its existing `<cite>` meaning:
 
 ::: compare
 ```crv

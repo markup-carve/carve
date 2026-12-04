@@ -3304,6 +3304,50 @@
       "expected": {
         "html": "<section id=\"Foo\">\n  <h1><span class=\"section-number\">1</span> Foo</h1>\n  <p>See <a href=\"#Foo\">Foo</a>.</p>\n  <p>In <a href=\"https://e.com\">Foo</a>.</p>\n</section>"
       }
+    },
+    {
+      "id": "EXT-154",
+      "extension": "carve.semanticSpan",
+      "summary": "q alone writes an inline quote (carve#7436)",
+      "clauses": ["C2-X-066"],
+      "expectedFrom": "ruling: markup-carve/carve#7436",
+      "kind": "render",
+      "input": "[hello]{q}\n",
+      "options": {"extensions": ["carve.semanticSpan"]},
+      "expected": {"html": "<p><q>hello</q></p>"}
+    },
+    {
+      "id": "EXT-155",
+      "extension": "carve.semanticSpan",
+      "summary": "valued cite beside q supplies the quote source (carve#7436)",
+      "clauses": ["C2-X-066"],
+      "expectedFrom": "ruling: markup-carve/carve#7436",
+      "kind": "render",
+      "input": "[hello]{q cite=\"https://example.org/a\"}\n",
+      "options": {"extensions": ["carve.semanticSpan"]},
+      "expected": {"html": "<p><q cite=\"https://example.org/a\">hello</q></p>"}
+    },
+    {
+      "id": "EXT-156",
+      "extension": "carve.semanticSpan",
+      "summary": "bare cite beside q keeps its element meaning (carve#7436)",
+      "clauses": ["C2-X-066"],
+      "expectedFrom": "ruling: markup-carve/carve#7436",
+      "kind": "render",
+      "input": "[hello]{q cite}\n",
+      "options": {"extensions": ["carve.semanticSpan"]},
+      "expected": {"html": "<p><q><cite>hello</cite></q></p>"}
+    },
+    {
+      "id": "EXT-157",
+      "extension": "carve.semanticSpan",
+      "summary": "cite without q keeps its existing element meaning (carve#7436)",
+      "clauses": ["C2-X-066"],
+      "expectedFrom": "ruling: markup-carve/carve#7436",
+      "kind": "render",
+      "input": "[hello]{cite=\"https://example.org/a\"}\n",
+      "options": {"extensions": ["carve.semanticSpan"]},
+      "expected": {"html": "<p><cite>hello</cite></p>"}
     }
   ]
 }

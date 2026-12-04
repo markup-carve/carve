@@ -123,6 +123,16 @@
             "description": "A document extension: no matcher claims a core node for it. Its transform rewrites the render view or it sets what the core renderer writes (C2-X-072).",
             "const": true
           },
+          "semanticKeys": {
+            "description": "Lowercase span keys that this extension assigns a rendering meaning (C2-X-066).",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*$"
+            }
+          },
           "slotOrder": {
             "type": "array",
             "uniqueItems": true,
