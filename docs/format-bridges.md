@@ -283,10 +283,10 @@ change on the way:
   readable form: `https://e.com/ü` imports as
   `[https://e.com/ü](https://e.com/%C3%BC)`. In 0.1 the importer kept the
   destination characters as written.
-- A block that holds only an HTML comment becomes a Carve comment, as in 0.1.
-  Any other HTML block is kept as a raw HTML fence (` ```=html `). A Markdown
-  input always keeps raw HTML, whatever `rawHtml` says; rendering it still needs
-  `--raw-html`.
+- With `--from gfm`, a block that holds only an HTML comment becomes a Carve
+  comment. `--from markdown` keeps it as a raw HTML fence (` ```=html `), and
+  both keep every other HTML block that way, whatever `rawHtml` says. Rendering
+  raw HTML still needs `--raw-html`.
 - A paragraph that holds only one image is written as a block image.
 - A reference link becomes an inline link, because the HTML holds only the
   resolved address.
