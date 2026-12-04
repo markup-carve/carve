@@ -11,6 +11,7 @@ import { catalogRole, forbiddenCatalogReports } from './next2-readiness-catalog.
 import { verifyPreparedHeads } from './next2-readiness-heads.mjs'
 import { extensionFailures, extensionGate, extensionReport } from './next2-readiness-extensions.mjs'
 import { positionsAsExpected } from './next2-readiness-match.mjs'
+import { runWriterEscapeDivergence } from './writer-escape-divergence.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const spec = resolve(root, 'spec/0.2')
@@ -26,7 +27,12 @@ if (!engineList.length || engineList.some(e => !['js', 'php', 'rs'].includes(e))
 const useJs = engineList.includes('js')
 // --corpus=<file> replays a case list (the frozen sweep corpus, scripts/sweep-corpus.mjs) instead of the readiness corpus.
 const corpusPath = process.argv.find(a => a.startsWith('--corpus='))?.slice(9)
-const writerEscapeSample = args.has('--writer-escape-sample')
+const writerEscapeGate = args.has('--writer-escape-gate')
+const writerEscapeMeasure = args.has('--writer-escape-measure')
+const writerEscapeSample = args.has('--writer-escape-sample') || writerEscapeGate || writerEscapeMeasure
+if (Number(writerEscapeGate) + Number(writerEscapeMeasure) + Number(args.has('--writer-escape-sample')) > 1) {
+  throw new Error('choose one writer escape mode')
+}
 if (writerEscapeSample && (corpusPath || Number.isFinite(limit) || args.has('--extensions-only') || args.has('--write-baseline') || baselineOut)) {
   throw new Error('--writer-escape-sample cannot combine with another workload or baseline output flag')
 }
@@ -518,6 +524,15 @@ if (outputs.rs) work.forEach((c, i) => {
     outputs.rs[i] = { unsupported: 'host limits are not offered' }
   }
 })
+if (writerEscapeGate || writerEscapeMeasure) {
+  if (engineList.join(',') !== 'js,php,rs') throw new Error('writer escape divergence needs js,php,rs')
+  const reportPath = process.argv.find(a => a.startsWith('--escape-report='))?.slice(16)
+  runWriterEscapeDivergence(work, outputs, engineHeads, {
+    baselinePath: resolve(root, 'scripts/writer-escape-divergence-baseline.json'),
+    reportPath: reportPath ? resolve(root, reportPath) : null,
+    measureOnly: writerEscapeMeasure,
+  })
+}
 const cliJobs = Object.entries(outputs).flatMap(([engine, output]) => work.flatMap((c, i) => c.kind === 'cli' ? [{ engine, output, c, i }] : []))
 let nextCli = 0
 await Promise.all(Array.from({ length: availableParallelism() }, async () => {

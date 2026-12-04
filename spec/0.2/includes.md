@@ -1468,6 +1468,8 @@ The dependencies are four include nodes in this order: `a.crv` read, `b.crv` rea
 
 **C2-N-096** `unused-snippet` reports, as a hint, a winning snippet definition that no use of the authored tree names, at the `$` and the name of its marker. A use inside another definition counts, also when its expansion fails. A definition that loses to an earlier one of its name reports `duplicate-snippet` and no hint.
 
+**C2-N-097** `snippet-in-heading-id` reports, as a warning, a heading with no authored id whose text holds a snippet use, at the first such use, once per heading. The generated id of the heading is the slug of the expanded text (C2-H-022), so it changes when the value of the snippet changes, and references to it break. A use inside a node that gives the slug no text, such as an inline footnote or an index entry, does not count (C2-H-143). With `headingIds` `off` the rule reports nothing.
+
 ## What 0.1 rules became
 
 | 0.1 rule | In 0.2 |
@@ -1509,7 +1511,7 @@ I13 and I14 were unassigned in 0.1.
 | Writing and the sidecar | 3 | 0 | 0 |
 | Dependencies | 2 | 0 | 1 |
 | Lint | 4 | 0 | 0 |
-| Snippets | 7 | 0 | 0 |
-| **Total** | **96** | **2** | **41** |
+| Snippets | 8 | 0 | 0 |
+| **Total** | **97** | **2** | **41** |
 
-The document has 96 clauses, 2 of them marked with the word "Exception", and 41 examples, all unverified. The clause count includes the exceptions. Clause ids are stable: a clause added later takes the next free number and stands at the end of its section.
+The document has 97 clauses, 2 of them marked with the word "Exception", and 41 examples, all unverified. The clause count includes the exceptions. Clause ids are stable: a clause added later takes the next free number and stands at the end of its section.

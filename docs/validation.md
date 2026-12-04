@@ -363,7 +363,7 @@ with accessibility tools.
 
 ## Lint rule catalog
 
-The following 124 lint-channel rows, every row except the two with status `void`, come from the shared rule catalog `spec/0.2/data/lint-rules.json`, which also defines the parse and render-loss codes, the exact messages and the conditions. `on` and `off` are the default settings; `upgrade` marks a [migration notice](#migration-notices), off unless the document declares Carve 0.1 or `--upgrade` is given; `platforms` marks a [platform rule](#platform-autolink-rules), off unless the option `platforms` selects its platform. The catalog is authoritative if a row changes. Each rule has an example in [Rule examples](#rule-examples) below.
+The following 125 lint-channel rows, every row except the two with status `void`, come from the shared rule catalog `spec/0.2/data/lint-rules.json`, which also defines the parse and render-loss codes, the exact messages and the conditions. `on` and `off` are the default settings; `upgrade` marks a [migration notice](#migration-notices), off unless the document declares Carve 0.1 or `--upgrade` is given; `platforms` marks a [platform rule](#platform-autolink-rules), off unless the option `platforms` selects its platform. The catalog is authoritative if a row changes. Each rule has an example in [Rule examples](#rule-examples) below.
 
 | Rule id | Severity | Default |
 | --- | --- | --- |
@@ -467,6 +467,7 @@ The following 124 lint-channel rows, every row except the two with status `void`
 | `setext-heading-underline` | warning | on |
 | `sigil-after-letter` | hint | upgrade |
 | `snippet-definition-id` | warning | on |
+| `snippet-in-heading-id` | warning | on |
 | `table-attribute-invalid` | warning | on |
 | `table-column-arity` | warning | on |
 | `table-column-overlap` | warning | on |
@@ -2015,6 +2016,23 @@ Severity `warning`, on by default. Reports a line at column 0 outside every cont
 $ carve lint doc.crv
 doc.crv:1:1: warning snippet-definition-id A snippet definition is no anchor and takes no id, so this line is text. Remove the id.
 ```
+
+### `snippet-in-heading-id`
+
+Severity `warning`, on by default. Reports a heading with no authored id whose slug takes text from a snippet use; once per heading, the range is its first such use.
+
+```txt
+{$ver}: 2.4.0
+
+= Upgrade to Orbit {{ $ver }}
+```
+
+```txt
+$ carve lint doc.crv
+doc.crv:3:20: warning snippet-in-heading-id The id of this heading comes from text with the snippet "$ver", so it changes when the snippet does. Put an id line such as {#my-id} above the heading.
+```
+
+An `{#upgrade}` line above the heading keeps its id when the version changes.
 
 ### `table-attribute-invalid`
 

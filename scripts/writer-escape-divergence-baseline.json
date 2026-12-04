@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "engineHeads": {
+    "js": "6edbfb0c4742ed1518221a8f16a7c1548a5fa43d",
+    "php": "49ca6559284ad9024bfd8c1509f7a6c98bc16412",
+    "rs": "066a316cce350d1ed462c74f4ddb01097c648325"
+  },
+  "documents": 42,
+  "differingCount": 1,
+  "differing": [
+    {
+      "id": "escape-6574",
+      "written": {
+        "js": "\\{\\#a\\#} \\{\\#z}\n",
+        "php": "\\{\\#a\\#} {\\#z}\n",
+        "rs": "\\{\\#a\\#} \\{\\#z}\n"
+      }
+    }
+  ],
+  "causeGroups": [
+    {
+      "cause": "brace escape before a sibling tag",
+      "ticket": "markup-carve/carve#6574",
+      "clause": "C2-W-088",
+      "documents": [
+        "escape-6574"
+      ],
+      "reason": "PHP leaves the brace before {#z} bare; the current ruling requires escaping every potential {# opener in the block. JavaScript and Rust write the ruled form."
+    }
+  ],
+  "sampleDigest": "5ba565a903eb1a0677f1e17b877eb09fb670f86c47910fefe6625298e8fda48f"
+}
