@@ -68,4 +68,20 @@ node scripts/fuzz-file-issues.mjs --report=/tmp/fuzz.json --repo=markup-carve/ca
 
 The seed defaults to the UTC date, and the same seed gives the same inputs.
 
+## Dependency declarations
+
+The [dependency map](https://github.com/markup-carve/carve/blob/main/tools/dependency-map.mjs) reads manifests, open pull requests, and vendored-copy headers. By default it fetches bare SSH mirrors under the default mirror directory (override with `--mirror-dir` or `DEPMAP_MIRROR_DIR`) and uses one GraphQL request for the repository and open PR list. `--stats` prints mirror, REST, and GraphQL counts. CI uses `--remote` to read through REST. Local mode treats the newest semantic version tag as the latest release because Git tags do not indicate whether a GitHub release was published.
+
+If a repository depends on another `markup-carve` repository without a detectable pin, put `.carve-deps.json` at its root:
+
+```json
+{
+  "needs": [
+    { "repo": "markup-carve/carve-js", "kind": "runtime-cdn", "reason": "The site loads its browser bundle" }
+  ]
+}
+```
+
+`kind` must be `runtime-cdn`, `build-download`, `docs`, `vendored`, or `other`. Give each entry a reason. Declared dependencies affect the release order and appear as `undeclared` edges because the file does not pin a version.
+
 **Specification (external):** [status](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md), [tooling commands](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#commands), [upgrade map](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/upgrade-map.json).
