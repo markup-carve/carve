@@ -20,6 +20,8 @@ import { source as DEFAULT_SOURCE } from '../../examples/demo.crv'
 import { upgradeVerdict } from '../../upgrade-check.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { SNIPPETS } from '../../examples/snippets.js'
+// @ts-expect-error - local ESM helper without TS resolution context
+import { formatCarve, wasmWriter } from '../../playground-format.js'
 
 type Profile = 'full' | 'article' | 'comment' | 'minimal'
 type HeadingIds = 'off' | 'keep-case' | 'lower' | 'ascii' | 'ascii-lower' | 'ascii-strict' | 'ascii-strict-lower'
@@ -46,6 +48,34 @@ const smartTypography = ref(true)
 const rawHtmlEnabled = ref(false)
 const optionsOpen = ref(false)
 const output = ref<Output>('html')
+type Engine = 'js' | 'rust'
+const engine = ref<Engine>('js')
+let wasmRender: ((source: string, options: object) => string) | null = null
+let wasmFormat: ((source: string, options: object) => string) | null = null
+const wasmReady = ref(false)
+const wasmError = ref<string | null>(null)
+let wasmLoading: Promise<void> | null = null
+const RAW_HTML_PROBE = '```=html\n<b>probe</b>\n```\n'
+function ensureWasm(): Promise<void> {
+  if (wasmRender) return Promise.resolve()
+  // @ts-expect-error - vendored wasm-bindgen module has no TS resolution here
+  wasmLoading ??= import('../../carve-wasm/carve_wasm.js').then(async (mod) => {
+    await mod.default()
+    if (mod.toHtmlWithOptions(RAW_HTML_PROBE, { rawHtml: false }).includes('<b>probe</b>')) {
+      throw new Error('This Rust build cannot disable raw HTML')
+    }
+    wasmRender = mod.toHtmlWithOptions
+    wasmFormat = wasmWriter(mod)
+    wasmError.value = null
+    wasmReady.value = true
+  }).catch((error) => {
+    wasmError.value = error instanceof Error ? error.message : String(error)
+    wasmLoading = null
+    if (fromSharedLink.value) engine.value = 'js'
+  })
+  return wasmLoading
+}
+watch(engine, (selected) => { if (selected === 'rust') void ensureWasm() })
 const outputTabs: { id: Output; label: string }[] = [
   { id: 'html', label: 'HTML source' },
   { id: 'tree', label: 'Tree JSON' },
@@ -134,10 +164,11 @@ async function applyShareLink(): Promise<boolean> {
   smartTypography.value = saved.smartTypography === undefined ? true : saved.smartTypography === true
   rawHtmlEnabled.value = false
   output.value = safeValue(state.output, outputTabs.map(tab => tab.id), 'html')
+  engine.value = state.engine === 'rust' ? 'rust' : 'js'
   return true
 }
 async function copyShareLink(): Promise<void> {
-  const encoded = await encodeShare({ source: source.value, options: options.value, output: output.value })
+  const encoded = await encodeShare({ source: source.value, engine: engine.value, options: options.value, output: output.value })
   if (!encoded) { flashShareStatus('error', 'Too long to share as a link'); return }
   const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${encoded}`
   window.history.replaceState(null, '', url)
@@ -145,14 +176,21 @@ async function copyShareLink(): Promise<void> {
   catch { flashShareStatus('copied', 'Link is in the address bar') }
 }
 let formattedText: string | null = null
-function formatSource(): void {
+async function formatSource(): Promise<void> {
   const before = source.value
+  const selectedEngine = engine.value
+  if (selectedEngine === 'rust' && !wasmError.value) await ensureWasm()
+  if (source.value !== before || engine.value !== selectedEngine) {
+    formatNote.value = 'source or engine changed, format again'
+    return
+  }
   try {
-    const next = format(before, { alignTables: alignTables.value })
+    const result = formatCarve(before, { engine: engine.value, alignTables: alignTables.value, jsFormat: format, wasmFormat })
+    const next = result.text
     formattedText = next
     editorRef.value?.replaceAll(next)
     source.value = next
-    formatNote.value = next === before ? 'already formatted' : 'formatted'
+    formatNote.value = result.fellBack ? 'formatted with JS: Rust writer unavailable' : next === before ? 'already formatted' : 'formatted'
   } catch (error) {
     formatNote.value = `format failed: ${error instanceof Error ? error.message : String(error)}`
   }
@@ -452,9 +490,15 @@ function restoreOutputScroll(): void {
 // surface how fast each engine is. `ms` is null while the result is a status
 // placeholder (WASM still loading or failed) rather than a real render.
 const rendered = computed<{ html: string; ms: number | null }>(() => {
+  if (engine.value === 'rust') {
+    if (wasmError.value) return { html: `<pre class="carve-playground-error">Failed to load the Rust (WASM) engine: ${escapeHtml(wasmError.value)}</pre>`, ms: null }
+    if (!wasmReady.value) return { html: '<pre class="carve-playground-note">Loading the Rust (WASM) engine…</pre>', ms: null }
+  }
   try {
     const started = performance.now()
-    const html = render(previewSource.value ?? source.value, options.value)
+    const html = engine.value === 'rust'
+      ? wasmRender!(previewSource.value ?? source.value, options.value)
+      : render(previewSource.value ?? source.value, options.value)
     const ms = performance.now() - started
     return { html, ms }
   } catch (error) {
@@ -524,9 +568,12 @@ function fixAll(): void {
   }
 }
 watch(source, value => { if (value !== formattedText) lintNote.value = '' })
-const formatResult = computed<{ text: string; error: boolean }>(() => {
-  try { return { text: format(source.value, { alignTables: alignTables.value }), error: false } }
-  catch (error) { return { text: error instanceof Error ? error.message : String(error), error: true } }
+const formatResult = computed<{ text: string; error: boolean; fellBack: boolean }>(() => {
+  if (engine.value === 'rust' && !wasmReady.value && !wasmError.value) {
+    return { text: 'Loading the Rust writer…', error: true, fellBack: false }
+  }
+  try { return { ...formatCarve(source.value, { engine: engine.value, alignTables: alignTables.value, jsFormat: format, wasmFormat }), error: false } }
+  catch (error) { return { text: error instanceof Error ? error.message : String(error), error: true, fellBack: false } }
 })
 const formatted = computed(() => formatResult.value.text)
 type DiffEntry = { kind: 'same' | 'add' | 'del'; text: string } | { kind: 'skip'; count: number }
@@ -566,9 +613,18 @@ const OUTPUT_FILES: Record<Output, { name: string; type: string }> = {
 }
 const copied = ref<'source' | 'output' | null>(null)
 let copiedTimer: ReturnType<typeof setTimeout> | undefined
-// An export tab reads the tools entry, which may still be loading.
-// Null when the tab changed while the entry loaded, so a file never gets another tab's content.
+// Wait for whichever lazy engine owns the output. A status message is not a document.
+// Null when the tab or engine changed while loading, so a file gets the requested output.
 async function settledOutput(tab: Output): Promise<string | null> {
+  if (engine.value === 'rust' && (tab === 'html' || tab === 'fmt')) {
+    if (!wasmReady.value && !wasmError.value) {
+      await ensureWasm()
+      await nextTick()
+    }
+    if (engine.value !== 'rust') return null
+    if (tab === 'html' && rendered.value.ms === null) return null
+    if (tab === 'fmt' && formatResult.value.error) return null
+  }
   if (exportTargets.includes(tab as ExportTarget)) {
     await loadTools()
     await nextTick()
@@ -606,8 +662,14 @@ const ansiHtml = computed(() => output.value === 'ansi' && exported.value ? ansi
 const activeOutput = computed(() => output.value === 'html' ? rawHtml.value : output.value === 'tree' ? tree.value : output.value === 'lint' ? findingsJson.value : exported.value ? exported.value.text : formatted.value)
 const mounted = ref(false)
 const renderStatus = computed(() => {
+  if (output.value === 'fmt' && engine.value === 'rust' && !wasmReady.value && !wasmError.value) return 'Rust (WASM): loading…'
+  if (output.value === 'fmt') return formatResult.value.fellBack ? 'JS (Rust writer unavailable)' : engine.value === 'rust' && wasmReady.value ? 'Rust (WASM)' : 'JS'
+  if (output.value !== 'html') return 'JS'
+  if (engine.value === 'rust' && wasmError.value) return 'Rust (WASM): load failed'
+  if (engine.value === 'rust' && !wasmReady.value) return 'Rust (WASM): loading…'
   const ms = mounted.value ? rendered.value.ms : null
-  return ms === null ? 'JS' : `JS: ${ms < 1 ? ms.toFixed(3) : ms.toFixed(2)} ms`
+  const label = engine.value === 'rust' ? 'Rust (WASM)' : 'JS'
+  return ms === null ? label : `${label}: ${ms < 1 ? ms.toFixed(3) : ms.toFixed(2)} ms`
 })
 function escapeHtml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -950,7 +1012,8 @@ void mermaidInit
     <div class="pg-toolbar">
       <div class="pg-engines" role="group" aria-label="Rendering engine">
         <span class="pg-engines-label">Engine</span>
-        <button class="pg-engine active" type="button" aria-pressed="true" title="Carve 0.2 JavaScript engine">JS</button>
+        <button class="pg-engine" :class="{ active: engine === 'js' }" type="button" :aria-pressed="engine === 'js'" title="Carve 0.2 JavaScript engine" @click="engine = 'js'">JS</button>
+        <button class="pg-engine" :class="{ active: engine === 'rust' }" type="button" :aria-pressed="engine === 'rust'" title="Carve 0.2 Rust engine in WebAssembly" @click="engine = 'rust'">Rust (WASM)</button>
         <a
           class="pg-engine pg-engine-link"
           :href="PHP_SANDBOX_URL"
