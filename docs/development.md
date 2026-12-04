@@ -4,7 +4,7 @@ description: Work with the Carve 0.2 specification and documentation.
 
 # Development
 
-The `main` branch contains the 0.2 specification in [`spec/0.2/`](https://github.com/markup-carve/carve/tree/main/spec/0.2) and this documentation source. Its status page, linked at the end of this page, identifies the freeze candidate and its open points.
+The `main` branch contains the 0.2 specification in [`spec/0.2/`](https://github.com/markup-carve/carve/tree/main/spec/0.2) and this documentation source. Its status page, linked at the end of this page, records the release and the freeze candidate history.
 
 ## Set up the repository
 

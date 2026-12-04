@@ -6,7 +6,7 @@ description: Current implementation choices for Carve 0.2.
 
 Carve has reference implementations for JavaScript, Rust and PHP, plus a WebAssembly package for browsers and other runtimes. They share the core syntax and expected output, so choose mainly by where your application runs and which integration it needs.
 
-Carve 0.2 is under development. [`carve-js` on `main`](https://github.com/markup-carve/carve-js/tree/main) is the reference implementation for the candidate specification. The released JavaScript, PHP, Rust and WebAssembly packages implement 0.1. Their 0.1 conformance and speed measurements do not establish 0.2 support.
+Carve 0.2.0 was released on 4 December 2026. [`carve-js`](https://github.com/markup-carve/carve-js) is the reference implementation. The dated 0.1 conformance and speed measurements below describe 0.1 only.
 
 For exact test runs, corpus accounting, timing method and maintainer commands, see the [comparison methodology](./implementation-comparison-methodology).
 
@@ -25,10 +25,10 @@ Start with [Get Started](./get-started) for installation examples. The [ecosyste
 
 | Need | Current path |
 |---|---|
-| Parse, render, format or lint 0.2 | The `carve-js` `main` branch and its `carve` command |
+| Parse, render, format or lint 0.2 | Carve 0.2.0 and its `carve` command |
 | Implement another language | Pin the [0.2 spec](./grammar) and run its [shared corpus](./conformance) |
 | Migrate 0.1 documents | Read [Upgrading from 0.1](./upgrade-0-2) and test the reference engine's `upgrade` command |
-| Use a released implementation | Use the [0.1 site](https://markup-carve.github.io/carve/) and a released 0.1 engine |
+| Read the older 0.1 documentation | Use the [0.1 site](https://markup-carve.github.io/carve/0.1/) |
 
 ## Shared capabilities
 

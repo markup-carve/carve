@@ -1,6 +1,6 @@
 # Carve documentation source
 
-This directory contains the VitePress documentation for the Carve site. On `main`, these pages describe the 0.2 development candidate. The normative source is [`spec/0.2/`](https://github.com/markup-carve/carve/tree/main/spec/0.2); [STATUS.md](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md) identifies the freeze candidate. The published 0.1 site remains at [markup-carve.github.io/carve](https://markup-carve.github.io/carve/).
+This directory contains the VitePress documentation for the Carve site. These pages describe Carve 0.2.0. The normative source is [`spec/0.2/` at tag `0.2.0`](https://github.com/markup-carve/carve/tree/0.2.0/spec/0.2); [STATUS.md](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/STATUS.md) records the release status and candidate history. The published site root serves 0.2; the [0.1 site](https://markup-carve.github.io/carve/0.1/) remains available at `/carve/0.1/`.
 
 ## Build locally
 
