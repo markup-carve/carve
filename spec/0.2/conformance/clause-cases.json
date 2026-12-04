@@ -112407,6 +112407,122 @@
     "html": "<aside class=\"admonition note\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\">Title <span class=\"spoiler\">a</span></p>\n  <p>Body <span class=\"spoiler\">b</span></p>\n</aside>\n<figure>\n  <img src=\"a.png\" alt=\"i\">\n  <figcaption>Caption <span class=\"spoiler\">c</span></figcaption>\n</figure>"
    },
    "from": []
+  },
+  {
+   "id": "CC-2980",
+   "clauses": [
+    "C2-M-043",
+    "C2-M-068"
+   ],
+   "why": "C2-M-068: The importer returns a tree that the 0.2 reader accepts and that the writer can spell wherever the HTML holds a fact Carve can hold.",
+   "summary": "an image-only figure caption imports without an unspellable role (carve-js#6181)",
+   "kind": "import",
+   "html": "<figure><img src=\"/i\" alt=\"i\"><figcaption><img src=\"/u\" alt=\"r\"></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![i](/i)\n^ ![r](/u)\n",
+    "children": [
+     {
+      "caption": {
+       "children": [
+        {
+         "children": [
+          {
+           "alt": "r",
+           "src": "/u",
+           "type": "image"
+          }
+         ],
+         "type": "paragraph"
+        }
+       ],
+       "type": "caption"
+      },
+      "children": [
+       {
+        "alt": "i",
+        "src": "/i",
+        "type": "image"
+       }
+      ],
+      "role": "image",
+      "type": "paragraph"
+     }
+    ],
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2981",
+   "clauses": [
+    "C2-M-041",
+    "C2-M-068"
+   ],
+   "why": "C2-M-068: The importer returns a tree that the 0.2 reader accepts and that the writer can spell wherever the HTML holds a fact Carve can hold.",
+   "summary": "an image-only table caption imports without an unspellable role (carve#7528)",
+   "kind": "import",
+   "html": "<table><caption><img src=\"p.png\" alt=\"t\"></caption><tr><td>x</td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "| x |\n^ ![t](p.png)\n",
+    "children": [
+     {
+      "caption": {
+       "children": [
+        {
+         "children": [
+          {
+           "alt": "t",
+           "src": "p.png",
+           "type": "image"
+          }
+         ],
+         "type": "paragraph"
+        }
+       ],
+       "type": "caption"
+      },
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           }
+          ],
+          "type": "table_row"
+         }
+        ],
+        "type": "table_body"
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "type": "table"
+     }
+    ],
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
