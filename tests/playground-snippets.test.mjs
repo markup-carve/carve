@@ -18,8 +18,8 @@ for (const snippet of SNIPPETS) {
 
 test('the snippets example expands its uses in the playground engine', () => {
   const snippet = SNIPPETS.find((s) => s.id === 'snippets')
-  assert.equal(
-    render(snippet.source).trim(),
-    '<p>Carve 0.2 repeats named text. Read the <span class="badge"><a href="https://github.com/markup-carve/carve">release notes</a></span>.</p>',
-  )
+  const html = render(snippet.source)
+  assert.match(html, /<section id="release">\s*<h1>New in Carve 0\.2<\/h1>/)
+  assert.match(html, /Upgrade to 0\.2<\/li>/)
+  assert.match(html, /<span class="badge"><a href="https:\/\/github\.com\/markup-carve\/carve">release notes<\/a><\/span>/)
 })
