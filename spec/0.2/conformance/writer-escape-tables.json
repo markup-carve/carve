@@ -816,7 +816,7 @@
           "escape_offset": 2,
           "when_glued_target_is_tree_node": {
             "escape_target": "$",
-            "escape_offset": 0
+            "escape_offset": 1
           }
         },
         {
