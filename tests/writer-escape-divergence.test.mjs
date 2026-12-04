@@ -11,10 +11,11 @@ test('counts differing documents once and compares written bytes', () => {
   assert.equal(report.differingCount, 1)
   assert.deepEqual(report.differing.map(row => row.id), ['two'])
   assert.doesNotThrow(() => checkWriterEscapeDivergence(report, report))
-  assert.throws(() => checkWriterEscapeDivergence(report, { ...report, differingCount: 0, differing: [] }), /divergence rose/)
+  assert.throws(() => checkWriterEscapeDivergence(report, { ...report, differingCount: 0, differing: [] }), /divergence gate failed/)
   assert.throws(() => checkWriterEscapeDivergence(report, { ...report, engineHeads: { ...heads, js: 'old' } }), /expected pinned/)
   assert.throws(() => checkWriterEscapeDivergence(report, { ...report, documents: 1 }), /sample changed/)
   assert.throws(() => checkWriterEscapeDivergence(report, { ...report, sampleDigest: 'old' }), /sample content changed/)
+  assert.throws(() => checkWriterEscapeDivergence({ ...report, differing: [{ id: 'one', written: report.differing[0].written }] }, report), /new differing documents: one/)
 })
 
 test('refuses missing writer output', () => {

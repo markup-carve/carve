@@ -25,10 +25,10 @@ export function checkWriterEscapeDivergence(report, baseline) {
       throw new Error(`${engine} checkout is ${report.engineHeads[engine]}, expected pinned ${baseline.engineHeads[engine]}`)
     }
   }
-  if (report.differingCount > baseline.differingCount) {
-    const old = new Set(baseline.differing.map(row => row.id))
-    const newIds = report.differing.filter(row => !old.has(row.id)).map(row => row.id)
-    throw new Error(`writer escape divergence rose from ${baseline.differingCount} to ${report.differingCount}; new differing documents: ${newIds.join(', ') || '(previous differences shifted)'}`)
+  const old = new Set(baseline.differing.map(row => row.id))
+  const newIds = report.differing.filter(row => !old.has(row.id)).map(row => row.id)
+  if (report.differingCount > baseline.differingCount || newIds.length) {
+    throw new Error(`writer escape divergence gate failed: ${baseline.differingCount} to ${report.differingCount} differing documents; new differing documents: ${newIds.join(', ') || '(previous differences shifted)'}`)
   }
 }
 
