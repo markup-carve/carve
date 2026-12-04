@@ -10,7 +10,7 @@ Releases before 0.1.6 are archived in
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-02
+## [0.2.0] - 2026-12-04
 
 Carve 0.2 replaces 0.1 as the current language. The specification is written fresh in ten documents under `spec/0.2/`, every example in it is a conformance case the engines test against, and the docs site describes 0.2. Documents written for 0.1 need `carve upgrade`; the 0.1 text stays on branch `0.1` for 0.1.x patch releases (#6872, #6087).
 
@@ -39,6 +39,15 @@ Carve 0.2 replaces 0.1 as the current language. The specification is written fre
 - A frontmatter id is a lookup key and no anchor (C2-A-039, #6981), and `tabsGroup` is among the label keys only extensions write (C2-H-125, #6984).
 - `headingIds: 'ascii'` keeps the case and the characters its table cannot map; the clause no longer promises the 0.1 ids byte for byte (C2-H-022, #7173).
 - The upgrade map corrects eight rows and adds U-445 for attributed bracket spans at the 0.1 depth cap (#6909, #6951).
+
+- Import and rendering limits bound deeply nested inline content and line-block work (#7449).
+- HTML line-block import keeps authored line feeds, hard breaks, spaces, and accurate loss ranges (#7387, #7410, #7419, #7430, #7434, #7450, #7452, #7489).
+- GFM and Markdown import cases pin references, footnotes, task boxes, escaped titles, and list or table boundaries (#7421, #7432, #7455, #7456, #7467, #7481, #7485, #7490, #7500, #7504, #7505, #7511, #7514, #7532, #7536, #7537, #7540, #7543, #7553, #7559, #7560, #7565, #7574, #7575, #7594, #7597).
+- Djot import cases pin attributes, references, headings, lists, and div labels (#7401, #7403, #7427, #7437, #7482, #7497, #7526, #7552, #7567, #7580, #7588, #7595).
+- HTML import cases pin images, captions, references, attributes, and document language handling (#7391, #7447, #7518, #7525, #7529, #7530, #7538, #7555, #7586, #7593).
+- Extensions keep their claims, captions, titles, references, and document scope (#7393, #7406, #7557, #7564, #7568, #7585, #7591).
+- The writer keeps literal content and escapes in captions, cells, references, and definition labels (#7400, #7417, #7451, #7462, #7480, #7499, #7501, #7512, #7520, #7531).
+- Conformance cases and clauses clarify source positions, lint options, and remaining block or inline boundaries (#7407, #7413, #7415, #7428, #7457, #7487, #7498, #7551, #7569, #7578).
 
 ### Improvements
 
