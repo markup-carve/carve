@@ -112362,6 +112362,51 @@
     "html": "<figure id=\"i\" data-x=\"1\">\n  <img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%2F%3E\" alt=\"Alt\">\n  <figcaption>Figure 1: cap</figcaption>\n</figure>"
    },
    "from": []
+  },
+  {
+   "id": "CC-2969",
+   "clauses": [
+    "C2-N-053",
+    "C2-N-055"
+   ],
+   "why": "C2-N-053: The file of a node is the file whose parse produced it: the top-level document, or the included file of the nearest expanded include around the node. C2-N-055: A footnote reference and an abbreviation look up their definition the same way: their own file first, then outward to the top-level document.",
+   "summary": "two expansions of one file give each footnote its own number and backlink (carve-php#6605)",
+   "kind": "render",
+   "input": "{{ n.crv }}\n\n{{ n.crv }}\n",
+   "files": {
+    "n.crv": {
+     "text": "x[^n]\n\n[^n]: Note.\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<p>x<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Note.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>Note.<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2996",
+   "clauses": [
+    "C2-X-006"
+   ],
+   "why": "C2-X-006: An inline matcher claims `:name[content]{attributes}` under C2-I-094 by its source name.",
+   "summary": "inline matchers claim title and caption content (carve-php#6603)",
+   "kind": "render",
+   "input": "::: note \"Title :spoiler[a]\"\nBody :spoiler[b]\n:::\n\n![i](a.png)\n^ Caption :spoiler[c]\n",
+   "options": {
+    "extensions": [
+     "carve.spoiler",
+     "carve.spoilerBlock"
+    ],
+    "renderers": {
+     "carve.spoiler": "standard",
+     "carve.spoilerBlock": "standard"
+    }
+   },
+   "expected": {
+    "html": "<aside class=\"admonition note\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\">Title <span class=\"spoiler\">a</span></p>\n  <p>Body <span class=\"spoiler\">b</span></p>\n</aside>\n<figure>\n  <img src=\"a.png\" alt=\"i\">\n  <figcaption>Caption <span class=\"spoiler\">c</span></figcaption>\n</figure>"
+   },
+   "from": []
   }
  ]
 }
