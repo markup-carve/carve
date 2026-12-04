@@ -1,5 +1,41 @@
 {
  "cases": [
+{
+ "id": "import-markdown-angle-link-text-6168",
+ "importFormat": "markdown",
+ "input": "[t <https://a.b/c> u](/v)\n",
+ "options": {},
+ "expected": {
+  "carve": "[t https://a.b/c u](/v)\n"
+ }
+},
+{
+ "id": "import-gfm-angle-link-text-6168",
+ "importFormat": "gfm",
+ "input": "[t <https://a.b/c> u](/v)\n",
+ "options": {},
+ "expected": {
+  "carve": "[t https://a.b/c u](/v)\n"
+ }
+},
+{
+ "id": "import-gfm-escaped-url-6169",
+ "importFormat": "gfm",
+ "input": "https://a.b/x\\*](yz\n",
+ "options": {},
+ "expected": {
+  "carve": "[https://a.b/x\\\\*\\](yz](https://a.b/x\\*%5D\\(yz)\n"
+ }
+},
+{
+ "id": "import-gfm-mailto-scheme-7517",
+ "importFormat": "gfm",
+ "input": "see mailto:a@b.c now\n",
+ "options": {},
+ "expected": {
+  "carve": "see [mailto:a@b.c](mailto:a@b.c) now\n"
+ }
+},
   {
    "id": "import-gfm-label-case-fold-rs5339",
    "importFormat": "gfm",
