@@ -24,6 +24,16 @@ const loadGrammar = (file: string) =>
 const ebnfGrammar = loadGrammar('ebnf.tmLanguage.json')
 const orgGrammar = loadGrammar('org.tmLanguage.json')
 const textileGrammar = loadGrammar('textile.tmLanguage.json')
+const markdownHighlight = carveMarkdown({ languages: [ebnfGrammar, orgGrammar, textileGrammar] })
+const [carveStyling, ...otherTransformers] = markdownHighlight.codeTransformers
+const scopedCarveStyling = {
+  ...carveStyling,
+  preprocess(code: string, options: { lang?: string }) {
+    if (['carve', 'crv'].includes(options.lang?.toLowerCase() ?? '')) {
+      return carveStyling.preprocess?.(code, options)
+    }
+  },
+}
 
 const caseStudySidebar = [
   {
@@ -67,7 +77,8 @@ export default defineConfig({
   },
 
   markdown: {
-    ...carveMarkdown({ languages: [ebnfGrammar, orgGrammar, textileGrammar] }),
+    ...markdownHighlight,
+    codeTransformers: [scopedCarveStyling, ...otherTransformers],
     config(md) {
       // VitePress renders every page for the client and the server bundle, so
       // each fence was highlighted ~3 times; Shiki was ~90% of the build.

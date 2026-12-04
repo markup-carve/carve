@@ -16,7 +16,6 @@ import { execSync } from 'node:child_process'
 import {
   mkdirSync,
   readdirSync,
-  unlinkSync,
   copyFileSync,
   statSync,
   existsSync,
@@ -49,12 +48,10 @@ if (!existsSync(wasmRoot)) {
   process.exit(1)
 }
 
-// THE RENDERING-ONLY PROFILE plus the writer, not the default build. The
-// Playground calls `toHtmlWithOptions` to render and `toCarveWithOptions` to
-// format. `--no-default-features` drops the AST, import, report and patch
-// surfaces nobody here loads; `other-renderers` is the one feature that gates
-// the writer (it also brings `toMarkdown`, `toPlainText` and `toAnsi`, which
-// carve-wasm does not split out).
+// Render plus the writer, not the default build. The Playground calls
+// `toHtmlWithOptions` and `format`. In the 0.2 binding,
+// `--no-default-features` leaves out AST JSON, import, lint, reports, and
+// patches. `other-renderers` enables the writer too.
 //
 // If a page ever needs `parseJson`, an importer or a checked renderer, add its
 // feature here rather than reaching around the flag.
@@ -88,11 +85,6 @@ execSync(
 
 const pkgDir = resolve(wasmRoot, 'pkg')
 mkdirSync(libDir, { recursive: true })
-
-// Clear previously vendored build artifacts (preserve README).
-for (const f of readdirSync(libDir)) {
-  if (KEEP.has(f)) unlinkSync(resolve(libDir, f))
-}
 
 let count = 0
 for (const f of readdirSync(pkgDir)) {

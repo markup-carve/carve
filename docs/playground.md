@@ -12,18 +12,18 @@ pageClass: playground-page
 
 Type Carve on the left. The rendered result and generated HTML appear on the right.\
 Processing happens in your browser; the document is not sent to a server.\
-The playground uses the pinned [Carve 0.2 JavaScript engine](https://github.com/markup-carve/carve-js/tree/main).
+Choose the pinned [Carve 0.2 JavaScript engine](https://github.com/markup-carve/carve-js/tree/main) or the Rust engine running in your browser through WebAssembly. Rust loads when you select it.
 
 <div class="playground-notes">
 
 ::: details Formatting the source
-**Format** rewrites the source with the 0.2 canonical writer. With **Align tables** on, table columns are padded so their pipes line up. One undo (Ctrl+Z) restores the previous text. The **Formatted source** tab shows the lines the writer would add and remove, with an **Apply** button.
+**Format** rewrites the source with the selected engine's 0.2 canonical writer. If the Rust writer is unavailable, it uses JavaScript and reports that fallback. With **Align tables** on, table columns are padded so their pipes line up. One undo (Ctrl+Z) restores the previous text. The **Formatted source** tab shows the lines the writer would add and remove, with an **Apply** button.
 :::
 
 ::: details Sharing a document as a link
 The **share button** puts the document and render options in the URL fragment, so you can bookmark or send the current view. The fragment is compressed in the browser and is not sent to the site server. Very large documents are refused rather than truncated.
 
-A link also keeps the active output tab. A received link always opens with **raw HTML off**, even when its sender enabled it. Other render options are restored.
+A link also keeps the engine and active output tab. A received link always opens with **raw HTML off**, even when its sender enabled it. If Rust cannot load or cannot disable raw HTML, the link opens with JavaScript instead. Other render options are restored.
 :::
 
 ::: details Drafts
@@ -58,7 +58,7 @@ On narrow screens these tools sit in the **More** menu.
 
 ## Engines
 
-The in-page engine is Carve 0.2 JavaScript. The PHP sandbox link remains available for external experiments; it is not the engine behind this preview.
+The in-page engines are Carve 0.2 JavaScript and Rust (WASM). The engine label below the preview shows the selected engine and render time. The HTML preview and Format action use the selected engine. Tree JSON, lint, import, export, and upgrade use the pinned JavaScript engine. Neither preview enables host extensions, so extension syntax uses its standard fallback. The PHP sandbox link opens an external page.
 
 ## Visual editor
 

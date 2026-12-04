@@ -1,31 +1,12 @@
 /* @ts-self-types="./carve_wasm.d.ts" */
 
 /**
- * Every extension name this build accepts, in registry order.
- *
- * Taken from the engine, so a new extension is reachable as soon as the pin
- * moves. Nothing here lists names.
- * @returns {string[]}
+ * The standard extensions the `extensions` option enables by name (C2-X-039).
+ * Host extensions take host code, which the JSON boundary has no form for.
+ * @returns {any}
  */
 export function extensions() {
     const ret = wasm.extensions();
-    var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]).slice();
-    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
-    return v1;
-}
-
-/**
- * Parse the locator portion of a citation into `{ label, value, suffixText }`.
- *
- * A field the source did not carry is `null`. Same shape as carve-js
- * `parseLocator`; pure, and never throws on bad input.
- * @param {string} loc
- * @returns {ParsedLocator}
- */
-export function parseLocator(loc) {
-    const ptr0 = passStringToWasm0(loc, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-    const len0 = WASM_VECTOR_LEN;
-    const ret = wasm.parseLocator(ptr0, len0);
     if (ret[2]) {
         throw takeFromExternrefTable0(ret[1]);
     }
@@ -33,25 +14,56 @@ export function parseLocator(loc) {
 }
 
 /**
- * Sanitize an SVG document, the helper a host embedding SVG would otherwise
- * reimplement.
- *
- * `{ svg, ok }`. `ok` false means the input was not a single well-formed
- * `<svg>` root, and a caller must then show the SOURCE rather than the input:
- * `svg` carries nothing to display. Every option defaults to `false`, which is
- * the strict setting.
  * @param {string} source
- * @param {object | null} [options]
- * @returns {SanitizeResult}
+ * @param {any | null} [options]
+ * @returns {string}
  */
-export function sanitizeSvg(source, options) {
-    const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-    const len0 = WASM_VECTOR_LEN;
-    const ret = wasm.sanitizeSvg(ptr0, len0, isLikeNone(options) ? 0 : addToExternrefTable0(options));
-    if (ret[2]) {
-        throw takeFromExternrefTable0(ret[1]);
+export function format(source, options) {
+    let deferred3_0;
+    let deferred3_1;
+    try {
+        const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.format(ptr0, len0, isLikeNone(options) ? 0 : addToExternrefTable0(options));
+        var ptr2 = ret[0];
+        var len2 = ret[1];
+        if (ret[3]) {
+            ptr2 = 0; len2 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred3_0 = ptr2;
+        deferred3_1 = len2;
+        return getStringFromWasm0(ptr2, len2);
+    } finally {
+        wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
     }
-    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
+ * Render source to HTML. The engine's 0.2 default refuses raw HTML.
+ * @param {string} source
+ * @param {any | null} [options]
+ * @returns {string}
+ */
+export function render(source, options) {
+    let deferred3_0;
+    let deferred3_1;
+    try {
+        const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.render(ptr0, len0, isLikeNone(options) ? 0 : addToExternrefTable0(options));
+        var ptr2 = ret[0];
+        var len2 = ret[1];
+        if (ret[3]) {
+            ptr2 = 0; len2 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred3_0 = ptr2;
+        deferred3_1 = len2;
+        return getStringFromWasm0(ptr2, len2);
+    } finally {
+        wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+    }
 }
 
 /**
@@ -59,25 +71,29 @@ export function sanitizeSvg(source, options) {
  * @returns {string}
  */
 export function toAnsi(source) {
-    let deferred2_0;
-    let deferred2_1;
+    let deferred3_0;
+    let deferred3_1;
     try {
         const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
         const ret = wasm.toAnsi(ptr0, len0);
-        deferred2_0 = ret[0];
-        deferred2_1 = ret[1];
-        return getStringFromWasm0(ret[0], ret[1]);
+        var ptr2 = ret[0];
+        var len2 = ret[1];
+        if (ret[3]) {
+            ptr2 = 0; len2 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred3_0 = ptr2;
+        deferred3_1 = len2;
+        return getStringFromWasm0(ptr2, len2);
     } finally {
-        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+        wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
     }
 }
 
 /**
- * Render to ANSI text with an options object. See
- * [`to_markdown_with_options`].
  * @param {string} source
- * @param {RenderOptions | null} options
+ * @param {any | null} [options]
  * @returns {string}
  */
 export function toAnsiWithOptions(source, options) {
@@ -106,27 +122,29 @@ export function toAnsiWithOptions(source, options) {
  * @returns {string}
  */
 export function toCarve(source) {
-    let deferred2_0;
-    let deferred2_1;
+    let deferred3_0;
+    let deferred3_1;
     try {
         const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
         const ret = wasm.toCarve(ptr0, len0);
-        deferred2_0 = ret[0];
-        deferred2_1 = ret[1];
-        return getStringFromWasm0(ret[0], ret[1]);
+        var ptr2 = ret[0];
+        var len2 = ret[1];
+        if (ret[3]) {
+            ptr2 = 0; len2 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred3_0 = ptr2;
+        deferred3_1 = len2;
+        return getStringFromWasm0(ptr2, len2);
     } finally {
-        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+        wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
     }
 }
 
 /**
- * Write canonical Carve with an options object.
- *
- * `profile` and `alignTables` are the only options this target reads; see
- * [`to_markdown_with_options`] for why.
  * @param {string} source
- * @param {RenderOptions | null} options
+ * @param {any | null} [options]
  * @returns {string}
  */
 export function toCarveWithOptions(source, options) {
@@ -155,44 +173,12 @@ export function toCarveWithOptions(source, options) {
  * @returns {string}
  */
 export function toHtml(source) {
-    let deferred2_0;
-    let deferred2_1;
-    try {
-        const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.toHtml(ptr0, len0);
-        deferred2_0 = ret[0];
-        deferred2_1 = ret[1];
-        return getStringFromWasm0(ret[0], ret[1]);
-    } finally {
-        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
-    }
-}
-
-/**
- * Render with the preview extension set enabled (`PREVIEW_EXTENSIONS`), so the
- * WASM engine matches an extensions-on host such as the docs Playground rather
- * than the core-only `toHtml`.
- *
- * The set is curated, not "everything the engine has": `heading-numbers` and
- * `table-of-contents` rewrite a document that never asked for it, which is
- * wrong for a preview. Callers who want an exact set pass `extensions` to
- * `toHtmlWithOptions`, and `extensions()` reports what this build accepts.
- *
- * The optional second argument is the same **symbols map** as
- * [`to_html_with_symbols`], with the same trusted-raw contract: mapped values
- * are emitted UNESCAPED, so never feed it untrusted input.
- * @param {string} source
- * @param {object | null} [symbols]
- * @returns {string}
- */
-export function toHtmlFull(source, symbols) {
     let deferred3_0;
     let deferred3_1;
     try {
         const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.toHtmlFull(ptr0, len0, isLikeNone(symbols) ? 0 : addToExternrefTable0(symbols));
+        const ret = wasm.toHtml(ptr0, len0);
         var ptr2 = ret[0];
         var len2 = ret[1];
         if (ret[3]) {
@@ -208,87 +194,8 @@ export function toHtmlFull(source, symbols) {
 }
 
 /**
- * Render with an options object, the general form of the three shorthands
- * above.
- *
- * ```js
- * toHtmlWithOptions('# A\n\np\n', { sections: false })
- * // '<h1 id="A">A</h1>\n<p>p</p>'
- *
- * toHtmlWithOptions(src, { sections: false, symbols: { rocket: '🚀' }, full: true })
- *
- * toHtmlWithOptions(untrusted, { rawHtml: false })
- * ```
- *
- * Every field is optional:
- *
- * * `sections` (default `true`) - wrap each top-level heading, and the content
- *   following it up to the next same-or-shallower heading, in a
- *   `<section id="…">` (spec PART 9 §13). `false` renders headings flat with
- *   the id back on the `<h*>` and the former section children as siblings.
- *   For a host whose CSS or JS assumes rendered blocks are direct children of
- *   the content container - the `.stack > * + *` spacing idiom,
- *   `:first-child`, `nth-child()` counting, `element.children` walks - the
- *   wrapper is the one output change a clean source migration still breaks.
- * * `symbols` - the same map as [`to_html_with_symbols`], with the same
- *   TRUSTED-RAW contract: mapped values are emitted UNESCAPED, so never build
- *   it from untrusted input.
- * * `extensions` - an array of extension names to enable, e.g.
- *   `["glossary", "table-of-contents"]`. `extensions()` reports what this
- *   build accepts. An unknown name throws: a silently ignored extension would
- *   render as missing behavior that looks like a Carve bug. Takes precedence
- *   over `full`.
- * * `full` (default `false`) - enable the preview extension set instead of
- *   rendering core-only.
- * * `rawHtml` (default `true`) - render an explicit passthrough - the `=html`
- *   raw block and the `` `…`{=html} `` inline raw span - as markup. `false`
- *   emits it as escaped text instead, the same switch carve-js spells
- *   `allowRawHtml`. A host that renders a document it did not author (a shared
- *   link, a comment field, anything a reader supplies) wants `false`: without
- *   it a passthrough is a way to run script on the host's origin.
- * * `profile` - one of `"full"`, `"article"`, `"comment"`, `"minimal"`. The
- *   rest of the untrusted-input story: input length, denied constructs, link
- *   policy. A document the profile REJECTS throws a `ProfileViolationError`
- *   carrying `violations`, rather than resolving to an empty string.
- * * `profileBaseHost` - the host counted as internal when the profile's link
- *   policy distinguishes internal from external links.
- * * `mode` - `"interactive"` (default) or `"static"`, the self-contained form
- *   for print, PDF and archival: no client scripts.
- * * `sourceLine` (default `false`) - stamp top-level blocks with
- *   `data-source-line`, for editor preview scroll-sync.
- * * `positions` (default `false`) - keep source offsets on the nodes.
- * * `labels` - override the engine-written strings (admonition names, the
- *   endnotes heading, backlink text) for a page that is not in English. These
- *   are TEXT and are escaped where they land, unlike `symbols`.
- * * `smartTypography` - `"glyph"` or `true` (default) resolves `...` to an
- *   ellipsis, `"source"` or `false` keeps the author's run, and
- *   `{ quotes: false }` keeps only the author's quotes.
- * * `lowercaseHeadingIds` (default `false`) and `asciiHeadingIds`
- *   (`"off"` (default), `"fold"`, `"strict"`) - the slug policy, for a host
- *   whose anchors have to match another generator's.
- * * `mentionUrl` and `tagUrl` - URL templates for `@mention` and `#tag`.
- *   Without them both render as inert spans, which is why a host that wants
- *   them linked has to say where to. The token name is percent-encoded into
- *   `{name}` - `{user}` works too for a mention - and the result goes through
- *   the same URL sanitizer as an authored link. These are the HOST's
- *   configuration, not the document's: the template is trusted, the name
- *   substituted into it is not.
- *
- * An unrecognized key is ignored: the object is configuration, and a caller
- * who mistypes one deserves the render to still work. A wrong TYPE on a key
- * that is recognized does throw, because that changes behavior silently.
- *
- * `renderers` is the one recognized key this entry point refuses, because a
- * render callback can fail and a bare string has nowhere to report that. Use
- * [`to_html_with_renderers`].
- *
- * Turning sections off changes nothing else. Ids, collision dedup, `</#id>`
- * crossrefs, implicit `[Heading][]` references and heading numbering all
- * resolve against the slug rather than the element carrying it, and the
- * endnotes `<section role="doc-endnotes">` is a separate construct that is
- * still emitted.
  * @param {string} source
- * @param {RenderOptions | null} options
+ * @param {any | null} [options]
  * @returns {string}
  */
 export function toHtmlWithOptions(source, options) {
@@ -313,102 +220,16 @@ export function toHtmlWithOptions(source, options) {
 }
 
 /**
- * Render with a build-time math renderer, the option `mode: "static"` needs.
- *
- * Static output carries no client scripts, so a formula it contains has to be
- * rendered while the HTML is being written. `renderers.math` is the callback
- * the engine calls for each ``` ```math ``` fence, with the TeX source and a
- * display flag; KaTeX's `renderToString` has that exact shape.
- *
- * ```js
- * toHtmlWithRenderers(src, {
- *   mode: 'static',
- *   extensions: ['math-block'],
- *   renderers: { math: (tex, display) => katex.renderToString(tex, { displayMode: display }) },
- * })
- * // { html: '…', rendererErrors: [] }
- * ```
- *
- * SECURITY: what the callback returns is inserted as **TRUSTED RAW HTML**, the
- * same trust class as a `symbols` value. The difference worth stating: a symbol
- * value is host configuration keyed by a NAME, while a renderer is host
- * configuration that is HANDED DOCUMENT CONTENT and typically echoes some of it
- * back. A host rendering documents it did not author is accepting whatever its
- * renderer makes of that input, so the escaping is the renderer's job.
- *
- * The engine consults the renderer only under `mode: "static"`; interactive
- * output keeps the `\[…\]` source for the client to typeset, and so does a
- * static render with no renderer supplied.
- *
- * The callback must be SYNCHRONOUS. wasm-bindgen cannot await across it, so an
- * `async` renderer returns a Promise the engine has no way to resolve; that is
- * recorded as a failure rather than stringified into the document.
- *
- * `renderers.diagrams` is the same callback one level down, keyed by the
- * fence's css class: `{ mermaid: (source) => html }`. A host that renders its
- * diagrams beforehand passes the lookup in that one line -
- * `(source) => prerendered.get(source)`. Mermaid itself cannot be passed,
- * because its `render` returns a Promise from v10 on.
- *
- * ```js
- * toHtmlWithRenderers(src, {
- *   mode: 'static',
- *   extensions: ['fenced-render'],
- *   renderers: { diagrams: { mermaid: (source) => prerendered.get(source) } },
- * })
- * ```
- *
- * A diagram key the document never uses renders nothing and reports nothing.
- * So does a fence whose class the caller did not configure: the engine
- * degrades it to an escaped source block, and this binding never sees the
- * node.
- *
- * A callback that throws, or returns anything other than a string, does not
- * abort the render: the node it was called for emits nothing and the failure
- * is reported in `rendererErrors`, with `renderer` naming the css class.
- * This entry point exists because [`to_html_with_options`] returns a bare
- * string with nowhere to put that, and so it rejects `renderers` rather than
- * dropping the failures.
  * @param {string} source
- * @param {StaticRenderOptions | null} options
- * @returns {any}
- */
-export function toHtmlWithRenderers(source, options) {
-    const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-    const len0 = WASM_VECTOR_LEN;
-    const ret = wasm.toHtmlWithRenderers(ptr0, len0, isLikeNone(options) ? 0 : addToExternrefTable0(options));
-    if (ret[2]) {
-        throw takeFromExternrefTable0(ret[1]);
-    }
-    return takeFromExternrefTable0(ret[0]);
-}
-
-/**
- * Render with the core profile and a **symbols map**: `{ rocket: "🚀" }` (a
- * plain object or a `Map`). A `:name:` symbol whose name is in the map renders
- * the mapped value; an unmapped `:name:` stays literal `:name:` text, and the
- * leading word-boundary guard still applies (`a:b:c`, `10:30:`,
- * `me@example.com` never become symbols).
- *
- * Names and values must both be strings; a non-string value throws a JS
- * `TypeError`.
- *
- * SECURITY: a mapped value is inserted as **TRUSTED RAW output in the target
- * format** - it is NOT escaped, the same trust class as the static `renderers`
- * map. So `{ b: "<b>x</b>" }` emits a real `<b>` element, not escaped text.
- * This is deliberate: processor configuration is trusted. NEVER build a
- * symbols map out of untrusted / user-supplied input.
- * @param {string} source
- * @param {object | null} [symbols]
  * @returns {string}
  */
-export function toHtmlWithSymbols(source, symbols) {
+export function toMarkdown(source) {
     let deferred3_0;
     let deferred3_1;
     try {
         const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.toHtmlWithSymbols(ptr0, len0, isLikeNone(symbols) ? 0 : addToExternrefTable0(symbols));
+        const ret = wasm.toMarkdown(ptr0, len0);
         var ptr2 = ret[0];
         var len2 = ret[1];
         if (ret[3]) {
@@ -425,47 +246,7 @@ export function toHtmlWithSymbols(source, symbols) {
 
 /**
  * @param {string} source
- * @returns {string}
- */
-export function toMarkdown(source) {
-    let deferred2_0;
-    let deferred2_1;
-    try {
-        const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.toMarkdown(ptr0, len0);
-        deferred2_0 = ret[0];
-        deferred2_1 = ret[1];
-        return getStringFromWasm0(ret[0], ret[1]);
-    } finally {
-        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
-    }
-}
-
-/**
- * Render to Markdown with the same options object as
- * [`to_html_with_options`].
- *
- * `profile` is why this exists. Without it a host can hold an untrusted
- * document to a profile on the way to HTML and not on the way to Markdown,
- * out of one package: the max-length bound, the denied constructs and the
- * link policy were all unreachable here. A document the profile rejects
- * throws a `ProfileViolationError` rather than resolving to an empty string.
- *
- * What these targets read is narrower than HTML's list: `profile` and
- * `smartTypography` change the output and extensions run, while `symbols`
- * (markup-carve/carve-rs#1668), `labels`, `sections`, `sourceLine`, `mode` and
- * the heading-id switches are HTML-side concerns the engine's other renderers
- * do not consult. `renderers` is refused for the reason
- * [`to_html_with_options`] refuses it.
- *
- * [`to_carve_with_options`] is narrower again and reads `profile` and
- * `alignTables` alone: the
- * engine's canonical writer is parse-only by contract, so extensions and
- * `smartTypography` are inert there. They are accepted rather than refused
- * because one options object is meant to serve every target.
- * @param {string} source
- * @param {RenderOptions | null} options
+ * @param {any | null} [options]
  * @returns {string}
  */
 export function toMarkdownWithOptions(source, options) {
@@ -494,25 +275,29 @@ export function toMarkdownWithOptions(source, options) {
  * @returns {string}
  */
 export function toPlainText(source) {
-    let deferred2_0;
-    let deferred2_1;
+    let deferred3_0;
+    let deferred3_1;
     try {
         const ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
         const ret = wasm.toPlainText(ptr0, len0);
-        deferred2_0 = ret[0];
-        deferred2_1 = ret[1];
-        return getStringFromWasm0(ret[0], ret[1]);
+        var ptr2 = ret[0];
+        var len2 = ret[1];
+        if (ret[3]) {
+            ptr2 = 0; len2 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred3_0 = ptr2;
+        deferred3_1 = len2;
+        return getStringFromWasm0(ptr2, len2);
     } finally {
-        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+        wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
     }
 }
 
 /**
- * Render to plain text with an options object. See
- * [`to_markdown_with_options`].
  * @param {string} source
- * @param {RenderOptions | null} options
+ * @param {any | null} [options]
  * @returns {string}
  */
 export function toPlainTextWithOptions(source, options) {
@@ -552,13 +337,73 @@ export function version() {
     }
 }
 
+/**
+ * Route every output target through the 0.2 writer registry.
+ * @param {any} tree
+ * @param {string} target
+ * @param {any | null} [options]
+ * @returns {string}
+ */
+export function write(tree, target, options) {
+    let deferred3_0;
+    let deferred3_1;
+    try {
+        const ptr0 = passStringToWasm0(target, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.write(tree, ptr0, len0, isLikeNone(options) ? 0 : addToExternrefTable0(options));
+        var ptr2 = ret[0];
+        var len2 = ret[1];
+        if (ret[3]) {
+            ptr2 = 0; len2 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred3_0 = ptr2;
+        deferred3_1 = len2;
+        return getStringFromWasm0(ptr2, len2);
+    } finally {
+        wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+    }
+}
+
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
+        __wbg_Error_2e59b1b37a9a34c3: function(arg0, arg1) {
+            const ret = Error(getStringFromWasm0(arg0, arg1));
+            return ret;
+        },
+        __wbg_String_8564e559799eccda: function(arg0, arg1) {
+            const ret = String(arg1);
+            const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len1 = WASM_VECTOR_LEN;
+            getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
+            getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
+        },
+        __wbg___wbindgen_bigint_get_as_i64_2c5082002e4826e2: function(arg0, arg1) {
+            const v = arg1;
+            const ret = typeof(v) === 'bigint' ? v : undefined;
+            getDataViewMemory0().setBigInt64(arg0 + 8 * 1, isLikeNone(ret) ? BigInt(0) : ret, true);
+            getDataViewMemory0().setInt32(arg0 + 4 * 0, !isLikeNone(ret), true);
+        },
         __wbg___wbindgen_boolean_get_a86c216575a75c30: function(arg0) {
             const v = arg0;
             const ret = typeof(v) === 'boolean' ? v : undefined;
             return isLikeNone(ret) ? 0xFFFFFF : ret ? 1 : 0;
+        },
+        __wbg___wbindgen_debug_string_dd5d2d07ce9e6c57: function(arg0, arg1) {
+            const ret = debugString(arg1);
+            const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len1 = WASM_VECTOR_LEN;
+            getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
+            getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
+        },
+        __wbg___wbindgen_in_4bd7a57e54337366: function(arg0, arg1) {
+            const ret = arg0 in arg1;
+            return ret;
+        },
+        __wbg___wbindgen_is_bigint_6c98f7e945dacdde: function(arg0) {
+            const ret = typeof(arg0) === 'bigint';
+            return ret;
         },
         __wbg___wbindgen_is_function_49868bde5eb1e745: function(arg0) {
             const ret = typeof(arg0) === 'function';
@@ -573,9 +418,27 @@ function __wbg_get_imports() {
             const ret = typeof(val) === 'object' && val !== null;
             return ret;
         },
+        __wbg___wbindgen_is_string_b29b5c5a8065ba1a: function(arg0) {
+            const ret = typeof(arg0) === 'string';
+            return ret;
+        },
         __wbg___wbindgen_is_undefined_c0cca72b82b86f4d: function(arg0) {
             const ret = arg0 === undefined;
             return ret;
+        },
+        __wbg___wbindgen_jsval_eq_7d430e744a913d26: function(arg0, arg1) {
+            const ret = arg0 === arg1;
+            return ret;
+        },
+        __wbg___wbindgen_jsval_loose_eq_3a72ae764d46d944: function(arg0, arg1) {
+            const ret = arg0 == arg1;
+            return ret;
+        },
+        __wbg___wbindgen_number_get_7579aab02a8a620c: function(arg0, arg1) {
+            const obj = arg1;
+            const ret = typeof(obj) === 'number' ? obj : undefined;
+            getDataViewMemory0().setFloat64(arg0 + 8 * 1, isLikeNone(ret) ? 0 : ret, true);
+            getDataViewMemory0().setInt32(arg0 + 4 * 0, !isLikeNone(ret), true);
         },
         __wbg___wbindgen_string_get_914df97fcfa788f2: function(arg0, arg1) {
             const obj = arg1;
@@ -588,34 +451,26 @@ function __wbg_get_imports() {
         __wbg___wbindgen_throw_81fc77679af83bc6: function(arg0, arg1) {
             throw new Error(getStringFromWasm0(arg0, arg1));
         },
-        __wbg___wbindgen_typeof_ec2e006152efc95c: function(arg0) {
-            const ret = typeof arg0;
+        __wbg_call_7f2987183bb62793: function() { return handleError(function (arg0, arg1) {
+            const ret = arg0.call(arg1);
+            return ret;
+        }, arguments); },
+        __wbg_done_547d467e97529006: function(arg0) {
+            const ret = arg0.done;
             return ret;
         },
-        __wbg_call_368fa9c372d473ba: function() { return handleError(function (arg0, arg1, arg2, arg3) {
-            const ret = arg0.call(arg1, arg2, arg3);
-            return ret;
-        }, arguments); },
-        __wbg_call_d578befcc3145dee: function() { return handleError(function (arg0, arg1, arg2) {
-            const ret = arg0.call(arg1, arg2);
-            return ret;
-        }, arguments); },
         __wbg_entries_616b1a459b85be0b: function(arg0) {
             const ret = Object.entries(arg0);
-            return ret;
-        },
-        __wbg_entries_7d89e479ff037f54: function(arg0) {
-            const ret = arg0.entries();
-            return ret;
-        },
-        __wbg_from_741da0f916ab74aa: function(arg0) {
-            const ret = Array.from(arg0);
             return ret;
         },
         __wbg_get_4848e350b40afc16: function(arg0, arg1) {
             const ret = arg0[arg1 >>> 0];
             return ret;
         },
+        __wbg_get_ed0642c4b9d31ddf: function() { return handleError(function (arg0, arg1) {
+            const ret = Reflect.get(arg0, arg1);
+            return ret;
+        }, arguments); },
         __wbg_get_f96702c6245e4ef9: function() { return handleError(function (arg0, arg1) {
             const ret = Reflect.get(arg0, arg1);
             return ret;
@@ -624,10 +479,10 @@ function __wbg_get_imports() {
             const ret = arg0[arg1 >>> 0];
             return ret;
         },
-        __wbg_instanceof_Error_e3390d6805733dad: function(arg0) {
+        __wbg_instanceof_ArrayBuffer_ff7c1337a5e3b33a: function(arg0) {
             let result;
             try {
-                result = arg0 instanceof Error;
+                result = arg0 instanceof ArrayBuffer;
             } catch (_) {
                 result = false;
             }
@@ -644,20 +499,10 @@ function __wbg_get_imports() {
             const ret = result;
             return ret;
         },
-        __wbg_instanceof_Object_72ee0c53dd8f0726: function(arg0) {
+        __wbg_instanceof_Uint8Array_4b8da683deb25d72: function(arg0) {
             let result;
             try {
-                result = arg0 instanceof Object;
-            } catch (_) {
-                result = false;
-            }
-            const ret = result;
-            return ret;
-        },
-        __wbg_instanceof_Promise_95d523058012a13d: function(arg0) {
-            let result;
-            try {
-                result = arg0 instanceof Promise;
+                result = arg0 instanceof Uint8Array;
             } catch (_) {
                 result = false;
             }
@@ -668,16 +513,20 @@ function __wbg_get_imports() {
             const ret = Array.isArray(arg0);
             return ret;
         },
-        __wbg_keys_e611eeb7873788db: function(arg0) {
-            const ret = Object.keys(arg0);
+        __wbg_isSafeInteger_ea83862ba994770c: function(arg0) {
+            const ret = Number.isSafeInteger(arg0);
+            return ret;
+        },
+        __wbg_iterator_de403ef31815a3e6: function() {
+            const ret = Symbol.iterator;
+            return ret;
+        },
+        __wbg_length_0c32cb8543c8e4c8: function(arg0) {
+            const ret = arg0.length;
             return ret;
         },
         __wbg_length_6e821edde497a532: function(arg0) {
             const ret = arg0.length;
-            return ret;
-        },
-        __wbg_message_7367f8c7d0fa1589: function(arg0) {
-            const ret = arg0.message;
             return ret;
         },
         __wbg_new_47dfee3855dec446: function(arg0, arg1) {
@@ -688,6 +537,14 @@ function __wbg_get_imports() {
             const ret = new Object();
             return ret;
         },
+        __wbg_new_99cabae501c0a8a0: function() {
+            const ret = new Map();
+            return ret;
+        },
+        __wbg_new_a560378ea1240b14: function(arg0) {
+            const ret = new Uint8Array(arg0);
+            return ret;
+        },
         __wbg_new_e3b04b4d53d1b593: function(arg0, arg1) {
             const ret = new Error(getStringFromWasm0(arg0, arg1));
             return ret;
@@ -696,20 +553,57 @@ function __wbg_get_imports() {
             const ret = new Array();
             return ret;
         },
-        __wbg_push_6bdbc990be5ac37b: function(arg0, arg1) {
-            const ret = arg0.push(arg1);
+        __wbg_next_01132ed6134b8ef5: function(arg0) {
+            const ret = arg0.next;
             return ret;
+        },
+        __wbg_next_b3713ec761a9dbfd: function() { return handleError(function (arg0) {
+            const ret = arg0.next();
+            return ret;
+        }, arguments); },
+        __wbg_parse_545d11396395fbbd: function() { return handleError(function (arg0, arg1) {
+            const ret = JSON.parse(getStringFromWasm0(arg0, arg1));
+            return ret;
+        }, arguments); },
+        __wbg_prototypesetcall_3e05eb9545565046: function(arg0, arg1, arg2) {
+            Uint8Array.prototype.set.call(getArrayU8FromWasm0(arg0, arg1), arg2);
+        },
+        __wbg_set_08463b1df38a7e29: function(arg0, arg1, arg2) {
+            const ret = arg0.set(arg1, arg2);
+            return ret;
+        },
+        __wbg_set_6be42768c690e380: function(arg0, arg1, arg2) {
+            arg0[arg1] = arg2;
+        },
+        __wbg_set_6c60b2e8ad0e9383: function(arg0, arg1, arg2) {
+            arg0[arg1 >>> 0] = arg2;
         },
         __wbg_set_8ee2d34facb8466e: function() { return handleError(function (arg0, arg1, arg2) {
             const ret = Reflect.set(arg0, arg1, arg2);
             return ret;
         }, arguments); },
-        __wbg_set_name_ab9c98596fd7310a: function(arg0, arg1, arg2) {
-            arg0.name = getStringFromWasm0(arg1, arg2);
+        __wbg_value_7f6052747ccf940f: function(arg0) {
+            const ret = arg0.value;
+            return ret;
         },
-        __wbindgen_cast_0000000000000001: function(arg0, arg1) {
+        __wbindgen_cast_0000000000000001: function(arg0) {
+            // Cast intrinsic for `F64 -> Externref`.
+            const ret = arg0;
+            return ret;
+        },
+        __wbindgen_cast_0000000000000002: function(arg0) {
+            // Cast intrinsic for `I64 -> Externref`.
+            const ret = arg0;
+            return ret;
+        },
+        __wbindgen_cast_0000000000000003: function(arg0, arg1) {
             // Cast intrinsic for `Ref(String) -> Externref`.
             const ret = getStringFromWasm0(arg0, arg1);
+            return ret;
+        },
+        __wbindgen_cast_0000000000000004: function(arg0) {
+            // Cast intrinsic for `U64 -> Externref`.
+            const ret = BigInt.asUintN(64, arg0);
             return ret;
         },
         __wbindgen_init_externref_table: function() {
@@ -734,15 +628,74 @@ function addToExternrefTable0(obj) {
     return idx;
 }
 
-function getArrayJsValueFromWasm0(ptr, len) {
-    ptr = ptr >>> 0;
-    const mem = getDataViewMemory0();
-    const result = [];
-    for (let i = ptr; i < ptr + 4 * len; i += 4) {
-        result.push(wasm.__wbindgen_externrefs.get(mem.getUint32(i, true)));
+function debugString(val) {
+    // primitive types
+    const type = typeof val;
+    if (type == 'number' || type == 'boolean' || val == null) {
+        return  `${val}`;
     }
-    wasm.__externref_drop_slice(ptr, len);
-    return result;
+    if (type == 'string') {
+        return `"${val}"`;
+    }
+    if (type == 'symbol') {
+        const description = val.description;
+        if (description == null) {
+            return 'Symbol';
+        } else {
+            return `Symbol(${description})`;
+        }
+    }
+    if (type == 'function') {
+        const name = val.name;
+        if (typeof name == 'string' && name.length > 0) {
+            return `Function(${name})`;
+        } else {
+            return 'Function';
+        }
+    }
+    // objects
+    if (Array.isArray(val)) {
+        const length = val.length;
+        let debug = '[';
+        if (length > 0) {
+            debug += debugString(val[0]);
+        }
+        for(let i = 1; i < length; i++) {
+            debug += ', ' + debugString(val[i]);
+        }
+        debug += ']';
+        return debug;
+    }
+    // Test for built-in
+    const builtInMatches = /\[object ([^\]]+)\]/.exec(toString.call(val));
+    let className;
+    if (builtInMatches && builtInMatches.length > 1) {
+        className = builtInMatches[1];
+    } else {
+        // Failed to match the standard '[object ClassName]'
+        return toString.call(val);
+    }
+    if (className == 'Object') {
+        // we're a user defined class or Object
+        // JSON.stringify avoids problems with cycles, and is generally much
+        // easier than looping through ownProperties of `val`.
+        try {
+            return 'Object(' + JSON.stringify(val) + ')';
+        } catch (_) {
+            return 'Object';
+        }
+    }
+    // errors
+    if (val instanceof Error) {
+        return `${val.name}: ${val.message}\n${val.stack}`;
+    }
+    // TODO we could test for more things here, like `Set`s and `Map`s.
+    return className;
+}
+
+function getArrayU8FromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    return getUint8ArrayMemory0().subarray(ptr / 1, ptr / 1 + len);
 }
 
 let cachedDataViewMemory0 = null;
