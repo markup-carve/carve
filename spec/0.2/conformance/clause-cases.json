@@ -112541,6 +112541,446 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+ {
+  "id": "CC-3017",
+  "clauses": [
+   "C2-T-054",
+   "C2-A-223"
+  ],
+  "why": "C2-T-054: `renderView` returns a copy of the resolved render view after include expansion, snippet expansion and ordinary resolution, before any document transform or HTML rendering (C2-N-091, C2-X-053). C2-A-223: Every root placed by an inline use carries it; when definition attributes wrap the copy, the span is the one root that carries it.",
+  "summary": "inline snippet copy exposes its use position",
+  "kind": "view",
+  "input": "{$v}: X\n\nA {{ $v }} B.\n",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "A "
+      },
+      {
+       "type": "text",
+       "value": "X",
+       "origin": {
+        "kind": "snippet",
+        "name": "v",
+        "use": {
+         "startLine": 3,
+         "endLine": 3,
+         "startColumn": 3,
+         "endColumn": 11,
+         "startOffset": 11,
+         "endOffset": 19
+        }
+       }
+      },
+      {
+       "type": "text",
+       "value": " B."
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3018",
+  "clauses": [
+   "C2-T-054",
+   "C2-A-223"
+  ],
+  "why": "C2-T-054: `renderView` returns a copy of the resolved render view after include expansion, snippet expansion and ordinary resolution, before any document transform or HTML rendering (C2-N-091, C2-X-053). C2-A-223: The paragraph made for a block use carries it.",
+  "summary": "block snippet copy marks its paragraph",
+  "kind": "view",
+  "input": "{$v}: X\n\n{{ $v }}\n",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ],
+     "origin": {
+      "kind": "snippet",
+      "name": "v",
+      "use": {
+       "startLine": 3,
+       "endLine": 3,
+       "startColumn": 1,
+       "endColumn": 9,
+       "startOffset": 9,
+       "endOffset": 17
+      }
+     }
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3019",
+  "clauses": [
+   "C2-T-054",
+   "C2-A-223"
+  ],
+  "why": "C2-T-054: `renderView` returns a copy of the resolved render view after include expansion, snippet expansion and ordinary resolution, before any document transform or HTML rendering (C2-N-091, C2-X-053). C2-A-223: A nested use gives its own copy roots their own `origin`, with the outer use in `parent`, even when the nested use was the outer copy's only node.",
+  "summary": "nested snippet origins retain the outer chain",
+  "kind": "view",
+  "input": "{$inner}: B\n{$outer}: A {{ $inner }}\n\n{{ $outer }}\n",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "inner",
+     "children": [
+      {
+       "type": "text",
+       "value": "B"
+      }
+     ]
+    },
+    {
+     "type": "snippet_definition",
+     "name": "outer",
+     "children": [
+      {
+       "type": "text",
+       "value": "A "
+      },
+      {
+       "type": "snippet_use",
+       "name": "inner",
+       "mode": "inline"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "A ",
+       "origin": {
+        "kind": "snippet",
+        "name": "outer",
+        "use": {
+         "startLine": 4,
+         "endLine": 4,
+         "startColumn": 1,
+         "endColumn": 13,
+         "startOffset": 38,
+         "endOffset": 50
+        }
+       }
+      },
+      {
+       "type": "text",
+       "value": "B",
+       "origin": {
+        "kind": "snippet",
+        "name": "inner",
+        "use": {
+         "startLine": 2,
+         "endLine": 2,
+         "startColumn": 13,
+         "endColumn": 25,
+         "startOffset": 24,
+         "endOffset": 36
+        },
+        "parent": {
+         "kind": "snippet",
+         "name": "outer",
+         "use": {
+          "startLine": 4,
+          "endLine": 4,
+          "startColumn": 1,
+          "endColumn": 13,
+          "startOffset": 38,
+          "endOffset": 50
+         }
+        }
+       }
+      }
+     ],
+     "origin": {
+      "kind": "snippet",
+      "name": "outer",
+      "use": {
+       "startLine": 4,
+       "endLine": 4,
+       "startColumn": 1,
+       "endColumn": 13,
+       "startOffset": 38,
+       "endOffset": 50
+      }
+     }
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3020",
+  "clauses": [
+   "C2-A-223",
+   "C2-N-093"
+  ],
+  "why": "C2-A-223: A use refused by the snippet limits makes no copy and adds no `origin`.",
+  "summary": "budget refusal leaves no copied origin",
+  "kind": "view",
+  "input": "{$v}: X\n\n{{ $v }}\n",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "{{ $v }}"
+      }
+     ]
+    }
+   ]
+  },
+  "from": [],
+  "host": {
+   "limits": {
+    "snippetNodes": 0
+   }
   }
+ },
+ {
+  "id": "CC-3021",
+  "clauses": [
+   "C2-T-054"
+  ],
+  "why": "C2-T-054: `carve ast --view render` calls it and writes that view as a bare JSON tree, including view-only `origin` fields (C2-A-223)",
+  "summary": "CLI exposes the render view",
+  "kind": "cli",
+  "args": [
+   "ast",
+   "--view",
+   "render"
+  ],
+  "stdin": "{$v}: X\n\n{{ $v }}\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdoutJson": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "text",
+        "value": "X",
+        "pos": {
+         "startLine": 1,
+         "endLine": 1,
+         "startColumn": 7,
+         "endColumn": 8,
+         "startOffset": 6,
+         "endOffset": 7
+        }
+       }
+      ],
+      "pos": {
+       "startLine": 1,
+       "endLine": 1,
+       "startColumn": 1,
+       "endColumn": 8,
+       "startOffset": 0,
+       "endOffset": 7
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "X"
+       }
+      ],
+      "origin": {
+       "kind": "snippet",
+       "name": "v",
+       "use": {
+        "startLine": 3,
+        "endLine": 3,
+        "startColumn": 1,
+        "endColumn": 9,
+        "startOffset": 9,
+        "endOffset": 17
+       }
+      }
+     }
+    ],
+    "srcByteLength": 18,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3022",
+  "clauses": [
+   "C2-T-054"
+  ],
+  "why": "C2-T-054: `--view parsed`, the default, keeps the existing `parse` result.",
+  "summary": "parsed view keeps authored snippet use",
+  "kind": "parse",
+  "input": "{$v}: X\n\n{{ $v }}\n",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "snippet_use",
+     "name": "v",
+     "mode": "block"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3023",
+  "clauses": [
+   "C2-A-223",
+   "C2-T-054"
+  ],
+  "why": "C2-A-223: A nested use gives its own copy roots their own `origin`, with the outer use in `parent`, even when the nested use was the outer copy's only node.",
+  "summary": "nested-only snippet preserves its outer origin in parent",
+  "kind": "view",
+  "input": "{$inner}: B\n{$outer}: {{ $inner }}\n\n{{ $outer }}\n",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "inner",
+     "children": [
+      {
+       "type": "text",
+       "value": "B"
+      }
+     ]
+    },
+    {
+     "type": "snippet_definition",
+     "name": "outer",
+     "children": [
+      {
+       "type": "snippet_use",
+       "name": "inner",
+       "mode": "inline"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "B",
+       "origin": {
+        "kind": "snippet",
+        "name": "inner",
+        "use": {
+         "startLine": 2,
+         "endLine": 2,
+         "startColumn": 11,
+         "endColumn": 23,
+         "startOffset": 22,
+         "endOffset": 34
+        },
+        "parent": {
+         "kind": "snippet",
+         "name": "outer",
+         "use": {
+          "startLine": 4,
+          "endLine": 4,
+          "startColumn": 1,
+          "endColumn": 13,
+          "startOffset": 36,
+          "endOffset": 48
+         }
+        }
+       }
+      }
+     ],
+     "origin": {
+      "kind": "snippet",
+      "name": "outer",
+      "use": {
+       "startLine": 4,
+       "endLine": 4,
+       "startColumn": 1,
+       "endColumn": 13,
+       "startOffset": 36,
+       "endOffset": 48
+      }
+     }
+    }
+   ]
+  },
+  "from": []
+ }
  ]
 }

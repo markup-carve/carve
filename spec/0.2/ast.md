@@ -101,6 +101,8 @@ Conventions:
 
 **C2-A-028** Nodes are closed: a reader refuses a field the schema does not name on a node type (C2-A-167). Unknown fields inside `task`, `marker`, a payload alternative or a manifest entry are refused as well.
 
+**C2-A-223** A render view is a transient tree returned by `renderView` or `carve ast --view render` (C2-T-054). Its nodes follow the AST slots and fields of this chapter, with one additional optional field, `origin`, on a root of a copy admitted at a snippet use (C2-N-091). The field is `{"kind":"snippet","name":NAME,"use":POS}`, where `NAME` is the winning snippet definition's name and `POS` is the position of that use in the authored tree (C2-A-141), or `null` when the use has no position. An origin inside a copied snippet also has `parent`, the origin of the copy that held the nested use; its parent has one too where that copy was nested. Every root placed by an inline use carries it; when definition attributes wrap the copy, the span is the one root that carries it. The paragraph made for a block use carries it. A nested use gives its own copy roots their own `origin`, with the outer use in `parent`, even when the nested use was the outer copy's only node. A use refused by the snippet limits makes no copy and adds no `origin`. No other node carries `origin`. Origin metadata is added after the limits are charged (C2-N-093, C2-N-094), so it consumes no snippet or derived-text budget. The render view has the separate `data/render-view-schema.json`; it is not an interchange tree of C2-A-006 or a source tree of C2-A-016. `parse`, `parseWithLayout`, `encodeTree`, `decodeTree`, `validateTree`, `write`, and the Carve writer neither produce nor accept this view-only field. HTML rendering ignores it.
+
 **C2-A-029** Every `data` key has the qualified grammar of C2-A-123, matches a declaration on the root or envelope, and holds opaque JSON. A reader preserves unknown optional data and refuses a node anywhere inside it.
 
 **C2-A-030** `metadata` is a closed object with optional `title` and `subtitle` inline lists, `authors` as strings, `date` as a string, and `bibliography` as the typed object of C2-A-121. Root metadata also admits `abstract` as blocks, `keywords` as strings, `fields` as named metadata values, and `headers` and `footers`. Each header or footer is a closed object with `placement` set to `default`, `first` or `even` and a `children` slot of blocks. A walker visits every declared metadata slot. Extension `props` is opaque JSON. A reader refuses a node inside `metadata` outside a declared slot or inside `props`.
@@ -787,11 +789,11 @@ The fixtures of `spec/0.2/trees/`, including the typed metadata block trees of `
 
 | Section | Clauses | Exceptions |
 | --- | ---: | ---: |
-| Existing AST contract | 169 | 2 |
+| Existing AST contract | 170 | 2 |
 | Further clauses and standard data namespaces | 35 | 1 |
-| **Total** | **204** | **3** |
+| **Total** | **205** | **3** |
 
-The clause count includes the exceptions. Ids run to C2-A-222; C2-A-020, C2-A-055, C2-A-057, C2-A-075, C2-A-076, C2-A-083, C2-A-085, C2-A-087, C2-A-090, C2-A-126, C2-A-127, C2-A-137, C2-A-147, C2-A-163, C2-A-164, C2-A-166, C2-A-169 and C2-A-185 are deleted.
+The clause count includes the exceptions. Ids run to C2-A-223; C2-A-020, C2-A-055, C2-A-057, C2-A-075, C2-A-076, C2-A-083, C2-A-085, C2-A-087, C2-A-090, C2-A-126, C2-A-127, C2-A-137, C2-A-147, C2-A-163, C2-A-164, C2-A-166, C2-A-169 and C2-A-185 are deleted.
 
 ## Schema
 

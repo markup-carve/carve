@@ -24,6 +24,7 @@ This document defines what every engine offers a caller: the library calls and t
 | `parseWithDiagnostics` | as `parse` | the tree, the diagnostics record and `suppressedDiagnostics` | C2-A-172, C2-T-024 |
 | `parseWithLayout` | as `parse` | the tree, the layout sidecar and the record | C2-A-003 |
 | `render` | Carve source or a tree, the parse, resolution and render options | HTML | C2-H-137 |
+| `renderView` | Carve source or a tree, the parse, resolution and render options | the resolved render view before document transforms | C2-T-054, C2-A-223 |
 | `renderWithDiagnostics` | as `render` | HTML, the record and `suppressedDiagnostics` | C2-A-172, C2-H-130 |
 | `format` | Carve source, `alignTables`, `normalize`, `extensions` | Carve source | C2-W-001, C2-W-134 |
 | `formatWithDiagnostics` | as `format` | Carve source and the record | C2-W-134 |
@@ -60,7 +61,7 @@ This document defines what every engine offers a caller: the library calls and t
 | Command | Reads | Writes on standard output | Clauses |
 |---|---|---|---|
 | `render` | Carve source, or a tree in JSON with `--from-ast` | HTML and a line feed for each file | C2-H-137 |
-| `ast` | Carve source | the tree in JSON and a line feed | C2-A-012 |
+| `ast` | Carve source | the tree, or the render view with `--view render`, in JSON and a line feed | C2-A-012, C2-T-054 |
 | `fmt` | Carve source, or a tree in JSON with `--from-ast` | the canonical source | C2-W-100 |
 | `lint` | Carve source | the entries of the call `lint` | C2-W-103 |
 | `diagnostics` | Carve source | the entries of the parse channel | C2-A-172 |
@@ -75,6 +76,8 @@ This document defines what every engine offers a caller: the library calls and t
 **C2-T-009** A flag given twice takes its last value, except `--allow-loss`, which collects every value. `--ignore` collects every value too.
 
 **C2-T-010** A flag that sets an option is named by the option in lower case with hyphens, so `urlPolicy` is `--url-policy`: a `boolean` option is a switch, an `enum` option takes one of its values, a `count` option takes a decimal integer, so `--heading-shift=1`, and a `list`, `map` or `structure` option takes JSON text. The one option set otherwise is `includes`, which `--includes` and `--include-root` set (C2-T-018). `allowLosses` and `maxLosses` keep the 0.1 flags: `--allow-loss` gives one code per instance (C2-T-027) and `--max-render-losses` the count (C2-T-029). `extensions` and `renderers` take host code, which JSON text cannot name, so a host extension or renderer is an option of the library calls only (C2-T-005). The standard extensions of `data/extensions.json` have names: on `render`, `fmt`, `lint` and `ast`, `--extensions` takes a JSON list of them and registers each, with its standard renderer on `render`, and `--extension-options` takes a JSON object of their renderer options keyed by extension name, so `--extension-options '{"carve.tabs":{"mode":"aria"}}'`. A name that is no standard extension is refused with the category `usage`. `codeBlockRenderer` takes host code as well and has no flag either. A value the option refuses is refused with the category `usage`. An option that the table of a command lists no flag for, or whose flag is not given, has its default; for `includes` C2-T-018 says what holds.
+
+**C2-T-054** `renderView` returns a copy of the resolved render view after include expansion, snippet expansion and ordinary resolution, before any document transform or HTML rendering (C2-N-091, C2-X-053). It does not run document transforms or HTML rendering. It accepts the inputs and options of `render`, except options read only by HTML rendering have no effect on the returned view. For source input it retains the positions of snippet uses to record their `origin.use`, even when ordinary rendering would build no positions; for a supplied tree whose use has no `pos`, `origin.use` is `null` (C2-A-223). It leaves a supplied tree unchanged. `carve ast --view render` calls it and writes that view as a bare JSON tree, including view-only `origin` fields (C2-A-223); `--view parsed`, the default, keeps the existing `parse` result. `--view` takes only `parsed` or `render` and any other value is `usage`. `--envelope` is accepted only with `--view parsed`; using it with `--view render` is `usage`, since a render view is not an interchange tree (C2-A-012). The ordinary `ast` include flags apply to both views (C2-T-018).
 
 ## Input and output
 
@@ -181,6 +184,7 @@ This document defines what every engine offers a caller: the library calls and t
 | Flag | Value | Meaning |
 |---|---|---|
 | `--positions` | switch, on | writes `pos` on the nodes |
+| `--view` | `parsed`, `render` | selects the parsed tree or the render view (C2-T-054) |
 | `--envelope` | switch | writes the envelope of C2-A-012 instead of the bare tree |
 | `--extensions` | JSON | the option `extensions`, standard extensions only (C2-T-010) |
 | `--extension-options` | JSON | the renderer options of those extensions (C2-T-010) |
@@ -316,11 +320,11 @@ The 0.1 commands, flags and reports that this document does not carry over are l
 | --- | ---: |
 | Scope | 4 |
 | Library | 6 |
-| Commands | 4 |
+| Commands | 5 |
 | Input and output | 9 |
 | Diagnostics and reports | 7 |
 | Command flags | 19 |
 | Exit codes | 4 |
-| **Total** | **53** |
+| **Total** | **54** |
 
-This document holds 53 clauses, none of them an exception. Ids run to C2-T-053.
+This document holds 54 clauses, none of them an exception. Ids run to C2-T-054.

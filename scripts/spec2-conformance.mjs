@@ -393,6 +393,7 @@ for (const document of ['syntax-blocks', 'syntax-inline', 'ast', 'html', 'writer
   for (const match of text.matchAll(/^\*\*(?:Exception )?(C2-[A-Z]-\d{3})\*\*(.*)$/gm)) clauseText.set(match[1], match[2])
 }
 const validateTree = new Ajv2020({ strict: true, allErrors: false }).compile(readJson(join(spec, 'data/ast-schema.json')))
+const validateView = new Ajv2020({ strict: true, allErrors: false }).compile(readJson(join(spec, 'data/render-view-schema.json')))
 const exampleInputs = new Set(built['examples.json'].examples.map(entry => JSON.stringify([entry.input, entry.options])))
 const ids = new Set()
 for (const entry of cases.cases) {
@@ -413,7 +414,10 @@ for (const entry of cases.cases) {
       if (!catalog[2].split(' ... ').map(norm).every(piece => norm(report).includes(piece))) fail(`clause-cases.json ${entry.id}: why is not reports text of ${catalog[1]}`)
     } else fail(`clause-cases.json ${entry.id}: why does not start with a clause or Catalog id`)
   }
-  if (entry.expected.children && !validateTree({ type: 'document', astVersion: '2.0', children: entry.expected.children })) fail(`clause-cases.json ${entry.id}: the AST schema refuses the expected children at ${validateTree.errors[0].instancePath || '/'}: ${validateTree.errors[0].message}`)
+  if (entry.expected.children) {
+    const validate = entry.kind === 'view' ? validateView : validateTree
+    if (!validate({ type: 'document', astVersion: '2.0', children: entry.expected.children })) fail(`clause-cases.json ${entry.id}: the ${entry.kind === 'view' ? 'render view' : 'AST'} schema refuses the expected children at ${validate.errors[0].instancePath || '/'}: ${validate.errors[0].message}`)
+  }
   if ((entry.kind ?? 'render') === 'render' && entry.input !== undefined && !entry.files && exampleInputs.has(JSON.stringify([entry.input, entry.options]))) fail(`clause-cases.json ${entry.id}: duplicates an example`)
   for (const problem of diagnosticProblems(entry)) fail(`clause-cases.json ${entry.id}: ${problem}`)
   for (const problem of refusalProblems(entry)) fail(`clause-cases.json ${entry.id}: ${problem}`)
