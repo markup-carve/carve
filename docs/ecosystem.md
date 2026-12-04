@@ -50,6 +50,7 @@ Syntax highlighting, structural editing and diagnostics inside editors. These ma
 | [intellij-carve](https://github.com/markup-carve/intellij-carve) | JetBrains IDEs | Highlighting, live preview and export for IntelliJ, PhpStorm and others. |
 | [kate-carve](https://github.com/markup-carve/kate-carve) | Kate / KWrite / KDevelop | Syntax highlighting for `.crv` files. |
 | [zed-carve](https://github.com/markup-carve/zed-carve) | Zed | Editor support. |
+| [browser-carve](https://github.com/markup-carve/browser-carve) | GitHub in the browser | Browser extension: preview and highlighting for `.crv` files on github.com. |
 | [tree-sitter-carve](https://github.com/markup-carve/tree-sitter-carve) | Tree-sitter | Grammar for highlighting and structural editing. |
 | [highlightjs-carve](https://github.com/markup-carve/highlightjs-carve) | Highlight.js | Syntax grammar for highlighted Carve source. |
 | [pygments-carve](https://github.com/markup-carve/pygments-carve) | Pygments | Lexer for Python documentation and highlighting tools. |
