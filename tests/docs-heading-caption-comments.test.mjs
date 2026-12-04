@@ -71,3 +71,21 @@ for (const theme of ['github-dark', 'github-light']) {
     }
   }
 }
+
+for (const theme of ['github-dark', 'github-light']) {
+  test(`${theme}: wrapped link and image reference labels keep their color`, () => {
+    for (const source of ['See [text][two\nlines] now', 'See ![alt][two\nlines] now']) {
+      const lines = highlighter.codeToTokensBase(source, {
+        lang: 'carve', theme, includeExplanation: 'scopeName',
+      })
+      const label = ['two', 'lines'].map((part, line) => {
+        const token = lines[line].find(token => token.content === part)
+        assert.ok(token, `${part} is missing from ${source}`)
+        assert.equal(token.explanation?.[0]?.scopes.at(-1)?.scopeName, 'constant.other.reference.link.carve')
+        return token.color
+      })
+      assert.equal(label[0], label[1])
+      assert.notEqual(label[0], lines[0][0].color)
+    }
+  })
+}
