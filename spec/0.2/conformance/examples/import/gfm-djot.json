@@ -1637,6 +1637,24 @@
    "expected": {
     "carve": "- a\n  %% x\n- b\n"
    }
+  },
+  {
+   "id": "import-djot-div-class-order-6206",
+   "importFormat": "djot",
+   "input": "{.foo}\n::: sidebar\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "{.foo}\n::: sidebar\nx\n:::\n"
+   }
+  },
+  {
+   "id": "import-djot-nested-div-class-order-6206",
+   "importFormat": "djot",
+   "input": ":::: outer\n{.foo .bar #i key=v}\n::: sidebar\nx\n:::\n::::\n",
+   "options": {},
+   "expected": {
+    "carve": ":::: outer\n{#i .foo .bar key=v}\n::: sidebar\nx\n:::\n::::\n"
+   }
   }
  ]
 }
