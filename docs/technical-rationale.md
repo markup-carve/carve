@@ -614,7 +614,7 @@ mapping defines the path back into a tree, including losses. Markdown, plain
 text and ANSI writers are outside the 0.2 specification; every engine still
 offers them as engine behavior. [Includes](./includes) and
 [extensions](./extensions) have explicit boundaries so a host can decide what
-it permits. The extension interface is still provisional for this candidate.
+it permits. The extension interface remains provisional for Carve 0.2.0.
 
 ### Make claims testable
 

@@ -1,6 +1,6 @@
 # Carve 0.2: tooling
 
-Status: part of the freeze candidate of Carve 0.2 on `next2` (`STATUS.md`).
+Status: part of Carve 0.2.0; see `STATUS.md`.
 
 This document defines what every engine offers a caller: the library calls and the command line program built on them, with its flags, streams, exit codes and reports. The options are the rows of `data/options.json` (C2-H-137); this document only says how each command reads them. The commands, flags, categories, calls and entry fields are also in `data/cli.json`.
 

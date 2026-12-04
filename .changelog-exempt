@@ -163,3 +163,49 @@
 5961: 0.1.14 - reconciles the AST full-corpus verdict ledgers at the 0.1.14 pins. Measurement ledger.
 5964: 0.1.14 - declares corpus row 1074 in the ingest and lint ledgers. Measurement ledger.
 b01bd0df6: 0.1.14 - reached main without a pull request; the attribute line between two sub-lists is written up in the 0.1.14 list fixes entry.
+7245: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7251: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7254: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7259: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7261: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7262: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7263: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7264: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7265: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7268: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7269: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7270: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7272: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7273: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7279: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7282: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7286: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7288: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7290: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7291: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7306: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7307: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7308: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7309: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7314: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7315: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7323: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7331: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7338: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7339: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7340: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7344: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7348: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7349: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7350: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7357: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7359: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7360: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7365: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7366: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+7370: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+6894: 0.2.0 - the release pull request itself: version, changelog and the status lines of the spec documents; no clause text changed.
+7409: 0.2.0 - readiness case data under scripts/ only; no clause text changed.
+7416: 0.2.0 - readiness case data under scripts/ only; no clause text changed.
+7435: 0.2.0 - readiness case data under scripts/ only; no clause text changed.
+7493: 0.2.0 - readiness case data under scripts/ only; no clause text changed.

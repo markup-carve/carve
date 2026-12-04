@@ -162,9 +162,6 @@ model](https://markup-carve.github.io/carve/security).
 
 Carve 0.2 is specified in [`spec/0.2/`](spec/0.2/README.md). Before 1.0, minor
 releases may change the grammar.
-The 0.1 specification, its executable model and its corpus live on the
-[`0.1` branch](https://github.com/markup-carve/carve/tree/0.1) for 0.1.x patch
-releases.
 
 - [Conformance examples](spec/0.2/conformance/README.md)
 - [Upgrading from 0.1](spec/0.2/UPGRADING.md)
@@ -190,19 +187,3 @@ expected output. Current differences are recorded in the
 ## Development
 
 Contributor setup, testing, and maintenance notes are in the [development guide](docs/development.md).
-
-## Dependency declarations
-
-The [dependency map](tools/dependency-map.mjs) reads manifests, open pull requests, and vendored-copy headers. By default it fetches bare SSH mirrors under the default mirror directory (override with `--mirror-dir` or `DEPMAP_MIRROR_DIR`) and uses one GraphQL request for the repository and open PR list. `--stats` prints mirror, REST, and GraphQL counts. CI uses `--remote` to read through REST. Local mode treats the newest semantic version tag as the latest release because Git tags do not indicate whether a GitHub release was published.
-
-If a repository depends on another `markup-carve` repository without a detectable pin, put `.carve-deps.json` at its root:
-
-```json
-{
-  "needs": [
-    { "repo": "markup-carve/carve-js", "kind": "runtime-cdn", "reason": "The site loads its browser bundle" }
-  ]
-}
-```
-
-`kind` must be `runtime-cdn`, `build-download`, `docs`, `vendored`, or `other`. Give each entry a reason. Declared dependencies affect the release order and appear as `undeclared` edges because the file does not pin a version.

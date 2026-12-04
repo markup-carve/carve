@@ -8,8 +8,8 @@ description: Where to find the 0.2 syntax and processing rules.
 The Carve 0.2 specification is a set of ten documents of numbered clauses, plus
 JSON tables and schemas for the rules that have the shape of a table. It lives
 in `spec/0.2/` on the `main` branch of this repository and is released as
-0.2.0. The status page names what is frozen, what is provisional, and what is
-still open.
+0.2.0. The status page records the release, provisional parts and freeze candidate
+history.
 
 0.2 has no single formal grammar. The 0.1 specification was a layered EBNF
 grammar (`resources/spec/*.ebnf`, concatenated into `resources/grammar.ebnf`),
@@ -43,12 +43,12 @@ engine can load or generate code from.
 | `extensions.md` | `C2-X-` | Extension registration, transforms and the standard extensions |
 
 The extension mechanism is provisional and may still change within 0.2.x. The
-other nine documents are frozen for the candidate; a frozen text changes only by
+other nine documents are normative at tag `0.2.0`; their text changes only by
 a ruling recorded with its reason.
 
 Beside them, `UPGRADING.md` maps every 0.1 behavior to its 0.2 counterpart for
-authors, integrators and tree consumers, and `STATUS.md` records the candidate,
-the rulings and the known engine gaps. Neither defines behavior.
+authors, integrators and tree consumers. `STATUS.md` records the release,
+candidate history, rulings and known engine gaps. Neither defines behavior.
 
 ## How a clause reads
 
@@ -186,4 +186,4 @@ explains one part of the writer document in detail, the
 [examples](./examples) show the HTML for each construct. For 0.1 source, use the
 0.1 specification on the `0.1` branch.
 
-**Specification (external):** [the 0.2 specification](https://github.com/markup-carve/carve/blob/main/spec/0.2/README.md), [status and freeze candidate](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md), [what is not frozen](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md#what-is-not-frozen), [block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md), [inline syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md), [HTML](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md), [AST 2.0](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md), [writer](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md), [source layout](https://github.com/markup-carve/carve/blob/main/spec/0.2/source-layout.md), [includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md), [HTML import](https://github.com/markup-carve/carve/blob/main/spec/0.2/import-html.md), [tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md), [extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md), [upgrading from 0.1](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md), [data tables](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/README.md), [conformance corpus](https://github.com/markup-carve/carve/blob/main/spec/0.2/conformance/README.md), [0.1 specification](https://github.com/markup-carve/carve/tree/0.1/resources/spec).
+**Specification (external):** [the 0.2 specification](https://github.com/markup-carve/carve/blob/main/spec/0.2/README.md), [release status and freeze candidate history](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md), [what is not frozen](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md#what-is-not-frozen), [block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md), [inline syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md), [HTML](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md), [AST 2.0](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md), [writer](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md), [source layout](https://github.com/markup-carve/carve/blob/main/spec/0.2/source-layout.md), [includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md), [HTML import](https://github.com/markup-carve/carve/blob/main/spec/0.2/import-html.md), [tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md), [extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md), [upgrading from 0.1](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md), [data tables](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/README.md), [conformance corpus](https://github.com/markup-carve/carve/blob/main/spec/0.2/conformance/README.md), [0.1 specification](https://github.com/markup-carve/carve/tree/0.1/resources/spec).

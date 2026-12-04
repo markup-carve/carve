@@ -1,6 +1,6 @@
 # Carve 0.2: extensions
 
-Status: provisional, not frozen with the core of Carve 0.2 on `next2`. The interfaces of this document may change in a 0.2.x release together with the extension catalog, because that work holds the open interface point O12 and may revisit two rulings of 17 November, the element around an attributed fallback (O15, C2-X-035) and the unresolved fallback after a renderer fails (O17, C2-X-050); see `STATUS.md`, "What is not frozen". The standard extensions are not frozen either.
+Status: part of Carve 0.2.0. The standard extensions catalog and extension interfaces remain provisional; see `STATUS.md`.
 
 This document defines the extension interface for Carve 0.2.0.
 
