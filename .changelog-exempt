@@ -204,3 +204,4 @@ b01bd0df6: 0.1.14 - reached main without a pull request; the attribute line betw
 7365: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
 7366: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
 7370: 0.2.0 - readiness case data only (conformance cases that pin engine behavior); no clause text changed.
+6894: 0.2.0 - the release pull request itself: version, changelog and the status lines of the spec documents; no clause text changed.
