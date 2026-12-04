@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://markup-carve.github.io/carve/'
-export const SCHEMAS = ['spec/0.2/data/ast-schema.json', 'spec/0.2/data/layout-schema.json', 'spec/0.2/conformance/schema.json']
+export const SCHEMAS = ['spec/0.2/data/ast-schema.json', 'spec/0.2/data/render-view-schema.json', 'spec/0.2/data/layout-schema.json', 'spec/0.2/conformance/schema.json']
 
 export function publish(repo = root) {
   const problems = []

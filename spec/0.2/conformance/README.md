@@ -56,6 +56,7 @@ Two branches that both append cases usually claim the same next ids. When a reba
 | `kind` | Input | Call | What `expected` may state |
 |---|---|---|---|
 | `render` | `input` or `inputBytes`, `files`; or `tree` | `renderWithDiagnostics`, and `parse` for `children` | `html`, `children`, diagnostics, `refusal` |
+| `view` | `input` or `inputBytes`, `files`; or `tree` | `renderView` | `children`, `tree`, `refusal` |
 | `parse` | `input` or `inputBytes`, `files` | `parseWithDiagnostics` | `children`, `tree`, diagnostics, `refusal` |
 | `lint` | `input` or `inputBytes`, `files` | `lint` | diagnostics, `refusal` |
 | `format` | `input` or `inputBytes` | `formatWithDiagnostics` | `carve`, diagnostics, `refusal` |

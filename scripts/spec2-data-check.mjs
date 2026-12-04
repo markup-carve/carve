@@ -11,6 +11,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Ajv2020 } from 'ajv/dist/2020.js'
+import { renderViewSchema } from './spec2-render-view-schema.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dataDir = join(root, 'spec/0.2/data')
@@ -149,6 +150,9 @@ else {
   const schemaText = readFileSync(astSchemaPath, 'utf8')
   const schema = JSON.parse(schemaText)
   try { ajv.compile(schema) } catch (error) { fail(`ast-schema.json: invalid JSON Schema: ${error.message}`) }
+  const viewPath = join(dataDir, 'render-view-schema.json')
+  const generatedView = `${JSON.stringify(renderViewSchema(schema), null, 2)}\n`
+  if (!existsSync(viewPath) || readFileSync(viewPath, 'utf8') !== generatedView) fail('render-view-schema.json: stale; run node scripts/spec2-render-view-schema.mjs --write')
   collectClauses(schema, 'ast-schema.json')
   for (const match of schemaText.matchAll(/C2-[ABHILMNTWX]-\d{3}/g)) {
     cited.add(match[0])

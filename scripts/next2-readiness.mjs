@@ -420,6 +420,10 @@ function jsRunCase(c) {
     }
     if (kind === 'layout') { const r = js.parseWithLayout(input, options); return { tree: r.document, layout: r.layout, diagnostics: r.diagnostics } }
     if (kind === 'parse') { const r = js.parseWithDiagnostics(input, options); return { tree: r.document, diagnostics: r.diagnostics, suppressed: r.suppressedDiagnostics } }
+    if (kind === 'view') {
+      if (typeof js.renderView !== 'function') return { unsupported: 'renderView is not offered' }
+      return { tree: js.renderView(c.tree ?? input, options) }
+    }
     if (kind === 'lint') return { diagnostics: js.lint(typeof input === 'string' ? input : input.toString('utf8'), withoutBundleKeys(options, c.options)), ...(c.area === 'examples' ? { tree: js.parse(input, parseOptions(options)) } : {}) }
     if (kind === 'render' || kind === 'include') {
       if (c.host && typeof js.renderWithDocumentTransforms !== 'function') return { unsupported: 'renderWithDocumentTransforms is not offered' }
