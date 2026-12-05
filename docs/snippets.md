@@ -49,6 +49,7 @@ The first definition of a name wins. A later one stays in the tree, renders noth
 
 {$product}: *{{ $name }}* 0.2
 
+{#about}
 = About {{ $product }}
 
 |= Tool |= Version |
@@ -60,7 +61,7 @@ The first definition of a name wins. A later one stays in the tree, renders noth
 ```
 
 ```html
-<section id="About-Carve-0-2">
+<section id="about">
   <h1>About <strong>Carve</strong> 0.2</h1>
   <table>
     <thead>
@@ -79,7 +80,7 @@ The first definition of a name wins. A later one stays in the tree, renders noth
 ```
 :::
 
-The heading id is built from the expanded text, so it is `About-Carve-0-2`. An inline copy of a definition with attributes gets a `<span>` around it; a block use puts the attributes on its paragraph, as `.badge` shows in the first example.
+Without the `{#about}` line, the heading id is built from the expanded text (`About-Carve-0-2`) and changes with the snippet, so lint reports `snippet-in-heading-id`. An inline copy of a definition with attributes gets a `<span>` around it; a block use puts the attributes on its paragraph, as `.badge` shows in the first example.
 
 A use on the line right after a paragraph line is a lazy line of that paragraph, so the copy joins the paragraph instead of starting a new one:
 
