@@ -27,12 +27,13 @@
     "split": 9
   },
   "allowed": {
-    "js": 2,
+    "js": 3,
     "php": 67,
     "rs": 213
   },
   "pending": {
     "js": [
+      "format/pack/combined-01.json/combined-01937804ff13",
       "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
     ]
   },
