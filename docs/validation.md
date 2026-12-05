@@ -363,7 +363,7 @@ with accessibility tools.
 
 ## Lint rule catalog
 
-The following 125 lint-channel rows, every row except the two with status `void`, come from the shared rule catalog `spec/0.2/data/lint-rules.json`, which also defines the parse and render-loss codes, the exact messages and the conditions. `on` and `off` are the default settings; `upgrade` marks a [migration notice](#migration-notices), off unless the document declares Carve 0.1 or `--upgrade` is given; `platforms` marks a [platform rule](#platform-autolink-rules), off unless the option `platforms` selects its platform. The catalog is authoritative if a row changes. Each rule has an example in [Rule examples](#rule-examples) below.
+The following 127 lint-channel rows, every row except the two with status `void`, come from the shared rule catalog `spec/0.2/data/lint-rules.json`, which also defines the parse and render-loss codes, the exact messages and the conditions. `on` and `off` are the default settings; `upgrade` marks a [migration notice](#migration-notices), off unless the document declares Carve 0.1 or `--upgrade` is given; `platforms` marks a [platform rule](#platform-autolink-rules), off unless the option `platforms` selects its platform. The catalog is authoritative if a row changes. Each rule has an example in [Rule examples](#rule-examples) below.
 
 | Rule id | Severity | Default |
 | --- | --- | --- |
@@ -445,6 +445,7 @@ The following 125 lint-channel rows, every row except the two with status `void`
 | `include-attributes-unused` | warning | on |
 | `include-lines-table-rows-hint` | hint | on |
 | `indented-code-block` | warning | on |
+| `inline-attribute-as-text` | warning | on |
 | `link-definition-indented-line` | hint | on |
 | `link-gap-before-destination` | warning | on |
 | `list-item-block-overindented` | warning | on |
@@ -466,6 +467,7 @@ The following 125 lint-channel rows, every row except the two with status `void`
 | `semantic-attribute-value-ignored` | warning | on |
 | `setext-heading-underline` | warning | on |
 | `sigil-after-letter` | hint | upgrade |
+| `slash-emphasis-across-lines` | hint | on |
 | `snippet-definition-id` | warning | on |
 | `snippet-in-heading-id` | warning | on |
 | `table-attribute-invalid` | warning | on |
@@ -1695,6 +1697,18 @@ $ carve lint doc.crv
 doc.crv:3:5: warning indented-code-block Four-space indentation does not make a code block in Carve; this renders as a paragraph. Use a ``` fence.
 ```
 
+### `inline-attribute-as-text`
+
+Severity `warning`, on by default. Reports the complete one-line brace block when it is glued to an inline host or a span candidate and fails the attribute grammar. A valid block and a brace after a space stay silent. There is no automatic fix because the intended attribute spelling is unknown.
+
+```text
+A [span]{#café} b.
+```
+
+```txt
+doc.crv:1:9: warning inline-attribute-as-text This brace block follows a span but is not a valid attribute block, so it renders as text and a span gets no attributes. Check the id, class and key spelling: names are ASCII letters, digits, _ and -.
+```
+
 ### `link-definition-indented-line`
 
 Severity `hint`, on by default. Reports the line directly below a link definition, its tail lines included, that is indented past column 0 and holds, after its indent, neither a title, nor an attribute block, nor a title, one space and an attribute block, so it is the next block; an attribute block is a valid one; comment-only lines between are skipped, and a blank line is not reported; once per definition, the range runs from the first character of that line's text behind its indent to the end of its text.
@@ -2001,6 +2015,19 @@ Severity `hint`, a migration notice, off unless the document declares Carve 0.1 
 ```txt
 $ carve lint --upgrade doc.crv
 doc.crv:1:2: hint sigil-after-letter A mention or tag does not start directly after a letter or number. Put a space or punctuation before it.
+```
+
+### `slash-emphasis-across-lines`
+
+Severity `hint`, on by default. Reports the full bare slash emphasis span when its content has a soft line break. Braced slash emphasis and single-line emphasis stay silent. There is no automatic fix because either literal slashes or intentional emphasis may be meant.
+
+```text
+open /help
+and his/ her account
+```
+
+```txt
+doc.crv:1:6: hint slash-emphasis-across-lines This emphasis runs across a line break. If the slashes are text, escape one (`\/`); if the emphasis is meant, write `{/ /}`.
 ```
 
 ### `snippet-definition-id`

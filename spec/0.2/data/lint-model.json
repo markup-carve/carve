@@ -9907,6 +9907,451 @@
       ]
     },
     {
+      "id": "inline-attribute-as-text",
+      "over": "line",
+      "when": {
+        "all": [
+          {
+            "in": [
+              {
+                "f": "leaf"
+              },
+              "text_leaves"
+            ]
+          },
+          {
+            "contains": [
+              {
+                "f": "text"
+              },
+              "{"
+            ]
+          }
+        ]
+      },
+      "each": {
+        "matches": [
+          {
+            "f": "text"
+          },
+          "(?<block>\\{(?:[^{}\"'\\\\\\n]|\"(?:[^\"\\\\]|\\\\[\\s\\S])*\"|'(?:[^'\\\\]|\\\\[\\s\\S])*'|\\\\[\\s\\S])*\\})"
+        ]
+      },
+      "report": [
+        {
+          "when": {
+            "all": [
+              {
+                "not": {
+                  "attribute_line": {
+                    "slice": [
+                      {
+                        "f": "text"
+                      },
+                      {
+                        "sub": [
+                          {
+                            "match": "block"
+                          },
+                          {
+                            "f": "start"
+                          }
+                        ]
+                      },
+                      {
+                        "sub": [
+                          {
+                            "match": "block",
+                            "at": "end"
+                          },
+                          {
+                            "f": "start"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "any": [
+                  {
+                    "matches": [
+                      {
+                        "slice": [
+                          {
+                            "f": "text"
+                          },
+                          0,
+                          {
+                            "sub": [
+                              {
+                                "match": "block"
+                              },
+                              {
+                                "f": "start"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "!?\\[[^\\]\\n]+\\](?:\\([^()\\n]*\\)|\\[[^\\]\\n]*\\])?$"
+                    ]
+                  },
+                  {
+                    "in": [
+                      {
+                        "lookup": {
+                          "over": "inline",
+                          "types": [
+                            "autolink",
+                            "code",
+                            "critic_comment",
+                            "emphasis",
+                            "footnote_ref",
+                            "image",
+                            "inline_extension",
+                            "inline_footnote",
+                            "link",
+                            "math",
+                            "span",
+                            "strong",
+                            "symbol"
+                          ],
+                          "key": "end",
+                          "value": {
+                            "match": "block"
+                          },
+                          "before": true,
+                          "from": {
+                            "add": [
+                              {
+                                "match": "block"
+                              },
+                              1
+                            ]
+                          },
+                          "field": "type"
+                        }
+                      },
+                      [
+                        "autolink",
+                        "code",
+                        "critic_comment",
+                        "emphasis",
+                        "footnote_ref",
+                        "image",
+                        "inline_extension",
+                        "inline_footnote",
+                        "link",
+                        "math",
+                        "span",
+                        "strong",
+                        "symbol"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "gt": [
+                    {
+                      "lookup": {
+                        "over": "inline",
+                        "types": [
+                          "code",
+                          "literal_inline",
+                          "math",
+                          "raw_inline"
+                        ],
+                        "key": true,
+                        "value": true,
+                        "before": true,
+                        "from": {
+                          "match": "block"
+                        },
+                        "field": "end"
+                      }
+                    },
+                    {
+                      "match": "block"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "start": {
+            "match": "block"
+          },
+          "end": {
+            "match": "block",
+            "at": "end"
+          },
+          "values": {
+            "host": {
+              "if": [
+                {
+                  "matches": [
+                    {
+                      "slice": [
+                        {
+                          "f": "text"
+                        },
+                        0,
+                        {
+                          "sub": [
+                            {
+                              "match": "block"
+                            },
+                            {
+                              "f": "start"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "!?\\[[^\\]\\n]+\\](?:\\([^()\\n]*\\)|\\[[^\\]\\n]*\\])?$"
+                  ]
+                },
+                "a span",
+                {
+                  "if": [
+                    {
+                      "eq": [
+                        {
+                          "lookup": {
+                            "over": "inline",
+                            "types": [
+                              "autolink",
+                              "code",
+                              "critic_comment",
+                              "emphasis",
+                              "footnote_ref",
+                              "image",
+                              "inline_extension",
+                              "inline_footnote",
+                              "link",
+                              "math",
+                              "span",
+                              "strong",
+                              "symbol"
+                            ],
+                            "key": "end",
+                            "value": {
+                              "match": "block"
+                            },
+                            "before": true,
+                            "from": {
+                              "add": [
+                                {
+                                  "match": "block"
+                                },
+                                1
+                              ]
+                            },
+                            "field": "type"
+                          }
+                        },
+                        "code"
+                      ]
+                    },
+                    "a code span",
+                    {
+                      "if": [
+                        {
+                          "eq": [
+                            {
+                              "lookup": {
+                                "over": "inline",
+                                "types": [
+                                  "autolink",
+                                  "code",
+                                  "critic_comment",
+                                  "emphasis",
+                                  "footnote_ref",
+                                  "image",
+                                  "inline_extension",
+                                  "inline_footnote",
+                                  "link",
+                                  "math",
+                                  "span",
+                                  "strong",
+                                  "symbol"
+                                ],
+                                "key": "end",
+                                "value": {
+                                  "match": "block"
+                                },
+                                "before": true,
+                                "from": {
+                                  "add": [
+                                    {
+                                      "match": "block"
+                                    },
+                                    1
+                                  ]
+                                },
+                                "field": "type"
+                              }
+                            },
+                            "emphasis"
+                          ]
+                        },
+                        "an emphasis span",
+                        {
+                          "if": [
+                            {
+                              "eq": [
+                                {
+                                  "lookup": {
+                                    "over": "inline",
+                                    "types": [
+                                      "autolink",
+                                      "code",
+                                      "critic_comment",
+                                      "emphasis",
+                                      "footnote_ref",
+                                      "image",
+                                      "inline_extension",
+                                      "inline_footnote",
+                                      "link",
+                                      "math",
+                                      "span",
+                                      "strong",
+                                      "symbol"
+                                    ],
+                                    "key": "end",
+                                    "value": {
+                                      "match": "block"
+                                    },
+                                    "before": true,
+                                    "from": {
+                                      "add": [
+                                        {
+                                          "match": "block"
+                                        },
+                                        1
+                                      ]
+                                    },
+                                    "field": "type"
+                                  }
+                                },
+                                "strong"
+                              ]
+                            },
+                            "a strong span",
+                            {
+                              "if": [
+                                {
+                                  "eq": [
+                                    {
+                                      "lookup": {
+                                        "over": "inline",
+                                        "types": [
+                                          "autolink",
+                                          "code",
+                                          "critic_comment",
+                                          "emphasis",
+                                          "footnote_ref",
+                                          "image",
+                                          "inline_extension",
+                                          "inline_footnote",
+                                          "link",
+                                          "math",
+                                          "span",
+                                          "strong",
+                                          "symbol"
+                                        ],
+                                        "key": "end",
+                                        "value": {
+                                          "match": "block"
+                                        },
+                                        "before": true,
+                                        "from": {
+                                          "add": [
+                                            {
+                                              "match": "block"
+                                            },
+                                            1
+                                          ]
+                                        },
+                                        "field": "type"
+                                      }
+                                    },
+                                    "image"
+                                  ]
+                                },
+                                "an image",
+                                {
+                                  "if": [
+                                    {
+                                      "eq": [
+                                        {
+                                          "lookup": {
+                                            "over": "inline",
+                                            "types": [
+                                              "autolink",
+                                              "code",
+                                              "critic_comment",
+                                              "emphasis",
+                                              "footnote_ref",
+                                              "image",
+                                              "inline_extension",
+                                              "inline_footnote",
+                                              "link",
+                                              "math",
+                                              "span",
+                                              "strong",
+                                              "symbol"
+                                            ],
+                                            "key": "end",
+                                            "value": {
+                                              "match": "block"
+                                            },
+                                            "before": true,
+                                            "from": {
+                                              "add": [
+                                                {
+                                                  "match": "block"
+                                                },
+                                                1
+                                              ]
+                                            },
+                                            "field": "type"
+                                          }
+                                        },
+                                        "link"
+                                      ]
+                                    },
+                                    "a link",
+                                    "an inline host"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "clauses": [
+        "C2-I-028",
+        "C2-I-029",
+        "C2-I-030",
+        "C2-I-034",
+        "C2-I-036",
+        "C2-W-107"
+      ]
+    },
+    {
       "id": "link-definition-indented-line",
       "over": "block",
       "types": [
@@ -12412,6 +12857,53 @@
       "clauses": [
         "C2-I-090",
         "C2-I-092"
+      ]
+    },
+    {
+      "id": "slash-emphasis-across-lines",
+      "over": "inline",
+      "types": [
+        "emphasis"
+      ],
+      "when": {
+        "all": [
+          {
+            "starts": [
+              {
+                "f": "text"
+              },
+              "/"
+            ]
+          },
+          {
+            "some": {
+              "in": "node.children",
+              "where": {
+                "eq": [
+                  {
+                    "f": "item.type"
+                  },
+                  "soft_break"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "report": [
+        {
+          "start": {
+            "f": "start"
+          },
+          "end": {
+            "f": "end"
+          }
+        }
+      ],
+      "clauses": [
+        "C2-I-046",
+        "C2-I-048",
+        "C2-W-107"
       ]
     },
     {
