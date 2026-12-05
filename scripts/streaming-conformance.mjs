@@ -1,6 +1,7 @@
 // Staged conformance runner. An adapter receives one JSON request on stdin per
 // source and writes one JSON response on stdout. See docs/streaming-parse.md.
 import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
@@ -21,7 +22,8 @@ export function adapterFor(engine, status, env = process.env) {
 }
 
 export function sources() {
-  const named = manifest.cases.map(({ id, input }) => ({ id, bytes: Buffer.from(input).toString('hex'), options: {}, files: {} }))
+  const named = manifest.cases.map(({ id, input, options = {}, expected }) => ({ id, bytes: Buffer.from(input).toString('hex'),
+    options, files: {}, ...(expected === undefined ? {} : { expected }) }))
   const clauses = catalog.cases.flatMap(c => {
     if (!Object.hasOwn(c, 'input') && !Object.hasOwn(c, 'inputBytes')) return []
     const bytes = Object.hasOwn(c, 'input') ? Buffer.from(c.input).toString('hex') : c.inputBytes.replaceAll(' ', '').toLowerCase()
@@ -105,6 +107,7 @@ export function textPlans(hex) {
 
 const BATCH_SIZE = 256
 const DIGEST = /^sha256:[0-9a-f]{64}$/
+const hash = text => `sha256:${createHash('sha256').update(text).digest('hex')}`
 
 export function checkResponse(request, response) {
   if (!Array.isArray(response.scenarios) || response.scenarios.length !== request.plans.length) throw Error(`${request.id}: scenario count differs`)
@@ -129,6 +132,13 @@ export function checkResponse(request, response) {
       if (!Array.isArray(append.changed) || JSON.stringify(append.changed) !== JSON.stringify(expected)) throw Error(`${request.id}: changed indexes differ at ${planIndex}/${chunkIndex}`)
       previous = full.blocks
       last = full
+    }
+    if (request.expected !== undefined) {
+      if (last.html !== hash(request.expected.html)) throw Error(`${request.id}: pinned HTML differs at ${planIndex}`)
+      if (Array.isArray(plan) && plan.length === 2 && plan[0] === request.expected.split &&
+          JSON.stringify(scenario.steps[1]?.append.changed) !== JSON.stringify(request.expected.changed)) {
+        throw Error(`${request.id}: pinned changed indexes differ at ${planIndex}`)
+      }
     }
     checkRetained(request.id, planIndex, scenario, 'retained')
     checkDigestPair(request.id, planIndex, 'finish', scenario.finish, last)

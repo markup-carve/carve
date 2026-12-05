@@ -11,6 +11,14 @@
     {"id": "stream-fence", "input": "```js\nconst x = 1\n```\n^ Example\n\nAfter"},
     {"id": "stream-containers", "input": "- Parent\n  > Quote\n  > continued\n\n- Next"},
     {"id": "stream-unicode", "input": "# Café ☃\n\nAn end."},
-    {"id": "stream-footnote", "input": "See [^n].\n\n[^n]: A note."}
+    {"id": "stream-footnote", "input": "See [^n].\n\n[^n]: A note."},
+    {"id": "stream-later-heading-label", "input": "See </#t>.\n\n{#t}\n= Foobar", "expected": {"split": 22, "changed": [0, 1], "html": "<p>See <a href=\"#t\">Foobar</a>.</p>\n<section id=\"t\">\n  <h1>Foobar</h1>\n</section>"}},
+    {"id": "stream-later-snippet-definition", "input": "See {{ $v }}.\n\n{$v}: X", "expected": {"split": 15, "changed": [0, 1], "html": "<p>See X.</p>"}},
+    {"id": "stream-adjacent-abbreviations", "input": "*[A]: One\n*[B]: Two\n", "options": {"roundtrip": true}, "expected": {"split": 10, "changed": [0, 1], "html": "<template data-carve-abbreviations>*[A]: One\n\n*[B]: Two</template>"}},
+    {"id": "stream-adjacent-snippets", "input": "{$a}: One\n{$b}: Two\n", "options": {"roundtrip": true}, "expected": {"split": 10, "changed": [0, 1], "html": "<template data-carve-snippets>{$a}: One\n\n{$b}: Two</template>"}},
+    {"id": "stream-profiled-caption", "input": "|= A |= B |\n| x | y |\n^ See </#t>.\n\nOther.\n\n{#t}\n= Foobar", "options": {"profile": "minimal"}, "expected": {"split": 54, "changed": [0, 2], "html": "<p>A | B<br>\nx | y</p>\n<p>See Foobar.</p>\n<p>Other.</p>\n<p># Foobar</p>"}},
+    {"id": "stream-stable-endnotes", "input": "A^[note]\n\nB.", "expected": {"split": 10, "changed": [1], "html": "<p>A<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<p>B.</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>note<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"}},
+    {"id": "stream-stable-section-closer", "input": "= H\n\nA.\n\nB.", "expected": {"split": 9, "changed": [2], "html": "<section id=\"H\">\n  <h1>H</h1>\n  <p>A.</p>\n  <p>B.</p>\n</section>"}},
+    {"id": "stream-section-with-new-endnotes", "input": "= H\n\nA.\n\nB^[x]", "expected": {"split": 9, "changed": [2], "html": "<section id=\"H\">\n  <h1>H</h1>\n  <p>A.</p>\n  <p>B<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n</section>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>x<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"}}
   ]
 }
