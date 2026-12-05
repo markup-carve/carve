@@ -1980,6 +1980,17 @@
    "expected": {
     "carve": "x\n\n“”\n"
    }
+  },
+  {
+   "id": "CC-3117",
+   "importFormat": "djot",
+   "input": "# %% x\n\n[[q][z]][%% x]\n",
+   "options": {},
+   "expected": {
+    "carve": "= \\%% x\n\n[[q][z]](#x)\n",
+    "diagnostics": [{ "code": "structure-unspellable" }],
+    "diagnosticsComplete": true
+   }
   }
  ]
 }
