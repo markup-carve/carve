@@ -369,6 +369,52 @@ gives back the authored level. The Markdown export
 to 6; the plain text and ANSI exports refuse it. The option replaces the 0.1
 `headingLevelShift()` extension.
 
+## Page title and summary
+
+Carve does not define a page title or a teaser: they are page data that the
+host reads, and the spec leaves them out. Hosts that need them for a page
+template, a listing or a feed agree on this order, so a page keeps its title
+and teaser when it moves from one host to another.
+
+**Title**
+
+1. The `title` key of the frontmatter.
+2. Otherwise a level-1 heading that is the first block of the document. A
+   level-1 heading further down is a section, not the title.
+
+When the template writes the title as the `<h1>` and the title came from that
+heading, the host either leaves the heading out of the body or renders the body
+with `headingShift: 1` (see above), so the page does not show the title twice.
+
+**Summary**
+
+1. The `excerpt` key of the frontmatter, or `summary`, which hosts read the
+   same way.
+2. Otherwise the plain text of a `summary` region.
+3. Otherwise, if the host wants a teaser for every page, the plain text of the
+   first paragraph.
+
+A region keeps the teaser in the body, so the author writes it once. Its
+markers are line comments and render nothing (C2-B-217):
+
+```crv
+---
+title: Release notes
+---
+%% #region summary
+
+Faster tables and a new import mode.
+
+%% #endregion
+
+The details follow here.
+```
+
+Read the region and the first paragraph from the parsed tree, not from the
+source text: a heading, a comment or Carve inline syntax then never ends up in
+the teaser. carve-js has `includeRegion(source, 'summary')` and carve-php has
+`Carve::selectIncludeRegion($source, 'summary', 'carve')` to find the region.
+
 ## A note on caching and load
 
 Build-time renders are deterministic on their source, so **cache them keyed on
