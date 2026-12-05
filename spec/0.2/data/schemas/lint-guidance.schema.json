@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Carve 0.2 compact lint guidance",
-  "description": "One trusted, single-line remedy per listed diagnostic code (C2-T-061).",
+  "description": "One trusted, single-line remedy per listed diagnostic code (C2-T-062).",
   "type": "object",
   "patternProperties": {
     "^[a-z0-9]+(/[a-z0-9-]+|-[a-z0-9]+)*$": {

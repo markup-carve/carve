@@ -35,7 +35,7 @@ The files are normative together with the clauses they cite. Every row has a `cl
 | `lint-rules.json` | every code of the shared diagnostic record for specified operations; the directory migration report and its fixup codes are outside it (C2-T-003, C2-W-106); `hand_written` marks a lint rule that stays engine code (C2-W-139) |
 | `lint-model.json` | the shared line model of lint, and the catalog rows that state their trigger, range and message as data over it (C2-W-139) |
 | `cli.json` | the commands, flags, failure categories, library calls and diagnostic entry fields of `tooling.md` |
-| `lint-guidance.json` | trusted one-line fixes for the compact lint summary (C2-T-061), keyed by catalog id |
+| `lint-guidance.json` | trusted one-line fixes for the compact lint summary (C2-T-062), keyed by catalog id |
 | `escape-contexts.json` | parser-linked opener kinds and escape contexts |
 | `writer-repairs.json` | the bare and verify parse procedure, nine ordered C2-W-125 repairs, and the reported-openers fallback |
 | `extensions.json` | standard extension names, matchers, props, slots and the host options of standard renderers |

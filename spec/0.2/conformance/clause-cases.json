@@ -114695,9 +114695,9 @@
   {
    "id": "CC-3087",
    "clauses": [
-    "C2-T-061"
+    "C2-T-062"
    ],
-   "why": "C2-T-061: With no entries it writes `No lint findings.`.",
+   "why": "C2-T-062: With no entries it writes `No lint findings.`.",
    "summary": "lint --llms has a compact empty result",
    "kind": "cli",
    "files": {
@@ -114721,9 +114721,9 @@
   {
    "id": "CC-3088",
    "clauses": [
-    "C2-T-061"
+    "C2-T-062"
    ],
-   "why": "C2-T-061: Entries group by code in code-point order; each group is `CODE (COUNT) [CLAUSES]`, then `  Fix: GUIDANCE`, then `  At: LOCATIONS`.",
+   "why": "C2-T-062: Entries group by code in code-point order; each group is `CODE (COUNT) [CLAUSES]`, then `  Fix: GUIDANCE`, then `  At: LOCATIONS`.",
    "summary": "lint --llms summarizes a bare HTML tag",
    "kind": "cli",
    "files": {
@@ -114747,9 +114747,9 @@
   {
    "id": "CC-3089",
    "clauses": [
-    "C2-T-061"
+    "C2-T-062"
    ],
-   "why": "C2-T-061: Each group shows at most eight locations, followed by `, +N more` for the rest.",
+   "why": "C2-T-062: Each group shows at most eight locations, followed by `, +N more` for the rest.",
    "summary": "lint --llms caps positions within a rule",
    "kind": "cli",
    "files": {
@@ -114773,9 +114773,9 @@
   {
    "id": "CC-3090",
    "clauses": [
-    "C2-T-061"
+    "C2-T-062"
    ],
-   "why": "C2-T-061: `--llms` cannot be combined with `--json` or `--fix`; such a run is refused with `usage`.",
+   "why": "C2-T-062: `--llms` cannot be combined with `--json` or `--fix`; such a run is refused with `usage`.",
    "summary": "lint --llms and --json are refused",
    "kind": "cli",
    "files": {
@@ -114799,9 +114799,9 @@
   {
    "id": "CC-3096",
    "clauses": [
-    "C2-T-061"
+    "C2-T-062"
    ],
-   "why": "C2-T-061: Before shortening a file id, escape backslash as `\\\\`, line feed as `\\n`, carriage return as `\\r`, tab as `\\t`, and every other scalar in U+0000 to U+001F, U+007F to U+009F, U+061C, U+200E to U+200F, U+2028 to U+202E, or U+2066 to U+2069 as `\\uXXXX` with four uppercase hexadecimal digits.",
+   "why": "C2-T-062: Before shortening a file id, escape backslash as `\\\\`, line feed as `\\n`, carriage return as `\\r`, tab as `\\t`, and every other scalar in U+0000 to U+001F, U+007F to U+009F, U+061C, U+200E to U+200F, U+2028 to U+202E, or U+2066 to U+2069 as `\\uXXXX` with four uppercase hexadecimal digits.",
    "summary": "lint --llms escapes a line separator in a file id",
    "kind": "cli",
    "files": {
