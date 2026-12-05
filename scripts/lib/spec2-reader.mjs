@@ -67,6 +67,7 @@ export function readerChecks (spec) {
     }
     let resourceReferences = 0
     const annotationIds = new Set()
+    const identityIds = new Set()
     const annotationOwners = new Map()
     const headerIds = new Map()
     const cellsWithHeaderIds = []
@@ -91,6 +92,13 @@ export function readerChecks (spec) {
         for (const [name, value] of Object.entries(node.data)) {
           if (!declared.has(name)) add(`${path}/data`, 'C2-A-029', `the data key ${name} has no declaration`)
           if (nodeShaped(value)) add(`${path}/data/${name}`, 'C2-A-189', 'a node-shaped object inside data')
+          if (name === 'carve.identity' && (!isObject(value) || Object.keys(value).length !== 1 || typeof value.id !== 'string' || value.id.length === 0)) {
+            add(`${path}/data/${name}/id`, 'C2-A-224', 'carve.identity requires one nonempty string id')
+          }
+          if (name === 'carve.identity' && typeof value?.id === 'string') {
+            if (identityIds.has(value.id)) add(`${path}/data/${name}/id`, 'C2-A-225', `the identity id ${value.id} occurs twice`)
+            identityIds.add(value.id)
+          }
           if (name === 'carve.annotation' && Array.isArray(value?.ids)) {
             const seen = new Set()
             for (const id of value.ids) {

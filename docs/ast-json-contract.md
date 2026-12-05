@@ -452,7 +452,7 @@ Resolution visits `title`, then `children`, then `caption`, in source order, whi
 
 Two records travel beside the tree, never in it: the [source-layout sidecar](/ast-source-layout), which `parseWithLayout` returns, and [annotation ranges](/ast-annotation-ranges), which a host supplies to `validateTree` or `decodeTree`. Each validates against its own schema, addresses nodes by RFC 6901 pointers into the tree it came with, and does not survive a canonical write. Two documents that differ only in sidecar content are the same document.
 
-The 0.1 node identity and provenance sidecars have no 0.2 counterpart; see [node identity](/ast-node-identity) and [provenance](/ast-provenance) for what replaced them.
+The 0.1 node identity and provenance sidecars have no 0.2 sidecar counterpart. Node identity uses optional declared `carve.identity` data; see [node identity](/ast-node-identity) and [provenance](/ast-provenance).
 
 Diagnostics are not tree content either. A parse, render, write, and lint run report into one diagnostics record beside the tree. Each entry has a `code`, a `severity`, a `channel` (`parse`, `render-loss`, or `lint`), a `message`, and optionally a byte `range` and a `path` into the tree.
 

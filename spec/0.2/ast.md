@@ -717,15 +717,15 @@ The five facts that C2-B-191 sets when a block closes are tree fields, compared 
 
 ## Standard data namespaces
 
-**C2-A-190** `carve.source`, `carve.style` and `carve.annotation` are optional declared data namespaces with the value schemas in `data/`.
+**C2-A-190** `carve.source`, `carve.style` and `carve.annotation` are optional declared data namespaces with the value schemas in `data/`. The same holds for `carve.identity` (C2-A-224).
 
 **C2-A-191** Parsing Carve source produces none of these namespaces.
 
-**C2-A-192** The core HTML renderer ignores all three namespaces. It writes nothing for root metadata `headers`, `footers`, `abstract`, `keywords` or `fields` and reports no notice.
+**C2-A-192** The core HTML renderer ignores all three namespaces. It writes nothing for root metadata `headers`, `footers`, `abstract`, `keywords` or `fields` and reports no notice. It also ignores `carve.identity`.
 
 **C2-A-193** A Carve source writer ignores all three namespaces and reports no loss for them, because data is not content. It cannot spell root metadata `headers`, `footers`, `abstract` or `keywords` and reports each under C2-W-011 as `field-unspellable` at the path of that field, as `/metadata/keywords`. It reports `fields` the same way, also beside a leading frontmatter node (C2-W-011).
 
-**C2-A-194** Equality compares all three data values under C2-A-161.
+**C2-A-194** Equality compares all three data values under C2-A-161. It also compares `carve.identity` data.
 
 **C2-A-195** `carve.source` may stand on any node and records the foreign format, a locator with a part, element path or id, and the importer name and version.
 
@@ -761,7 +761,21 @@ The five facts that C2-B-191 sets when a block closes are tree fields, compared 
 {"type":"paragraph","children":[{"type":"text","value":"Draft"}],"data":{"carve.annotation":{"ids":["comment-7","revision-2"]}}}
 ```
 
-**C2-A-206** The three namespace schemas validate only their own values. A tree-only reader checks declaration, namespace placement, duplicate annotation ids and root metadata child slots.
+**C2-A-206** The three namespace schemas validate only their own values. A tree-only reader checks declaration, namespace placement, duplicate annotation ids and root metadata child slots. The `carve.identity` schema validates only its value; a tree-only reader also checks duplicate identity ids (C2-A-225).
+
+**C2-A-224** `carve.identity` may stand on any node and has one nonempty string `id` supplied by the host. A host declares `carve.identity` as an optional extension with version `"1"` and no slots under C2-A-017 and C2-A-029. It is an opaque `data` value, not an authored `attrs.id`, a heading `generatedId`, or a core field. No parser generates an id by default. Its value schema is `data/schemas/carve-identity.schema.json`.
+
+**C2-A-225** A reader refuses the second occurrence of one `carve.identity.id` in a tree at the second node's `/data/carve.identity/id` path. An id identifies one node within its tree; its spelling and allocation across trees belong to the host. The reader does not infer a node match from equal authored ids, heading ids, text, paths or positions alone.
+
+**C2-A-226** `applyPatch` keeps a `carve.identity` value on a node that its JSON Patch leaves in place or moves as a whole (C2-T-044). A patch that removes or replaces that node removes its old value unless the replacement explicitly carries it. A patch may add a new host supplied id, and its result is subject to C2-A-225. The call creates no ids and does not change the supplied tree.
+
+**C2-A-227** When an editing session reparses source with a prior tree that holds `carve.identity`, Carve carries an old id to the uniquely matched new node. A node with unchanged source bytes, node type and matched parent across the edit is a match even when a sibling insertion moves its path. An edited node may be matched where the session can establish one-to-one continuity; an unmatched or ambiguous node gets no old id. A new node has an id only when the host supplies one. A plain `parse` or `parseWithLayout` call has no prior tree and produces no `carve.identity`; this contract adds no required editor session call or option.
+
+**C2-A-228** A tree's `carve.identity` is compared by equality (C2-A-161) and preserved by tree encoding and decoding (C2-A-217, C2-A-029). The core HTML renderer and Carve writer ignore it without reporting a loss (C2-A-192, C2-A-193). A source write followed by a plain reparse has no ids; C2-A-227 applies only where an editing session keeps a prior tree.
+
+```json
+{"type":"document","astVersion":"2.0","extensions":[{"name":"carve.identity","version":"1","required":false,"slots":[]}],"children":[{"type":"paragraph","data":{"carve.identity":{"id":"p-17"}},"children":[{"type":"text","value":"First."}]}]}
+```
 
 **C2-A-207** Annotation text is the node's `value` or `alt` string, or `smart_punctuation.source`, followed by the projections of child slots in `data/node-slots.json` order, with no inserted separator; a soft or hard break contributes one LF and a nonbreaking space contributes one U+00A0, and offsets count the UTF-8 bytes of that text, as the layout sidecar does (C2-L-012), and a reader refuses an offset that falls inside the bytes of one character.
 
@@ -790,10 +804,10 @@ The fixtures of `spec/0.2/trees/`, including the typed metadata block trees of `
 | Section | Clauses | Exceptions |
 | --- | ---: | ---: |
 | Existing AST contract | 170 | 2 |
-| Further clauses and standard data namespaces | 35 | 1 |
-| **Total** | **205** | **3** |
+| Further clauses and standard data namespaces | 40 | 1 |
+| **Total** | **210** | **3** |
 
-The clause count includes the exceptions. Ids run to C2-A-223; C2-A-020, C2-A-055, C2-A-057, C2-A-075, C2-A-076, C2-A-083, C2-A-085, C2-A-087, C2-A-090, C2-A-126, C2-A-127, C2-A-137, C2-A-147, C2-A-163, C2-A-164, C2-A-166, C2-A-169 and C2-A-185 are deleted.
+The clause count includes the exceptions. Ids run to C2-A-228; C2-A-020, C2-A-055, C2-A-057, C2-A-075, C2-A-076, C2-A-083, C2-A-085, C2-A-087, C2-A-090, C2-A-126, C2-A-127, C2-A-137, C2-A-147, C2-A-163, C2-A-164, C2-A-166, C2-A-169 and C2-A-185 are deleted.
 
 ## Schema
 

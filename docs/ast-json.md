@@ -206,7 +206,7 @@ A path into the tree moves when a sibling is inserted before it, so anything tha
 - the [source-layout sidecar](/ast-source-layout), which keeps author spelling and byte ranges, and
 - [annotation ranges](/ast-annotation-ranges), which mark text spans that do not nest inside the inline tree.
 
-[Node identity](/ast-node-identity) and [provenance](/ast-provenance) have no 0.2 sidecar; their pages explain what replaced them.
+[Node identity](/ast-node-identity) uses an optional declared data namespace in 0.2, while [provenance](/ast-provenance) has no 0.2 sidecar; their pages explain the current forms.
 
 ## Older trees
 
