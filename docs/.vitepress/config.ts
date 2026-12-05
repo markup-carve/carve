@@ -354,6 +354,7 @@ export default defineConfig({
           collapsed: true,
           items: [
             { text: 'Command Line', link: '/command-line' },
+            { text: 'Streaming Parse (staged)', link: '/streaming-parse' },
             { text: 'Content Profiles', link: '/profiles' },
             { text: 'Validation', link: '/validation' },
             { text: 'Security', link: '/security' },

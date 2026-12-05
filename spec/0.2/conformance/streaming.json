@@ -1,0 +1,16 @@
+{
+  "$schema": "./streaming.schema.json",
+  "kind": "streaming",
+  "clauses": ["C2-T-056", "C2-T-057", "C2-T-058", "C2-T-059", "C2-T-060"],
+  "engines": {"js": "staged", "rs": "staged", "php": "not-planned"},
+  "seed": 6302,
+  "randomSplitsPerCase": 4,
+  "cases": [
+    {"id": "stream-empty", "input": ""},
+    {"id": "stream-paragraph", "input": "One [later][].\n\n[later]: /resolved"},
+    {"id": "stream-fence", "input": "```js\nconst x = 1\n```\n^ Example\n\nAfter"},
+    {"id": "stream-containers", "input": "- Parent\n  > Quote\n  > continued\n\n- Next"},
+    {"id": "stream-unicode", "input": "# Café ☃\n\nAn end."},
+    {"id": "stream-footnote", "input": "See [^n].\n\n[^n]: A note."}
+  ]
+}
