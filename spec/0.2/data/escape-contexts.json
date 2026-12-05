@@ -1,7 +1,7 @@
 {
   "$schema": "schemas/escape-contexts.schema.json",
   "rule": {
-    "test": "reparse_candidate_line_in_context",
+    "test": "bare_then_verify_in_document_context",
     "unit": "opener",
     "escape_character": "\\",
     "repair_table": "writer-repairs.json",

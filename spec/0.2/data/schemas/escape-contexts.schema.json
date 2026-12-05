@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Carve 0.2 escape contexts",
-  "description": "The cases the writer has to test for an escape. They are not the rule: the writer decides each escape by reparsing the candidate line in its context (C2-W-089), and a backslash is written exactly when the output without it would parse to a different tree (C2-W-088). `contexts` is sorted by name.",
+  "description": "Parser-linked opener kinds and contexts for the writer escape procedure (C2-W-088, C2-W-089). The ordered repair table is writer-repairs.json. `contexts` is sorted by name.",
   "type": "object",
   "additionalProperties": false,
   "required": ["$schema", "rule", "contexts", "no_escape", "no_spelling", "opener_kinds"],
@@ -12,7 +12,7 @@
       "additionalProperties": false,
       "required": ["test", "unit", "escape_character", "repair_table", "clauses"],
       "properties": {
-        "test": { "const": "reparse_candidate_line_in_context" },
+        "test": { "const": "bare_then_verify_in_document_context" },
         "unit": {
           "enum": ["opener"],
           "description": "Where a construct opens on a run of characters, the escape is placed so that the whole run reads as text."
