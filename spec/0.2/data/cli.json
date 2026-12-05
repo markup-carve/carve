@@ -388,6 +388,17 @@
       ]
     },
     {
+      "name": "llms",
+      "commands": [
+        "lint"
+      ],
+      "kind": "switch",
+      "default": false,
+      "clauses": [
+        "C2-T-062"
+      ]
+    },
+    {
       "name": "max-render-losses",
       "commands": [
         "import",

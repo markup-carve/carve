@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Carve 0.2 compact lint guidance",
+  "description": "One trusted, single-line remedy per listed diagnostic code (C2-T-062).",
+  "type": "object",
+  "patternProperties": {
+    "^[a-z0-9]+(/[a-z0-9-]+|-[a-z0-9]+)*$": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^\\S(?:[^\\r\\n]*\\S)?$",
+      "not": {
+        "pattern": "[\\u0000-\\u001F\\u007F-\\u009F\\u061C\\u200E-\\u200F\\u2028-\\u202E\\u2066-\\u2069]"
+      }
+    }
+  },
+  "additionalProperties": false
+}
