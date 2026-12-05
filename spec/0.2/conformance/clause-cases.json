@@ -113934,5 +113934,206 @@
    },
    "from": []
   }
+,
+  {
+   "id": "CC-3045",
+   "clauses": [
+    "C2-H-096",
+    "C2-H-095"
+   ],
+   "why": "C2-H-096: For a panel, the target caption is the panel's own caption and, when it has no number mark, its plain text is used without dropping an initial word or punctuation; an absent caption has an empty title.",
+   "summary": "title form of a numbered figure panel with its own caption",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "image",
+          "src": "a.png",
+          "alt": "a"
+         }
+        ],
+        "role": "image",
+        "attrs": {
+         "id": "fig-x-a"
+        },
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "(i) One"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "attrs": {
+       "id": "fig-x"
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Figure "
+          },
+          {
+           "type": "caption_number",
+           "n": 1
+          },
+          {
+           "type": "text",
+           "value": ": Both"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "See "
+       },
+       {
+        "type": "xref",
+        "key": "fig-x-a",
+        "namespace": "heading",
+        "display": "title"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "xrefDisplay": true
+   },
+   "expected": {
+    "html": "<figure id=\"fig-x\" class=\"carve-figure-group\">\n  <figure id=\"fig-x-a\" class=\"carve-figure-panel\">\n    <img src=\"a.png\" alt=\"a\">\n    <figcaption>(i) One</figcaption>\n  </figure>\n  <figcaption>Figure 1: Both</figcaption>\n</figure>\n<p>See <a href=\"#fig-x-a\">(i) One</a>.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3046",
+   "clauses": [
+    "C2-H-096",
+    "C2-H-095"
+   ],
+   "why": "C2-H-096: For a panel, the target caption is the panel's own caption and, when it has no number mark, its plain text is used without dropping an initial word or punctuation; an absent caption has an empty title.",
+   "summary": "full form of a numbered figure panel with its own caption",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "image",
+          "src": "a.png",
+          "alt": "a"
+         }
+        ],
+        "role": "image",
+        "attrs": {
+         "id": "fig-x-a"
+        },
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "(i) One"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "attrs": {
+       "id": "fig-x"
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Figure "
+          },
+          {
+           "type": "caption_number",
+           "n": 1
+          },
+          {
+           "type": "text",
+           "value": ": Both"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "See "
+       },
+       {
+        "type": "xref",
+        "key": "fig-x-a",
+        "namespace": "heading",
+        "display": "full"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "xrefDisplay": true
+   },
+   "expected": {
+    "html": "<figure id=\"fig-x\" class=\"carve-figure-group\">\n  <figure id=\"fig-x-a\" class=\"carve-figure-panel\">\n    <img src=\"a.png\" alt=\"a\">\n    <figcaption>(i) One</figcaption>\n  </figure>\n  <figcaption>Figure 1: Both</figcaption>\n</figure>\n<p>See <a href=\"#fig-x-a\">Figure 1a: (i) One</a>.</p>"
+   },
+   "from": []
+  }
  ]
 }

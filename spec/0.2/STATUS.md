@@ -1059,7 +1059,7 @@ C2-A-224 through C2-A-228 define the optional declared `carve.identity` value, u
 
 ## Engine gaps from cross-reference display forms (#6807)
 
-CC-3035 to CC-3041 stage the opt-in `xrefDisplay` forms of C2-H-096. The default remains the 0.2.0 output.
+CC-3035 to CC-3041 and CC-3045 to CC-3046 stage the opt-in `xrefDisplay` forms of C2-H-096. The default remains the 0.2.0 output.
 
 - `carve-js`: add the render option and select the requested generated text.
 - `carve-php`: port the option and selection after JavaScript.

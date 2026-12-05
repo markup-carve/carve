@@ -540,7 +540,7 @@ An interchange-only shape is a node, field, or wrapper that only a format bridge
 | an `image` with neither `src` nor `key` | writes an empty destination and reports `image-src-unknown` | writes `src=""` |
 | `xref.display` | reports the field | uses the default core text, or the selected form with `xrefDisplay: true` |
 
-`xref.display` is supplied by a tree or an extension, since Carve source has no spelling for it. The render option `xrefDisplay: true` selects `number`, `title` or `full` from a resolved caption, and keeps `page` for paged bridges. With the option off, an ordinary render still writes the heading title or the caption label and number. A heading has no core number, so its `number` and `full` forms keep the heading title. C2-H-096 defines the exact text.
+`xref.display` is supplied by a tree or an extension, since Carve source has no spelling for it. The render option `xrefDisplay: true` selects `number`, `title` or `full` from a resolved caption or figure panel, and keeps `page` for paged bridges. With the option off, an ordinary render still writes the heading title or the caption label and number. A heading has no core number, so its `number` and `full` forms keep the heading title. C2-H-096 defines the exact text.
 | blocks in `table_cell.children` | reports the loss | renders the blocks in the cell |
 | `small_caps` | writes the children | a `span` with class `smallcaps` |
 | `section` | writes the children | a `section` element |
