@@ -101865,7 +101865,7 @@
   },
   "options": {},
   "expected": {
-   "carve": "\\{{ src/server.js\\@region:start \\@code:js }}\n"
+   "carve": "\\{{ src/server.js@region:start \\@code:js }}\n"
   },
   "from": []
  },
