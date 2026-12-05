@@ -952,6 +952,13 @@
       ]
     },
     {
+      "name": "prepareLint",
+      "clauses": [
+        "C2-T-005",
+        "C2-W-103"
+      ]
+    },
+    {
       "name": "render",
       "clauses": [
         "C2-H-137"
