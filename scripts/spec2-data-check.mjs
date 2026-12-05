@@ -38,7 +38,8 @@ const FILES = {
   'close-facts': { facts: ['name', 'name'] },
   containers: { containers: ['name', 'name'] },
   'div-names': { names: ['name', 'name'], sigils: ['name', 'sigil'] },
-  'escape-contexts': { contexts: ['name', 'name'], no_escape: ['name', 'name'], no_spelling: ['name', 'name'], opener_kinds: ['name', 'name'], repairs: ['name', 'rank'] },
+  'escape-contexts': { contexts: ['name', 'name'], no_escape: ['name', 'name'], no_spelling: ['name', 'name'], opener_kinds: ['name', 'name'] },
+  'writer-repairs': { repairs: ['name', 'rank'] },
   extensions: { extensions: ['name', 'name'] },
   'heading-slug': { removed: ['code_point', 'code_point'], reversed: ['glyph', 'glyph'] },
   'include-options': { options: ['name', 'rank'] },
@@ -267,9 +268,9 @@ for (const row of data['escape-contexts']?.opener_kinds ?? []) {
   const matches = candidates.filter(entry => entry && !excluded.includes(entry.name) && Object.entries(filter ?? {}).every(([key, value]) => entry[key] === value))
   if (!matches.length || !matches.some(entry => Object.hasOwn(entry, field))) fail(`escape-contexts.json ${row.name}: parser predicate ${field} is missing`)
 }
-const repairs = data['escape-contexts']?.repairs ?? []
-if (repairs.length !== 9 || repairs.some((row, index) => row.rank !== index + 1 || !row.clauses.includes('C2-W-125'))) {
-  fail('escape-contexts.json repairs: C2-W-125 requires exactly nine ordered cases')
+const repairs = data['writer-repairs']?.repairs ?? []
+if (data['escape-contexts']?.rule?.repair_table !== 'writer-repairs.json' || repairs.length !== 9 || repairs.some((row, index) => row.rank !== index + 1 || row.clause !== 'C2-W-125')) {
+  fail('writer-repairs.json: C2-W-125 requires exactly nine ordered cases linked from escape-contexts.json')
 }
 for (const row of data['inline-braces']?.order ?? []) {
   if (row.name !== 'braced_opener') need(atoms, row.name, 'inline-braces.json', 'row of inline-atoms.json')

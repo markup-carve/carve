@@ -35,3 +35,12 @@ test('C2-W-088 treats an ordered opener by its delimiter and a comparison sign b
   assert.equal(predicate('brace_dispatch', 'braced_opener'), undefined)
   assert.ok(table.opener_kinds.every(kind => kind.predicates.every(entry => typeof entry.escape_target === 'string')))
 })
+
+test('C2-W-125 exports one ordered repair table with concrete triggers and targets', () => {
+  assert.equal(table.repair_source, 'spec/0.2/data/writer-repairs.json')
+  assert.equal(table.procedure.bare, 'parse_tree_text_bare_in_document_context')
+  assert.equal(table.procedure.verify, 'parse_complete_candidate_once')
+  assert.deepEqual(table.repairs.map(row => row.rank), [1, 2, 3, 4, 5, 6, 7, 8, 9])
+  assert.ok(table.repairs.every(row => row.when && row.escape_at && row.clause === 'C2-W-125' && !Object.hasOwn(row, 'test')))
+  assert.equal(table.procedure.on_failure, 'verify_reported_openers_only_once_then_authored_fallback_or_refuse')
+})
