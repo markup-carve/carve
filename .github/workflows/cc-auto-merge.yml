@@ -21,11 +21,14 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          # Otherwise the persisted GITHUB_TOKEN wins over the PAT and the push starts no checks.
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 24
       - name: Resolve case-only conflicts
         env:
-          CC_MERGE_TOKEN: ${{ secrets.CC_MERGE_TOKEN }}
+          # BUMP_TOKEN (org secret, Contents and Pull requests write) also opens the engine-pin PRs here.
+          CC_MERGE_TOKEN: ${{ secrets.BUMP_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/cc-auto-merge.mjs
