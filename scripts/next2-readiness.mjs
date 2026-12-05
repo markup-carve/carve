@@ -10,7 +10,7 @@ import { caseKey, caseFingerprint, classify, settle, classifyUpgrade, groupDiges
 import { catalogRole, forbiddenCatalogReports } from './next2-readiness-catalog.mjs'
 import { verifyPreparedHeads } from './next2-readiness-heads.mjs'
 import { extensionFailures, extensionGate, extensionReport } from './next2-readiness-extensions.mjs'
-import { positionsAsExpected } from './next2-readiness-match.mjs'
+import { diagnosticLinesMatch, positionsAsExpected } from './next2-readiness-match.mjs'
 import { runWriterEscapeDivergence } from './writer-escape-divergence.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -171,7 +171,7 @@ function compare(c, actual) {
     if (expected.stdout !== undefined && actual.stdout !== expected.stdout) fields.push('stdout')
     if (expected.stdoutJson !== undefined && !same(actual.stdoutJson, expected.stdoutJson)) fields.push('stdoutJson')
     if (expected.stderrCategory !== undefined && actual.stderrCategory !== expected.stderrCategory) fields.push('stderrCategory')
-    for (const key of ['stdoutDiagnostics', 'stderrDiagnostics']) if (expected[key] && !expected[key].every(w => actual[key]?.some(d => Object.entries(w).every(([name, value]) => same(d[name], value))))) fields.push(key)
+    for (const key of ['stdoutDiagnostics', 'stderrDiagnostics']) if (expected[key] !== undefined && !diagnosticLinesMatch(actual[key], expected[key])) fields.push(key)
     for (const [name, value] of Object.entries(expected.filesAfter ?? {})) if (!same(actual.filesAfter?.[name], value)) fields.push(`filesAfter:${name}`)
     return { status: fields.length ? 'fail' : 'pass', fields }
   }
