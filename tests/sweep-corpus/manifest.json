@@ -31,6 +31,11 @@
     "php": 67,
     "rs": 213
   },
+  "pending": {
+    "js": [
+      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
+    ]
+  },
   "sample": 2000,
   "accepted": [
     {
