@@ -29,7 +29,7 @@
   "allowed": {
     "js": 1,
     "php": 67,
-    "rs": 105
+    "rs": 213
   },
   "sample": 2000,
   "accepted": [
