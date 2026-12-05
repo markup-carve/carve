@@ -113433,6 +113433,707 @@
   }
  },
  "from": []
-}
+},
+  {
+   "id": "CC-3035",
+   "clauses": [
+    "C2-H-096",
+    "C2-A-116"
+   ],
+   "why": "C2-H-096: With `xrefDisplay` on, `display: \"number\"` selects the default numbered text of a caption or panel; `display: \"title\"` selects the plain text of the target caption with its label word, number mark and adjacent punctuation removed; and `display: \"full\"` selects the numbered text followed by `: ` and that title when the title is nonempty.",
+   "summary": "number form of a numbered caption",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "E=mc^2"
+       }
+      ],
+      "role": "math",
+      "attrs": {
+       "id": "e1"
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Equation "
+          },
+          {
+           "type": "caption_number",
+           "n": 1
+          },
+          {
+           "type": "text",
+           "value": ": Mass"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "See "
+       },
+       {
+        "type": "xref",
+        "key": "e1",
+        "namespace": "heading",
+        "display": "number"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "xrefDisplay": true
+   },
+   "expected": {
+    "html": "<figure id=\"e1\">\n  <p><span class=\"math display\" role=\"math\">\\[E=mc^2\\]</span></p>\n  <figcaption>Equation 1: Mass</figcaption>\n</figure>\n<p>See <a href=\"#e1\">Equation 1</a>.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3036",
+   "clauses": [
+    "C2-H-096",
+    "C2-A-116"
+   ],
+   "why": "C2-H-096: With `xrefDisplay` on, `display: \"number\"` selects the default numbered text of a caption or panel; `display: \"title\"` selects the plain text of the target caption with its label word, number mark and adjacent punctuation removed; and `display: \"full\"` selects the numbered text followed by `: ` and that title when the title is nonempty.",
+   "summary": "title form of a numbered caption",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "E=mc^2"
+       }
+      ],
+      "role": "math",
+      "attrs": {
+       "id": "e1"
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Equation "
+          },
+          {
+           "type": "caption_number",
+           "n": 1
+          },
+          {
+           "type": "text",
+           "value": ": Mass"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "See "
+       },
+       {
+        "type": "xref",
+        "key": "e1",
+        "namespace": "heading",
+        "display": "title"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "xrefDisplay": true
+   },
+   "expected": {
+    "html": "<figure id=\"e1\">\n  <p><span class=\"math display\" role=\"math\">\\[E=mc^2\\]</span></p>\n  <figcaption>Equation 1: Mass</figcaption>\n</figure>\n<p>See <a href=\"#e1\">Mass</a>.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3037",
+   "clauses": [
+    "C2-H-096",
+    "C2-A-116"
+   ],
+   "why": "C2-H-096: With `xrefDisplay` on, `display: \"number\"` selects the default numbered text of a caption or panel; `display: \"title\"` selects the plain text of the target caption with its label word, number mark and adjacent punctuation removed; and `display: \"full\"` selects the numbered text followed by `: ` and that title when the title is nonempty.",
+   "summary": "full form of a numbered caption",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "E=mc^2"
+       }
+      ],
+      "role": "math",
+      "attrs": {
+       "id": "e1"
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Equation "
+          },
+          {
+           "type": "caption_number",
+           "n": 1
+          },
+          {
+           "type": "text",
+           "value": ": Mass"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "See "
+       },
+       {
+        "type": "xref",
+        "key": "e1",
+        "namespace": "heading",
+        "display": "full"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "xrefDisplay": true
+   },
+   "expected": {
+    "html": "<figure id=\"e1\">\n  <p><span class=\"math display\" role=\"math\">\\[E=mc^2\\]</span></p>\n  <figcaption>Equation 1: Mass</figcaption>\n</figure>\n<p>See <a href=\"#e1\">Equation 1: Mass</a>.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3038",
+   "clauses": [
+    "C2-H-096",
+    "C2-A-116"
+   ],
+   "why": "C2-H-096: For a heading, `title` and `full` select its plain text, and `number` also selects that text because core headings have no number.",
+   "summary": "number form of an unnumbered heading",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "attrs": {
+       "id": "intro"
+      },
+      "children": [
+       {
+        "type": "text",
+        "value": "Introduction"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "See "
+       },
+       {
+        "type": "xref",
+        "key": "intro",
+        "namespace": "heading",
+        "display": "number"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "xrefDisplay": true,
+    "sections": false
+   },
+   "expected": {
+    "html": "<h1 id=\"intro\">Introduction</h1>\n<p>See <a href=\"#intro\">Introduction</a>.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3039",
+   "clauses": [
+    "C2-H-096",
+    "C2-A-116"
+   ],
+   "why": "C2-H-096: For a heading, `title` and `full` select its plain text, and `number` also selects that text because core headings have no number.",
+   "summary": "full form of an unnumbered heading",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "attrs": {
+       "id": "intro"
+      },
+      "children": [
+       {
+        "type": "text",
+        "value": "Introduction"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "See "
+       },
+       {
+        "type": "xref",
+        "key": "intro",
+        "namespace": "heading",
+        "display": "full"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "xrefDisplay": true,
+    "sections": false
+   },
+   "expected": {
+    "html": "<h1 id=\"intro\">Introduction</h1>\n<p>See <a href=\"#intro\">Introduction</a>.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3040",
+   "clauses": [
+    "C2-H-096",
+    "C2-A-116"
+   ],
+   "why": "C2-H-096: `display: \"page\"` always selects the default text: page numbers belong to paged bridges.",
+   "summary": "page form stays with paged bridges",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "E=mc^2"
+       }
+      ],
+      "role": "math",
+      "attrs": {
+       "id": "e1"
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Equation "
+          },
+          {
+           "type": "caption_number",
+           "n": 1
+          },
+          {
+           "type": "text",
+           "value": ": Mass"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "See "
+       },
+       {
+        "type": "xref",
+        "key": "e1",
+        "namespace": "heading",
+        "display": "page"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "xrefDisplay": true
+   },
+   "expected": {
+    "html": "<figure id=\"e1\">\n  <p><span class=\"math display\" role=\"math\">\\[E=mc^2\\]</span></p>\n  <figcaption>Equation 1: Mass</figcaption>\n</figure>\n<p>See <a href=\"#e1\">Equation 1</a>.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3041",
+   "clauses": [
+    "C2-H-096",
+    "C2-A-116"
+   ],
+   "why": "C2-H-096: With `xrefDisplay` off, or with no `display` on the `xref`, this is the text for every resolved cross-reference.",
+   "summary": "display field is inert with xrefDisplay off",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "E=mc^2"
+       }
+      ],
+      "role": "math",
+      "attrs": {
+       "id": "e1"
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Equation "
+          },
+          {
+           "type": "caption_number",
+           "n": 1
+          },
+          {
+           "type": "text",
+           "value": ": Mass"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "See "
+       },
+       {
+        "type": "xref",
+        "key": "e1",
+        "namespace": "heading",
+        "display": "title"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<figure id=\"e1\">\n  <p><span class=\"math display\" role=\"math\">\\[E=mc^2\\]</span></p>\n  <figcaption>Equation 1: Mass</figcaption>\n</figure>\n<p>See <a href=\"#e1\">Equation 1</a>.</p>"
+   },
+   "from": []
+  }
+,
+  {
+   "id": "CC-3045",
+   "clauses": [
+    "C2-H-096",
+    "C2-H-095"
+   ],
+   "why": "C2-H-096: For a panel, the target caption is the panel's own caption and, when it has no number mark, its plain text is used without dropping an initial word or punctuation; an absent caption has an empty title.",
+   "summary": "title form of a numbered figure panel with its own caption",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "image",
+          "src": "a.png",
+          "alt": "a"
+         }
+        ],
+        "role": "image",
+        "attrs": {
+         "id": "fig-x-a"
+        },
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "(i) One"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "attrs": {
+       "id": "fig-x"
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Figure "
+          },
+          {
+           "type": "caption_number",
+           "n": 1
+          },
+          {
+           "type": "text",
+           "value": ": Both"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "See "
+       },
+       {
+        "type": "xref",
+        "key": "fig-x-a",
+        "namespace": "heading",
+        "display": "title"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "xrefDisplay": true
+   },
+   "expected": {
+    "html": "<figure id=\"fig-x\" class=\"carve-figure-group\">\n  <figure id=\"fig-x-a\" class=\"carve-figure-panel\">\n    <img src=\"a.png\" alt=\"a\">\n    <figcaption>(i) One</figcaption>\n  </figure>\n  <figcaption>Figure 1: Both</figcaption>\n</figure>\n<p>See <a href=\"#fig-x-a\">(i) One</a>.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3046",
+   "clauses": [
+    "C2-H-096",
+    "C2-H-095"
+   ],
+   "why": "C2-H-096: For a panel, the target caption is the panel's own caption and, when it has no number mark, its plain text is used without dropping an initial word or punctuation; an absent caption has an empty title.",
+   "summary": "full form of a numbered figure panel with its own caption",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "2.0",
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "image",
+          "src": "a.png",
+          "alt": "a"
+         }
+        ],
+        "role": "image",
+        "attrs": {
+         "id": "fig-x-a"
+        },
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "(i) One"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "attrs": {
+       "id": "fig-x"
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Figure "
+          },
+          {
+           "type": "caption_number",
+           "n": 1
+          },
+          {
+           "type": "text",
+           "value": ": Both"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "See "
+       },
+       {
+        "type": "xref",
+        "key": "fig-x-a",
+        "namespace": "heading",
+        "display": "full"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "xrefDisplay": true
+   },
+   "expected": {
+    "html": "<figure id=\"fig-x\" class=\"carve-figure-group\">\n  <figure id=\"fig-x-a\" class=\"carve-figure-panel\">\n    <img src=\"a.png\" alt=\"a\">\n    <figcaption>(i) One</figcaption>\n  </figure>\n  <figcaption>Figure 1: Both</figcaption>\n</figure>\n<p>See <a href=\"#fig-x-a\">Figure 1a: (i) One</a>.</p>"
+   },
+   "from": []
+  }
  ]
 }
