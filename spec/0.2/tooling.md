@@ -240,6 +240,7 @@ A caller reads the `document` of a `prepareLint` handle as the root tree resolve
 | `--extensions` | JSON | the option `extensions`, standard extensions only (C2-T-010) |
 | `--extension-options` | JSON | the renderer options of those extensions (C2-T-010) |
 | `--json` | switch | writes a diagnostics report (C2-T-021) instead of lines |
+| `--llms` | switch | writes the compact lint summary of C2-T-061 instead of lines |
 | `--includes` | switch, on | expands includes (C2-T-018) |
 | `--include-root` | path | the containment root of includes (C2-N-004) |
 | `--fix` | switch | rewrites the findings of the rules that are on and have a fix (C2-T-049) |
@@ -248,6 +249,8 @@ A caller reads the `document` of a `prepareLint` handle as the root tree resolve
 | `--ignore` | file, repeatable | drops the entries of that file (C2-T-052) |
 
 **C2-T-031** `lint` writes the entries that the call `lint` returns, as lines or as a report, and ends a file with status 1 when an entry has the severity `warning` or `error`; a run of hints alone ends with 0. The call `lint` returns the record of its run (C2-W-103): the entries of its parse in the parse channel and its findings in the lint channel (C2-W-113), as 0.1 lint reported an unclosed fence. A rule that is off by default, as the `djot-` rules are, is turned on by its id in `--rules`. A migration notice, as the `deprecated-` rules are, is on for a document that declares a Carve version below 0.2 and under `--upgrade`, and `--rules` turns it on or off by its id over both (C2-W-156).
+
+**C2-T-061** `lint --llms` writes one UTF-8 summary of the retained entries across all input files, followed by a line feed, on standard output. It does not change `lint`'s exit status. With no entries it writes `No lint findings.`. Otherwise the first line is `N lint finding(s) across R rule(s).`, with singular forms for one. Entries group by code in code-point order; each group is `CODE (COUNT) [CLAUSES]`, then `  Fix: GUIDANCE`, then `  At: LOCATIONS`. `CLAUSES` is the row's clause ids from `data/lint-rules.json` joined by comma and space, or `clause unavailable`; `GUIDANCE` is the exact line from `data/lint-guidance.json` when present. Otherwise it is the last sentence of the row's first message beginning with an imperative verb, with whitespace folded, or `Check CODE at the listed positions against its clause.`. Guidance over 160 Unicode scalar values keeps its first and last 76 separated by ` ... `. Locations retain finding order, use `line:column`, and include the entry's file id and colon for an included file or for every file of a multi-file run. A file id over 80 Unicode scalar values keeps its first 25 and last 50 separated by `...`. Each group shows at most eight locations, followed by `, +N more` for the rest. The summary shows at most twenty groups and stops before adding a group that would take the current text above 3900 UTF-8 bytes. If groups remain, the last line is `Truncated: N rules omitted.`. `--llms` cannot be combined with `--json` or `--fix`; such a run is refused with `usage`.
 
 **C2-T-042** `lint` reads `headingIds` (C2-H-131), so a host lints with the heading ids it renders with; it reads no other render option. A rule that compares a fragment with the ids of the rendered HTML, as `broken-fragment-link` does, compares it with the heading ids that value generates: under `lower` the heading `= Alpha` has the id `alpha`, so a link to `#alpha` reports nothing, and under the default `keep-case` it has the id `Alpha`, so the same link reports the case-only message that names `Alpha`. Under `off` a heading has no generated id.
 
@@ -344,7 +347,7 @@ The 0.1 commands, flags and reports that this document does not carry over are l
 | Commands | 5 |
 | Input and output | 9 |
 | Diagnostics and reports | 7 |
-| Command flags | 19 |
+| Command flags | 20 |
 | Exit codes | 4 |
 | **Total** | **61** |
 
