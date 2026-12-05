@@ -63,6 +63,7 @@ const FILES = {
   'table-marks': { span_marks: ['mark', 'mark'], alignment_marks: ['mark', 'mark'], vertical_marks: ['mark', 'mark'], attributes: ['name', 'name'] },
   'url-policy': { probe_removes: ['name', 'name'], dropped_attributes: ['name', 'name'], url_list_attributes: ['name', 'name'], style_patterns: ['text', 'text'], profiles: ['name', 'name'] },
   'task-states': { states: ['char', 'char'] },
+  'typography-locales': { locales: ['locale', 'locale'] },
   'upgrade-map': { source: ['id', 'id'], tree: ['id', 'id'] },
   'unicode-categories': { categories: ['name', 'name'] },
 }

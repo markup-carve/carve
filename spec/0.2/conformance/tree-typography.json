@@ -261,6 +261,40 @@
           }
         ]
       }
+    },
+    {
+      "name": "quotes around a URL and sentence ellipsis",
+      "locale": "en",
+      "input": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "See \"https://x.test/a--b\"..."
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "See “https://x.test/a--b”…"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
