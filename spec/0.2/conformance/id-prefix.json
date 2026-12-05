@@ -274,6 +274,31 @@
       "expected": {
         "html": "<table>\n  <tbody>\n    <tr><th scope=\"row\" id=\"user-1-r\" style=\"vertical-align: middle;\">r</th><td headers=\"user-1-r\">x</td></tr>\n  </tbody>\n</table>"
       }
+    },
+    {
+      "id": "IP-011",
+      "summary": "standard image fence prefixes authored image id and name",
+      "clauses": [
+        "C2-H-223",
+        "C2-X-059"
+      ],
+      "kind": "render",
+      "input": "{name=cookie #image}\n```img\n<svg><rect/></svg>\n```\n",
+      "options": {
+        "idPrefix": "u-",
+        "extensions": [
+          "carve.imgFence.img"
+        ],
+        "renderers": {
+          "carve.imgFence.img": "standard"
+        }
+      },
+      "before": {
+        "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%2F%3E%3C%2Fsvg%3E\" alt=\"\" id=\"image\" name=\"cookie\">"
+      },
+      "expected": {
+        "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%2F%3E%3C%2Fsvg%3E\" alt=\"\" id=\"u-image\" name=\"u-cookie\">"
+      }
     }
   ]
 }
