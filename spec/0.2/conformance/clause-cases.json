@@ -63478,7 +63478,7 @@
   "C2-T-005",
   "C2-A-203"
  ],
- "why": "C2-T-005: Each also takes an optional annotation-range sidecar. C2-A-203: With the annotation-range sidecar, a reader also checks that each id identifies one range whose start or end path is that node or a descendant.",
+ "why": "C2-T-005: `decodeTree` and `validateTree` also take an optional annotation-range sidecar. C2-A-203: With the annotation-range sidecar, a reader also checks that each id identifies one range whose start or end path is that node or a descendant.",
  "summary": "a tree reader accepts a matching annotation range",
  "kind": "tree",
  "tree": {
