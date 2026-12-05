@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-05T14:55:47.692Z",
+  "generatedAt": "2026-12-05T15:06:22.528Z",
   "engineHeads": {
     "carve-js": "454d7c6a9d018d62e3c79751e0b4de82f8e5484b",
-    "carve-php": "0314273f75318d6609028a8a6c1e20342b0c3568",
+    "carve-php": "ea6bb9e6e2a2193c76de93223bd780ece1a0533d",
     "carve-rs": "5089efb00793484340c5b31b03888c215e370a17"
   },
   "areas": [
@@ -67,10 +67,10 @@
       },
       "cli": {
         "pass": 226,
-        "fail": 4,
+        "fail": 6,
         "unsupported": 0,
-        "total": 230,
-        "rate": 98.26
+        "total": 232,
+        "rate": 97.41
       },
       "lint": {
         "pass": 859,
@@ -160,10 +160,10 @@
       },
       "cli": {
         "pass": 226,
-        "fail": 4,
+        "fail": 6,
         "unsupported": 0,
-        "total": 230,
-        "rate": 98.26
+        "total": 232,
+        "rate": 97.41
       },
       "lint": {
         "pass": 859,
@@ -180,11 +180,11 @@
         "rate": 99.75
       },
       "examples": {
-        "pass": 853,
-        "fail": 5,
+        "pass": 855,
+        "fail": 3,
         "unsupported": 0,
         "total": 858,
-        "rate": 99.42
+        "rate": 99.65
       },
       "extensions": {
         "pass": 160,
@@ -194,11 +194,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 182,
-        "fail": 1,
+        "pass": 183,
+        "fail": 0,
         "unsupported": 0,
         "total": 183,
-        "rate": 99.45
+        "rate": 100
       },
       "upgrade": null
     },
@@ -247,10 +247,10 @@
       },
       "cli": {
         "pass": 226,
-        "fail": 4,
+        "fail": 6,
         "unsupported": 0,
-        "total": 230,
-        "rate": 98.26
+        "total": 232,
+        "rate": 97.41
       },
       "lint": {
         "pass": 859,
