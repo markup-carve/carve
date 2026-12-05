@@ -16,7 +16,7 @@ One corpus for every engine. Three core JSON files have one schema (`schema.json
 
 `id-prefix.json` holds the staged C2-H-223 HTML cases (IP-001 to IP-010). Each case records the output of the current engine in `before` and the output with `idPrefix` in `expected`. Its `status` is `staged`, so the shared readiness runner does not load it until the engines implement the render option. A port runs these cases directly before adopting them into the shared gate.
 
-`writer-escape-stage-b.json` holds the staged C2-W-088 output decisions. It records the current shared expectation in `before` and the Stage B decision in `expected`. CC-2627 changes; CC-2165 is an unchanged guard for the nested bare constructs required by the signed-off #6772 output. The readiness runner does not load this file until the engine writer ports adopt Stage B, so the existing engines keep their shared clause-case expectations.
+`writer-escape-stage-b.json` records the adopted C2-W-088 output decisions. Its `before` and `expected` bytes now match the shared clause cases: CC-2627 has the Stage B bytes ruled on #6579, and CC-2165 keeps the nested bare-construct bytes required by #6772. The readiness runner reads the shared clause cases rather than this reference file. Engine pins move with each Stage B port.
 
 ## Examples
 

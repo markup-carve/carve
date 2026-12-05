@@ -101843,10 +101843,11 @@
   "id": "CC-2627",
   "clauses": [
    "C2-W-088",
-   "C2-W-092"
+   "C2-W-092",
+   "C2-I-090"
   ],
-  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-092: A paragraph line is tested for reading as a block opener or as an interrupter.",
-  "summary": "an include-shaped paragraph escapes its opening brace (includes.md:245)",
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-092: A paragraph line is tested for reading as a block opener or as an interrupter. C2-I-090: A sigil starts a form only at the start of the content or after a character outside the Unicode letter-or-number class.",
+  "summary": "Stage B ruling on #6579: an include-shaped paragraph escapes its opening brace but leaves a nonopening mention sigil bare (includes.md:245)",
   "kind": "write",
   "tree": {
    "type": "document",
@@ -101865,7 +101866,7 @@
   },
   "options": {},
   "expected": {
-   "carve": "\\{{ src/server.js\\@region:start \\@code:js }}\n"
+   "carve": "\\{{ src/server.js@region:start \\@code:js }}\n"
   },
   "from": []
  },
