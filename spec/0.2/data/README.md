@@ -42,6 +42,7 @@ The files are normative together with the clauses they cite. Every row has a `cl
 | `schemas/carve-style.schema.json` | the optional `carve.style` value |
 | `schemas/carve-annotation.schema.json` | the optional `carve.annotation` value |
 | `schemas/carve-identity.schema.json` | the optional `carve.identity` value |
+| `schemas/carve-range.schema.json` | the optional `carve.range` annotation-range value |
 
 Each file has a JSON Schema in `schemas/`, named after it. The schema says what every field means and which values it takes. A field that is absent from a row does not apply to that row. No value is left open.
 

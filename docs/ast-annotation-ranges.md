@@ -111,11 +111,29 @@ The paragraph's children are elided here. A reader checks this namespace in two 
 
 Parsing Carve source never produces this namespace. The HTML renderer and the Carve writer ignore it, and the writer reports no loss for it, because data is not content. Tree equality does compare it.
 
+## Typed comment, revision and bookmark ranges
+
+A host may declare the optional `carve.range` namespace at version `"1"` with no slots. The range then carries one of three values under `data.carve.range`:
+
+```json
+{"kind":"comment","thread":[{"id":"m1","text":"Check this sentence.","author":"Ada"}]}
+```
+
+```json
+{"kind":"revision","operation":"replace","before":"Draft","after":"Final","author":"Ada"}
+```
+
+```json
+{"kind":"bookmark","name":"review-start"}
+```
+
+A comment thread has at least one message. Each message has nonempty `id` and `text`, and may have nonempty `author` and `createdAt`. A revision records `insert`, `delete` or `replace`, with `before` and `after` strings, which may be empty, and optional nonempty `author` and `createdAt`. A bookmark has a nonempty `name`. These objects are closed. A reader that understands version 1 checks the `carve-range.schema.json` value schema; it preserves a different optional version as opaque data. The core renderer and writer ignore the values.
+
 ## Ids and kinds belong to the host
 
 `id` is the host's own name for the annotation. It is not `attrs.id`, which the author wrote and which renders as an HTML anchor. A review comment keeps its id in the host's store; the sidecar says where that id currently points.
 
-The 0.2 sidecar has no `kind` field. A host that distinguishes comments, search hits, and cursors puts that in `data` under its own declared namespace, for example `{"org.example.review": {"kind": "comment"}}`. A reader keeps unknown optional `data` on a range and refuses an undeclared key.
+The 0.2 sidecar has no top-level `kind` field. The standard `carve.range` namespace carries the three typed kinds above. A host with another kind, such as a search hit or cursor, puts it in its own declared optional namespace, for example `{"org.example.review": {"kind": "search-hit"}}`. A reader keeps unknown optional `data` on a range and refuses an undeclared key.
 
 ## Edits and writing
 
@@ -132,7 +150,8 @@ Carve source has no spelling for a range, and the writer ignores `carve.annotati
 - two ranges with one `id`;
 - a `path` that names no node of the tree;
 - an `offset` past the end of the node's annotation text, or inside the bytes of one character;
-- a `data` key not declared on the root or envelope.
+- a `data` key not declared on the root or envelope;
+- a version 1 `carve.range` value that fails its closed schema.
 
 ## Changed since 0.1
 
@@ -141,4 +160,4 @@ Carve source has no spelling for a range, and the writer ignores `carve.annotati
 - The `carve.annotation` data namespace is new: it lets a node list the ranges that touch it.
 - The projection reads `value`, `alt`, and `smart_punctuation.source`. The 0.1 `content` and `text` fields no longer exist; raw nodes and comments hold their text in `value`.
 
-**Specification (external):** [AST: tree and sidecars](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#tree-and-sidecars), [extension nodes, foreign data and resources](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#extension-nodes-foreign-data-and-resources), [standard data namespaces](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#standard-data-namespaces), [tooling: library calls](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#library), [`annotation-ranges.schema.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/annotation-ranges.schema.json), [`carve-annotation.schema.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/schemas/carve-annotation.schema.json).
+**Specification (external):** [AST: tree and sidecars](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#tree-and-sidecars), [extension nodes, foreign data and resources](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#extension-nodes-foreign-data-and-resources), [standard data namespaces](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#standard-data-namespaces), [tooling: library calls](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#library), [`annotation-ranges.schema.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/annotation-ranges.schema.json), [`carve-annotation.schema.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/schemas/carve-annotation.schema.json), [`carve-range.schema.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/schemas/carve-range.schema.json).

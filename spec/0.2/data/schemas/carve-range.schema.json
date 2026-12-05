@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "carve.range version 1 value",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["kind", "thread"],
+      "properties": {
+        "kind": { "const": "comment" },
+        "thread": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "required": ["id", "text"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "text": { "type": "string", "minLength": 1 },
+              "author": { "type": "string", "minLength": 1 },
+              "createdAt": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["kind", "operation", "before", "after"],
+      "properties": {
+        "kind": { "const": "revision" },
+        "operation": { "enum": ["insert", "delete", "replace"] },
+        "before": { "type": "string" },
+        "after": { "type": "string" },
+        "author": { "type": "string", "minLength": 1 },
+        "createdAt": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["kind", "name"],
+      "properties": {
+        "kind": { "const": "bookmark" },
+        "name": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

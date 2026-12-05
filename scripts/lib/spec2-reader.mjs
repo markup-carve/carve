@@ -6,6 +6,7 @@
 // extensions beyond the standard ones, annotation ids against ranges, srcByteLength against source.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { Ajv2020 } from 'ajv/dist/2020.js'
 
 const load = (spec, name) => JSON.parse(readFileSync(join(spec, 'data', name), 'utf8'))
 
@@ -18,6 +19,7 @@ export function readerChecks (spec) {
   const standard = new Map(load(spec, 'extensions.json').extensions.map(ext => [ext.name, ext]))
   const slots = load(spec, 'node-slots.json').nodes
   const limits = Object.fromEntries(load(spec, 'limits.json').limits.map(limit => [limit.name, limit.value]))
+  const rangeValueValid = new Ajv2020({ strict: true }).compile(load(spec, 'schemas/carve-range.schema.json'))
   const isNode = (value) => value !== null && typeof value === 'object' && !Array.isArray(value) && NODE_TYPES.has(value.type)
   const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
   const qualified = (name) => typeof name === 'string' && name.includes('.')
@@ -58,6 +60,9 @@ export function readerChecks (spec) {
       declared.set(decl.name, decl)
       if (decl.name === 'carve.identity' && decl.version === '1' && (decl.required || decl.slots.length !== 0)) {
         add('/extensions', 'C2-A-224', 'carve.identity version 1 must be optional and have no slots')
+      }
+      if (decl.name === 'carve.range' && decl.version === '1' && (decl.required || decl.slots.length !== 0)) {
+        add('/extensions', 'C2-A-214', 'carve.range version 1 must be optional and have no slots')
       }
       if (decl.required && !(standard.get(decl.name)?.version === decl.version)) add('/extensions', 'C2-A-018', `${decl.name} is required and not implemented`)
     }
@@ -325,6 +330,9 @@ export function readerChecks (spec) {
         for (const [name, value] of Object.entries(isObject(range.data) ? range.data : {})) {
           if (!declared.has(name)) add(`/ranges/${index}/data`, 'C2-A-029', `the data key ${name} has no declaration`)
           if (nodeShaped(value)) add(`/ranges/${index}/data/${name}`, 'C2-A-189', 'a node-shaped object inside data')
+          if (name === 'carve.range' && declared.get(name)?.version === '1' && !rangeValueValid(value)) {
+            add(`/ranges/${index}/data/carve.range`, 'C2-A-214', 'invalid carve.range version 1 value')
+          }
         }
         for (const side of ['start', 'end']) {
           const endpoint = range[side]
