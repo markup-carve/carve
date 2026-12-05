@@ -102,3 +102,11 @@ test('automation extracts renumberings for a PR body in one pass', () => {
   const renames = renamesFromLog('cc-merge: renumbered CC-2815 -> CC-2818, CC-2816 -> CC-2819\n')
   assert.equal(rewriteIds('CC-2815 and CC-2816', renames), 'CC-2818 and CC-2819')
 })
+
+import { shouldInspectMergeability } from '../scripts/cc-auto-merge.mjs'
+
+test('automation examines unresolved GitHub mergeability after polling', () => {
+  assert.equal(shouldInspectMergeability('CONFLICTING'), true)
+  assert.equal(shouldInspectMergeability('UNKNOWN'), true)
+  assert.equal(shouldInspectMergeability('MERGEABLE'), false)
+})

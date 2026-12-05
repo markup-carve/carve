@@ -10,6 +10,10 @@ export function onlyCaseConflict(paths) {
   return paths.length === 1 && paths[0] === CASES_PATH
 }
 
+export function shouldInspectMergeability(value) {
+  return value === 'CONFLICTING' || value === 'UNKNOWN'
+}
+
 export function renamesFromLog(log) {
   const line = log.split('\n').find((part) => part.startsWith('cc-merge: renumbered '))
   if (!line) return {}
@@ -40,13 +44,15 @@ function attempt(pr, root, env) {
   run('node', ['scripts/spec2-conformance.mjs', '--check'], dir, env)
   const renames = renamesFromLog(result.stdout)
   const body = pr.body ?? ''
-  const updated = rewriteIds(body, renames)
   run('git', ['-c', 'user.name=carve-cc-merge', '-c', 'user.email=cc-merge@users.noreply.github.com', 'commit', '-m', `Merge main and renumber clause cases for #${pr.number}`], dir, env)
   // A normal push fails if the contributor changed the branch during validation.
   run('git', ['push', 'origin', `HEAD:refs/heads/${pr.headRefName}`], dir, env)
-  if (updated !== body) run('gh', ['pr', 'edit', String(pr.number), '--repo', env.GITHUB_REPOSITORY, '--body', updated], root, env)
+  const currentBody = JSON.parse(run('gh', ['pr', 'view', String(pr.number), '--repo', env.GITHUB_REPOSITORY, '--json', 'body'], root, env)).body ?? ''
+  const updated = currentBody === body ? rewriteIds(currentBody, renames) : currentBody
+  if (updated !== currentBody) run('gh', ['pr', 'edit', String(pr.number), '--repo', env.GITHUB_REPOSITORY, '--body', updated], root, env)
   const pairs = Object.entries(renames).map(([a, b]) => `${a} -> ${b}`).join(', ')
-  run('gh', ['pr', 'comment', String(pr.number), '--repo', env.GITHUB_REPOSITORY, '--body', `Automatic clause-case merge after main moved. ${pairs || 'No IDs changed.'}`], root, env)
+  const bodyNote = currentBody === body ? '' : ' The PR body changed during validation, so its IDs were left for the author to update.'
+  run('gh', ['pr', 'comment', String(pr.number), '--repo', env.GITHUB_REPOSITORY, '--body', `Automatic clause-case merge after main moved. ${pairs || 'No IDs changed.'}${bodyNote}`], root, env)
 }
 
 function main() {
@@ -58,10 +64,13 @@ function main() {
   for (let poll = 0; poll < 3; poll++) {
     const prs = JSON.parse(run('gh', ['pr', 'list', '--repo', env.GITHUB_REPOSITORY, '--state', 'open', '--limit', '200', '--json', 'number,body,headRefName,headRepositoryOwner,isCrossRepository,mergeable'], root, env))
     for (const pr of prs.filter((item) => item.mergeable === 'CONFLICTING')) selected.set(pr.number, pr)
+    if (poll === 2 || !prs.some((item) => item.mergeable === 'UNKNOWN')) {
+      for (const pr of prs.filter((item) => item.mergeable === 'UNKNOWN')) selected.set(pr.number, pr)
+    }
     if (!prs.some((item) => item.mergeable === 'UNKNOWN')) break
     if (poll < 2) spawnSync('sleep', ['20'])
   }
-  for (const pr of selected.values()) {
+  for (const pr of [...selected.values()].filter((item) => shouldInspectMergeability(item.mergeable))) {
     try { attempt(pr, root, env) } catch (error) { console.error(`#${pr.number}: ${error.message}`); process.exitCode = 1 }
   }
 }
