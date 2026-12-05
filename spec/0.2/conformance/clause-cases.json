@@ -114166,5 +114166,94 @@
   },
   "from": []
  }
+ ,
+{
+ "id": "CC-3049",
+ "clauses": [
+  "C2-H-065",
+  "C2-H-096",
+  "C2-B-207"
+ ],
+ "why": "C2-H-096: The first top-level caption number mark counts even when it is in a later caption block; title selection removes that mark, its label word in that block and adjacent punctuation, keeps the text of earlier blocks and joins blocks with one space.",
+ "summary": "a later caption number mark numbers the target and leaves earlier caption text in title selection (#7638)",
+ "kind": "render",
+ "tree": {
+  "type": "document",
+  "astVersion": "2.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "math",
+      "display": true,
+      "value": "E=mc^2"
+     }
+    ],
+    "role": "math",
+    "attrs": {
+     "id": "e1"
+    },
+    "caption": {
+     "type": "caption",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "Intro"
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "Equation "
+        },
+        {
+         "type": "caption_number",
+         "n": 1
+        },
+        {
+         "type": "text",
+         "value": ": Mass"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "See "
+     },
+     {
+      "type": "xref",
+      "key": "e1",
+      "namespace": "heading",
+      "display": "title"
+     },
+     {
+      "type": "text",
+      "value": "."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {
+  "xrefDisplay": true
+ },
+ "expected": {
+  "html": "<figure id=\"e1\">\n  <p><span class=\"math display\" role=\"math\">\\[E=mc^2\\]</span></p>\n  <figcaption>\n    <p>Intro</p>\n    <p>Equation 1: Mass</p>\n  </figcaption>\n</figure>\n<p>See <a href=\"#e1\">Intro Mass</a>.</p>"
+ },
+ "from": []
+}
  ]
 }
