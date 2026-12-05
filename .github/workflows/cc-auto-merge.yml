@@ -1,0 +1,33 @@
+name: Resolve clause case ID conflicts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'spec/0.2/conformance/clause-cases.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cc-auto-merge
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          # Otherwise the persisted GITHUB_TOKEN wins over the PAT and the push starts no checks.
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Resolve case-only conflicts
+        env:
+          CC_MERGE_TOKEN: ${{ secrets.CC_MERGE_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/cc-auto-merge.mjs
