@@ -936,6 +936,16 @@
       ]
     },
     {
+      "name": "renderDiff",
+      "clauses": [
+        "C2-T-055",
+        "C2-H-219",
+        "C2-H-220",
+        "C2-H-221",
+        "C2-H-222"
+      ]
+    },
+    {
       "name": "renderView",
       "clauses": [
         "C2-T-054",
