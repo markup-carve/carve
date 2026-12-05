@@ -116146,6 +116146,117 @@
    ]
   },
   "from": []
+ },
+  {
+  "id": "CC-3061",
+  "clauses": [
+   "C2-I-046",
+   "C2-I-048",
+   "C2-W-107"
+  ],
+  "why": "Catalog slash-emphasis-across-lines: each formed bare slash emphasis span that directly contains a soft line break; a braced emphasis span and a bare star strong span are excluded (C2-I-046, C2-I-048, C2-W-107)",
+  "summary": "a bare slash emphasis across a prose line break",
+  "kind": "lint",
+  "input": "open /help\nand his/ her account\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "slash-emphasis-across-lines",
+     "line": 1,
+     "column": 6,
+     "endLine": 2,
+     "endColumn": 9,
+     "channel": "lint",
+     "severity": "hint"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3062",
+  "clauses": [
+   "C2-I-046",
+   "C2-I-048",
+   "C2-W-107"
+  ],
+  "why": "Catalog slash-emphasis-across-lines: each formed bare slash emphasis span that directly contains a soft line break; a braced emphasis span and a bare star strong span are excluded (C2-I-046, C2-I-048, C2-W-107)",
+  "summary": "a deliberate bare slash emphasis across a line break",
+  "kind": "lint",
+  "input": "an /italic phrase that\nwraps/ here\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "slash-emphasis-across-lines",
+     "line": 1,
+     "column": 4,
+     "endLine": 2,
+     "endColumn": 7,
+     "channel": "lint",
+     "severity": "hint"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3063",
+  "clauses": [
+   "C2-I-046",
+   "C2-I-048",
+   "C2-W-107"
+  ],
+  "why": "Catalog slash-emphasis-across-lines: each formed bare slash emphasis span that directly contains a soft line break; a braced emphasis span and a bare star strong span are excluded (C2-I-046, C2-I-048, C2-W-107)",
+  "summary": "single-line bare slash emphasis stays silent",
+  "kind": "lint",
+  "input": "an /italic/ word and his/her account\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "slash-emphasis-across-lines"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3064",
+  "clauses": [
+   "C2-I-046",
+   "C2-I-048",
+   "C2-W-107"
+  ],
+  "why": "Catalog slash-emphasis-across-lines: each formed bare slash emphasis span that directly contains a soft line break; a braced emphasis span and a bare star strong span are excluded (C2-I-046, C2-I-048, C2-W-107)",
+  "summary": "braced slash emphasis across a line break stays silent",
+  "kind": "lint",
+  "input": "an {/italic phrase that\nwraps/} here\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "slash-emphasis-across-lines"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3065",
+  "clauses": [
+   "C2-I-046",
+   "C2-I-048",
+   "C2-W-107"
+  ],
+  "why": "Catalog slash-emphasis-across-lines: each formed bare slash emphasis span that directly contains a soft line break; a braced emphasis span and a bare star strong span are excluded (C2-I-046, C2-I-048, C2-W-107)",
+  "summary": "escaped slash in prose stays silent",
+  "kind": "lint",
+  "input": "open \\/help\nand his/ her account\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "slash-emphasis-across-lines"
+   ]
+  },
+  "from": []
  }
  ]
 }
