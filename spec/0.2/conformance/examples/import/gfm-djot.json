@@ -828,6 +828,17 @@
    }
   },
   {
+   "id": "import-djot-note-reference-uppercase-id-6207",
+   "importFormat": "djot",
+   "input": "[x](u){ID=q} a[^1]{ID=q}\n\n[^1]: one\n",
+   "options": {},
+   "expected": {
+    "carve": "[x](u){#q} a[^1]{#q}\n\n[^1]: one\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   }
+  },
+  {
    "id": "import-djot-superscript-footnote-ref-7561",
    "importFormat": "djot",
    "input": "a {^[x](#n)^}{.footnote-ref} b\n",
@@ -1968,6 +1979,17 @@
    "options": {},
    "expected": {
     "carve": "x\n\n“”\n"
+   }
+  },
+  {
+   "id": "CC-3117",
+   "importFormat": "djot",
+   "input": "# %% x\n\n[[q][z]][%% x]\n",
+   "options": {},
+   "expected": {
+    "carve": "= \\%% x\n\n[[q][z]](#x)\n",
+    "diagnostics": [{ "code": "structure-unspellable" }],
+    "diagnosticsComplete": true
    }
   }
  ]

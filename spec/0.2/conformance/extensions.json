@@ -3370,6 +3370,17 @@
       "input": "= Foo\n\nSee [Foo][].\n",
       "options": {"profile": "comment", "extensions": ["carve.headingPermalinks"]},
       "expected": {"html": "<p># Foo ¶</p>\n<p>See [Foo][].</p>"}
+    },
+    {
+      "id": "EXT-160",
+      "extension": "carve.wiki",
+      "summary": "idPrefix maps a standard wikilink fragment and anchor name (carve-js#6255)",
+      "clauses": ["C2-H-223", "C2-X-057"],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": ":wiki[#config]{name=cookie}\n",
+      "options": {"extensions": ["carve.wiki"], "renderers": {"carve.wiki": "standard"}, "idPrefix": "u-"},
+      "expected": {"html": "<p><a href=\"#u-config\" class=\"wikilink\" data-wikilink=\"\" name=\"u-cookie\">#config</a></p>"}
     }
   ]
 }
