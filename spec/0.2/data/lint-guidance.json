@@ -1,6 +1,6 @@
 {
   "a11y/image-alt": "Add meaningful alt text to the image.",
-  "blockquote-marker-without-space": "Add a space after the quote marker, or escape it if literal.",
+  "blockquote-marker-without-space": "Close frontmatter before an intended quote; otherwise add a space after the quote marker or escape it as literal text.",
   "braced-comment-in-a-template-source": "Escape the template tag or process the template before parsing.",
   "broken-crossref": "Point the cross-reference at an existing heading or numbered caption.",
   "broken-fragment-link": "Point the fragment link at an existing id.",
@@ -110,7 +110,7 @@
   "table-row-attribute-as-cell": "Attach the row attribute after the closing pipe.",
   "table-row-count-clamped": "Set a row count within the table's available rows.",
   "table-shaped-paragraph": "Add the closing pipe if a table row was intended.",
-  "table-span-marker-attribute": "Move attributes to the supported table span position.",
+  "table-span-marker-attribute": "Remove an invalid head mark, or move attributes onto the joined cell.",
   "table-span-marker-blocked": "Correct the span marker or remove the conflicting cell.",
   "table-width-total": "Reduce the table column widths to a total of 100% or less.",
   "tight-list-item-with-blank-line": "Put a blank line between items to make the list loose.",
