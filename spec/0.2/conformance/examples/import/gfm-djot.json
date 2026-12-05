@@ -1960,6 +1960,15 @@
    "expected": {
     "carve": "|= a |\n^ cap\n  \\| b |\n"
    }
+  },
+  {
+   "id": "CC-3034",
+   "importFormat": "djot",
+   "input": "_{% c %}_ x\n\n\"{% c %}\"\n",
+   "options": {},
+   "expected": {
+    "carve": "x\n\n“”\n"
+   }
   }
  ]
 }
