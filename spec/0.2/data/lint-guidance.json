@@ -1,5 +1,5 @@
 {
-  "a11y/image-alt": "Add meaningful alt text or mark the image decorative.",
+  "a11y/image-alt": "Add meaningful alt text to the image.",
   "blockquote-marker-without-space": "Add a space after the quote marker, or escape it if literal.",
   "braced-comment-in-a-template-source": "Escape the template tag or process the template before parsing.",
   "broken-crossref": "Point the cross-reference at an existing heading or numbered caption.",
