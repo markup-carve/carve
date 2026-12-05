@@ -92,6 +92,24 @@
       "after": "New.\n\nOther.\n",
       "options": {},
       "expected": {"html": "<p><del class=\"carve-diff\">Old</del><ins class=\"carve-diff\">New</ins>.</p>\n<ins class=\"carve-diff\">\n  <p>Other.</p>\n</ins>"}
+    },
+    {
+      "id": "DR-011",
+      "summary": "changed code block payload replaces the whole block",
+      "clauses": ["C2-H-220"],
+      "before": "```\nold\n```\n",
+      "after": "```\nnew\n```\n",
+      "options": {},
+      "expected": {"html": "<del class=\"carve-diff\">\n  <pre><code>old\n</code></pre>\n</del>\n<ins class=\"carve-diff\">\n  <pre><code>new\n</code></pre>\n</ins>"}
+    },
+    {
+      "id": "DR-012",
+      "summary": "changed inline code payload replaces the whole span",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": "Use `old`.\n",
+      "after": "Use `new`.\n",
+      "options": {},
+      "expected": {"html": "<p>Use <del class=\"carve-diff\"><code>old</code></del><ins class=\"carve-diff\"><code>new</code></ins>.</p>"}
     }
   ]
 }
