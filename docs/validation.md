@@ -363,7 +363,7 @@ with accessibility tools.
 
 ## Lint rule catalog
 
-The following 125 lint-channel rows, every row except the two with status `void`, come from the shared rule catalog `spec/0.2/data/lint-rules.json`, which also defines the parse and render-loss codes, the exact messages and the conditions. `on` and `off` are the default settings; `upgrade` marks a [migration notice](#migration-notices), off unless the document declares Carve 0.1 or `--upgrade` is given; `platforms` marks a [platform rule](#platform-autolink-rules), off unless the option `platforms` selects its platform. The catalog is authoritative if a row changes. Each rule has an example in [Rule examples](#rule-examples) below.
+The following 126 lint-channel rows, every row except the two with status `void`, come from the shared rule catalog `spec/0.2/data/lint-rules.json`, which also defines the parse and render-loss codes, the exact messages and the conditions. `on` and `off` are the default settings; `upgrade` marks a [migration notice](#migration-notices), off unless the document declares Carve 0.1 or `--upgrade` is given; `platforms` marks a [platform rule](#platform-autolink-rules), off unless the option `platforms` selects its platform. The catalog is authoritative if a row changes. Each rule has an example in [Rule examples](#rule-examples) below.
 
 | Rule id | Severity | Default |
 | --- | --- | --- |
@@ -445,6 +445,7 @@ The following 125 lint-channel rows, every row except the two with status `void`
 | `include-attributes-unused` | warning | on |
 | `include-lines-table-rows-hint` | hint | on |
 | `indented-code-block` | warning | on |
+| `inline-attribute-as-text` | warning | on |
 | `link-definition-indented-line` | hint | on |
 | `link-gap-before-destination` | warning | on |
 | `list-item-block-overindented` | warning | on |
@@ -1693,6 +1694,18 @@ a
 ```txt
 $ carve lint doc.crv
 doc.crv:3:5: warning indented-code-block Four-space indentation does not make a code block in Carve; this renders as a paragraph. Use a ``` fence.
+```
+
+### `inline-attribute-as-text`
+
+Severity `warning`, on by default. Reports the complete one-line brace block when it is glued to an inline host or a span candidate and fails the attribute grammar. A valid block and a brace after a space stay silent. There is no automatic fix because the intended attribute spelling is unknown.
+
+```text
+A [span]{#café} b.
+```
+
+```txt
+doc.crv:1:9: warning inline-attribute-as-text This brace block follows a span but is not a valid attribute block, so it renders as text and a span gets no attributes. Check the id, class and key spelling: names are ASCII letters, digits, _ and -.
 ```
 
 ### `link-definition-indented-line`

@@ -1524,6 +1524,27 @@
       "clauses": ["C2-B-011", "C2-I-002"]
     },
     {
+      "id": "inline-attribute-as-text",
+      "severity": "warning",
+      "channel": "lint",
+      "status": "new",
+      "default": "on",
+      "messages": [
+        "This brace block follows ${host} but is not a valid attribute block, so it renders as text and ${host} gets no attributes. Check the id, class and key spelling: names are ASCII letters, digits, _ and -."
+      ],
+      "message_origin": "data_file",
+      "range": "the complete brace block, from `{` through its matching `}`",
+      "reports": "each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034; not a valid attribute block, a spaced brace, escaped brace, code content or a brace with no eligible host (C2-I-036, C2-W-107)",
+      "clauses": [
+        "C2-I-028",
+        "C2-I-029",
+        "C2-I-030",
+        "C2-I-034",
+        "C2-I-036",
+        "C2-W-107"
+      ]
+    },
+    {
       "id": "link-definition-indented-line",
       "severity": "hint",
       "channel": "lint",

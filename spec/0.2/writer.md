@@ -1382,6 +1382,7 @@ The 29 rules of the migrate and lint design and one rule added since, with the r
 | `deprecated-substitution-arrow` | warning, migration notice (C2-W-156) | a braced strike span that holds `~>` | unchanged |
 | `braced-span-opener-as-text` | warning | a braced opener left as text because a bare delimiter inside it closed an outer span | unchanged |
 | `unattached-inline-attribute` | hint | an attribute block in an inline content that is glued to no host | unchanged |
+| `inline-attribute-as-text` | warning | an invalid one-line brace block glued to a formed inline host or a host candidate left as text; report the complete brace block (C2-I-028 to C2-I-036) | new; no automatic fix |
 | `sigil-after-letter` | hint, migration notice (C2-W-156) | a mention or tag shape directly after a letter or number outside ASCII | unchanged |
 | `unclosed-frontmatter` | error | frontmatter with no closer | unchanged (C2-B-163) |
 | `frontmatter-shaped-thematic-break` | warning | frontmatter whose first line is blank or that holds no key line | unchanged |
