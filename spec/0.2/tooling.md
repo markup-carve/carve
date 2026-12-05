@@ -6,7 +6,7 @@ This document defines what every engine offers a caller: the library calls and t
 
 ## Scope
 
-**C2-T-001** Every engine offers the calls of the section "Library" and the program of the section "Commands". A port spells a call, a result field and an error by the convention of its language, as it spells an option (C2-H-137).
+**C2-T-001** Every engine offers the calls of the section "Library", except the staged `createStreamingSession` of C2-T-060, and the program of the section "Commands". A port spells a call, a result field and an error by the convention of its language, as it spells an option (C2-H-137).
 
 **C2-T-002** The program is `carve`.
 
@@ -16,7 +16,7 @@ This document defines what every engine offers a caller: the library calls and t
 
 ## Library
 
-**C2-T-005** An engine offers the calls of this table. Each reads the options of `data/options.json` whose `read_by` names a stage the call runs and refuses the others (C2-H-137). `decodeTree` and `validateTree` read `extensions` as the registered standard extensions for their tree reader checks (C2-X-038). Each also takes an optional annotation-range sidecar. When given, it checks the sidecar against the tree under C2-A-203, C2-A-207 and C2-A-214; when absent, it runs the tree-only checks.
+**C2-T-005** An engine offers the calls of this table. The staged status of `createStreamingSession` in C2-T-060 is the exception. Each reads the options of `data/options.json` whose `read_by` names a stage the call runs and refuses the others (C2-H-137). `decodeTree` and `validateTree` read `extensions` as the registered standard extensions for their tree reader checks (C2-X-038). Each also takes an optional annotation-range sidecar. When given, it checks the sidecar against the tree under C2-A-203, C2-A-207 and C2-A-214; when absent, it runs the tree-only checks.
 
 | Call | Takes | Returns | Clauses |
 |---|---|---|---|
@@ -36,6 +36,7 @@ This document defines what every engine offers a caller: the library calls and t
 | `includeDependencies` | a tree | its dependencies | C2-N-083 |
 | `encodeTree` | a tree | its JSON text | C2-A-012, C2-A-217, C2-A-219 |
 | `encodeEnvelope` | a tree | the JSON text of its envelope | C2-A-012 |
+| `createStreamingSession` | parse and render options, `positions` (default on) | an append-only session | C2-T-056 to C2-T-060 |
 | `decodeTree` | the JSON text of a 2.0 tree or envelope, `extensions`, optionally the annotation-range sidecar | the tree | C2-A-188 |
 | `validateTree` | a tree, `extensions`, optionally the annotation-range sidecar | nothing, or the refusal | C2-A-188 |
 | `migrateTree` | the JSON value of a 1.x or draft tree, bare or in an envelope | the 2.0 tree, its envelope where the input was one, and the record | C2-A-178, C2-A-180 |
@@ -56,6 +57,16 @@ This document defines what every engine offers a caller: the library calls and t
 **C2-T-046** A fingerprint is `sha256:` followed by the 64 lower-case hex digits of the SHA-256 of bytes: for `sourceFingerprint` the UTF-8 bytes of the source as given, text encoded and bytes hashed as they are, with no normalization, so the text and the bytes of one source give one fingerprint; for `treeFingerprint` the UTF-8 bytes of `encodeTree` of the tree (C2-A-217).
 
 **C2-T-055** `renderDiff(before, after, options)` returns the HTML fragment of C2-H-219 to C2-H-222. Both arguments are valid 2.0 trees; the call leaves them unchanged. It accepts the options of `render` on supplied trees, including `profile`, `rawHtml` and `urlPolicy` (C2-H-137). It does not call `diffTree` or interpret its patch: the patch's operations and their grouping are not fixed (C2-T-043). This is a library call, not a new command-line flag or a new form of `render`.
+
+**C2-T-056** `createStreamingSession` creates an empty append-only document with fixed parse, resolution and render options. The session has `append(chunk)`, `snapshot()` and `finish()`. `chunk` is text or bytes as `parse` takes them (C2-B-218); text is encoded as UTF-8 before append. Bytes may end inside an encoded character, and the next append continues from that byte. `append` returns a snapshot after the chunk; an empty chunk also returns one. `snapshot` returns the current snapshot without changing the source. `finish` returns a snapshot, releases retained parse state and refuses a later `append` with `CarveOptionError` naming `session`; repeated `snapshot` and `finish` return the final snapshot. A session is independent of every other session and neither `parse` nor `render` changes behavior.
+
+**C2-T-057** A snapshot is `{tree, html, changed}`. Its `tree` is the full resolved tree returned by `parse` on all bytes appended so far, with the session's parse options. Its `html` is `render` of all those bytes with the session's options. This equality holds after each append, at an incomplete UTF-8 sequence and at an unfinished block included, and after `finish`. The snapshot owns its tree and text: a later append never mutates an earlier snapshot. `changed` is the ascending list of zero-based indexes of top-level blocks whose JSON tree value or rendered HTML differs from the preceding snapshot, including an index removed from the previous tree; the initial comparison is with the empty document. A later definition, footnote, heading id or other resolution result may therefore mark a block in the retained prefix as changed even when its source bytes did not change. It is not a JSON Patch (C2-T-043). A `snapshot` or repeated `finish` with no append has an empty `changed` list.
+
+**C2-T-058** The session may retain a syntactic prefix only through a top-level block that the block scanner can prove no further input can change. A boundary is safe when all lines through it have been consumed, no container or leaf opened before it remains open, and none of the five scanner facts of C2-B-001 can attach a later line to a block through it. In particular, a blank line closes a paragraph only when no open container, pending attribute, possible caption, table continuation or definition tail can make an appended line change that block. A closed fence inside an open list or quote is not a safe top-level boundary. A complete line at the end of one chunk is still subject to a later line; an incomplete line and an incomplete UTF-8 sequence stay in the tail. The implementation may retain less than the maximal safe prefix but never more.
+
+**C2-T-059** Append parsing work is O(k + t), where k is bytes newly appended and t is the open syntactic tail since the last safe boundary. This bound excludes full-tree resolution and HTML rendering, which the snapshot still performs. An implementation preserves source positions in the original document (C2-A-141) when it parses the tail, and runs all resolution stages that `parse` runs over the resulting tree (C2-A-135). Re-resolving a retained block must not reuse stale result fields. The performance conformance target is a 128 KiB source streamed in 64-byte chunks at least ten times faster than independently parsing each growing prefix, measured for the parse phase with equivalent resolution and render work excluded from both sides.
+
+**C2-T-060** A streaming session is an optional staged API until an engine declares support for it in the streaming conformance manifest. The ordinary calls and their outputs are unchanged. The exhaustive shared streaming test replays every clause-case source whose full parse and render return a tree and HTML at each byte split into two chunks and at seeded random multi-chunk splits, comparing every returned snapshot to a full parse and render of that prefix. An engine declaring support passes that exhaustive test, including byte splits within UTF-8 characters, before declaring support. Ordinary CI runs every split for sources at most 4096 bytes and a fixed boundary and seeded random sample for longer stress sources; it still covers every such clause-case source. Unsupported engines are not reported as failing the staged test.
 
 ## Commands
 
@@ -322,12 +333,12 @@ The 0.1 commands, flags and reports that this document does not carry over are l
 | Section | Clauses |
 | --- | ---: |
 | Scope | 4 |
-| Library | 7 |
+| Library | 12 |
 | Commands | 5 |
 | Input and output | 9 |
 | Diagnostics and reports | 7 |
 | Command flags | 19 |
 | Exit codes | 4 |
-| **Total** | **55** |
+| **Total** | **60** |
 
-This document holds 55 clauses, none of them an exception. Ids run to C2-T-055.
+This document holds 60 clauses, none of them an exception. Ids run to C2-T-060.

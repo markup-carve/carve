@@ -832,6 +832,16 @@
       ]
     },
     {
+      "name": "createStreamingSession",
+      "clauses": [
+        "C2-T-056",
+        "C2-T-057",
+        "C2-T-058",
+        "C2-T-059",
+        "C2-T-060"
+      ]
+    },
+    {
       "name": "decodeTree",
       "clauses": [
         "C2-A-188"
