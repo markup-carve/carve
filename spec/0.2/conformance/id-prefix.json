@@ -142,7 +142,10 @@
         "idPrefix": "user-1-",
         "extensions": [
           "carve.tabs"
-        ]
+        ],
+        "renderers": {
+          "carve.tabs": "standard"
+        }
       },
       "before": {
         "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\">First</label><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-1\"><label for=\"tabs-1-1\">Second</label><div class=\"tab-panel\" role=\"group\" aria-label=\"First\"><p>A.</p></div><div class=\"tab-panel\" role=\"group\" aria-label=\"Second\"><p>B.</p></div></div>"
