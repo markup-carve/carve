@@ -98,7 +98,7 @@ The new `renderDiff(before, after, options)` library contract is specified by C2
 
 The call takes the render options for supplied trees. `profile` can degrade content, and URL and attribute filtering and `rawHtml` follow the ordinary HTML renderer. Deleted content cannot contribute ids or anchors, so a deleted block and its live replacement cannot create duplicate ids. Raw HTML in a deleted region is escaped even if `rawHtml` is on. The generated markers carry only the `carve-diff` class. The result is a reading view; `roundtrip` does not reconstruct either tree from diff HTML.
 
-The staged `diff-render.json` cases give exact HTML for a block insertion, deletion and move, a word change, a table cell change, an unchanged document, a deleted id and changed blocks separated by an unchanged block. They are outside the current engine readiness gate until the new call is implemented by all three engines. `diffTree`, `applyPatch` and `render` keep their existing behavior and options.
+The staged `diff-render.json` cases give exact HTML for a block insertion, deletion and move, word and emoji changes, a table cell change, an unchanged document, a deleted id, changed blocks separated by an unchanged block and a pairing tie. They are outside the current engine readiness gate until the new call is implemented by all three engines. `diffTree`, `applyPatch` and `render` keep their existing behavior and options.
 
 ## Fingerprints
 

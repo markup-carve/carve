@@ -74,6 +74,24 @@
       "after": "Stable.\n\nNew.\n",
       "options": {},
       "expected": {"html": "<del class=\"carve-diff\">\n  <p>Old.</p>\n</del>\n<p>Stable.</p>\n<ins class=\"carve-diff\">\n  <p>New.</p>\n</ins>"}
+    },
+    {
+      "id": "DR-009",
+      "summary": "emoji changes use the remaining-character token class",
+      "clauses": ["C2-H-221"],
+      "before": "Smile 😀.\n",
+      "after": "Smile 😃.\n",
+      "options": {},
+      "expected": {"html": "<p>Smile <del class=\"carve-diff\">😀</del><ins class=\"carve-diff\">😃</ins>.</p>"}
+    },
+    {
+      "id": "DR-010",
+      "summary": "first compatible new block pairs with the old block",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": "Old.\n",
+      "after": "New.\n\nOther.\n",
+      "options": {},
+      "expected": {"html": "<p><del class=\"carve-diff\">Old</del><ins class=\"carve-diff\">New</ins>.</p>\n<ins class=\"carve-diff\">\n  <p>Other.</p>\n</ins>"}
     }
   ]
 }
