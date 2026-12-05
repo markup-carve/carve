@@ -1,0 +1,122 @@
+{
+  "en": {
+    "openDouble": "“",
+    "closeDouble": "”",
+    "openSingle": "‘",
+    "closeSingle": "’"
+  },
+  "de": {
+    "openDouble": "„",
+    "closeDouble": "“",
+    "openSingle": "‚",
+    "closeSingle": "‘"
+  },
+  "de-CH": {
+    "openDouble": "«",
+    "closeDouble": "»",
+    "openSingle": "‹",
+    "closeSingle": "›"
+  },
+  "fr": {
+    "openDouble": "« ",
+    "closeDouble": " »",
+    "openSingle": "‹ ",
+    "closeSingle": " ›"
+  },
+  "pl": {
+    "openDouble": "„",
+    "closeDouble": "”",
+    "openSingle": "‚",
+    "closeSingle": "’"
+  },
+  "ru": {
+    "openDouble": "«",
+    "closeDouble": "»",
+    "openSingle": "„",
+    "closeSingle": "“"
+  },
+  "ja": {
+    "openDouble": "「",
+    "closeDouble": "」",
+    "openSingle": "『",
+    "closeSingle": "』"
+  },
+  "zh": {
+    "openDouble": "「",
+    "closeDouble": "」",
+    "openSingle": "『",
+    "closeSingle": "』"
+  },
+  "sv": {
+    "openDouble": "”",
+    "closeDouble": "”",
+    "openSingle": "’",
+    "closeSingle": "’"
+  },
+  "da": {
+    "openDouble": "„",
+    "closeDouble": "“",
+    "openSingle": "‚",
+    "closeSingle": "‘"
+  },
+  "fi": {
+    "openDouble": "”",
+    "closeDouble": "”",
+    "openSingle": "’",
+    "closeSingle": "’"
+  },
+  "cs": {
+    "openDouble": "„",
+    "closeDouble": "“",
+    "openSingle": "‚",
+    "closeSingle": "‘"
+  },
+  "hu": {
+    "openDouble": "„",
+    "closeDouble": "”",
+    "openSingle": "‚",
+    "closeSingle": "’"
+  },
+  "it": {
+    "openDouble": "«",
+    "closeDouble": "»",
+    "openSingle": "“",
+    "closeSingle": "”"
+  },
+  "es": {
+    "openDouble": "«",
+    "closeDouble": "»",
+    "openSingle": "“",
+    "closeSingle": "”"
+  },
+  "pt": {
+    "openDouble": "«",
+    "closeDouble": "»",
+    "openSingle": "“",
+    "closeSingle": "”"
+  },
+  "nl": {
+    "openDouble": "“",
+    "closeDouble": "”",
+    "openSingle": "‘",
+    "closeSingle": "’"
+  },
+  "nb": {
+    "openDouble": "«",
+    "closeDouble": "»",
+    "openSingle": "‘",
+    "closeSingle": "’"
+  },
+  "nn": {
+    "openDouble": "«",
+    "closeDouble": "»",
+    "openSingle": "‘",
+    "closeSingle": "’"
+  },
+  "uk": {
+    "openDouble": "«",
+    "closeDouble": "»",
+    "openSingle": "„",
+    "closeSingle": "“"
+  }
+}

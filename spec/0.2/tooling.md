@@ -40,6 +40,7 @@ This document defines what every engine offers a caller: the library calls and t
 | `createStreamingSession` | parse and render options, `positions` (default on) | an append-only session | C2-T-056 to C2-T-060 |
 | `decodeTree` | the JSON text of a 2.0 tree or envelope, `extensions`, optionally the annotation-range sidecar | the tree | C2-A-188 |
 | `validateTree` | a tree, `extensions`, optionally the annotation-range sidecar | nothing, or the refusal | C2-A-188 |
+| `smartTypographyTree` | a valid document tree and `{ locale }` | a fresh document tree with literal Unicode punctuation in prose text | C2-T-061 |
 | `migrateTree` | the JSON value of a 1.x or draft tree, bare or in an envelope | the 2.0 tree, its envelope where the input was one, and the record | C2-A-178, C2-A-180 |
 | `positionOf` | Carve source as text or bytes, an offset in its UTF-8 bytes | `line` and `column` | C2-T-019, C2-T-041 |
 | `diffTree` | two trees | a JSON Patch | C2-T-043 |
@@ -70,6 +71,8 @@ A caller reads the `document` of a `prepareLint` handle as the root tree resolve
 **C2-T-059** Append parsing work is O(k + t), where k is bytes newly appended and t is the open syntactic tail since the last safe boundary. This bound excludes full-tree resolution and HTML rendering, which the snapshot still performs. An implementation preserves source positions in the original document (C2-A-141) when it parses the tail, and runs all resolution stages that `parse` runs over the resulting tree (C2-A-135). Re-resolving a retained block must not reuse stale result fields. The performance conformance target is a 128 KiB source streamed in 64-byte chunks at least ten times faster than independently parsing each growing prefix, measured for the parse phase with equivalent resolution and render work excluded from both sides.
 
 **C2-T-060** A streaming session is an optional staged API until an engine declares support for it in the streaming conformance manifest. The ordinary calls and their outputs are unchanged. The exhaustive shared streaming test replays every clause-case source whose full parse and render return a tree and HTML at each byte split into two chunks and at seeded random multi-chunk splits, comparing every returned snapshot to a full parse and render of that prefix. An engine declaring support passes that exhaustive test, including byte splits within UTF-8 characters, before declaring support. Ordinary CI runs every split for sources at most 4096 bytes and a fixed boundary and seeded random sample for longer stress sources; it still covers every such clause-case source. Unsupported engines are not reported as failing the staged test.
+
+**C2-T-061** `smartTypographyTree(document, { locale }?)` is an opt-in library call over a valid document tree. `locale` is a string, `en` by default, matched as C2-X-075 matches locales. The call checks its input as `validateTree` does and returns a fresh tree. It never changes the caller's tree, including its text, attributes, positions and metadata. It replaces the ASCII straight quotes, hyphen runs of at least two characters and three-dot runs in eligible prose text nodes with literal Unicode glyphs. Quotes use the neighboring-character rule of C2-I-104 and the apostrophe rule of C2-I-105; hyphen runs use C2-I-111; dots use C2-I-114. The quote glyphs come from `data/typography-locales.json`; the apostrophe is always `’`. Text inside an inline code or raw node, a code or raw block, math, an autolink, a URL or link destination, and every attribute is unchanged. A URL token beginning `http://`, `https://` or `www.` inside prose text is unchanged through its next whitespace. The call walks prose slots in headings, captions, notes, tables, lists and other containers by the same rule as paragraphs. It returns literal text nodes, not `smart_punctuation` nodes, and does not change existing `smart_punctuation` nodes. Reapplying it gives an equal tree. Writing or exporting the returned tree reads those literal glyphs even with the render option `smartTypography` off. Unit spacing is unchanged: `45 kW` stays as typed. The result is independent of the render-view transforms of C2-X-053.
 
 ## Commands
 
@@ -337,12 +340,12 @@ The 0.1 commands, flags and reports that this document does not carry over are l
 | Section | Clauses |
 | --- | ---: |
 | Scope | 4 |
-| Library | 12 |
+| Library | 13 |
 | Commands | 5 |
 | Input and output | 9 |
 | Diagnostics and reports | 7 |
 | Command flags | 19 |
 | Exit codes | 4 |
-| **Total** | **60** |
+| **Total** | **61** |
 
-This document holds 60 clauses, none of them an exception. Ids run to C2-T-060.
+This document holds 61 clauses, none of them an exception. Ids run to C2-T-061.
