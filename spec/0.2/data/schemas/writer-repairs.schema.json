@@ -50,13 +50,13 @@
           "const": "escape_every_potential_opener_of_reported_kinds"
         },
         "repair": {
-          "const": "apply_first_matching_row_per_missing_node_or_overlapping_stretch"
+          "const": "apply_first_matching_row_per_missing_node_overlap_or_bulk_escape_effect"
         },
         "verify": {
           "const": "parse_complete_candidate_once"
         },
         "on_failure": {
-          "const": "verify_reported_openers_only_once_then_authored_fallback_or_refuse"
+          "const": "escape_verify_reported_openers_only_then_verify_once_then_authored_fallback_or_refuse"
         },
         "remove": {
           "const": "no_backslash_removed_after_verification"

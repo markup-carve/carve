@@ -10,9 +10,9 @@
     "report": "extra_constructs_in_bare_parse_not_on_tree",
     "kinds": "all_reported_kinds_per_leaf_block",
     "bulk": "escape_every_potential_opener_of_reported_kinds",
-    "repair": "apply_first_matching_row_per_missing_node_or_overlapping_stretch",
+    "repair": "apply_first_matching_row_per_missing_node_overlap_or_bulk_escape_effect",
     "verify": "parse_complete_candidate_once",
-    "on_failure": "verify_reported_openers_only_once_then_authored_fallback_or_refuse",
+    "on_failure": "escape_verify_reported_openers_only_then_verify_once_then_authored_fallback_or_refuse",
     "remove": "no_backslash_removed_after_verification"
   },
   "repairs": [
@@ -153,9 +153,9 @@
     }
   ],
   "repair_fallback": {
-    "choice": "reported_openers_only_from_bare_parse",
+    "choice": "reported_openers_only_from_failed_verify_parse",
     "verify": "parse_complete_candidate_once",
-    "if_none": "authored_block_fallback_or_report_loss",
+    "if_none": "authored_block_fallback_or_report_loss_or_refuse",
     "clauses": [
       "C2-W-088",
       "C2-W-091",
