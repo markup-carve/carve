@@ -9,3 +9,11 @@ test('a prepared lint handle reuses a parse and preserves the lint record', () =
   assert.deepEqual(prepared.document, parseWithDiagnostics(source).document)
   assert.deepEqual(lint(prepared), lint(source, options))
 })
+
+test('included files are linted without expanding the prepared root document', () => {
+  const source = '{{ part.crv }}\n'
+  const options = { includes: { resolver: ({ path }) => ({ text: '[missing][]\n', id: path }) } }
+  const prepared = prepareLint(source, options)
+  assert.equal(prepared.document.children[0]?.type, 'include')
+  assert.deepEqual(lint(prepared), lint(source, options))
+})
