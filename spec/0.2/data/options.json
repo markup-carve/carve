@@ -64,6 +64,14 @@
       "clauses": ["C2-H-137", "C2-H-208", "C2-H-209", "C2-T-010"]
     },
     {
+      "name": "idPrefix",
+      "kind": "render",
+      "read_by": "render",
+      "type": "string",
+      "default": "",
+      "clauses": ["C2-H-137", "C2-H-223", "C2-T-010"]
+    },
+    {
       "name": "includes",
       "kind": "parse",
       "read_by": "parse",

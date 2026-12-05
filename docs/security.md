@@ -135,6 +135,14 @@ On the command line the same options are `--url-policy '<json>'` and `--raw-html
 
 Canonical Carve output (`carve fmt` and the Carve writer) is not sanitization. It keeps authored URLs, denied schemes included, because its job is to give the author's document back. The tool that renders that source applies its own URL policy.
 
+## Prefix identifiers for shared pages
+
+A host that puts untrusted Carve in its own page should set `idPrefix` to a host-chosen, unique string for that render, such as `comment-42-`. Without a prefix, an author can choose `{#config}` or `= location` and create `id="config"` or `id="location"`. Browsers can expose those elements as named properties of `window`, where weak host scripts may read them as application state. An author can also set `name` on an image or other named element and shadow a property of `document`.
+
+With `idPrefix: 'comment-42-'`, the renderer writes `id="comment-42-config"` and makes `[settings](#config)` point to `#comment-42-config`. It also prefixes `name` on `img`, `form`, `embed`, `iframe` and `object`. Generated heading, footnote, table-of-contents and accessibility references follow the same mapping. The default is the empty string, so existing calls produce the same HTML. The CLI accepts `carve render --id-prefix comment-42-`.
+
+Choose a prefix that another render and the host page will not use. Keep `rawHtml` off for untrusted source; raw HTML passed through verbatim and HTML returned by a host renderer are outside the prefix mapping. Sanitize those outputs separately if the host enables them. `idPrefix` addresses named-property collisions; it does not replace URL filtering, attribute filtering or a host content security policy.
+
 ## Attribute hardening (always on)
 
 Authors can attach `{key=value}` attributes to most elements. Independent of any option, the renderer drops the attributes that have no use in a content document and empties script-bearing values, on every element, including those an extension writes:

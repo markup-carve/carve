@@ -37,6 +37,7 @@
         },
         "extensions": { "type": "array", "items": { "type": "string" } },
         "headingIds": { "type": "string" },
+        "idPrefix": { "type": "string" },
         "headingShift": { "oneOf": [{ "type": "number" }, { "type": "string" }] },
         "includes": {
           "type": "object",

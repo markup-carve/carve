@@ -610,7 +610,7 @@ for (const part of tooling.split(/^### /m).slice(1)) {
   }
 }
 const optionRowsByName = new Map((data.options?.options ?? []).map(row => [row.name, row]))
-const FLAG_KINDS = { boolean: 'switch', count: 'count', enum: 'enum', list: 'json', map: 'json', structure: 'json' }
+const FLAG_KINDS = { boolean: 'switch', count: 'count', enum: 'enum', list: 'json', map: 'json', structure: 'json', string: 'string' }
 for (const row of cli.flags ?? []) {
   const where = `cli.json flags ${row.name}`
   const shown = [...(listed.get(row.name) ?? [])].sort()
