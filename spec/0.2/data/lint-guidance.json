@@ -1,6 +1,6 @@
 {
   "a11y/image-alt": "Add meaningful alt text to the image.",
-  "blockquote-marker-without-space": "Close frontmatter before an intended quote; otherwise add a space after the quote marker or escape it as literal text.",
+  "blockquote-marker-without-space": "For an intended quote, close frontmatter if open and write `> quote`; escape the marker for literal text.",
   "braced-comment-in-a-template-source": "Escape the template tag or process the template before parsing.",
   "broken-crossref": "Point the cross-reference at an existing heading or numbered caption.",
   "broken-fragment-link": "Point the fragment link at an existing id.",

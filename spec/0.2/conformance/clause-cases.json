@@ -114965,7 +114965,7 @@
   "options": {},
   "expected": {
    "status": 1,
-   "stdout": "1 lint finding across 1 rule.\nblockquote-marker-without-space (1) [C2-B-031]\n  Fix: Close frontmatter before an intended quote; otherwise add a space after the quote marker or escape it as literal text.\n  At: 3:1\n",
+   "stdout": "1 lint finding across 1 rule.\nblockquote-marker-without-space (1) [C2-B-031]\n  Fix: For an intended quote, close frontmatter if open and write `> quote`; escape the marker for literal text.\n  At: 3:1\n",
    "stderrCategory": null
   },
   "from": []
