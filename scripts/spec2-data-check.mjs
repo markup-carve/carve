@@ -226,6 +226,22 @@ const refs = names('line-shapes', 'refs')
 const atoms = names('inline-atoms', 'atoms')
 const containers = names('containers', 'containers')
 const codes = names('lint-rules', 'rules', 'id')
+const guidancePath = join(dataDir, 'lint-guidance.json')
+const guidanceSchemaPath = join(dataDir, 'schemas/lint-guidance.schema.json')
+if (!existsSync(guidancePath) || !existsSync(guidanceSchemaPath)) fail('lint-guidance: data file or schema is missing')
+else {
+  const guidance = JSON.parse(readFileSync(guidancePath, 'utf8'))
+  const validateGuidance = ajv.compile(JSON.parse(readFileSync(guidanceSchemaPath, 'utf8')))
+  if (!validateGuidance(guidance)) {
+    for (const error of validateGuidance.errors) fail(`lint-guidance.json${error.instancePath}: ${error.message}`)
+  }
+  const ids = Object.keys(guidance)
+  for (let index = 0; index < ids.length; index++) {
+    const id = ids[index]
+    if (!codes.has(id)) fail(`lint-guidance.json: ${id} is no id of lint-rules.json`)
+    if (index > 0 && codePoints(ids[index - 1], id) > 0) fail(`lint-guidance.json: ${id} is out of order`)
+  }
+}
 const need = (set, name, where, what) => {
   if (name !== undefined && !set.has(name)) fail(`${where}: "${name}" is no ${what}`)
 }
