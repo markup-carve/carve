@@ -17,7 +17,7 @@ function run(c) {
   try {
     if (c.kind === 'parse') {
       const r = js.parseWithDiagnostics(c.input, {})
-      out = { tree: JSON.parse(js.encodeTree(r.document)), diagnostics: r.diagnostics }
+      out = { tree: JSON.parse(js.encodeTree((r.tree ?? r.document))), diagnostics: r.diagnostics }
     } else if (c.kind === 'render') out = { html: js.renderWithDiagnostics(c.input, {}).html }
     else if (c.kind === 'format') {
       const r = js.formatWithDiagnostics(c.input, {})
@@ -26,7 +26,7 @@ function run(c) {
     else if (c.kind === 'lint') out = { diagnostics: js.lint(c.input, {}) }
     else if (c.kind === 'import') {
       const r = importer.importDocument(c.html, { from: 'html' })
-      out = { carve: r.source, tree: JSON.parse(js.encodeTree(r.document)) }
+      out = { carve: r.source, tree: JSON.parse(js.encodeTree((r.tree ?? r.document))) }
     } else out = { unsupported: c.kind }
   } catch (e) { out = refusal(e) }
   return { ...out, ms: performance.now() - started }

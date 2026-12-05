@@ -395,8 +395,8 @@ function jsRunCase(c) {
       const r = exporter.exportTo(c.to, js.parse(input), options)
       return { output: r.output, diagnostics: r.diagnostics }
     }
-    if (kind === 'migrate') { const r = js.migrateTree(c.tree, options); return { tree: r.document, diagnostics: r.diagnostics } }
-    if (kind === 'import') { const r = importer.importDocument(c.input ?? c.html, { from: c.importFormat ?? 'html', ...options }); return { tree: r.document, carve: r.source, diagnostics: r.diagnostics, suppressed: r.suppressedDiagnostics } }
+    if (kind === 'migrate') { const r = js.migrateTree(c.tree, options); return { tree: (r.tree ?? r.document), diagnostics: r.diagnostics } }
+    if (kind === 'import') { const r = importer.importDocument(c.input ?? c.html, { from: c.importFormat ?? 'html', ...options }); return { tree: (r.tree ?? r.document), carve: r.source, diagnostics: r.diagnostics, suppressed: r.suppressedDiagnostics } }
     if (kind === 'position') {
       if (typeof js.positionOf !== 'function') return { unsupported: 'positionOf is not offered' }
       const r = js.positionOf(input, c.offset)
@@ -425,8 +425,8 @@ function jsRunCase(c) {
       const r = js.formatWithDiagnostics(typeof input === 'string' ? input : new TextDecoder().decode(input), options)
       return { carve: r.source, diagnostics: r.diagnostics, ...(kind === 'write-example' ? { ...(c.expected.html !== undefined ? { html: js.render(input, parseOptions(options)) } : {}), tree: js.parse(input, parseOptions(options)) } : {}) }
     }
-    if (kind === 'layout') { const r = js.parseWithLayout(input, options); return { tree: r.document, layout: r.layout, diagnostics: r.diagnostics } }
-    if (kind === 'parse') { const r = js.parseWithDiagnostics(input, options); return { tree: r.document, diagnostics: r.diagnostics, suppressed: r.suppressedDiagnostics } }
+    if (kind === 'layout') { const r = js.parseWithLayout(input, options); return { tree: (r.tree ?? r.document), layout: r.layout, diagnostics: r.diagnostics } }
+    if (kind === 'parse') { const r = js.parseWithDiagnostics(input, options); return { tree: (r.tree ?? r.document), diagnostics: r.diagnostics, suppressed: r.suppressedDiagnostics } }
     if (kind === 'view') {
       if (typeof js.renderView !== 'function') return { unsupported: 'renderView is not offered' }
       return { tree: js.renderView(c.tree ?? input, options) }
