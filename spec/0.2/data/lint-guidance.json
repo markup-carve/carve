@@ -70,7 +70,7 @@
   "include-cycle": "Break the include cycle.",
   "include-depth": "Reduce include nesting.",
   "include-expanded-roundtrip": "Avoid roundtrip output when the include directive must survive.",
-  "include-heading-clamp": "Reduce the include heading shift to keep levels within 1 to 6.",
+  "include-heading-clamp": "Choose an @shift that keeps included heading levels within 1 to 6.",
   "include-lines-out-of-range": "Choose an @lines range within the included file.",
   "include-no-resolver": "Configure an include resolver or remove the directive.",
   "include-non-text": "Use a text file for the include.",
