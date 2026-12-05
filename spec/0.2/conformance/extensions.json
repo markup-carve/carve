@@ -3348,6 +3348,28 @@
       "input": "[hello]{cite=\"https://example.org/a\"}\n",
       "options": {"extensions": ["carve.semanticSpan"]},
       "expected": {"html": "<p><cite>hello</cite></p>"}
+    },
+    {
+      "id": "EXT-158",
+      "extension": "carve.headingNumbers",
+      "summary": "a reference to a heading omitted by the profile stays unresolved (carve#7562)",
+      "clauses": ["C2-H-177", "C2-X-077"],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Foo\n\nSee [Foo][].\n",
+      "options": {"profile": "comment", "extensions": ["carve.headingNumbers"]},
+      "expected": {"html": "<p># 1 Foo</p>\n<p>See [Foo][].</p>"}
+    },
+    {
+      "id": "EXT-159",
+      "extension": "carve.headingPermalinks",
+      "summary": "a reference to a heading omitted by the profile stays unresolved (carve#7562)",
+      "clauses": ["C2-H-177", "C2-X-073"],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Foo\n\nSee [Foo][].\n",
+      "options": {"profile": "comment", "extensions": ["carve.headingPermalinks"]},
+      "expected": {"html": "<p># Foo ¶</p>\n<p>See [Foo][].</p>"}
     }
   ]
 }
