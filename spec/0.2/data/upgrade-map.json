@@ -3425,9 +3425,9 @@
       "id": "U-448",
       "kind": "rewrite",
       "group": "inline comments",
-      "from": "{%%}![a](b.png)\n",
-      "to": "![a](b.png)\n",
-      "meaning02": "0.1 renders a paragraph that holds only braced comments, whitespace and one image as a bare block image. 0.2 keeps that paragraph (C2-H-018), so `{%%}![a](b.png)` gives `<p><img src=\"b.png\" alt=\"a\"></p>`. Drop an empty braced comment; move a non-empty comment into its own paragraph followed by a blank line, which renders nothing (C2-H-019), so the image line stands alone and renders the bare `<img>`. Write only when the complete 0.1 and 0.2 HTML compare equal.",
+      "from": "{% note %}![a](b.png)\n",
+      "to": "{% note %}\n\n![a](b.png)\n",
+      "meaning02": "0.1 renders a paragraph that holds only braced comments, whitespace and one image as a bare block image. 0.2 keeps that paragraph (C2-H-018), so `{% note %}![a](b.png)` gives `<p><img src=\"b.png\" alt=\"a\"></p>`. Move each non-empty comment into its own paragraph followed by a blank line, which renders nothing (C2-H-019), so the image line stands alone and renders the bare `<img>`. An empty `{%%}` is dropped under U-216, on every line where it occurs. Write only when the complete 0.1 and 0.2 HTML compare equal.",
       "toolEntry": "U-448",
       "silent": true
     }

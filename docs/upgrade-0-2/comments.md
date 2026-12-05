@@ -360,13 +360,15 @@ Tool: Report from the `%%` through the closer of its frame.
 ```
 :::
 
-**U-448** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `{%%}![a](b.png)` (a block image behind braced comments only)
+**U-448** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `{% note %}![a](b.png)` (a block image behind a braced comment with text)
 
 ::: compare no-render
 ```text
-{%%}![a](b.png)
+{% note %}![a](b.png)
 ```
 ```crv
+{% note %}
+
 ![a](b.png)
 ```
 :::

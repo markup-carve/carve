@@ -104,7 +104,7 @@ For U-375 to U-396, the pinned 0.1 and 0.2 engines were run on each shortest sou
 | U-406 | A line comment at the start of an inline footnote: `^[%% c] d`. 0.1 writes an empty note; 0.2 writes `%% c` in the note. **SILENT** | The old HTML is restored by the verified source spelling. | Write `^[{% c %}] d`; rewrite |
 | U-407 | A line comment at the start of extension content: `:f[%%]`. 0.1 writes an empty extension; 0.2 writes `%%` in it. **SILENT** | The old HTML is restored by the verified source spelling. | Write `:f[{% %}]`; rewrite |
 | U-426 | A line comment directly after the opener of a bracket, an inline note or extension content: `[%% hidden](/u)`. 0.1 hides the comment and writes an empty link; 0.2 writes `%% hidden` as the link text (C2-I-023). **SILENT** | The old HTML differs; U-405 to U-407 rewrite only their own verified sources. | Report from the `%%` through the closer of its frame; report |
-| U-448 | `{%%}![a](b.png)` (a block image behind braced comments only) **SILENT** | `<p><img src="b.png" alt="a"></p>` (C2-H-018) | Write `![a](b.png)`, or `{% note %}`, a blank line, then the image; the comment paragraph renders nothing (C2-H-019); rewrite |
+| U-448 | `{% note %}![a](b.png)` (a block image behind a braced comment with text) **SILENT** | `<p><img src="b.png" alt="a"></p>` (C2-H-018) | Write `{% note %}`, a blank line, then the image; the comment paragraph renders nothing (C2-H-019). An empty `{%%}` is dropped under U-216; rewrite |
 
 ### Extension rulings of 18 November
 
