@@ -114255,5 +114255,21 @@
  },
  "from": []
 }
+ ,
+{
+ "id": "CC-3050",
+ "clauses": [
+  "C2-W-003"
+ ],
+ "why": "C2-W-003: For every document `x`, `fmt(fmt(x)) == fmt(x)`, byte for byte.",
+ "summary": "formatting a header cell holding only a hard break is stable on the first pass (#7465)",
+ "kind": "format",
+ "input": "|= | < a | < |\n+ \\ | | c |\n",
+ "options": {},
+ "expected": {
+  "carve": "|= \\  | < a | < |\n+ | | c |\n"
+ },
+ "from": []
+}
  ]
 }
