@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { Ajv2020 } from 'ajv/dist/2020.js'
 import { manifest, sources, splitPlans, ciPlans, textPlans, planBatches, checkResponse, adapterFor, benchmarkRequest, checkBenchmark } from '../scripts/streaming-conformance.mjs'
@@ -73,6 +74,18 @@ test('replay requires exactly the changed block indexes', () => {
   assert.throws(() => checkResponse(request, omitted), /changed indexes differ/)
   const extra = { scenarios: [scenario([step(first, [0, 1]), step(second, [0, 1])], second)] }
   assert.throws(() => checkResponse(request, extra), /changed indexes differ/)
+})
+
+test('named streaming cases pin final HTML and the ticket split indexes', () => {
+  const html = '<p>new</p>'
+  const final = { ...second, html: `sha256:${createHash('sha256').update(html).digest('hex')}` }
+  const response = { scenarios: [scenario([step(first, [0, 1]), step(final, [0])], final)] }
+  const request = { id: 'pinned', plans: [[2, 2]], expected: { html, split: 2, changed: [0] } }
+  assert.doesNotThrow(() => checkResponse(request, response))
+  assert.throws(() => checkResponse({ ...request, expected: { ...request.expected, html: '<p>old</p>' } }, response),
+    /pinned HTML differs/)
+  assert.throws(() => checkResponse({ ...request, expected: { ...request.expected, changed: [1] } }, response),
+    /pinned changed indexes differ/)
 })
 
 test('replay checks snapshot, finish and refusal after finish', () => {
