@@ -173,6 +173,7 @@ const OPTION_VALUE = {
   includes: (value) => (value.depth === undefined || (value.depth >= 0 && value.depth <= 16)) && (value.bytes === undefined || (value.bytes >= 0 && value.bytes <= 8388608)),
   maxLosses: (value) => Number.isInteger(value) && value >= 0,
   headingShift: (value) => Number.isInteger(value) && value >= 0 && value <= optionRows.get('headingShift').maximum,
+  idPrefix: (value) => typeof value === 'string' && new RegExp(optionRows.get('idPrefix').pattern).test(value),
   labels: (value) => Object.keys(value).every(key => Object.hasOwn(optionRows.get('labels').default, key)),
   platforms: (value) => value.every(name => optionRows.get('platforms').values.includes(name)),
   renderers: (value) => Object.entries(value).every(([name, renderer]) => extensionNames.has(name) &&

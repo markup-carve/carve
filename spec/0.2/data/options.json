@@ -68,6 +68,7 @@
       "kind": "render",
       "read_by": "render",
       "type": "string",
+      "pattern": "^[A-Za-z0-9._~-]*$",
       "default": "",
       "clauses": ["C2-H-137", "C2-H-223", "C2-T-010"]
     },

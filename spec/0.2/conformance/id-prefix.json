@@ -179,6 +179,98 @@
       "expected": {
         "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"user-1-tabs-1-0\" aria-selected=\"true\" aria-controls=\"user-1-tabs-1-0-panel\">First</button><button type=\"button\" role=\"tab\" id=\"user-1-tabs-1-1\" aria-selected=\"false\" aria-controls=\"user-1-tabs-1-1-panel\" tabindex=\"-1\">Second</button><div class=\"tab-panel\" role=\"tabpanel\" id=\"user-1-tabs-1-0-panel\" aria-labelledby=\"user-1-tabs-1-0\"><p>A.</p></div><div class=\"tab-panel\" role=\"tabpanel\" id=\"user-1-tabs-1-1-panel\" aria-labelledby=\"user-1-tabs-1-1\" hidden><p>B.</p></div></div>"
       }
+    },
+    {
+      "id": "IP-010",
+      "summary": "supplied table headerIds write prefixed headers references",
+      "clauses": [
+        "C2-H-056",
+        "C2-H-223"
+      ],
+      "kind": "render",
+      "tree": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "table",
+            "columns": [
+              {
+                "type": "table_column",
+                "valign": "top",
+                "resolvedValign": "top"
+              },
+              {
+                "type": "table_column"
+              }
+            ],
+            "children": [
+              {
+                "type": "table_body",
+                "rowHeadColumns": 1,
+                "children": [
+                  {
+                    "type": "table_row",
+                    "children": [
+                      {
+                        "type": "table_cell",
+                        "header": true,
+                        "scope": "row",
+                        "valign": "middle",
+                        "children": [
+                          {
+                            "type": "cell_paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "r"
+                              }
+                            ]
+                          }
+                        ],
+                        "attrs": {
+                          "id": "r"
+                        }
+                      },
+                      {
+                        "type": "table_cell",
+                        "header": false,
+                        "headerIds": [
+                          "r"
+                        ],
+                        "children": [
+                          {
+                            "type": "cell_paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "x"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "stages": [
+          "referenceResolution",
+          "tableAlignment"
+        ]
+      },
+      "options": {
+        "idPrefix": "user-1-"
+      },
+      "before": {
+        "html": "<table>\n  <tbody>\n    <tr><th scope=\"row\" id=\"r\" style=\"vertical-align: middle;\">r</th><td headers=\"r\">x</td></tr>\n  </tbody>\n</table>"
+      },
+      "expected": {
+        "html": "<table>\n  <tbody>\n    <tr><th scope=\"row\" id=\"user-1-r\" style=\"vertical-align: middle;\">r</th><td headers=\"user-1-r\">x</td></tr>\n  </tbody>\n</table>"
+      }
     }
   ]
 }

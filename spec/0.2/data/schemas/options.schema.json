@@ -51,6 +51,7 @@
           "keys": { "type": "string", "description": "What a key of a `map` is." },
           "holds": { "type": "string", "description": "What a `structure` holds." },
           "maximum": { "type": "integer", "minimum": 0, "description": "The largest value a `count` takes; a larger one is refused. Absent: no maximum." },
+          "pattern": { "type": "string", "description": "For a string option, the regular expression its value must match." },
           "default": {
             "description": "The default. `null`: none. Absent only where `default_from` names the file that holds it."
           },
