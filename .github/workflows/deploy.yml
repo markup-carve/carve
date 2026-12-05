@@ -10,10 +10,6 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 # Each job below declares timeout-minutes. A job without one inherits GitHub's
 # 360-minute default, so a stalled package mirror or a fallback source build can
 # hold a runner for hours before anything stops it. CI jobs in this repo get 20;
@@ -21,6 +17,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A newer push cancels a build still running; a deploy that started always finishes.
+    concurrency:
+      group: pages-build
+      cancel-in-progress: true
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
@@ -58,6 +58,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     timeout-minutes: 30
     environment:
       name: github-pages

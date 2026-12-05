@@ -19,10 +19,11 @@ on:
         description: carve-rs ref to replay
         default: main
 
-# A new push to a pull request cancels its older run; other events get their own group and always finish.
+# A newer push to a pull request or branch cancels the older run; schedules and
+# dispatches get their own group and always finish.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.event_name == 'push' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
 
 permissions:
   contents: read
