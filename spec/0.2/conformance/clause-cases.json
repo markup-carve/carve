@@ -116258,5 +116258,97 @@
   },
   "from": []
  }
+ ,
+{
+ "id": "CC-3118",
+ "clauses": [
+  "C2-A-081",
+  "C2-B-207",
+  "C2-H-096",
+  "C2-A-135",
+  "C2-H-143"
+ ],
+ "why": "C2-B-207: The mark is the first `#` in the top-level inline content of a caption that is followed by whitespace, `:`, `.`, the end of the caption or a character that cannot start a tag name (C2-I-092).",
+ "summary": "a heading mark before a paragraph mark selects the caption number and xref title (#7674)",
+ "kind": "render",
+ "tree": {
+  "type": "document",
+  "astVersion": "2.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "role": "math",
+    "attrs": {
+     "id": "e1"
+    },
+    "children": [
+     {
+      "type": "math",
+      "display": true,
+      "value": "E=mc^2"
+     }
+    ],
+    "caption": {
+     "type": "caption",
+     "children": [
+      {
+       "type": "heading",
+       "level": 1,
+       "children": [
+        {
+         "type": "text",
+         "value": "Heading "
+        },
+        {
+         "type": "caption_number",
+         "n": 9
+        },
+        {
+         "type": "text",
+         "value": ": Extra"
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "Equation "
+        },
+        {
+         "type": "caption_number",
+         "n": 1
+        },
+        {
+         "type": "text",
+         "value": ": Mass"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "xref",
+      "namespace": "heading",
+      "key": "e1",
+      "display": "title"
+     }
+    ]
+   }
+  ]
+ },
+ "options": {
+  "xrefDisplay": true
+ },
+ "expected": {
+  "html": "<figure id=\"e1\">\n  <p><span class=\"math display\" role=\"math\">\\[E=mc^2\\]</span></p>\n  <figcaption>\n    <h1 id=\"Heading-Extra\">Heading 1: Extra</h1>\n    <p>Equation #: Mass</p>\n  </figcaption>\n</figure>\n<p><a href=\"#e1\">Extra Equation : Mass</a></p>"
+ },
+ "from": []
+}
  ]
 }
