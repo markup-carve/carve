@@ -28,6 +28,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dir = resolve(root, 'tests/sweep-corpus')
 const corpusFile = resolve(dir, 'corpus.jsonl.gz')
 const allowFile = resolve(dir, 'allow.json')
+const manifestFile = resolve(dir, 'manifest.json')
 export const engines = ['js', 'php', 'rs']
 export const defaultSample = 2000
 // Larger sources are left to the bench and the readiness corpus; they would dominate the per-PR replay.
@@ -50,14 +51,15 @@ export function sample(cases, n) {
 
 const surfaceOf = id => id.split('/')[0]
 
-export function check({ report, engine, allow, cases }) {
+export function check({ report, engine, allow, cases, pending = {} }) {
   const failing = report.failures?.[engine]
   if (!failing) throw new Error(`sweep-corpus: the report has no ${engine} results`)
   const allowed = allow[engine] ?? {}
+  const pendingIds = new Set(pending[engine] ?? [])
   const ids = new Set(cases.map(c => c.id))
   const unexpected = [], known = [], stale = []
   for (const [id, row] of Object.entries(failing)) (allowed[id] ? known : unexpected).push({ id, ticket: allowed[id], ...row })
-  for (const [id, ticket] of Object.entries(allowed)) if (ids.has(id) && !failing[id]) stale.push({ id, ticket })
+  for (const [id, ticket] of Object.entries(allowed)) if (ids.has(id) && !failing[id] && !pendingIds.has(id)) stale.push({ id, ticket })
   return { engine, cases: cases.length, unexpected, known, stale }
 }
 
@@ -211,8 +213,8 @@ export function allowDifferences({ allow, failures, engine, ticket, corpus }) {
   return { allow: { ...allow, [engine]: { ...allow[engine], ...Object.fromEntries(added.map(id => [id, ticket])) } }, added }
 }
 
-export function pruneAllow({ allow, failures, engine, corpus }) {
-  const { stale } = check({ report: { failures: { [engine]: failures } }, engine, allow, cases: corpus })
+export function pruneAllow({ allow, failures, engine, corpus, pending = {} }) {
+  const { stale } = check({ report: { failures: { [engine]: failures } }, engine, allow, cases: corpus, pending })
   const dropped = new Set(stale.map(row => row.id))
   const rows = Object.fromEntries(Object.entries(allow[engine] ?? {}).filter(([id]) => !dropped.has(id)))
   return { allow: { ...allow, [engine]: rows }, stale }
@@ -237,7 +239,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const reports = option('report').split(',').map(file => JSON.parse(readFileSync(resolve(file), 'utf8')))
     const report = { failures: { [engine]: Object.assign({}, ...reports.map(r => r.failures?.[engine] ?? {})) } }
     if (reports.some(r => !r.failures?.[engine])) throw new Error(`sweep-corpus: a report has no ${engine} results`)
-    const result = check({ report, engine, allow: JSON.parse(readFileSync(allowFile, 'utf8')), cases })
+    const pending = JSON.parse(readFileSync(manifestFile, 'utf8')).pending ?? {}
+    const result = check({ report, engine, allow: JSON.parse(readFileSync(allowFile, 'utf8')), cases, pending })
     const text = markdown(result, Number.isFinite(n))
     if (option('markdown')) writeFileSync(resolve(option('markdown')), text)
     if (option('json')) writeFileSync(resolve(option('json')), JSON.stringify(result, null, 2) + '\n')
@@ -260,7 +263,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const allow = JSON.parse(readFileSync(allowFile, 'utf8'))
     for (const id of result.changed) delete allow.js?.[id]
     writeAllow(allow)
-    updateManifest(m => ({ ...m, accepted: [...(m.accepted ?? []), { ticket, cases: result.changed.length }], allowed: { ...m.allowed, js: Object.keys(allow.js ?? {}).length } }))
+    const changed = new Set(result.changed)
+    updateManifest(m => ({
+      ...m,
+      accepted: [...(m.accepted ?? []), { ticket, cases: result.changed.length }],
+      allowed: { ...m.allowed, js: Object.keys(allow.js ?? {}).length },
+      pending: Object.fromEntries(Object.entries(m.pending ?? {}).map(([engine, ids]) => [engine, ids.filter(id => !changed.has(id))]))
+    }))
     console.log(`sweep-corpus: ${result.changed.length} expected outputs moved to the carve-js output under ${ticket}`)
   } else if (command === 'allow') {
     const engine = option('engine')
@@ -288,7 +297,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const replayed = new Map(files.flatMap(file => JSON.parse(readFileSync(caseFile(file), 'utf8')).map(c => [c.id, key(c)])))
     const missing = corpus.filter(c => replayed.get(c.id) !== key(c))
     if (missing.length) throw new Error(`sweep-corpus: prune needs a full replay of the current corpus, the reports skip or predate ${missing.length} cases (${missing[0].id}, ...)`)
-    const { allow, stale } = pruneAllow({ allow: JSON.parse(readFileSync(allowFile, 'utf8')), failures, engine, corpus })
+    const pending = JSON.parse(readFileSync(manifestFile, 'utf8')).pending ?? {}
+    const { allow, stale } = pruneAllow({ allow: JSON.parse(readFileSync(allowFile, 'utf8')), failures, engine, corpus, pending })
     writeAllow(allow)
     updateManifest(m => ({ ...m, allowed: { ...m.allowed, [engine]: Object.keys(allow[engine]).length } }))
     const byTicket = Object.entries(Object.groupBy(stale, row => row.ticket)).map(([t, rows]) => `${t} ${rows.length}`).join(', ')

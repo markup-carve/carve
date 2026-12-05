@@ -23,6 +23,18 @@ test('a difference off the allow list fails, an allowed one is known, a matching
   assert.match(markdown(result, true), /1 new difference/)
 })
 
+test('a pending allowance accepts both outputs while unknown differences still fail', () => {
+  const allow = { js: { 'format/case-1': 'carve#1' } }
+  const pending = { js: ['format/case-1'] }
+  const oldOutput = check({ report: { failures: { js: {} } }, engine: 'js', allow, cases, pending })
+  assert.deepEqual(oldOutput.stale, [])
+  assert.deepEqual(pruneAllow({ allow, failures: {}, engine: 'js', corpus: cases, pending }).allow, allow)
+  const newOutput = check({ report: { failures: { js: { 'format/case-1': { carve: 'new\n' } } } }, engine: 'js', allow, cases, pending })
+  assert.deepEqual(newOutput.known.map(row => row.id), ['format/case-1'])
+  const unrelated = check({ report: { failures: { js: { 'format/case-2': { carve: 'wrong\n' } } } }, engine: 'js', allow, cases, pending })
+  assert.deepEqual(unrelated.unexpected.map(row => row.id), ['format/case-2'])
+})
+
 test('the committed corpus is valid and every allow entry names a corpus case and a ticket', () => {
   const corpus = loadCorpus()
   const ids = new Set(corpus.map(c => c.id))
@@ -35,6 +47,10 @@ test('the committed corpus is valid and every allow entry names a corpus case an
   for (const [engine, rows] of Object.entries(allow)) for (const [id, ticket] of Object.entries(rows)) {
     assert.ok(ids.has(id), `${engine} allow entry ${id} is not a corpus case`)
     assert.match(ticket, /^carve(-js|-php|-rs)?#\d+$/)
+  }
+  const pending = JSON.parse(readFileSync(new URL('../tests/sweep-corpus/manifest.json', import.meta.url), 'utf8')).pending ?? {}
+  for (const [engine, entries] of Object.entries(pending)) for (const id of entries) {
+    assert.ok(allow[engine]?.[id], `${engine} pending entry ${id} is not allowed`)
   }
 })
 
