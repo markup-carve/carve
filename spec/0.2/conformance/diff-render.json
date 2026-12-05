@@ -65,6 +65,15 @@
       "after": "{#same}\nNew.\n",
       "options": {},
       "expected": {"html": "<del class=\"carve-diff\">\n  <p class=\"old\">Old.</p>\n</del>\n<ins class=\"carve-diff\">\n  <p id=\"same\">New.</p>\n</ins>"}
+    },
+    {
+      "id": "DR-008",
+      "summary": "changed blocks on opposite sides of an unchanged anchor do not pair",
+      "clauses": ["C2-H-220"],
+      "before": "Old.\n\nStable.\n",
+      "after": "Stable.\n\nNew.\n",
+      "options": {},
+      "expected": {"html": "<del class=\"carve-diff\">\n  <p>Old.</p>\n</del>\n<p>Stable.</p>\n<ins class=\"carve-diff\">\n  <p>New.</p>\n</ins>"}
     }
   ]
 }
