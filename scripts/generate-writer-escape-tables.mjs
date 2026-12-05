@@ -9,6 +9,7 @@ const dataDir = join(root, 'spec/0.2/data')
 const output = join(root, 'spec/0.2/conformance/writer-escape-tables.json')
 const read = file => JSON.parse(readFileSync(join(dataDir, file), 'utf8'))
 const catalog = read('escape-contexts.json')
+const repairTable = read(catalog.rule.repair_table)
 // C2-W-090: the parser's opener and the punctuation that takes a backslash can differ.
 function escapePlacement(unit, opener, value) {
   if (unit === 'opening_bracket') return { escape_target: '[', escape_offset: opener.indexOf('[') }
@@ -54,8 +55,10 @@ const table = {
   clauses: catalog.rule.clauses,
   contexts: catalog.contexts,
   opener_kinds: kinds,
-  repairs: catalog.repairs,
-  repair_fallback: catalog.repair_fallback,
+  repair_source: `spec/0.2/data/${catalog.rule.repair_table}`,
+  procedure: repairTable.procedure,
+  repairs: repairTable.repairs,
+  repair_fallback: repairTable.repair_fallback,
 }
 const text = `${JSON.stringify(table, null, 2)}\n`
 if (process.argv.includes('--check')) {

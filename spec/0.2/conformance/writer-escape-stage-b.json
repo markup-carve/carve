@@ -1,0 +1,56 @@
+{
+  "kind": "writer-escape-stage-b",
+  "description": "Stage B output decisions for C2-W-088. The shared clause cases retain their current expectations until the engine ports adopt this stage.",
+  "status": "staged",
+  "cases": [
+    {
+      "id": "CC-2627",
+      "kind": "write",
+      "summary": "the source-less include-shaped paragraph leaves a nonopening mention sigil bare",
+      "clauses": [
+        "C2-W-088",
+        "C2-I-090"
+      ],
+      "tree": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "{{ src/server.js@region:start @code:js }}"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {},
+      "before": {
+        "carve": "\\{{ src/server.js\\@region:start \\@code:js }}\n"
+      },
+      "expected": {
+        "carve": "\\{{ src/server.js@region:start \\@code:js }}\n"
+      }
+    },
+    {
+      "id": "CC-2165",
+      "kind": "format",
+      "summary": "nested bare footnote, emphasis and code openers are reported together; signed-off reference bytes stay fixed",
+      "clauses": [
+        "C2-W-088",
+        "C2-W-125",
+        "C2-W-075"
+      ],
+      "input": "^[/\\`[`[/[^]]][<]",
+      "options": {},
+      "before": {
+        "carve": "^\\[\\/\\`[\\`\\[\\/\\[^\\]\\]][<]\n"
+      },
+      "expected": {
+        "carve": "^\\[\\/\\`[\\`\\[\\/\\[^\\]\\]][<]\n"
+      }
+    }
+  ]
+}

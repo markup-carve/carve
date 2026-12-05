@@ -1,9 +1,10 @@
 {
   "$schema": "schemas/escape-contexts.schema.json",
   "rule": {
-    "test": "reparse_candidate_line_in_context",
+    "test": "bare_then_verify_in_document_context",
     "unit": "opener",
     "escape_character": "\\",
+    "repair_table": "writer-repairs.json",
     "clauses": ["C2-W-088", "C2-W-089", "C2-W-090", "C2-W-091"]
   },
   "contexts": [
@@ -505,134 +506,5 @@
         "C2-I-104"
       ]
     }
-  ],
-  "repairs": [
-    {
-      "rank": 1,
-      "name": "bare_brace_before_node",
-      "action": "escape_brace_glued_to_or_nearest_before_node",
-      "test": "parse_candidate_against_tree",
-      "clauses": [
-        "C2-W-088",
-        "C2-W-089",
-        "C2-W-090",
-        "C2-W-091",
-        "C2-W-125"
-      ]
-    },
-    {
-      "rank": 2,
-      "name": "smart_quote_right_neighbor",
-      "action": "escape_neighbor_that_sets_quote_direction",
-      "test": "parse_candidate_against_tree",
-      "clauses": [
-        "C2-W-088",
-        "C2-W-089",
-        "C2-W-090",
-        "C2-W-091",
-        "C2-W-125"
-      ]
-    },
-    {
-      "rank": 3,
-      "name": "sigil_before_footnote_reference",
-      "action": "escape_sigil",
-      "test": "parse_candidate_against_tree",
-      "clauses": [
-        "C2-W-088",
-        "C2-W-089",
-        "C2-W-090",
-        "C2-W-091",
-        "C2-W-125"
-      ]
-    },
-    {
-      "rank": 4,
-      "name": "dash_followed_by_text_hyphen",
-      "action": "escape_first_hyphen_behind_dash",
-      "test": "parse_candidate_against_tree",
-      "clauses": [
-        "C2-W-088",
-        "C2-W-089",
-        "C2-W-090",
-        "C2-W-091",
-        "C2-W-125"
-      ]
-    },
-    {
-      "rank": 5,
-      "name": "closer_or_bracket_in_node",
-      "action": "escape_first_character_that_ends_node_early",
-      "test": "parse_candidate_against_tree",
-      "clauses": [
-        "C2-W-088",
-        "C2-W-089",
-        "C2-W-090",
-        "C2-W-091",
-        "C2-W-125"
-      ]
-    },
-    {
-      "rank": 6,
-      "name": "text_lengthens_node",
-      "action": "escape_text_character_behind_node",
-      "test": "parse_candidate_against_tree",
-      "clauses": [
-        "C2-W-088",
-        "C2-W-089",
-        "C2-W-090",
-        "C2-W-091",
-        "C2-W-125"
-      ]
-    },
-    {
-      "rank": 7,
-      "name": "smart_quote_before_sigil",
-      "action": "escape_bracket_or_second_character_instead_of_sigil",
-      "test": "parse_candidate_against_tree",
-      "clauses": [
-        "C2-W-088",
-        "C2-W-089",
-        "C2-W-090",
-        "C2-W-091",
-        "C2-W-125"
-      ]
-    },
-    {
-      "rank": 8,
-      "name": "early_footnote_closer",
-      "action": "escape_closing_bracket_instead_of_opener",
-      "test": "parse_candidate_against_tree",
-      "clauses": [
-        "C2-W-088",
-        "C2-W-089",
-        "C2-W-090",
-        "C2-W-091",
-        "C2-W-125"
-      ]
-    },
-    {
-      "rank": 9,
-      "name": "attribute_key_in_braced_node",
-      "action": "escape_first_character_that_makes_attribute_valid",
-      "test": "parse_candidate_against_tree",
-      "clauses": [
-        "C2-W-088",
-        "C2-W-089",
-        "C2-W-090",
-        "C2-W-091",
-        "C2-W-125"
-      ]
-    }
-  ],
-  "repair_fallback": {
-    "choice": "first_candidate_that_reads_back",
-    "if_none": "keep_case_six_when_it_fits_else_first_fitting_case",
-    "restart": "run_c2_w_088_from_repaired_span",
-    "clauses": [
-      "C2-W-088",
-      "C2-W-091",
-      "C2-W-125"
-    ]
-  }
+  ]
 }

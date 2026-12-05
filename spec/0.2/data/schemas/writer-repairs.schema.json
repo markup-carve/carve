@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Carve 0.2 ordered writer repairs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "clauses",
+    "procedure",
+    "repairs",
+    "repair_fallback"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "schemas/writer-repairs.schema.json"
+    },
+    "clauses": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^C2-[ABHILNW]-[0-9]{3}$"
+      }
+    },
+    "procedure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bare",
+        "report",
+        "kinds",
+        "bulk",
+        "repair",
+        "verify",
+        "on_failure",
+        "remove"
+      ],
+      "properties": {
+        "bare": {
+          "const": "parse_tree_text_bare_in_document_context"
+        },
+        "report": {
+          "const": "all_extra_constructs_in_bare_parse_including_nested_not_on_tree"
+        },
+        "kinds": {
+          "const": "all_reported_kinds_per_leaf_block"
+        },
+        "bulk": {
+          "const": "escape_every_potential_opener_of_reported_kinds"
+        },
+        "repair": {
+          "const": "apply_first_matching_row_per_missing_node_overlap_or_bulk_escape_effect"
+        },
+        "verify": {
+          "const": "parse_complete_candidate_once"
+        },
+        "on_failure": {
+          "const": "rebuild_from_bare_with_reported_openers_then_verify_once_then_authored_fallback_or_refuse"
+        },
+        "remove": {
+          "const": "no_backslash_removed_after_verification"
+        }
+      }
+    },
+    "repairs": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rank",
+          "name",
+          "when",
+          "escape_at",
+          "clause",
+          "action",
+          "clauses"
+        ],
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "name": {
+            "enum": [
+              "bare_brace_before_node",
+              "smart_quote_right_neighbor",
+              "sigil_before_footnote_reference",
+              "dash_followed_by_text_hyphen",
+              "closer_or_bracket_in_node",
+              "text_lengthens_node",
+              "smart_quote_before_sigil",
+              "early_footnote_closer",
+              "attribute_key_in_braced_node"
+            ]
+          },
+          "when": {
+            "enum": [
+              "bare_brace_runs_into_tree_node",
+              "right_neighbor_changes_tree_quote_direction",
+              "sigil_precedes_tree_footnote_bracket",
+              "tree_dash_followed_by_text_hyphen",
+              "closer_bracket_or_sigil_interrupts_tree_node",
+              "text_after_tree_node_extends_or_invalidates_it",
+              "escaping_sigil_changes_previous_tree_quote",
+              "text_footnote_opener_swallows_tree_caret_pair",
+              "braced_tree_node_opener_becomes_attribute_key"
+            ]
+          },
+          "escape_at": {
+            "enum": [
+              "glued_brace_else_last_inside_before_attribute_else_nearest_before_node",
+              "right_neighbor",
+              "sigil_before_bracket",
+              "first_hyphen_after_tree_dash",
+              "first_interrupting_character",
+              "first_text_character_after_node",
+              "bracket_else_second_character_of_run",
+              "early_closing_bracket",
+              "first_character_making_attribute_valid"
+            ]
+          },
+          "clause": {
+            "const": "C2-W-125"
+          },
+          "action": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "clauses": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^C2-[ABHILNW]-[0-9]{3}$"
+            }
+          }
+        }
+      }
+    },
+    "repair_fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "choice",
+        "verify",
+        "if_none",
+        "clauses"
+      ],
+      "properties": {
+        "choice": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "if_none": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "clauses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^C2-[ABHILNW]-[0-9]{3}$"
+          }
+        },
+        "verify": {
+          "const": "parse_complete_candidate_once"
+        }
+      }
+    }
+  }
+}
