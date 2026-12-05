@@ -48,16 +48,17 @@ test('C2-W-125 exports one ordered repair table with concrete triggers and targe
   assert.equal(table.repair_fallback.choice, 'reported_openers_from_bare_and_failed_verify_parses')
 })
 
-test('Stage B reports nested bare constructs and stages only the ruled output change', () => {
+test('Stage B reference rows match the active shared expectations', () => {
   assert.equal(table.procedure.report, 'all_extra_constructs_in_bare_parse_including_nested_not_on_tree')
-  assert.equal(staged.status, 'staged')
-  const changed = staged.cases.filter(entry => entry.before.carve !== entry.expected.carve)
-  assert.deepEqual(changed.map(entry => entry.id), ['CC-2627'])
+  assert.equal(staged.status, 'adopted')
   for (const entry of staged.cases) {
     const current = shared.cases.find(item => item.id === entry.id)
     assert.ok(current, entry.id)
     assert.deepEqual(entry.before, current.expected, entry.id)
+    assert.deepEqual(entry.expected, current.expected, entry.id)
   }
+  assert.equal(shared.cases.find(entry => entry.id === 'CC-2627').expected.carve,
+    '\\{{ src/server.js@region:start \\@code:js }}\n')
   assert.equal(staged.cases.find(entry => entry.id === 'CC-2165').expected.carve,
     shared.cases.find(entry => entry.id === 'CC-2165').expected.carve)
 })

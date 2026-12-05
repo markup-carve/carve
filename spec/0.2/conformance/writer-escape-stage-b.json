@@ -1,7 +1,7 @@
 {
   "kind": "writer-escape-stage-b",
-  "description": "Stage B output decisions for C2-W-088. The shared clause cases retain their current expectations until the engine ports adopt this stage.",
-  "status": "staged",
+  "description": "Stage B output decisions for C2-W-088, now adopted in the shared clause cases under the #6579 ruling. Both byte fields record the current expectation.",
+  "status": "adopted",
   "cases": [
     {
       "id": "CC-2627",
@@ -28,7 +28,7 @@
       },
       "options": {},
       "before": {
-        "carve": "\\{{ src/server.js\\@region:start \\@code:js }}\n"
+        "carve": "\\{{ src/server.js@region:start \\@code:js }}\n"
       },
       "expected": {
         "carve": "\\{{ src/server.js@region:start \\@code:js }}\n"
