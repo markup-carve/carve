@@ -360,4 +360,15 @@ Tool: Report from the `%%` through the closer of its frame.
 ```
 :::
 
+**U-448** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `{%%}![a](b.png)` (a block image behind braced comments only)
+
+::: compare no-render
+```text
+{%%}![a](b.png)
+```
+```crv
+![a](b.png)
+```
+:::
+
 **Specification (external):** [upgrade guide, Fences, quotes, comments](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#fences-quotes-comments); [upgrade guide, Inline emphasis and typography](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#inline-emphasis-and-typography); [upgrade guide, Measured percent comment fence rewrite](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#measured-percent-comment-fence-rewrite); [upgrade guide, Other measured rendering changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#other-measured-rendering-changes); [upgrade guide, Remaining measured source changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#remaining-measured-source-changes); [upgrade guide, Kept and recorded](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#kept-and-recorded); [upgrade guide, Replay gap rulings](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#replay-gap-rulings); [upgrade guide, Upgrade replay rows of 19 November](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#upgrade-replay-rows-of-19-november).

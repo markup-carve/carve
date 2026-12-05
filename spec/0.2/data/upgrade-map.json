@@ -3420,6 +3420,16 @@
       "meaning02": "C2-B-119 opens a glued div before inline parsing on a line inside a 0.1 multiline code span. Escaping or indenting that line changes the code value, so the source has no preserving 0.2 spelling. Keep the source and report the opener line for manual review.",
       "toolEntry": "U-447",
       "silent": true
+    },
+    {
+      "id": "U-448",
+      "kind": "rewrite",
+      "group": "inline comments",
+      "from": "{%%}![a](b.png)\n",
+      "to": "![a](b.png)\n",
+      "meaning02": "0.1 renders a paragraph that holds only braced comments, whitespace and one image as a bare block image. 0.2 keeps that paragraph (C2-H-018), so `{%%}![a](b.png)` gives `<p><img src=\"b.png\" alt=\"a\"></p>`. Drop an empty braced comment; move a non-empty comment into its own paragraph followed by a blank line, which renders nothing (C2-H-019), so the image line stands alone and renders the bare `<img>`. Write only when the complete 0.1 and 0.2 HTML compare equal.",
+      "toolEntry": "U-448",
+      "silent": true
     }
   ],
   "tree": [

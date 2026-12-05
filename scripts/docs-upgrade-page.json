@@ -105,7 +105,7 @@
       "title": "Comments",
       "summary": "A `%%` comment runs to the end of its line; comment fences and frames changed.",
       "why": "In 0.1 a `%%` line comment ended at the first closer of its frame, so `[a %% b](/u)` was still a link. The 18 November ruling D2 makes a line comment take every closer on its line, and `%%` directly after the opener of a bracket or braced form is text ([#6074](https://github.com/markup-carve/carve/pull/6074), C2-I-023, C2-I-024). Where the HTML check passes, the tool rewrites such a comment as a braced `{% %}` comment.",
-      "rows": ["U-050", "U-072", "U-129", "U-155", "U-216", "U-224", "U-227", "U-243", "U-362", "U-364", "U-390", "U-391", "U-393", "U-394", "U-395", "U-399", "U-400", "U-401", "U-402", "U-405", "U-406", "U-407", "U-426", "U-432"]
+      "rows": ["U-050", "U-072", "U-129", "U-155", "U-216", "U-224", "U-227", "U-243", "U-362", "U-364", "U-390", "U-391", "U-393", "U-394", "U-395", "U-399", "U-400", "U-401", "U-402", "U-405", "U-406", "U-407", "U-426", "U-432", "U-448"]
     },
     {
       "key": "metadata",
