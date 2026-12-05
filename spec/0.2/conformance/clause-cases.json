@@ -113095,6 +113095,344 @@
    ]
   },
   "from": []
- }
+ },
+{
+ "id": "CC-3030",
+ "clauses": [
+  "C2-A-224"
+ ],
+ "why": "C2-A-224: `carve.identity` may stand on any node and has one nonempty string `id` supplied by the host.",
+ "summary": "a declared host identity on a paragraph is accepted",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "2.0",
+  "extensions": [
+   {
+    "name": "carve.identity",
+    "version": "1",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "data": {
+     "carve.identity": {
+      "id": "p-17"
+     }
+    },
+    "children": [
+     {
+      "type": "text",
+      "value": "First."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "accepted": true
+ },
+ "from": []
+},
+{
+ "id": "CC-3031",
+ "clauses": [
+  "C2-A-225"
+ ],
+ "why": "C2-A-225: A reader refuses the second occurrence of one `carve.identity.id` in a tree at the second node's `/data/carve.identity/id` path.",
+ "summary": "a second node with the same host identity is refused",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "2.0",
+  "extensions": [
+   {
+    "name": "carve.identity",
+    "version": "1",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "data": {
+     "carve.identity": {
+      "id": "p-17"
+     }
+    },
+    "children": [
+     {
+      "type": "text",
+      "value": "First."
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "data": {
+     "carve.identity": {
+      "id": "p-17"
+     }
+    },
+    "children": [
+     {
+      "type": "text",
+      "value": "Second."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "refusal": {
+   "error": "CarveTreeError",
+   "path": "/children/1/data/carve.identity/id"
+  }
+ },
+ "from": []
+},
+{
+ "id": "CC-3032",
+ "clauses": [
+  "C2-A-224"
+ ],
+ "why": "C2-A-224: `carve.identity` may stand on any node and has one nonempty string `id` supplied by the host.",
+ "summary": "an empty host identity is refused by the value schema",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "2.0",
+  "extensions": [
+   {
+    "name": "carve.identity",
+    "version": "1",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "data": {
+     "carve.identity": {
+      "id": ""
+     }
+    },
+    "children": [
+     {
+      "type": "text",
+      "value": "First."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "refusal": {
+   "error": "CarveTreeError",
+   "path": "/children/0/data/carve.identity/id"
+  }
+ },
+ "from": []
+},
+{
+ "id": "CC-3033",
+ "clauses": [
+  "C2-A-228"
+ ],
+ "why": "C2-A-228: The core HTML renderer and Carve writer ignore it without reporting a loss (C2-A-192, C2-A-193).",
+ "summary": "HTML rendering ignores the host identity",
+ "kind": "render",
+ "tree": {
+  "type": "document",
+  "astVersion": "2.0",
+  "extensions": [
+   {
+    "name": "carve.identity",
+    "version": "1",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "data": {
+     "carve.identity": {
+      "id": "p-17"
+     }
+    },
+    "children": [
+     {
+      "type": "text",
+      "value": "First."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "html": "<p>First.</p>"
+ },
+ "from": []
+},
+{
+ "id": "CC-3042",
+ "clauses": [
+  "C2-A-224"
+ ],
+ "why": "C2-A-224: A reader keeps a declaration of another optional version and its data opaque under C2-X-004.",
+ "summary": "an unknown optional identity version keeps opaque data",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "2.0",
+  "extensions": [
+   {
+    "name": "carve.identity",
+    "version": "2",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "data": {
+     "carve.identity": {
+      "opaque": 12
+     }
+    },
+    "children": [
+     {
+      "type": "text",
+      "value": "First."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "accepted": true
+ },
+ "from": []
+},
+{
+ "id": "CC-3043",
+ "clauses": [
+  "C2-A-224"
+ ],
+ "why": "C2-A-224: A host declares `carve.identity` as an optional extension with version `\"1\"` and no slots under C2-A-017 and C2-A-029.",
+ "summary": "identity version 1 cannot declare child slots",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "2.0",
+  "extensions": [
+   {
+    "name": "carve.identity",
+    "version": "1",
+    "required": false,
+    "slots": [
+     "extra"
+    ]
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "data": {
+     "carve.identity": {
+      "id": "p-17"
+     }
+    },
+    "children": [
+     {
+      "type": "text",
+      "value": "First."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "refusal": {
+   "error": "CarveTreeError",
+   "path": "/extensions"
+  }
+ },
+ "from": []
+},
+{
+ "id": "CC-3044",
+ "clauses": [
+  "C2-A-225"
+ ],
+ "why": "C2-A-225: The second occurrence is determined in the structural walk order of C2-A-025, independent of JSON member order.",
+ "summary": "a div child precedes its title for duplicate identity refusal",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "2.0",
+  "extensions": [
+   {
+    "name": "carve.identity",
+    "version": "1",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "div",
+    "title": [
+     {
+      "type": "text",
+      "data": {
+       "carve.identity": {
+        "id": "x"
+       }
+      },
+      "value": "Title"
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "data": {
+       "carve.identity": {
+        "id": "x"
+       }
+      },
+      "children": [
+       {
+        "type": "text",
+        "value": "Body"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "refusal": {
+   "error": "CarveTreeError",
+   "path": "/children/0/title/0/data/carve.identity/id"
+  }
+ },
+ "from": []
+}
  ]
 }

@@ -6,7 +6,7 @@ description: Authored ids, generated heading ids and node identity in editing to
 
 An RFC 6901 pointer into the [parsed document JSON](/ast-json) addresses a node in one tree. It stops addressing the same node the moment a sibling is inserted before it. That is enough for a single patch, and not enough for anything that has to survive an edit: a comment anchored to a paragraph, a collaborator's cursor, or an incremental reparse that asks which nodes are still the same nodes.
 
-Carve 0.1 offered an optional node identity sidecar for this. **The Carve 0.2 contract has no node identity sidecar and no call that returns one.** This page explains which ids the 0.2 tree does carry, how a host can keep its own identities within the contract, and what the reference engine offers outside it.
+Carve 0.1 offered an optional node identity sidecar for this. **Carve 0.2 has a declared `carve.identity` data namespace for host supplied node ids.** It has no identity sidecar or default parse output that generates ids. This page explains the tree value and its edit behavior.
 
 ## Ids in the tree are not node identity
 
@@ -31,38 +31,32 @@ Neither can serve as an editor's handle for a node: one is authored content that
 
 ## Keeping identities within the 0.2 contract
 
-A host that needs stable ids keeps them itself. Two approaches stay inside the contract:
-
-**A mapping outside the tree.** The host stores its own table from its ids to paths, and updates the table after every edit it makes. Because the host makes the edit, it knows which paths moved. Nothing in Carve reads the table.
-
-**A declared data namespace.** The host puts its id on the node under a qualified `data` key and declares that key on the root or envelope:
+The host supplies a nonempty id in `carve.identity` on any node and declares the namespace on the root or envelope. Ids must be unique within one tree. The id belongs to the node, so adding a sibling before it changes the node's path but not its id.
 
 ```json
 {
   "type": "document",
   "astVersion": "2.0",
-  "extensions": [{ "name": "org.example.node", "version": "1", "required": false, "slots": [] }],
+  "extensions": [{ "name": "carve.identity", "version": "1", "required": false, "slots": [] }],
   "children": [
     {
       "type": "paragraph",
-      "data": { "org.example.node": { "id": "p-17" } },
+      "data": { "carve.identity": { "id": "p-17" } },
       "children": [{ "type": "text", "value": "First." }]
     }
   ]
 }
 ```
 
-The id then travels with the node through `encodeTree`, `decodeTree`, and `applyPatch`, and the HTML renderer ignores it. Know its limits before choosing it:
+`encodeTree` and `decodeTree` keep the value. `applyPatch` keeps it when a patch changes an inner field or moves the whole node. A patch that removes or replaces the node drops its old id unless the replacement carries it. Two nodes with the same id are refused.
 
-- Tree equality compares `data`, so two trees that differ only in host ids are not equal.
-- Carve source has no spelling for it. `writeWithDiagnostics` drops it and reports `field-unspellable` at `/children/0/data`, and `write` refuses with `CarveWriteError`. After a write and a reparse the ids are gone.
-- Parsing never produces it, so a host that reparses source after every keystroke must carry the ids across itself.
+An editing session that reparses with a prior tree carries an id when it can match the old node uniquely to the new node. A node with unchanged source bytes, type and matched parent remains the same node when a sibling is inserted before it. The session leaves unmatched or ambiguous nodes without an old id until the host supplies one. A plain `parse` call has no prior tree and produces no ids. Equal text, path, position, authored `attrs.id`, or heading `generatedId` alone does not establish a match.
 
-[Annotation ranges](/ast-annotation-ranges) solve a related problem: they anchor a text span, not a node, and the host rebinds them after edits in the same way.
+Tree equality compares ids in `data`. HTML rendering and Carve writing ignore them without a loss report. Writing source followed by an ordinary reparse loses the ids. [Annotation ranges](/ast-annotation-ranges) anchor text spans rather than nodes.
 
 ## Editor sessions in the reference engine
 
-The JavaScript reference engine still exports `createEditorSession`, which keeps a source document and its tree in step and returns an identity record in the 0.1 shape. It is outside the 0.2 contract: other engines need not offer it, its shape is not versioned with AST 2.0, and the 0.2 upgrade guide lists it among the helpers with no 0.2 counterpart. Treat it as an engine feature.
+The JavaScript reference engine also exports `createEditorSession`, which keeps a source document and its tree in step and returns an identity record in the 0.1 shape. That record is an engine feature, separate from the `carve.identity` tree value; other engines need not offer the same session API.
 
 ```js
 import { createEditorSession } from '@markup-carve/carve'
@@ -96,8 +90,8 @@ The rules a host relies on:
 
 ## Changed since 0.1
 
-- The node identity sidecar and its schema `ast-node-identity-schema.json` are 0.1 only. No 0.2 reader accepts or checks one, and `validateTree` has no option for it.
+- The node identity sidecar and its schema `ast-node-identity-schema.json` are 0.1 only. A 0.2 reader checks `carve.identity` values in a declared tree instead.
 - `readNodeIdentity` and the other 0.1 identity helpers have no 0.2 counterpart.
 - A heading's generated id moved from `attrs.id` to `generatedId`, so `attrs.id` now holds only authored ids.
 
-**Specification (external):** [AST: tree and sidecars](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#tree-and-sidecars), [attributes](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#attributes), [resolution results](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#resolution-results), [standard data namespaces](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#standard-data-namespaces), [upgrade guide: JavaScript API](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#javascript-api).
+**Specification (external):** [AST: tree and sidecars](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#tree-and-sidecars), [attributes](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#attributes), [resolution results](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#resolution-results), [standard data namespaces](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#standard-data-namespaces), [`carve.identity` value schema](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/schemas/carve-identity.schema.json), [upgrade guide: JavaScript API](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#javascript-api).
