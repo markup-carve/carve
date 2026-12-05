@@ -67151,7 +67151,7 @@
     "C2-W-088",
     "C2-W-091"
    ],
-   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not. C2-W-091: For a tree from a parse the procedure preserves the tree or refuses under C2-W-133.",
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets. C2-W-091: For a tree from a parse the procedure preserves the tree or refuses under C2-W-133.",
    "summary": "text brackets around nested links stay bare when the bare text reads back",
    "kind": "format",
    "input": "^*[*[[*^*[*[[*^*[*[[*^*[*x](u)^]]](u)^]]](u)^]]](u)\n",
@@ -109375,7 +109375,7 @@
     "C2-W-088",
     "C2-B-229"
    ],
-   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not.",
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
    "summary": "a task box gives the kind `[`, so a bracket later in the text takes a backslash (carve#7464)",
    "kind": "format",
    "input": "- \\[x] w [c]\n",
@@ -109391,7 +109391,7 @@
     "C2-W-088",
     "C2-B-229"
    ],
-   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not.",
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
    "summary": "a task box gives the kind `[`, so the bracket right behind it takes a backslash (carve#7464)",
    "kind": "format",
    "input": "- \\[x] [c]\n",
@@ -109407,7 +109407,7 @@
     "C2-W-088",
     "C2-B-229"
    ],
-   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not.",
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
    "summary": "a task box gives the kind `[`, so a second empty pair takes a backslash (carve#7464)",
    "kind": "format",
    "input": "- \\[ ] [ ] w\n",

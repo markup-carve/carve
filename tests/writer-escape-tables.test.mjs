@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 const table = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/writer-escape-tables.json', import.meta.url), 'utf8'))
+const staged = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/writer-escape-stage-b.json', import.meta.url), 'utf8'))
+const shared = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/clause-cases.json', import.meta.url), 'utf8'))
 const predicate = (kind, row) => table.opener_kinds.find(entry => entry.name === kind)?.predicates.find(entry => entry.parser_row === row)
 
 test('C2-W-090 places glued-sigil escapes at the bracket or backtick', () => {
@@ -44,4 +46,18 @@ test('C2-W-125 exports one ordered repair table with concrete triggers and targe
   assert.ok(table.repairs.every(row => row.when && row.escape_at && row.clause === 'C2-W-125' && !Object.hasOwn(row, 'test')))
   assert.equal(table.procedure.on_failure, 'rebuild_from_bare_with_reported_openers_then_verify_once_then_authored_fallback_or_refuse')
   assert.equal(table.repair_fallback.choice, 'reported_openers_from_bare_and_failed_verify_parses')
+})
+
+test('Stage B reports nested bare constructs and stages only the ruled output change', () => {
+  assert.equal(table.procedure.report, 'all_extra_constructs_in_bare_parse_including_nested_not_on_tree')
+  assert.equal(staged.status, 'staged')
+  const changed = staged.cases.filter(entry => entry.before.carve !== entry.expected.carve)
+  assert.deepEqual(changed.map(entry => entry.id), ['CC-2627'])
+  for (const entry of staged.cases) {
+    const current = shared.cases.find(item => item.id === entry.id)
+    assert.ok(current, entry.id)
+    assert.deepEqual(entry.before, current.expected, entry.id)
+  }
+  assert.equal(staged.cases.find(entry => entry.id === 'CC-2165').expected.carve,
+    shared.cases.find(entry => entry.id === 'CC-2165').expected.carve)
 })

@@ -41,7 +41,7 @@
           "const": "parse_tree_text_bare_in_document_context"
         },
         "report": {
-          "const": "extra_constructs_in_bare_parse_not_on_tree"
+          "const": "all_extra_constructs_in_bare_parse_including_nested_not_on_tree"
         },
         "kinds": {
           "const": "all_reported_kinds_per_leaf_block"

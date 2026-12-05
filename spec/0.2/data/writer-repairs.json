@@ -7,7 +7,7 @@
   ],
   "procedure": {
     "bare": "parse_tree_text_bare_in_document_context",
-    "report": "extra_constructs_in_bare_parse_not_on_tree",
+    "report": "all_extra_constructs_in_bare_parse_including_nested_not_on_tree",
     "kinds": "all_reported_kinds_per_leaf_block",
     "bulk": "escape_every_potential_opener_of_reported_kinds",
     "repair": "apply_first_matching_row_per_missing_node_overlap_or_bulk_escape_effect",
