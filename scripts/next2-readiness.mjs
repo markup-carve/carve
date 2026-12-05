@@ -269,6 +269,7 @@ const optionRenderer = (name, choice) => standardFactories[name] && choice?.stan
 // bundle is registered whole; its renderers only where the case names it with `standard` in `renderers`.
 const namedBundles = {
   'carve.listTable': standard.listTable, 'carve.semanticSpan': standard.semanticSpan, 'carve.codeCallouts': standard.codeCallouts,
+  'carve.wiki': standard.wikilinks,
   'carve.fencedRender.d2': standard.d2, 'carve.fencedRender.graphviz': standard.graphviz, 'carve.fencedRender.dot': standard.graphviz,
   'carve.fencedRender.wavedrom': standard.wavedrom, 'carve.fencedRender.abc': standard.abc, 'carve.fencedRender.plantuml': standard.plantuml,
   'carve.fencedRender.puml': standard.plantuml, 'carve.fencedRender.vega-lite': standard.vegaLite, 'carve.fencedRender.chart': standard.chart,
