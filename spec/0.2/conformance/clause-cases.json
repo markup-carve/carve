@@ -114995,6 +114995,1268 @@
    "stderrCategory": null
   },
   "from": []
+ },
+  {
+  "id": "CC-3054",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a span candidate with a non-ASCII id",
+  "kind": "lint",
+  "input": "A [span]{#café} b.\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 16,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3055",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a formed strong span with a non-ASCII id",
+  "kind": "lint",
+  "input": "A *x*{#café} b.\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 13,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3056",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a formed link with a non-ASCII class",
+  "kind": "lint",
+  "input": "A [x](https://e.x){.größe} b.\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 27,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3057",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a span candidate with an equals sign in its id",
+  "kind": "lint",
+  "input": "A [span]{#a=b} c.\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 15,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3058",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a span candidate with an empty class",
+  "kind": "lint",
+  "input": "A [span]{.} c.\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 12,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3059",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a valid inline attribute block stays silent",
+  "kind": "lint",
+  "input": "A [span]{#ok} c.\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3060",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a spaced invalid brace block stays silent",
+  "kind": "lint",
+  "input": "A [span] {.} c.\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3066",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "an unmatched attribute quote still reports the complete brace block",
+  "kind": "lint",
+  "input": "[span]{key=\"unterminated}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 26,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3067",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a literal-text span is an eligible host for an invalid brace block",
+  "kind": "lint",
+  "input": "!`x`{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 12,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3068",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "an image with an invalid class is reported as an image host",
+  "kind": "lint",
+  "input": "![x](pic.png){.größe}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 14,
+     "endLine": 1,
+     "endColumn": 22,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3074",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a braced underline after a host is not an attribute warning",
+  "kind": "lint",
+  "input": "*x*{_y_}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3075",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "an editorial comment after a host is not an attribute warning",
+  "kind": "lint",
+  "input": "*x*{#note#}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3076",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a braced insert after a host is not an attribute warning",
+  "kind": "lint",
+  "input": "*x*{+a+}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3077",
+  "clauses": [
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "invalid-attribute-shaped characters in a link destination are not linted",
+  "kind": "lint",
+  "input": "[x](https://e.x/[span]{#café})\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3078",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "an underline span hosts an invalid attribute block",
+  "kind": "lint",
+  "input": "{_x_}{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 13,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3079",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a strike span hosts an invalid attribute block",
+  "kind": "lint",
+  "input": "{~x~}{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 13,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3080",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a highlight span hosts an invalid attribute block",
+  "kind": "lint",
+  "input": "{=x=}{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 13,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3081",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "an insert span hosts an invalid attribute block",
+  "kind": "lint",
+  "input": "{+x+}{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 13,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3082",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a delete span hosts an invalid attribute block",
+  "kind": "lint",
+  "input": "{-x-}{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 13,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3083",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a superscript span hosts an invalid attribute block",
+  "kind": "lint",
+  "input": "{^2^}{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 13,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3084",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a subscript span hosts an invalid attribute block",
+  "kind": "lint",
+  "input": "{,2,}{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 6,
+     "endLine": 1,
+     "endColumn": 13,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3085",
+  "clauses": [
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "invalid-attribute-shaped content inside an editorial comment is ignored",
+  "kind": "lint",
+  "input": "*x*{# note [span]{#café} #}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3086",
+  "clauses": [
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "invalid-attribute-shaped content inside a braced comment is ignored",
+  "kind": "lint",
+  "input": "*x*{% note [span]{#café} %}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3091",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a multiline span candidate with an invalid id is reported",
+  "kind": "lint",
+  "input": "[first\nsecond]{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 2,
+     "column": 8,
+     "endLine": 2,
+     "endColumn": 15,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3092",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a multiline span candidate in a quote is reported",
+  "kind": "lint",
+  "input": "> [first\n> second]{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 2,
+     "column": 10,
+     "endLine": 2,
+     "endColumn": 17,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3093",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "an invalid block adds no attributes to a host that already has an id",
+  "kind": "lint",
+  "input": "*x*{#ok}{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 16,
+     "channel": "lint",
+     "severity": "warning",
+     "messageWhen": "the host already has attributes before this invalid brace block"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3094",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a multiline span with a valid id stays silent",
+  "kind": "lint",
+  "input": "[first\nsecond]{#ok}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3097",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "an empty span candidate with an invalid id is reported",
+  "kind": "lint",
+  "input": "[]{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 10,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3098",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "an opening brace in invalid attribute content is not a nested opener",
+  "kind": "lint",
+  "input": "*x*{foo{bar}}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 4,
+     "endLine": 1,
+     "endColumn": 13,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3099",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a brace candidate crossing a line break stays silent",
+  "kind": "lint",
+  "input": "[a\nb]{key=\"x\ny\"}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3101",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a multiline span candidate with nested brackets and an invalid id is reported",
+  "kind": "lint",
+  "input": "[a [b]\nc]{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 10,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3102",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a nested bracket pair with an invalid attribute candidate is reported",
+  "kind": "lint",
+  "input": "[a[b]]{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 14,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3103",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a broken link tail gives the brace no eligible host",
+  "kind": "lint",
+  "input": "[x](a b){#café}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3104",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a brace inside a parsed outer link destination stays silent",
+  "kind": "lint",
+  "input": "[a [b](u)](/dest/[span]{#café})\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3107",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "an escaped opening bracket gives the brace no host",
+  "kind": "lint",
+  "input": "\\[span]{#café}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3108",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "an escaped closing brace leaves no complete attribute candidate",
+  "kind": "lint",
+  "input": "*x*{#café\\}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3109",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a formed inline snippet use is not invalid attribute text",
+  "kind": "lint",
+  "input": "*x*{{ $v }}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3110",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "an escaped closing bracket leaves no span candidate",
+  "kind": "lint",
+  "input": "[span\\]{#café}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3111",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "an escaped closing bracket across a line leaves no span candidate",
+  "kind": "lint",
+  "input": "[a\nb\\]{#café}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3114",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a multiline span candidate with a strong child and invalid id is reported",
+  "kind": "lint",
+  "input": "[first *x*\nsecond]{#café}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 2,
+     "column": 8,
+     "endLine": 2,
+     "endColumn": 15,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3115",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a valid empty span attribute block stays silent",
+  "kind": "lint",
+  "input": "[a]{}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3116",
+  "clauses": [
+   "C2-I-006",
+   "C2-I-028",
+   "C2-I-029",
+   "C2-I-030",
+   "C2-I-034",
+   "C2-I-036",
+   "C2-I-043",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+  "summary": "a valid empty inline extension attribute block stays silent",
+  "kind": "lint",
+  "input": ":x[a]{ }\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3061",
+  "clauses": [
+   "C2-I-046",
+   "C2-I-048",
+   "C2-W-107"
+  ],
+  "why": "Catalog slash-emphasis-across-lines: each formed bare slash emphasis span that directly contains a soft line break; a braced emphasis span and a bare star strong span are excluded (C2-I-046, C2-I-048, C2-W-107)",
+  "summary": "a bare slash emphasis across a prose line break",
+  "kind": "lint",
+  "input": "open /help\nand his/ her account\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "slash-emphasis-across-lines",
+     "line": 1,
+     "column": 6,
+     "endLine": 2,
+     "endColumn": 9,
+     "channel": "lint",
+     "severity": "hint"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3062",
+  "clauses": [
+   "C2-I-046",
+   "C2-I-048",
+   "C2-W-107"
+  ],
+  "why": "Catalog slash-emphasis-across-lines: each formed bare slash emphasis span that directly contains a soft line break; a braced emphasis span and a bare star strong span are excluded (C2-I-046, C2-I-048, C2-W-107)",
+  "summary": "a deliberate bare slash emphasis across a line break",
+  "kind": "lint",
+  "input": "an /italic phrase that\nwraps/ here\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "slash-emphasis-across-lines",
+     "line": 1,
+     "column": 4,
+     "endLine": 2,
+     "endColumn": 7,
+     "channel": "lint",
+     "severity": "hint"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3063",
+  "clauses": [
+   "C2-I-046",
+   "C2-I-048",
+   "C2-W-107"
+  ],
+  "why": "Catalog slash-emphasis-across-lines: each formed bare slash emphasis span that directly contains a soft line break; a braced emphasis span and a bare star strong span are excluded (C2-I-046, C2-I-048, C2-W-107)",
+  "summary": "single-line bare slash emphasis stays silent",
+  "kind": "lint",
+  "input": "an /italic/ word and his/her account\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "slash-emphasis-across-lines"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3064",
+  "clauses": [
+   "C2-I-046",
+   "C2-I-048",
+   "C2-W-107"
+  ],
+  "why": "Catalog slash-emphasis-across-lines: each formed bare slash emphasis span that directly contains a soft line break; a braced emphasis span and a bare star strong span are excluded (C2-I-046, C2-I-048, C2-W-107)",
+  "summary": "braced slash emphasis across a line break stays silent",
+  "kind": "lint",
+  "input": "an {/italic phrase that\nwraps/} here\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "slash-emphasis-across-lines"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3065",
+  "clauses": [
+   "C2-I-046",
+   "C2-I-048",
+   "C2-W-107"
+  ],
+  "why": "Catalog slash-emphasis-across-lines: each formed bare slash emphasis span that directly contains a soft line break; a braced emphasis span and a bare star strong span are excluded (C2-I-046, C2-I-048, C2-W-107)",
+  "summary": "escaped slash in prose stays silent",
+  "kind": "lint",
+  "input": "open \\/help\nand his/ her account\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "slash-emphasis-across-lines"
+   ]
+  },
+  "from": []
  }
  ]
 }
