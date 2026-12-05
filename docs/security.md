@@ -135,6 +135,14 @@ On the command line the same options are `--url-policy '<json>'` and `--raw-html
 
 Canonical Carve output (`carve fmt` and the Carve writer) is not sanitization. It keeps authored URLs, denied schemes included, because its job is to give the author's document back. The tool that renders that source applies its own URL policy.
 
+## Prefix identifiers for shared pages
+
+A host that puts untrusted Carve in its own page should set `idPrefix` to a host-chosen, unique string for that render, such as `comment-42-`. Without a prefix, an author can choose `{#config}` or `= location` and create `id="config"` or `id="location"`. Browsers can expose those elements as named properties of `window`, where weak host scripts may read them as application state. An author can also set `name` on an image or other named element and shadow a property of `document`.
+
+With `idPrefix: 'comment-42-'`, the renderer writes `id="comment-42-config"` and makes `[settings](#config)` point to `#comment-42-config`. It also prefixes `name` on `a`, `img`, `form`, `embed`, `iframe` and `object`, including the radio names a standard tabs renderer creates. Generated heading, footnote, table-of-contents and accessibility references follow the same mapping. The default is the empty string, so existing calls produce the same HTML. The CLI accepts `carve render --id-prefix comment-42-`.
+
+Choose pairwise prefix-free namespaces for separate renders, such as distinct fixed-length random tokens followed by `-`, and avoid every host-page id. If one prefix is the beginning of another, an author in the first render can choose the rest of the second prefix as part of an id and collide with it. The option accepts only ASCII letters, digits, hyphens, underscores, dots and tildes, so the prefix also works unchanged in fragment links. Keep `rawHtml` off for untrusted source; raw HTML passed through verbatim and HTML returned by a host renderer are outside the prefix mapping. Sanitize those outputs separately if the host enables them. `idPrefix` addresses named-property collisions; it does not replace URL filtering, attribute filtering or a host content security policy.
+
 ## Attribute hardening (always on)
 
 Authors can attach `{key=value}` attributes to most elements. Independent of any option, the renderer drops the attributes that have no use in a content document and empties script-bearing values, on every element, including those an extension writes:

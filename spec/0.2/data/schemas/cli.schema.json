@@ -115,9 +115,10 @@
               "path",
               "count",
               "code",
-              "file"
+              "file",
+              "string"
             ],
-            "description": "`switch`: no value, `--no-` turns it off (C2-T-008); `enum`: one of `values`; `json`: JSON text; `path`: a file path or `-` (C2-T-015); `count`: a decimal integer of at least 0; `code`: a code of data/lint-rules.json; `file`: a file id (C2-N-009) or a file name as given (C2-T-013)."
+            "description": "`switch`: no value, `--no-` turns it off (C2-T-008); `enum`: one of `values`; `string`: literal text; `json`: JSON text; `path`: a file path or `-` (C2-T-015); `count`: a decimal integer of at least 0; `code`: a code of data/lint-rules.json; `file`: a file id (C2-N-009) or a file name as given (C2-T-013)."
           },
           "channel": {
             "enum": ["parse", "render-loss", "lint"],

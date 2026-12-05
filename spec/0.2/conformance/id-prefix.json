@@ -1,0 +1,279 @@
+{
+  "kind": "id-prefix",
+  "description": "Staged idPrefix HTML rendering cases for carve#7301. The readiness runner does not load this file until each engine implements the option.",
+  "status": "staged",
+  "cases": [
+    {
+      "id": "IP-001",
+      "summary": "ticket reproduction: authored and generated ids, local and external links",
+      "clauses": [
+        "C2-H-223"
+      ],
+      "kind": "render",
+      "input": "= location\n\n{#config}\nText with [settings](#config) and [external](other.crv#config).\n",
+      "options": {
+        "idPrefix": "comment-42-"
+      },
+      "before": {
+        "html": "<section id=\"location\">\n  <h1>location</h1>\n  <p id=\"config\">Text with <a href=\"#config\">settings</a> and <a href=\"other.crv#config\">external</a>.</p>\n</section>"
+      },
+      "expected": {
+        "html": "<section id=\"comment-42-location\">\n  <h1>location</h1>\n  <p id=\"comment-42-config\">Text with <a href=\"#comment-42-config\">settings</a> and <a href=\"other.crv#config\">external</a>.</p>\n</section>"
+      }
+    },
+    {
+      "id": "IP-002",
+      "summary": "footnote ids, links and backlinks plus unresolved local fragment",
+      "clauses": [
+        "C2-H-223"
+      ],
+      "kind": "render",
+      "input": "= Note\n\nText[^n] and [missing](#host).\n\n[^n]: Body\n",
+      "options": {
+        "idPrefix": "user-1-"
+      },
+      "before": {
+        "html": "<section id=\"Note\">\n  <h1>Note</h1>\n  <p>Text<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> and <a href=\"#host\">missing</a>.</p>\n</section>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Body<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+      },
+      "expected": {
+        "html": "<section id=\"user-1-Note\">\n  <h1>Note</h1>\n  <p>Text<a id=\"user-1-fnref1\" href=\"#user-1-fn1\" role=\"doc-noteref\"><sup>1</sup></a> and <a href=\"#user-1-host\">missing</a>.</p>\n</section>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"user-1-fn1\">\n      <p>Body<a href=\"#user-1-fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+      }
+    },
+    {
+      "id": "IP-003",
+      "summary": "image id and name",
+      "clauses": [
+        "C2-H-223"
+      ],
+      "kind": "render",
+      "input": "![x](a.png){name=cookie #image}\n",
+      "options": {
+        "idPrefix": "user-1-"
+      },
+      "before": {
+        "html": "<img src=\"a.png\" alt=\"x\" id=\"image\" name=\"cookie\">"
+      },
+      "expected": {
+        "html": "<img src=\"a.png\" alt=\"x\" id=\"user-1-image\" name=\"user-1-cookie\">"
+      }
+    },
+    {
+      "id": "IP-004",
+      "summary": "space-separated ARIA id references",
+      "clauses": [
+        "C2-H-223"
+      ],
+      "kind": "render",
+      "input": "{#title}\n= T\n\n{aria-labelledby=title aria-describedby=\"title hint\"}\nBody.\n",
+      "options": {
+        "idPrefix": "user-1-"
+      },
+      "before": {
+        "html": "<section id=\"title\">\n  <h1>T</h1>\n  <p aria-labelledby=\"title\" aria-describedby=\"title hint\">Body.</p>\n</section>"
+      },
+      "expected": {
+        "html": "<section id=\"user-1-title\">\n  <h1>T</h1>\n  <p aria-labelledby=\"user-1-title\" aria-describedby=\"user-1-title user-1-hint\">Body.</p>\n</section>"
+      }
+    },
+    {
+      "id": "IP-005",
+      "summary": "cross-reference to generated heading id",
+      "clauses": [
+        "C2-H-223"
+      ],
+      "kind": "render",
+      "input": "= Section\n\nSee </#Section>.\n",
+      "options": {
+        "idPrefix": "user-1-"
+      },
+      "before": {
+        "html": "<section id=\"Section\">\n  <h1>Section</h1>\n  <p>See <a href=\"#Section\">Section</a>.</p>\n</section>"
+      },
+      "expected": {
+        "html": "<section id=\"user-1-Section\">\n  <h1>Section</h1>\n  <p>See <a href=\"#user-1-Section\">Section</a>.</p>\n</section>"
+      }
+    },
+    {
+      "id": "IP-006",
+      "summary": "empty default leaves existing output byte-for-byte unchanged",
+      "clauses": [
+        "C2-H-223"
+      ],
+      "kind": "render",
+      "input": "= location\n\n{#config}\nText with [settings](#config) and [external](other.crv#config).\n",
+      "options": {
+        "idPrefix": ""
+      },
+      "before": {
+        "html": "<section id=\"location\">\n  <h1>location</h1>\n  <p id=\"config\">Text with <a href=\"#config\">settings</a> and <a href=\"other.crv#config\">external</a>.</p>\n</section>"
+      },
+      "expected": {
+        "html": "<section id=\"location\">\n  <h1>location</h1>\n  <p id=\"config\">Text with <a href=\"#config\">settings</a> and <a href=\"other.crv#config\">external</a>.</p>\n</section>"
+      }
+    },
+    {
+      "id": "IP-007",
+      "summary": "authored anchor name is a named window property",
+      "clauses": [
+        "C2-H-223"
+      ],
+      "kind": "render",
+      "input": "[x](/u){name=config}\n",
+      "options": {
+        "idPrefix": "user-1-"
+      },
+      "before": {
+        "html": "<p><a href=\"/u\" name=\"config\">x</a></p>"
+      },
+      "expected": {
+        "html": "<p><a href=\"/u\" name=\"user-1-config\">x</a></p>"
+      }
+    },
+    {
+      "id": "IP-008",
+      "summary": "standard tabs CSS controls prefix ids, label targets and radio names",
+      "clauses": [
+        "C2-H-223",
+        "C2-X-048"
+      ],
+      "kind": "render",
+      "input": "::: tabs\n::: tab \"First\"\nA.\n:::\n::: tab \"Second\"\nB.\n:::\n:::\n",
+      "options": {
+        "idPrefix": "user-1-",
+        "extensions": [
+          "carve.tabs"
+        ],
+        "renderers": {
+          "carve.tabs": "standard"
+        }
+      },
+      "before": {
+        "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\">First</label><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-1\"><label for=\"tabs-1-1\">Second</label><div class=\"tab-panel\" role=\"group\" aria-label=\"First\"><p>A.</p></div><div class=\"tab-panel\" role=\"group\" aria-label=\"Second\"><p>B.</p></div></div>"
+      },
+      "expected": {
+        "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"user-1-tabs-1\" id=\"user-1-tabs-1-0\" checked><label for=\"user-1-tabs-1-0\">First</label><input type=\"radio\" name=\"user-1-tabs-1\" id=\"user-1-tabs-1-1\"><label for=\"user-1-tabs-1-1\">Second</label><div class=\"tab-panel\" role=\"group\" aria-label=\"First\"><p>A.</p></div><div class=\"tab-panel\" role=\"group\" aria-label=\"Second\"><p>B.</p></div></div>"
+      }
+    },
+    {
+      "id": "IP-009",
+      "summary": "standard tabs ARIA controls prefix ids and id references",
+      "clauses": [
+        "C2-H-223",
+        "C2-X-048"
+      ],
+      "kind": "render",
+      "input": "::: tabs\n::: tab \"First\"\nA.\n:::\n::: tab \"Second\"\nB.\n:::\n:::\n",
+      "options": {
+        "idPrefix": "user-1-",
+        "extensions": [
+          "carve.tabs"
+        ],
+        "renderers": {
+          "carve.tabs": {
+            "standard": {
+              "mode": "aria"
+            }
+          }
+        }
+      },
+      "before": {
+        "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"tabs-1-0\" aria-selected=\"true\" aria-controls=\"tabs-1-0-panel\">First</button><button type=\"button\" role=\"tab\" id=\"tabs-1-1\" aria-selected=\"false\" aria-controls=\"tabs-1-1-panel\" tabindex=\"-1\">Second</button><div class=\"tab-panel\" role=\"tabpanel\" id=\"tabs-1-0-panel\" aria-labelledby=\"tabs-1-0\"><p>A.</p></div><div class=\"tab-panel\" role=\"tabpanel\" id=\"tabs-1-1-panel\" aria-labelledby=\"tabs-1-1\" hidden><p>B.</p></div></div>"
+      },
+      "expected": {
+        "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"user-1-tabs-1-0\" aria-selected=\"true\" aria-controls=\"user-1-tabs-1-0-panel\">First</button><button type=\"button\" role=\"tab\" id=\"user-1-tabs-1-1\" aria-selected=\"false\" aria-controls=\"user-1-tabs-1-1-panel\" tabindex=\"-1\">Second</button><div class=\"tab-panel\" role=\"tabpanel\" id=\"user-1-tabs-1-0-panel\" aria-labelledby=\"user-1-tabs-1-0\"><p>A.</p></div><div class=\"tab-panel\" role=\"tabpanel\" id=\"user-1-tabs-1-1-panel\" aria-labelledby=\"user-1-tabs-1-1\" hidden><p>B.</p></div></div>"
+      }
+    },
+    {
+      "id": "IP-010",
+      "summary": "supplied table headerIds write prefixed headers references",
+      "clauses": [
+        "C2-H-056",
+        "C2-H-223"
+      ],
+      "kind": "render",
+      "tree": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "table",
+            "columns": [
+              {
+                "type": "table_column",
+                "valign": "top",
+                "resolvedValign": "top"
+              },
+              {
+                "type": "table_column"
+              }
+            ],
+            "children": [
+              {
+                "type": "table_body",
+                "rowHeadColumns": 1,
+                "children": [
+                  {
+                    "type": "table_row",
+                    "children": [
+                      {
+                        "type": "table_cell",
+                        "header": true,
+                        "scope": "row",
+                        "valign": "middle",
+                        "children": [
+                          {
+                            "type": "cell_paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "r"
+                              }
+                            ]
+                          }
+                        ],
+                        "attrs": {
+                          "id": "r"
+                        }
+                      },
+                      {
+                        "type": "table_cell",
+                        "header": false,
+                        "headerIds": [
+                          "r"
+                        ],
+                        "children": [
+                          {
+                            "type": "cell_paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "x"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "stages": [
+          "referenceResolution",
+          "tableAlignment"
+        ]
+      },
+      "options": {
+        "idPrefix": "user-1-"
+      },
+      "before": {
+        "html": "<table>\n  <tbody>\n    <tr><th scope=\"row\" id=\"r\" style=\"vertical-align: middle;\">r</th><td headers=\"r\">x</td></tr>\n  </tbody>\n</table>"
+      },
+      "expected": {
+        "html": "<table>\n  <tbody>\n    <tr><th scope=\"row\" id=\"user-1-r\" style=\"vertical-align: middle;\">r</th><td headers=\"user-1-r\">x</td></tr>\n  </tbody>\n</table>"
+      }
+    }
+  ]
+}

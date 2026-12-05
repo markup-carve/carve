@@ -2276,7 +2276,7 @@ Middle.
 
 Importing this HTML gives the paragraphs `A[^n], B[^m] and ^[inline] C[^n].` and `Middle.`, then `[^n]: N.` and `[^m]: M.` in the order of the notes. The definition of `u` is gone, and so are the places of the two others.
 
-**C2-H-188** Round trip is promised only for HTML that the renderer wrote with `roundtrip` on and that was not changed afterwards. For such HTML the importer recovers each fact that a carrier names. It does not recover what has no carrier: the sidecar facts of C2-H-119 and the facts that HTML and the carriers do not hold. Comments (C2-H-069) and frontmatter (C2-H-070) are examples of facts the render does not write.
+**C2-H-188** Round trip is promised only for HTML that the renderer wrote with `roundtrip` on, with an empty `idPrefix` (C2-H-223), and that was not changed afterwards. For such HTML the importer recovers each fact that a carrier names. It does not recover what has no carrier: the sidecar facts of C2-H-119 and the facts that HTML and the carriers do not hold. Comments (C2-H-069) and frontmatter (C2-H-070) are examples of facts the render does not write.
 
 **C2-H-195** The facts of this table are known not to survive a render with `roundtrip` and an import, in addition to the sidecar facts of C2-H-119 and the definitions of C2-H-193 and C2-H-194. 0.2.0 adds no carrier for them. Each row gives a minimal input, in which `⏎` stands for a line break, and the source that the import gives back as the canonical writer spells it. Rendering that source again gives the same HTML, except for rows 1, 5, 6, 12, 15, 18, 22, 23 and 28.
 
@@ -2324,7 +2324,7 @@ Importing the output of Examples 23 and 42 to 46 gives the reference forms, the 
 
 ## Options
 
-**C2-H-121** Twenty of the 30 options affect rendering. No option of this section changes the tree, except that `headingIds` controls a resolution result.
+**C2-H-121** Twenty-one of the 31 options affect rendering. No option of this section changes the tree, except that `headingIds` controls a resolution result.
 
 **C2-H-122** `mode` is `interactive`, the default, or `static`. Static output is self-contained: an extension renders through its static path, and a diagram without a build-time renderer falls back to its source as a code block. An unknown value is refused.
 
@@ -2687,15 +2687,18 @@ Reported: `profile-construct-degraded`.
 
 **C2-H-209** The Markdown export (C2-T-003) reads `headingShift` as the render does, with one difference: Markdown spells only the levels 1 to 6, so a shifted level above 6 is written as 6, as an include clamps it (C2-N-048). When N is not 0 and at least one shifted level is above 6, the export reports `heading-shift-above-6` once, at the first such heading in document order. The plain-text and ANSI exports refuse the option, whatever its value, with an option error. On the command line `--heading-shift` sets the option for `render`, also with `--to markdown`; with `--to plain` or `--to ansi` the flag is refused with the category `usage`.
 
+**C2-H-223** `idPrefix` is a string supplied by the host for HTML rendering, empty by default. A value that is not a string of ASCII letters, digits, hyphens, underscores, dots and tildes is refused with an option error before rendering. These unreserved characters keep the same bytes in an HTML `id` and a URL fragment; a percent sign in a prefix would be decoded by a browser and break its target. After the ordinary resolution and allocation of ids (C2-H-022, C2-H-024, C2-H-202), the renderer prepends the value to every `id` it emits, whether authored, generated, or written by a standard renderer. Standard renderers apply this mapping to their own generated attributes too, including tab controls and code groups (C2-X-048). It prepends the same value to every reference to such an id: fragment-only `href` values beginning with `#` and a nonempty fragment, including authored links and cross-references, footnote links and backlinks, table-of-contents links, and id-reference tokens in `aria-describedby`, `aria-labelledby`, `aria-controls`, `aria-owns`, `aria-activedescendant`, `aria-details`, `aria-errormessage`, `aria-flowto`, `for`, `headers`, `list`, `form` and `itemref`. Each whitespace-separated id-reference token is prefixed separately; an empty attribute stays empty. An `href` to another document, even one ending in `#id`, stays unchanged. A fragment-only link is prefixed even when its target is absent from the document, so it cannot reach a host-page id by accident. The option also prefixes a `name` on `a`, `img`, `form`, `embed`, `iframe` or `object`; a `name` on another element is unchanged. The `a` form can create a named property of `window`, and the other five can create named properties of `document`. The ordinary escaping of HTML attributes applies after prefixing. Id allocation, the AST, diagnostics, the formatter, the writer, import and non-HTML exports keep the unprefixed values. A nonempty prefix opts out of the unchanged-HTML round-trip guarantee of C2-H-188 and C2-H-196: the importer has no `idPrefix` setting and reads the prefixed identifiers as written. A host that needs that guarantee renders with the empty prefix. `rawHtml` content passed through verbatim and HTML returned by a host renderer are not rewritten; a host that enables either must sanitize it separately. The empty default produces exactly the existing HTML.
+
 ## The option list
 
-**C2-H-137** These are the 30 options, and there are no others. An application may spell a name by the convention of its language. An option that an engine does not offer is refused, not ignored.
+**C2-H-137** These are the 31 options, and there are no others. An application may spell a name by the convention of its language. An option that an engine does not offer is refused, not ignored.
 
 | Option | Kind | Type | Default | Defined in |
 |---|---|---|---|---|
 | `extensions` | parse | list of extensions | empty: the core alone | the extension API; the only option that changes parsing |
 | `includes` | parse | include root or resolver, with its limits | none: no directive is expanded (C2-H-133) | the Includes document (`includes.md`, C2-N-003) |
 | `headingIds` | resolution | `off`, `keep-case`, `lower`, `ascii`, `ascii-lower`, `ascii-strict` or `ascii-strict-lower` | `keep-case` | C2-H-131, C2-T-042 |
+| `idPrefix` | render | string | empty | C2-H-223 |
 | `mode` | render | `interactive` or `static` | `interactive` | C2-H-122 |
 | `renderers` | render | map from extension name to renderer | empty | C2-H-123 |
 | `symbols` | render | map from symbol name to output | empty | C2-H-124 |
@@ -2724,7 +2727,7 @@ Reported: `profile-construct-degraded`.
 | `listTable` | import | boolean | off | C2-M-112 |
 | `maxNodes` | import | nonnegative count | none | C2-M-114 |
 
-Twenty are render options, counting `headingIds`, which switches a resolution result that the renderer reads. Two are parse options, two are format options, three are lint options and three, `adapter`, `listTable` and `maxNodes`, are options of the HTML importer alone. `rawHtml`, `strictLosses`, `allowLosses`, `maxLosses` and `labels` are read by the HTML importer as well (C2-M-066, C2-M-082, C2-H-204, C2-H-205, C2-M-101), `headingIds` by lint (C2-T-042) and `headingShift` by the Markdown export (C2-H-209). `codeBlockRenderer` takes host code and has no flag; `extensions` and `renderers` take host code as well, and only the standard extensions have a flag, `--extensions` with `--extension-options` (C2-T-010).
+Twenty-one are render options, counting `headingIds`, which switches a resolution result that the renderer reads. Two are parse options, two are format options, three are lint options and three, `adapter`, `listTable` and `maxNodes`, are options of the HTML importer alone. `rawHtml`, `strictLosses`, `allowLosses`, `maxLosses` and `labels` are read by the HTML importer as well (C2-M-066, C2-M-082, C2-H-204, C2-H-205, C2-M-101), `headingIds` by lint (C2-T-042) and `headingShift` by the Markdown export (C2-H-209). `codeBlockRenderer` takes host code and has no flag; `extensions` and `renderers` take host code as well, and only the standard extensions have a flag, `--extensions` with `--extension-options` (C2-T-010).
 
 ## The clauses of PART 10
 
@@ -2864,10 +2867,10 @@ A paged renderer or a print stylesheet starts a new page at that break, for exam
 | State beyond the current block | 10 | 0 | 0 | 0 |
 | Roundtrip carriers | 17 | 0 | 0 | 8 |
 | Import | 18 | 1 | 0 | 2 |
-| Options | 29 | 0 | 3 | 11 |
+| Options | 30 | 0 | 3 | 11 |
 | The option list | 1 | 0 | 0 | 0 |
 | Further clauses | 4 | 0 | 0 | 3 |
 | Readable tree differences | 4 | 0 | 0 | 0 |
-| **Total** | **214** | **6** | **33** | **53** |
+| **Total** | **215** | **6** | **33** | **53** |
 
-The document has 214 clauses, 6 of them marked with the word "Exception", and 86 examples, 33 generated and 53 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted C2-H-028, C2-H-059, Exception C2-H-084, C2-H-097, C2-H-118 and C2-H-135, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-H-023, whose rule other clauses state or give; its id is not reused.
+The document has 215 clauses, 6 of them marked with the word "Exception", and 86 examples, 33 generated and 53 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted C2-H-028, C2-H-059, Exception C2-H-084, C2-H-097, C2-H-118 and C2-H-135, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-H-023, whose rule other clauses state or give; its id is not reused.

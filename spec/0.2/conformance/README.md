@@ -14,6 +14,8 @@ One corpus for every engine. Three core JSON files have one schema (`schema.json
 
 `diff-render.json` holds the staged `renderDiff` cases (DR-001 to DR-012). Each case gives `before` and `after` as Carve source to parse with positions off, the render `options`, and exact `expected.html`. Its `status` is `staged`: the readiness runner does not load it, so an engine without this new library call does not fail existing conformance. When an engine implements the call, it runs this file directly; the shared readiness gate can adopt it after all three ports land.
 
+`id-prefix.json` holds the staged C2-H-223 HTML cases (IP-001 to IP-010). Each case records the output of the current engine in `before` and the output with `idPrefix` in `expected`. Its `status` is `staged`, so the shared readiness runner does not load it until the engines implement the render option. A port runs these cases directly before adopting them into the shared gate.
+
 `writer-escape-stage-b.json` holds the staged C2-W-088 output decisions. It records the current shared expectation in `before` and the Stage B decision in `expected`. CC-2627 changes; CC-2165 is an unchanged guard for the nested bare constructs required by the signed-off #6772 output. The readiness runner does not load this file until the engine writer ports adopt Stage B, so the existing engines keep their shared clause-case expectations.
 
 ## Examples

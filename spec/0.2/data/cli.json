@@ -298,6 +298,18 @@
       ]
     },
     {
+      "name": "id-prefix",
+      "commands": [
+        "render"
+      ],
+      "kind": "string",
+      "option": "idPrefix",
+      "clauses": [
+        "C2-T-010",
+        "C2-H-223"
+      ]
+    },
+    {
       "name": "ignore",
       "commands": [
         "lint"
