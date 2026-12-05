@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-05T07:54:54.020Z",
+  "generatedAt": "2026-12-05T10:16:43.670Z",
   "engineHeads": {
-    "carve-js": "475e882c9b1e56321aa9ce161f7a03c66994e557",
-    "carve-php": "b50b733b915373b01b77e7cf2c4940abc1f10338",
-    "carve-rs": "1e33638f5e0a015e64270e43b6fbc09cb7088c5b"
+    "carve-js": "f599beca5a6095f545f0fa3f69b134a61b5618bf",
+    "carve-php": "d450ec49dd148dbf1d192ae40696503e4e30ca26",
+    "carve-rs": "d0b0de0464dc7e88c12da47693aba8bf968f8578"
   },
   "areas": [
     "render",
@@ -52,11 +52,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 139,
-        "fail": 0,
+        "pass": 138,
+        "fail": 1,
         "unsupported": 0,
         "total": 139,
-        "rate": 100
+        "rate": 99.28
       },
       "parse": {
         "pass": 181,
@@ -94,11 +94,11 @@
         "rate": 99.88
       },
       "extensions": {
-        "pass": 157,
-        "fail": 3,
+        "pass": 160,
+        "fail": 0,
         "unsupported": 0,
         "total": 160,
-        "rate": 98.13
+        "rate": 100
       },
       "catalog": {
         "pass": 183,
@@ -145,11 +145,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 139,
-        "fail": 0,
+        "pass": 138,
+        "fail": 1,
         "unsupported": 0,
         "total": 139,
-        "rate": 100
+        "rate": 99.28
       },
       "parse": {
         "pass": 181,
@@ -173,11 +173,11 @@
         "rate": 100
       },
       "tree": {
-        "pass": 801,
-        "fail": 4,
+        "pass": 805,
+        "fail": 0,
         "unsupported": 0,
         "total": 805,
-        "rate": 99.5
+        "rate": 100
       },
       "examples": {
         "pass": 855,
@@ -232,11 +232,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 139,
-        "fail": 0,
+        "pass": 138,
+        "fail": 1,
         "unsupported": 0,
         "total": 139,
-        "rate": 100
+        "rate": 99.28
       },
       "parse": {
         "pass": 181,
