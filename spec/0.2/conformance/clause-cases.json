@@ -73685,7 +73685,7 @@
   "clauses": [
    "C2-W-088"
   ],
-  "why": "C2-W-088: Otherwise compare the failed verify parse with the tree, and add backslashes only at the newly reported openers, retaining the escapes already placed in the candidate and relocating any that C2-W-125 requires.",
+  "why": "C2-W-088: Rebuild one reported-openers-only candidate from the bare text: escape only the individual openers reported by either the bare or the failed verify parse, not every potential opener of their kinds, and apply the C2-W-125 repairs that those parses and their proposed escapes require.",
   "summary": "a kind round that escapes the bracket inside a collapsed reference text loses the link, so only the reported opener is escaped",
   "kind": "format",
   "input": "\\[a] and [x[y]z][]\n\n[a]: /u\n",

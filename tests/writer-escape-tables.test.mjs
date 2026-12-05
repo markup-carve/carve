@@ -42,5 +42,6 @@ test('C2-W-125 exports one ordered repair table with concrete triggers and targe
   assert.equal(table.procedure.verify, 'parse_complete_candidate_once')
   assert.deepEqual(table.repairs.map(row => row.rank), [1, 2, 3, 4, 5, 6, 7, 8, 9])
   assert.ok(table.repairs.every(row => row.when && row.escape_at && row.clause === 'C2-W-125' && !Object.hasOwn(row, 'test')))
-  assert.equal(table.procedure.on_failure, 'escape_verify_reported_openers_only_then_verify_once_then_authored_fallback_or_refuse')
+  assert.equal(table.procedure.on_failure, 'rebuild_from_bare_with_reported_openers_then_verify_once_then_authored_fallback_or_refuse')
+  assert.equal(table.repair_fallback.choice, 'reported_openers_from_bare_and_failed_verify_parses')
 })

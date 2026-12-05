@@ -56,7 +56,7 @@
           "const": "parse_complete_candidate_once"
         },
         "on_failure": {
-          "const": "escape_verify_reported_openers_only_then_verify_once_then_authored_fallback_or_refuse"
+          "const": "rebuild_from_bare_with_reported_openers_then_verify_once_then_authored_fallback_or_refuse"
         },
         "remove": {
           "const": "no_backslash_removed_after_verification"
