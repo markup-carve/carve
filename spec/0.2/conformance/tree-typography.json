@@ -1,0 +1,300 @@
+{
+  "kind": "tree-typography",
+  "status": "staged",
+  "clause": "C2-T-061",
+  "cases": [
+    {
+      "name": "German editor text and unchanged input",
+      "locale": "de",
+      "input": {
+        "type": "document",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "\"Hallo\" -- sagte er..."
+              }
+            ]
+          }
+        ],
+        "astVersion": "2.0"
+      },
+      "expected": {
+        "type": "document",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "„Hallo“ – sagte er…"
+              }
+            ]
+          }
+        ],
+        "astVersion": "2.0"
+      },
+      "inputAfter": {
+        "type": "document",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "\"Hallo\" -- sagte er..."
+              }
+            ]
+          }
+        ],
+        "astVersion": "2.0"
+      }
+    },
+    {
+      "name": "English punctuation and unit spacing",
+      "locale": "en",
+      "input": {
+        "type": "document",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "\"Go\" --- wait... 45 kW"
+              }
+            ]
+          }
+        ],
+        "astVersion": "2.0"
+      },
+      "expected": {
+        "type": "document",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "“Go” — wait… 45 kW"
+              }
+            ]
+          }
+        ],
+        "astVersion": "2.0"
+      }
+    },
+    {
+      "name": "URL token in prose remains literal",
+      "locale": "en",
+      "input": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "See https://x.test/a--b?q=... and \"done\""
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "See https://x.test/a--b?q=... and “done”"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "prose slots transform but protected fields do not",
+      "locale": "en",
+      "input": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "id": "plain--id"
+            },
+            "children": [
+              {
+                "type": "text",
+                "value": "\"yes\"..."
+              },
+              {
+                "type": "code",
+                "value": "\"code\"..."
+              },
+              {
+                "type": "raw_inline",
+                "format": "html",
+                "value": "\"raw\"..."
+              },
+              {
+                "type": "math",
+                "display": false,
+                "value": "\"math\"..."
+              },
+              {
+                "type": "autolink",
+                "href": "https://x.test/a--b"
+              },
+              {
+                "type": "link",
+                "href": "https://x.test/a--b",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "\"label\"..."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "id": "plain--id"
+            },
+            "children": [
+              {
+                "type": "text",
+                "value": "“yes”…"
+              },
+              {
+                "type": "code",
+                "value": "\"code\"..."
+              },
+              {
+                "type": "raw_inline",
+                "format": "html",
+                "value": "\"raw\"..."
+              },
+              {
+                "type": "math",
+                "display": false,
+                "value": "\"math\"..."
+              },
+              {
+                "type": "autolink",
+                "href": "https://x.test/a--b"
+              },
+              {
+                "type": "link",
+                "href": "https://x.test/a--b",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "“label”…"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputAfter": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "id": "plain--id"
+            },
+            "children": [
+              {
+                "type": "text",
+                "value": "\"yes\"..."
+              },
+              {
+                "type": "code",
+                "value": "\"code\"..."
+              },
+              {
+                "type": "raw_inline",
+                "format": "html",
+                "value": "\"raw\"..."
+              },
+              {
+                "type": "math",
+                "display": false,
+                "value": "\"math\"..."
+              },
+              {
+                "type": "autolink",
+                "href": "https://x.test/a--b"
+              },
+              {
+                "type": "link",
+                "href": "https://x.test/a--b",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "\"label\"..."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "quotes around a URL and sentence ellipsis",
+      "locale": "en",
+      "input": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "See \"https://x.test/a--b\"..."
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "See “https://x.test/a--b”…"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

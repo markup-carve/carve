@@ -1,0 +1,225 @@
+{
+  "$schema": "schemas/typography-locales.schema.json",
+  "locales": [
+    {
+      "locale": "cs",
+      "openDouble": "„",
+      "closeDouble": "“",
+      "openSingle": "‚",
+      "closeSingle": "‘",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "da",
+      "openDouble": "„",
+      "closeDouble": "“",
+      "openSingle": "‚",
+      "closeSingle": "‘",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "de",
+      "openDouble": "„",
+      "closeDouble": "“",
+      "openSingle": "‚",
+      "closeSingle": "‘",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "de-CH",
+      "openDouble": "«",
+      "closeDouble": "»",
+      "openSingle": "‹",
+      "closeSingle": "›",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "en",
+      "openDouble": "“",
+      "closeDouble": "”",
+      "openSingle": "‘",
+      "closeSingle": "’",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "es",
+      "openDouble": "«",
+      "closeDouble": "»",
+      "openSingle": "“",
+      "closeSingle": "”",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "fi",
+      "openDouble": "”",
+      "closeDouble": "”",
+      "openSingle": "’",
+      "closeSingle": "’",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "fr",
+      "openDouble": "« ",
+      "closeDouble": " »",
+      "openSingle": "‹ ",
+      "closeSingle": " ›",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "hu",
+      "openDouble": "„",
+      "closeDouble": "”",
+      "openSingle": "‚",
+      "closeSingle": "’",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "it",
+      "openDouble": "«",
+      "closeDouble": "»",
+      "openSingle": "“",
+      "closeSingle": "”",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "ja",
+      "openDouble": "「",
+      "closeDouble": "」",
+      "openSingle": "『",
+      "closeSingle": "』",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "nb",
+      "openDouble": "«",
+      "closeDouble": "»",
+      "openSingle": "‘",
+      "closeSingle": "’",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "nl",
+      "openDouble": "“",
+      "closeDouble": "”",
+      "openSingle": "‘",
+      "closeSingle": "’",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "nn",
+      "openDouble": "«",
+      "closeDouble": "»",
+      "openSingle": "‘",
+      "closeSingle": "’",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "pl",
+      "openDouble": "„",
+      "closeDouble": "”",
+      "openSingle": "‚",
+      "closeSingle": "’",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "pt",
+      "openDouble": "«",
+      "closeDouble": "»",
+      "openSingle": "“",
+      "closeSingle": "”",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "ru",
+      "openDouble": "«",
+      "closeDouble": "»",
+      "openSingle": "„",
+      "closeSingle": "“",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "sv",
+      "openDouble": "”",
+      "closeDouble": "”",
+      "openSingle": "’",
+      "closeSingle": "’",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "uk",
+      "openDouble": "«",
+      "closeDouble": "»",
+      "openSingle": "„",
+      "closeSingle": "“",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    },
+    {
+      "locale": "zh",
+      "openDouble": "「",
+      "closeDouble": "」",
+      "openSingle": "『",
+      "closeSingle": "』",
+      "clauses": [
+        "C2-T-061",
+        "C2-X-075"
+      ]
+    }
+  ]
+}

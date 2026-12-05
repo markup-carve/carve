@@ -989,6 +989,12 @@
       ]
     },
     {
+      "name": "smartTypographyTree",
+      "clauses": [
+        "C2-T-061"
+      ]
+    },
+    {
       "name": "sourceFingerprint",
       "clauses": [
         "C2-T-046"

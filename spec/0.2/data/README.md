@@ -27,6 +27,7 @@ The files are normative together with the clauses they cite. Every row has a `cl
 | `inline-braces.json` | the order of forms at an opening brace |
 | `inline-sigils.json` | mention, tag, symbol and inline extension |
 | `smart-punctuation.json` | the runs that smart typography replaces |
+| `typography-locales.json` | quote glyphs for the opt-in tree typography call |
 | `attribute-block.json` | the grammar of an attribute block |
 | `url-policy.json` | the characters the scheme test removes, the attributes the renderer drops or tests, and the four profiles |
 | `import-html.json` | what the HTML importer makes of each element and attribute without a carrier, the render conventions it reads, its codes, and what a render without `roundtrip` loses |
