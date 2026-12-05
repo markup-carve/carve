@@ -1262,7 +1262,7 @@
    "input": "# a\n\n[{=a=}][{=a=}]",
    "options": {},
    "expected": {
-    "carve": "= a\n\n\\[{=a=}]\\[\\{\\=a=}]\n",
+    "carve": "= a\n\n\\[{=a=}][\\{\\=a=}]\n",
     "diagnostics": [{ "code": "structure-unspellable" }],
     "diagnosticsComplete": true
    }
