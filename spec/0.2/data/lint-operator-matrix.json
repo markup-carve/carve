@@ -769,6 +769,30 @@
       }
     },
     {
+      "id": "match-end",
+      "over": "line",
+      "record": {
+        "body": "a word",
+        "body_start": 0
+      },
+      "expr": {
+        "match": "word",
+        "at": "end"
+      },
+      "expected": 6,
+      "clauses": [
+        "C2-W-142"
+      ],
+      "each": {
+        "matches": [
+          {
+            "f": "body"
+          },
+          "(?<word>word)"
+        ]
+      }
+    },
+    {
       "id": "match-pair",
       "over": "line",
       "record": {

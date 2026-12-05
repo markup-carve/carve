@@ -15,6 +15,7 @@ test('every expression operator has a pinned result', () => {
   assert.ok(cases.every(({ expected }) => expected !== null))
   assert.ok(cases.some(({ each }) => each?.matches), 'named match scan')
   assert.ok(cases.some(({ each }) => each?.pairs), 'pair scan')
+  assert.ok(cases.some(({ expr, expected }) => expr.match && expr.at === 'end' && typeof expected === 'number'), 'named match end')
 })
 
 test('every field kind and record kind has a direct read', () => {

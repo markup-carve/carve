@@ -24,7 +24,13 @@
           "run": { "type": "object", "description": "Facts of the lint run for the run operator." },
           "lets": { "type": "object", "description": "Named expressions available to v." },
           "each": { "type": "object", "description": "Match or pair scan that sets groups for match." },
-          "expr": { "type": "object", "minProperties": 1, "maxProperties": 1 },
+          "expr": {
+            "oneOf": [
+              { "type": "object", "minProperties": 1, "maxProperties": 1 },
+              { "type": "object", "required": ["match", "at"], "additionalProperties": false,
+                "properties": { "match": { "type": "string" }, "at": { "const": "end" } } }
+            ]
+          },
           "expected": { "$ref": "#/$defs/result" },
           "clauses": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^C2-[A-Z]-[0-9]{3}$" } }
         }
