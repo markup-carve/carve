@@ -1888,6 +1888,24 @@
       "clauses": ["C2-I-090", "C2-I-092"]
     },
     {
+      "id": "slash-emphasis-across-lines",
+      "severity": "hint",
+      "channel": "lint",
+      "status": "new",
+      "default": "on",
+      "messages": [
+        "This emphasis runs across a line break. If the slashes are text, escape one (`\\/`); if the emphasis is meant, write `{/ /}`."
+      ],
+      "message_origin": "data_file",
+      "range": "the whole bare slash emphasis span, including both slashes",
+      "reports": "each formed bare slash emphasis span that directly contains a soft line break; a braced emphasis span and a bare star strong span are excluded (C2-I-046, C2-I-048, C2-W-107)",
+      "clauses": [
+        "C2-I-046",
+        "C2-I-048",
+        "C2-W-107"
+      ]
+    },
+    {
       "id": "snippet-cycle",
       "severity": "warning",
       "channel": "render-loss",

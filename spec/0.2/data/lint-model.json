@@ -12860,6 +12860,53 @@
       ]
     },
     {
+      "id": "slash-emphasis-across-lines",
+      "over": "inline",
+      "types": [
+        "emphasis"
+      ],
+      "when": {
+        "all": [
+          {
+            "starts": [
+              {
+                "f": "text"
+              },
+              "/"
+            ]
+          },
+          {
+            "some": {
+              "in": "node.children",
+              "where": {
+                "eq": [
+                  {
+                    "f": "item.type"
+                  },
+                  "soft_break"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "report": [
+        {
+          "start": {
+            "f": "start"
+          },
+          "end": {
+            "f": "end"
+          }
+        }
+      ],
+      "clauses": [
+        "C2-I-046",
+        "C2-I-048",
+        "C2-W-107"
+      ]
+    },
+    {
       "id": "table-attribute-invalid",
       "over": "attribute",
       "types": [
