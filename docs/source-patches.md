@@ -92,6 +92,14 @@ For the patch above, `source` is the second document. The writer produces canoni
 - Two engines may produce different patches for the same pair of trees. Compare the trees a patch gives, not the patches.
 - Two equal trees give the empty list.
 
+## Showing a change to readers
+
+The new `renderDiff(before, after, options)` library contract is specified by C2-T-055 and C2-H-219 to C2-H-222. It compares two trees and returns an HTML fragment with `<ins class="carve-diff">` and `<del class="carve-diff">`. A moved block appears once as deleted at its old place and once as inserted at its new place. A changed word inside a paragraph or table cell gets inline markers. An unchanged document renders exactly as `render(after, options)` and has no diff markers.
+
+The call takes the render options for supplied trees. `profile` can degrade content, and URL and attribute filtering and `rawHtml` follow the ordinary HTML renderer. Deleted content cannot contribute ids or anchors, so a deleted block and its live replacement cannot create duplicate ids. Raw HTML in a deleted region is escaped even if `rawHtml` is on. The generated markers carry only the `carve-diff` class. The result is a reading view; `roundtrip` does not reconstruct either tree from diff HTML.
+
+The staged `diff-render.json` cases give exact HTML for a block insertion, deletion and move, word and emoji changes, a table cell change, an unchanged document, a deleted id, changed blocks separated by an unchanged block, a pairing tie and changed block and inline code. They are outside the current engine readiness gate until the new call is implemented by all three engines. `diffTree`, `applyPatch` and `render` keep their existing behavior and options.
+
 ## Fingerprints
 
 A fingerprint is `sha256:` followed by 64 lowercase hex digits. `sourceFingerprint` hashes the UTF-8 bytes of a source as given, with no normalization, so the text and the bytes of one source give one fingerprint. `treeFingerprint` hashes the bytes of `encodeTree(tree)`, which is canonical JSON, so one tree has one fingerprint in every engine.
@@ -160,4 +168,4 @@ Tree positions, diagnostic ranges, `fixEdits`, and sidecar ranges count UTF-8 by
 | `unresolved` suggestions | diagnostics from `writeWithDiagnostics` or `formatWithDiagnostics`; `write` throws `CarveWriteError` instead of losing content |
 | `createAstPatch`, `applyAstPatch`, reversible AST patches | `diffTree` and `applyPatch`; no inverse operations |
 
-**Specification (external):** [tooling: library calls](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#library), [tooling: commands](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#commands), [`carve lint`](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#carve-lint), [writer: the sidecar](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md#the-sidecar), [`carve fmt`](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md#carve-fmt), [upgrade guide: JavaScript API](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#javascript-api).
+**Specification (external):** [tooling: library calls](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#library), [HTML diff clauses](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md#readable-tree-differences), [staged diff render cases](https://github.com/markup-carve/carve/blob/main/spec/0.2/conformance/diff-render.json), [tooling: commands](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#commands), [`carve lint`](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#carve-lint), [writer: the sidecar](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md#the-sidecar), [`carve fmt`](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md#carve-fmt), [upgrade guide: JavaScript API](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#javascript-api).

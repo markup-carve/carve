@@ -24,6 +24,7 @@ This document defines what every engine offers a caller: the library calls and t
 | `parseWithDiagnostics` | as `parse` | the tree, the diagnostics record and `suppressedDiagnostics` | C2-A-172, C2-T-024 |
 | `parseWithLayout` | as `parse` | the tree, the layout sidecar and the record | C2-A-003 |
 | `render` | Carve source or a tree, the parse, resolution and render options | HTML | C2-H-137 |
+| `renderDiff` | two trees and the render options | HTML showing the change | C2-T-055, C2-H-219 to C2-H-222 |
 | `renderView` | Carve source or a tree, the parse, resolution and render options | the resolved render view before document transforms | C2-T-054, C2-A-223 |
 | `renderWithDiagnostics` | as `render` | HTML, the record and `suppressedDiagnostics` | C2-A-172, C2-H-130 |
 | `format` | Carve source, `alignTables`, `normalize`, `extensions` | Carve source | C2-W-001, C2-W-134 |
@@ -53,6 +54,8 @@ This document defines what every engine offers a caller: the library calls and t
 **C2-T-045** `applyPatch` refuses with one `CarvePatchError` that carries `path` and `reason`, and applies nothing, in three cases. When `fingerprint` is given and is not the `treeFingerprint` of the tree, `path` is the empty pointer. When an operation is no operation of RFC 6902, its `path` or `from` names no member, or a `test` fails, `path` points into the patch, at the field of that operation (`/0/op`, `/0/path`, `/0/value`). When the result is no tree of contract 2.0, `path` points into the result, at the place where `decodeTree` refuses it.
 
 **C2-T-046** A fingerprint is `sha256:` followed by the 64 lower-case hex digits of the SHA-256 of bytes: for `sourceFingerprint` the UTF-8 bytes of the source as given, text encoded and bytes hashed as they are, with no normalization, so the text and the bytes of one source give one fingerprint; for `treeFingerprint` the UTF-8 bytes of `encodeTree` of the tree (C2-A-217).
+
+**C2-T-055** `renderDiff(before, after, options)` returns the HTML fragment of C2-H-219 to C2-H-222. Both arguments are valid 2.0 trees; the call leaves them unchanged. It accepts the options of `render` on supplied trees, including `profile`, `rawHtml` and `urlPolicy` (C2-H-137). It does not call `diffTree` or interpret its patch: the patch's operations and their grouping are not fixed (C2-T-043). This is a library call, not a new command-line flag or a new form of `render`.
 
 ## Commands
 
@@ -319,12 +322,12 @@ The 0.1 commands, flags and reports that this document does not carry over are l
 | Section | Clauses |
 | --- | ---: |
 | Scope | 4 |
-| Library | 6 |
+| Library | 7 |
 | Commands | 5 |
 | Input and output | 9 |
 | Diagnostics and reports | 7 |
 | Command flags | 19 |
 | Exit codes | 4 |
-| **Total** | **54** |
+| **Total** | **55** |
 
-This document holds 54 clauses, none of them an exception. Ids run to C2-T-054.
+This document holds 55 clauses, none of them an exception. Ids run to C2-T-055.

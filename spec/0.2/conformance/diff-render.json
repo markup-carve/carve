@@ -1,0 +1,115 @@
+{
+  "kind": "diff-render",
+  "description": "Staged renderDiff cases for C2-T-055 and C2-H-219 to C2-H-222. These cases are not in the engine readiness gate until each engine offers renderDiff.",
+  "status": "staged",
+  "cases": [
+    {
+      "id": "DR-001",
+      "summary": "block insertion",
+      "clauses": ["C2-H-220"],
+      "before": "",
+      "after": "New.\n",
+      "options": {},
+      "expected": {"html": "<ins class=\"carve-diff\">\n  <p>New.</p>\n</ins>"}
+    },
+    {
+      "id": "DR-002",
+      "summary": "block deletion",
+      "clauses": ["C2-H-220"],
+      "before": "Old.\n",
+      "after": "",
+      "options": {},
+      "expected": {"html": "<del class=\"carve-diff\">\n  <p>Old.</p>\n</del>"}
+    },
+    {
+      "id": "DR-003",
+      "summary": "block move keeps the live copy at its new position",
+      "clauses": ["C2-H-220", "C2-H-222"],
+      "before": "A.\n\nB.\n",
+      "after": "B.\n\nA.\n",
+      "options": {},
+      "expected": {"html": "<ins class=\"carve-diff\">\n  <p>B.</p>\n</ins>\n<p>A.</p>\n<del class=\"carve-diff\">\n  <p>B.</p>\n</del>"}
+    },
+    {
+      "id": "DR-004",
+      "summary": "one changed word in a paragraph",
+      "clauses": ["C2-H-221"],
+      "before": "The old word.\n",
+      "after": "The new word.\n",
+      "options": {},
+      "expected": {"html": "<p>The <del class=\"carve-diff\">old</del><ins class=\"carve-diff\">new</ins> word.</p>"}
+    },
+    {
+      "id": "DR-005",
+      "summary": "one changed table cell",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": "|= Name |= Value |\n| key | old |\n",
+      "after": "|= Name |= Value |\n| key | new |\n",
+      "options": {},
+      "expected": {"html": "<table>\n  <thead>\n    <tr><th scope=\"col\">Name</th><th scope=\"col\">Value</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>key</td><td><del class=\"carve-diff\">old</del><ins class=\"carve-diff\">new</ins></td></tr>\n  </tbody>\n</table>"}
+    },
+    {
+      "id": "DR-006",
+      "summary": "unchanged document has no diff markers",
+      "clauses": ["C2-H-219"],
+      "before": "Same.\n",
+      "after": "Same.\n",
+      "options": {},
+      "expected": {"html": "<p>Same.</p>"}
+    },
+    {
+      "id": "DR-007",
+      "summary": "deleted authored id is removed but safe class remains",
+      "clauses": ["C2-H-222"],
+      "before": "{#same .old}\nOld.\n",
+      "after": "{#same}\nNew.\n",
+      "options": {},
+      "expected": {"html": "<del class=\"carve-diff\">\n  <p class=\"old\">Old.</p>\n</del>\n<ins class=\"carve-diff\">\n  <p id=\"same\">New.</p>\n</ins>"}
+    },
+    {
+      "id": "DR-008",
+      "summary": "changed blocks on opposite sides of an unchanged anchor do not pair",
+      "clauses": ["C2-H-220"],
+      "before": "Old.\n\nStable.\n",
+      "after": "Stable.\n\nNew.\n",
+      "options": {},
+      "expected": {"html": "<del class=\"carve-diff\">\n  <p>Old.</p>\n</del>\n<p>Stable.</p>\n<ins class=\"carve-diff\">\n  <p>New.</p>\n</ins>"}
+    },
+    {
+      "id": "DR-009",
+      "summary": "emoji changes use the remaining-character token class",
+      "clauses": ["C2-H-221"],
+      "before": "Smile 😀.\n",
+      "after": "Smile 😃.\n",
+      "options": {},
+      "expected": {"html": "<p>Smile <del class=\"carve-diff\">😀</del><ins class=\"carve-diff\">😃</ins>.</p>"}
+    },
+    {
+      "id": "DR-010",
+      "summary": "first compatible new block pairs with the old block",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": "Old.\n",
+      "after": "New.\n\nOther.\n",
+      "options": {},
+      "expected": {"html": "<p><del class=\"carve-diff\">Old</del><ins class=\"carve-diff\">New</ins>.</p>\n<ins class=\"carve-diff\">\n  <p>Other.</p>\n</ins>"}
+    },
+    {
+      "id": "DR-011",
+      "summary": "changed code block payload replaces the whole block",
+      "clauses": ["C2-H-220"],
+      "before": "```\nold\n```\n",
+      "after": "```\nnew\n```\n",
+      "options": {},
+      "expected": {"html": "<del class=\"carve-diff\">\n  <pre><code>old\n</code></pre>\n</del>\n<ins class=\"carve-diff\">\n  <pre><code>new\n</code></pre>\n</ins>"}
+    },
+    {
+      "id": "DR-012",
+      "summary": "changed inline code payload replaces the whole span",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": "Use `old`.\n",
+      "after": "Use `new`.\n",
+      "options": {},
+      "expected": {"html": "<p>Use <del class=\"carve-diff\"><code>old</code></del><ins class=\"carve-diff\"><code>new</code></ins>.</p>"}
+    }
+  ]
+}

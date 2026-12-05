@@ -1,6 +1,6 @@
 # Conformance corpus of Carve 0.2
 
-One corpus for every engine. Three plain JSON files, one schema (`schema.json`, JSON Schema 2020-12). Each file has `$schema`, `kind` and `description`, and one list. A fourth file, `extensions.json`, holds the standard extension corpus (see "Extensions"); it is outside the schema and is part of the readiness gate.
+One corpus for every engine. Three core JSON files have one schema (`schema.json`, JSON Schema 2020-12). Each has `$schema`, `kind` and `description`, and one list. `extensions.json` holds the standard extension corpus (see "Extensions"); it is outside the schema and is part of the readiness gate. `diff-render.json` is staged outside the readiness gate.
 
 | File | `kind` | List | Made by |
 |---|---|---|---|
@@ -11,6 +11,8 @@ One corpus for every engine. Three plain JSON files, one schema (`schema.json`, 
 `npm run spec2:data` runs `node scripts/spec2-conformance.mjs --check`, which fails when a generated file is stale, when a file does not match the schema, when a clause case cites a clause no document defines, when its `why` is not text of the clause it names, when its expected children are not a valid tree, and when it repeats the input and options of an example.
 
 `writer-escape-sample.json` pins 41 format cases covering the C2-W-088 and C2-W-125 repair families for carve#6579, plus the still divergent carve#6574 reproduction. `node scripts/next2-readiness.mjs --writer-escape-sample --skip-upgrade` runs this fixed sample against the three engines. The clause cases are referenced by ID, so their expected bytes are not copied. In the generated writer table, `when_glued_target_is_tree_node` gives the alternate C2-W-090 placement before a sigil when its following bracket or backtick opens a node of the tree.
+
+`diff-render.json` holds the staged `renderDiff` cases (DR-001 to DR-012). Each case gives `before` and `after` as Carve source to parse with positions off, the render `options`, and exact `expected.html`. Its `status` is `staged`: the readiness runner does not load it, so an engine without this new library call does not fail existing conformance. When an engine implements the call, it runs this file directly; the shared readiness gate can adopt it after all three ports land.
 
 ## Examples
 
