@@ -1737,7 +1737,7 @@ Example 33 (unverified)
 
 **C2-H-095** A cross-reference resolves against the ids of headings, of numbered captions and of the panels of a figure group whose caption is numbered (C2-A-084), under NFC and without case folding (C2-I-097). The id of a numbered caption or of a panel is the `attrs.id` of the block that carries it.
 
-**C2-H-096** A resolved cross-reference is `<a href="#ID">` around generated text. For a heading the text is the plain text of the heading. For a numbered caption it is the label word and the number, such as `Figure 1`. For a panel it is the label word and the number of its group and the letter of the panel in panel order, `a` to `z`, then `aa`, `ab` and so on, such as `Figure 1a`, as in 0.1. 0.2.0 renders this default text for every cross-reference: a `display` (C2-A-116) that an extension or a supplied tree set is kept in the tree and selects no other text in the core.
+**C2-H-096** A resolved cross-reference is `<a href="#ID">` around generated text. For a heading the text is the plain text of the heading. For a numbered caption it is the label word and the number, such as `Figure 1`. For a panel it is the label word and the number of its group and the letter of the panel in panel order, `a` to `z`, then `aa`, `ab` and so on, such as `Figure 1a`, as in 0.1. With `xrefDisplay` off, or with no `display` on the `xref`, this is the text for every resolved cross-reference. With `xrefDisplay` on, `display: "number"` selects the default numbered text of a caption or panel; `display: "title"` selects the plain text of the target caption with its label word, number mark and adjacent punctuation removed; and `display: "full"` selects the numbered text followed by `: ` and that title when the title is nonempty. For a heading, `title` and `full` select its plain text, and `number` also selects that text because core headings have no number. `display: "page"` always selects the default text: page numbers belong to paged bridges. The title is derived from the caption's inline content by C2-H-143, with one space for each block boundary, and HTML escaping and the derived-text budget apply to the selected text as they do to the default text. The display field is kept in the tree; source syntax does not set it (C2-A-116).
 
 Example 76 (unverified)
 
@@ -2324,7 +2324,7 @@ Importing the output of Examples 23 and 42 to 46 gives the reference forms, the 
 
 ## Options
 
-**C2-H-121** Nineteen of the 29 options affect rendering. No option of this section changes the tree, except that `headingIds` controls a resolution result.
+**C2-H-121** Twenty of the 30 options affect rendering. No option of this section changes the tree, except that `headingIds` controls a resolution result.
 
 **C2-H-122** `mode` is `interactive`, the default, or `static`. Static output is self-contained: an extension renders through its static path, and a diagram without a build-time renderer falls back to its source as a code block. An unknown value is refused.
 
@@ -2689,7 +2689,7 @@ Reported: `profile-construct-degraded`.
 
 ## The option list
 
-**C2-H-137** These are the 29 options, and there are no others. An application may spell a name by the convention of its language. An option that an engine does not offer is refused, not ignored.
+**C2-H-137** These are the 30 options, and there are no others. An application may spell a name by the convention of its language. An option that an engine does not offer is refused, not ignored.
 
 | Option | Kind | Type | Default | Defined in |
 |---|---|---|---|---|
@@ -2707,6 +2707,7 @@ Reported: `profile-construct-degraded`.
 | `roundtrip` | render | boolean | off | C2-H-127 |
 | `rawHtml` | render, import | boolean | off | C2-H-127, C2-M-066 |
 | `urlPolicy` | render | deny list or allow list of URL schemes | the 0.1 deny list, listed in `data/options.json` | C2-H-128 |
+| `xrefDisplay` | render | boolean | off | C2-H-096 |
 | `profile` | render | `full`, `article`, `comment` or `minimal` | `full` | C2-H-129 |
 | `strictLosses` | render, import | boolean | off | C2-H-130, C2-M-082 |
 | `allowLosses` | render, import | list of render-loss codes | empty | C2-H-204 |
@@ -2723,7 +2724,7 @@ Reported: `profile-construct-degraded`.
 | `listTable` | import | boolean | off | C2-M-112 |
 | `maxNodes` | import | nonnegative count | none | C2-M-114 |
 
-Nineteen are render options, counting `headingIds`, which switches a resolution result that the renderer reads. Two are parse options, two are format options, three are lint options and three, `adapter`, `listTable` and `maxNodes`, are options of the HTML importer alone. `rawHtml`, `strictLosses`, `allowLosses`, `maxLosses` and `labels` are read by the HTML importer as well (C2-M-066, C2-M-082, C2-H-204, C2-H-205, C2-M-101), `headingIds` by lint (C2-T-042) and `headingShift` by the Markdown export (C2-H-209). `codeBlockRenderer` takes host code and has no flag; `extensions` and `renderers` take host code as well, and only the standard extensions have a flag, `--extensions` with `--extension-options` (C2-T-010).
+Twenty are render options, counting `headingIds`, which switches a resolution result that the renderer reads. Two are parse options, two are format options, three are lint options and three, `adapter`, `listTable` and `maxNodes`, are options of the HTML importer alone. `rawHtml`, `strictLosses`, `allowLosses`, `maxLosses` and `labels` are read by the HTML importer as well (C2-M-066, C2-M-082, C2-H-204, C2-H-205, C2-M-101), `headingIds` by lint (C2-T-042) and `headingShift` by the Markdown export (C2-H-209). `codeBlockRenderer` takes host code and has no flag; `extensions` and `renderers` take host code as well, and only the standard extensions have a flag, `--extensions` with `--extension-options` (C2-T-010).
 
 ## The clauses of PART 10
 

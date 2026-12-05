@@ -1056,3 +1056,11 @@ On HTML import, a `lang` whose value is no language tag is the ordinary key `lan
 C2-A-224 through C2-A-228 define the optional declared `carve.identity` value, unique host supplied ids, patch preservation and reparse carryover for unambiguously matched nodes in an editing session. CC-3030 through CC-3033 and CC-3042 through CC-3044 stage acceptance, duplicate and empty id refusal, an opaque future optional version, declaration shape, structural walk order, and HTML rendering that ignores the value. They are expected gaps in engines without this feature; ordinary parsing still produces no ids.
 
 - `carve-js`, `carve-php` and `carve-rs`: implement the namespace schema and reader checks; preserve ids through patching and unambiguously matched reparses. The matching rule does not require a new core call.
+
+## Engine gaps from cross-reference display forms (#6807)
+
+CC-3035 to CC-3041 stage the opt-in `xrefDisplay` forms of C2-H-096. The default remains the 0.2.0 output.
+
+- `carve-js`: add the render option and select the requested generated text.
+- `carve-php`: port the option and selection after JavaScript.
+- `carve-rs`: port the option and selection after JavaScript.

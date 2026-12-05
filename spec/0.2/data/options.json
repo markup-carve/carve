@@ -295,6 +295,14 @@
         ]
       },
       "clauses": ["C2-H-128", "C2-H-137", "C2-H-159", "C2-H-160"]
+    },
+    {
+      "name": "xrefDisplay",
+      "kind": "render",
+      "read_by": "render",
+      "type": "boolean",
+      "default": false,
+      "clauses": ["C2-H-096", "C2-H-137"]
     }
   ]
 }

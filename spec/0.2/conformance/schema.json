@@ -65,7 +65,8 @@
         "sourceLines": { "type": "boolean" },
         "strictLosses": { "type": "boolean" },
         "symbols": { "type": "object", "additionalProperties": { "type": "string" } },
-        "urlPolicy": { "type": "object" }
+        "urlPolicy": { "type": "object" },
+        "xrefDisplay": { "type": "boolean" }
       },
       "additionalProperties": false
     },
