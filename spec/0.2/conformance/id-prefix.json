@@ -110,6 +110,75 @@
       "expected": {
         "html": "<section id=\"location\">\n  <h1>location</h1>\n  <p id=\"config\">Text with <a href=\"#config\">settings</a> and <a href=\"other.crv#config\">external</a>.</p>\n</section>"
       }
+    },
+    {
+      "id": "IP-007",
+      "summary": "authored anchor name is a named window property",
+      "clauses": [
+        "C2-H-223"
+      ],
+      "kind": "render",
+      "input": "[x](/u){name=config}\n",
+      "options": {
+        "idPrefix": "user-1-"
+      },
+      "before": {
+        "html": "<p><a href=\"/u\" name=\"config\">x</a></p>"
+      },
+      "expected": {
+        "html": "<p><a href=\"/u\" name=\"user-1-config\">x</a></p>"
+      }
+    },
+    {
+      "id": "IP-008",
+      "summary": "standard tabs CSS controls prefix ids, label targets and radio names",
+      "clauses": [
+        "C2-H-223",
+        "C2-X-048"
+      ],
+      "kind": "render",
+      "input": "::: tabs\n::: tab \"First\"\nA.\n:::\n::: tab \"Second\"\nB.\n:::\n:::\n",
+      "options": {
+        "idPrefix": "user-1-",
+        "extensions": [
+          "carve.tabs"
+        ]
+      },
+      "before": {
+        "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\">First</label><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-1\"><label for=\"tabs-1-1\">Second</label><div class=\"tab-panel\" role=\"group\" aria-label=\"First\"><p>A.</p></div><div class=\"tab-panel\" role=\"group\" aria-label=\"Second\"><p>B.</p></div></div>"
+      },
+      "expected": {
+        "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"user-1-tabs-1\" id=\"user-1-tabs-1-0\" checked><label for=\"user-1-tabs-1-0\">First</label><input type=\"radio\" name=\"user-1-tabs-1\" id=\"user-1-tabs-1-1\"><label for=\"user-1-tabs-1-1\">Second</label><div class=\"tab-panel\" role=\"group\" aria-label=\"First\"><p>A.</p></div><div class=\"tab-panel\" role=\"group\" aria-label=\"Second\"><p>B.</p></div></div>"
+      }
+    },
+    {
+      "id": "IP-009",
+      "summary": "standard tabs ARIA controls prefix ids and id references",
+      "clauses": [
+        "C2-H-223",
+        "C2-X-048"
+      ],
+      "kind": "render",
+      "input": "::: tabs\n::: tab \"First\"\nA.\n:::\n::: tab \"Second\"\nB.\n:::\n:::\n",
+      "options": {
+        "idPrefix": "user-1-",
+        "extensions": [
+          "carve.tabs"
+        ],
+        "renderers": {
+          "carve.tabs": {
+            "standard": {
+              "mode": "aria"
+            }
+          }
+        }
+      },
+      "before": {
+        "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"tabs-1-0\" aria-selected=\"true\" aria-controls=\"tabs-1-0-panel\">First</button><button type=\"button\" role=\"tab\" id=\"tabs-1-1\" aria-selected=\"false\" aria-controls=\"tabs-1-1-panel\" tabindex=\"-1\">Second</button><div class=\"tab-panel\" role=\"tabpanel\" id=\"tabs-1-0-panel\" aria-labelledby=\"tabs-1-0\"><p>A.</p></div><div class=\"tab-panel\" role=\"tabpanel\" id=\"tabs-1-1-panel\" aria-labelledby=\"tabs-1-1\" hidden><p>B.</p></div></div>"
+      },
+      "expected": {
+        "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"user-1-tabs-1-0\" aria-selected=\"true\" aria-controls=\"user-1-tabs-1-0-panel\">First</button><button type=\"button\" role=\"tab\" id=\"user-1-tabs-1-1\" aria-selected=\"false\" aria-controls=\"user-1-tabs-1-1-panel\" tabindex=\"-1\">Second</button><div class=\"tab-panel\" role=\"tabpanel\" id=\"user-1-tabs-1-0-panel\" aria-labelledby=\"user-1-tabs-1-0\"><p>A.</p></div><div class=\"tab-panel\" role=\"tabpanel\" id=\"user-1-tabs-1-1-panel\" aria-labelledby=\"user-1-tabs-1-1\" hidden><p>B.</p></div></div>"
+      }
     }
   ]
 }
