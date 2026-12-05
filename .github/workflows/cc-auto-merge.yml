@@ -28,7 +28,6 @@ jobs:
           node-version: 24
       - name: Resolve case-only conflicts
         env:
-          # BUMP_TOKEN (org secret, Contents and Pull requests write) also opens the engine-pin PRs here.
-          CC_MERGE_TOKEN: ${{ secrets.BUMP_TOKEN }}
+          CC_MERGE_TOKEN: ${{ secrets.CC_MERGE_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/cc-auto-merge.mjs
