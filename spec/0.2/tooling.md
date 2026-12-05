@@ -31,7 +31,8 @@ This document defines what every engine offers a caller: the library calls and t
 | `formatWithDiagnostics` | as `format` | Carve source and the record | C2-W-134 |
 | `write` | a tree, optionally its sidecar, `alignTables`, `extensions` | Carve source | C2-W-001, C2-W-102 |
 | `writeWithDiagnostics` | as `write` | Carve source and the record | C2-W-134 |
-| `lint` | Carve source, `rules`, `platforms`, `upgrade`, `includes`, `extensions`, `headingIds` | the record | C2-W-103, C2-W-109, C2-W-156, C2-N-085, C2-T-042 |
+| `lint` | Carve source and lint options, or a handle from `prepareLint` | the record | C2-W-103, C2-W-109, C2-W-156, C2-N-085, C2-T-042 |
+| `prepareLint` | Carve source, `rules`, `platforms`, `upgrade`, `includes`, `extensions`, `headingIds` | a handle with the resolved tree and parse diagnostic record | C2-T-005, C2-W-103 |
 | `importDocument` | HTML text, `from: "html"`, `rawHtml`, `strictLosses`, `labels`, `adapter`, `listTable`, `maxNodes` | the tree, its Carve source and the record | C2-M-001, C2-M-066, C2-M-082, C2-M-100, C2-M-102, C2-M-112, C2-M-114 |
 | `includeDependencies` | a tree | its dependencies | C2-N-083 |
 | `encodeTree` | a tree | its JSON text | C2-A-012, C2-A-217, C2-A-219 |
@@ -45,6 +46,8 @@ This document defines what every engine offers a caller: the library calls and t
 | `applyPatch` | a tree, a JSON Patch, optionally `fingerprint`, `extensions` | a tree | C2-T-044, C2-T-045 |
 | `sourceFingerprint` | Carve source as text or bytes | a fingerprint | C2-T-046 |
 | `treeFingerprint` | a tree | a fingerprint | C2-T-046 |
+
+A caller reads the `document`, `diagnostics` and `suppressedDiagnostics` of a `prepareLint` handle as it reads the result of `parseWithDiagnostics` with the same parse options. Passing that handle to `lint` gives the same record as `lint` of its source and options, using the retained parse facts. The caller supplies options when preparing the handle and does not change its document before linting. A handle belongs to the source from which it was prepared; a source edit needs a new handle.
 
 **C2-T-006** A call refuses with the typed error of its row in the table of C2-T-040, and with no other error; the command line turns that error into the category of the row.
 
