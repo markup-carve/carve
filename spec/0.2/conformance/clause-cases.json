@@ -114943,6 +114943,58 @@
     "diagnosticsComplete": true
    },
    "from": []
-  }
+  },
+  {
+  "id": "CC-3112",
+  "clauses": [
+   "C2-T-062"
+  ],
+  "why": "C2-T-062: `GUIDANCE` is the exact line from `data/lint-guidance.json` when present.",
+  "summary": "lint --llms explains a quote marker inside frontmatter",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "---\ntitle: T\n>quote\n---\n"
+   }
+  },
+  "args": [
+   "lint",
+   "--llms",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "1 lint finding across 1 rule.\nblockquote-marker-without-space (1) [C2-B-031]\n  Fix: For an intended quote, close frontmatter if open and write `> quote`; escape the marker for literal text.\n  At: 3:1\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3113",
+  "clauses": [
+   "C2-T-062"
+  ],
+  "why": "C2-T-062: `GUIDANCE` is the exact line from `data/lint-guidance.json` when present.",
+  "summary": "lint --llms explains a discarded table span head mark",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "| a |\n|= ^ |\n"
+   }
+  },
+  "args": [
+   "lint",
+   "--llms",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "1 lint finding across 1 rule.\ntable-span-marker-attribute (1) [C2-B-174]\n  Fix: Remove an invalid head mark, or move attributes onto the joined cell.\n  At: 2:2\n",
+   "stderrCategory": null
+  },
+  "from": []
+ }
  ]
 }
