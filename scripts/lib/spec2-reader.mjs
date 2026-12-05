@@ -56,6 +56,9 @@ export function readerChecks (spec) {
         add('/extensions', 'C2-A-017', `the root and the envelope declare ${decl.name} differently`)
       }
       declared.set(decl.name, decl)
+      if (decl.name === 'carve.identity' && decl.version === '1' && (decl.required || decl.slots.length !== 0)) {
+        add('/extensions', 'C2-A-224', 'carve.identity version 1 must be optional and have no slots')
+      }
       if (decl.required && !(standard.get(decl.name)?.version === decl.version)) add('/extensions', 'C2-A-018', `${decl.name} is required and not implemented`)
     }
     if (envelope && envelope.astVersion !== tree.astVersion) add('/', 'C2-A-013', 'the envelope and the document carry different astVersion strings')
@@ -67,7 +70,6 @@ export function readerChecks (spec) {
     }
     let resourceReferences = 0
     const annotationIds = new Set()
-    const identityIds = new Set()
     const annotationOwners = new Map()
     const headerIds = new Map()
     const cellsWithHeaderIds = []
@@ -92,12 +94,8 @@ export function readerChecks (spec) {
         for (const [name, value] of Object.entries(node.data)) {
           if (!declared.has(name)) add(`${path}/data`, 'C2-A-029', `the data key ${name} has no declaration`)
           if (nodeShaped(value)) add(`${path}/data/${name}`, 'C2-A-189', 'a node-shaped object inside data')
-          if (name === 'carve.identity' && (!isObject(value) || Object.keys(value).length !== 1 || typeof value.id !== 'string' || value.id.length === 0)) {
+          if (name === 'carve.identity' && declared.get(name)?.version === '1' && (!isObject(value) || Object.keys(value).length !== 1 || typeof value.id !== 'string' || value.id.length === 0)) {
             add(`${path}/data/${name}/id`, 'C2-A-224', 'carve.identity requires one nonempty string id')
-          }
-          if (name === 'carve.identity' && typeof value?.id === 'string') {
-            if (identityIds.has(value.id)) add(`${path}/data/${name}/id`, 'C2-A-225', `the identity id ${value.id} occurs twice`)
-            identityIds.add(value.id)
           }
           if (name === 'carve.annotation' && Array.isArray(value?.ids)) {
             const seen = new Set()
@@ -259,6 +257,37 @@ export function readerChecks (spec) {
       for (const [field, item] of Object.entries(value)) descend(item, `${path}/${field}`, ctx, parent, field)
     }
     visit(tree, '', { blockDepth: 0, inInline: false, inlineDepth: 0, qualifiedFallback: false, fallbackDepth: 0, extensionDepth: 0 }, null, null)
+
+    // C2-A-225: report the second id in structural slot order, not JSON member order.
+    if (declared.get('carve.identity')?.version === '1') {
+      const seen = new Set()
+      const pointer = name => name.replaceAll('~', '~0').replaceAll('/', '~1')
+      const walkValue = (value, path) => {
+        if (Array.isArray(value)) return value.forEach((item, index) => walkValue(item, `${path}/${index}`))
+        if (!isObject(value)) return
+        if (isNode(value)) return walkNode(value, path)
+        for (const name of Object.keys(value).sort()) walkValue(value[name], `${path}/${pointer(name)}`)
+      }
+      const walkNode = (node, path) => {
+        const id = node.data?.['carve.identity']?.id
+        if (typeof id === 'string' && id.length > 0) {
+          if (seen.has(id)) add(`${path}/data/carve.identity/id`, 'C2-A-225', `the identity id ${id} occurs twice`)
+          seen.add(id)
+        }
+        const slot = (value, parts, at) => {
+          if (value == null) return
+          if (!parts.length) return walkValue(value, at)
+          const [name, ...rest] = parts
+          if (name === '*') {
+            const keys = Array.isArray(value) ? value.map((_, index) => String(index))
+              : at === `${path}/slots` ? (declared.get(node.name)?.slots ?? []) : Object.keys(value).sort()
+            for (const key of keys) slot(value[key], rest, `${at}/${pointer(key)}`)
+          } else slot(value[name], rest, `${at}/${pointer(name)}`)
+        }
+        for (const name of slots[node.type] ?? []) slot(node, name.split('.'), path)
+      }
+      walkNode(tree, '')
+    }
 
     // C2-A-092: headerIds name header cells.
     for (const [path, ids] of cellsWithHeaderIds) for (const id of ids) if (headerIds.get(id) !== true) add(`${path}/headerIds`, 'C2-A-092', `${id} names no header cell`)
