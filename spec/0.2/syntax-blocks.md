@@ -1377,7 +1377,7 @@ Example 45 (unverified)
 
 **C2-B-229** A marker line is read in three steps. First the marker is tested on the text behind its required space, a task box included, as the bare dot is (C2-B-043). Then a task box is read directly after that space (C2-B-046). Then the content starts behind the box and its space. In `. [x] . x` the text behind the first dot is `[x] . x`, which does not start with a dot, so the dot is a marker, the item has a box, and its content `. x` is a nested ordered list (C2-B-058).
 
-The item has no paragraph, so the box writes no `aria-label` (C2-H-174), and the space behind the box ends its line of HTML (C2-H-032).
+The item has no paragraph, so the box takes its name from the nested item's text (C2-H-174), and the space behind the box ends its line of HTML (C2-H-032).
 
 Example 246 (unverified)
 
@@ -1389,7 +1389,7 @@ Example 246 (unverified)
 
 ```html
 <ol class="task-list">
-  <li data-task-state="x" class="task"><input type="checkbox" checked disabled> 
+  <li data-task-state="x" class="task"><input type="checkbox" checked disabled aria-label="x"> 
     <ol>
       <li>x</li>
     </ol>

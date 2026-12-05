@@ -83373,14 +83373,15 @@
   "id": "CC-2081",
   "clauses": [
    "C2-B-130",
-   "C2-B-027"
+   "C2-B-027",
+   "C2-H-174"
   ],
-  "why": "C2-B-130: A line of a line block keeps the spaces that lead it after the strip (C2-B-027) as content. C2-B-027: In a task item, the task mark is item text, and the content column is the task mark’s column after the list marker and any spaces before it, regardless of the task state.",
+  "why": "C2-H-174: When a task item's direct paragraph and heading children give no plain text for C2-H-032, the checkbox name is the plain text of the inline content in its other descendant blocks, in document order, trimmed at each block's edges and joined with one space. C2-B-130: A line of a line block keeps the spaces that lead it after the strip (C2-B-027) as content. C2-B-027: In a task item, the task mark is item text, and the content column is the task mark’s column after the list marker and any spaces before it, regardless of the task state.",
   "summary": "a line block behind a task box keeps the spaces its line has past the task mark column, not stripped to the opener column (carve#6670)",
   "input": "- [ ] ::: |\n      a\n  :::",
   "options": {},
   "expected": {
-   "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled> \n    <div class=\"line-block\">\n      <p>&nbsp;&nbsp;&nbsp;&nbsp;a</p>\n    </div>\n  </li>\n</ul>",
+   "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"a\"> \n    <div class=\"line-block\">\n      <p>&nbsp;&nbsp;&nbsp;&nbsp;a</p>\n    </div>\n  </li>\n</ul>",
    "children": [
     {
      "type": "list",
@@ -83422,14 +83423,15 @@
   "id": "CC-2082",
   "clauses": [
    "C2-B-130",
-   "C2-B-027"
+   "C2-B-027",
+   "C2-H-174"
   ],
-  "why": "C2-B-130: A line of a line block keeps the spaces that lead it after the strip (C2-B-027) as content. C2-B-027: In a task item, the task mark is item text, and the content column is the task mark’s column after the list marker and any spaces before it, regardless of the task state.",
+  "why": "C2-H-174: When a task item's direct paragraph and heading children give no plain text for C2-H-032, the checkbox name is the plain text of the inline content in its other descendant blocks, in document order, trimmed at each block's edges and joined with one space. C2-B-130: A line of a line block keeps the spaces that lead it after the strip (C2-B-027) as content. C2-B-027: In a task item, the task mark is item text, and the content column is the task mark’s column after the list marker and any spaces before it, regardless of the task state.",
   "summary": "a line block in a div behind a task box keeps the spaces its line has past the task mark column (carve#6670)",
   "input": "- [ ] ::: note\n      ::: |\n      a\n      :::\n  :::",
   "options": {},
   "expected": {
-   "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled> \n    <aside class=\"admonition note\" aria-label=\"Note\">\n      <div class=\"line-block\">\n        <p>&nbsp;&nbsp;&nbsp;&nbsp;a</p>\n      </div>\n    </aside>\n  </li>\n</ul>",
+   "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"a\"> \n    <aside class=\"admonition note\" aria-label=\"Note\">\n      <div class=\"line-block\">\n        <p>&nbsp;&nbsp;&nbsp;&nbsp;a</p>\n      </div>\n    </aside>\n  </li>\n</ul>",
    "children": [
     {
      "type": "list",
@@ -83477,14 +83479,15 @@
   "id": "CC-2083",
   "clauses": [
    "C2-B-130",
-   "C2-B-027"
+   "C2-B-027",
+   "C2-H-174"
   ],
-  "why": "C2-B-130: A line of a line block keeps the spaces that lead it after the strip (C2-B-027) as content. C2-B-027: In a task item, the task mark is item text, and the content column is the task mark’s column after the list marker and any spaces before it, regardless of the task state.",
+  "why": "C2-H-174: When a task item's direct paragraph and heading children give no plain text for C2-H-032, the checkbox name is the plain text of the inline content in its other descendant blocks, in document order, trimmed at each block's edges and joined with one space. C2-B-130: A line of a line block keeps the spaces that lead it after the strip (C2-B-027) as content. C2-B-027: In a task item, the task mark is item text, and the content column is the task mark’s column after the list marker and any spaces before it, regardless of the task state.",
   "summary": "a line block behind the task box of a nested item keeps the spaces its line has past that task mark column (carve#6670)",
   "input": "- a\n  - [ ] ::: |\n        a\n    :::",
   "options": {},
   "expected": {
-   "html": "<ul>\n  <li>a\n    <ul class=\"task-list\">\n      <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled> \n        <div class=\"line-block\">\n          <p>&nbsp;&nbsp;&nbsp;&nbsp;a</p>\n        </div>\n      </li>\n    </ul>\n  </li>\n</ul>",
+   "html": "<ul>\n  <li>a\n    <ul class=\"task-list\">\n      <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"a\"> \n        <div class=\"line-block\">\n          <p>&nbsp;&nbsp;&nbsp;&nbsp;a</p>\n        </div>\n      </li>\n    </ul>\n  </li>\n</ul>",
    "children": [
     {
      "type": "list",
@@ -114268,6 +114271,48 @@
  "options": {},
  "expected": {
   "carve": "|= \\  | < a | < |\n+ | | c |\n"
+ },
+ "from": []
+}
+ ,
+{
+ "id": "CC-3051",
+ "clauses": [
+  "C2-H-174",
+  "C2-H-125"
+ ],
+ "why": "C2-H-174: If that text is empty or consists only of whitespace, the name is the `labels.task` string, whose English default is `Task`.",
+ "summary": "a textless task item uses a localized fallback name (#6928)",
+ "kind": "render",
+ "input": "- [x] %% hidden",
+ "options": {
+  "labels": {
+   "task": "Aufgabe"
+  }
+ },
+ "expected": {
+  "html": "<ul class=\"task-list\">\n  <li data-task-state=\"x\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" checked disabled aria-label=\"Aufgabe\"> </li>\n</ul>"
+ },
+ "from": []
+}
+ ,
+{
+ "id": "CC-3052",
+ "clauses": [
+  "C2-H-174",
+  "C2-H-032"
+ ],
+ "why": "C2-H-174: When a task item's direct paragraph and heading children give no plain text for C2-H-032, the checkbox name is the plain text of the inline content in its other descendant blocks, in document order, trimmed at each block's edges and joined with one space.",
+ "summary": "a line-block child supplies a task checkbox name ahead of the localized fallback (#6928)",
+ "kind": "render",
+ "input": "- [ ] ::: |\n      a\n  :::",
+ "options": {
+  "labels": {
+   "task": "Aufgabe"
+  }
+ },
+ "expected": {
+  "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"a\"> \n    <div class=\"line-block\">\n      <p>&nbsp;&nbsp;&nbsp;&nbsp;a</p>\n    </div>\n  </li>\n</ul>"
  },
  "from": []
 }
