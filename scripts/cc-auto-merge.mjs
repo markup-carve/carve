@@ -1,7 +1,7 @@
 // Run after main moves. A separate automation token is required: pushes made with
 // GITHUB_TOKEN do not start the pull_request checks on the updated head.
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync } from 'node:fs'
+import { mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { CASES_PATH, rewriteIds } from './cc-merge.mjs'
