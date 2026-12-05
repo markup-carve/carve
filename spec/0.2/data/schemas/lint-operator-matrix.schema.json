@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared lint expression operator matrix",
+  "description": "Direct expression cases over synthetic lint-model records. An engine evaluates expr with the given record and optional document context; {absent:true} denotes an absent value, not JSON null. Cases with each use the first match. Offsets count source characters as C2-W-141 and C2-W-142 state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "cases"],
+  "properties": {
+    "$schema": { "const": "schemas/lint-operator-matrix.schema.json" },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "over", "record", "expr", "expected", "clauses"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" },
+          "over": { "enum": ["line", "block", "inline", "attribute"] },
+          "field_kind": { "enum": ["boolean", "number", "offset", "text", "name", "list", "line", "block", "node", "owner"] },
+          "source": { "type": "string" },
+          "record": { "type": "object" },
+          "records": { "type": "object", "description": "Document records keyed by kind, in source order, for lookup." },
+          "run": { "type": "object", "description": "Facts of the lint run for the run operator." },
+          "lets": { "type": "object", "description": "Named expressions available to v." },
+          "each": { "type": "object", "description": "Match or pair scan that sets groups for match." },
+          "expr": {
+            "oneOf": [
+              { "type": "object", "minProperties": 1, "maxProperties": 1 },
+              { "type": "object", "required": ["match", "at"], "additionalProperties": false,
+                "properties": { "match": { "type": "string" }, "at": { "const": "end" } } }
+            ]
+          },
+          "expected": { "$ref": "#/$defs/result" },
+          "clauses": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^C2-[A-Z]-[0-9]{3}$" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "result": {
+      "anyOf": [
+        { "type": "string" },
+        { "type": "number" },
+        { "type": "boolean" },
+        { "type": "array" },
+        { "type": "object", "not": { "properties": { "absent": {} }, "required": ["absent"] } },
+        { "type": "object", "required": ["absent"], "additionalProperties": false, "properties": { "absent": { "const": true } } }
+      ]
+    }
+  }
+}

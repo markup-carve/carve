@@ -56,6 +56,7 @@ const FILES = {
   'ordered-styles': { styles: ['name', 'name'], delimiters: ['name', 'char'] },
   'line-shapes': { shapes: ['name', 'first'], refs: ['name', 'name'] },
   'lint-model': { line_fields: ['name', 'name'], block_fields: ['name', 'name'], inline_fields: ['name', 'name'], table_fields: ['name', 'name'], rules: ['id', 'id'] },
+  'lint-operator-matrix': { cases: ['id', 'id'] },
   'lint-rules': { rules: ['id', 'id'] },
   options: { options: ['name', 'name'] },
   'smart-punctuation': { runs: ['source', 'source'], quotes: ['kind', 'kind'], dashes: ['kind', 'kind'] },

@@ -1,0 +1,1199 @@
+{
+  "$schema": "schemas/lint-operator-matrix.schema.json",
+  "cases": [
+    {
+      "id": "add",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "add": [
+          2,
+          3
+        ]
+      },
+      "expected": 5,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "all",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "all": [
+          true,
+          {
+            "eq": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "any",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "any": [
+          false,
+          {
+            "eq": [
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "attribute_line",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "attribute_line": "{#a}"
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "column",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "column": [
+          5,
+          0
+        ]
+      },
+      "expected": 5,
+      "clauses": [
+        "C2-W-141"
+      ],
+      "source": "abcde\n"
+    },
+    {
+      "id": "concat",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "concat": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": "ab",
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "contains-list",
+      "over": "line",
+      "record": {
+        "ancestors": [
+          "quote"
+        ]
+      },
+      "expr": {
+        "contains": [
+          {
+            "f": "ancestors"
+          },
+          "quote"
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "contains-text",
+      "over": "line",
+      "record": {
+        "body": "abcd"
+      },
+      "expr": {
+        "contains": [
+          {
+            "f": "body"
+          },
+          "bc"
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "count",
+      "over": "line",
+      "record": {
+        "ancestors": [
+          "quote",
+          "div",
+          "quote"
+        ]
+      },
+      "expr": {
+        "count": {
+          "in": "ancestors",
+          "where": {
+            "eq": [
+              {
+                "f": "item"
+              },
+              "quote"
+            ]
+          }
+        }
+      },
+      "expected": 2,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "eq",
+      "over": "line",
+      "record": {
+        "blank": true
+      },
+      "expr": {
+        "eq": [
+          {
+            "f": "blank"
+          },
+          true
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "extend_left",
+      "over": "line",
+      "record": {
+        "text": "a  b",
+        "start": 0
+      },
+      "expr": {
+        "extend_left": [
+          3,
+          " "
+        ]
+      },
+      "expected": 1,
+      "clauses": [
+        "C2-W-141"
+      ],
+      "source": "a  b\n"
+    },
+    {
+      "id": "f",
+      "over": "line",
+      "record": {
+        "body": "abc"
+      },
+      "expr": {
+        "f": "body"
+      },
+      "expected": "abc",
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "field-block",
+      "over": "block",
+      "record": {
+        "parent": {
+          "type": "quote"
+        }
+      },
+      "expr": {
+        "f": "parent"
+      },
+      "expected": {
+        "type": "quote"
+      },
+      "clauses": [
+        "C2-W-141"
+      ],
+      "field_kind": "block"
+    },
+    {
+      "id": "field-boolean",
+      "over": "line",
+      "record": {
+        "blank": true
+      },
+      "expr": {
+        "f": "blank"
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ],
+      "field_kind": "boolean"
+    },
+    {
+      "id": "field-line",
+      "over": "line",
+      "record": {
+        "prev": {
+          "body": "x"
+        }
+      },
+      "expr": {
+        "f": "prev"
+      },
+      "expected": {
+        "body": "x"
+      },
+      "clauses": [
+        "C2-W-141"
+      ],
+      "field_kind": "line"
+    },
+    {
+      "id": "field-list",
+      "over": "line",
+      "record": {
+        "ancestors": [
+          "quote"
+        ]
+      },
+      "expr": {
+        "f": "ancestors"
+      },
+      "expected": [
+        "quote"
+      ],
+      "clauses": [
+        "C2-W-141"
+      ],
+      "field_kind": "list"
+    },
+    {
+      "id": "field-name",
+      "over": "line",
+      "record": {
+        "leaf": "paragraph"
+      },
+      "expr": {
+        "f": "leaf"
+      },
+      "expected": "paragraph",
+      "clauses": [
+        "C2-W-141"
+      ],
+      "field_kind": "name"
+    },
+    {
+      "id": "field-node",
+      "over": "inline",
+      "record": {
+        "node": {
+          "type": "text"
+        }
+      },
+      "expr": {
+        "f": "node"
+      },
+      "expected": {
+        "type": "text"
+      },
+      "clauses": [
+        "C2-W-141"
+      ],
+      "field_kind": "node"
+    },
+    {
+      "id": "field-number",
+      "over": "line",
+      "record": {
+        "number": 2
+      },
+      "expr": {
+        "f": "number"
+      },
+      "expected": 2,
+      "clauses": [
+        "C2-W-141"
+      ],
+      "field_kind": "number"
+    },
+    {
+      "id": "field-offset",
+      "over": "line",
+      "record": {
+        "start": 3
+      },
+      "expr": {
+        "f": "start"
+      },
+      "expected": 3,
+      "clauses": [
+        "C2-W-141"
+      ],
+      "field_kind": "offset"
+    },
+    {
+      "id": "field-owner",
+      "over": "attribute",
+      "record": {
+        "owner": {
+          "type": "paragraph"
+        }
+      },
+      "expr": {
+        "f": "owner"
+      },
+      "expected": {
+        "type": "paragraph"
+      },
+      "clauses": [
+        "C2-W-141"
+      ],
+      "field_kind": "owner"
+    },
+    {
+      "id": "field-text",
+      "over": "line",
+      "record": {
+        "body": "x"
+      },
+      "expr": {
+        "f": "body"
+      },
+      "expected": "x",
+      "clauses": [
+        "C2-W-141"
+      ],
+      "field_kind": "text"
+    },
+    {
+      "id": "find",
+      "over": "block",
+      "record": {
+        "node": {
+          "children": [
+            {
+              "type": "code",
+              "value": "no"
+            },
+            {
+              "type": "text",
+              "value": "yes"
+            }
+          ]
+        }
+      },
+      "expr": {
+        "find": {
+          "in": {
+            "f": "node.children"
+          },
+          "where": {
+            "eq": [
+              {
+                "f": "item.type"
+              },
+              "text"
+            ]
+          },
+          "field": "value"
+        }
+      },
+      "expected": "yes",
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "fold",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "fold": "Straße"
+      },
+      "expected": "strasse",
+      "clauses": [
+        "C2-W-150"
+      ]
+    },
+    {
+      "id": "fold_space",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "fold_space": " A\t  B "
+      },
+      "expected": "A B",
+      "clauses": [
+        "C2-W-150"
+      ]
+    },
+    {
+      "id": "ge",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "ge": [
+          3,
+          3
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "gt",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "gt": [
+          3,
+          2
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "has-missing",
+      "over": "line",
+      "record": {
+        "body": "abc"
+      },
+      "expr": {
+        "has": "missing"
+      },
+      "expected": false,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "has-present",
+      "over": "line",
+      "record": {
+        "body": ""
+      },
+      "expr": {
+        "has": "body"
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "if",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "if": [
+          {
+            "eq": [
+              1,
+              1
+            ]
+          },
+          "yes",
+          "no"
+        ]
+      },
+      "expected": "yes",
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "in",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "in": [
+          "quote",
+          [
+            "quote",
+            "div"
+          ]
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "index_of-list",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "index_of": [
+          [
+            3,
+            4,
+            5
+          ],
+          4
+        ]
+      },
+      "expected": 1,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "index_of-text",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "index_of": [
+          "abcd",
+          "bc"
+        ]
+      },
+      "expected": 1,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "join",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "join": [
+          [
+            "a",
+            "b"
+          ],
+          ";"
+        ]
+      },
+      "expected": "a;b",
+      "clauses": [
+        "C2-W-150"
+      ]
+    },
+    {
+      "id": "json_escape",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "json_escape": "a\nb"
+      },
+      "expected": "a\\nb",
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "le",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "le": [
+          2,
+          2
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "len-list",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "len": [
+          1,
+          2
+        ]
+      },
+      "expected": 2,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "len-text",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "len": "abc"
+      },
+      "expected": 3,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "lookup-all",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "lookup": {
+          "over": "block",
+          "key": {
+            "f": "item.type"
+          },
+          "value": "paragraph",
+          "field": "start",
+          "all": true
+        }
+      },
+      "expected": [
+        2,
+        5
+      ],
+      "clauses": [
+        "C2-W-150"
+      ],
+      "records": {
+        "block": [
+          {
+            "type": "paragraph",
+            "start": 2
+          },
+          {
+            "type": "paragraph",
+            "start": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "lookup-missing",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "lookup": {
+          "over": "id",
+          "key": {
+            "f": "item.id"
+          },
+          "value": "absent",
+          "field": "start"
+        }
+      },
+      "expected": {
+        "absent": true
+      },
+      "clauses": [
+        "C2-W-141"
+      ],
+      "records": {
+        "id": [
+          {
+            "id": "x",
+            "start": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "lower",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "lower": "ABC"
+      },
+      "expected": "abc",
+      "clauses": [
+        "C2-W-150"
+      ]
+    },
+    {
+      "id": "lt",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "lt": [
+          2,
+          3
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "match",
+      "over": "line",
+      "record": {
+        "body": "a word",
+        "body_start": 0
+      },
+      "expr": {
+        "match": "word"
+      },
+      "expected": 2,
+      "clauses": [
+        "C2-W-142"
+      ],
+      "each": {
+        "matches": [
+          {
+            "f": "body"
+          },
+          "(?<word>word)"
+        ]
+      }
+    },
+    {
+      "id": "match-end",
+      "over": "line",
+      "record": {
+        "body": "a word",
+        "body_start": 0
+      },
+      "expr": {
+        "match": "word",
+        "at": "end"
+      },
+      "expected": 6,
+      "clauses": [
+        "C2-W-142"
+      ],
+      "each": {
+        "matches": [
+          {
+            "f": "body"
+          },
+          "(?<word>word)"
+        ]
+      }
+    },
+    {
+      "id": "match-pair",
+      "over": "line",
+      "record": {
+        "body": "/x/",
+        "body_start": 0
+      },
+      "expr": {
+        "match": "close"
+      },
+      "expected": 2,
+      "clauses": [
+        "C2-W-147"
+      ],
+      "each": {
+        "pairs": [
+          {
+            "f": "body"
+          },
+          "/"
+        ]
+      }
+    },
+    {
+      "id": "matches",
+      "over": "line",
+      "record": {
+        "body": "a word"
+      },
+      "expr": {
+        "matches": [
+          {
+            "f": "body"
+          },
+          "(?<word>word)"
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-142"
+      ]
+    },
+    {
+      "id": "missing-attribute",
+      "over": "attribute",
+      "record": {},
+      "expr": {
+        "f": "missing"
+      },
+      "expected": {
+        "absent": true
+      },
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "missing-block",
+      "over": "block",
+      "record": {},
+      "expr": {
+        "f": "missing"
+      },
+      "expected": {
+        "absent": true
+      },
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "missing-inline",
+      "over": "inline",
+      "record": {},
+      "expr": {
+        "f": "missing"
+      },
+      "expected": {
+        "absent": true
+      },
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "missing-line",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "f": "missing"
+      },
+      "expected": {
+        "absent": true
+      },
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "ne",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "ne": [
+          2,
+          3
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "ne-absent",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "ne": [
+          {
+            "f": "missing"
+          },
+          3
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "nfc",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "nfc": "é"
+      },
+      "expected": "é",
+      "clauses": [
+        "C2-W-150"
+      ]
+    },
+    {
+      "id": "not",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "not": false
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "nth",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "nth": [
+          [
+            1,
+            2,
+            3
+          ],
+          -1
+        ]
+      },
+      "expected": 3,
+      "clauses": [
+        "C2-W-150"
+      ]
+    },
+    {
+      "id": "order-absent",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "lt": [
+          {
+            "f": "missing"
+          },
+          3
+        ]
+      },
+      "expected": false,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "percent_decode",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "percent_decode": "caf%C3%A9"
+      },
+      "expected": "café",
+      "clauses": [
+        "C2-W-150"
+      ]
+    },
+    {
+      "id": "plain_list",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "plain_list": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "expected": "A, B, and C",
+      "clauses": [
+        "C2-W-150"
+      ]
+    },
+    {
+      "id": "quoted_list",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "quoted_list": [
+          "A",
+          "B"
+        ]
+      },
+      "expected": "\"A\" and \"B\"",
+      "clauses": [
+        "C2-W-150"
+      ]
+    },
+    {
+      "id": "run",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "run": "id_extensions"
+      },
+      "expected": [],
+      "clauses": [
+        "C2-W-150"
+      ],
+      "run": {
+        "extensions": []
+      }
+    },
+    {
+      "id": "skip_right",
+      "over": "line",
+      "record": {
+        "text": "a  b",
+        "start": 0
+      },
+      "expr": {
+        "skip_right": [
+          1,
+          " "
+        ]
+      },
+      "expected": 3,
+      "clauses": [
+        "C2-W-141"
+      ],
+      "source": "a  b\n"
+    },
+    {
+      "id": "slice",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "slice": [
+          "abcd",
+          1,
+          3
+        ]
+      },
+      "expected": "bc",
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "some",
+      "over": "line",
+      "record": {
+        "ancestors": [
+          "div",
+          "quote"
+        ]
+      },
+      "expr": {
+        "some": {
+          "in": "ancestors",
+          "where": {
+            "eq": [
+              {
+                "f": "item"
+              },
+              "quote"
+            ]
+          }
+        }
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "starts",
+      "over": "line",
+      "record": {
+        "body": "abcd"
+      },
+      "expr": {
+        "starts": [
+          {
+            "f": "body"
+          },
+          "ab"
+        ]
+      },
+      "expected": true,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "sub",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "sub": [
+          5,
+          2
+        ]
+      },
+      "expected": 3,
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "text_from",
+      "over": "line",
+      "record": {
+        "text": " abc  ",
+        "start": 0
+      },
+      "expr": {
+        "text_from": 2
+      },
+      "expected": "bc",
+      "clauses": [
+        "C2-W-141"
+      ],
+      "source": " abc  \n"
+    },
+    {
+      "id": "trim_end",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "trim_end": "abc \t"
+      },
+      "expected": "abc",
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
+      "id": "v",
+      "over": "line",
+      "record": {
+        "body": "abc"
+      },
+      "expr": {
+        "v": "name"
+      },
+      "expected": "abc",
+      "clauses": [
+        "C2-W-141"
+      ],
+      "lets": {
+        "name": {
+          "f": "body"
+        }
+      }
+    },
+    {
+      "id": "words",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "words": "a_b"
+      },
+      "expected": "a b",
+      "clauses": [
+        "C2-W-141"
+      ]
+    }
+  ]
+}
