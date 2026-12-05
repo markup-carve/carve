@@ -75,7 +75,20 @@ Conventions:
 
 **C2-A-015** A major version may remove, rename or reinterpret a field or a node type. Every major version ships a migration function from the previous major version (C2-A-176).
 
-**C2-A-016** A minor version adds only three things: optional declared extensions, extension nodes with a fallback, and namespaced `data`. It adds no core field and no core node type. A new construct therefore enters as an extension node with a fallback, and is promoted to a core node at the next major version.
+**C2-A-016** A minor version adds only three things: optional declared extensions, extension nodes with a fallback, and namespaced `data`. It adds no core field and no core node type. A new construct therefore enters as an extension node with a fallback, and is promoted to a core node at the next major version. Section roles, timestamps and code line metadata use declared `data`, retaining the core section, text or code block when the data is ignored. Math format and alt text, media and embeds, further div and span names, and executable cells use optional extension nodes with a core fallback that preserves their authored text or content; a host must declare the extension and its fallback before claiming any of these constructs. Quoted containers already use `block_quote` (C2-A-065); foldable admonitions compose `admonition` and `carve.details` (C2-X-065); emoji use `symbol` (C2-A-101, C2-I-093, C2-H-124). These three need no additional type or namespace.
+
+| Construct | Additive route | Core reading without it |
+| --- | --- | --- |
+| Section role | Declared `data` on a heading or section owner | The heading and its blocks |
+| Quoted container | Already core: `block_quote` (C2-A-065) | The quote and its blocks |
+| Math format and alt text | Optional extension with fallback | The math text |
+| Media and embeds | Optional extension with fallback | A link to the resource or authored fallback blocks |
+| Timestamps | Declared `data` on the relevant node | The node's visible text |
+| Code line metadata | Declared `data` on `code_block` | The code bytes |
+| Foldable admonition | Core `admonition` with optional `carve.details` (C2-X-065) | The admonition title and blocks |
+| Emoji | Already core: `symbol` (C2-A-101) | The symbol's mapped or fallback text |
+| More div and span names | Optional extension with fallback | A core `div` or `span` and its children |
+| Executable cell | Optional extension with fallback | Its code block and authored result blocks |
 
 **C2-A-017** An extension declaration has a qualified `name`, a boolean `required`, a nonempty `version` and `slots`, an ordered list of distinct slot names. The names in one list of declarations are distinct, and a reader refuses a list that holds one name twice. A reader matches the version as an exact string under C2-X-003. If both the root and envelope declare one name, their version, required flag and ordered slots agree.
 
@@ -791,7 +804,7 @@ The five facts that C2-B-191 sets when a block closes are tree fields, compared 
 
 **C2-A-213** A supplied `link` or `image` with `refForm` equal to `shortcut` and a key with no definition is valid. Resolution leaves it unresolved, and rendering writes the unresolved reference as text.
 
-**C2-A-214** The annotation-range sidecar is a JSON object with a `ranges` list. Each range has a nonempty string `id`, a `start` object and an `end` object. Each endpoint has an RFC 6901 `path` into the tree and a nonnegative integer `offset` measured in UTF-8 bytes of the annotation text of that node (C2-A-207). A range may carry `data` under C2-A-029, declared on the root or envelope of the tree, and a reader keeps unknown optional `data` on a range. The schema is `data/annotation-ranges.schema.json`.
+**C2-A-214** The annotation-range sidecar is a JSON object with a `ranges` list. Each range has a nonempty string `id`, a `start` object and an `end` object. Each endpoint has an RFC 6901 `path` into the tree and a nonnegative integer `offset` measured in UTF-8 bytes of the annotation text of that node (C2-A-207). A range may carry `data` under C2-A-029, declared on the root or envelope of the tree, and a reader keeps unknown optional `data` on a range. The schema is `data/annotation-ranges.schema.json`. The optional `carve.range` namespace, declared at version `"1"` with no slots, supplies a typed value under `data`: a `comment` has a nonempty `thread` of messages, each with a nonempty `id` and `text` and optional nonempty `author` and `createdAt`; a `revision` has an `operation` of `insert`, `delete` or `replace`, and `before` and `after` strings, with optional nonempty `author` and `createdAt`; a `bookmark` has a nonempty `name`. No other fields occur in these values. The value schema is `data/schemas/carve-range.schema.json`. A reader that understands version `"1"` refuses a value that fails it at the range's `/data/carve.range` path; a reader keeps another optional version opaque under C2-X-004. The core HTML renderer and Carve writer ignore this namespace, and source parsing does not generate it. An unknown host kind uses its own declared optional namespace rather than an unrecognized `kind` in version `"1"`.
 
 **C2-A-215** A table group made from a delimited table may omit `pos`. Its rows, cells, cell paragraphs and decoded text nodes omit `pos`; the table itself carries the position of its source fence. A pipe table group carries `pos`. These are the delimited table cases of C2-A-158, including the group and decoded text nodes.
 
