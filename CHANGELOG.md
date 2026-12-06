@@ -30,7 +30,7 @@ Releases before 0.1.6 are archived in
 - 0.1 features return as 0.2.x contracts: three-way tree merge and version 2 source patches, reversible tree patches, the table preservation report and BBCode import (#7687, #7689, #7692).
 - The AST adds declared host node identity, typed annotation range data and a classification of additive constructs (#7633, #7650).
 - Lint adds a rule for a heading id that changes with a snippet and two inline syntax hints, and publishes a shared operator matrix (#7622, #7649, #7639).
-- Shared import fixtures for HTML, BBCode, Djot, GFM and CommonMark, with more Djot import cases (#7690, #7710, #7711, #7577, #7632, #7671, #7642).
+- Shared import fixtures for HTML, BBCode, Djot, GFM and CommonMark, with more Djot and BBCode import cases (#7690, #7710, #7711, #7577, #7632, #7671, #7642, #7739).
 - Upgrade guide: row U-448 for a comment in front of a block image, and why 0.2 has no version stamp (#7664, #7672, #7617).
 
 ## [0.2.0] - 2026-12-04
