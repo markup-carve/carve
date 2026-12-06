@@ -1503,7 +1503,7 @@
     {"file":"tests/a_destination_less_element_keeps_its_title.rs","test":"destination-less element row 7","input":null,"status":"open","ref":"unpinned"},
     {"file":"tests/a_destination_less_element_keeps_its_title.rs","test":"destination-less element row 8","input":null,"status":"open","ref":"unpinned"},
     {"file":"tests/a_destination_less_element_keeps_its_title.rs","test":"destination-less element row 9","input":null,"status":"open","ref":"unpinned"},
-    {"file":"tests/a_destination_less_element_keeps_its_title.rs","test":"a\\_link\\_with\\_no\\_href","input":null,"status":"ported","ref":"carve-rs:tests/import_html/import_html_denied_title_7135.rs::link_without_href_keeps_title"},
+    {"file":"tests/a_destination_less_element_keeps_its_title.rs","test":"a\\_link\\_with\\_no\\_href","input":null,"status":"ported","ref":"carve-rs:tests/import_html/shared_fixtures.rs::shared_html_import_cases"},
     {"file":"tests/a_directive_title_is_walked_like_an_admonitions.rs","test":"*","input":null,"status":"open","ref":"not-audited"},
     {"file":"tests/a_display_equation_carries_its_label_and_number.rs","test":"*","input":null,"status":"open","ref":"not-audited"},
     {"file":"tests/a_djot_attribute_word_keeps_every_escaped_character.rs","test":"*","input":null,"status":"open","ref":"not-audited"},
