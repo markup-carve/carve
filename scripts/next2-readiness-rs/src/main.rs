@@ -285,6 +285,7 @@ fn run_boundary(c: &Value, kind: &str) -> Result<Value, Value> {
             let r = call(c, "writeWithDiagnostics", opts)?;
             json!({"carve": r["output"], "diagnostics": r["diagnostics"]})
         }
+        "view" => json!({"tree": call(c, "renderView", opts)?["tree"].take()}),
         "import" => {
             let r = call(c, "importDocument", opts)?;
             json!({"tree": r["tree"], "carve": r["source"], "diagnostics": r["diagnostics"],
@@ -338,7 +339,7 @@ fn run(c: &Value) -> Value {
             | "softBreak" | "allowLosses" | "maxLosses" | "social" | "urlPolicy"
             | "symbols" | "labels" | "includes" | "extensions" | "renderers"
             | "codeBlockRenderer")));
-    let boundary = matches!(kind, "format" | "write" | "write-example" | "import" | "migrate" | "position" | "diff" | "patch" | "fingerprint" | "layout")
+    let boundary = matches!(kind, "format" | "write" | "write-example" | "import" | "migrate" | "position" | "diff" | "patch" | "fingerprint" | "layout" | "view")
         || (matches!(kind, "render" | "parse" | "lint") && (c["options"].get("extensions").is_some()
             || c["options"].get("codeBlockRenderer").is_some()
             || c["options"].get("maxLosses").is_some()
@@ -482,15 +483,6 @@ fn run(c: &Value) -> Value {
             let first = match decode(&carve::tree_json(input, &o)) { Ok(tree) => tree, Err(error) => return error };
             let second = match decode(&carve::tree_json(c["equivalentInput"].as_str().unwrap_or(""), &o)) { Ok(tree) => tree, Err(error) => return error };
             json!({"applies": without_source_positions(first) == without_source_positions(second)})
-        }
-        "view" => {
-            if c.get("tree").is_some() || c.get("host").is_some() || c["options"].get("extensions").is_some() {
-                return json!({"unsupported":"view case needs a supplied tree or host configuration"});
-            }
-            match carve::api::render_view(input, &o) {
-                Ok(view) => json!({"tree":view}),
-                Err(error) => json!({"accepted":false,"error":error.spec_name(),"path":error.path()}),
-            }
         }
         _ => json!({"unsupported":format!("{kind} has no 0.2 Rust API")}),
     }
