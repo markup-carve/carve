@@ -483,6 +483,15 @@ fn run(c: &Value) -> Value {
             let second = match decode(&carve::tree_json(c["equivalentInput"].as_str().unwrap_or(""), &o)) { Ok(tree) => tree, Err(error) => return error };
             json!({"applies": without_source_positions(first) == without_source_positions(second)})
         }
+        "view" => {
+            if c.get("tree").is_some() || c.get("host").is_some() || c["options"].get("extensions").is_some() {
+                return json!({"unsupported":"view case needs a supplied tree or host configuration"});
+            }
+            match carve::api::render_view(input, &o) {
+                Ok(view) => json!({"tree":view}),
+                Err(error) => json!({"accepted":false,"error":error.spec_name(),"path":error.path()}),
+            }
+        }
         _ => json!({"unsupported":format!("{kind} has no 0.2 Rust API")}),
     }
 }
