@@ -115225,6 +115225,84 @@
   "from": []
  },
   {
+ "id": "CC-3251",
+ "clauses": [
+  "C2-I-032",
+  "C2-W-107"
+ ],
+ "why": "Catalog inline-attribute-as-text: if a quote is unmatched, through the final `}` on that line",
+ "summary": "an unmatched quoted attribute with two braces reports through the final brace",
+ "kind": "lint",
+ "input": "[x]{key=\"foo}bar}\n",
+ "options": {},
+ "expected": {
+  "diagnostics": [
+   {
+    "code": "inline-attribute-as-text",
+    "line": 1,
+    "column": 4,
+    "endLine": 1,
+    "endColumn": 18,
+    "channel": "lint",
+    "severity": "warning"
+   }
+  ]
+ },
+ "from": []
+},
+ {
+ "id": "CC-3252",
+ "clauses": [
+  "C2-I-032",
+  "C2-W-107"
+ ],
+ "why": "Catalog inline-attribute-as-text: if a quote is unmatched, through the final `}` on that line",
+ "summary": "an escaped final brace ends an unmatched quoted attribute range",
+ "kind": "lint",
+ "input": "[x]{key=\"foo}bar\\}\n",
+ "options": {},
+ "expected": {
+  "diagnostics": [
+   {
+    "code": "inline-attribute-as-text",
+    "line": 1,
+    "column": 4,
+    "endLine": 1,
+    "endColumn": 19,
+    "channel": "lint",
+    "severity": "warning"
+   }
+  ]
+ },
+ "from": []
+},
+ {
+ "id": "CC-3253",
+ "clauses": [
+  "C2-I-032",
+  "C2-W-107"
+ ],
+ "why": "Catalog inline-attribute-as-text: if a quote is unmatched, through the final `}` on that line",
+ "summary": "text after the final brace is outside the unmatched quote range",
+ "kind": "lint",
+ "input": "[x]{key=\"foo}bar} tail\n",
+ "options": {},
+ "expected": {
+  "diagnostics": [
+   {
+    "code": "inline-attribute-as-text",
+    "line": 1,
+    "column": 4,
+    "endLine": 1,
+    "endColumn": 18,
+    "channel": "lint",
+    "severity": "warning"
+   }
+  ]
+ },
+ "from": []
+},
+ {
   "id": "CC-3067",
   "clauses": [
    "C2-I-028",
