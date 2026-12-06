@@ -1,0 +1,4327 @@
+{
+  "format": "html",
+  "cases": [
+    {
+      "id": "example-1",
+      "format": "html",
+      "input": "<!DOCTYPE html>\n<html lang=\"de\">\n<head><title>T</title><script>x()</script></head>\n<body class=\"page\"><p>Hallo</p></body>\n</html>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "lang": "de",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Hallo"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 15
+            }
+          },
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 83,
+              "endOffset": 121
+            }
+          }
+        ],
+        "carve": "Hallo\n"
+      },
+      "clauses": [
+        "C2-M-001",
+        "C2-M-002",
+        "C2-M-003",
+        "C2-M-004",
+        "C2-M-005",
+        "C2-M-100",
+        "C2-M-101",
+        "C2-M-006",
+        "C2-M-114"
+      ],
+      "origin": {
+        "example": "import-html-1"
+      }
+    },
+    {
+      "id": "example-2",
+      "format": "html",
+      "input": "<p><span data-carve-raw=\"html\">&lt;b&gt;</span> and <span class=\"c\">x</span></p>",
+      "options": {
+        "rawHtml": true
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "raw_inline",
+                  "format": "html",
+                  "value": "<b>"
+                },
+                {
+                  "type": "text",
+                  "value": " and "
+                },
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "attrs": {
+                    "classes": [
+                      "c"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "`<b>`{=html} and [x]{.c}\n"
+      },
+      "clauses": [
+        "C2-M-007",
+        "C2-M-008",
+        "C2-M-009",
+        "C2-M-010"
+      ],
+      "origin": {
+        "example": "import-html-2"
+      }
+    },
+    {
+      "id": "example-60",
+      "format": "html",
+      "input": "<div><p>a</p></div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": ":::\na\n:::\n"
+      },
+      "clauses": [
+        "C2-M-011",
+        "C2-M-012",
+        "C2-M-013",
+        "C2-M-014",
+        "C2-M-015"
+      ],
+      "origin": {
+        "example": "import-html-60"
+      }
+    },
+    {
+      "id": "example-61",
+      "format": "html",
+      "input": "a <em>b</em> c<p>d</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a "
+                },
+                {
+                  "type": "emphasis",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "b"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": " c"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "d"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "a /b/ c\n\nd\n"
+      },
+      "clauses": [
+        "C2-M-011",
+        "C2-M-012",
+        "C2-M-013",
+        "C2-M-014",
+        "C2-M-015"
+      ],
+      "origin": {
+        "example": "import-html-61"
+      }
+    },
+    {
+      "id": "example-63",
+      "format": "html",
+      "input": "<img src=\"a.png\" alt=\"a\"><img src=\"b.png\" alt=\"b\">",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "a.png",
+                  "alt": "a"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "b.png",
+                  "alt": "b"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "![a](a.png)\n\n![b](b.png)\n"
+      },
+      "clauses": [
+        "C2-M-011",
+        "C2-M-012",
+        "C2-M-013",
+        "C2-M-014",
+        "C2-M-015"
+      ],
+      "origin": {
+        "example": "import-html-63"
+      }
+    },
+    {
+      "id": "example-64",
+      "format": "html",
+      "input": "<em><p>x</p></em>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "emphasis",
+                  "children": [
+                    {
+                      "type": "span",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 4,
+              "endOffset": 12
+            }
+          }
+        ],
+        "carve": "/[x]{}/\n"
+      },
+      "clauses": [
+        "C2-M-011",
+        "C2-M-012",
+        "C2-M-013",
+        "C2-M-014",
+        "C2-M-015"
+      ],
+      "origin": {
+        "example": "import-html-64"
+      }
+    },
+    {
+      "id": "example-62",
+      "format": "html",
+      "input": "<p>a\nb</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "b"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "a\nb\n"
+      },
+      "clauses": [
+        "C2-M-011",
+        "C2-M-012",
+        "C2-M-013",
+        "C2-M-014",
+        "C2-M-015"
+      ],
+      "origin": {
+        "example": "import-html-62"
+      }
+    },
+    {
+      "id": "example-3",
+      "format": "html",
+      "input": "<p>\n  one\n  two  \n</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "one"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "two"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "one\ntwo\n"
+      },
+      "clauses": [
+        "C2-M-016",
+        "C2-M-017",
+        "C2-M-018",
+        "C2-M-019",
+        "C2-M-020",
+        "C2-M-021",
+        "C2-M-022",
+        "C2-M-117",
+        "C2-M-111",
+        "C2-M-119"
+      ],
+      "origin": {
+        "example": "import-html-3"
+      }
+    },
+    {
+      "id": "example-4",
+      "format": "html",
+      "input": "<p>  lead <b>x</b> </p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "lead "
+                },
+                {
+                  "type": "strong",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "lead *x*\n"
+      },
+      "clauses": [
+        "C2-M-016",
+        "C2-M-017",
+        "C2-M-018",
+        "C2-M-019",
+        "C2-M-020",
+        "C2-M-021",
+        "C2-M-022",
+        "C2-M-117",
+        "C2-M-111",
+        "C2-M-119"
+      ],
+      "origin": {
+        "example": "import-html-4"
+      }
+    },
+    {
+      "id": "example-5",
+      "format": "html",
+      "input": "<p>a<br></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "a\n"
+      },
+      "clauses": [
+        "C2-M-016",
+        "C2-M-017",
+        "C2-M-018",
+        "C2-M-019",
+        "C2-M-020",
+        "C2-M-021",
+        "C2-M-022",
+        "C2-M-117",
+        "C2-M-111",
+        "C2-M-119"
+      ],
+      "origin": {
+        "example": "import-html-5"
+      }
+    },
+    {
+      "id": "example-6",
+      "format": "html",
+      "input": "<p>a&amp;b &copy; &#x41;&nbsp;c</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a&b © A c"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "a&b © A c\n"
+      },
+      "clauses": [
+        "C2-M-016",
+        "C2-M-017",
+        "C2-M-018",
+        "C2-M-019",
+        "C2-M-020",
+        "C2-M-021",
+        "C2-M-022",
+        "C2-M-117",
+        "C2-M-111",
+        "C2-M-119"
+      ],
+      "origin": {
+        "example": "import-html-6"
+      }
+    },
+    {
+      "id": "example-44",
+      "format": "html",
+      "input": "<section id=\"outer\"><h1 id=\"inner\">H</h1></section>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 1,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "H"
+                }
+              ],
+              "attrs": {
+                "id": "inner"
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 51
+            }
+          }
+        ],
+        "carve": "{#inner}\n= H\n"
+      },
+      "clauses": [
+        "C2-M-023",
+        "C2-M-024",
+        "C2-M-025",
+        "C2-M-026",
+        "C2-M-027",
+        "C2-M-028",
+        "C2-M-029",
+        "C2-M-030"
+      ],
+      "origin": {
+        "example": "import-html-44"
+      }
+    },
+    {
+      "id": "example-7",
+      "format": "html",
+      "input": "<section class=\"c\" id=\"s\"><h2>T</h2></section>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 2,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "T"
+                }
+              ],
+              "attrs": {
+                "id": "s"
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "{#s}\n== T\n"
+      },
+      "clauses": [
+        "C2-M-023",
+        "C2-M-024",
+        "C2-M-025",
+        "C2-M-026",
+        "C2-M-027",
+        "C2-M-028",
+        "C2-M-029",
+        "C2-M-030"
+      ],
+      "origin": {
+        "example": "import-html-7"
+      }
+    },
+    {
+      "id": "example-8",
+      "format": "html",
+      "input": "<section><p>no heading</p></section>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "no heading"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": ":::\nno heading\n:::\n"
+      },
+      "clauses": [
+        "C2-M-023",
+        "C2-M-024",
+        "C2-M-025",
+        "C2-M-026",
+        "C2-M-027",
+        "C2-M-028",
+        "C2-M-029",
+        "C2-M-030"
+      ],
+      "origin": {
+        "example": "import-html-8"
+      }
+    },
+    {
+      "id": "example-9",
+      "format": "html",
+      "input": "<pre title=\"Example\"><code class=\"language-js\">let a = 1\n</code></pre>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "code_block",
+              "value": "let a = 1\n",
+              "syntax": "js",
+              "title": [
+                {
+                  "type": "text",
+                  "value": "Example"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "```js \"Example\"\nlet a = 1\n```\n"
+      },
+      "clauses": [
+        "C2-M-023",
+        "C2-M-024",
+        "C2-M-025",
+        "C2-M-026",
+        "C2-M-027",
+        "C2-M-028",
+        "C2-M-029",
+        "C2-M-030"
+      ],
+      "origin": {
+        "example": "import-html-9"
+      }
+    },
+    {
+      "id": "example-47",
+      "format": "html",
+      "input": "<ul><li><input type=\"checkbox\"><input type=\"checkbox\" checked> x</li></ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ],
+                  "task": {
+                    "mark": " "
+                  }
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 31,
+              "endOffset": 62
+            }
+          },
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 62,
+              "endOffset": 64
+            }
+          }
+        ],
+        "carve": "- [ ] x\n"
+      },
+      "clauses": [
+        "C2-M-031",
+        "C2-M-032",
+        "C2-M-033",
+        "C2-M-034",
+        "C2-M-036"
+      ],
+      "origin": {
+        "example": "import-html-47"
+      }
+    },
+    {
+      "id": "example-10",
+      "format": "html",
+      "input": "<ol start=\"3\" type=\"a\" data-delim=\")\">\n  <li>three</li>\n  <li><input type=\"checkbox\" checked disabled> done</li>\n</ol>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "three"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "done"
+                        }
+                      ]
+                    }
+                  ],
+                  "task": {
+                    "mark": "x"
+                  }
+                }
+              ],
+              "marker": {
+                "kind": "ordered",
+                "style": "a",
+                "delimiter": ")",
+                "start": 3
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "c) three\nd) [x] done\n"
+      },
+      "clauses": [
+        "C2-M-031",
+        "C2-M-032",
+        "C2-M-033",
+        "C2-M-034",
+        "C2-M-036"
+      ],
+      "origin": {
+        "example": "import-html-10"
+      }
+    },
+    {
+      "id": "example-11",
+      "format": "html",
+      "input": "<ul><li><p>a</p></li><li><p>b</p></li></ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "loose"
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "- a\n\n- b\n"
+      },
+      "clauses": [
+        "C2-M-031",
+        "C2-M-032",
+        "C2-M-033",
+        "C2-M-034",
+        "C2-M-036"
+      ],
+      "origin": {
+        "example": "import-html-11"
+      }
+    },
+    {
+      "id": "example-12",
+      "format": "html",
+      "input": "<ul><li><p>only</p></li></ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "only"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "- only\n"
+      },
+      "clauses": [
+        "C2-M-031",
+        "C2-M-032",
+        "C2-M-033",
+        "C2-M-034",
+        "C2-M-036"
+      ],
+      "origin": {
+        "example": "import-html-12"
+      }
+    },
+    {
+      "id": "example-13",
+      "format": "html",
+      "input": "<ul><li>a</li>stray<p>p</p></ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "- a\n"
+      },
+      "clauses": [
+        "C2-M-031",
+        "C2-M-032",
+        "C2-M-033",
+        "C2-M-034",
+        "C2-M-036"
+      ],
+      "origin": {
+        "example": "import-html-13"
+      }
+    },
+    {
+      "id": "example-14",
+      "format": "html",
+      "input": "<dl><dt>Term</dt><dd>One</dd><dd><p>Two</p><p>Three</p></dd></dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Term"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "One"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "Two"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "Three"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": ":: Term\n: One\n: Two\n\n  Three\n"
+      },
+      "clauses": [
+        "C2-M-031",
+        "C2-M-032",
+        "C2-M-033",
+        "C2-M-034",
+        "C2-M-036"
+      ],
+      "origin": {
+        "example": "import-html-14"
+      }
+    },
+    {
+      "id": "example-15",
+      "format": "html",
+      "input": "<dl><div><dt>a</dt><dd>b</dd></div></dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": ":: a\n: b\n"
+      },
+      "clauses": [
+        "C2-M-031",
+        "C2-M-032",
+        "C2-M-033",
+        "C2-M-034",
+        "C2-M-036"
+      ],
+      "origin": {
+        "example": "import-html-15"
+      }
+    },
+    {
+      "id": "example-50",
+      "format": "html",
+      "input": "<table><thead><tr><th>h</th></tr></thead><tfoot><tr><td>f</td></tr></tfoot><tbody><tr><td>b</td></tr></tbody></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_head",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": true,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "h"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "b"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "table_foot",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "f"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "{footer-rows=1}\n|= h |\n| b |\n| f |\n"
+      },
+      "clauses": [
+        "C2-M-037",
+        "C2-M-038",
+        "C2-M-039",
+        "C2-M-115",
+        "C2-M-040",
+        "C2-M-041",
+        "C2-M-112"
+      ],
+      "origin": {
+        "example": "import-html-50"
+      }
+    },
+    {
+      "id": "example-49",
+      "format": "html",
+      "input": "<table><tr><td><p></p></td><td>a</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "a"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                },
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "| | a |\n"
+      },
+      "clauses": [
+        "C2-M-037",
+        "C2-M-038",
+        "C2-M-039",
+        "C2-M-115",
+        "C2-M-040",
+        "C2-M-041",
+        "C2-M-112"
+      ],
+      "origin": {
+        "example": "import-html-49"
+      }
+    },
+    {
+      "id": "example-58",
+      "format": "html",
+      "input": "<table>\n<thead><tr><th style=\"text-align: right; vertical-align: top;\">Qty</th><th valign=\"bottom\">Note</th></tr></thead>\n<tbody><tr><td style=\"text-align: right; vertical-align: top;\">1</td><td style=\"vertical-align: middle;\">a</td></tr></tbody>\n</table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_head",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": true,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "Qty"
+                                }
+                              ]
+                            }
+                          ],
+                          "align": "right",
+                          "valign": "top"
+                        },
+                        {
+                          "type": "table_cell",
+                          "header": true,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "Note"
+                                }
+                              ]
+                            }
+                          ],
+                          "valign": "bottom"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "1"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "a"
+                                }
+                              ]
+                            }
+                          ],
+                          "valign": "middle"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                },
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "|={>^} Qty |={?v} Note |\n| 1 |{?~} a |\n"
+      },
+      "clauses": [
+        "C2-M-037",
+        "C2-M-038",
+        "C2-M-039",
+        "C2-M-115",
+        "C2-M-040",
+        "C2-M-041",
+        "C2-M-112"
+      ],
+      "origin": {
+        "example": "import-html-58"
+      }
+    },
+    {
+      "id": "example-54",
+      "format": "html",
+      "input": "<table><tr><td ALIGN=\"CENTER\" valign=\"center\">a</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "a"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column",
+                  "align": "center"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 11,
+              "endOffset": 52
+            }
+          }
+        ],
+        "carve": "{aligns=center}\n| a |\n"
+      },
+      "clauses": [
+        "C2-M-037",
+        "C2-M-038",
+        "C2-M-039",
+        "C2-M-115",
+        "C2-M-040",
+        "C2-M-041",
+        "C2-M-112"
+      ],
+      "origin": {
+        "example": "import-html-54"
+      }
+    },
+    {
+      "id": "example-48",
+      "format": "html",
+      "input": "<table><caption>A</caption><caption>B</caption><tr><td>x</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "A"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 27,
+              "endOffset": 47
+            }
+          }
+        ],
+        "carve": "| x |\n^ A\n"
+      },
+      "clauses": [
+        "C2-M-037",
+        "C2-M-038",
+        "C2-M-039",
+        "C2-M-115",
+        "C2-M-040",
+        "C2-M-041",
+        "C2-M-112"
+      ],
+      "origin": {
+        "example": "import-html-48"
+      }
+    },
+    {
+      "id": "example-16",
+      "format": "html",
+      "input": "<table>\n<caption>Prices</caption>\n<thead><tr><th>Item</th><th style=\"text-align: right;\">Cost</th></tr></thead>\n<tbody><tr><td>tea</td><td style=\"text-align: right;\">2</td></tr></tbody>\n<tfoot><tr><td>all</td><td>2</td></tr></tfoot>\n</table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_head",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": true,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "Item"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "table_cell",
+                          "header": true,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "Cost"
+                                }
+                              ]
+                            }
+                          ],
+                          "align": "right"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "tea"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "2"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "table_foot",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "all"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "2"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                },
+                {
+                  "type": "table_column"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Prices"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "{footer-rows=1}\n|= Item |={>} Cost |\n| tea | 2 |\n| all | 2 |\n^ Prices\n"
+      },
+      "clauses": [
+        "C2-M-037",
+        "C2-M-038",
+        "C2-M-039",
+        "C2-M-115",
+        "C2-M-040",
+        "C2-M-041",
+        "C2-M-112"
+      ],
+      "origin": {
+        "example": "import-html-16"
+      }
+    },
+    {
+      "id": "example-17",
+      "format": "html",
+      "input": "<table><tr><td>a<br>b</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "a b"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "| a b |\n"
+      },
+      "clauses": [
+        "C2-M-037",
+        "C2-M-038",
+        "C2-M-039",
+        "C2-M-115",
+        "C2-M-040",
+        "C2-M-041",
+        "C2-M-112"
+      ],
+      "origin": {
+        "example": "import-html-17"
+      }
+    },
+    {
+      "id": "example-53",
+      "format": "html",
+      "input": "<table><colgroup><col style=\"width: 150%;\"></colgroup><tr><td>a</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "a"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 17,
+              "endOffset": 43
+            }
+          }
+        ],
+        "carve": "| a |\n"
+      },
+      "clauses": [
+        "C2-M-037",
+        "C2-M-038",
+        "C2-M-039",
+        "C2-M-115",
+        "C2-M-040",
+        "C2-M-041",
+        "C2-M-112"
+      ],
+      "origin": {
+        "example": "import-html-53"
+      }
+    },
+    {
+      "id": "example-18",
+      "format": "html",
+      "input": "<figure class=\"wide\"><img src=\"/cat.png\" alt=\"Cat\"><figcaption>A cat</figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/cat.png",
+                  "alt": "Cat"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "A cat"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "attrs": {
+                "classes": [
+                  "wide"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "{.wide}\n![Cat](/cat.png)\n^ A cat\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "example": "import-html-18"
+      }
+    },
+    {
+      "id": "example-19",
+      "format": "html",
+      "input": "<figure><table><tr><td>a</td></tr></table><figcaption>T</figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "a"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "T"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "| a |\n^ T\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "example": "import-html-19"
+      }
+    },
+    {
+      "id": "example-43",
+      "format": "html",
+      "input": "<figure><p>x</p><figcaption>y</figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "figure_group",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "y"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "::: figure\nx\n:::\n^ y\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "example": "import-html-43"
+      }
+    },
+    {
+      "id": "example-55",
+      "format": "html",
+      "input": "<figure class=\"wide\" id=\"f\"><table class=\"t\" id=\"t\"><tr><td>a</td></tr></table><figcaption>c</figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "a"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "c"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "attrs": {
+                "id": "t",
+                "classes": [
+                  "wide",
+                  "t"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 114
+            }
+          }
+        ],
+        "carve": "{#t .wide .t}\n| a |\n^ c\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "example": "import-html-55"
+      }
+    },
+    {
+      "id": "example-56",
+      "format": "html",
+      "input": "<figure class=\"k\"><pre>x</pre></figure><figure><figcaption>c</figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "code_block",
+              "value": "x\n",
+              "attrs": {
+                "classes": [
+                  "k"
+                ]
+              }
+            },
+            {
+              "type": "figure_group",
+              "children": [],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "c"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "{.k}\n```\nx\n```\n\n::: figure\n\n:::\n^ c\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "example": "import-html-56"
+      }
+    },
+    {
+      "id": "example-57",
+      "format": "html",
+      "input": "<p class=\"  \">x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "example": "import-html-57"
+      }
+    },
+    {
+      "id": "example-66",
+      "format": "html",
+      "input": "<figure class=\"wide\"><figure class=\"carve-figure-group\"><figure class=\"carve-figure-panel\"><img src=\"a.png\" alt=\"a\"><figcaption>a</figcaption></figure><figcaption>G</figcaption></figure></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "figure_group",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "a.png",
+                      "alt": "a"
+                    }
+                  ],
+                  "role": "image",
+                  "caption": {
+                    "type": "caption",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "wide"
+                ]
+              },
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "G"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "{.wide}\n::: figure\n![a](a.png)\n^ a\n:::\n^ G\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "example": "import-html-66"
+      }
+    },
+    {
+      "id": "example-67",
+      "format": "html",
+      "input": "<figure><figure><p>x</p><figcaption>y</figcaption></figure><figcaption>z</figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "figure_group",
+              "children": [
+                {
+                  "type": "div",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "y"
+                        }
+                      ]
+                    }
+                  ],
+                  "attrs": {
+                    "classes": [
+                      "figure"
+                    ]
+                  }
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "z"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-structure-repaired",
+            "range": {
+              "startOffset": 8,
+              "endOffset": 59
+            }
+          }
+        ],
+        "carve": ":::: figure\n{.figure}\n:::\nx\n\ny\n:::\n::::\n^ z\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "example": "import-html-67"
+      }
+    },
+    {
+      "id": "example-68",
+      "format": "html",
+      "input": "<figure class=\"wp-block-gallery\"><figure class=\"wp-block-image\"><a href=\"a.jpg\"><img src=\"a.jpg\" alt=\"a\"></a></figure><figure class=\"wp-block-image\"><img src=\"b.jpg\" alt=\"b\"><figcaption>B</figcaption></figure><figcaption>Gallery</figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "figure_group",
+              "children": [
+                {
+                  "type": "div",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "link",
+                          "href": "a.jpg",
+                          "children": [
+                            {
+                              "type": "image",
+                              "src": "a.jpg",
+                              "alt": "a"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "attrs": {
+                    "classes": [
+                      "figure",
+                      "wp-block-image"
+                    ]
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "b.jpg",
+                      "alt": "b"
+                    }
+                  ],
+                  "role": "image",
+                  "attrs": {
+                    "classes": [
+                      "wp-block-image"
+                    ]
+                  },
+                  "caption": {
+                    "type": "caption",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "B"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "wp-block-gallery"
+                ]
+              },
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Gallery"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-structure-repaired",
+            "range": {
+              "startOffset": 33,
+              "endOffset": 118
+            }
+          }
+        ],
+        "carve": "{.wp-block-gallery}\n:::: figure\n{.figure .wp-block-image}\n:::\n[![a](a.jpg)](a.jpg)\n:::\n\n{.wp-block-image}\n![b](b.jpg)\n^ B\n::::\n^ Gallery\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "example": "import-html-68"
+      }
+    },
+    {
+      "id": "example-69",
+      "format": "html",
+      "input": "<figure class=\"carve-figure-group\"><figure class=\"carve-figure-group\"><figure class=\"carve-figure-panel\"><img src=\"a.png\" alt=\"a\"><figcaption>a</figcaption></figure><figcaption>inner</figcaption></figure><figcaption>outer</figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "figure_group",
+              "children": [
+                {
+                  "type": "div",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "a.png",
+                          "alt": "a"
+                        }
+                      ],
+                      "role": "image",
+                      "caption": {
+                        "type": "caption",
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "a"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "inner"
+                        }
+                      ]
+                    }
+                  ],
+                  "attrs": {
+                    "classes": [
+                      "figure"
+                    ]
+                  }
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "outer"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-structure-repaired",
+            "range": {
+              "startOffset": 35,
+              "endOffset": 204
+            }
+          }
+        ],
+        "carve": ":::: figure\n{.figure}\n:::\n![a](a.png)\n^ a\n\ninner\n:::\n::::\n^ outer\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "example": "import-html-69"
+      }
+    },
+    {
+      "id": "example-20",
+      "format": "html",
+      "input": "<aside class=\"admonition warning\" aria-label=\"Warning\"><p class=\"admonition-title\">Careful</p><p>Hot.</p></aside>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "admonition",
+              "kind": "warning",
+              "title": [
+                {
+                  "type": "text",
+                  "value": "Careful"
+                }
+              ],
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Hot."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "::: warning \"Careful\"\nHot.\n:::\n"
+      },
+      "clauses": [
+        "C2-M-035",
+        "C2-M-113"
+      ],
+      "origin": {
+        "example": "import-html-20"
+      }
+    },
+    {
+      "id": "example-21",
+      "format": "html",
+      "input": "<p><span class=\"ext-x\">e</span> <span class=\"mention\"><strong>@ann</strong></span> <span class=\"critic-comment\">c</span></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "inline_extension",
+                  "name": "x",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "e"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": " "
+                },
+                {
+                  "type": "mention",
+                  "target": "ann",
+                  "kind": "user"
+                },
+                {
+                  "type": "text",
+                  "value": " "
+                },
+                {
+                  "type": "critic_comment",
+                  "value": "c"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": ":x[e] @ann {#c#}\n"
+      },
+      "clauses": [
+        "C2-M-035",
+        "C2-M-113"
+      ],
+      "origin": {
+        "example": "import-html-21"
+      }
+    },
+    {
+      "id": "example-22",
+      "format": "html",
+      "input": "<div class=\"toc\">x</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "directive",
+              "kind": "toc",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "::: toc\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-035",
+        "C2-M-113"
+      ],
+      "origin": {
+        "example": "import-html-22"
+      }
+    },
+    {
+      "id": "example-52",
+      "format": "html",
+      "input": "<p><span class=\"ext-1\">x</span></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "attrs": {
+                    "classes": [
+                      "ext-1"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "[x]{.ext-1}\n"
+      },
+      "clauses": [
+        "C2-M-035",
+        "C2-M-113"
+      ],
+      "origin": {
+        "example": "import-html-52"
+      }
+    },
+    {
+      "id": "example-46",
+      "format": "html",
+      "input": "<p><time>today</time> <abbr>HTML</abbr></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "today"
+                    }
+                  ],
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "time",
+                        ""
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "type": "text",
+                  "value": " "
+                },
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "HTML"
+                    }
+                  ],
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "abbr",
+                        ""
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "[today]{time} [HTML]{abbr}\n"
+      },
+      "clauses": [
+        "C2-M-044",
+        "C2-M-045",
+        "C2-M-046",
+        "C2-M-047",
+        "C2-M-048",
+        "C2-M-049"
+      ],
+      "origin": {
+        "example": "import-html-46"
+      }
+    },
+    {
+      "id": "example-23",
+      "format": "html",
+      "input": "<p>A <em>b</em> and <strong>c</strong>.</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "A "
+                },
+                {
+                  "type": "emphasis",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "b"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": " and "
+                },
+                {
+                  "type": "strong",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "c"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": "."
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "A /b/ and *c*.\n"
+      },
+      "clauses": [
+        "C2-M-044",
+        "C2-M-045",
+        "C2-M-046",
+        "C2-M-047",
+        "C2-M-048",
+        "C2-M-049"
+      ],
+      "origin": {
+        "example": "import-html-23"
+      }
+    },
+    {
+      "id": "example-24",
+      "format": "html",
+      "input": "<p>H<sub>2</sub>O, x<sup>2</sup>, <mark>m</mark>, <del>d</del>, <ins>i</ins>, <kbd>Ctrl</kbd>, <abbr title=\"HyperText\">HTML</abbr>, <time datetime=\"2026-11-16\">today</time></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "H"
+                },
+                {
+                  "type": "subscript",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "2"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": "O, x"
+                },
+                {
+                  "type": "superscript",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "2"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": ", "
+                },
+                {
+                  "type": "highlight",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "m"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": ", "
+                },
+                {
+                  "type": "delete",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "d"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": ", "
+                },
+                {
+                  "type": "insert",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "i"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": ", "
+                },
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Ctrl"
+                    }
+                  ],
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "kbd",
+                        ""
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "type": "text",
+                  "value": ", "
+                },
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "HTML"
+                    }
+                  ],
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "abbr",
+                        "HyperText"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "type": "text",
+                  "value": ", "
+                },
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "today"
+                    }
+                  ],
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "time",
+                        "2026-11-16"
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "H{,2,}O, x{^2^}, {=m=}, {-d-}, {+i+}, [Ctrl]{kbd}, [HTML]{abbr=HyperText}, [today]{time=2026-11-16}\n"
+      },
+      "clauses": [
+        "C2-M-044",
+        "C2-M-045",
+        "C2-M-046",
+        "C2-M-047",
+        "C2-M-048",
+        "C2-M-049"
+      ],
+      "origin": {
+        "example": "import-html-24"
+      }
+    },
+    {
+      "id": "example-25",
+      "format": "html",
+      "input": "<p><math display=\"block\"><semantics><mi>x</mi><annotation encoding=\"application/x-tex\">x^2</annotation></semantics></math></p>\n<p><span class=\"math inline\">\\(y\\)</span></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "math",
+              "children": [
+                {
+                  "type": "math",
+                  "display": true,
+                  "value": "x^2"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "math",
+                  "display": false,
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "$$`x^2`\n\n$`y`\n"
+      },
+      "clauses": [
+        "C2-M-044",
+        "C2-M-045",
+        "C2-M-046",
+        "C2-M-047",
+        "C2-M-048",
+        "C2-M-049"
+      ],
+      "origin": {
+        "example": "import-html-25"
+      }
+    },
+    {
+      "id": "example-26",
+      "format": "html",
+      "input": "<p><a href=\"/u\" title=\"T\">ok</a> <a href=\"javascript:alert(1)\">bad</a> <a>plain</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "ok"
+                    }
+                  ],
+                  "href": "/u",
+                  "tooltip": "T"
+                },
+                {
+                  "type": "text",
+                  "value": " bad plain"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "[ok](/u \"T\") bad plain\n"
+      },
+      "clauses": [
+        "C2-M-050",
+        "C2-M-051"
+      ],
+      "origin": {
+        "example": "import-html-26"
+      }
+    },
+    {
+      "id": "example-27",
+      "format": "html",
+      "input": "<p><img src=\"/a.png\" alt=\"A\"></p>\n<p>Inline <img src=\"/i.png\" alt=\"I\" width=\"10\"> and <img src=\"javascript:x\" alt=\"gone\"></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/a.png",
+                  "alt": "A"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Inline "
+                },
+                {
+                  "type": "image",
+                  "src": "/i.png",
+                  "alt": "I",
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "width",
+                        "10"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "type": "text",
+                  "value": " and gone"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "![A](/a.png)\n\nInline ![I](/i.png){width=10} and gone\n"
+      },
+      "clauses": [
+        "C2-M-050",
+        "C2-M-051"
+      ],
+      "origin": {
+        "example": "import-html-27"
+      }
+    },
+    {
+      "id": "example-28",
+      "format": "html",
+      "input": "<p id=\"p1\" class=\"lead note\" lang=\"de\" data-id=\"7\" style=\"color: red\" onclick=\"go()\">Text</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Text"
+                }
+              ],
+              "lang": "de",
+              "attrs": {
+                "id": "p1",
+                "classes": [
+                  "lead",
+                  "note"
+                ],
+                "keyValues": [
+                  [
+                    "data-id",
+                    "7"
+                  ],
+                  [
+                    "style",
+                    "color: red"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "{#p1 .lead .note :de data-id=7 style=\"color: red\"}\nText\n"
+      },
+      "clauses": [
+        "C2-M-052",
+        "C2-M-053",
+        "C2-M-054",
+        "C2-M-055"
+      ],
+      "origin": {
+        "example": "import-html-28"
+      }
+    },
+    {
+      "id": "example-29",
+      "format": "html",
+      "input": "<p><span x:y=\"1\" data-k=\"2\">t</span></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ],
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "data-k",
+                        "2"
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "[t]{data-k=2}\n"
+      },
+      "clauses": [
+        "C2-M-052",
+        "C2-M-053",
+        "C2-M-054",
+        "C2-M-055"
+      ],
+      "origin": {
+        "example": "import-html-29"
+      }
+    },
+    {
+      "id": "example-30",
+      "format": "html",
+      "input": "<details><summary>More</summary><p>Body</p></details>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "More"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Body"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": ":::\nMore\n\nBody\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-058",
+        "C2-M-059",
+        "C2-M-060"
+      ],
+      "origin": {
+        "example": "import-html-30"
+      }
+    },
+    {
+      "id": "example-31",
+      "format": "html",
+      "input": "<header class=\"top\"><h1>Site</h1></header>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "heading",
+                  "level": 1,
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Site"
+                    }
+                  ]
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "top"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "::: top\n= Site\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-058",
+        "C2-M-059",
+        "C2-M-060"
+      ],
+      "origin": {
+        "example": "import-html-31"
+      }
+    },
+    {
+      "id": "example-32",
+      "format": "html",
+      "input": "<p>A <small>fine</small> <cite>print</cite> <my-tag>x</my-tag></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "A "
+                },
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "fine"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": " "
+                },
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "print"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": " "
+                },
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "A [fine]{} [print]{} [x]{}\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-058",
+        "C2-M-059",
+        "C2-M-060"
+      ],
+      "origin": {
+        "example": "import-html-32"
+      }
+    },
+    {
+      "id": "example-33",
+      "format": "html",
+      "input": "<p>x<sup><a href=\"#fn-1\" id=\"fnref-1\" data-footnote-ref>1</a></sup></p>\n<section class=\"footnotes\"><ol><li id=\"fn-1\"><p>Note <a href=\"#fnref-1\" data-footnote-backref class=\"footnote-backref\">↩</a></p></li></ol></section>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                },
+                {
+                  "type": "footnote_ref",
+                  "key": "1",
+                  "namespace": "footnote"
+                }
+              ]
+            },
+            {
+              "type": "footnote",
+              "key": "1",
+              "namespace": "footnote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Note"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "x[^1]\n\n[^1]: Note\n"
+      },
+      "clauses": [
+        "C2-M-061",
+        "C2-M-062",
+        "C2-M-063",
+        "C2-M-064"
+      ],
+      "origin": {
+        "example": "import-html-33"
+      }
+    },
+    {
+      "id": "example-59",
+      "format": "html",
+      "input": "<p><a href=\"/u\" role=\"doc-noteref\">x</a> and <a href=\"#fn\" role=\"doc-noteref\">y</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "href": "/u",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "role",
+                        "doc-noteref"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "type": "text",
+                  "value": " and "
+                },
+                {
+                  "type": "link",
+                  "href": "#fn",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "y"
+                    }
+                  ],
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "role",
+                        "doc-noteref"
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "[x](/u){role=doc-noteref} and [y](#fn){role=doc-noteref}\n"
+      },
+      "clauses": [
+        "C2-M-061",
+        "C2-M-062",
+        "C2-M-063",
+        "C2-M-064"
+      ],
+      "origin": {
+        "example": "import-html-59"
+      }
+    },
+    {
+      "id": "example-45",
+      "format": "html",
+      "input": "<div><!--x--><p>y</p>a<!--z--></div>",
+      "options": {
+        "rawHtml": true
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "raw_block",
+                  "format": "html",
+                  "value": "<!--x-->\n"
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "y"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    },
+                    {
+                      "type": "raw_inline",
+                      "format": "html",
+                      "value": "<!--z-->"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": ":::\n```=html\n<!--x-->\n```\n\ny\n\na`<!--z-->`{=html}\n:::\n"
+      },
+      "clauses": [
+        "C2-M-065",
+        "C2-M-066",
+        "C2-M-067"
+      ],
+      "origin": {
+        "example": "import-html-45"
+      }
+    },
+    {
+      "id": "example-34",
+      "format": "html",
+      "input": "<!-- note --><p>a<!-- inline -->b</p><script>run()</script>",
+      "options": {
+        "rawHtml": true
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "raw_block",
+              "format": "html",
+              "value": "<!-- note -->\n"
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a"
+                },
+                {
+                  "type": "raw_inline",
+                  "format": "html",
+                  "value": "<!-- inline -->"
+                },
+                {
+                  "type": "text",
+                  "value": "b"
+                }
+              ]
+            },
+            {
+              "type": "raw_block",
+              "format": "html",
+              "value": "<script>run()</script>\n"
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "```=html\n<!-- note -->\n```\n\na`<!-- inline -->`{=html}b\n\n```=html\n<script>run()</script>\n```\n"
+      },
+      "clauses": [
+        "C2-M-065",
+        "C2-M-066",
+        "C2-M-067"
+      ],
+      "origin": {
+        "example": "import-html-34"
+      }
+    },
+    {
+      "id": "example-35",
+      "format": "html",
+      "input": "<p>Video: <iframe src=\"/v\"></iframe></p>",
+      "options": {
+        "rawHtml": true
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Video: "
+                },
+                {
+                  "type": "raw_inline",
+                  "format": "html",
+                  "value": "<iframe src=\"/v\"></iframe>"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "Video: `<iframe src=\"/v\"></iframe>`{=html}\n"
+      },
+      "clauses": [
+        "C2-M-065",
+        "C2-M-066",
+        "C2-M-067"
+      ],
+      "origin": {
+        "example": "import-html-35"
+      }
+    },
+    {
+      "id": "example-41",
+      "format": "html",
+      "input": "<!-- note --><p>a<!-- inline -->b</p><script>run()</script>\n<p>Video: <iframe src=\"/v\"></iframe></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "ab"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Video:"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 13
+            }
+          },
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 63,
+              "endOffset": 70
+            }
+          }
+        ],
+        "carve": "ab\n\nVideo:\n"
+      },
+      "clauses": [
+        "C2-M-065",
+        "C2-M-066",
+        "C2-M-067"
+      ],
+      "origin": {
+        "example": "import-html-41"
+      }
+    },
+    {
+      "id": "example-42",
+      "format": "html",
+      "input": "<p>a<span data-carve-raw=\"html\">&lt;script&gt;x()&lt;/script&gt;</span>b</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "ab"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 4,
+              "endOffset": 71
+            }
+          }
+        ],
+        "carve": "ab\n"
+      },
+      "clauses": [
+        "C2-M-065",
+        "C2-M-066",
+        "C2-M-067"
+      ],
+      "origin": {
+        "example": "import-html-42"
+      }
+    },
+    {
+      "id": "example-51",
+      "format": "html",
+      "input": "<p align=\"right\" style=\"text-align: left;\">x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ],
+              "attrs": {
+                "keyValues": [
+                  [
+                    "align",
+                    "left"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 48
+            }
+          }
+        ],
+        "carve": "{align=left}\nx\n"
+      },
+      "clauses": [
+        "C2-M-068",
+        "C2-M-069",
+        "C2-M-116",
+        "C2-M-070",
+        "C2-M-071",
+        "C2-M-072",
+        "C2-M-074",
+        "C2-M-075"
+      ],
+      "origin": {
+        "example": "import-html-51"
+      }
+    },
+    {
+      "id": "example-36",
+      "format": "html",
+      "input": "<p></p><p><b></b>x<span id=\"a\"></span></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                },
+                {
+                  "type": "span",
+                  "children": [],
+                  "attrs": {
+                    "id": "a"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "x[]{#a}\n"
+      },
+      "clauses": [
+        "C2-M-068",
+        "C2-M-069",
+        "C2-M-116",
+        "C2-M-070",
+        "C2-M-071",
+        "C2-M-072",
+        "C2-M-074",
+        "C2-M-075"
+      ],
+      "origin": {
+        "example": "import-html-36"
+      }
+    },
+    {
+      "id": "example-37",
+      "format": "html",
+      "input": "<p><a href=\"/x\">a <a href=\"/y\">b</a></a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a "
+                    }
+                  ],
+                  "href": "/x"
+                },
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "b"
+                    }
+                  ],
+                  "href": "/y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "[a ](/x)[b](/y)\n"
+      },
+      "clauses": [
+        "C2-M-068",
+        "C2-M-069",
+        "C2-M-116",
+        "C2-M-070",
+        "C2-M-071",
+        "C2-M-072",
+        "C2-M-074",
+        "C2-M-075"
+      ],
+      "origin": {
+        "example": "import-html-37"
+      }
+    },
+    {
+      "id": "example-38",
+      "format": "html",
+      "input": "<h2 id=\"a\">A</h2><h2 id=\"a\">B</h2>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 2,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "A"
+                }
+              ],
+              "attrs": {
+                "id": "a"
+              }
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "B"
+                }
+              ],
+              "attrs": {
+                "id": "a"
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "{#a}\n== A\n\n{#a}\n== B\n"
+      },
+      "clauses": [
+        "C2-M-068",
+        "C2-M-069",
+        "C2-M-116",
+        "C2-M-070",
+        "C2-M-071",
+        "C2-M-072",
+        "C2-M-074",
+        "C2-M-075"
+      ],
+      "origin": {
+        "example": "import-html-38"
+      }
+    },
+    {
+      "id": "example-39",
+      "format": "html",
+      "input": "<p>a<wbr>b</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "ab"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "ab\n"
+      },
+      "clauses": [
+        "C2-M-068",
+        "C2-M-069",
+        "C2-M-116",
+        "C2-M-070",
+        "C2-M-071",
+        "C2-M-072",
+        "C2-M-074",
+        "C2-M-075"
+      ],
+      "origin": {
+        "example": "import-html-39"
+      }
+    },
+    {
+      "id": "example-40",
+      "format": "html",
+      "input": "<section id=\"Intro\">\n  <h1>Intro</h1>\n  <p>See <a href=\"/guide\" title=\"Guide\">the guide</a> and <a href=\"https://example.com\">https://example.com</a>.</p>\n  <ul>\n    <li>one\n      <p>more</p>\n    </li>\n    <li>two</li>\n  </ul>\n</section>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 1,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Intro"
+                }
+              ],
+              "attrs": {
+                "id": "Intro"
+              }
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "See "
+                },
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "the guide"
+                    }
+                  ],
+                  "href": "/guide",
+                  "tooltip": "Guide"
+                },
+                {
+                  "type": "text",
+                  "value": " and "
+                },
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "https://example.com"
+                    }
+                  ],
+                  "href": "https://example.com"
+                },
+                {
+                  "type": "text",
+                  "value": "."
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "one"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "more"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "two"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "loose"
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "{#Intro}\n= Intro\n\nSee [the guide](/guide \"Guide\") and [https://example.com](https://example.com).\n\n- one\n\n  more\n\n- two\n"
+      },
+      "clauses": [
+        "C2-M-090",
+        "C2-M-091",
+        "C2-M-092",
+        "C2-M-093"
+      ],
+      "origin": {
+        "example": "import-html-40"
+      }
+    },
+    {
+      "id": "example-65",
+      "format": "html",
+      "input": "<p>Data<a href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> centre.</p>\n<div><br clear=\"all\">\n<hr align=\"left\" size=\"1\" width=\"33%\">\n<div id=\"ftn1\">\n<p><a href=\"#_ftnref1\" name=\"_ftn1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> NCAS British Atmospheric Data Centre</p>\n</div>\n</div>",
+      "options": {
+        "adapter": "word"
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Data"
+                },
+                {
+                  "type": "footnote_ref",
+                  "key": "1",
+                  "namespace": "footnote"
+                },
+                {
+                  "type": "text",
+                  "value": " centre."
+                }
+              ]
+            },
+            {
+              "type": "footnote",
+              "key": "1",
+              "namespace": "footnote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "NCAS British Atmospheric Data Centre"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "Data[^1] centre.\n\n[^1]: NCAS British Atmospheric Data Centre\n"
+      },
+      "clauses": [
+        "C2-M-102",
+        "C2-M-103",
+        "C2-M-104",
+        "C2-M-105",
+        "C2-M-106",
+        "C2-M-107",
+        "C2-M-108",
+        "C2-M-109",
+        "C2-M-110"
+      ],
+      "origin": {
+        "example": "import-html-65"
+      }
+    }
+  ]
+}

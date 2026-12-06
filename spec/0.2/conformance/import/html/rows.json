@@ -1,0 +1,7851 @@
+{
+  "format": "html",
+  "cases": [
+    {
+      "id": "row-elements-wildcard",
+      "format": "html",
+      "input": "<custom-element>x</custom-element>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 34
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/*"
+      }
+    },
+    {
+      "id": "row-elements-a",
+      "format": "html",
+      "input": "<p><a href=\"/u\">x</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "href": "/u"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x](/u)\n"
+      },
+      "clauses": [
+        "C2-M-050",
+        "C2-M-051",
+        "C2-M-062"
+      ],
+      "origin": {
+        "row": "elements/a"
+      }
+    },
+    {
+      "id": "row-elements-abbr",
+      "format": "html",
+      "input": "<p><abbr title=\"long\">x</abbr></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "abbr",
+                        "long"
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x]{abbr=long}\n"
+      },
+      "clauses": [
+        "C2-M-047"
+      ],
+      "origin": {
+        "row": "elements/abbr"
+      }
+    },
+    {
+      "id": "row-elements-acronym",
+      "format": "html",
+      "input": "<acronym>x</acronym>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 20
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/acronym"
+      }
+    },
+    {
+      "id": "row-elements-address",
+      "format": "html",
+      "input": "<address>x</address>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 20
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/address"
+      }
+    },
+    {
+      "id": "row-elements-article",
+      "format": "html",
+      "input": "<article>x</article>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 20
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/article"
+      }
+    },
+    {
+      "id": "row-elements-aside",
+      "format": "html",
+      "input": "<aside>x</aside>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-035",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/aside"
+      }
+    },
+    {
+      "id": "row-elements-audio",
+      "format": "html",
+      "input": "<audio>x</audio>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 16
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/audio"
+      }
+    },
+    {
+      "id": "row-elements-b",
+      "format": "html",
+      "input": "<b>x</b>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "strong",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "*x*\n"
+      },
+      "clauses": [
+        "C2-M-044"
+      ],
+      "origin": {
+        "row": "elements/b"
+      }
+    },
+    {
+      "id": "row-elements-base",
+      "format": "html",
+      "input": "<!doctype html><html><head><base href=\"/u\"></head><body><p>x</p></body></html>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 15
+            }
+          },
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 21,
+              "endOffset": 50
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-005",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/base"
+      }
+    },
+    {
+      "id": "row-elements-bdi",
+      "format": "html",
+      "input": "<bdi>x</bdi>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 12
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/bdi"
+      }
+    },
+    {
+      "id": "row-elements-bdo",
+      "format": "html",
+      "input": "<bdo>x</bdo>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 12
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/bdo"
+      }
+    },
+    {
+      "id": "row-elements-big",
+      "format": "html",
+      "input": "<big>x</big>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 12
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/big"
+      }
+    },
+    {
+      "id": "row-elements-blockquote",
+      "format": "html",
+      "input": "<blockquote>x</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> x\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "row": "elements/blockquote"
+      }
+    },
+    {
+      "id": "row-elements-body",
+      "format": "html",
+      "input": "<!doctype html><html><head></head><body lang=\"fr\"><p>x</p></body></html>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ],
+          "lang": "fr"
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 15
+            }
+          },
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 21,
+              "endOffset": 34
+            }
+          },
+          {
+            "code": "field-unspellable",
+            "path": "/lang"
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-004"
+      ],
+      "origin": {
+        "row": "elements/body"
+      }
+    },
+    {
+      "id": "row-elements-br",
+      "format": "html",
+      "input": "<p>x<br>y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "x\\\ny\n"
+      },
+      "clauses": [
+        "C2-M-046"
+      ],
+      "origin": {
+        "row": "elements/br"
+      }
+    },
+    {
+      "id": "row-elements-button",
+      "format": "html",
+      "input": "<button>x</button>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/button"
+      }
+    },
+    {
+      "id": "row-elements-canvas",
+      "format": "html",
+      "input": "<canvas>x</canvas>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/canvas"
+      }
+    },
+    {
+      "id": "row-elements-caption",
+      "format": "html",
+      "input": "<table><caption>x</caption><tr><td>y</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "y"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "x"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "| y |\n^ x\n"
+      },
+      "clauses": [
+        "C2-M-041",
+        "C2-M-058"
+      ],
+      "origin": {
+        "row": "elements/caption"
+      }
+    },
+    {
+      "id": "row-elements-center",
+      "format": "html",
+      "input": "<center>x</center>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/center"
+      }
+    },
+    {
+      "id": "row-elements-cite",
+      "format": "html",
+      "input": "<cite>x</cite>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 14
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/cite"
+      }
+    },
+    {
+      "id": "row-elements-code",
+      "format": "html",
+      "input": "<code>x</code>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "code",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "`x`\n"
+      },
+      "clauses": [
+        "C2-M-045"
+      ],
+      "origin": {
+        "row": "elements/code"
+      }
+    },
+    {
+      "id": "row-elements-col",
+      "format": "html",
+      "input": "<table><colgroup><col></colgroup><tr><td>x</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "| x |\n"
+      },
+      "clauses": [
+        "C2-M-041"
+      ],
+      "origin": {
+        "row": "elements/col"
+      }
+    },
+    {
+      "id": "row-elements-colgroup",
+      "format": "html",
+      "input": "<table><colgroup><col></colgroup><tr><td>x</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "| x |\n"
+      },
+      "clauses": [
+        "C2-M-041"
+      ],
+      "origin": {
+        "row": "elements/colgroup"
+      }
+    },
+    {
+      "id": "row-elements-data",
+      "format": "html",
+      "input": "<data>x</data>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 14
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/data"
+      }
+    },
+    {
+      "id": "row-elements-dd",
+      "format": "html",
+      "input": "<dl><dt>x</dt><dd>x</dd></dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: x\n: x\n"
+      },
+      "clauses": [
+        "C2-M-036",
+        "C2-M-058"
+      ],
+      "origin": {
+        "row": "elements/dd"
+      }
+    },
+    {
+      "id": "row-elements-del",
+      "format": "html",
+      "input": "<del>x</del>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "delete",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{-x-}\n"
+      },
+      "clauses": [
+        "C2-M-044"
+      ],
+      "origin": {
+        "row": "elements/del"
+      }
+    },
+    {
+      "id": "row-elements-details",
+      "format": "html",
+      "input": "<details>x</details>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 20
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-059"
+      ],
+      "origin": {
+        "row": "elements/details"
+      }
+    },
+    {
+      "id": "row-elements-dfn",
+      "format": "html",
+      "input": "<dfn>x</dfn>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 12
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/dfn"
+      }
+    },
+    {
+      "id": "row-elements-dialog",
+      "format": "html",
+      "input": "<dialog>x</dialog>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/dialog"
+      }
+    },
+    {
+      "id": "row-elements-div",
+      "format": "html",
+      "input": "<div>x</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "row": "elements/div"
+      }
+    },
+    {
+      "id": "row-elements-dl",
+      "format": "html",
+      "input": "<dl><dt>x</dt><dd>y</dd></dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: x\n: y\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "row": "elements/dl"
+      }
+    },
+    {
+      "id": "row-elements-dt",
+      "format": "html",
+      "input": "<dl><dt>x</dt><dd>x</dd></dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: x\n: x\n"
+      },
+      "clauses": [
+        "C2-M-036",
+        "C2-M-058"
+      ],
+      "origin": {
+        "row": "elements/dt"
+      }
+    },
+    {
+      "id": "row-elements-em",
+      "format": "html",
+      "input": "<em>x</em>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "emphasis",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "/x/\n"
+      },
+      "clauses": [
+        "C2-M-044"
+      ],
+      "origin": {
+        "row": "elements/em"
+      }
+    },
+    {
+      "id": "row-elements-embed",
+      "format": "html",
+      "input": "<p>x<embed>y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "xy"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 4,
+              "endOffset": 11
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "xy\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/embed"
+      }
+    },
+    {
+      "id": "row-elements-fieldset",
+      "format": "html",
+      "input": "<fieldset>x</fieldset>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 22
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/fieldset"
+      }
+    },
+    {
+      "id": "row-elements-figcaption",
+      "format": "html",
+      "input": "<figure><img src=\"/i\" alt=\"x\"><figcaption>caption</figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/i",
+                  "alt": "x"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "caption"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "![x](/i)\n^ caption\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-058"
+      ],
+      "origin": {
+        "row": "elements/figcaption"
+      }
+    },
+    {
+      "id": "row-elements-figure",
+      "format": "html",
+      "input": "<figure>x</figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "figure_group",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: figure\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "row": "elements/figure"
+      }
+    },
+    {
+      "id": "row-elements-font",
+      "format": "html",
+      "input": "<font>x</font>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 14
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/font"
+      }
+    },
+    {
+      "id": "row-elements-footer",
+      "format": "html",
+      "input": "<footer>x</footer>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/footer"
+      }
+    },
+    {
+      "id": "row-elements-form",
+      "format": "html",
+      "input": "<form>x</form>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 14
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/form"
+      }
+    },
+    {
+      "id": "row-elements-h1",
+      "format": "html",
+      "input": "<h1>x</h1>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 1,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "= x\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-025"
+      ],
+      "origin": {
+        "row": "elements/h1"
+      }
+    },
+    {
+      "id": "row-elements-h2",
+      "format": "html",
+      "input": "<h2>x</h2>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 2,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "== x\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-025"
+      ],
+      "origin": {
+        "row": "elements/h2"
+      }
+    },
+    {
+      "id": "row-elements-h3",
+      "format": "html",
+      "input": "<h3>x</h3>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 3,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "=== x\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-025"
+      ],
+      "origin": {
+        "row": "elements/h3"
+      }
+    },
+    {
+      "id": "row-elements-h4",
+      "format": "html",
+      "input": "<h4>x</h4>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "==== x\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-025"
+      ],
+      "origin": {
+        "row": "elements/h4"
+      }
+    },
+    {
+      "id": "row-elements-h5",
+      "format": "html",
+      "input": "<h5>x</h5>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 5,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "===== x\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-025"
+      ],
+      "origin": {
+        "row": "elements/h5"
+      }
+    },
+    {
+      "id": "row-elements-h6",
+      "format": "html",
+      "input": "<h6>x</h6>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "====== x\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-025"
+      ],
+      "origin": {
+        "row": "elements/h6"
+      }
+    },
+    {
+      "id": "row-elements-head",
+      "format": "html",
+      "input": "<!doctype html><html><head><title>x</title></head><body><p>y</p></body></html>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 15
+            }
+          },
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 21,
+              "endOffset": 50
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "y\n"
+      },
+      "clauses": [
+        "C2-M-005",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/head"
+      }
+    },
+    {
+      "id": "row-elements-header",
+      "format": "html",
+      "input": "<header>x</header>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/header"
+      }
+    },
+    {
+      "id": "row-elements-hgroup",
+      "format": "html",
+      "input": "<hgroup>x</hgroup>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/hgroup"
+      }
+    },
+    {
+      "id": "row-elements-hr",
+      "format": "html",
+      "input": "<hr>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "thematic_break"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "***\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "row": "elements/hr"
+      }
+    },
+    {
+      "id": "row-elements-html",
+      "format": "html",
+      "input": "<!doctype html><html lang=\"fr\"><head></head><body><p>x</p></body></html>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ],
+          "lang": "fr"
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 15
+            }
+          },
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 31,
+              "endOffset": 44
+            }
+          },
+          {
+            "code": "field-unspellable",
+            "path": "/lang"
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-004"
+      ],
+      "origin": {
+        "row": "elements/html"
+      }
+    },
+    {
+      "id": "row-elements-i",
+      "format": "html",
+      "input": "<i>x</i>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "emphasis",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "/x/\n"
+      },
+      "clauses": [
+        "C2-M-044"
+      ],
+      "origin": {
+        "row": "elements/i"
+      }
+    },
+    {
+      "id": "row-elements-iframe",
+      "format": "html",
+      "input": "<iframe>x</iframe>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/iframe"
+      }
+    },
+    {
+      "id": "row-elements-img",
+      "format": "html",
+      "input": "<img src=\"/i\" alt=\"x\">",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/i",
+                  "alt": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "![x](/i)\n"
+      },
+      "clauses": [
+        "C2-M-050",
+        "C2-M-051"
+      ],
+      "origin": {
+        "row": "elements/img"
+      }
+    },
+    {
+      "id": "row-elements-input",
+      "format": "html",
+      "input": "<p><input type=\"checkbox\" checked>x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 3,
+              "endOffset": 34
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-032",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/input"
+      }
+    },
+    {
+      "id": "row-elements-ins",
+      "format": "html",
+      "input": "<ins>x</ins>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "insert",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{+x+}\n"
+      },
+      "clauses": [
+        "C2-M-044"
+      ],
+      "origin": {
+        "row": "elements/ins"
+      }
+    },
+    {
+      "id": "row-elements-kbd",
+      "format": "html",
+      "input": "<kbd>x</kbd>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "kbd",
+                        ""
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x]{kbd}\n"
+      },
+      "clauses": [
+        "C2-M-047"
+      ],
+      "origin": {
+        "row": "elements/kbd"
+      }
+    },
+    {
+      "id": "row-elements-label",
+      "format": "html",
+      "input": "<label>x</label>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 16
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/label"
+      }
+    },
+    {
+      "id": "row-elements-legend",
+      "format": "html",
+      "input": "<fieldset><legend>x</legend><p>y</p></fieldset>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "y"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 47
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n\ny\n:::\n"
+      },
+      "clauses": [
+        "C2-M-058"
+      ],
+      "origin": {
+        "row": "elements/legend"
+      }
+    },
+    {
+      "id": "row-elements-li",
+      "format": "html",
+      "input": "<ul><li>x</li></ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- x\n"
+      },
+      "clauses": [
+        "C2-M-031",
+        "C2-M-058"
+      ],
+      "origin": {
+        "row": "elements/li"
+      }
+    },
+    {
+      "id": "row-elements-link",
+      "format": "html",
+      "input": "<!doctype html><html><head><link rel=\"x\" href=\"/u\"></head><body><p>x</p></body></html>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 15
+            }
+          },
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 21,
+              "endOffset": 58
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-005",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/link"
+      }
+    },
+    {
+      "id": "row-elements-main",
+      "format": "html",
+      "input": "<main>x</main>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 14
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/main"
+      }
+    },
+    {
+      "id": "row-elements-map",
+      "format": "html",
+      "input": "<map>x</map>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 12
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/map"
+      }
+    },
+    {
+      "id": "row-elements-mark",
+      "format": "html",
+      "input": "<mark>x</mark>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "highlight",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{=x=}\n"
+      },
+      "clauses": [
+        "C2-M-044"
+      ],
+      "origin": {
+        "row": "elements/mark"
+      }
+    },
+    {
+      "id": "row-elements-math",
+      "format": "html",
+      "input": "<math>x</math>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 14
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-049"
+      ],
+      "origin": {
+        "row": "elements/math"
+      }
+    },
+    {
+      "id": "row-elements-menu",
+      "format": "html",
+      "input": "<menu><li>x</li></menu>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- x\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "row": "elements/menu"
+      }
+    },
+    {
+      "id": "row-elements-meta",
+      "format": "html",
+      "input": "<!doctype html><html><head><meta name=\"x\" content=\"y\"></head><body><p>x</p></body></html>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 15
+            }
+          },
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 21,
+              "endOffset": 61
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-005",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/meta"
+      }
+    },
+    {
+      "id": "row-elements-meter",
+      "format": "html",
+      "input": "<meter>x</meter>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 16
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/meter"
+      }
+    },
+    {
+      "id": "row-elements-nav",
+      "format": "html",
+      "input": "<nav>x</nav>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 12
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/nav"
+      }
+    },
+    {
+      "id": "row-elements-noscript",
+      "format": "html",
+      "input": "<noscript>x</noscript>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 22
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/noscript"
+      }
+    },
+    {
+      "id": "row-elements-object",
+      "format": "html",
+      "input": "<object>x</object>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/object"
+      }
+    },
+    {
+      "id": "row-elements-ol",
+      "format": "html",
+      "input": "<ol><li>x</li></ol>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "ordered",
+                "style": "1",
+                "delimiter": "."
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ". x\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "row": "elements/ol"
+      }
+    },
+    {
+      "id": "row-elements-output",
+      "format": "html",
+      "input": "<output>x</output>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/output"
+      }
+    },
+    {
+      "id": "row-elements-p",
+      "format": "html",
+      "input": "<p>x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-023"
+      ],
+      "origin": {
+        "row": "elements/p"
+      }
+    },
+    {
+      "id": "row-elements-param",
+      "format": "html",
+      "input": "<p>x<param>y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "xy"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 4,
+              "endOffset": 11
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "xy\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/param"
+      }
+    },
+    {
+      "id": "row-elements-picture",
+      "format": "html",
+      "input": "<picture>x</picture>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 20
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/picture"
+      }
+    },
+    {
+      "id": "row-elements-pre",
+      "format": "html",
+      "input": "<pre><code>x</code></pre>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "code_block",
+              "value": "x\n"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "```\nx\n```\n"
+      },
+      "clauses": [
+        "C2-M-030"
+      ],
+      "origin": {
+        "row": "elements/pre"
+      }
+    },
+    {
+      "id": "row-elements-progress",
+      "format": "html",
+      "input": "<progress>x</progress>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 22
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/progress"
+      }
+    },
+    {
+      "id": "row-elements-q",
+      "format": "html",
+      "input": "<q>x</q>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 8
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/q"
+      }
+    },
+    {
+      "id": "row-elements-rb",
+      "format": "html",
+      "input": "<ruby><rb>x</rb><rt>y</rt></ruby>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "ruby",
+                  "pairs": [
+                    {
+                      "type": "ruby_pair",
+                      "base": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ],
+                      "annotation": [
+                        {
+                          "type": "text",
+                          "value": "y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0"
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x(y)\n"
+      },
+      "clauses": [
+        "C2-M-048"
+      ],
+      "origin": {
+        "row": "elements/rb"
+      }
+    },
+    {
+      "id": "row-elements-rp",
+      "format": "html",
+      "input": "<ruby>x<rp>(</rp><rt>y</rt><rp>)</rp></ruby>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "ruby",
+                  "pairs": [
+                    {
+                      "type": "ruby_pair",
+                      "base": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ],
+                      "annotation": [
+                        {
+                          "type": "text",
+                          "value": "y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0"
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x(y)\n"
+      },
+      "clauses": [
+        "C2-M-048",
+        "C2-M-056"
+      ],
+      "origin": {
+        "row": "elements/rp"
+      }
+    },
+    {
+      "id": "row-elements-rt",
+      "format": "html",
+      "input": "<ruby>x<rt>y</rt></ruby>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "ruby",
+                  "pairs": [
+                    {
+                      "type": "ruby_pair",
+                      "base": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ],
+                      "annotation": [
+                        {
+                          "type": "text",
+                          "value": "y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0"
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x(y)\n"
+      },
+      "clauses": [
+        "C2-M-048"
+      ],
+      "origin": {
+        "row": "elements/rt"
+      }
+    },
+    {
+      "id": "row-elements-ruby",
+      "format": "html",
+      "input": "<ruby>x</ruby>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-structure-repaired",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 14
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-048"
+      ],
+      "origin": {
+        "row": "elements/ruby"
+      }
+    },
+    {
+      "id": "row-elements-s",
+      "format": "html",
+      "input": "<s>x</s>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "strike",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{~x~}\n"
+      },
+      "clauses": [
+        "C2-M-044"
+      ],
+      "origin": {
+        "row": "elements/s"
+      }
+    },
+    {
+      "id": "row-elements-samp",
+      "format": "html",
+      "input": "<samp>x</samp>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 14
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/samp"
+      }
+    },
+    {
+      "id": "row-elements-script",
+      "format": "html",
+      "input": "<script>x</script><p>y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "y\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/script"
+      }
+    },
+    {
+      "id": "row-elements-search",
+      "format": "html",
+      "input": "<search>x</search>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-060"
+      ],
+      "origin": {
+        "row": "elements/search"
+      }
+    },
+    {
+      "id": "row-elements-section",
+      "format": "html",
+      "input": "<section>x</section>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 20
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-026",
+        "C2-M-028",
+        "C2-M-061"
+      ],
+      "origin": {
+        "row": "elements/section"
+      }
+    },
+    {
+      "id": "row-elements-select",
+      "format": "html",
+      "input": "<select>x</select>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/select"
+      }
+    },
+    {
+      "id": "row-elements-small",
+      "format": "html",
+      "input": "<small>x</small>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 16
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/small"
+      }
+    },
+    {
+      "id": "row-elements-source",
+      "format": "html",
+      "input": "<picture><source srcset=\"/i\"><img src=\"/i\" alt=\"x\"></picture>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/i",
+                  "alt": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 61
+            }
+          },
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 9,
+              "endOffset": 29
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "![x](/i)\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/source"
+      }
+    },
+    {
+      "id": "row-elements-span",
+      "format": "html",
+      "input": "<span>x</span>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-035",
+        "C2-M-044"
+      ],
+      "origin": {
+        "row": "elements/span"
+      }
+    },
+    {
+      "id": "row-elements-strike",
+      "format": "html",
+      "input": "<strike>x</strike>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "strike",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{~x~}\n"
+      },
+      "clauses": [
+        "C2-M-044"
+      ],
+      "origin": {
+        "row": "elements/strike"
+      }
+    },
+    {
+      "id": "row-elements-strong",
+      "format": "html",
+      "input": "<strong>x</strong>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "strong",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "*x*\n"
+      },
+      "clauses": [
+        "C2-M-044"
+      ],
+      "origin": {
+        "row": "elements/strong"
+      }
+    },
+    {
+      "id": "row-elements-style",
+      "format": "html",
+      "input": "<!doctype html><html><head><style>p{color:red}</style></head><body><p>x</p></body></html>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 15
+            }
+          },
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 21,
+              "endOffset": 61
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/style"
+      }
+    },
+    {
+      "id": "row-elements-sub",
+      "format": "html",
+      "input": "<sub>x</sub>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "subscript",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{,x,}\n"
+      },
+      "clauses": [
+        "C2-M-044"
+      ],
+      "origin": {
+        "row": "elements/sub"
+      }
+    },
+    {
+      "id": "row-elements-summary",
+      "format": "html",
+      "input": "<details><summary>x</summary><p>y</p></details>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "y"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 47
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":::\nx\n\ny\n:::\n"
+      },
+      "clauses": [
+        "C2-M-058",
+        "C2-M-059"
+      ],
+      "origin": {
+        "row": "elements/summary"
+      }
+    },
+    {
+      "id": "row-elements-sup",
+      "format": "html",
+      "input": "<sup>x</sup>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "superscript",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{^x^}\n"
+      },
+      "clauses": [
+        "C2-M-044",
+        "C2-M-062"
+      ],
+      "origin": {
+        "row": "elements/sup"
+      }
+    },
+    {
+      "id": "row-elements-svg",
+      "format": "html",
+      "input": "<svg>x</svg>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 12
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/svg"
+      }
+    },
+    {
+      "id": "row-elements-table",
+      "format": "html",
+      "input": "<table><tr><td>x</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "| x |\n"
+      },
+      "clauses": [
+        "C2-M-037",
+        "C2-M-112"
+      ],
+      "origin": {
+        "row": "elements/table"
+      }
+    },
+    {
+      "id": "row-elements-tbody",
+      "format": "html",
+      "input": "<table><tbody><tr><td>x</td></tr></tbody></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "| x |\n"
+      },
+      "clauses": [
+        "C2-M-037"
+      ],
+      "origin": {
+        "row": "elements/tbody"
+      }
+    },
+    {
+      "id": "row-elements-td",
+      "format": "html",
+      "input": "<table><tr><td>x</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "| x |\n"
+      },
+      "clauses": [
+        "C2-M-037",
+        "C2-M-038",
+        "C2-M-039",
+        "C2-M-040",
+        "C2-M-112"
+      ],
+      "origin": {
+        "row": "elements/td"
+      }
+    },
+    {
+      "id": "row-elements-template",
+      "format": "html",
+      "input": "<template><p>x</p></template><p>y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 29
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "y\n"
+      },
+      "clauses": [
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/template"
+      }
+    },
+    {
+      "id": "row-elements-textarea",
+      "format": "html",
+      "input": "<textarea>x</textarea>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 22
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/textarea"
+      }
+    },
+    {
+      "id": "row-elements-tfoot",
+      "format": "html",
+      "input": "<table><tbody><tr><td>x</td></tr></tbody><tfoot><tr><td>y</td></tr></tfoot></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "table_foot",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "y"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{footer-rows=1}\n| x |\n| y |\n"
+      },
+      "clauses": [
+        "C2-M-037"
+      ],
+      "origin": {
+        "row": "elements/tfoot"
+      }
+    },
+    {
+      "id": "row-elements-th",
+      "format": "html",
+      "input": "<table><tr><th>x</th></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_head",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": true,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "|= x |\n"
+      },
+      "clauses": [
+        "C2-M-037",
+        "C2-M-038",
+        "C2-M-039",
+        "C2-M-040",
+        "C2-M-112"
+      ],
+      "origin": {
+        "row": "elements/th"
+      }
+    },
+    {
+      "id": "row-elements-thead",
+      "format": "html",
+      "input": "<table><thead><tr><th>x</th></tr></thead><tbody><tr><td>y</td></tr></tbody></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_head",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": true,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "y"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "|= x |\n| y |\n"
+      },
+      "clauses": [
+        "C2-M-037"
+      ],
+      "origin": {
+        "row": "elements/thead"
+      }
+    },
+    {
+      "id": "row-elements-time",
+      "format": "html",
+      "input": "<time>x</time>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "time",
+                        ""
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x]{time}\n"
+      },
+      "clauses": [
+        "C2-M-047"
+      ],
+      "origin": {
+        "row": "elements/time"
+      }
+    },
+    {
+      "id": "row-elements-title",
+      "format": "html",
+      "input": "<!doctype html><html><head><title>x</title></head><body><p>y</p></body></html>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 15
+            }
+          },
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 21,
+              "endOffset": 50
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "y\n"
+      },
+      "clauses": [
+        "C2-M-005",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/title"
+      }
+    },
+    {
+      "id": "row-elements-tr",
+      "format": "html",
+      "input": "<table><tr><td>x</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "| x |\n"
+      },
+      "clauses": [
+        "C2-M-037"
+      ],
+      "origin": {
+        "row": "elements/tr"
+      }
+    },
+    {
+      "id": "row-elements-track",
+      "format": "html",
+      "input": "<p>x<track>y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "xy"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 4,
+              "endOffset": 11
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "xy\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/track"
+      }
+    },
+    {
+      "id": "row-elements-tt",
+      "format": "html",
+      "input": "<tt>x</tt>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 10
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/tt"
+      }
+    },
+    {
+      "id": "row-elements-u",
+      "format": "html",
+      "input": "<u>x</u>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "underline",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{_x_}\n"
+      },
+      "clauses": [
+        "C2-M-044"
+      ],
+      "origin": {
+        "row": "elements/u"
+      }
+    },
+    {
+      "id": "row-elements-ul",
+      "format": "html",
+      "input": "<ul><li>x</li></ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- x\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "row": "elements/ul"
+      }
+    },
+    {
+      "id": "row-elements-var",
+      "format": "html",
+      "input": "<var>x</var>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 12
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "[x]{}\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/var"
+      }
+    },
+    {
+      "id": "row-elements-video",
+      "format": "html",
+      "input": "<video>x</video>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 16
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "\n"
+      },
+      "clauses": [
+        "C2-M-056",
+        "C2-M-057",
+        "C2-M-065",
+        "C2-M-066"
+      ],
+      "origin": {
+        "row": "elements/video"
+      }
+    },
+    {
+      "id": "row-elements-wbr",
+      "format": "html",
+      "input": "<p>x<wbr>y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "xy"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 4,
+              "endOffset": 9
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "xy\n"
+      },
+      "clauses": [
+        "C2-M-046",
+        "C2-M-056",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "elements/wbr"
+      }
+    },
+    {
+      "id": "row-attributes-wildcard",
+      "format": "html",
+      "input": "<p data-note=\"x\">y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ],
+              "attrs": {
+                "keyValues": [
+                  [
+                    "data-note",
+                    "x"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{data-note=x}\ny\n"
+      },
+      "clauses": [
+        "C2-M-052",
+        "C2-M-054"
+      ],
+      "origin": {
+        "row": "attributes/*"
+      }
+    },
+    {
+      "id": "row-attributes-aria-label",
+      "format": "html",
+      "input": "<ul><li><input type=\"checkbox\" aria-label=\"Task\">x</li></ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ],
+                  "task": {
+                    "mark": " "
+                  }
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- [ ] x\n"
+      },
+      "clauses": [
+        "C2-M-032",
+        "C2-M-035"
+      ],
+      "origin": {
+        "row": "attributes/aria-label"
+      }
+    },
+    {
+      "id": "row-attributes-class",
+      "format": "html",
+      "input": "<p class=\"lead other\">x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "lead",
+                  "other"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{.lead .other}\nx\n"
+      },
+      "clauses": [
+        "C2-M-035",
+        "C2-M-052",
+        "C2-M-053"
+      ],
+      "origin": {
+        "row": "attributes/class"
+      }
+    },
+    {
+      "id": "row-attributes-data-carve",
+      "format": "html",
+      "input": "<p data-carve-snippet=\"x\">y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-carrier-ignored",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 31
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "y\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-007",
+        "C2-M-009"
+      ],
+      "origin": {
+        "row": "attributes/data-carve-"
+      }
+    },
+    {
+      "id": "row-attributes-dir",
+      "format": "html",
+      "input": "<p dir=\"RTL\">x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ],
+              "dir": "rtl"
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "field-unspellable",
+            "path": "/children/0/dir"
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-004",
+        "C2-M-052"
+      ],
+      "origin": {
+        "row": "attributes/dir"
+      }
+    },
+    {
+      "id": "row-attributes-formaction",
+      "format": "html",
+      "input": "<p formaction=\"/u\">x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 24
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-H-161",
+        "C2-M-052"
+      ],
+      "origin": {
+        "row": "attributes/formaction"
+      }
+    },
+    {
+      "id": "row-attributes-id",
+      "format": "html",
+      "input": "<p id=\"x\">y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ],
+              "attrs": {
+                "id": "x"
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{#x}\ny\n"
+      },
+      "clauses": [
+        "C2-M-025",
+        "C2-M-052",
+        "C2-M-072"
+      ],
+      "origin": {
+        "row": "attributes/id"
+      }
+    },
+    {
+      "id": "row-attributes-lang",
+      "format": "html",
+      "input": "<p lang=\"fr\">x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ],
+              "lang": "fr"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{:fr}\nx\n"
+      },
+      "clauses": [
+        "C2-M-004",
+        "C2-M-052"
+      ],
+      "origin": {
+        "row": "attributes/lang"
+      }
+    },
+    {
+      "id": "row-attributes-on",
+      "format": "html",
+      "input": "<p onclick=\"x\">y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 20
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "y\n"
+      },
+      "clauses": [
+        "C2-H-161",
+        "C2-M-052"
+      ],
+      "origin": {
+        "row": "attributes/on"
+      }
+    },
+    {
+      "id": "row-attributes-srcdoc",
+      "format": "html",
+      "input": "<p srcdoc=\"x\">y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 19
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "y\n"
+      },
+      "clauses": [
+        "C2-H-161",
+        "C2-M-052"
+      ],
+      "origin": {
+        "row": "attributes/srcdoc"
+      }
+    },
+    {
+      "id": "row-attributes-style",
+      "format": "html",
+      "input": "<p style=\"text-align: right\">x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ],
+              "attrs": {
+                "keyValues": [
+                  [
+                    "style",
+                    "text-align: right"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{style=\"text-align: right\"}\nx\n"
+      },
+      "clauses": [
+        "C2-M-040",
+        "C2-M-041",
+        "C2-M-055",
+        "C2-M-075"
+      ],
+      "origin": {
+        "row": "attributes/style"
+      }
+    },
+    {
+      "id": "row-conventions-admonition",
+      "format": "html",
+      "input": "<aside class=\"admonition note\"><p>x</p></aside>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "admonition",
+              "kind": "note",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: note\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-035"
+      ],
+      "origin": {
+        "row": "conventions/admonition"
+      }
+    },
+    {
+      "id": "row-conventions-admonition-title",
+      "format": "html",
+      "input": "<aside class=\"admonition note\"><p class=\"admonition-title\">T</p><p>x</p></aside>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "admonition",
+              "kind": "note",
+              "title": [
+                {
+                  "type": "text",
+                  "value": "T"
+                }
+              ],
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: note \"T\"\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-035",
+        "C2-M-064"
+      ],
+      "origin": {
+        "row": "conventions/admonition-title"
+      }
+    },
+    {
+      "id": "row-conventions-critic-comment",
+      "format": "html",
+      "input": "<p><span class=\"critic-comment\">x</span></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "critic_comment",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{#x#}\n"
+      },
+      "clauses": [
+        "C2-M-035"
+      ],
+      "origin": {
+        "row": "conventions/critic-comment"
+      }
+    },
+    {
+      "id": "row-conventions-directive",
+      "format": "html",
+      "input": "<div class=\"toc\">x</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "directive",
+              "kind": "toc",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: toc\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-035"
+      ],
+      "origin": {
+        "row": "conventions/directive"
+      }
+    },
+    {
+      "id": "row-conventions-div-label",
+      "format": "html",
+      "input": "<div><p class=\"div-label\">L</p><p>x</p></div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "groupLabel": "L",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: [L]\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-035",
+        "C2-M-064"
+      ],
+      "origin": {
+        "row": "conventions/div-label"
+      }
+    },
+    {
+      "id": "row-conventions-ext",
+      "format": "html",
+      "input": "<span class=\"ext\">x</span>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "attrs": {
+                    "classes": [
+                      "ext"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x]{.ext}\n"
+      },
+      "clauses": [
+        "C2-M-035"
+      ],
+      "origin": {
+        "row": "conventions/ext"
+      }
+    },
+    {
+      "id": "row-conventions-figure-group",
+      "format": "html",
+      "input": "<figure class=\"figure-group\"><p>x</p></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "figure_group",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "figure-group"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{.figure-group}\n::: figure\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-M-035",
+        "C2-M-042"
+      ],
+      "origin": {
+        "row": "conventions/figure-group"
+      }
+    },
+    {
+      "id": "row-conventions-math",
+      "format": "html",
+      "input": "<span class=\"math\">x</span>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "attrs": {
+                    "classes": [
+                      "math"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x]{.math}\n"
+      },
+      "clauses": [
+        "C2-M-035"
+      ],
+      "origin": {
+        "row": "conventions/math"
+      }
+    },
+    {
+      "id": "row-conventions-mention",
+      "format": "html",
+      "input": "<span class=\"mention\">x</span>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "attrs": {
+                    "classes": [
+                      "mention"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x]{.mention}\n"
+      },
+      "clauses": [
+        "C2-M-035"
+      ],
+      "origin": {
+        "row": "conventions/mention"
+      }
+    },
+    {
+      "id": "row-conventions-tag",
+      "format": "html",
+      "input": "<span class=\"tag\">x</span>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "attrs": {
+                    "classes": [
+                      "tag"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x]{.tag}\n"
+      },
+      "clauses": [
+        "C2-M-035"
+      ],
+      "origin": {
+        "row": "conventions/tag"
+      }
+    },
+    {
+      "id": "row-codes-import-attribute-dropped",
+      "format": "html",
+      "input": "<p onclick=\"x\">y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 20
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "y\n"
+      },
+      "clauses": [
+        "C2-M-004",
+        "C2-M-026",
+        "C2-M-027",
+        "C2-M-030",
+        "C2-M-031",
+        "C2-M-032",
+        "C2-M-037",
+        "C2-M-040",
+        "C2-M-041",
+        "C2-M-043",
+        "C2-M-052",
+        "C2-M-054",
+        "C2-M-075"
+      ],
+      "origin": {
+        "row": "codes/import-attribute-dropped"
+      }
+    },
+    {
+      "id": "row-codes-import-carrier-ignored",
+      "format": "html",
+      "input": "<p data-carve-snippet=\"x\">y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-carrier-ignored",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 31
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "y\n"
+      },
+      "clauses": [
+        "C2-M-009"
+      ],
+      "origin": {
+        "row": "codes/import-carrier-ignored"
+      }
+    },
+    {
+      "id": "row-codes-import-destination-denied",
+      "format": "html",
+      "input": "<p><a href=\"javascript:alert(1)\">x</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-destination-denied",
+            "range": {
+              "startOffset": 3,
+              "endOffset": 38
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-051"
+      ],
+      "origin": {
+        "row": "codes/import-destination-denied"
+      }
+    },
+    {
+      "id": "row-codes-import-element-dropped",
+      "format": "html",
+      "input": "<script>x</script><p>y</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "y\n"
+      },
+      "clauses": [
+        "C2-M-005",
+        "C2-M-032",
+        "C2-M-041",
+        "C2-M-046",
+        "C2-M-057",
+        "C2-M-066",
+        "C2-M-113"
+      ],
+      "origin": {
+        "row": "codes/import-element-dropped"
+      }
+    },
+    {
+      "id": "row-codes-import-element-mapped",
+      "format": "html",
+      "input": "<em><p>x</p></em>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "emphasis",
+                  "children": [
+                    {
+                      "type": "span",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-element-mapped",
+            "range": {
+              "startOffset": 4,
+              "endOffset": 12
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "/[x]{}/\n"
+      },
+      "clauses": [
+        "C2-M-014",
+        "C2-M-028",
+        "C2-M-049",
+        "C2-M-057"
+      ],
+      "origin": {
+        "row": "codes/import-element-mapped"
+      }
+    },
+    {
+      "id": "row-codes-import-structure-repaired",
+      "format": "html",
+      "input": "<dl><dd>x</dd></dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-structure-repaired",
+            "range": {
+              "startOffset": 4,
+              "endOffset": 14
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-034",
+        "C2-M-036",
+        "C2-M-037",
+        "C2-M-039",
+        "C2-M-041",
+        "C2-M-048",
+        "C2-M-061",
+        "C2-M-069",
+        "C2-M-070",
+        "C2-M-112",
+        "C2-M-113",
+        "C2-M-118",
+        "C2-M-119"
+      ],
+      "origin": {
+        "row": "codes/import-structure-repaired"
+      }
+    },
+    {
+      "id": "row-codes-import-whitespace-normalized",
+      "format": "html",
+      "input": "<p>a\n b</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "b"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 3,
+              "endOffset": 7
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "a\nb\n"
+      },
+      "clauses": [
+        "C2-M-017",
+        "C2-M-018",
+        "C2-M-019",
+        "C2-M-020",
+        "C2-M-038",
+        "C2-M-043",
+        "C2-M-050",
+        "C2-M-052",
+        "C2-M-117"
+      ],
+      "origin": {
+        "row": "codes/import-whitespace-normalized"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-abbreviations",
+      "format": "html",
+      "input": "<p><abbr title=\"long\">x</abbr></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "abbr",
+                        "long"
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x]{abbr=long}\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-abbreviations"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-autolink",
+      "format": "html",
+      "input": "<p><a href=\"/u\">/u</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "/u"
+                    }
+                  ],
+                  "href": "/u"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[/u](/u)\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-autolink"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-caption-number",
+      "format": "html",
+      "input": "<figure><img src=\"/i\" alt=\"x\"><figcaption>1: Caption</figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/i",
+                  "alt": "x"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "1: Caption"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "![x](/i)\n^ 1: Caption\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-caption-number"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-div",
+      "format": "html",
+      "input": "<div><p>x</p></div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":::\nx\n:::\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-div"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-explicit-id",
+      "format": "html",
+      "input": "<p id=\"x\">x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ],
+              "attrs": {
+                "id": "x"
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{#x}\nx\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-explicit-id"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-footnote-label",
+      "format": "html",
+      "input": "<section class=\"footnotes\"><ol><li id=\"fn1\"><p>x</p></li></ol></section>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "footnote",
+              "key": "1",
+              "namespace": "footnote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[^1]: x\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-footnote-label"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-generated-id",
+      "format": "html",
+      "input": "<h1 id=\"x\">x</h1>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 1,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ],
+              "attrs": {
+                "id": "x"
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{#x}\n= x\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-generated-id"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-inline-footnote",
+      "format": "html",
+      "input": "<p>x<sup><a href=\"#fn1\">1</a></sup></p><section class=\"footnotes\"><ol><li id=\"fn1\"><p>n</p></li></ol></section>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                },
+                {
+                  "type": "superscript",
+                  "children": [
+                    {
+                      "type": "link",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "1"
+                        }
+                      ],
+                      "href": "#fn1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "footnote",
+              "key": "1",
+              "namespace": "footnote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "n"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "x{^[1](#fn1)^}\n\n[^1]: n\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-inline-footnote"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-label",
+      "format": "html",
+      "input": "<pre><code>x</code></pre>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "code_block",
+              "value": "x\n"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "```\nx\n```\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-label"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-line-block",
+      "format": "html",
+      "input": "<div class=\"line-block\"><p>a<br>b</p></div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    },
+                    {
+                      "type": "hard_break"
+                    },
+                    {
+                      "type": "text",
+                      "value": "b"
+                    }
+                  ]
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "line-block"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: line-block\na\\\nb\n:::\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-line-block"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-loose",
+      "format": "html",
+      "input": "<ul><li>x</li><li>y</li></ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- x\n- y\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-loose"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-raw",
+      "format": "html",
+      "input": "<p>&lt;b&gt;x&lt;/b&gt;</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "<b>x</b>"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "<b>x</b>\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-raw"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-ref",
+      "format": "html",
+      "input": "<p><a href=\"/u\">x</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "href": "/u"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x](/u)\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-ref"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-ref-collapsed",
+      "format": "html",
+      "input": "<p><a href=\"/u\">x</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "href": "/u"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x](/u)\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-ref-collapsed"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-ref-shortcut",
+      "format": "html",
+      "input": "<p><a href=\"/u\">x</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "href": "/u"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x](/u)\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-ref-shortcut"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-snippet",
+      "format": "html",
+      "input": "<p>x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-snippet"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-snippet-mark",
+      "format": "html",
+      "input": "<p>x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-snippet-mark"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-snippet-scope",
+      "format": "html",
+      "input": "<p>x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-snippet-scope"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-snippets",
+      "format": "html",
+      "input": "<p>x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-snippets"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-source-level",
+      "format": "html",
+      "input": "<h2>x</h2>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 2,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "== x\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-source-level"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-src",
+      "format": "html",
+      "input": "<img src=\"/i\" alt=\"x\">",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/i",
+                  "alt": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "![x](/i)\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-src"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-tight",
+      "format": "html",
+      "input": "<ul><li><p>x</p></li><li>y</li></ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "loose"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- x\n\n- y\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-tight"
+      }
+    },
+    {
+      "id": "row-losses-data-carve-xref",
+      "format": "html",
+      "input": "<p><a href=\"#x\">x</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "href": "#x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x](#x)\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-xref"
+      }
+    },
+    {
+      "id": "row-losses-data-marker",
+      "format": "html",
+      "input": "<ul><li>x</li></ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- x\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-marker"
+      }
+    },
+    {
+      "id": "row-adapters-ckeditor",
+      "format": "html",
+      "input": "<p>x</p>",
+      "options": {
+        "adapter": "ckeditor"
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-102"
+      ],
+      "origin": {
+        "row": "adapters/ckeditor"
+      }
+    },
+    {
+      "id": "row-adapters-generic",
+      "format": "html",
+      "input": "<p>Data<a href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> centre.</p>\n<div><br clear=\"all\">\n<hr align=\"left\" size=\"1\" width=\"33%\">\n<div id=\"ftn1\">\n<p><a href=\"#_ftnref1\" name=\"_ftn1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> NCAS British Atmospheric Data Centre</p>\n</div>\n</div>",
+      "options": {
+        "adapter": "generic"
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Data"
+                },
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "span",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "[1]"
+                        }
+                      ],
+                      "attrs": {
+                        "classes": [
+                          "MsoFootnoteReference"
+                        ]
+                      }
+                    }
+                  ],
+                  "href": "#_ftn1",
+                  "tooltip": "",
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "name",
+                        "_ftnref1"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "type": "text",
+                  "value": " centre."
+                }
+              ]
+            },
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "thematic_break",
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "align",
+                        "left"
+                      ],
+                      [
+                        "size",
+                        "1"
+                      ],
+                      [
+                        "width",
+                        "33%"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "type": "div",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "link",
+                          "children": [
+                            {
+                              "type": "span",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "[1]"
+                                }
+                              ],
+                              "attrs": {
+                                "classes": [
+                                  "MsoFootnoteReference"
+                                ]
+                              }
+                            }
+                          ],
+                          "href": "#_ftnref1",
+                          "tooltip": "",
+                          "attrs": {
+                            "keyValues": [
+                              [
+                                "name",
+                                "_ftn1"
+                              ]
+                            ]
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "value": " NCAS British Atmospheric Data Centre"
+                        }
+                      ]
+                    }
+                  ],
+                  "attrs": {
+                    "id": "ftn1"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 132,
+              "endOffset": 133
+            }
+          },
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 116,
+              "endOffset": 132
+            }
+          },
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 116,
+              "endOffset": 132
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "Data[[[1]]{.MsoFootnoteReference}](#_ftn1 \"\"){name=_ftnref1} centre.\n\n::::\n{align=left size=1 width=33%}\n***\n\n{#ftn1}\n:::\n[[[1]]{.MsoFootnoteReference}](#_ftnref1 \"\"){name=_ftn1} NCAS British Atmospheric Data Centre\n:::\n::::\n"
+      },
+      "clauses": [
+        "C2-M-102"
+      ],
+      "origin": {
+        "row": "adapters/generic"
+      }
+    },
+    {
+      "id": "row-adapters-google-docs",
+      "format": "html",
+      "input": "<p>Data<a href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> centre.</p>\n<div><br clear=\"all\">\n<hr align=\"left\" size=\"1\" width=\"33%\">\n<div id=\"ftn1\">\n<p><a href=\"#_ftnref1\" name=\"_ftn1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> NCAS British Atmospheric Data Centre</p>\n</div>\n</div>",
+      "options": {
+        "adapter": "google-docs"
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Data"
+                },
+                {
+                  "type": "footnote_ref",
+                  "key": "1",
+                  "namespace": "footnote"
+                },
+                {
+                  "type": "text",
+                  "value": " centre."
+                }
+              ]
+            },
+            {
+              "type": "footnote",
+              "key": "1",
+              "namespace": "footnote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "NCAS British Atmospheric Data Centre"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "Data[^1] centre.\n\n[^1]: NCAS British Atmospheric Data Centre\n"
+      },
+      "clauses": [
+        "C2-M-102",
+        "C2-M-103",
+        "C2-M-104",
+        "C2-M-105",
+        "C2-M-106",
+        "C2-M-107",
+        "C2-M-108",
+        "C2-M-109",
+        "C2-M-110"
+      ],
+      "origin": {
+        "row": "adapters/google-docs"
+      }
+    },
+    {
+      "id": "row-adapters-prosemirror",
+      "format": "html",
+      "input": "<p>x</p>",
+      "options": {
+        "adapter": "prosemirror"
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-102"
+      ],
+      "origin": {
+        "row": "adapters/prosemirror"
+      }
+    },
+    {
+      "id": "row-adapters-tinymce",
+      "format": "html",
+      "input": "<p>x</p>",
+      "options": {
+        "adapter": "tinymce"
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-102"
+      ],
+      "origin": {
+        "row": "adapters/tinymce"
+      }
+    },
+    {
+      "id": "row-adapters-tiptap",
+      "format": "html",
+      "input": "<p>x</p>",
+      "options": {
+        "adapter": "tiptap"
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-M-102"
+      ],
+      "origin": {
+        "row": "adapters/tiptap"
+      }
+    },
+    {
+      "id": "row-adapters-word",
+      "format": "html",
+      "input": "<p>Data<a href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> centre.</p>\n<div><br clear=\"all\">\n<hr align=\"left\" size=\"1\" width=\"33%\">\n<div id=\"ftn1\">\n<p><a href=\"#_ftnref1\" name=\"_ftn1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> NCAS British Atmospheric Data Centre</p>\n</div>\n</div>",
+      "options": {
+        "adapter": "word"
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Data"
+                },
+                {
+                  "type": "footnote_ref",
+                  "key": "1",
+                  "namespace": "footnote"
+                },
+                {
+                  "type": "text",
+                  "value": " centre."
+                }
+              ]
+            },
+            {
+              "type": "footnote",
+              "key": "1",
+              "namespace": "footnote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "NCAS British Atmospheric Data Centre"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "Data[^1] centre.\n\n[^1]: NCAS British Atmospheric Data Centre\n"
+      },
+      "clauses": [
+        "C2-M-102",
+        "C2-M-103",
+        "C2-M-104",
+        "C2-M-105",
+        "C2-M-106",
+        "C2-M-107",
+        "C2-M-108",
+        "C2-M-109",
+        "C2-M-110"
+      ],
+      "origin": {
+        "row": "adapters/word"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5994 @@
+{
+  "format": "html",
+  "cases": [
+    {
+      "id": "sweep-1",
+      "format": "html",
+      "input": "<ul><li>x <img src=\"/o\" alt=\"a\n- b\"> y</li></ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x "
+                        },
+                        {
+                          "type": "image",
+                          "src": "/o",
+                          "alt": "a\n- b"
+                        },
+                        {
+                          "type": "text",
+                          "value": " y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- x ![a\n  \\- b](/o) y\n"
+      },
+      "clauses": [
+        "C2-M-031",
+        "C2-W-088"
+      ],
+      "origin": {
+        "sweep": "import/7523-alt-marker/0-0-0"
+      }
+    },
+    {
+      "id": "sweep-2",
+      "format": "html",
+      "input": "<dl><dt>t</dt><dd>x <img src=\"/o\" alt=\"a\n- b\"> y</dd></dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x "
+                        },
+                        {
+                          "type": "image",
+                          "src": "/o",
+                          "alt": "a\n- b"
+                        },
+                        {
+                          "type": "text",
+                          "value": " y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: t\n: x ![a\n  \\- b](/o) y\n"
+      },
+      "clauses": [
+        "C2-M-036",
+        "C2-W-088"
+      ],
+      "origin": {
+        "sweep": "import/7523-alt-marker/2-0-0"
+      }
+    },
+    {
+      "id": "sweep-3",
+      "format": "html",
+      "input": "<div class=\"line-block\">\n  <p>&nbsp;x</p>\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": " x"
+                    }
+                  ]
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "line-block"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: line-block\n x\n:::\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-001/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-4",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <blockquote>\n      <p>a</p>\n      <div class=\"line-block\">\n        <p>&nbsp;&nbsp;&nbsp;&nbsp;x</p>\n      </div>\n    </blockquote>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "block_quote",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "a"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "div",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "    x"
+                                }
+                              ]
+                            }
+                          ],
+                          "attrs": {
+                            "classes": [
+                              "line-block"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- > a\n  >\n  > ::: line-block\n  >     x\n  > :::\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-002/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-5",
+      "format": "html",
+      "input": "<div class=\"line-block\">\n\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [],
+              "attrs": {
+                "classes": [
+                  "line-block"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: line-block\n\n:::\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-003/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-6",
+      "format": "html",
+      "input": "<blockquote>\n  <blockquote>\n    <blockquote>\n      <blockquote><p><code>x</code></p></blockquote>\n    </blockquote>\n  </blockquote>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "block_quote",
+                  "children": [
+                    {
+                      "type": "block_quote",
+                      "children": [
+                        {
+                          "type": "block_quote",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "code",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> > > > `x`\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-005/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-7",
+      "format": "html",
+      "input": "<p>the sum <span class=\"math inline\" role=\"math\">\\(a + b\\)</span></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "the sum "
+                },
+                {
+                  "type": "math",
+                  "display": false,
+                  "value": "a + b"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "the sum $`a + b`\n"
+      },
+      "clauses": [
+        "C2-M-023"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-006/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-8",
+      "format": "html",
+      "input": "<figure class=\"carve-figure-group\">\n  <img src=\"a.png\" alt=\"a\">\n</figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "figure_group",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "role": "image",
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "a.png",
+                      "alt": "a"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: figure\n![a](a.png)\n:::\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-010/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-9",
+      "format": "html",
+      "input": "<p>.  . a</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": ".  . a"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ".  . a\n"
+      },
+      "clauses": [
+        "C2-M-023"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-011/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-10",
+      "format": "html",
+      "input": "<p>![a][<span class=\"mention\"><strong>@x</strong></span>]\n^ cap</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "![a]["
+                },
+                {
+                  "type": "mention",
+                  "target": "x",
+                  "kind": "user"
+                },
+                {
+                  "type": "text",
+                  "value": "]"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "^ cap"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "![a][@x]\n\\^ cap\n"
+      },
+      "clauses": [
+        "C2-M-023"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-015/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-11",
+      "format": "html",
+      "input": "<figure>\n  <img src=\"x\" alt=\"a %% b\">\n  <figcaption>cap</figcaption>\n</figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "x",
+                  "alt": "a %% b"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "cap"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "![a %% b](x)\n^ cap\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-017/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-12",
+      "format": "html",
+      "input": "<figure>\n  <p>![a][b[c]</p>\n  <figcaption>cap</figcaption>\n</figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "figure_group",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "![a][b[c]"
+                    }
+                  ]
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "cap"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: figure\n!\\[a]\\[b\\[c]\n:::\n^ cap\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-018/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-13",
+      "format": "html",
+      "input": "<blockquote><p>a <a href=\"b:c\">b:c</a> <span class=\"critic-comment\">x</span> d</p></blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a "
+                    },
+                    {
+                      "type": "link",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "b:c"
+                        }
+                      ],
+                      "href": "b:c"
+                    },
+                    {
+                      "type": "text",
+                      "value": " "
+                    },
+                    {
+                      "type": "critic_comment",
+                      "value": "x"
+                    },
+                    {
+                      "type": "text",
+                      "value": " d"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> a [b:c](b:c) {#x#} d\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-027/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-14",
+      "format": "html",
+      "input": "<figure>\n  <pre><code class=\"language-js\">x\n</code></pre>\n  <figcaption>Listing 1: L</figcaption>\n</figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "code_block",
+              "value": "x\n",
+              "syntax": "js",
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Listing 1: L"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "```js\nx\n```\n^ Listing 1: L\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-036/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-15",
+      "format": "html",
+      "input": "<figure>\n  <blockquote><p>q</p></blockquote>\n  <figcaption>Someone</figcaption>\n</figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "q"
+                    }
+                  ]
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Someone"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> q\n^ Someone\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-037/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-16",
+      "format": "html",
+      "input": "<figure id=\"e1\">\n  <p><span class=\"math display\" role=\"math\">\\[E=mc^2\\]</span></p>\n  <figcaption>Equation 1: Mass</figcaption>\n</figure>\n<p>See <a href=\"#e1\">Equation 1</a>.</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "math",
+              "children": [
+                {
+                  "type": "math",
+                  "display": true,
+                  "value": "E=mc^2"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Equation 1: Mass"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "attrs": {
+                "id": "e1"
+              }
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "See "
+                },
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Equation 1"
+                    }
+                  ],
+                  "href": "#e1"
+                },
+                {
+                  "type": "text",
+                  "value": "."
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "{#e1}\n$$`E=mc^2`\n^ Equation 1: Mass\n\nSee [Equation 1](#e1).\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-038/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-17",
+      "format": "html",
+      "input": "<blockquote>\n  <blockquote>\n    <blockquote>\n      <blockquote><p>`</p></blockquote>\n    </blockquote>\n  </blockquote>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "block_quote",
+                  "children": [
+                    {
+                      "type": "block_quote",
+                      "children": [
+                        {
+                          "type": "block_quote",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "`"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> > > > `\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-041/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-18",
+      "format": "html",
+      "input": "<ul>\n  <li>x</li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- x\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-043/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-19",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <ul>\n      <li>a <code>b</code> <a href=\"c:d\">c:d</a></li>\n    </ul>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "list",
+                      "children": [
+                        {
+                          "type": "list_item",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "a "
+                                },
+                                {
+                                  "type": "code",
+                                  "value": "b"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": " "
+                                },
+                                {
+                                  "type": "link",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "c:d"
+                                    }
+                                  ],
+                                  "href": "c:d"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "marker": {
+                        "kind": "bullet",
+                        "char": "-"
+                      },
+                      "spacing": "tight"
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- - a `b` [c:d](c:d)\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-046/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-20",
+      "format": "html",
+      "input": "<p><code>a\\ \nb</code></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "code",
+                  "value": "a\\ \nb"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "`a\\ \nb`\n"
+      },
+      "clauses": [
+        "C2-M-023"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-047/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-21",
+      "format": "html",
+      "input": "<p>see `unclosed <strong>x</strong></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "see `unclosed "
+                },
+                {
+                  "type": "strong",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "see `unclosed *x*\n"
+      },
+      "clauses": [
+        "C2-M-023"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-062/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-22",
+      "format": "html",
+      "input": "<blockquote>\n  <figure>\n    <p><span class=\"math display\" role=\"math\">\\[x^2\\]</span></p>\n    <figcaption>Equation</figcaption>\n  </figure>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "role": "math",
+                  "children": [
+                    {
+                      "type": "math",
+                      "display": true,
+                      "value": "x^2"
+                    }
+                  ],
+                  "caption": {
+                    "type": "caption",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "Equation"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> $$`x^2`\n> ^ Equation\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-069/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-23",
+      "format": "html",
+      "input": "<figure>\n  <blockquote>\n    <figure>\n      <blockquote>\n\n      </blockquote>\n      <figcaption>c</figcaption>\n    </figure>\n  </blockquote>\n  <figcaption>c</figcaption>\n</figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "block_quote",
+                  "children": [],
+                  "caption": {
+                    "type": "caption",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "c"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "c"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> >\n> ^ c\n^ c\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-070/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-24",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <pre><code class=\"language-s\"></code></pre>\n  </li>\n</ul>\n<hr>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "code_block",
+                      "value": "",
+                      "syntax": "s"
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            },
+            {
+              "type": "thematic_break"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- ```s\n  ```\n\n***\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-074/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-25",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <figure>\n      <p><span class=\"math display\" role=\"math\">\\[x\\]</span></p>\n      <figcaption>cap</figcaption>\n    </figure>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "role": "math",
+                      "children": [
+                        {
+                          "type": "math",
+                          "display": true,
+                          "value": "x"
+                        }
+                      ],
+                      "caption": {
+                        "type": "caption",
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "cap"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- $$`x`\n  ^ cap\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-079/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-26",
+      "format": "html",
+      "input": "<dl>\n  <dt>t</dt>\n  <dd>\n    <figure>\n      <p><span class=\"math display\" role=\"math\">\\[x\\]</span></p>\n      <figcaption>cap</figcaption>\n    </figure>\n  </dd>\n</dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "role": "math",
+                      "children": [
+                        {
+                          "type": "math",
+                          "display": true,
+                          "value": "x"
+                        }
+                      ],
+                      "caption": {
+                        "type": "caption",
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "cap"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: t\n: $$`x`\n  ^ cap\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-080/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-27",
+      "format": "html",
+      "input": "<p><a href=\"/u{.c}\">x</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "href": "/u{.c}"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x](/u{.c})\n"
+      },
+      "clauses": [
+        "C2-M-023"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-100/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-28",
+      "format": "html",
+      "input": "<pre><code class=\"language-js\">x\n</code></pre>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "code_block",
+              "value": "x\n",
+              "syntax": "js"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "```js\nx\n```\n"
+      },
+      "clauses": [
+        "C2-M-030"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1002/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-29",
+      "format": "html",
+      "input": "<figure class=\"carve-figure-group\">\n  <div class=\"figure\">\n\n  </div>\n</figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "figure_group",
+              "children": [
+                {
+                  "type": "div",
+                  "children": [],
+                  "attrs": {
+                    "classes": [
+                      "figure"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":::: figure\n{.figure}\n:::\n\n:::\n::::\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1006/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-30",
+      "format": "html",
+      "input": "<figure class=\"carve-figure-group\">\n  <ul>\n    <li>\n      <div class=\"figure\">\n\n      </div>\n    </li>\n  </ul>\n</figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "figure_group",
+              "children": [
+                {
+                  "type": "list",
+                  "children": [
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "type": "div",
+                          "children": [],
+                          "attrs": {
+                            "classes": [
+                              "figure"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "marker": {
+                    "kind": "bullet",
+                    "char": "-"
+                  },
+                  "spacing": "tight"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":::: figure\n- {.figure}\n  :::\n\n  :::\n::::\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1007/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-31",
+      "format": "html",
+      "input": "<figure class=\"carve-figure-group\">\n  <div class=\"figure\">\n    <p class=\"admonition-title\">T</p>\n  </div>\n</figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "figure_group",
+              "children": [
+                {
+                  "type": "div",
+                  "title": [
+                    {
+                      "type": "text",
+                      "value": "T"
+                    }
+                  ],
+                  "children": [],
+                  "attrs": {
+                    "classes": [
+                      "figure"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":::: figure\n{.figure}\n::: \"T\"\n\n:::\n::::\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1008/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-32",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <pre><code>x\n</code></pre>\n  </li>\n</ul>\n<p>b</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "code_block",
+                      "value": "x\n"
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "b"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- ```\n  x\n  ```\n\nb\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1027/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-33",
+      "format": "html",
+      "input": "<ul>\n  <li></li>\n</ul>\n<p>b</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "comment",
+                      "form": "line",
+                      "value": ""
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "b"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- %%\n\nb\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1028/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-34",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <div class=\"a\">\n      <p>x</p>\n    </div>\n  </li>\n</ul>\n<div>\n\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "div",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "x"
+                            }
+                          ]
+                        }
+                      ],
+                      "attrs": {
+                        "classes": [
+                          "a"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            },
+            {
+              "type": "div",
+              "children": []
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- ::: a\n  x\n  :::\n\n:::\n\n:::\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1029/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-35",
+      "format": "html",
+      "input": "<p><em>Title</em>\n[a]: /u\n[b]: /u\n<a href=\"/u\">here</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "emphasis",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Title"
+                    }
+                  ]
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "[a]: /u"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "[b]: /u"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "here"
+                    }
+                  ],
+                  "href": "/u"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "/Title/\n[a]: /u\n[b]: /u\n[here](/u)\n"
+      },
+      "clauses": [
+        "C2-M-023"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1046/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-36",
+      "format": "html",
+      "input": "<dl>\n  <dt>t</dt>\n  <dd>\n    <p>d</p>\n    <blockquote><p>b</p></blockquote>\n  </dd>\n</dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "d"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "block_quote",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "b"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: t\n: d\n\n  > b\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1057/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-37",
+      "format": "html",
+      "input": "<dl>\n  <dt>&gt; a</dt>\n</dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "> a"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: > a\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1103/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-38",
+      "format": "html",
+      "input": "<div class=\"line-block\">\n  <p><span class=\"mention\"><strong>@bob</strong></span></p>\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "mention",
+                      "target": "bob",
+                      "kind": "user"
+                    }
+                  ]
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "line-block"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: line-block\n@bob\n:::\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1137/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-39",
+      "format": "html",
+      "input": "<img src=\"i.png\" alt=\"a\">\n<p>^ cap</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "i.png",
+                  "alt": "a"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "^ cap"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "![a](i.png)\n\n\\^ cap\n"
+      },
+      "clauses": [
+        "C2-M-050",
+        "C2-M-051"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-116/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-40",
+      "format": "html",
+      "input": "<dl>\n  <dt>t</dt>\n  <dd>\n    <dl>\n      <dt>t</dt>\n    </dl>\n    <p>u</p>\n  </dd>\n</dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "definition_list",
+                      "children": [
+                        {
+                          "type": "definition_term",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "t"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "u"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: t\n: :: t\n\n  u\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1162/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-41",
+      "format": "html",
+      "input": "<figure>\n  <p><span class=\"math display\" role=\"math\">\\[x\\]</span></p>\n  <figcaption>cap</figcaption>\n</figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "math",
+              "children": [
+                {
+                  "type": "math",
+                  "display": true,
+                  "value": "x"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "cap"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "$$`x`\n^ cap\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1198/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-42",
+      "format": "html",
+      "input": "<ol type=\"a\" start=\"13\">\n  <li>one</li>\n</ol>\n<ol type=\"i\" start=\"1001\">\n  <li>two</li>\n</ol>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "one"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "ordered",
+                "style": "a",
+                "delimiter": ".",
+                "start": 13
+              },
+              "spacing": "tight"
+            },
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "two"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "ordered",
+                "style": "i",
+                "delimiter": ".",
+                "start": 1001
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "m. one\nmi. two\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1207/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-43",
+      "format": "html",
+      "input": "<ul>\n  <li>a<br>\nb</li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        },
+                        {
+                          "type": "hard_break"
+                        },
+                        {
+                          "type": "text",
+                          "value": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 16,
+              "endOffset": 18
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "- a\\\n  b\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-122/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-44",
+      "format": "html",
+      "input": "<img src=\"\" alt=\"x\">",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "",
+                  "alt": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "![x]()\n"
+      },
+      "clauses": [
+        "C2-M-050",
+        "C2-M-051"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1227/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-45",
+      "format": "html",
+      "input": "<dl>\n  <dt>t</dt>\n  <dd>a<br>\nb</dd>\n</dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        },
+                        {
+                          "type": "hard_break"
+                        },
+                        {
+                          "type": "text",
+                          "value": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 29,
+              "endOffset": 31
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": ":: t\n: a\\\n  b\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-123/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-46",
+      "format": "html",
+      "input": "<figure>\n  <img src=\"i.png\" alt=\"x\">\n  <figcaption>c<br>\nd</figcaption>\n</figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "i.png",
+                  "alt": "x"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "c"
+                      },
+                      {
+                        "type": "hard_break"
+                      },
+                      {
+                        "type": "text",
+                        "value": "d"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 56,
+              "endOffset": 58
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "![x](i.png)\n^ c\\\n  d\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-124/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-47",
+      "format": "html",
+      "input": "<p>a<br>\nb</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a"
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "type": "text",
+                  "value": "b"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 8,
+              "endOffset": 10
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "a\\\nb\n"
+      },
+      "clauses": [
+        "C2-M-023"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1240/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-48",
+      "format": "html",
+      "input": "<p><em>a\nb</em></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "emphasis",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    },
+                    {
+                      "type": "soft_break"
+                    },
+                    {
+                      "type": "text",
+                      "value": "b"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "/a\nb/\n"
+      },
+      "clauses": [
+        "C2-M-023"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1242/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-49",
+      "format": "html",
+      "input": "<ul>\n  <li>a\n    <pre><code class=\"language-ts\">x\n</code></pre>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "code_block",
+                      "value": "x\n",
+                      "syntax": "ts"
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 11,
+              "endOffset": 17
+            }
+          },
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 11,
+              "endOffset": 17
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "- a\n\n  ```ts\n  x\n  ```\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1277/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-50",
+      "format": "html",
+      "input": "<div class=\"line-block\">\n  <p>Roses are red<br>\n&nbsp;&nbsp;Violets are blue</p>\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Roses are red"
+                    },
+                    {
+                      "type": "hard_break"
+                    },
+                    {
+                      "type": "text",
+                      "value": "  Violets are blue"
+                    }
+                  ]
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "line-block"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 47,
+              "endOffset": 76
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "::: line-block\nRoses are red\\\n  Violets are blue\n:::\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1315/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-51",
+      "format": "html",
+      "input": "<div class=\"code-group\">\n  <pre><code class=\"language-js\">a\n</code></pre>\n  <p>b</p>\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "code_block",
+                  "value": "a\n",
+                  "syntax": "js"
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "b"
+                    }
+                  ]
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "code-group"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: code-group\n```js\na\n```\n\nb\n:::\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1343/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-52",
+      "format": "html",
+      "input": "<div class=\"code-group\">\n  <pre><code class=\"language-js\">npm i\n</code></pre>\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "code_block",
+                  "value": "npm i\n",
+                  "syntax": "js"
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "code-group"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: code-group\n```js\nnpm i\n```\n:::\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1373/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-53",
+      "format": "html",
+      "input": "<ol type=\"a\">\n  <li>\n    <ul>\n      <li>\n        <ul>\n          <li>-</li>\n        </ul>\n      </li>\n    </ul>\n  </li>\n</ol>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "list",
+                      "children": [
+                        {
+                          "type": "list_item",
+                          "children": [
+                            {
+                              "type": "list",
+                              "children": [
+                                {
+                                  "type": "list_item",
+                                  "children": [
+                                    {
+                                      "type": "paragraph",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "value": "-"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "marker": {
+                                "kind": "bullet",
+                                "char": "-"
+                              },
+                              "spacing": "tight"
+                            }
+                          ]
+                        }
+                      ],
+                      "marker": {
+                        "kind": "bullet",
+                        "char": "-"
+                      },
+                      "spacing": "tight"
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "ordered",
+                "style": "a",
+                "delimiter": "."
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "a. - - -\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1378/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-54",
+      "format": "html",
+      "input": "<dl>\n  <dt>x {#id}</dt>\n  <dd>y</dd>\n</dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x {#id}"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: x {#id}\n: y\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1383/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-55",
+      "format": "html",
+      "input": "<ol type=\"i\" data-delim=\")\">\n  <li>\n    <blockquote><p>$$x$$\n&gt; ## H</p></blockquote>\n  </li>\n</ol>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "block_quote",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "$$x$$"
+                            },
+                            {
+                              "type": "soft_break"
+                            },
+                            {
+                              "type": "text",
+                              "value": "> ## H"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "ordered",
+                "style": "i",
+                "delimiter": ")"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "i) > $$x$$\n   > > ## H\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1386/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-56",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <ul>\n      <li>\n        <dl>\n          <dt>term</dt>\n        </dl>\n        <ul>\n          <li>-</li>\n        </ul>\n      </li>\n    </ul>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "list",
+                      "children": [
+                        {
+                          "type": "list_item",
+                          "children": [
+                            {
+                              "type": "definition_list",
+                              "children": [
+                                {
+                                  "type": "definition_term",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "term"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "list",
+                              "children": [
+                                {
+                                  "type": "list_item",
+                                  "children": [
+                                    {
+                                      "type": "paragraph",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "value": "-"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "marker": {
+                                "kind": "bullet",
+                                "char": "-"
+                              },
+                              "spacing": "tight"
+                            }
+                          ]
+                        }
+                      ],
+                      "marker": {
+                        "kind": "bullet",
+                        "char": "-"
+                      },
+                      "spacing": "tight"
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- - :: term\n\n    - -\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1387/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-57",
+      "format": "html",
+      "input": "<ol>\n  <li>\n    <div>\n      <blockquote>\n\n      </blockquote>\n    </div>\n  </li>\n</ol>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "div",
+                      "children": [
+                        {
+                          "type": "block_quote",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "ordered",
+                "style": "1",
+                "delimiter": "."
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ". :::\n  >\n  :::\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1388/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-58",
+      "format": "html",
+      "input": "<div>\n  <blockquote>\n    <div>\n\n    </div>\n  </blockquote>\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "block_quote",
+                  "children": [
+                    {
+                      "type": "div",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::::\n> :::\n>\n> :::\n::::\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1395/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-59",
+      "format": "html",
+      "input": "<div>\n  <ul>\n    <li>a\n      <div>\n\n      </div>\n    </li>\n  </ul>\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "list",
+                  "children": [
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "a"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "div",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ],
+                  "marker": {
+                    "kind": "bullet",
+                    "char": "-"
+                  },
+                  "spacing": "tight"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 21,
+              "endOffset": 29
+            }
+          },
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 21,
+              "endOffset": 29
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "::::\n- a\n\n  :::\n\n  :::\n::::\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1396/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-60",
+      "format": "html",
+      "input": "<blockquote>\n  <p>{.c}</p>\n  <h1 id=\"H\">H</h1>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "{.c}"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 1,
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "H"
+                    }
+                  ],
+                  "attrs": {
+                    "id": "H"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> {.c}\n>\n> {#H}\n> = H\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1398/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-61",
+      "format": "html",
+      "input": "<ul>\n  <li><p>a</p></li>\n  <li><p><a href=\"\">b</a></p></li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "link",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "b"
+                            }
+                          ],
+                          "href": ""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "loose"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- a\n\n- [b]()\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1402/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-62",
+      "format": "html",
+      "input": "<blockquote>\n  <ol type=\"i\" data-delim=\")\">\n    <li>\n      <div>\n        <dl>\n          <dt>term</dt>\n        </dl>\n      </div>\n    </li>\n  </ol>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "list",
+                  "children": [
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "type": "div",
+                          "children": [
+                            {
+                              "type": "definition_list",
+                              "children": [
+                                {
+                                  "type": "definition_term",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "term"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "marker": {
+                    "kind": "ordered",
+                    "style": "i",
+                    "delimiter": ")"
+                  },
+                  "spacing": "tight"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> i) :::\n>    :: term\n>    :::\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1408/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-63",
+      "format": "html",
+      "input": "<blockquote>\n  <div class=\"line-block\">\n    <p>a<br>\nb</p>\n  </div>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "div",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        },
+                        {
+                          "type": "hard_break"
+                        },
+                        {
+                          "type": "text",
+                          "value": "b"
+                        }
+                      ]
+                    }
+                  ],
+                  "attrs": {
+                    "classes": [
+                      "line-block"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 52,
+              "endOffset": 54
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "> ::: line-block\n> a\\\n> b\n> :::\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-141/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-64",
+      "format": "html",
+      "input": "<blockquote>\n  <ul>\n    <li>a\n      <h1 id=\"H\">H</h1>\n    </li>\n  </ul>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "list",
+                  "children": [
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "a"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "heading",
+                          "level": 1,
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "H"
+                            }
+                          ],
+                          "attrs": {
+                            "id": "H"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "marker": {
+                    "kind": "bullet",
+                    "char": "-"
+                  },
+                  "spacing": "tight"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 28,
+              "endOffset": 36
+            }
+          },
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 28,
+              "endOffset": 36
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "> - a\n>\n>   {#H}\n>   = H\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1411/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-65",
+      "format": "html",
+      "input": "<blockquote>\n  <ol type=\"a\" start=\"22\">\n    <li>x</li>\n  </ol>\n  <ol type=\"i\" start=\"6\" x=\"\">\n    <li>y</li>\n  </ol>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "list",
+                  "children": [
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "x"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "marker": {
+                    "kind": "ordered",
+                    "style": "a",
+                    "delimiter": ".",
+                    "start": 22
+                  },
+                  "spacing": "tight"
+                },
+                {
+                  "type": "list",
+                  "children": [
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "y"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "marker": {
+                    "kind": "ordered",
+                    "style": "i",
+                    "delimiter": ".",
+                    "start": 6
+                  },
+                  "spacing": "tight",
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "x",
+                        ""
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> v. x\n>\n> {x}\n> vi. y\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1482/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-66",
+      "format": "html",
+      "input": "<div>\n  <h1 id=\"A\">A</h1>\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "heading",
+                  "level": 1,
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "A"
+                    }
+                  ],
+                  "attrs": {
+                    "id": "A"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":::\n{#A}\n= A\n:::\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1507/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-67",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <h1 id=\"A\">A</h1>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "heading",
+                      "level": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "A"
+                        }
+                      ],
+                      "attrs": {
+                        "id": "A"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- {#A}\n  = A\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1508/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-68",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <div class=\"line-block\">\n      <p>a<br>\nb</p>\n    </div>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "div",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "a"
+                            },
+                            {
+                              "type": "hard_break"
+                            },
+                            {
+                              "type": "text",
+                              "value": "b"
+                            }
+                          ]
+                        }
+                      ],
+                      "attrs": {
+                        "classes": [
+                          "line-block"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 55,
+              "endOffset": 57
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "- ::: line-block\n  a\\\n  b\n  :::\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-155/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-69",
+      "format": "html",
+      "input": "<p>^*<a href=\"u\"><strong>[[</strong>^*<strong>[[</strong>^*<strong>[[</strong>^**x^]]^]]^]]</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "^*"
+                },
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "strong",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "[["
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "value": "^*"
+                    },
+                    {
+                      "type": "strong",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "[["
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "value": "^*"
+                    },
+                    {
+                      "type": "strong",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "[["
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "value": "^**x^]]^]]^]]"
+                    }
+                  ],
+                  "href": "u"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "^\\*[*[[*^\\*{*[[*}^\\*{*[[*}^**x^]]^]]^]]](u)\n"
+      },
+      "clauses": [
+        "C2-M-023"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1567/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-70",
+      "format": "html",
+      "input": "<blockquote>\n  <div class=\"line-block\" style=\"text-align: center;\">\n    <p>a</p>\n  </div>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "div",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        }
+                      ]
+                    }
+                  ],
+                  "attrs": {
+                    "classes": [
+                      "line-block"
+                    ],
+                    "keyValues": [
+                      [
+                        "align",
+                        "center"
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> {align=center}\n> ::: line-block\n> a\n> :::\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-161/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-71",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <blockquote>\n      <blockquote><p>+</p></blockquote>\n    </blockquote>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "block_quote",
+                      "children": [
+                        {
+                          "type": "block_quote",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "+"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- > > +\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1615/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-72",
+      "format": "html",
+      "input": "<ul>\n  <li>root\n    <ol>\n      <li>x</li>\n    </ol>\n    <h1 id=\"head\">head</h1>\n    <p>para</p>\n    <ol>\n      <li>x</li>\n    </ol>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "root"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list",
+                      "children": [
+                        {
+                          "type": "list_item",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "marker": {
+                        "kind": "ordered",
+                        "style": "1",
+                        "delimiter": "."
+                      },
+                      "spacing": "tight"
+                    },
+                    {
+                      "type": "heading",
+                      "level": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "head"
+                        }
+                      ],
+                      "attrs": {
+                        "id": "head"
+                      }
+                    },
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "para"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list",
+                      "children": [
+                        {
+                          "type": "list_item",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "marker": {
+                        "kind": "ordered",
+                        "style": "1",
+                        "delimiter": "."
+                      },
+                      "spacing": "tight"
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 11,
+              "endOffset": 20
+            }
+          },
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 11,
+              "endOffset": 20
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "- root\n  . x\n\n  {#head}\n  = head\n\n  para\n\n  . x\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1645/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-73",
+      "format": "html",
+      "input": "<ul>\n  <li>a\n    <ul>\n      <li>x</li>\n    </ul>\n    <hr>\n    <p>para</p>\n    <ul>\n      <li>y</li>\n    </ul>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list",
+                      "children": [
+                        {
+                          "type": "list_item",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "marker": {
+                        "kind": "bullet",
+                        "char": "-"
+                      },
+                      "spacing": "tight"
+                    },
+                    {
+                      "type": "thematic_break"
+                    },
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "para"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list",
+                      "children": [
+                        {
+                          "type": "list_item",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "y"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "marker": {
+                        "kind": "bullet",
+                        "char": "-"
+                      },
+                      "spacing": "tight"
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 11,
+              "endOffset": 17
+            }
+          },
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 11,
+              "endOffset": 17
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "- a\n  - x\n\n  ***\n\n  para\n\n  - y\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1646/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-74",
+      "format": "html",
+      "input": "<blockquote>\n  <ul>\n    <li>a\n      <ul>\n        <li>x</li>\n      </ul>\n      <h1 id=\"h\">h</h1>\n      <p>para</p>\n      <ul>\n        <li>y</li>\n      </ul>\n    </li>\n  </ul>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "list",
+                  "children": [
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "a"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "list",
+                          "children": [
+                            {
+                              "type": "list_item",
+                              "children": [
+                                {
+                                  "type": "paragraph",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "x"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "marker": {
+                            "kind": "bullet",
+                            "char": "-"
+                          },
+                          "spacing": "tight"
+                        },
+                        {
+                          "type": "heading",
+                          "level": 1,
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "h"
+                            }
+                          ],
+                          "attrs": {
+                            "id": "h"
+                          }
+                        },
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "para"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "list",
+                          "children": [
+                            {
+                              "type": "list_item",
+                              "children": [
+                                {
+                                  "type": "paragraph",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "y"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "marker": {
+                            "kind": "bullet",
+                            "char": "-"
+                          },
+                          "spacing": "tight"
+                        }
+                      ]
+                    }
+                  ],
+                  "marker": {
+                    "kind": "bullet",
+                    "char": "-"
+                  },
+                  "spacing": "tight"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 28,
+              "endOffset": 36
+            }
+          },
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 28,
+              "endOffset": 36
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "> - a\n>   - x\n>\n>   {#h}\n>   = h\n>\n>   para\n>\n>   - y\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1649/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-75",
+      "format": "html",
+      "input": "<ul>\n  <li>a\n    <h1 id=\"h\">h</h1>\n    <ul>\n      <li>x</li>\n    </ul>\n    <p>para</p>\n    <ul>\n      <li>y</li>\n    </ul>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "heading",
+                      "level": 1,
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "h"
+                        }
+                      ],
+                      "attrs": {
+                        "id": "h"
+                      }
+                    },
+                    {
+                      "type": "list",
+                      "children": [
+                        {
+                          "type": "list_item",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "marker": {
+                        "kind": "bullet",
+                        "char": "-"
+                      },
+                      "spacing": "tight"
+                    },
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "para"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list",
+                      "children": [
+                        {
+                          "type": "list_item",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "y"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "marker": {
+                        "kind": "bullet",
+                        "char": "-"
+                      },
+                      "spacing": "tight"
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 11,
+              "endOffset": 17
+            }
+          },
+          {
+            "code": "import-whitespace-normalized",
+            "range": {
+              "startOffset": 11,
+              "endOffset": 17
+            }
+          }
+        ],
+        "lossesComplete": true,
+        "carve": "- a\n\n  {#h}\n  = h\n\n  - x\n\n  para\n\n  - y\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1652/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-76",
+      "format": "html",
+      "input": "<dl>\n  <dt>t</dt>\n  <dd>\n    <pre><code>y\n</code></pre>\n  </dd>\n</dl>\n<p>—yaml\nk: v\n—</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "code_block",
+                      "value": "y\n"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "—yaml"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "k: v"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "—"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: t\n: ```\n  y\n  ```\n\n—yaml\nk: v\n—\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1668/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-77",
+      "format": "html",
+      "input": "<dl>\n  <dt>t</dt>\n  <dd>d</dd>\n</dl>\n<ul>\n  <li>b</li>\n</ul>\n<p>—yaml\nk: v\n—</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "d"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "—yaml"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "k: v"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "—"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: t\n: d\n\n- b\n\n—yaml\nk: v\n—\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1688/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-78",
+      "format": "html",
+      "input": "<dl>\n  <dt>t</dt>\n  <dd>d</dd>\n</dl>\n<ol start=\"3\">\n  <li>b</li>\n</ol>\n<p>—json\nk: v\n—</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "d"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "ordered",
+                "style": "1",
+                "delimiter": ".",
+                "start": 3
+              },
+              "spacing": "tight"
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "—json"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "k: v"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "—"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: t\n: d\n\n{start=3}\n. b\n\n—json\nk: v\n—\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1690/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-79",
+      "format": "html",
+      "input": "<ol>\n  <li>x</li>\n</ol>\n<dl>\n  <dt>t</dt>\n  <dd>d</dd>\n</dl>\n<ul>\n  <li>b\nc</li>\n</ul>\n<p>—json\nk: v\n—</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "ordered",
+                "style": "1",
+                "delimiter": "."
+              },
+              "spacing": "tight"
+            },
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "d"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "b"
+                        },
+                        {
+                          "type": "soft_break"
+                        },
+                        {
+                          "type": "text",
+                          "value": "c"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "—json"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "k: v"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "text",
+                  "value": "—"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ". x\n\n:: t\n: d\n\n- b\n  c\n\n—json\nk: v\n—\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1693/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-80",
+      "format": "html",
+      "input": "<blockquote>\n  <h1 id=\"a-b\">a\nb</h1>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "heading",
+                  "level": 1,
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    },
+                    {
+                      "type": "soft_break"
+                    },
+                    {
+                      "type": "text",
+                      "value": "b"
+                    }
+                  ],
+                  "attrs": {
+                    "id": "a-b"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> {#a-b}\n> = a\n>   b\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1733/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-81",
+      "format": "html",
+      "input": "<p>a {% b</p>\n<pre><code>c %}\n</code></pre>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a {% b"
+                }
+              ]
+            },
+            {
+              "type": "code_block",
+              "value": "c %}\n"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "a {% b\n\n```\nc %}\n```\n"
+      },
+      "clauses": [
+        "C2-M-023"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1734/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-82",
+      "format": "html",
+      "input": "<blockquote><p>a <img src=\"i.png\" alt=\"\"></p></blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a "
+                    },
+                    {
+                      "type": "image",
+                      "src": "i.png",
+                      "decorative": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> a ![](i.png)\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1775/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-83",
+      "format": "html",
+      "input": "<blockquote><p><strong>x **b** y</strong></p></blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "strong",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x **b** y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> *x \\*\\*b** y*\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1777/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-84",
+      "format": "html",
+      "input": "<dl>\n  <dt>a</dt>\n</dl>\n<p>b</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "b"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: a\n\nb\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1826/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-85",
+      "format": "html",
+      "input": "<dl>\n  <dt>Term</dt>\n</dl>\n<blockquote><p>q</p></blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Term"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "q"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: Term\n\n> q\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1859/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-86",
+      "format": "html",
+      "input": "<blockquote><p><span class=\"math inline\" role=\"math\">\\(x\\)</span></p></blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "math",
+                      "display": false,
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> $`x`\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-186/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-87",
+      "format": "html",
+      "input": "<figure>\n  <img src=\"a.png\" alt=\"a\">\n  <figcaption>one</figcaption>\n</figure>\n<p>^ two</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "a.png",
+                  "alt": "a"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "one"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "^ two"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "![a](a.png)\n^ one\n\n\\^ two\n"
+      },
+      "clauses": [
+        "C2-M-042",
+        "C2-M-043",
+        "C2-M-118"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-1861/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-88",
+      "format": "html",
+      "input": "<blockquote><p><a href=\"\">x</a> b</p></blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "link",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ],
+                      "href": ""
+                    },
+                    {
+                      "type": "text",
+                      "value": " b"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> [x]() b\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-197/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-89",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <div>\n      <dl>\n        <dt>t</dt>\n        <dd>x\n- y</dd>\n      </dl>\n    </div>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "div",
+                      "children": [
+                        {
+                          "type": "definition_list",
+                          "children": [
+                            {
+                              "type": "definition_term",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "t"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "definition_description",
+                              "children": [
+                                {
+                                  "type": "paragraph",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "x"
+                                    },
+                                    {
+                                      "type": "soft_break"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "value": "- y"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- :::\n  :: t\n  : x\n    \\- y\n  :::\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-2014/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-90",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <div>\n      <dl>\n        <dt>t</dt>\n        <dd>\n          <p>x</p>\n          <ul>\n            <li>y</li>\n          </ul>\n        </dd>\n      </dl>\n    </div>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "div",
+                      "children": [
+                        {
+                          "type": "definition_list",
+                          "children": [
+                            {
+                              "type": "definition_term",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "t"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "definition_description",
+                              "children": [
+                                {
+                                  "type": "paragraph",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "x"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "list",
+                                  "children": [
+                                    {
+                                      "type": "list_item",
+                                      "children": [
+                                        {
+                                          "type": "paragraph",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "value": "y"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "marker": {
+                                    "kind": "bullet",
+                                    "char": "-"
+                                  },
+                                  "spacing": "tight"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- :::\n  :: t\n  : x\n\n    - y\n  :::\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-2016/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-91",
+      "format": "html",
+      "input": "<blockquote>\n  <pre><code>a\n</code></pre>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "code_block",
+                  "value": "a\n"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> ```\n> a\n> ```\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-2044/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-92",
+      "format": "html",
+      "input": "<ol>\n  <li>\n    <dl>\n      <dt>t</dt>\n    </dl>\n    <ol>\n      <li>x</li>\n    </ol>\n  </li>\n</ol>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "definition_list",
+                      "children": [
+                        {
+                          "type": "definition_term",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "t"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "list",
+                      "children": [
+                        {
+                          "type": "list_item",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "marker": {
+                        "kind": "ordered",
+                        "style": "1",
+                        "delimiter": "."
+                      },
+                      "spacing": "tight"
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "ordered",
+                "style": "1",
+                "delimiter": "."
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ". :: t\n\n  . x\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-2131/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-93",
+      "format": "html",
+      "input": "<blockquote>\n  <ul>\n    <li>\n      <dl>\n        <dt>t</dt>\n      </dl>\n      <ul>\n        <li>x</li>\n      </ul>\n    </li>\n  </ul>\n</blockquote>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "list",
+                  "children": [
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "type": "definition_list",
+                          "children": [
+                            {
+                              "type": "definition_term",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "t"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "list",
+                          "children": [
+                            {
+                              "type": "list_item",
+                              "children": [
+                                {
+                                  "type": "paragraph",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "x"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "marker": {
+                            "kind": "bullet",
+                            "char": "-"
+                          },
+                          "spacing": "tight"
+                        }
+                      ]
+                    }
+                  ],
+                  "marker": {
+                    "kind": "bullet",
+                    "char": "-"
+                  },
+                  "spacing": "tight"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "> - :: t\n>\n>   - x\n"
+      },
+      "clauses": [
+        "C2-M-029"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-2133/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-94",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <div>\n      <dl>\n        <dt>t\n- x</dt>\n      </dl>\n    </div>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "div",
+                      "children": [
+                        {
+                          "type": "definition_list",
+                          "children": [
+                            {
+                              "type": "definition_term",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "t"
+                                },
+                                {
+                                  "type": "soft_break"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "- x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- :::\n  :: t\n     - x\n  :::\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-2135/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-95",
+      "format": "html",
+      "input": "<ul>\n  <li>\n    <figure>\n      <img src=\"a.png\" alt=\"a\">\n      <figcaption>c</figcaption>\n    </figure>\n    <ul>\n      <li>x</li>\n    </ul>\n  </li>\n</ul>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "role": "image",
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "a.png",
+                          "alt": "a"
+                        }
+                      ],
+                      "caption": {
+                        "type": "caption",
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "c"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "list",
+                      "children": [
+                        {
+                          "type": "list_item",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "marker": {
+                        "kind": "bullet",
+                        "char": "-"
+                      },
+                      "spacing": "tight"
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "bullet",
+                "char": "-"
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "- ![a](a.png)\n  ^ c\n  - x\n"
+      },
+      "clauses": [
+        "C2-M-031"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-2139/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-96",
+      "format": "html",
+      "input": "<div class=\"line-block\">\n  <p><em>a&nbsp;&nbsp;b</em> c</p>\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "emphasis",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a  b"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "value": " c"
+                    }
+                  ]
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "line-block"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: line-block\n/a  b/ c\n:::\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-2144/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-97",
+      "format": "html",
+      "input": "<div class=\"line-block\">\n  <p><code>a  b\tc</code>&nbsp;&nbsp;d</p>\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "code",
+                      "value": "a  b\tc"
+                    },
+                    {
+                      "type": "text",
+                      "value": "  d"
+                    }
+                  ]
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "line-block"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "::: line-block\n`a  b\tc`  d\n:::\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-2145/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-98",
+      "format": "html",
+      "input": "<img src=\"a.png\" alt=\"x\">\n<div class=\"line-block\">\n  <p>a</p>\n</div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "a.png",
+                  "alt": "x"
+                }
+              ]
+            },
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    }
+                  ]
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "line-block"
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "![x](a.png)\n\n::: line-block\na\n:::\n"
+      },
+      "clauses": [
+        "C2-M-050",
+        "C2-M-051"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-216/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-99",
+      "format": "html",
+      "input": "<div>\n\n</div>\n<blockquote>\n\n</blockquote>\n<pre><code></code></pre>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": []
+            },
+            {
+              "type": "block_quote",
+              "children": []
+            },
+            {
+              "type": "code_block",
+              "value": ""
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":::\n\n:::\n\n>\n\n```\n```\n"
+      },
+      "clauses": [
+        "C2-M-024",
+        "C2-M-029",
+        "C2-M-035"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-217/rendered-html"
+      }
+    },
+    {
+      "id": "sweep-100",
+      "format": "html",
+      "input": "<dl>\n  <dt>t</dt>\n  <dd>\n    <pre><code>x\n</code></pre>\n  </dd>\n</dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ]
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "code_block",
+                      "value": "x\n"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": ":: t\n: ```\n  x\n  ```\n"
+      },
+      "clauses": [
+        "C2-M-036"
+      ],
+      "origin": {
+        "sweep": "import/clause-cases.json/CC-2267/rendered-html"
+      }
+    }
+  ]
+}

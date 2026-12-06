@@ -1,0 +1,1444 @@
+{
+  "format": "html",
+  "cases": [
+    {
+      "id": "ticket-carve-7686",
+      "format": "html",
+      "input": "<marquee><a onclick=x href=/u>inside</marquee><a href=/v>outside</a>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "span",
+                  "children": [
+                    {
+                      "type": "link",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "inside"
+                        }
+                      ],
+                      "href": "/u"
+                    }
+                  ]
+                },
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "outside"
+                    }
+                  ],
+                  "href": "/v"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 9,
+              "endOffset": 36
+            }
+          }
+        ]
+      },
+      "clauses": [
+        "C2-M-081"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7686"
+      }
+    },
+    {
+      "id": "ticket-carve-7683",
+      "format": "html",
+      "input": "<p><a href='/u' onclick='x'>before<table><tr><td><a href='/v'>inside</a></td></tr></table>after</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "before"
+                    }
+                  ],
+                  "href": "/u"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "link",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "inside"
+                                    }
+                                  ],
+                                  "href": "/v"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "after"
+                    }
+                  ],
+                  "href": "/u"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 3,
+              "endOffset": 34
+            }
+          },
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 3,
+              "endOffset": 99
+            }
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-M-081"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7683"
+      }
+    },
+    {
+      "id": "ticket-carve-7681",
+      "format": "html",
+      "input": "<p><a onclick=x><em>a<a>b</a></em></a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "emphasis",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    }
+                  ]
+                },
+                {
+                  "type": "emphasis",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "b"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 3,
+              "endOffset": 21
+            }
+          }
+        ],
+        "carve": "/a/{/b/}\n"
+      },
+      "clauses": [
+        "C2-M-081"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7681"
+      }
+    },
+    {
+      "id": "ticket-carve-7550",
+      "format": "html",
+      "input": "<section id=a class=b data-carve-tight><h1>T</h1></section>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 1,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "T"
+                }
+              ],
+              "attrs": {
+                "id": "a"
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 59
+            }
+          },
+          {
+            "code": "import-carrier-ignored",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 59
+            }
+          }
+        ],
+        "carve": "{#a}\n= T\n",
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-M-009"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7550"
+      }
+    },
+    {
+      "id": "ticket-carve-7547",
+      "format": "html",
+      "input": "<figure lang=\"fr\" title=\"a\"><blockquote lang=\"de\" title=\"b\"><p>x</p></blockquote><figcaption>c</figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "block_quote",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ],
+              "lang": "de",
+              "attrs": {
+                "keyValues": [
+                  [
+                    "title",
+                    "b"
+                  ]
+                ]
+              },
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "c"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 116
+            }
+          },
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 116
+            }
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-M-043",
+        "C2-M-082"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7547"
+      }
+    },
+    {
+      "id": "ticket-carve-7515",
+      "format": "html",
+      "input": "<p><a data-carve-ref=\"a]b\" data-carve-ref-collapsed></a>x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-carrier-ignored",
+            "range": {
+              "startOffset": 3,
+              "endOffset": 56
+            }
+          }
+        ],
+        "carve": "x\n"
+      },
+      "clauses": [
+        "C2-H-185",
+        "C2-M-050"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7515"
+      }
+    },
+    {
+      "id": "ticket-carve-7463",
+      "format": "html",
+      "input": "<div class=\"line-block\" data-carve-line-block=\"\"><p>a<br><em></em></p></div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "line_block",
+              "children": [
+                {
+                  "type": "line",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    },
+                    {
+                      "type": "hard_break"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "::: |\na\\\n:::\n",
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-M-069"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7463"
+      }
+    },
+    {
+      "id": "ticket-carve-7441",
+      "format": "html",
+      "input": "<p>x <a href=\"/u\" data-carve-ref=\"b\" data-carve-ref-shortcut=\"\" id=\"r\">b</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x "
+                },
+                {
+                  "type": "link",
+                  "key": "b",
+                  "namespace": "link",
+                  "refForm": "full",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "b"
+                    }
+                  ],
+                  "attrs": {
+                    "id": "r"
+                  },
+                  "href": "/u"
+                }
+              ]
+            },
+            {
+              "type": "link_reference_definition",
+              "key": "b",
+              "namespace": "link",
+              "href": "/u"
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-carrier-ignored",
+            "range": {
+              "startOffset": 5,
+              "endOffset": 76
+            }
+          }
+        ],
+        "carve": "x [b][b]{#r}\n\n[b]: /u\n"
+      },
+      "clauses": [
+        "C2-H-185"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7441"
+      }
+    },
+    {
+      "id": "ticket-carve-7257",
+      "format": "html",
+      "input": "<dl><dt>term</dt></dl><p>: | A | B |</p><table><tr><td>x</td><td>y</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "term"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": ": | A | B |"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "type": "table_column"
+                },
+                {
+                  "type": "table_column"
+                }
+              ],
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "y"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": ":: term\n\n\\: \\| A | B |\n\n| x | y |\n",
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-M-001"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7257"
+      }
+    },
+    {
+      "id": "ticket-carve-js-6266",
+      "format": "html",
+      "input": "<section id=a data-carve-snippet=\"1:inline:$x\"><h1>T</h1></section>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "heading",
+              "level": 1,
+              "children": [
+                {
+                  "type": "text",
+                  "value": "T"
+                }
+              ],
+              "attrs": {
+                "id": "a"
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "{#a}\n= T\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-H-184",
+        "C2-M-009"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-js#6266"
+      }
+    },
+    {
+      "id": "ticket-carve-js-6194",
+      "format": "html",
+      "input": "<dl><dt lang=\"de\" title=\"t\">a</dt><dd>b</dd></dl>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    }
+                  ],
+                  "lang": "de",
+                  "attrs": {
+                    "keyValues": [
+                      [
+                        "title",
+                        "t"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "type": "definition_description",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "field-unspellable",
+            "path": "/children/0/children/0/attrs"
+          },
+          {
+            "code": "field-unspellable",
+            "path": "/children/0/children/0/lang"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-W-011",
+        "C2-W-117"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-js#6194"
+      }
+    },
+    {
+      "id": "ticket-carve-js-6191",
+      "format": "html",
+      "input": "<p><img src=\"/o\" alt=\"x\n%% y\" data-carve-ref=\"r\" data-carve-ref-shortcut></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "image",
+                  "key": "r",
+                  "namespace": "link",
+                  "refForm": "full",
+                  "alt": "x\n%% y",
+                  "src": "/o"
+                }
+              ]
+            },
+            {
+              "type": "link_reference_definition",
+              "key": "r",
+              "namespace": "link",
+              "href": "/o"
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-carrier-ignored",
+            "range": {
+              "startOffset": 3,
+              "endOffset": 3
+            }
+          }
+        ],
+        "carve": "![x\n%% y][r]\n\n[r]: /o\n",
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-B-197",
+        "C2-M-023"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-js#6191"
+      }
+    },
+    {
+      "id": "ticket-carve-js-6189",
+      "format": "html",
+      "input": "<table><caption><img src=\"/o\" alt=\"a&#13;b\"></caption><tr><td>h</td></tr></table>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ],
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "h"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "/o",
+                        "alt": "a\rb"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "| h |\n^ ![a\rb](/o)\n"
+      },
+      "clauses": [
+        "C2-M-023",
+        "C2-M-050"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-js#6189"
+      }
+    },
+    {
+      "id": "ticket-carve-js-6182",
+      "format": "html",
+      "input": "<p><span class=\"comment-start\" data-comment-id=\"c\">n</span><img src=\"/o\" alt=\"k\" title=\"a\nb\"><span class=\"comment-end\" data-comment-id=\"c\"></span></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "critic_comment",
+                  "value": "n"
+                },
+                {
+                  "type": "image",
+                  "src": "/o",
+                  "alt": "k",
+                  "tooltip": "a b"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-structure-repaired"
+          },
+          {
+            "code": "import-whitespace-normalized"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-M-050"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-js#6182"
+      }
+    },
+    {
+      "id": "ticket-carve-js-6173",
+      "format": "html",
+      "input": "<figure><img src=\"i\" alt=\"x\"><figcaption><div>&nbsp;</div></figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "i",
+                  "alt": "x"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "div",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": " "
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/caption/children/0"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-W-124"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-js#6173"
+      }
+    },
+    {
+      "id": "ticket-carve-php-6567",
+      "format": "html",
+      "input": "<p data-carve-generated-id id=\"a\">x</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ],
+              "attrs": {
+                "id": "a"
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-carrier-ignored",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 39
+            }
+          }
+        ]
+      },
+      "clauses": [
+        "C2-M-009"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-php#6567"
+      }
+    },
+    {
+      "id": "ticket-carve-php-6562",
+      "format": "html",
+      "input": "<p>x <a href=\"#k\" data-carve-autolink>#k</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x "
+                },
+                {
+                  "type": "autolink",
+                  "href": "#k"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/1"
+          }
+        ]
+      },
+      "clauses": [
+        "C2-W-011",
+        "C2-W-117"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-php#6562"
+      }
+    },
+    {
+      "id": "ticket-carve-php-6554",
+      "format": "html",
+      "input": "<figure><img src=\"i\" alt=\"x\"><figcaption><img src=\"j\" alt=\"y\"></figcaption></figure>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "i",
+                  "alt": "x"
+                }
+              ],
+              "caption": {
+                "type": "caption",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "j",
+                        "alt": "y"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "field-unspellable",
+            "path": "/children/0/caption/children/0/role"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-W-117"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-php#6554"
+      }
+    },
+    {
+      "id": "ticket-carve-php-6549",
+      "format": "html",
+      "input": "<p><a href=\"/o\" data-carve-ref=\"k`b\">k`b</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "k`b"
+                    }
+                  ],
+                  "href": "/o",
+                  "key": "k`b",
+                  "namespace": "link",
+                  "refForm": "full"
+                }
+              ]
+            },
+            {
+              "type": "link_reference_definition",
+              "key": "k`b",
+              "namespace": "link",
+              "href": "/o"
+            }
+          ]
+        },
+        "losses": []
+      },
+      "clauses": [
+        "C2-M-068"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-php#6549"
+      }
+    },
+    {
+      "id": "ticket-carve-php-6495",
+      "format": "html",
+      "input": "<div class=\"line-block\" data-carve-line-block=\"\"><p>z<br>&#12;</p></div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "line_block",
+              "children": [
+                {
+                  "type": "line",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "z"
+                    }
+                  ]
+                },
+                {
+                  "type": "line",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "\f"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-M-018"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-php#6495"
+      }
+    },
+    {
+      "id": "ticket-carve-php-6396",
+      "format": "html",
+      "input": "<div><p>*[HTML]: Hyper Text</p><p>x\nThe HTML spec.</p></div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "*[HTML]: Hyper Text"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    },
+                    {
+                      "type": "soft_break"
+                    },
+                    {
+                      "type": "text",
+                      "value": "The HTML spec."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": ":::\n*[HTML]: Hyper Text\n\nx\nThe HTML spec.\n:::\n",
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-M-001"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-php#6396"
+      }
+    },
+    {
+      "id": "ticket-carve-rs-5354",
+      "format": "html",
+      "input": "<div class=\"line-block\" data-carve-line-block=\"\"><p><code>a\n\nb</code></p></div>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "line_block",
+              "children": [
+                {
+                  "type": "line",
+                  "children": [
+                    {
+                      "type": "code",
+                      "value": "a\n\nb"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-W-124"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-rs#5354"
+      }
+    },
+    {
+      "id": "ticket-carve-rs-5192",
+      "format": "html",
+      "input": "<p><em><strong>{*a</strong></em><strong>} b</strong>/</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "emphasis",
+                  "children": [
+                    {
+                      "type": "strong",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "{*a"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "strong",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "} b"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "value": "/"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "/*{*a*/*} b*/\n",
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-M-001"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-rs#5192"
+      }
+    },
+    {
+      "id": "ticket-carve-js-6165",
+      "format": "html",
+      "input": "<p><img src=\"javascript:x\" alt=\"q\" data-carve-ref=\"a]b\" data-carve-ref-collapsed></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "q"
+                }
+              ]
+            }
+          ]
+        },
+        "carve": "q\n",
+        "losses": [
+          {
+            "code": "import-destination-denied",
+            "range": {
+              "startOffset": 3,
+              "endOffset": 3
+            }
+          },
+          {
+            "code": "import-carrier-ignored",
+            "range": {
+              "startOffset": 3,
+              "endOffset": 3
+            }
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-M-051",
+        "C2-H-185"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-js#6165"
+      }
+    },
+    {
+      "id": "ticket-carve-7686-table",
+      "format": "html",
+      "input": "<table><tr><td><a onclick=x href=/u>inside</td></tr></table><a href=/v>outside</a>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "link",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "inside"
+                                    }
+                                  ],
+                                  "href": "/u"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "outside"
+                    }
+                  ],
+                  "href": "/v"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 15,
+              "endOffset": 42
+            }
+          }
+        ]
+      },
+      "clauses": [
+        "C2-M-081"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7686"
+      }
+    },
+    {
+      "id": "ticket-carve-7563",
+      "format": "html",
+      "input": "<ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li><ul><li>x</li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul>",
+      "options": {},
+      "expected": {
+        "refusal": "import-input-invalid",
+        "losses": []
+      },
+      "clauses": [
+        "C2-M-006"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7563"
+      }
+    }
+  ]
+}

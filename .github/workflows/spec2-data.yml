@@ -11,7 +11,9 @@ on:
       - 'scripts/spec2-trees.mjs'
       - 'scripts/spec2-unicode.mjs'
       - 'scripts/spec2-conformance.mjs'
+      - 'scripts/import-fixtures-check.mjs'
       - 'scripts/lib/spec2-examples.mjs'
+      - 'package.json'
       - '.github/workflows/spec2-data.yml'
   pull_request:
     branches: [main]
@@ -21,7 +23,9 @@ on:
       - 'scripts/spec2-trees.mjs'
       - 'scripts/spec2-unicode.mjs'
       - 'scripts/spec2-conformance.mjs'
+      - 'scripts/import-fixtures-check.mjs'
       - 'scripts/lib/spec2-examples.mjs'
+      - 'package.json'
       - '.github/workflows/spec2-data.yml'
 
 # A newer push to a pull request or branch cancels the older run; schedules and
@@ -39,9 +43,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: ./.github/actions/npm-ci
         with:
           node-version: 24
       - run: npm run spec2:data
+        env:
+          IMPORT_FIXTURES_BASE: ${{ github.event_name == 'push' && github.event.before || 'origin/main' }}
       # Fetches UnicodeData.txt of the pinned version and regenerates the category ranges.
       - run: npm run spec2:unicode

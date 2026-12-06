@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "formats": {
+    "html": {
+      "files": [
+        "html/examples.json",
+        "html/rows.json",
+        "html/sweep.json",
+        "html/tickets.json"
+      ],
+      "expectedFails": {
+        "js": [
+          "ticket-carve-7441",
+          "ticket-carve-7515",
+          "ticket-carve-7547",
+          "ticket-carve-js-6165",
+          "ticket-carve-js-6173",
+          "ticket-carve-js-6191",
+          "ticket-carve-js-6194",
+          "ticket-carve-php-6554"
+        ],
+        "php": [
+          "example-41",
+          "row-adapters-generic",
+          "row-elements-body",
+          "row-elements-html",
+          "ticket-carve-7257",
+          "ticket-carve-7441",
+          "ticket-carve-7515",
+          "ticket-carve-7681",
+          "ticket-carve-7683",
+          "ticket-carve-7686-table",
+          "ticket-carve-js-6165",
+          "ticket-carve-js-6191",
+          "ticket-carve-php-6396",
+          "ticket-carve-php-6495",
+          "ticket-carve-php-6554",
+          "ticket-carve-php-6562",
+          "ticket-carve-php-6567"
+        ],
+        "rs": [
+          "ticket-carve-7257",
+          "ticket-carve-7441",
+          "ticket-carve-7547",
+          "ticket-carve-7550",
+          "ticket-carve-7683",
+          "ticket-carve-7686",
+          "ticket-carve-7686-table",
+          "ticket-carve-js-6165",
+          "ticket-carve-js-6173",
+          "ticket-carve-js-6191",
+          "ticket-carve-js-6194",
+          "ticket-carve-php-6554",
+          "ticket-carve-php-6562",
+          "ticket-carve-php-6567",
+          "ticket-carve-rs-5354"
+        ]
+      }
+    }
+  }
+}
