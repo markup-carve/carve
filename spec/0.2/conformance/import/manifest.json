@@ -11,12 +11,8 @@
       "expectedFails": {
         "js": [
           "ticket-carve-7441",
-          "ticket-carve-7515",
-          "ticket-carve-7547",
           "ticket-carve-js-6165",
-          "ticket-carve-js-6173",
           "ticket-carve-js-6191",
-          "ticket-carve-js-6194",
           "ticket-carve-php-6554"
         ],
         "php": [
