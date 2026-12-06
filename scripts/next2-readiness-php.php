@@ -8,6 +8,7 @@ use MarkupCarve\Carve2\Extension\DocumentTransform;
 use MarkupCarve\Carve2\Extension\Tabs;
 use MarkupCarve\Carve2\Json\TreeEncoder;
 use MarkupCarve\Carve2\Json\TreeReader;
+use MarkupCarve\Carve2\Node;
 use MarkupCarve\Carve2\Snippet\Expander as SnippetExpander;
 
 function withoutSourcePositions(array $value): array
@@ -41,6 +42,8 @@ if (!class_exists(Carve2::class)) {
         }
     });
 }
+// A parameter type does not autoload, so the alias the callbacks below declare must exist before they run.
+class_exists(Node::class);
 
 function optionsOf(array $case): array
 {
@@ -112,7 +115,7 @@ function optionsOf(array $case): array
     // The harness function of conformance/README.md ("Options").
     if (is_array($options['codeBlockRenderer'] ?? null)) {
         $spec = $options['codeBlockRenderer'];
-        $options['codeBlockRenderer'] = static function ($node, string $default) use ($spec): mixed {
+        $options['codeBlockRenderer'] = static function (Node $node, string $default) use ($spec): mixed {
             $syntax = $node->f['syntax'] ?? null;
             $result = $spec['result'] ?? null;
             if ((array_key_exists('syntax', $spec) && $syntax !== $spec['syntax']) || $result === null) {
@@ -134,11 +137,12 @@ function optionsOf(array $case): array
 /**
  * conformance/schema.json `host.documentTransforms`: insert after a pointer, set a heading level or a text value.
  * The steps edit the native view in place, so the marks the engine keeps on it (authored snippet nodes) survive.
+ * The callbacks declare the engine node: the typed carve-php facade (carve-php#6658) hands readonly nodes to the rest.
  */
 function hostTransforms(array $host): array
 {
     return array_map(static function (array $entry): DocumentTransform {
-        return new DocumentTransform($entry['name'], static function ($view) use ($entry) {
+        return new DocumentTransform($entry['name'], static function (Node $view) use ($entry): Node {
             $steps = explode('/', substr($entry['after'], 1));
             $index = (int)array_pop($steps);
             $list = &nativeList($view, $steps);
