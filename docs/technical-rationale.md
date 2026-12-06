@@ -572,8 +572,9 @@ references that resolve to headings, admonitions, abbreviations, comments,
 mentions and tags, snippets, and target-aware rendering - are the subject of
 the section above and of the [Case Study](./case-study/). 0.1 also had a broad `+`
 list continuation line. 0.2 keeps only a lone `+` at column 0 directly under a
-list item or quote, and `- +` on a marker line (C2-B-240 to C2-B-253); any
-other block that belongs to an item is indented under the item.
+list item or quote, and a marker line whose content is `+`, such as `- +` or
+`1. +` (C2-B-240 to C2-B-253); any other block that belongs to an item is
+indented under the item.
 
 ## What 0.2 adds to the design
 

@@ -22,7 +22,7 @@ Most entries were decided for 0.1, and the reasoning is kept as it was argued. W
 | `---` as a break | Use `***`; a hyphen run is not a thematic break. |
 | Tilde code fences | Use a backtick fence. |
 | GFM table separator | Mark header cells with `|=`. |
-| `+` as a broad list continuation (indented, or under a footnote, description or div) | Indent the following block within its owner. Only a lone column-0 `+` directly under a list item or quote, or `- +`, attaches the next block (C2-B-240 to C2-B-253). |
+| `+` as a broad list continuation (indented, or under a footnote, description or div) | Indent the following block within its owner. Only a lone column-0 `+` directly under a list item or quote, or a marker line whose content is `+` (`- +`, `1. +`, `- [ ] +`), attaches the next block (C2-B-240 to C2-B-253). |
 | Implicit raw HTML | Use an explicit raw form and an enabled host policy. |
 
 In a 0.1 document, `carve upgrade` rewrites `---` breaks, tilde fences, GFM separator rows, `+` continuation lines that 0.2 reads differently and bare `_` and `~` pairs, and reports raw HTML for review. `**` and `~~` were already text in 0.1, so it leaves them as they are.
