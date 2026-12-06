@@ -1206,7 +1206,7 @@ The table audits the remaining 0.1 function exports. Many moved to `@markup-carv
 | `inspectColonFences` | The lint rule `colon-fence-length-mismatch`, on by default, reports what this helper found. |
 | `isDirectiveShape` | Parse the source: a directive the parser recognizes is an `include` node, made only by a block line (C2-N-002, C2-B-156). There is no inline include. |
 | `isSmartQuoteLocaleSupported` | The `isSmartQuoteLocaleSupported` helper in `@markup-carve/carve/extensions`. |
-| `migrateBbcode` | `importDocument(source, { from: 'bbcode' })` of `@markup-carve/carve/import`, or `carve import --from bbcode`. The importer is outside the 0.2 specification (C2-T-003). |
+| `migrateBbcode` | `importDocument(source, { from: 'bbcode' })` of `@markup-carve/carve/import`, or `carve import --from bbcode`. C2-T-076 to C2-T-079 specify this staged shared contract; check the engine's port and pin before relying on its loss details. |
 | `migrateCaseOnlyReferences` | `carve upgrade --migrate` (U-429), the upgrade tool's repair of a reference whose only target differs in case. The library `upgrade` does not run it. |
 | `migrateDjot` | Use `importDocument(source, { from: 'djot' })` or `carve import --from djot`. The importer is outside the 0.2 specification (C2-T-003). |
 | `migrateHtml` | Use `importDocument(source, { from: 'html' })` or `carve import --from html`. The importer is outside the 0.2 specification (C2-T-003). |

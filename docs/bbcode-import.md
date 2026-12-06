@@ -4,7 +4,7 @@ description: Import forum BBCode through the shared Carve 2.0 document result.
 
 # BBCode import
 
-Every Carve 0.2 engine accepts `importDocument(input, { from: 'bbcode' })` (or its language's spelling) and `carve import --from bbcode`. The result contains a validated 2.0 `document`, canonical Carve `source`, importer and writer `diagnostics`, and an optional suppressed count. Rust uses `import_document`; it has no separate `bbcode_to_carve` adapter.
+The staged 0.2 contract requires every engine to accept `importDocument(input, { from: 'bbcode' })` (or its language's spelling) and `carve import --from bbcode`. The engine ports and pins have not yet completed this contract, so current releases may differ from the behavior below. The required result contains a validated 2.0 `document`, canonical Carve `source`, importer and writer `diagnostics`, and an optional suppressed count. Rust will use `import_document`; it has no separate `bbcode_to_carve` adapter.
 
 Balanced `b`, `i`, `u`, `s`, link, image, code, quote, list and table tags map to 2.0 nodes. `code`, `c`, `icode` and `noparse` keep nested tag-looking text literal. Styling wrappers preserve visible content and report dropped styling. An unknown tag keeps visible content and reports its mapping loss. A stray closer or unclosed known opener stays literal, brackets included; void `hr` and list-item `[*]` are the exceptions. The mapping table lists the supported names.
 

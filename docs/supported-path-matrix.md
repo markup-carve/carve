@@ -4,7 +4,7 @@ description: The render, import, AST and format paths of the Carve 0.2 command l
 
 # Supported CLI paths
 
-The Carve 0.2 command line has one specified render target, HTML, and two specified import sources, HTML and BBCode. It also reads and writes versioned AST JSON and canonical Carve source through separate commands. Every engine calls the program `carve`.
+The Carve 0.2 command line has one specified render target, HTML, and two specified import sources, HTML and BBCode. The BBCode contract is staged while engine ports and pins catch up. It also reads and writes versioned AST JSON and canonical Carve source through separate commands. Every engine calls the program `carve`.
 
 | Input | Command | Output |
 | --- | --- | --- |

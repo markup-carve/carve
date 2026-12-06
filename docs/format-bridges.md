@@ -402,7 +402,7 @@ fragments; `#install-steps` stays as written.
 
 ## BBCode import
 
-Every engine reads forum BBCode with `--from bbcode` under C2-T-076 to C2-T-079. Inputs over 262,144 UTF-8 bytes are refused with `ImportInputError`. See [BBCode import](/bbcode-import) for the shared mapping and loss rules.
+The staged contract requires every engine to read forum BBCode with `--from bbcode` under C2-T-076 to C2-T-079 and to refuse inputs over 262,144 UTF-8 bytes with `ImportInputError`. Current engine ports and pins may not yet meet these rules. See [BBCode import](/bbcode-import) for the shared mapping and loss rules.
 
 ### Quote attribution
 
@@ -479,9 +479,10 @@ Where these rules come from:
 - No forum format decides how the caption spaces its parts, so the gaps that
   removed fields leave behind are not kept.
 
-In 0.1 every dropped part was reported as `bbcode-quote-field-dropped`. The 0.2
-reference importer drops the same parts without an entry, so a caller that must
-know about a dropped `user_id` has to look at the input.
+In 0.1 every dropped part was reported as `bbcode-quote-field-dropped`. The staged
+0.2 contract requires a loss entry for unsupported quote fields (C2-T-077).
+The current reference importer still drops those fields without an entry;
+callers needing the diagnostic must wait for that engine port.
 
 ## Markdown, plain text and ANSI export
 

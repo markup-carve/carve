@@ -4,6 +4,8 @@ description: Assess which table structure survives HTML and text export.
 
 # Table preservation reports
 
+This contract is staged while the engine ports and pins are completed. Current releases may not offer these calls yet.
+
 `assessTablePreservation(tree, target)` checks a valid Carve 2.0 tree for table fields that a target can carry. The targets are `html`, `markdown`, `plain` and `ansi`. The report lists checked and unchecked features, a count of all findings, and bounded details with JSON pointers into the tree. `complete` is always `false`: the report does not promise to assess non-table content, assets, renderer extensions or host processing.
 
 The shared matrix checks caption association and short captions, table groups, row order, header roles, spans, attributes, widths, alignment, block content in cells and accessibility associations. HTML carries most of these under its table clauses but omits `caption.short`. Markdown can carry some shapes conditionally. Plain and ANSI flatten table structure. An assessment of a conditional feature uses the renderer's behavior on the same tree and options. A feature outside the matrix stays unchecked.

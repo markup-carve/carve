@@ -4,6 +4,8 @@ description: Create and replay an offline undo patch over complete Carve 2.0 tre
 
 # Reversible tree patches
 
+This contract is staged while the engine ports and pins are completed. Current releases may not offer these calls yet.
+
 `createReversibleTreePatch(before, after)` returns a version 2 patch with `forward` and `inverse` RFC 6902 lists and SHA-256 fingerprints of both complete encoded trees. The inverse is stored in the patch, so an editor can undo after it has discarded the original tree. The lists may differ between engines; their replayed trees are the contract.
 
 Call `applyReversibleTreePatch(tree, patch, 'forward')` on the before tree or use `'inverse'` on the after tree. The direction is required. The call checks the input fingerprint before replay and the result fingerprint afterward. A stale input, malformed operation or wrong endpoint refuses atomically with `CarveReversiblePatchError` and a JSON pointer. It never gives a partially patched tree. Fingerprints include positions and host identity supplied in the tree.
