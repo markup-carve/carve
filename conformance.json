@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-06T21:57:48.363Z",
+  "generatedAt": "2026-12-06T22:17:56.689Z",
   "engineHeads": {
     "carve-js": "f278fac8993ca109c7bf169807fe30b9457b85a7",
     "carve-php": "fc7443e1b910773575c555de7688d9de3ca102db",
@@ -31,11 +31,11 @@
         "rate": 100
       },
       "import": {
-        "pass": 381,
-        "fail": 3,
+        "pass": 384,
+        "fail": 0,
         "unsupported": 0,
         "total": 384,
-        "rate": 99.22
+        "rate": 100
       },
       "export": {
         "pass": 16,
