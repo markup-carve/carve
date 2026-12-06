@@ -115303,6 +115303,84 @@
  "from": []
 },
  {
+ "id": "CC-3254",
+ "clauses": [
+  "C2-I-032",
+  "C2-W-107"
+ ],
+ "why": "Catalog inline-attribute-as-text: if a quote is unmatched, through the final `}` on that line",
+ "summary": "a quote inside parsed code does not close an unmatched quoted attribute",
+ "kind": "lint",
+ "input": "[x]{key=\"foo} `\"` tail}\n",
+ "options": {},
+ "expected": {
+  "diagnostics": [
+   {
+    "code": "inline-attribute-as-text",
+    "line": 1,
+    "column": 4,
+    "endLine": 1,
+    "endColumn": 24,
+    "channel": "lint",
+    "severity": "warning"
+   }
+  ]
+ },
+ "from": []
+},
+ {
+ "id": "CC-3255",
+ "clauses": [
+  "C2-I-032",
+  "C2-W-107"
+ ],
+ "why": "Catalog inline-attribute-as-text: if a quote is unmatched, through the final `}` on that line",
+ "summary": "quote container prefixes do not change the unmatched attribute range",
+ "kind": "lint",
+ "input": "> [x]{key=\"foo}bar}\n",
+ "options": {},
+ "expected": {
+  "diagnostics": [
+   {
+    "code": "inline-attribute-as-text",
+    "line": 1,
+    "column": 6,
+    "endLine": 1,
+    "endColumn": 20,
+    "channel": "lint",
+    "severity": "warning"
+   }
+  ]
+ },
+ "from": []
+},
+ {
+ "id": "CC-3256",
+ "clauses": [
+  "C2-I-032",
+  "C2-W-107"
+ ],
+ "why": "Catalog inline-attribute-as-text: if a quote is unmatched, through the final `}` on that line",
+ "summary": "a lone carriage return remains on the line for unmatched quote range",
+ "kind": "lint",
+ "input": "[x]{key=\"foo}bar\rbaz}\n",
+ "options": {},
+ "expected": {
+  "diagnostics": [
+   {
+    "code": "inline-attribute-as-text",
+    "line": 1,
+    "column": 4,
+    "endLine": 1,
+    "endColumn": 22,
+    "channel": "lint",
+    "severity": "warning"
+   }
+  ]
+ },
+ "from": []
+},
+ {
   "id": "CC-3067",
   "clauses": [
    "C2-I-028",
