@@ -256,7 +256,8 @@ const load = path => useJs && existsSync(path) ? import(pathToFileURL(path)) : n
 const js = useJs ? await import(pathToFileURL(resolve(jsDir, jsV2 ? 'v2/src/index.ts' : 'src/index.ts'))) : {}
 const jsLimitHook = await load(resolve(jsDir, 'src/harness-limits.ts'))
 const standard = useJs ? await import(pathToFileURL(resolve(jsDir, 'public/extensions.ts'))) : {}
-const importer = await load(resolve(jsDir, 'import/src/index.ts'))
+// The published entry checks the loss options (C2-H-204, C2-H-205); the internal module does not.
+const importer = await load(resolve(jsDir, 'public/formats.ts')) ?? await load(resolve(jsDir, 'import/src/index.ts'))
 // diffTree, applyPatch and the fingerprints (C2-T-043 to C2-T-046) are not exported from src/index.ts.
 const treePatch = await load(resolve(jsDir, 'src/tree-patch.ts'))
 // The Markdown, plain-text and ANSI exports (C2-T-003, C2-H-209).
