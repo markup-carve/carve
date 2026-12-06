@@ -29,11 +29,14 @@
   "allowed": {
     "js": 3,
     "php": 67,
-    "rs": 213
+    "rs": 214
   },
   "pending": {
     "js": [
       "format/pack/combined-01.json/combined-01937804ff13",
+      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
+    ],
+    "rs": [
       "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
     ]
   },
