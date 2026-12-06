@@ -1400,7 +1400,6 @@
         {"file":"import/test/hub.test.ts","test":"micromark 4.0.3 workarounds > reads lists and quotes after an unclosed frontmatter fence","cases":["test-commonmark-37c52b1a2a","test-gfm-45cbc3670c","test-gfm-a86cad8cc7","test-gfm-ecc1308760"]},
         {"file":"import/test/hub.test.ts","test":"micromark 4.0.3 workarounds > starts a list at any number below indented code, which it does not interrupt (carve-js#5403)","cases":["test-commonmark-84c77ab330","test-gfm-71452cc5f8","test-gfm-bacdec672c","test-gfm-bcfce1e3ee"]},
         {"file":"import/test/image-alt-6804.test.ts","test":"carve#6804: the three alt states of an imported image > C2-M-050: no alt attribute is unknown, an empty one decorative, a value alt text","cases":["test-html-32a6cb2f3a","test-html-447f3b1e82","test-html-cac99a83b4"]},
-        {"file":"import/test/image-alt-6804.test.ts","test":"carve#6804: the three alt states of an imported image > C2-W-011, C2-T-034: the import writes empty brackets and reports only the unknown alt, without refusing","cases":["test-html-838511636c","test-html-8b98ac9ada","test-html-d89db692b1"]},
         {"file":"import/test/image-alt-wrapped-7516.test.ts","test":"C2-M-023, C2-B-197: an image whose alt text wraps is no block image (carve#7516) > \"<figure class=\\\"w\\\"><img src=\\\"/o\\\" alt=\\\"a\\nb\\\" class=\\\"k\\\"></figure>\"","cases":["test-html-31b9b6c08c"]},
         {"file":"import/test/image-alt-wrapped-7516.test.ts","test":"C2-M-023, C2-B-197: an image whose alt text wraps is no block image (carve#7516) > \"<img src=\\\"/o\\\" alt=\\\"a\\nb\\\"><img src=\\\"/p\\\" alt=\\\"c\\\">\"","cases":["test-html-672729018b"]},
         {"file":"import/test/image-alt-wrapped-7516.test.ts","test":"C2-M-023, C2-B-197: an image whose alt text wraps is no block image (carve#7516) > \"<p class=\\\"c\\\"><img src=\\\"/o\\\" alt=\\\"a\\nb\\\"></p>\"","cases":["test-html-eee301cb27"]},
@@ -1480,7 +1479,6 @@
         {"file":"import/test/import-html.test.ts","test":"scope and input > C2-M-004, C2-M-005: the doctype and the head are dropped once each, a body class is a dropped attribute","cases":["example-1"]},
         {"file":"import/test/import-html.test.ts","test":"scope and input > C2-M-004: an explicit body in a fragment reports dropped attributes","cases":["test-html-f9a0402bef"]},
         {"file":"import/test/import-html.test.ts","test":"scope and input > C2-M-005: a parser-implied empty head is not dropped content","cases":["test-html-26625dfb30","test-html-c90e5f1cc2"]},
-        {"file":"import/test/import-html.test.ts","test":"strict import losses > C2-M-082, C2-H-130: strictLosses promotes all render-loss diagnostics","cases":["test-html-74627a459a","test-html-d41e88e9f7"]},
         {"file":"import/test/import-html.test.ts","test":"whitespace > C2-M-018: a no-break space at an edge stays","cases":["test-html-5b9fc05cd6"]},
         {"file":"import/test/import-html.test.ts","test":"whitespace > C2-M-018: whitespace at the edges of the inline content of a block is removed","cases":["example-4"]},
         {"file":"import/test/import-html.test.ts","test":"whitespace > C2-M-019: a <br> at the end of the inline content of a block is removed","cases":["example-5"]},
@@ -2230,7 +2228,6 @@
         {"file":"test/image-alt-states-6804.test.ts","test":"carve#6804: an image whose alt text is unknown > C2-M-050, C2-H-080: render then import gives back each state","cases":["test-html-838511636c","test-html-8b98ac9ada","test-html-8e62e32f7b"]},
         {"file":"test/image-src-unknown-6975.test.ts","test":"carve#6975: an image with neither src nor key > C2-M-050: an img without src keeps the image, its alt, title and other attributes, and reports nothing","cases":["test-html-c0cc2da731"]},
         {"file":"test/image-src-unknown-6975.test.ts","test":"carve#6975: an image with neither src nor key > C2-M-051: a denied src still falls back to the alt text","cases":["test-html-10aa2e3887"]},
-        {"file":"test/image-src-unknown-6975.test.ts","test":"carve#6975: an image with neither src nor key > C2-T-034: an import does not fail on it, strict losses does","cases":["test-html-22fe25b2bb","test-html-7240939440"]},
         {"file":"test/import-dialect-flags-7193.test.ts","test":"carve#7193: the 0.1 Markdown dialect flags > abbreviations: Markdown reads definitions only when asked","cases":["test-commonmark-25d5975b23","test-commonmark-f9568ee570"]},
         {"file":"test/import-dialect-flags-7193.test.ts","test":"carve#7193: the 0.1 Markdown dialect flags > abbreviations: on by default, false keeps the definition line as text","cases":["test-gfm-14a86f2a84","test-gfm-4c8e28baa6"]},
         {"file":"test/import-dialect-flags-7193.test.ts","test":"carve#7193: the 0.1 Markdown dialect flags > attributes: an attribute line above a blank line or under text stays text (U-003, U-031)","cases":["test-gfm-6f50da0208","test-gfm-c84cf215c7"]},
@@ -2318,7 +2315,10 @@
         {"file":"test/import-dialect-flags-7193.test.ts","test":"carve#7193: the 0.1 Markdown dialect flags > inlineFootnotes: a note has no length limit, and unclosed brackets stay linear","cases":["test-gfm-5c217b1d02"]},
         {"file":"test/import-entry.test.ts","test":"@markup-carve/carve/import > accepts and applies the loss options on every format entry (carve-js#5985)","cases":["test-commonmark-2d4321eef8","test-commonmark-a55891ba18","test-commonmark-f49b168392","test-djot-3be5c297b1","test-djot-7ca12329e4","test-djot-ab9bd3e261","test-gfm-289de2bb61","test-gfm-38c8046261","test-gfm-eeb4538960","test-html-1138cfd76a","test-html-cf055a5d0d","test-html-fc8f2b7f96"]},
         {"file":"test/import-null-max-nodes.test.ts","test":"HTML import nullable node budget > formats accepts the null default and validates supplied counts","cases":["row-losses-data-carve-snippets"]},
-        {"file":"test/writer-blank-line-verbatim-5987.test.ts","test":"reports the leaf through inline and block wrappers","cases":["test-html-7937729430","test-html-eb132fee18"]}
+        {"file":"test/writer-blank-line-verbatim-5987.test.ts","test":"reports the leaf through inline and block wrappers","cases":["test-html-7937729430","test-html-eb132fee18"]},
+        {"file":"import/test/image-alt-6804.test.ts","test":"carve#6804: the three alt states of an imported image > C2-W-011, C2-T-034: the import writes empty brackets and reports only the unknown alt, without refusing","cases":["test-html-838511636c","test-html-8b98ac9ada","test-html-d89db692b1-strict"]},
+        {"file":"import/test/import-html.test.ts","test":"strict import losses > C2-M-082, C2-H-130: strictLosses promotes all render-loss diagnostics","cases":["test-html-74627a459a-strict","test-html-d41e88e9f7"]},
+        {"file":"test/image-src-unknown-6975.test.ts","test":"carve#6975: an image with neither src nor key > C2-T-034: an import does not fail on it, strict losses does","cases":["test-html-22fe25b2bb-strict","test-html-7240939440"]}
       ]
     },
     "php": {
@@ -4755,9 +4755,9 @@
       ],
       "partial": [
         {"file":"tests/api/rsapi3_hub","test":"rsapi3_hub::empty_items_are_a_marker_and_a_comment","cases":["test-commonmark-0676e6d89c","test-commonmark-447dac46e5","test-commonmark-4e5a9ca5e5","test-commonmark-633eb3b143","test-commonmark-bc89e6107e","test-commonmark-e81a2f1d64","test-commonmark-f1072eb0b0","test-gfm-696d054b8b"]},
-        {"file":"tests/api/rsapi3_import_losses","test":"rsapi3_import_losses::cc_1260_an_allowed_code_fails_no_strict_import","cases":["test-html-103a8b8b18","test-html-5ab80434f5"]},
+        {"file":"tests/api/rsapi3_import_losses","test":"rsapi3_import_losses::cc_1260_an_allowed_code_fails_no_strict_import","cases":["test-html-103a8b8b18","test-html-5ab80434f5-strict"]},
         {"file":"tests/core/revision_metadata_6788","test":"revision_metadata_6788::ranged_comment_without_ids_keeps_the_end_span","cases":["test-html-b043ef145b"]},
-        {"file":"tests/import/import_cases","test":"import_cases::c2_m_082_strict_losses_is_a_render_error","cases":["test-html-96e94c6b10","test-html-d0d960ba8b"]},
+        {"file":"tests/import/import_cases","test":"import_cases::c2_m_082_strict_losses_is_a_render_error","cases":["test-html-96e94c6b10-strict","test-html-d0d960ba8b"]},
         {"file":"tests/import/import_empty_inline_lang_dir_6884","test":"import_empty_inline_lang_dir_6884::invalid_or_absent_mapped_attributes_do_not_add_a_drop_report","cases":["test-html-cdffbf111b","test-html-e4b1722861"]},
         {"file":"tests/import/import_heading_fragments_7024","test":"import_heading_fragments_7024::exact_rendered_targets_and_ambiguous_headings_win","cases":["test-gfm-0b827d59c9","test-gfm-39860cb0d2","test-gfm-581639aa77","test-gfm-61a81ae8ca","test-gfm-bbea555fdf"]},
         {"file":"tests/import/import_heading_fragments_7024","test":"import_heading_fragments_7024::reference_style_link_is_repaired_after_gfm_resolution","cases":["test-gfm-a8f0db2a02"]},

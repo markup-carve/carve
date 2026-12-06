@@ -13,6 +13,11 @@
       ],
       "expectedFails": {
         "js": [
+          "test-html-22fe25b2bb-strict",
+          "test-html-5ab80434f5-strict",
+          "test-html-74627a459a-strict",
+          "test-html-96e94c6b10-strict",
+          "test-html-d89db692b1-strict",
           "ticket-carve-js-6165",
           "ticket-carve-js-6191",
           "ticket-carve-js-6319",
@@ -32,11 +37,14 @@
           "test-html-1722ca90ea",
           "test-html-1b36449aa2",
           "test-html-1c703b8b0b",
+          "test-html-22fe25b2bb-strict",
           "test-html-252f2b78d9",
           "test-html-2a20950088",
           "test-html-3fa0c7a9e3",
+          "test-html-5ab80434f5-strict",
           "test-html-671e0b23b4",
           "test-html-717ca194f9",
+          "test-html-74627a459a-strict",
           "test-html-7624cd3f70",
           "test-html-77a3521329",
           "test-html-7846a436e8",
@@ -45,6 +53,7 @@
           "test-html-821e1d5b73",
           "test-html-854fe66848",
           "test-html-953a9c86e4",
+          "test-html-96e94c6b10-strict",
           "test-html-9c3c1f2148",
           "test-html-b1db8373a8",
           "test-html-b5639e41ad",
@@ -52,6 +61,7 @@
           "test-html-b925aab139",
           "test-html-cd6add6fb3",
           "test-html-d12f238998",
+          "test-html-d89db692b1-strict",
           "test-html-e58f57c33c",
           "test-html-e84c849526",
           "test-html-eb132fee18",
@@ -77,11 +87,6 @@
           "ticket-carve-php-6567"
         ],
         "rs": [
-          "test-html-22fe25b2bb",
-          "test-html-5ab80434f5",
-          "test-html-74627a459a",
-          "test-html-96e94c6b10",
-          "test-html-d89db692b1",
           "ticket-carve-7441",
           "ticket-carve-js-6165",
           "ticket-carve-js-6191",
@@ -248,32 +253,6 @@
           }
         },
         {
-          "id": "html-image-alt",
-          "summary": "Cases harvested from import/test/image-alt-6804.test.ts",
-          "cases": [
-            "test-html-d89db692b1"
-          ],
-          "tickets": [],
-          "fails": {
-            "js": 0,
-            "php": 0,
-            "rs": 1
-          }
-        },
-        {
-          "id": "html-image-src-unknown",
-          "summary": "Cases harvested from test/image-src-unknown-6975.test.ts",
-          "cases": [
-            "test-html-22fe25b2bb"
-          ],
-          "tickets": [],
-          "fails": {
-            "js": 0,
-            "php": 0,
-            "rs": 1
-          }
-        },
-        {
           "id": "html-implied-head-range",
           "summary": "Cases harvested from tests/render/html_implied_head_range_7346",
           "cases": [
@@ -305,24 +284,10 @@
           }
         },
         {
-          "id": "html-import-cases",
-          "summary": "Cases harvested from tests/import/import_cases",
-          "cases": [
-            "test-html-96e94c6b10"
-          ],
-          "tickets": [],
-          "fails": {
-            "js": 0,
-            "php": 0,
-            "rs": 1
-          }
-        },
-        {
           "id": "html-import-html",
           "summary": "Cases harvested from import/test/import-html.test.ts",
           "cases": [
             "test-html-49b00cf785",
-            "test-html-74627a459a",
             "test-html-7e9115347b",
             "test-html-ac8334a96b",
             "test-html-f123b3178e",
@@ -332,7 +297,7 @@
           "fails": {
             "js": 0,
             "php": 3,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -615,19 +580,6 @@
           }
         },
         {
-          "id": "html-rsapi-import-losses",
-          "summary": "Cases harvested from tests/api/rsapi3_import_losses",
-          "cases": [
-            "test-html-5ab80434f5"
-          ],
-          "tickets": [],
-          "fails": {
-            "js": 0,
-            "php": 0,
-            "rs": 1
-          }
-        },
-        {
           "id": "html-source-ranges",
           "summary": "HTML import loss ranges for anchors that the parser closes, clones or nests",
           "cases": [
@@ -691,6 +643,25 @@
           "fails": {
             "js": 0,
             "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-strict-losses",
+          "summary": "HTML import under strictLosses fails with render-loss and returns no source (C2-M-082, C2-H-130)",
+          "cases": [
+            "test-html-22fe25b2bb-strict",
+            "test-html-5ab80434f5-strict",
+            "test-html-74627a459a-strict",
+            "test-html-96e94c6b10-strict",
+            "test-html-d89db692b1-strict"
+          ],
+          "tickets": [
+            "markup-carve/carve#7720"
+          ],
+          "fails": {
+            "js": 5,
+            "php": 5,
             "rs": 0
           }
         }
