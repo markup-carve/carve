@@ -2296,7 +2296,13 @@
         {"file":"test/writer-per-node-loss-7342.test.ts","test":"keeps the sibling paths with text and container context: <p><a href=\"x y\"> </a>v<a href=\"x y\"> </a></p>","cases":["test-html-fa2a3e203d"]},
         {"file":"test/writer-per-node-loss-7342.test.ts","test":"keeps the sibling paths with text and container context: <p>a<a href=\"x y\"> </a><a href=\"x y\"> </a></p>","cases":["test-html-41ede3a004"]},
         {"file":"test/writer-task-pair-bracket-6124.test.ts","test":"a task-shaped pair of item text before another bracket > imports from GFM as text without a loss","cases":["test-gfm-abaf327e9d","test-gfm-ec7e1694c7","test-gfm-f6a8a58332"]},
-        {"file":"test/writer-task-pair-emphasis-7442.test.ts","test":"emphasis behind an escaped task-shaped pair > imports from GFM with the bare delimiters","cases":["shared-import-gfm-task-pair-before-emphasis-7442","test-gfm-0ad30ef0ac"]}
+        {"file":"test/writer-task-pair-emphasis-7442.test.ts","test":"emphasis behind an escaped task-shaped pair > imports from GFM with the bare delimiters","cases":["shared-import-gfm-task-pair-before-emphasis-7442","test-gfm-0ad30ef0ac"]},
+        {"file":"import/test/image-alt-6804.test.ts","test":"carve#6804: the three alt states of an imported image > C2-W-011, C2-T-034: the import writes empty brackets and reports only the unknown alt, without refusing","cases":["test-html-838511636c","test-html-8b98ac9ada","test-html-d89db692b1-strict"]},
+        {"file":"import/test/import-html.test.ts","test":"strict import losses > C2-M-082, C2-T-006: strictLosses refuses an import with a loss, each entry an error","cases":["test-html-74627a459a-strict","test-html-d41e88e9f7"]},
+        {"file":"test/image-src-unknown-6975.test.ts","test":"carve#6975: an image with neither src nor key > C2-T-034: an import does not fail on it, strict losses does","cases":["test-html-22fe25b2bb-strict","test-html-7240939440"]},
+        {"file":"import/test/html-br-attributes-7250.test.ts","test":"C2-M-082: reports the attributes of a cell break the import reads as a space","cases":["test-html-e84c849526-joined"]},
+        {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells an HTML table cell line ending: <table><tr><td><a href=\"http://x.y\">a\nb</a></td></tr></table>","cases":["test-html-77a3521329-joined"]},
+        {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells an HTML table cell line ending: <table><tr><td><b>a\nb</b></td></tr></table>","cases":["test-html-7846a436e8-joined"]}
       ],
       "partial": [
         {"file":"import/test/constructs.test.ts","test":"preserved-construct records of a hub import (carve-js#5133) > gives records only on request, and none for HTML and BBCode, whose findings carry their own ranges","cases":["test-commonmark-56fb407178"]},
@@ -2312,13 +2318,7 @@
         {"file":"test/import-dialect-flags-7193.test.ts","test":"carve#7193: the 0.1 Markdown dialect flags > inlineFootnotes: a note has no length limit, and unclosed brackets stay linear","cases":["test-gfm-5c217b1d02"]},
         {"file":"test/import-entry.test.ts","test":"@markup-carve/carve/import > accepts and applies the loss options on every format entry (carve-js#5985)","cases":["test-commonmark-2d4321eef8","test-commonmark-a55891ba18","test-commonmark-f49b168392","test-djot-3be5c297b1","test-djot-7ca12329e4","test-djot-ab9bd3e261","test-gfm-289de2bb61","test-gfm-38c8046261","test-gfm-eeb4538960","test-html-1138cfd76a","test-html-cf055a5d0d","test-html-fc8f2b7f96"]},
         {"file":"test/import-null-max-nodes.test.ts","test":"HTML import nullable node budget > formats accepts the null default and validates supplied counts","cases":["row-losses-data-carve-snippets"]},
-        {"file":"test/writer-blank-line-verbatim-5987.test.ts","test":"reports the leaf through inline and block wrappers","cases":["test-html-7937729430","test-html-eb132fee18"]},
-        {"file":"import/test/image-alt-6804.test.ts","test":"carve#6804: the three alt states of an imported image > C2-W-011, C2-T-034: the import writes empty brackets and reports only the unknown alt, without refusing","cases":["test-html-838511636c","test-html-8b98ac9ada","test-html-d89db692b1-strict"]},
-        {"file":"import/test/import-html.test.ts","test":"strict import losses > C2-M-082, C2-H-130: strictLosses promotes all render-loss diagnostics","cases":["test-html-74627a459a-strict","test-html-d41e88e9f7"]},
-        {"file":"test/image-src-unknown-6975.test.ts","test":"carve#6975: an image with neither src nor key > C2-T-034: an import does not fail on it, strict losses does","cases":["test-html-22fe25b2bb-strict","test-html-7240939440"]},
-        {"file":"import/test/html-br-attributes-7250.test.ts","test":"C2-M-082: reports the attributes of a cell break the import reads as a space","cases":["test-html-e84c849526-joined"]},
-        {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells an HTML table cell line ending: <table><tr><td><a href=\"http://x.y\">a\nb</a></td></tr></table>","cases":["test-html-77a3521329-joined"]},
-        {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells an HTML table cell line ending: <table><tr><td><b>a\nb</b></td></tr></table>","cases":["test-html-7846a436e8-joined"]}
+        {"file":"test/writer-blank-line-verbatim-5987.test.ts","test":"reports the leaf through inline and block wrappers","cases":["test-html-7937729430","test-html-eb132fee18"]}
       ]
     },
     "php": {

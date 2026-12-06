@@ -12,17 +12,7 @@
         "html/tests.json"
       ],
       "expectedFails": {
-        "js": [
-          "test-html-22fe25b2bb-strict",
-          "test-html-5ab80434f5-strict",
-          "test-html-74627a459a-strict",
-          "test-html-77a3521329-joined",
-          "test-html-7846a436e8-joined",
-          "test-html-96e94c6b10-strict",
-          "test-html-d89db692b1-strict",
-          "test-html-e84c849526-joined",
-          "ticket-carve-js-6319"
-        ],
+        "js": [],
         "php": [
           "example-41",
           "row-adapters-generic",
@@ -216,7 +206,7 @@
             "markup-carve/carve#7723"
           ],
           "fails": {
-            "js": 4,
+            "js": 0,
             "php": 0,
             "rs": 4
           }
@@ -655,7 +645,7 @@
             "markup-carve/carve#7720"
           ],
           "fails": {
-            "js": 5,
+            "js": 0,
             "php": 5,
             "rs": 0
           }
