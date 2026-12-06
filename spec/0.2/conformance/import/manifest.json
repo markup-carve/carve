@@ -77,28 +77,14 @@
           "ticket-carve-php-6567"
         ],
         "rs": [
-          "test-html-001ef85677",
-          "test-html-1e088d7fea",
           "test-html-22fe25b2bb",
-          "test-html-49b00cf785",
           "test-html-5ab80434f5",
           "test-html-74627a459a",
-          "test-html-87a8a50748",
           "test-html-96e94c6b10",
-          "test-html-ac8334a96b",
-          "test-html-b043ef145b",
-          "test-html-c0df670900",
           "test-html-d89db692b1",
-          "test-html-f99d2a34cc",
-          "ticket-carve-7257",
           "ticket-carve-7441",
-          "ticket-carve-7683",
-          "ticket-carve-7686",
-          "ticket-carve-7686-table",
           "ticket-carve-js-6165",
-          "ticket-carve-js-6173",
           "ticket-carve-js-6191",
-          "ticket-carve-js-6194",
           "ticket-carve-js-6319",
           "ticket-carve-php-6554"
         ]
@@ -196,7 +182,7 @@
           "fails": {
             "js": 1,
             "php": 3,
-            "rs": 2
+            "rs": 1
           }
         },
         {
@@ -315,7 +301,7 @@
           "fails": {
             "js": 0,
             "php": 3,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -346,7 +332,7 @@
           "fails": {
             "js": 0,
             "php": 3,
-            "rs": 3
+            "rs": 1
           }
         },
         {
@@ -386,7 +372,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 2
+            "rs": 0
           }
         },
         {
@@ -413,7 +399,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -475,7 +461,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -625,7 +611,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -658,7 +644,7 @@
           "fails": {
             "js": 0,
             "php": 3,
-            "rs": 3
+            "rs": 0
           }
         },
         {
@@ -671,7 +657,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -705,7 +691,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 1
+            "rs": 0
           }
         }
       ]
