@@ -116425,6 +116425,23 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3121",
+  "clauses": [
+   "C2-W-146"
+  ],
+  "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash",
+  "summary": "a caret behind the caption mark is content, not a second caption opener",
+  "kind": "format",
+  "input": "![x](i)\n^ \\^ a* \\*{#i} b* c",
+  "options": {},
+  "expected": {
+   "carve": "![x](i)\n^ ^ a* \\*{#i} b* c\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
