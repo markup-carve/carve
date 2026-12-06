@@ -116349,6 +116349,176 @@
   "html": "<figure id=\"e1\">\n  <p><span class=\"math display\" role=\"math\">\\[E=mc^2\\]</span></p>\n  <figcaption>\n    <h1 id=\"Heading-Extra\">Heading 1: Extra</h1>\n    <p>Equation #: Mass</p>\n  </figcaption>\n</figure>\n<p><a href=\"#e1\">Extra Equation : Mass</a></p>"
  },
  "from": []
-}
+},
+ {
+  "id": "CC-3119",
+  "clauses": [
+   "C2-I-011",
+   "C2-W-088"
+  ],
+  "why": "C2-I-011: In every test of the character before or after a position it counts as whitespace, as U+00A0 does: in `a\\ \"b\"` the first quote opens (C2-I-104), and `*\\ a*` holds no strong. C2-W-088: for `/` and `*`, each delimiter whose neighbors let it open (C2-I-047, C2-I-049)",
+  "summary": "a star before an escaped no-break space is not a potential opener",
+  "kind": "format",
+  "input": "*\\ \\*\"*",
+  "options": {},
+  "expected": {
+   "carve": "*\\ \\*\"*\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3120",
+  "clauses": [
+   "C2-W-097",
+   "C2-W-098"
+  ],
+  "why": "C2-W-098: In a table cell every pipe is written with a backslash, in text, a destination, a title, a label and a quoted attribute value alike",
+  "summary": "a quoted brace value retains its backslash before a table pipe",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "type": "table_column"
+      }
+     ],
+     "children": [
+      {
+       "type": "table_head",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": true,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "{k=\"a\\|b\"} x"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "|= {k=\"a\\|b\"} x |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3121",
+  "clauses": [
+   "C2-W-146"
+  ],
+  "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash",
+  "summary": "a caret behind the caption mark is content, not a second caption opener",
+  "kind": "format",
+  "input": "![x](i)\n^ \\^ a* \\*{#i} b* c",
+  "options": {},
+  "expected": {
+   "carve": "![x](i)\n^ ^ a* \\*{#i} b* c\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3122",
+  "clauses": [
+   "C2-B-146",
+   "C2-W-117"
+  ],
+  "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+  "summary": "a supplied caption leading soft break leaves content on the caption line",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ],
+     "caption": {
+      "type": "caption",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "> x\n^ a\n",
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/0/caption/children/0/children/0"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3123",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-125: where a text character directly behind a node would lengthen that node, it gets the backslash, as a backtick behind a code span C2-W-088: In text written by this procedure, a backslash it does not place is a defect",
+  "summary": "a text backtick before a code span leaves a later unpaired run bare",
+  "kind": "format",
+  "input": "a \\``x` `q",
+  "options": {},
+  "expected": {
+   "carve": "a \\``x` `q\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
  ]
 }
