@@ -435,11 +435,11 @@ for (const entry of cases.cases) {
 // currently released engines run calls their follow-up ports have not added.
 const stagedRestore = readJson(join(dir, 'merge-source-patch.json'))
 const stagedKinds = new Map([
-  ['M', ['mergeTree', 15]], ['C', ['carve merge', 12]],
-  ['S', ['createSourcePatch', 15]], ['A', ['applySourcePatch', 14]],
+  ['M', ['mergeTree', 15]], ['C', ['carve merge', 13]],
+  ['S', ['createSourcePatch', 16]], ['A', ['applySourcePatch', 15]],
   ['F', ['formatSourcePatch', 12]],
 ])
-if (stagedRestore.status !== 'staged' || stagedRestore.cases.length !== 68) fail('merge-source-patch.json: expected 68 staged cases')
+if (stagedRestore.status !== 'staged' || stagedRestore.cases.length !== 71) fail('merge-source-patch.json: expected 71 staged cases')
 const stagedIds = new Set()
 for (const entry of stagedRestore.cases) {
   const match = /^([MCSAF])(\d{2})$/.exec(entry.draftId ?? '')
