@@ -41,7 +41,7 @@
       "additionalProperties": false
     },
     "ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
-    "id": { "type": "string", "pattern": "^(example|ticket|row|sweep)-[a-z0-9-]+$" },
+    "id": { "type": "string", "pattern": "^(example|ticket|row|sweep|cc)-[a-z0-9-]+$" },
     "caseFile": {
       "type": "object",
       "required": ["format", "cases"],
@@ -58,6 +58,19 @@
         "id": { "$ref": "#/$defs/id" },
         "format": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
         "input": { "type": "string" },
+        "inputParts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["text", "repeat"],
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "repeat": { "type": "integer", "minimum": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
         "options": { "type": "object" },
         "expected": {
           "type": "object",
@@ -79,13 +92,15 @@
             { "required": ["example"], "properties": { "example": true } },
             { "required": ["ticket"], "properties": { "ticket": true } },
             { "required": ["row"], "properties": { "row": true } },
-            { "required": ["sweep"], "properties": { "sweep": true } }
+            { "required": ["sweep"], "properties": { "sweep": true } },
+            { "required": ["clauseCase"], "properties": { "clauseCase": true } }
           ],
           "properties": {
             "example": { "type": "string", "pattern": "^import-html-[0-9]+$" },
             "ticket": { "type": "string", "pattern": "^markup-carve/(carve|carve-js|carve-php|carve-rs)#[0-9]+$" },
-            "row": { "type": "string", "pattern": "^(elements|attributes|conventions|codes|losses|adapters)/[^/]+$" },
-            "sweep": { "type": "string" }
+            "row": { "type": "string", "pattern": "^(elements|attributes|conventions|codes|losses|adapters|tags|policy)/[^/]+$" },
+            "sweep": { "type": "string" },
+            "clauseCase": { "type": "string", "pattern": "^CC-[0-9]{4}$" }
           },
           "additionalProperties": false
         }

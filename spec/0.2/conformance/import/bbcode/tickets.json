@@ -1,0 +1,262 @@
+{
+  "format": "bbcode",
+  "cases": [
+    {
+      "id": "ticket-carve-7705-list-start",
+      "format": "bbcode",
+      "input": "[list=3][*]x[*]y[/list]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "list",
+              "children": [
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "list_item",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "y"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "marker": {
+                "kind": "ordered",
+                "style": "1",
+                "delimiter": ".",
+                "start": 3
+              },
+              "spacing": "tight"
+            }
+          ]
+        },
+        "carve": "{start=3}\n. x\n. y\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077",
+        "C2-T-078"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7705"
+      }
+    },
+    {
+      "id": "ticket-carve-7705-image-size",
+      "format": "bbcode",
+      "input": "[img=10x10]x.png[/img]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "role": "image",
+              "children": [
+                {
+                  "type": "image",
+                  "src": "x.png"
+                }
+              ]
+            }
+          ]
+        },
+        "carve": "![](x.png)\n",
+        "losses": [
+          {
+            "code": "image-alt-unknown",
+            "path": "/children/0/children/0"
+          },
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 11
+            }
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077",
+        "C2-T-078"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7705"
+      }
+    },
+    {
+      "id": "ticket-carve-7705-spoiler-title",
+      "format": "bbcode",
+      "input": "[spoiler=t]x[/spoiler]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "div",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ],
+              "attrs": {
+                "classes": [
+                  "spoiler"
+                ]
+              }
+            }
+          ]
+        },
+        "carve": "::: spoiler\nx\n:::\n",
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 11
+            }
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077",
+        "C2-T-078"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7705"
+      }
+    },
+    {
+      "id": "ticket-carve-7706-list",
+      "format": "bbcode",
+      "input": "[list][*]a",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "[list][*]a"
+                }
+              ]
+            }
+          ]
+        },
+        "carve": "\\[list]\\[*]a\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7706"
+      }
+    },
+    {
+      "id": "ticket-carve-7706-table",
+      "format": "bbcode",
+      "input": "[table][tr][td]x[/td][/tr]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "[table][tr][td]x[/td][/tr]"
+                }
+              ]
+            }
+          ]
+        },
+        "carve": "\\[table]\\[tr]\\[td]x\\[/td]\\[/tr]\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7706"
+      }
+    },
+    {
+      "id": "ticket-carve-7706-row",
+      "format": "bbcode",
+      "input": "x[tr]y[/tr]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x[tr]y[/tr]"
+                }
+              ]
+            }
+          ]
+        },
+        "carve": "x[tr]y[/tr]\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7706"
+      }
+    }
+  ]
+}
