@@ -117309,6 +117309,73 @@
   "options": {},
   "expected": {"children": [{"type": "paragraph", "children": [{"type": "image", "src": "/u", "alt": "a", "key": "r", "namespace": "link", "refForm": "full"}, {"type": "text", "value": " "}, {"type": "link", "children": [{"type": "text", "value": "x"}], "href": "/u", "key": "r", "namespace": "link", "refForm": "full", "attrs": {"keyValues": [["alt", "foo"]]}}]}, {"type": "link_reference_definition", "key": "r", "namespace": "link", "href": "/u"}], "carve": "![a][r] [x][r]{alt=foo}\n\n[r]: /u\n", "diagnostics": [], "diagnosticsComplete": true},
   "from": []
+ },
+ {
+  "id": "CC-3288",
+  "clauses": [
+   "C2-H-204",
+   "C2-M-082"
+  ],
+  "why": "C2-H-204: A value that is no code of that channel is refused with an option error before the render starts. C2-H-204: The HTML importer reads the option in the same way",
+  "summary": "an import refuses an unknown allowLosses code",
+  "kind": "import",
+  "html": "<p>a<wbr>b</p>",
+  "options": {
+   "allowLosses": [
+    "no-such-code"
+   ]
+  },
+  "expected": {
+   "refusal": {
+    "error": "CarveOptionError",
+    "path": "/allowLosses"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3289",
+  "clauses": [
+   "C2-H-204",
+   "C2-M-082"
+  ],
+  "why": "C2-H-204: A value that is no code of that channel is refused with an option error before the render starts. C2-H-204: The HTML importer reads the option in the same way",
+  "summary": "an import refuses a lint code in allowLosses",
+  "kind": "import",
+  "html": "<p>a<wbr>b</p>",
+  "options": {
+   "allowLosses": [
+    "markdown-strong-double-star"
+   ]
+  },
+  "expected": {
+   "refusal": {
+    "error": "CarveOptionError",
+    "path": "/allowLosses"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3290",
+  "clauses": [
+   "C2-H-205",
+   "C2-M-082"
+  ],
+  "why": "C2-H-205: The value is a count, a decimal integer of at least 0, and its default is 100, the default of the 0.1 cap `maxRenderLosses`; any other value is refused with an option error. C2-H-205: The HTML importer reads the option in the same way.",
+  "summary": "an import refuses a negative maxLosses",
+  "kind": "import",
+  "html": "<p>a<wbr>b</p>",
+  "options": {
+   "maxLosses": -1
+  },
+  "expected": {
+   "refusal": {
+    "error": "CarveOptionError",
+    "path": "/maxLosses"
+   }
+  },
+  "from": []
  }
  ]
 }
