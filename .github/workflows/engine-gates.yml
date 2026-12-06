@@ -112,12 +112,13 @@ jobs:
         run: carve/scripts/engine-gates.sh replay "$GATES/head"
       - name: Replay the engine main when no stored replay matches
         if: env.IS_PR == 'true' && steps.baseline.outputs.matches != 'true'
+        # --force: a build may rewrite tracked generated files, which must not block the switch.
         run: |
-          git -C "$ENGINE_DIR" checkout --detach "$BASE_SHA"
+          git -C "$ENGINE_DIR" checkout --force --detach "$BASE_SHA"
           git -C "$ENGINE_DIR" submodule update --init --recursive
           carve/scripts/engine-gates.sh build
           carve/scripts/engine-gates.sh replay "$GATES/ratchet-base"
-          git -C "$ENGINE_DIR" checkout --detach "$GITHUB_SHA"
+          git -C "$ENGINE_DIR" checkout --force --detach "$GITHUB_SHA"
           git -C "$ENGINE_DIR" submodule update --init --recursive
           carve/scripts/engine-gates.sh build
       - name: Conformance ratchet
