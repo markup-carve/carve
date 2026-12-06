@@ -116755,11 +116755,11 @@
     {
      "code": "plus-attach",
      "line": 1,
-     "column": 3,
+     "column": 1,
      "endLine": 3,
      "endColumn": 1,
      "range": {
-      "startOffset": 2,
+      "startOffset": 0,
       "endOffset": 9
      },
      "channel": "lint",
