@@ -116349,6 +116349,24 @@
   "html": "<figure id=\"e1\">\n  <p><span class=\"math display\" role=\"math\">\\[E=mc^2\\]</span></p>\n  <figcaption>\n    <h1 id=\"Heading-Extra\">Heading 1: Extra</h1>\n    <p>Equation #: Mass</p>\n  </figcaption>\n</figure>\n<p><a href=\"#e1\">Extra Equation : Mass</a></p>"
  },
  "from": []
-}
+},
+ {
+  "id": "CC-3119",
+  "clauses": [
+   "C2-I-011",
+   "C2-W-088"
+  ],
+  "why": "C2-I-011: In every test of the character before or after a position it counts as whitespace, as U+00A0 does: in `a\\ \"b\"` the first quote opens (C2-I-104), and `*\\ a*` holds no strong. C2-W-088: for `/` and `*`, each delimiter whose neighbors let it open (C2-I-047, C2-I-049)",
+  "summary": "a star before an escaped no-break space is not a potential opener",
+  "kind": "format",
+  "input": "*\\ \\*\"*",
+  "options": {},
+  "expected": {
+   "carve": "*\\ \\*\"*\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
  ]
 }
