@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Instruction-count gate for the long construct families shared with nightly fuzz.
-// Each engine receives a file path. Process startup is measured on an empty file
-// and subtracted. JS starts its counter after loading the CLI, so startup
-// cannot swamp small parsing costs.
+// Each engine receives a file path. PHP and Rust subtract process startup
+// measured on an empty file. JS reports one warm call instead (jsWarmCell):
+// its startup is ~1G instructions and varies by millions, and JIT tier-up
+// makes a call's cost depend on how often the code ran before.
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
@@ -16,6 +17,11 @@ export const GROWTH_LIMIT = 4.8
 export const RELEASE_MARGIN = 1.15
 export const RELEASE_FLOOR = 200_000
 export const JS_COLD_SIGNAL = 50_000_000
+// --predictable makes V8 single-threaded and deterministic (otherwise a run
+// varies by ~5M instructions). --jitless keeps tier-up from moving a call's
+// cost by up to 2x with call count and code layout; interpreted counts track
+// the work done and agree within a few percent across repeated calls.
+export const JS_NODE_FLAGS = ['--predictable', '--jitless']
 export function workInstructions(raw, baseline) { return raw - baseline }
 export function needsControlledJsCount(work) { return !Number.isFinite(work) || work < JS_COLD_SIGNAL }
 export function exposedJsCliPath(cli) { return `${cli}.perf-gate-exposed.mjs` }
@@ -70,26 +76,19 @@ function sourceOf(make, target) {
   return make(upper)
 }
 
-function measure(command, input, tool, directory) {
+function measure(command, input, tool, directory, extra = []) {
   const [program, ...args] = command
   const countFile = join(directory, 'count')
-  const controlled = tool === 'perf' && args[0] === resolve('scripts/perf-gate-js-controlled.mjs')
-  const controlFile = join(directory, 'control.fifo')
-  const ackFile = join(directory, 'ack.fifo')
-  if (controlled && !measure.fifosReady) {
-    const made = spawnSync('mkfifo', [controlFile, ackFile], { encoding: 'utf8' })
-    if (made.status !== 0) throw new Error(`mkfifo: ${made.stderr}`)
-    measure.fifosReady = true
-  }
   const runner = tool === 'perf'
-    ? ['perf', ['stat', ...(controlled ? ['-D', '-1', '--control', `fifo:${controlFile},${ackFile}`] : []), '-e', 'instructions:u', '-x,', '-o', countFile, '--', program, ...args, input]]
-    : ['valgrind', ['--tool=callgrind', '--quiet', `--callgrind-out-file=${countFile}`, program, ...args, input]]
+    ? ['perf', ['stat', '-e', 'instructions:u', '-x,', '-o', countFile, '--', program, ...args, input, ...extra]]
+    : ['valgrind', ['--tool=callgrind', '--quiet', `--callgrind-out-file=${countFile}`, program, ...args, input, ...extra]]
   // GNU timeout owns a new process group and stops the measured CLI as well as
   // perf/Callgrind. A spawnSync timeout on perf alone can orphan its child.
   const seconds = tool === 'perf' ? 120 : 180
   const result = spawnSync('timeout', ['--signal=KILL', `${seconds}s`, runner[0], ...runner[1]], {
     encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 << 20, timeout: (seconds + 10) * 1000,
-    env: controlled ? { ...process.env, CARVE_PERF_CONTROL: controlFile, CARVE_PERF_ACK: ackFile } : process.env,
+    // A compile cache keeps the 6 MB JS bundle from being reparsed per run.
+    env: { ...process.env, NODE_COMPILE_CACHE: join(directory, 'node-compile-cache') },
   })
   if (result.error || result.status !== 0) throw new Error(`${tool} ${command.join(' ')}: ${result.error?.message || result.stderr?.trim().slice(-500) || `exit ${result.status}`}`)
   return {
@@ -103,44 +102,27 @@ function option(name, fallback) {
   return arg ? arg.slice(name.length + 3) : fallback
 }
 
-function measuredCommand(commands, engine, version, controlled) {
-  if (engine !== 'js' || !controlled) return commands[engine][version]
-  const cli = commands.js[version][1]
-  return ['node', resolve('scripts/perf-gate-js-controlled.mjs'), version,
-    version === 'main' ? exposedJsCliPath(cli) : cli]
+// One warm JS call: render the family's smallest document, then the cell's
+// document, and subtract a run that renders only the smallest document. That
+// run is the same for every size, so it is measured once per family.
+function jsWarmCell(run, warm, file, counter, directory) {
+  run.warmOnly ??= measure(run.command, warm, counter, directory).instructions
+  const after = measure(run.command, warm, counter, directory, [file])
+  return { instructions: after.instructions - run.warmOnly, output: after.output }
 }
 
-function runsForFamily(commands, engine, files, empty, counter, directory, fixedBaselines) {
-  const runs = {}
-  let controlled = false
-  if (engine === 'js' && counter === 'perf') {
-    // Cold CLI counts are trustworthy when the smallest document is well
-    // above startup drift. Only small-signal families need the controlled
-    // counter, which otherwise changes JIT initialization for large cases.
-    try {
-      controlled = ['main', 'release'].some(version =>
-        needsControlledJsCount(workInstructions(measure(commands.js[version], files[2048], counter, directory).instructions,
-          fixedBaselines[`js.${version}`])))
-    } catch {
-      // Let the ordinary per-cell measurement record the failing CLI.
-      controlled = false
-    }
-  }
-  for (const version of ['main', 'release']) {
-    const command = measuredCommand(commands, engine, version, controlled)
-    const baseline = controlled
-      ? measure(command, empty, counter, directory).instructions
-      : fixedBaselines[`${engine}.${version}`]
-    runs[version] = { command, baseline, controlled }
-  }
-  return runs
+function measureCell(run, files, size, counter, directory) {
+  const file = files[size]
+  if (run.engine === 'js') return jsWarmCell(run, files[SIZES[0]], file, counter, directory)
+  const raw = measure(run.command, file, counter, directory)
+  return { instructions: workInstructions(raw.instructions, run.baseline), output: raw.output }
 }
 
 function main() {
   const commands = {
     js: {
-      main: ['node', resolve(option('js-main', 'engines/carve-js/dist/cli.js'))],
-      release: ['node', resolve(option('js-release', 'engines/carve-js-release/dist/cli.js'))],
+      main: ['node', ...JS_NODE_FLAGS, resolve('scripts/perf-gate-js-warm.mjs'), exposedJsCliPath(resolve(option('js-main', 'engines/carve-js/dist/cli.js')))],
+      release: ['node', ...JS_NODE_FLAGS, resolve('scripts/perf-gate-js-warm.mjs'), exposedJsCliPath(resolve(option('js-release', 'engines/carve-js-release/dist/cli.js')))],
     },
     php: {
       main: ['php', '-d', 'opcache.enable_cli=1', '-d', 'memory_limit=1G', resolve(option('php-main', 'engines/carve-php/bin/carve'))],
@@ -160,15 +142,16 @@ function main() {
   const empty = join(directory, 'empty.crv')
   writeFileSync(empty, '')
   const requested = option('counter', 'perf')
-  if (engineFilter.includes('js') && requested === 'perf') {
-    // The current bundle invokes main() at module load. Expose that entry
-    // point in a sibling copy so perf can begin immediately before it.
-    const jsMainCli = commands.js.main[1]
-    const jsSource = readFileSync(jsMainCli, 'utf8')
-    const invocation = 'process.exitCode = main();'
-    if (!jsSource.trimEnd().endsWith(invocation)) throw new Error('unexpected JS CLI entry point')
-    const exposedCli = exposedJsCliPath(jsMainCli)
-    writeFileSync(exposedCli, jsSource.trimEnd().slice(0, -invocation.length) + 'export { main };\n')
+  if (engineFilter.includes('js')) {
+    // The bundle invokes main() at module load. Expose that entry point in a
+    // sibling copy so the warm harness can call it repeatedly.
+    for (const version of ['main', 'release']) {
+      const cli = resolve(option(`js-${version}`, `engines/carve-js${version === 'main' ? '' : '-release'}/dist/cli.js`))
+      const jsSource = readFileSync(cli, 'utf8')
+      const invocation = 'process.exitCode = main();'
+      if (!jsSource.trimEnd().endsWith(invocation)) throw new Error(`unexpected JS CLI entry point: ${cli}`)
+      writeFileSync(exposedJsCliPath(cli), jsSource.trimEnd().slice(0, -invocation.length) + 'export { main };\n')
+    }
   }
   if (!['perf', 'callgrind'].includes(requested)) throw new Error('counter must be perf or callgrind')
   let counter = requested
@@ -186,11 +169,11 @@ function main() {
     rows: [], failures: [], baselineUnavailable: [],
   }
   const baselines = {}
-  if (counter === 'perf' && engineFilter.includes('js')) {
-    // Discard the first V8 process after preparing each CLI bundle.
-    for (const version of ['main', 'release']) measure(measuredCommand(commands, 'js', version, true), empty, counter, directory)
+  if (engineFilter.includes('js')) {
+    // The first run of each bundle fills the compile cache; discard it.
+    for (const version of ['main', 'release']) measure(commands.js[version], empty, counter, directory)
   }
-  for (const engine of engineFilter) for (const version of ['main', 'release']) {
+  for (const engine of engineFilter.filter(name => name !== 'js')) for (const version of ['main', 'release']) {
     baselines[`${engine}.${version}`] = measure(commands[engine][version], empty, counter, directory).instructions
   }
   for (const [family, make] of families) {
@@ -200,18 +183,18 @@ function main() {
       return [size, file]
     }))
     for (const engine of engineFilter) {
-      const runs = runsForFamily(commands, engine, files, empty, counter, directory, baselines)
-      const row = { family, engine, bytes: {}, main: {}, release: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [], controlled: runs.main.controlled }
+      const runs = Object.fromEntries(['main', 'release'].map(version =>
+        [version, { engine, command: commands[engine][version], baseline: baselines[`${engine}.${version}`] }]))
+      const row = { family, engine, bytes: {}, main: {}, release: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [] }
       for (const size of SIZES) {
         row.bytes[size] = Buffer.byteLength(readFileSync(files[size]))
         const outputs = {}
         // Interleave main/release so any counter drift affects both versions.
         for (const version of ['main', 'release']) {
           try {
-            const run = runs[version]
-            const raw = measure(run.command, files[size], counter, directory)
-            row[version][size] = workInstructions(raw.instructions, run.baseline)
-            outputs[version] = raw.output
+            const cell = measureCell(runs[version], files, size, counter, directory)
+            row[version][size] = cell.instructions
+            outputs[version] = cell.output
           } catch (error) {
             row[version][size] = null
             if (version === 'main') row.failures.push(`${version} ${size}: ${error.message}`)
@@ -240,10 +223,9 @@ function main() {
             const values = {}
             for (const version of ['main', 'release']) {
               try {
-                const run = runs[version]
-                const raw = measure(run.command, files[size], counter, directory)
-                values[version] = workInstructions(raw.instructions, run.baseline)
-                values[`${version}Output`] = raw.output
+                const cell = measureCell(runs[version], files, size, counter, directory)
+                values[version] = cell.instructions
+                values[`${version}Output`] = cell.output
               } catch (error) {
                 values[version] = null
                 if (version === 'main') row.failures.push(`main ${size}: ${error.message}`)
