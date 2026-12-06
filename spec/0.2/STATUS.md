@@ -1069,7 +1069,7 @@ CC-3035 to CC-3041 and CC-3045 to CC-3046 stage the opt-in `xrefDisplay` forms o
 
 ## Engine gaps from the definition attributes carrier of 6 December (#7441)
 
-The maintainer ruling on #7441 adds the carrier `data-carve-ref-attrs` (C2-H-224, C2-H-225): under `roundtrip` a reference names the attributes and the language its definition merged into it, and the importer gives them back to the rebuilt definition, so an unchanged render keeps the shortcut form of a use whose definition carries a class (C2-H-188). Without the carrier, an attribute block that makes the shortcut spelling a span leaves a full reference (C2-H-185). The reserved names grow from 24 to 25. Clause cases CC-3279 to CC-3286 and Example 87 of `html.md`.
+The maintainer ruling on #7441 adds the carrier `data-carve-ref-attrs` (C2-H-224, C2-H-225): under `roundtrip` a reference names the attributes and the language its definition merged into it, and the importer gives them back to the rebuilt definition, so an unchanged render keeps the shortcut form of a use whose definition carries a class (C2-H-188). Without the carrier, an attribute block that makes the shortcut spelling a span leaves a full reference (C2-H-185). The reserved names grow from 24 to 25. Clause cases CC-3279 to CC-3286 and CC-3287, and Example 87 of `html.md`.
 
 - `carve-js` first: the renderer writes the carrier, the importer reads it and tests the read-back with the reference's own attributes.
 - `carve-php` and `carve-rs`: port after JavaScript.

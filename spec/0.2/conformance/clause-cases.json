@@ -117126,7 +117126,7 @@
  {
   "id": "CC-3281",
   "clauses": ["C2-H-225", "C2-H-191", "C2-H-185", "C2-H-188"],
-  "why": "C2-H-225: Where the importer reads `data-carve-ref-attrs`, the reference keeps of the element's attributes only those that the merge of C2-H-141 needs beside the value to give them ... The read-back of a collapsed or shortcut form (C2-H-185) writes the reference with its own attributes: so a shortcut use whose definition carries a class keeps its form.",
+  "why": "C2-H-225: Where the importer reads `data-carve-ref-attrs`, the rebuilt definition takes the value of the first element of the key ... Each reference keeps of its element's attributes only those that the merge of C2-H-141 needs beside the attributes of that definition to give them ... The read-back of a collapsed or shortcut form (C2-H-185) writes the reference with its own attributes: so a shortcut use whose definition carries a class keeps its form.",
   "summary": "unchanged round-trip HTML of a shortcut use whose definition has a class keeps the shortcut form and the definition class (carve#7441)",
   "kind": "import",
   "html": "<p>See <a href=\"/url\" title=\"Title\" data-carve-ref=\"a\" data-carve-ref-shortcut data-carve-ref-attrs=\"{.c}\" class=\"c\">a</a>.</p>",
@@ -117137,7 +117137,7 @@
  {
   "id": "CC-3282",
   "clauses": ["C2-H-225", "C2-H-191"],
-  "why": "C2-H-225: Where the importer reads `data-carve-ref-attrs`, the reference keeps of the element's attributes only those that the merge of C2-H-141 needs beside the value to give them",
+  "why": "C2-H-225: Where the importer reads `data-carve-ref-attrs`, the rebuilt definition takes the value of the first element of the key ... Each reference keeps of its element's attributes only those that the merge of C2-H-141 needs beside the attributes of that definition to give them",
   "summary": "the reference keeps its own id and key beside the definition attributes, and the definition gets them back (carve#7441)",
   "kind": "import",
   "html": "<p><a href=\"/u\" data-carve-ref=\"a\" data-carve-ref-shortcut data-carve-ref-attrs=\"{.c k=1}\" class=\"c\" k=\"1\">a</a> and <a href=\"/u\" data-carve-ref=\"a\" data-carve-ref-attrs=\"{.c k=1}\" id=\"i\" class=\"c d\" k=\"2\">b</a></p>",
@@ -117297,6 +117297,17 @@
    "diagnostics": [],
    "diagnosticsComplete": true
   },
+  "from": []
+ },
+ {
+  "id": "CC-3287",
+  "clauses": ["C2-H-225"],
+  "why": "C2-H-225: Where the importer reads `data-carve-ref-attrs`, the rebuilt definition takes the value of the first element of the key, without a key that element does not hold ... What is left is the reference's own, so a key that only a later element holds stays on its reference.",
+  "summary": "a carrier key that the first element of its key holds only structurally stays on a later link (carve#7441)",
+  "kind": "import",
+  "html": "<p><img src=\"/u\" alt=\"a\" data-carve-ref=\"r\" data-carve-ref-attrs=\"{alt=foo}\"> <a href=\"/u\" data-carve-ref=\"r\" data-carve-ref-attrs=\"{alt=foo}\" alt=\"foo\">x</a></p>",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "children": [{"type": "image", "src": "/u", "alt": "a", "key": "r", "namespace": "link", "refForm": "full"}, {"type": "text", "value": " "}, {"type": "link", "children": [{"type": "text", "value": "x"}], "href": "/u", "key": "r", "namespace": "link", "refForm": "full", "attrs": {"keyValues": [["alt", "foo"]]}}]}, {"type": "link_reference_definition", "key": "r", "namespace": "link", "href": "/u"}], "carve": "![a][r] [x][r]{alt=foo}\n\n[r]: /u\n", "diagnostics": [], "diagnosticsComplete": true},
   "from": []
  }
  ]
