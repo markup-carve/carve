@@ -10,6 +10,28 @@ Releases before 0.1.6 are archived in
 
 ## [Unreleased]
 
+### Breaking
+
+- A lone `+` at column 0 directly under a list item or quote attaches the next block, and `- +` starts an item on the next line; descriptions and footnotes are no hosts (C2-B-240 to C2-B-253, #7680). Source that used such a line as text changes shape: escape it as `\+`.
+- The writer follows the ordered Stage B escape procedure, so `carve fmt` writes different escapes for some inputs; the tree is unchanged (#7613, #7635, #7644, #7655, #7659, #7684, #7714). Pin the engine version where CI runs `carve fmt --check`.
+
+### Fixes
+
+- HTML import under `strictLosses` refuses with `render-loss` instead of returning a result, and text broken by a line break inside an inline element of a table cell is joined (#7726, #7727).
+- Definition attributes merged into a reference survive the HTML round trip in `data-carve-ref-attrs`, and the rebuilt definition subtracts only what it keeps (C2-H-224, C2-H-225, #7716, #7719).
+- Clause cases correct the render-view origin of a block snippet use and a paragraph position (CC-3019, CC-3021, #7620, #7627), pin a lazy list marker line below a quoted list in a description or footnote (#7640), and the final-brace lint range of an unmatched quoted attribute (#7691, #7697).
+- Caption cross-reference titles use later number marks, header hard breaks format stably, and a task item without text gets an accessible name (#7647, #7677).
+
+### Improvements
+
+- Rendering adds opt-in `idPrefix` for every generated id, cross-reference display forms, semantic `q` spans with cite precedence, and readable tree diff output (#7641, #7656, #7657, #7634, #7628, #7629).
+- Tooling adds render views with snippet origins, append-only streaming sessions, prepared lint handles, compact lint summaries, and tree typography for editor text (#7614, #7631, #7645, #7646, #7652, #7660, #7653).
+- 0.1 features return as 0.2.x contracts: three-way tree merge and version 2 source patches, reversible tree patches, the table preservation report and BBCode import (#7687, #7689, #7692).
+- The AST adds declared host node identity, typed annotation range data and a classification of additive constructs (#7633, #7650).
+- Lint adds a rule for a heading id that changes with a snippet and two inline syntax hints, and publishes a shared operator matrix (#7622, #7649, #7639).
+- Shared import fixtures for HTML, BBCode, Djot, GFM and CommonMark, with more Djot import cases (#7690, #7710, #7711, #7577, #7632, #7671, #7642).
+- Upgrade guide: row U-448 for a comment in front of a block image, and why 0.2 has no version stamp (#7664, #7672, #7617).
+
 ## [0.2.0] - 2026-12-04
 
 Carve 0.2 replaces 0.1 as the current language. The specification is written fresh in ten documents under `spec/0.2/`, every example in it is a conformance case the engines test against, and the docs site describes 0.2. Documents written for 0.1 need `carve upgrade`; the 0.1 text stays on branch `0.1` for 0.1.x patch releases (#6872, #6087).
