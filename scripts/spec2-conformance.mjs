@@ -451,6 +451,23 @@ for (const entry of stagedRestore.cases) {
 }
 for (const [prefix, [, count]] of stagedKinds) if (stagedRestore.cases.filter(entry => entry.draftId?.startsWith(prefix)).length !== count) fail(`merge-source-patch.json: wrong ${prefix} count`)
 
+const stagedCapabilities = readJson(join(dir, 'restore-capabilities.json'))
+const capabilityKinds = new Map([
+  ['R', ['reversible-tree-patch', 15]],
+  ['P', ['table-preservation', 19]],
+  ['B', ['bbcode-import', 22]],
+])
+if (stagedCapabilities.status !== 'staged' || stagedCapabilities.cases.length !== 56) fail('restore-capabilities.json: expected 56 staged cases')
+for (const entry of stagedCapabilities.cases) {
+  const match = /^([RPB])(\d{2})$/.exec(entry.draftId ?? '')
+  if (!match || entry.kind !== capabilityKinds.get(match[1])?.[0]) fail(`restore-capabilities.json ${entry.id}: invalid operation`)
+  if (!/^CC-\d{4}$/.test(entry.id) || ids.has(entry.id) || stagedIds.has(entry.id)) fail(`restore-capabilities.json ${entry.id}: duplicate or invalid case id`)
+  stagedIds.add(entry.id)
+  if (entry.status !== 'staged' || !entry.scenario || !entry.expected || !entry.clauses?.length) fail(`restore-capabilities.json ${entry.id}: incomplete case`)
+  for (const clause of entry.clauses ?? []) if (!clauseText.has(clause)) fail(`restore-capabilities.json ${entry.id}: unknown ${clause}`)
+}
+for (const [prefix, [, count]] of capabilityKinds) if (stagedCapabilities.cases.filter(entry => entry.draftId?.startsWith(prefix)).length !== count) fail(`restore-capabilities.json: wrong ${prefix} count`)
+
 if (failures.length) {
   console.error(`spec 0.2 conformance: ${failures.length} failures\n  ${failures.slice(0, 200).join('\n  ')}`)
   process.exit(1)

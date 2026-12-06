@@ -30,6 +30,7 @@ The files are normative together with the clauses they cite. Every row has a `cl
 | `typography-locales.json` | quote glyphs for the opt-in tree typography call |
 | `attribute-block.json` | the grammar of an attribute block |
 | `url-policy.json` | the characters the scheme test removes, the attributes the renderer drops or tests, and the four profiles |
+| `bbcode-import.json` | the shared BBCode tag mapping and input boundary (C2-T-076 to C2-T-079) |
 | `import-html.json` | what the HTML importer makes of each element and attribute without a carrier, the render conventions it reads, its codes, and what a render without `roundtrip` loses |
 | `options.json` | the 30 options |
 | `lint-rules.json` | every code of the shared diagnostic record for specified operations; the directory migration report and its fixup codes are outside it (C2-T-003, C2-W-106); `hand_written` marks a lint rule that stays engine code (C2-W-139) |

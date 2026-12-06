@@ -1,0 +1,919 @@
+{
+  "kind": "restore-capabilities",
+  "description": "Staged contract cases for C2-T-070 to C2-T-079. Engine ports materialize exact trees, output and diagnostics before readiness adoption. These cases are not run by the existing readiness gate.",
+  "status": "staged",
+  "cases": [
+    {
+      "id": "CC-3195",
+      "draftId": "R01",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "Before and after both parse `a` with one final line feed; expect both patches empty, equal fingerprints and empty summary.",
+      "status": "staged",
+      "input": {
+        "before": "a\n",
+        "after": "a\n"
+      },
+      "expected": {
+        "forward": [],
+        "inverse": [],
+        "fingerprintsEqual": true,
+        "summary": []
+      }
+    },
+    {
+      "id": "CC-3196",
+      "draftId": "R02",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "Before `a`, after `b`; expect F equals after, I equals before, and one text-field change.",
+      "status": "staged",
+      "input": {
+        "before": "a\n",
+        "after": "b\n"
+      },
+      "expected": {
+        "forwardChildren": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "b"
+              }
+            ]
+          }
+        ],
+        "inverseChildren": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "a"
+              }
+            ]
+          }
+        ],
+        "summary": [
+          {
+            "kind": "changed",
+            "path": "/children/0/children/0",
+            "field": "value"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CC-3197",
+      "draftId": "R03",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "Before a heading `# A`, after `# B`; expect a change at the heading text child and not a redundant document change.",
+      "status": "staged",
+      "input": {
+        "before": "# A\n",
+        "after": "# B\n"
+      },
+      "expected": "a change at the heading text child and not a redundant document change."
+    },
+    {
+      "id": "CC-3198",
+      "draftId": "R04",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "Before `a` followed by `b`, after `a` followed by `b` and `c`; expect an added paragraph path and inverse removal.",
+      "status": "staged",
+      "input": {
+        "before": "a\n\nb\n",
+        "after": "a\n\nb\n\nc\n"
+      },
+      "expected": "an added paragraph path and inverse removal."
+    },
+    {
+      "id": "CC-3199",
+      "draftId": "R05",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "Reverse R04; expect a removed paragraph path and inverse addition.",
+      "status": "staged",
+      "input": {
+        "before": "a\n\nb\n\nc\n",
+        "after": "a\n\nb\n"
+      },
+      "expected": "a removed paragraph path and inverse addition."
+    },
+    {
+      "id": "CC-3200",
+      "draftId": "R06",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "Two paragraphs with host ids `a` and `b` exchange order; expect one or more moved entries tied to those ids, and exact reversible replay.",
+      "status": "staged",
+      "expected": "one or more moved entries tied to those ids, and exact reversible replay."
+    },
+    {
+      "id": "CC-3201",
+      "draftId": "R07",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "Two identical siblings with no ids exchange positions; expect no invented move or changed text, while replay remains exact.",
+      "status": "staged",
+      "expected": "no invented move or changed text, while replay remains exact."
+    },
+    {
+      "id": "CC-3202",
+      "draftId": "R08",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "A link destination changes from `/a` to `/b`; expect `changed` with field `href`, not a whole paragraph replacement in the summary.",
+      "status": "staged",
+      "input": {
+        "before": "[x](/a)\n",
+        "after": "[x](/b)\n"
+      },
+      "expected": "`changed` with field `href`, not a whole paragraph replacement in the summary."
+    },
+    {
+      "id": "CC-3203",
+      "draftId": "R09",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "Only `pos` changes on an otherwise equal valid node; expect empty summary and different endpoint fingerprints, with F and I still exact.",
+      "status": "staged",
+      "expected": "empty summary and different endpoint fingerprints, with F and I still exact."
+    },
+    {
+      "id": "CC-3204",
+      "draftId": "R10",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "A `carve.identity.id` changes while text does not; expect an identity data change and different fingerprints; never treat it as an authored `attrs.id` move.",
+      "status": "staged",
+      "expected": "an identity data change and different fingerprints; never treat it as an authored `attrs.id` move."
+    },
+    {
+      "id": "CC-3205",
+      "draftId": "R11",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "An extension node changes in a registered field; expect exact replay and a field change when the same extension declaration is supplied.",
+      "status": "staged",
+      "expected": "exact replay and a field change when the same extension declaration is supplied."
+    },
+    {
+      "id": "CC-3206",
+      "draftId": "R12",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "The R11 patch without the required extension declaration is refused at the tree path before a partial result is returned.",
+      "status": "staged",
+      "expected": "The R11 patch without the required extension declaration is refused at the tree path before a partial result is returned."
+    },
+    {
+      "id": "CC-3207",
+      "draftId": "R13",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "Apply R02 forward to an unrelated tree; expect `stale-input` at the empty pointer, with the input untouched.",
+      "status": "staged",
+      "input": {
+        "before": "a\n",
+        "after": "b\n"
+      },
+      "expected": "`stale-input` at the empty pointer, with the input untouched."
+    },
+    {
+      "id": "CC-3208",
+      "draftId": "R14",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "Corrupt R02's final fingerprint while keeping valid operations; expect `result-fingerprint-mismatch` at `/afterFingerprint` after a private replay, with no result returned.",
+      "status": "staged",
+      "expected": "`result-fingerprint-mismatch` at `/afterFingerprint` after a private replay, with no result returned."
+    },
+    {
+      "id": "CC-3209",
+      "draftId": "R15",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-071",
+        "C2-T-072",
+        "C2-T-073"
+      ],
+      "scenario": "An operation removes a required 2.0 field; expect `replay-refused` with its patch or result path and no returned tree.",
+      "status": "staged",
+      "expected": "`replay-refused` with its patch or result path and no returned tree."
+    },
+    {
+      "id": "CC-3210",
+      "draftId": "P01",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A document with no table assessed for all four targets has `totalDiagnostics: 0`, `complete: false` and the same declared checked/unchecked lists for that target.",
+      "status": "staged",
+      "expected": {
+        "totalDiagnostics": 0,
+        "complete": false,
+        "targets": [
+          "html",
+          "markdown",
+          "plain",
+          "ansi"
+        ]
+      }
+    },
+    {
+      "id": "CC-3211",
+      "draftId": "P02",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A simple native table with `|= Name |= Qty |` and one body row has no HTML structural findings.",
+      "status": "staged",
+      "expected": {
+        "totalDiagnostics": 0,
+        "complete": false
+      },
+      "input": {
+        "source": "|= Name |= Qty |\n| Apples | 3 |\n",
+        "target": "html"
+      }
+    },
+    {
+      "id": "CC-3212",
+      "draftId": "P03",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A table with `colspan: 2` and `rowspan: 2` gives two span findings for Markdown at the covering cells, and none for HTML.",
+      "status": "staged",
+      "expected": "A table with `colspan: 2` and `rowspan: 2` gives two span findings for Markdown at the covering cells, and none for HTML."
+    },
+    {
+      "id": "CC-3213",
+      "draftId": "P04",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A table caption gives a Markdown caption-association finding but none for HTML, while its ordinary caption text may still appear in exported prose.",
+      "status": "staged",
+      "expected": "A table caption gives a Markdown caption-association finding but none for HTML, while its ordinary caption text may still appear in exported prose."
+    },
+    {
+      "id": "CC-3214",
+      "draftId": "P05",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A supplied `caption.short` gives a short-caption finding even for HTML (C2-H-068).",
+      "status": "staged",
+      "expected": "A supplied `caption.short` gives a short-caption finding even for HTML (C2-H-068)."
+    },
+    {
+      "id": "CC-3215",
+      "draftId": "P06",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A second head row and a row header in a body are assessed separately; the Markdown matrix reports roles that its one-header-row form cannot retain.",
+      "status": "staged",
+      "expected": "A second head row and a row header in a body are assessed separately; the Markdown matrix reports roles that its one-header-row form cannot retain."
+    },
+    {
+      "id": "CC-3216",
+      "draftId": "P07",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A header row after a data row reports `row-order` if the Markdown exporter moves it; a first header row does not.",
+      "status": "staged",
+      "expected": "A header row after a data row reports `row-order` if the Markdown exporter moves it; a first header row does not."
+    },
+    {
+      "id": "CC-3217",
+      "draftId": "P08",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "Two explicit bodies and a foot group report their partition loss for Markdown, with a pointer at the table group or table as the matrix decides; HTML gives no partition finding.",
+      "status": "staged",
+      "expected": "Two explicit bodies and a foot group report their partition loss for Markdown, with a pointer at the table group or table as the matrix decides; HTML gives no partition finding."
+    },
+    {
+      "id": "CC-3218",
+      "draftId": "P09",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A `table_column` with `width: 0.25` reports width loss for Markdown, plain and ANSI, while HTML preserves it under C2-H-152.",
+      "status": "staged",
+      "expected": "A `table_column` with `width: 0.25` reports width loss for Markdown, plain and ANSI, while HTML preserves it under C2-H-152."
+    },
+    {
+      "id": "CC-3219",
+      "draftId": "P10",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A cell with authored `align: right` and a different inherited resolved column alignment reports only when the target cannot preserve the effective per-cell alignment; a plain left default is not a loss.",
+      "status": "staged",
+      "expected": "A cell with authored `align: right` and a different inherited resolved column alignment reports only when the target cannot preserve the effective per-cell alignment; a plain left default is not a loss."
+    },
+    {
+      "id": "CC-3220",
+      "draftId": "P11",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A cell with `scope` and `headerIds` reports both on a target that cannot carry those associations; HTML reports neither (C2-H-056).",
+      "status": "staged",
+      "expected": "A cell with `scope` and `headerIds` reports both on a target that cannot carry those associations; HTML reports neither (C2-H-056)."
+    },
+    {
+      "id": "CC-3221",
+      "draftId": "P12",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A table row and cell with attributes report separate fields when the target exporter drops each; table attributes do not double count at child paths.",
+      "status": "staged",
+      "expected": "A table row and cell with attributes report separate fields when the target exporter drops each; table attributes do not double count at child paths."
+    },
+    {
+      "id": "CC-3222",
+      "draftId": "P13",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A cell containing two paragraphs reports block-content flattening for plain or Markdown if the target emits one text cell; HTML gives none.",
+      "status": "staged",
+      "expected": "A cell containing two paragraphs reports block-content flattening for plain or Markdown if the target emits one text cell; HTML gives none."
+    },
+    {
+      "id": "CC-3223",
+      "draftId": "P14",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A table nested in a footnote and a list is found; each diagnostic path includes those owners and the real 2.0 table group slots.",
+      "status": "staged",
+      "expected": "A table nested in a footnote and a list is found; each diagnostic path includes those owners and the real 2.0 table group slots."
+    },
+    {
+      "id": "CC-3224",
+      "draftId": "P15",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A table with three degradations and `maxDiagnostics: 1` returns one detail, total 3 and `truncated: true`; with cap 0 it returns no detail and total 3.",
+      "status": "staged",
+      "expected": "A table with three degradations and `maxDiagnostics: 1` returns one detail, total 3 and `truncated: true`; with cap 0 it returns no detail and total 3."
+    },
+    {
+      "id": "CC-3225",
+      "draftId": "P16",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "P15 with strict mode and cap 0 throws `CarvePreservationError` carrying total 3 and no output from the convenience call.",
+      "status": "staged",
+      "expected": "P15 with strict mode and cap 0 throws `CarvePreservationError` carrying total 3 and no output from the convenience call."
+    },
+    {
+      "id": "CC-3226",
+      "draftId": "P17",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A negative, fractional or unsafe cap and an unsupported target each produce `CarveOptionError` before traversal.",
+      "status": "staged",
+      "expected": "A negative, fractional or unsafe cap and an unsupported target each produce `CarveOptionError` before traversal."
+    },
+    {
+      "id": "CC-3227",
+      "draftId": "P18",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A malformed table grid or invalid header id is refused by `CarveTreeError`, not quietly assessed as a valid table.",
+      "status": "staged",
+      "expected": "A malformed table grid or invalid header id is refused by `CarveTreeError`, not quietly assessed as a valid table."
+    },
+    {
+      "id": "CC-3228",
+      "draftId": "P19",
+      "kind": "table-preservation",
+      "clauses": [
+        "C2-T-074",
+        "C2-T-075"
+      ],
+      "scenario": "A `renderWithTablePreservation` HTML call returns byte-identical output and render diagnostics to `renderWithDiagnostics`, plus the independent assessment.",
+      "status": "staged",
+      "expected": "A `renderWithTablePreservation` HTML call returns byte-identical output and render diagnostics to `renderWithDiagnostics`, plus the independent assessment."
+    },
+    {
+      "id": "CC-3229",
+      "draftId": "B01",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "Empty input gives an empty document, empty canonical source and no loss.",
+      "status": "staged",
+      "input": {
+        "bbcode": ""
+      },
+      "expected": "Empty input gives an empty document, empty canonical source and no loss."
+    },
+    {
+      "id": "CC-3230",
+      "draftId": "B02",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "Plain `a` followed by CRLF and `b` gives two source lines with LF, with the original text retained.",
+      "status": "staged",
+      "input": {
+        "bbcode": "a\r\nb"
+      },
+      "expected": "Plain `a` followed by CRLF and `b` gives two source lines with LF, with the original text retained."
+    },
+    {
+      "id": "CC-3231",
+      "draftId": "B03",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "`[b]bold[/b] [i]em[/i] [u]under[/u] [s]strike[/s]` gives four distinct 2.0 inline node kinds and canonical 0.2 spelling.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[b]bold[/b] [i]em[/i] [u]under[/u] [s]strike[/s]"
+      },
+      "expected": {
+        "source": "*bold* /em/ {_under_} {~strike~}\n",
+        "inlineTypes": [
+          "strong",
+          "emphasis",
+          "underline",
+          "strike"
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "CC-3232",
+      "draftId": "B04",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "Nested `[b]a[i]b[/i]c[/b]` keeps nesting and text order; closing tags are not emitted as text.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[b]a[i]b[/i]c[/b]"
+      },
+      "expected": "Nested `[b]a[i]b[/i]c[/b]` keeps nesting and text order; closing tags are not emitted as text."
+    },
+    {
+      "id": "CC-3233",
+      "draftId": "B05",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "`[url=https://e.test]label[/url]` gives a link with that destination; `[url]https://e.test[/url]` uses its body as destination.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[url=https://e.test]label[/url]"
+      },
+      "expected": "`[url=https://e.test]label[/url]` gives a link with that destination; `[url]https://e.test[/url]` uses its body as destination."
+    },
+    {
+      "id": "CC-3234",
+      "draftId": "B06",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "`[email]a@b.test[/email]` gives a mailto destination; an invalid or unsafe destination follows the common URL rule and reports any loss.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[email]a@b.test[/email]"
+      },
+      "expected": "`[email]a@b.test[/email]` gives a mailto destination; an invalid or unsafe destination follows the common URL rule and reports any loss."
+    },
+    {
+      "id": "CC-3235",
+      "draftId": "B07",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "`[img]x.png[/img]` gives an image with source `x.png`; missing alt remains unknown, not an invented decorative alt.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[img]x.png[/img]"
+      },
+      "expected": {
+        "source": "![](x.png)\n",
+        "imageAlt": "unknown",
+        "writerLoss": "image-alt-unknown",
+        "readbackMayDiffer": true
+      }
+    },
+    {
+      "id": "CC-3236",
+      "draftId": "B08",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "`[code=js][b]x[/b][/code]` gives a code block whose value contains the literal BBCode marks and whose syntax is `js`.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[code=js][b]x[/b][/code]"
+      },
+      "expected": "`[code=js][b]x[/b][/code]` gives a code block whose value contains the literal BBCode marks and whose syntax is `js`."
+    },
+    {
+      "id": "CC-3237",
+      "draftId": "B09",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "`[c][i]x[/i][/c]` gives a code span with literal `[i]x[/i]`; `noparse` keeps Carve punctuation as literal text through writer readback.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[c][i]x[/i][/c]"
+      },
+      "expected": "`[c][i]x[/i][/c]` gives a code span with literal `[i]x[/i]`; `noparse` keeps Carve punctuation as literal text through writer readback."
+    },
+    {
+      "id": "CC-3238",
+      "draftId": "B10",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "`[quote=Alice]x[/quote]` gives a quote with typed attribution/caption content; an unsupported quote field yields a located diagnostic.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[quote=Alice]x[/quote]"
+      },
+      "expected": "`[quote=Alice]x[/quote]` gives a quote with typed attribution/caption content; an unsupported quote field yields a located diagnostic."
+    },
+    {
+      "id": "CC-3239",
+      "draftId": "B11",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "`[list][*]a[*]b[/list]` gives two bullet items; `[list=1][*]a[/list]` gives an ordered item at 1.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[list][*]a[*]b[/list]"
+      },
+      "expected": "`[list][*]a[*]b[/list]` gives two bullet items; `[list=1][*]a[/list]` gives an ordered item at 1."
+    },
+    {
+      "id": "CC-3240",
+      "draftId": "B12",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "Nested quote and list tags preserve container ownership and order, including a blank line and a sibling after the container.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[quote]a[list][*]b[/list][/quote]c"
+      },
+      "expected": "Nested quote and list tags preserve container ownership and order, including a blank line and a sibling after the container."
+    },
+    {
+      "id": "CC-3241",
+      "draftId": "B13",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "`[table][tr][th]H[/th][/tr][tr][td]x[/td][/tr][/table]` gives one table with head and body groups and correct header roles; `source` uses native `|=` headers.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[table][tr][th]H[/th][/tr][tr][td]x[/td][/tr][/table]"
+      },
+      "expected": "`[table][tr][th]H[/th][/tr][tr][td]x[/td][/tr][/table]` gives one table with head and body groups and correct header roles; `source` uses native `|=` headers."
+    },
+    {
+      "id": "CC-3242",
+      "draftId": "B14",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "`[size=2]x[/size]`, `[color=red]x[/color]` and `[font=serif]x[/font]` keep `x` and each report the styling wrapper that was dropped.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[size=2]x[/size] [color=red]x[/color] [font=serif]x[/font]"
+      },
+      "expected": "`[size=2]x[/size]`, `[color=red]x[/color]` and `[font=serif]x[/font]` keep `x` and each report the styling wrapper that was dropped."
+    },
+    {
+      "id": "CC-3243",
+      "draftId": "B15",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "`[spoiler=t]x[/spoiler]` and `[youtube]abc_1[/youtube]` follow their mapping rows; `source` reads back to the same extension or fallback tree.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[spoiler=t]x[/spoiler] [youtube]abc_1[/youtube]"
+      },
+      "expected": "`[spoiler=t]x[/spoiler]` and `[youtube]abc_1[/youtube]` follow their mapping rows; `source` reads back to the same extension or fallback tree."
+    },
+    {
+      "id": "CC-3244",
+      "draftId": "B16",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "A stray `[/b]` and an unclosed `[b]x` remain visible literal text under the 0.2 policy; no text is dropped by balancing guesses.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[/b] [b]x"
+      },
+      "expected": {
+        "literalOpenAndCloser": true,
+        "droppedText": false
+      }
+    },
+    {
+      "id": "CC-3245",
+      "draftId": "B17",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "A tag-like string inside `[noparse]` or `[code]` is not recognized as a nested tag; an authored private-use character is not expanded as an internal sentinel.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[noparse][b]x[/b][/noparse]"
+      },
+      "expected": "A tag-like string inside `[noparse]` or `[code]` is not recognized as a nested tag; an authored private-use character is not expanded as an internal sentinel."
+    },
+    {
+      "id": "CC-3246",
+      "draftId": "B18",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "Text containing U+0000, CR and CRLF is normalized at the foreign-input boundary, with stable text and an import normalization diagnostic where the common contract requires one.",
+      "status": "staged",
+      "input": {
+        "bbcode": "a\u0000b\r\nc"
+      },
+      "expected": "Text containing U+0000, CR and CRLF is normalized at the foreign-input boundary, with stable text and an import normalization diagnostic where the common contract requires one."
+    },
+    {
+      "id": "CC-3247",
+      "draftId": "B19",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "Exactly 262,144 UTF-8 bytes are accepted; 262,145 bytes are refused before tree creation, including a multibyte character crossing the limit.",
+      "status": "staged",
+      "input": {
+        "sizeBytes": [
+          262144,
+          262145
+        ]
+      },
+      "expected": {
+        "acceptedBytes": 262144,
+        "refusedBytes": 262145,
+        "error": "ImportInputError"
+      }
+    },
+    {
+      "id": "CC-3248",
+      "draftId": "B20",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "Deeply nested tags hit the existing tree-depth refusal, with no partial tree and no higher limit.",
+      "status": "staged",
+      "expected": "Deeply nested tags hit the existing tree-depth refusal, with no partial tree and no higher limit."
+    },
+    {
+      "id": "CC-3249",
+      "draftId": "B21",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "An unknown `[widget]x[/widget]` preserves visible `x` and reports the unmapped tag; strict-loss mode refuses even with `maxLosses: 0`.",
+      "status": "staged",
+      "input": {
+        "bbcode": "[widget]x[/widget]"
+      },
+      "expected": "An unknown `[widget]x[/widget]` preserves visible `x` and reports the unmapped tag; strict-loss mode refuses even with `maxLosses: 0`."
+    },
+    {
+      "id": "CC-3250",
+      "draftId": "B22",
+      "kind": "bbcode-import",
+      "clauses": [
+        "C2-T-076",
+        "C2-T-077",
+        "C2-T-078",
+        "C2-T-079"
+      ],
+      "scenario": "A BBCode input whose source writer cannot spell its imported tree produces the existing writer refusal, not a mismatched `document` and `source` pair.",
+      "status": "staged",
+      "expected": {
+        "writerRefusal": "C2-W-134",
+        "partialSource": false
+      }
+    }
+  ]
+}

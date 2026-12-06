@@ -153,7 +153,7 @@ The library call is `importDocument(input, options)` from `@markup-carve/carve`.
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `from` | required | `'html'`. The reference engine also reads `markdown`, `gfm`, `djot` and `bbcode`; those are outside this contract. |
+| `from` | required | `'html'` for this HTML contract. Every engine also reads `bbcode` under C2-T-076 to C2-T-079; the reference engine's `markdown`, `gfm` and `djot` are outside the shared contract. |
 | `rawHtml` | `false` | Keeps comments and raw elements as raw nodes instead of dropping them. See [Comments and raw content](#comments-and-raw-content). |
 | `adapter` | `'generic'` | The editor that wrote the HTML. See [Editor adapters](#editor-adapters). |
 | `listTable` | `false` | Writes a table whose cells hold blocks as a list table. See [Tables whose cells hold blocks](#tables-whose-cells-hold-blocks). |

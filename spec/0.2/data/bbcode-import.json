@@ -1,0 +1,250 @@
+{
+  "kind": "bbcode-import-mapping",
+  "clauses": [
+    "C2-T-076",
+    "C2-T-077",
+    "C2-T-078",
+    "C2-T-079"
+  ],
+  "inputByteLimit": 262144,
+  "tagNames": "ASCII case-insensitive",
+  "tags": [
+    {
+      "tag": "*",
+      "node": "list_item",
+      "attribute": "valid inside list",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "b",
+      "node": "strong",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "c",
+      "node": "code",
+      "protected": true,
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "center",
+      "node": "div",
+      "clauses": [
+        "C2-T-077"
+      ],
+      "attribute": "align=center"
+    },
+    {
+      "tag": "code",
+      "node": "code_block",
+      "attribute": "syntax from optional tag value",
+      "protected": true,
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "color",
+      "node": "children",
+      "loss": "report dropped style",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "email",
+      "node": "link",
+      "attribute": "mailto destination from body",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "font",
+      "node": "children",
+      "loss": "report dropped style",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "hr",
+      "node": "thematic_break",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "i",
+      "node": "emphasis",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "icode",
+      "node": "code",
+      "protected": true,
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "img",
+      "node": "image",
+      "attribute": "source from body; absent alt remains unknown",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "left",
+      "node": "div",
+      "clauses": [
+        "C2-T-077"
+      ],
+      "attribute": "align=left"
+    },
+    {
+      "tag": "list",
+      "node": "list",
+      "attribute": "ordered start from tag value; otherwise bullet",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "noparse",
+      "node": "text",
+      "protected": true,
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "quote",
+      "node": "block_quote",
+      "attribute": "attribution from tag value when representable",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "right",
+      "node": "div",
+      "clauses": [
+        "C2-T-077"
+      ],
+      "attribute": "align=right"
+    },
+    {
+      "tag": "s",
+      "node": "strike",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "size",
+      "node": "children",
+      "loss": "report dropped style",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "spoiler",
+      "node": "div",
+      "loss": "report unrepresented metadata",
+      "clauses": [
+        "C2-T-077"
+      ],
+      "attribute": "class=spoiler"
+    },
+    {
+      "tag": "strike",
+      "node": "delete",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "sub",
+      "node": "subscript",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "sup",
+      "node": "superscript",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "table",
+      "node": "table",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "td",
+      "node": "table_cell",
+      "attribute": "data role",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "th",
+      "node": "table_cell",
+      "attribute": "header role",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "tr",
+      "node": "table_row",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "u",
+      "node": "underline",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "url",
+      "node": "link",
+      "attribute": "destination or body when absent",
+      "clauses": [
+        "C2-T-077"
+      ]
+    },
+    {
+      "tag": "youtube",
+      "node": "link",
+      "loss": "report unrepresented metadata",
+      "clauses": [
+        "C2-T-077"
+      ],
+      "attribute": "https://www.youtube.com/watch?v= plus encoded trimmed body"
+    }
+  ],
+  "unclosedKnownTag": "literal source text including opener, except void hr and list-item *",
+  "strayCloser": "literal source text including closer",
+  "unknownTag": "retain visible content and report import-element-mapped",
+  "$schema": "schemas/bbcode-import.schema.json"
+}

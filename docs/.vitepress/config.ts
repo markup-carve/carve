@@ -380,6 +380,9 @@ export default defineConfig({
                 { text: 'Provenance', link: '/ast-provenance' },
                 { text: 'Three-way Tree Merge', link: '/tree-merge' },
                 { text: 'Source-preserving Patches', link: '/source-patches' },
+                { text: 'Reversible Tree Patches', link: '/reversible-tree-patches' },
+                { text: 'Table Preservation', link: '/table-preservation' },
+                { text: 'BBCode Import', link: '/bbcode-import' },
               ],
             },
             {
