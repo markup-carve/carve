@@ -8,3 +8,8 @@ test('shared import fixtures satisfy the schema and clause coverage contract', (
   assert.equal(result.rowsByFormat.bbcode, 35)
   assert.ok(result.cases >= 177)
 })
+
+test('shared import fixtures hold the Djot, GFM and CommonMark formats with cause tables', () => {
+  const result = checkImportFixtures()
+  for (const format of ['html', 'djot', 'gfm', 'commonmark']) assert.ok(result.causes[format] > 0, `${format} has no cause table`)
+})

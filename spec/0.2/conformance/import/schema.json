@@ -20,6 +20,10 @@
               "type": "object",
               "required": ["files", "expectedFails"],
               "properties": {
+                "from": { "enum": ["html", "markdown", "gfm", "djot", "bbcode"] },
+                "outsideSpec": { "type": "boolean" },
+                "options": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" } },
+                "causes": { "type": "array", "items": { "$ref": "#/$defs/cause" } },
                 "files": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*\\.json$" } },
                 "expectedFails": {
                   "type": "object",
@@ -41,7 +45,29 @@
       "additionalProperties": false
     },
     "ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
-    "id": { "type": "string", "pattern": "^(example|ticket|row|sweep|cc)-[a-z0-9-]+$" },
+    "id": { "type": "string", "pattern": "^(example|ticket|row|sweep|cc|shared|test)-[a-z0-9-]+$" },
+    "ticket": { "type": "string", "pattern": "^markup-carve/(carve|carve-js|carve-php|carve-rs)#[0-9]+$" },
+    "cause": {
+      "type": "object",
+      "required": ["id", "summary", "cases", "tickets", "fails"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "summary": { "type": "string", "minLength": 1 },
+        "cases": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "tickets": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/ticket" } },
+        "fails": {
+          "type": "object",
+          "required": ["js", "php", "rs"],
+          "properties": {
+            "js": { "type": "integer", "minimum": 0 },
+            "php": { "type": "integer", "minimum": 0 },
+            "rs": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
     "caseFile": {
       "type": "object",
       "required": ["format", "cases"],
@@ -82,7 +108,11 @@
             "losses": { "type": "array", "items": { "$ref": "#/$defs/loss" } },
             "lossesComplete": { "type": "boolean" }
           },
-          "oneOf": [ { "required": ["tree"], "properties": { "tree": true } }, { "required": ["refusal"], "properties": { "refusal": true } } ],
+          "oneOf": [
+            { "required": ["tree"], "properties": { "tree": true } },
+            { "required": ["refusal"], "properties": { "refusal": true } },
+            { "required": ["carve"], "properties": { "carve": true }, "not": { "anyOf": [ { "required": ["tree"], "properties": { "tree": true } }, { "required": ["refusal"], "properties": { "refusal": true } } ] } }
+          ],
           "additionalProperties": false
         },
         "clauses": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^C2-[A-Z]-[0-9]{3}$" } },
@@ -93,14 +123,44 @@
             { "required": ["ticket"], "properties": { "ticket": true } },
             { "required": ["row"], "properties": { "row": true } },
             { "required": ["sweep"], "properties": { "sweep": true } },
-            { "required": ["clauseCase"], "properties": { "clauseCase": true } }
+            { "required": ["clauseCase"], "properties": { "clauseCase": true } },
+            { "required": ["shared"], "properties": { "shared": true } },
+            {
+              "required": ["tests"],
+              "properties": { "tests": true },
+              "not": {
+                "anyOf": [
+                  { "required": ["example"], "properties": { "example": true } },
+                  { "required": ["ticket"], "properties": { "ticket": true } },
+                  { "required": ["row"], "properties": { "row": true } },
+                  { "required": ["sweep"], "properties": { "sweep": true } },
+                  { "required": ["clauseCase"], "properties": { "clauseCase": true } },
+                  { "required": ["shared"], "properties": { "shared": true } }
+                ]
+              }
+            }
           ],
           "properties": {
             "example": { "type": "string", "pattern": "^import-html-[0-9]+$" },
-            "ticket": { "type": "string", "pattern": "^markup-carve/(carve|carve-js|carve-php|carve-rs)#[0-9]+$" },
+            "ticket": { "$ref": "#/$defs/ticket" },
             "row": { "type": "string", "pattern": "^(elements|attributes|conventions|codes|losses|adapters|tags|policy)/[^/]+$" },
             "sweep": { "type": "string" },
-            "clauseCase": { "type": "string", "pattern": "^CC-[0-9]{4}$" }
+            "clauseCase": { "type": "string", "pattern": "^CC-[0-9]{4}$" },
+            "shared": { "type": "string", "pattern": "^examples/import/[a-z0-9-]+\\.json#.+$" },
+            "tests": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["engine", "file", "test"],
+                "properties": {
+                  "engine": { "enum": ["js", "php", "rs"] },
+                  "file": { "type": "string", "minLength": 1 },
+                  "test": { "type": "string" }
+                },
+                "additionalProperties": false
+              }
+            }
           },
           "additionalProperties": false
         }

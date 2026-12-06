@@ -2,7 +2,7 @@
 
 One corpus for every engine. Four core JSON files have one schema (`schema.json`, JSON Schema 2020-12). Each has `$schema`, `kind` and `description`, and one list. `extensions.json` holds the standard extension corpus (see "Extensions"); it is outside the schema and is part of the readiness gate. `diff-render.json` and `merge-source-patch.json` are staged outside the readiness gate.
 
-The shared import fixture contract is in [`import/`](import/README.md). Its HTML cases cover the import clauses, mapping rows, open ticket expectations and a bounded agreed sample of the frozen sweep corpus. It has its own schema, manifest and expected-fail ratchet so each engine can add a runner against the same cases.
+The shared import fixture contract is in [`import/`](import/README.md). Its HTML cases cover the import clauses, mapping rows, open ticket expectations and a bounded agreed sample of the frozen sweep corpus. The Djot, GFM and CommonMark cases come from open import tickets, the import tests of the three engines and the same kind of sweep sample. It has its own schema, manifest and expected-fail ratchet so each engine can add a runner against the same cases.
 
 | File | `kind` | List | Made by |
 |---|---|---|---|
