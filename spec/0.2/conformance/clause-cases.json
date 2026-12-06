@@ -116442,6 +116442,65 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3122",
+  "clauses": [
+   "C2-B-146",
+   "C2-W-117"
+  ],
+  "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+  "summary": "a supplied caption leading soft break leaves content on the caption line",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ],
+     "caption": {
+      "type": "caption",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "> x\n^ a\n",
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/0/caption/children/0/children/0"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
