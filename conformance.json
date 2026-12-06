@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-06T11:48:46.093Z",
+  "generatedAt": "2026-12-06T11:55:33.843Z",
   "engineHeads": {
-    "carve-js": "abf4a6fc2a1bf9402aa72caaf7e391327807e424",
+    "carve-js": "7fac267972294ce350f8a45a6d1fad402823c446",
     "carve-php": "12c0d1ae2d444acbcfa59135d59b5460e7fba5d8",
     "carve-rs": "2d165396486a4b3663f671d11848ebb9ec748e31"
   },
