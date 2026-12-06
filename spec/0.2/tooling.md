@@ -45,6 +45,10 @@ This document defines what every engine offers a caller: the library calls and t
 | `positionOf` | Carve source as text or bytes, an offset in its UTF-8 bytes | `line` and `column` | C2-T-019, C2-T-041 |
 | `diffTree` | two trees | a JSON Patch | C2-T-043 |
 | `applyPatch` | a tree, a JSON Patch, optionally `fingerprint`, `extensions` | a tree | C2-T-044, C2-T-045 |
+| `mergeTree` | base, ours and theirs as valid 2.0 trees, optionally `extensions` | `Merged` or `Conflicted` | C2-T-063, C2-T-064 |
+| `createSourcePatch` | a `SourceSnapshot`, a target tree, optionally `extensions` | `Ready` or `Unresolved` | C2-T-066, C2-T-067 |
+| `applySourcePatch` | source text or bytes and a version 2 source patch | source in the same medium | C2-T-068 |
+| `formatSourcePatch` | source text or bytes, `alignTables`, `normalize`, `extensions` | `Ready` or `Unresolved` | C2-T-069 |
 | `sourceFingerprint` | Carve source as text or bytes | a fingerprint | C2-T-046 |
 | `treeFingerprint` | a tree | a fingerprint | C2-T-046 |
 
@@ -54,11 +58,25 @@ A caller reads the `document` of a `prepareLint` handle as the root tree resolve
 
 **C2-T-043** `diffTree` takes two trees and returns a JSON Patch (RFC 6902): a list of operations that, applied in order by `applyPatch` to the first tree, give a tree whose JSON value is that of the second. Every `path` and `from` is an RFC 6901 pointer into the JSON value of `encodeTree` of the tree the operation applies to, the form of the `path` of a diagnostic (C2-A-173). Two trees whose JSON values are equal give the empty list. The operations an engine chooses and their order are not fixed, so two engines may give two patches for one pair of trees; a host compares the trees a patch gives, not patches.
 
-**C2-T-044** `applyPatch` applies the operations of RFC 6902 (`add`, `remove`, `replace`, `move`, `copy`, `test`) in order to the JSON value of `encodeTree` of the tree and decodes the result as `decodeTree` does (C2-A-188), with the standard extensions of `extensions` registered. It returns the decoded tree and leaves the given tree unchanged. There is no reversible patch and no three-way merge.
+**C2-T-044** `applyPatch` applies the operations of RFC 6902 (`add`, `remove`, `replace`, `move`, `copy`, `test`) in order to the JSON value of `encodeTree` of the tree and decodes the result as `decodeTree` does (C2-A-188), with the standard extensions of `extensions` registered. It returns the decoded tree and leaves the given tree unchanged. The JSON Patch has no reversible form; `mergeTree` (C2-T-063) is the separate three-way operation and does not merge patch operation lists.
 
 **C2-T-045** `applyPatch` refuses with one `CarvePatchError` that carries `path` and `reason`, and applies nothing, in three cases. When `fingerprint` is given and is not the `treeFingerprint` of the tree, `path` is the empty pointer. When an operation is no operation of RFC 6902, its `path` or `from` names no member, or a `test` fails, `path` points into the patch, at the field of that operation (`/0/op`, `/0/path`, `/0/value`). When the result is no tree of contract 2.0, `path` points into the result, at the place where `decodeTree` refuses it.
 
 **C2-T-046** A fingerprint is `sha256:` followed by the 64 lower-case hex digits of the SHA-256 of bytes: for `sourceFingerprint` the UTF-8 bytes of the source as given, text encoded and bytes hashed as they are, with no normalization, so the text and the bytes of one source give one fingerprint; for `treeFingerprint` the UTF-8 bytes of `encodeTree` of the tree (C2-A-217).
+
+**C2-T-063** `mergeTree(base, ours, theirs, {extensions}?)` validates all three trees under C2-A-188, including extension declarations and duplicate host identities (C2-A-224 to C2-A-228). It leaves its inputs unchanged and returns either `{status:"merged", tree, conflicts:[]}` or `{status:"conflicted", tree:null, conflicts}`. A successful `tree` is a valid 2.0 tree with every `pos` and `segments` removed, `srcByteLength` absent, and no source-layout or annotation-range sidecar. A conflict result has at least one conflict and no partial tree. Tree values use C2-A-161 equality; JSON member order is immaterial, but soft breaks and all other semantic fields remain changes. Spelling present only in source has no effect. Resolution fields listed in `data/ast-results.json` are recomputed from the merged semantic tree or omitted when optional; stale results from either revision do not survive. Every conflict is `{path, reason, baseNodeId?, oursPath?, theirsPath?}`: `path` is an RFC 6901 pointer into the base tree, an insertion uses its base sibling gap (the base list length at the end), and the optional paths locate surviving nodes in the revisions. Conflicts are ordered by base structural walk, schema field order, then insertion gap. Valid input failures use `CarveTreeError`; an internally inconsistent merge state uses `CarveMergeError`.
+
+**C2-T-064** Shared `carve.identity.id` is the strongest node match when unique in each tree and compatible in type and parent; it may follow a move. A removed id on an otherwise unique match is a data edit, and concurrent different id edits conflict. The merge allocates no ids. It never uses authored `attrs.id`, generated heading ids, text, paths or positions alone as identity. Without host identity, unique exact subtrees and unambiguous monotone sibling anchors may match; ambiguous duplicate siblings conflict rather than receiving a guessed pairing. One-sided changes, equal concurrent changes, independent field changes, and compatible insertions and moves combine. Equal insertions in one gap deduplicate only when their complete trees including identity are equal; distinct insertions in one gap order ours before theirs. A deletion against an unchanged node deletes; deletion against an edited or moved node is `delete-edit`. Distinct values for one field are `both-changed`; incompatible moves, ambiguous pairing or interleavings are `concurrent-sequence-edit`; reused identity with an incompatible type or parent is `identity-collision`. The merged candidate is checked under C2-A-188; independent changes that together make an invalid tree give `result-invalid` at the reader's first failing path. An ambiguous large list may conflict without unbounded quadratic matching. No conflict resolver, automatic winner or source conflict markers are part of this call.
+
+**C2-T-065** `carve merge [--json] BASE OURS THEIRS` takes exactly three readable files, not standard-input shorthand, parses each under the same 0.2 parse contract, then calls `mergeTree`. In plain mode a successful merge writes `write(tree)` as canonical 0.2 source and exits 0; a structural conflict writes no stdout, starts stderr with `carve[merge-conflict]:` and exits 1. `--json` writes the complete `Merged` or `Conflicted` object, with the tree encoded as C2-A-217 JSON, followed by one line feed; a conflict still emits the category on stderr and exits 1. A merge whose tree the writer refuses emits no plain stdout, starts stderr with `carve[writer-refused]:` and exits 1; `--json` can still return that valid tree. Unreadable or invalid input and bad flags take the status 2 categories of C2-T-040. The command buffers output until merge and writer checks finish and accepts no `--write` flag. Source preservation and a Git merge driver are outside this command.
+
+**C2-T-066** A `SourceSnapshot` is `{source, tree, layout}` from one `parseWithLayout` call, with its parse and extension context fixed. The layout must describe exactly that source and tree. `createSourcePatch(snapshot, targetTree, {extensions}?)` validates both trees and the snapshot before planning. It returns `Ready({version:2, sourceFingerprint, sourceBytes, targetTreeFingerprint, edits})` only when applying the edits to the exact source parses under that context as the requested tree after the identity-insensitive writer readback projection of C2-A-228. The two fingerprints use C2-T-046; `sourceBytes` counts the original UTF-8 bytes. `Unresolved({diagnostics})` has no applicable patch. Diagnostics are ordered objects `{code, path, startByte?, endByte?, message}`; a suggestion may be included in a diagnostic but is never an edit. Invalid arguments use `CarveTreeError`, `CarveLayoutError` or `CarveOptionError`.
+
+**C2-T-067** The patch planner matches unchanged nodes by shared host identity first, then unambiguous structure. It locates the smallest safe independently replaceable source islands using `pos` and C2-L-009 ranges; a disjoint C2-L-013 range is not trusted as one leaf span. A move may need deletion and insertion or a parent island. Bytes outside the islands are copied unchanged, including BOM, line endings, comments and noncanonical spelling; unchanged descendants inside an island retain their authored slices where safe. Context-sensitive ownership or escaping may expand an island, and adjacent changes may coalesce. This is safe minimality, not a globally shortest edit script or one cross-engine partition. The complete candidate is parsed and compared, with C2-W-088 escape repair and C2-W-134 refusal applied in final document context. If no bounded safe plan reads back to the target, return `Unresolved`; never silently rewrite the whole document, return partial applicable edits, or raise C2-W-133 limits. Planning work is linear in source length plus changed tree size, or it may refuse ambiguous mapping.
+
+**C2-T-068** A version 2 source patch has ordered, nonoverlapping edits `{startByte, endByte, replacement}` against half-open UTF-8 byte ranges of the original source; `replacement` is text encoded as UTF-8 bytes. `applySourcePatch(source, patch)` checks the version, `sourceBytes`, SHA-256 source fingerprint, edit shape, range order, bounds, and UTF-8 boundaries before producing output. Two insertions at one offset are ambiguous and refused. An edit does not bisect a valid code point or a decoded replacement unit (C2-B-218). It copies all unmentioned bytes exactly, ill-formed bytes included, and returns text for text input or bytes for byte input. It neither parses nor normalizes the result; `targetTreeFingerprint` is a postcondition for the caller. A stale source, malformed patch, invalid boundary or unsupported version throws `CarveSourcePatchError` with an RFC 6901 `path` into the patch, empty for stale source, and a stable reason. No partial source is returned. Text with an unpaired surrogate follows C2-L-056; use bytes to preserve original units.
+
+**C2-T-069** `formatSourcePatch(source, {alignTables, normalize, extensions}?)` calls `formatWithDiagnostics` and returns `Ready` with a version 2 patch whose application gives `format` output byte for byte, or `Unresolved` with the formatter's losses and no applicable patch. It uses line anchors and UTF-8 boundary narrowing to keep independently safe changes separate. The formatter's layout, normalization and writer rules are unchanged; `normalize` withholds layout facts, and C2-W-134 loss refuses atomically. An unchanged output gives zero edits. A version 1 FNV patch is not accepted as version 2 and must be rebuilt from its current source.
 
 **C2-T-055** `renderDiff(before, after, options)` returns the HTML fragment of C2-H-219 to C2-H-222. Both arguments are valid 2.0 trees; the call leaves them unchanged. It accepts the options of `render` on supplied trees, including `profile`, `rawHtml` and `urlPolicy` (C2-H-137). It does not call `diffTree` or interpret its patch: the patch's operations and their grouping are not fixed (C2-T-043). This is a library call, not a new command-line flag or a new form of `render`.
 
@@ -87,6 +105,7 @@ A caller reads the `document` of a `prepareLint` handle as the root tree resolve
 | `diagnostics` | Carve source | the entries of the parse channel | C2-A-172 |
 | `import` | HTML | the Carve source of the imported tree | C2-M-001 |
 | `migrate-ast` | a 1.x or draft tree in JSON | the 2.0 tree in JSON and a line feed | C2-A-180 |
+| `merge` | three Carve source files | canonical merged source, or a JSON merge result with `--json` | C2-T-065 |
 | `flatten` | Carve source | the expanded tree as canonical Carve source | C2-T-047 |
 | `fix` | Carve source | what `lint --fix` writes | C2-T-049 |
 | `upgrade` | 0.1 source | outside this specification (C2-T-003) | |
@@ -304,6 +323,12 @@ A caller reads the `document` of a `prepareLint` handle as the root tree resolve
 
 **C2-T-035** An HTML input the importer refuses ends the run with status 2 and the category `import-input-invalid` (C2-M-006). A tree of the importer that fails the reader checks (C2-A-188) is a defect of the importer, and the file ends with status 1 and the category `import-tree-invalid`.
 
+### `carve merge`
+
+| Flag | Value | Meaning |
+|---|---|---|
+| `--json` | switch | writes the merge result as one JSON value (C2-T-065) |
+
 ### `carve migrate-ast`
 
 `migrate-ast` takes no flag beyond those of every command.
@@ -324,13 +349,14 @@ A caller reads the `document` of a `prepareLint` handle as the root tree resolve
 |---|---|---|---|
 | 1 | `render-loss` | `CarveRenderError` | a loss under `--strict-losses` (C2-H-130, C2-M-082) |
 | 1 | `writer-refused` | `CarveWriteError` | a writer loss of C2-W-134 in `fmt`, or in `import` as C2-T-034 states |
+| 1 | `merge-conflict` | | a structural conflict from `carve merge` (C2-T-065) |
 | 1 | `import-tree-invalid` | | the importer returns a tree the reader refuses (C2-T-035) |
 | 1 | `include-unresolved` | | an include that `flatten` did not expand (C2-T-048) |
 | 1 | `flatten-changed` | | a flattened source that renders differently from the expanded tree (C2-T-048) |
 | 2 | `usage` | `CarveOptionError` | an unknown flag, a bad or missing value, a refused combination, `--write` on standard input, an include root that cannot be read |
 | 2 | `input-unreadable` | | a file that is missing or unreadable, a tree in JSON that is not UTF-8 |
 | 2 | `input-invalid` | `CarveInputError` | a source longer than the `max_length` of its profile (C2-H-163) |
-| 2 | `ast-json-invalid` | `CarveTreeError`, `CarveLayoutError`, `CarvePatchError` | a tree or a sidecar the reader refuses (C2-A-188, C2-L-058), a patch `applyPatch` refuses (C2-T-045) |
+| 2 | `ast-json-invalid` | `CarveTreeError`, `CarveLayoutError`, `CarvePatchError`, `CarveMergeError`, `CarveSourcePatchError` | a tree or a sidecar the reader refuses (C2-A-188, C2-L-058), a patch `applyPatch` refuses (C2-T-045) |
 | 2 | `import-input-invalid` | `ImportInputError`, `ImportLimitError` | an HTML input the importer refuses (C2-M-006) |
 | 2 | `output-unwritable` | | a file of `--write`, `--output` or a report that cannot be written |
 
@@ -343,12 +369,12 @@ The 0.1 commands, flags and reports that this document does not carry over are l
 | Section | Clauses |
 | --- | ---: |
 | Scope | 4 |
-| Library | 13 |
+| Library | 20 |
 | Commands | 5 |
 | Input and output | 9 |
 | Diagnostics and reports | 7 |
 | Command flags | 20 |
 | Exit codes | 4 |
-| **Total** | **62** |
+| **Total** | **69** |
 
-This document holds 62 clauses, none of them an exception. Ids run to C2-T-062.
+This document holds 69 clauses, none of them an exception. Ids run to C2-T-069.

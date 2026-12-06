@@ -378,6 +378,7 @@ export default defineConfig({
                 { text: 'Node Identity', link: '/ast-node-identity' },
                 { text: 'Annotation Ranges', link: '/ast-annotation-ranges' },
                 { text: 'Provenance', link: '/ast-provenance' },
+                { text: 'Three-way Tree Merge', link: '/tree-merge' },
                 { text: 'Source-preserving Patches', link: '/source-patches' },
               ],
             },

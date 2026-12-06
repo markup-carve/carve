@@ -431,6 +431,26 @@ for (const entry of cases.cases) {
   for (const name of badOptions(entry.options)) if (name !== refusedOption) fail(`clause-cases.json ${entry.id}: option ${name} has a value data/options.json does not allow`)
 }
 
+// Staged merge and source-patch cases reserve their clause IDs without making
+// currently released engines run calls their follow-up ports have not added.
+const stagedRestore = readJson(join(dir, 'merge-source-patch.json'))
+const stagedKinds = new Map([
+  ['M', ['mergeTree', 15]], ['C', ['carve merge', 12]],
+  ['S', ['createSourcePatch', 15]], ['A', ['applySourcePatch', 14]],
+  ['F', ['formatSourcePatch', 12]],
+])
+if (stagedRestore.status !== 'staged' || stagedRestore.cases.length !== 68) fail('merge-source-patch.json: expected 68 staged cases')
+const stagedIds = new Set()
+for (const entry of stagedRestore.cases) {
+  const match = /^([MCSAF])(\d{2})$/.exec(entry.draftId ?? '')
+  if (!match || entry.kind !== stagedKinds.get(match[1])?.[0]) fail(`merge-source-patch.json ${entry.id}: invalid operation`)
+  if (!/^CC-\d{4}$/.test(entry.id) || ids.has(entry.id) || stagedIds.has(entry.id)) fail(`merge-source-patch.json ${entry.id}: duplicate or invalid case id`)
+  stagedIds.add(entry.id)
+  if (entry.status !== 'staged' || !entry.scenario || !entry.expected || !entry.clauses?.length) fail(`merge-source-patch.json ${entry.id}: incomplete case`)
+  for (const clause of entry.clauses ?? []) if (!clauseText.has(clause)) fail(`merge-source-patch.json ${entry.id}: unknown ${clause}`)
+}
+for (const [prefix, [, count]] of stagedKinds) if (stagedRestore.cases.filter(entry => entry.draftId?.startsWith(prefix)).length !== count) fail(`merge-source-patch.json: wrong ${prefix} count`)
+
 if (failures.length) {
   console.error(`spec 0.2 conformance: ${failures.length} failures\n  ${failures.slice(0, 200).join('\n  ')}`)
   process.exit(1)
