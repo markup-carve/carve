@@ -74631,6 +74631,7 @@
     "C2-H-120",
     "C2-H-138",
     "C2-H-140",
+    "C2-H-224",
     "C2-H-178",
     "C2-H-179",
     "C2-H-180",
@@ -74725,6 +74726,7 @@
     "C2-H-120",
     "C2-H-138",
     "C2-H-140",
+    "C2-H-224",
     "C2-H-178",
     "C2-H-179",
     "C2-H-180",
@@ -75032,6 +75034,171 @@
    "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
   },
   {
+   "id": "html-87",
+   "document": "html.md",
+   "number": 87,
+   "section": "Roundtrip carriers",
+   "clauses": [
+    "C2-H-112",
+    "C2-H-113",
+    "C2-H-114",
+    "C2-H-115",
+    "C2-H-116",
+    "C2-H-117",
+    "C2-H-119",
+    "C2-H-120",
+    "C2-H-138",
+    "C2-H-140",
+    "C2-H-224",
+    "C2-H-178",
+    "C2-H-179",
+    "C2-H-180",
+    "C2-H-181",
+    "C2-H-215",
+    "C2-H-216",
+    "C2-H-217"
+   ],
+   "clauseScope": "section",
+   "kind": "render",
+   "input": "[a] and [b][a]{#i k=2}\n\n{.c k=1}\n[a]: /u",
+   "options": {
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<p><a href=\"/u\" data-carve-ref=\"a\" data-carve-ref-shortcut data-carve-ref-attrs=\"{.c k=1}\" class=\"c\" k=\"1\">a</a> and <a href=\"/u\" data-carve-ref=\"a\" data-carve-ref-attrs=\"{.c k=1}\" id=\"i\" class=\"c\" k=\"2\">b</a></p>",
+    "tree": {
+     "astVersion": "2.0",
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "pos": {
+            "endColumn": 3,
+            "endLine": 1,
+            "endOffset": 2,
+            "startColumn": 2,
+            "startLine": 1,
+            "startOffset": 1
+           },
+           "type": "text",
+           "value": "a"
+          }
+         ],
+         "href": "/u",
+         "key": "a",
+         "namespace": "link",
+         "pos": {
+          "endColumn": 4,
+          "endLine": 1,
+          "endOffset": 3,
+          "startColumn": 1,
+          "startLine": 1,
+          "startOffset": 0
+         },
+         "refForm": "shortcut",
+         "type": "link"
+        },
+        {
+         "pos": {
+          "endColumn": 9,
+          "endLine": 1,
+          "endOffset": 8,
+          "startColumn": 4,
+          "startLine": 1,
+          "startOffset": 3
+         },
+         "type": "text",
+         "value": " and "
+        },
+        {
+         "attrs": {
+          "id": "i",
+          "keyValues": [
+           [
+            "k",
+            "2"
+           ]
+          ]
+         },
+         "children": [
+          {
+           "pos": {
+            "endColumn": 11,
+            "endLine": 1,
+            "endOffset": 10,
+            "startColumn": 10,
+            "startLine": 1,
+            "startOffset": 9
+           },
+           "type": "text",
+           "value": "b"
+          }
+         ],
+         "href": "/u",
+         "key": "a",
+         "namespace": "link",
+         "pos": {
+          "endColumn": 23,
+          "endLine": 1,
+          "endOffset": 22,
+          "startColumn": 9,
+          "startLine": 1,
+          "startOffset": 8
+         },
+         "refForm": "full",
+         "type": "link"
+        }
+       ],
+       "pos": {
+        "endColumn": 23,
+        "endLine": 1,
+        "endOffset": 22,
+        "startColumn": 1,
+        "startLine": 1,
+        "startOffset": 0
+       },
+       "type": "paragraph"
+      },
+      {
+       "attrs": {
+        "classes": [
+         "c"
+        ],
+        "keyValues": [
+         [
+          "k",
+          "1"
+         ]
+        ]
+       },
+       "href": "/u",
+       "key": "a",
+       "namespace": "link",
+       "pos": {
+        "endColumn": 8,
+        "endLine": 4,
+        "endOffset": 40,
+        "startColumn": 1,
+        "startLine": 3,
+        "startOffset": 24
+       },
+       "type": "link_reference_definition"
+      }
+     ],
+     "srcByteLength": 40,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ],
+     "type": "document"
+    }
+   },
+   "status": "unverified",
+   "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
+  },
+  {
    "id": "html-42",
    "document": "html.md",
    "number": 42,
@@ -75047,6 +75214,7 @@
     "C2-H-120",
     "C2-H-138",
     "C2-H-140",
+    "C2-H-224",
     "C2-H-178",
     "C2-H-179",
     "C2-H-180",
@@ -75187,6 +75355,7 @@
     "C2-H-120",
     "C2-H-138",
     "C2-H-140",
+    "C2-H-224",
     "C2-H-178",
     "C2-H-179",
     "C2-H-180",
@@ -75354,6 +75523,7 @@
     "C2-H-120",
     "C2-H-138",
     "C2-H-140",
+    "C2-H-224",
     "C2-H-178",
     "C2-H-179",
     "C2-H-180",
@@ -75460,6 +75630,7 @@
     "C2-H-120",
     "C2-H-138",
     "C2-H-140",
+    "C2-H-224",
     "C2-H-178",
     "C2-H-179",
     "C2-H-180",
@@ -75591,6 +75762,7 @@
     "C2-H-120",
     "C2-H-138",
     "C2-H-140",
+    "C2-H-224",
     "C2-H-178",
     "C2-H-179",
     "C2-H-180",
@@ -75691,6 +75863,7 @@
     "C2-H-120",
     "C2-H-138",
     "C2-H-140",
+    "C2-H-224",
     "C2-H-178",
     "C2-H-179",
     "C2-H-180",
@@ -75793,6 +75966,7 @@
     "C2-H-186",
     "C2-H-187",
     "C2-H-191",
+    "C2-H-225",
     "C2-H-198",
     "C2-H-192",
     "C2-H-193",
@@ -76093,6 +76267,7 @@
     "C2-H-186",
     "C2-H-187",
     "C2-H-191",
+    "C2-H-225",
     "C2-H-198",
     "C2-H-192",
     "C2-H-193",

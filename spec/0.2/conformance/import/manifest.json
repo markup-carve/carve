@@ -13,7 +13,6 @@
       ],
       "expectedFails": {
         "js": [
-          "ticket-carve-7441",
           "ticket-carve-js-6165",
           "ticket-carve-js-6191",
           "ticket-carve-js-6319",
@@ -590,7 +589,7 @@
             "markup-carve/carve-php#6549"
           ],
           "fails": {
-            "js": 1,
+            "js": 0,
             "php": 2,
             "rs": 1
           }

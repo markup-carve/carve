@@ -1909,6 +1909,7 @@ A renderer that writes each block as soon as it is parsed needs the following st
 | `data-carve-ref` | `<a>`, `<img>` | the key of a reference | stays; its value is the folded `key` |
 | `data-carve-ref-collapsed` | `<a>`, `<img>` | the reference was written in the collapsed form | new in 0.2 (C2-H-140) |
 | `data-carve-ref-shortcut` | `<a>`, `<img>` | the reference was written in the shortcut form | new in 0.2 (C2-H-140) |
+| `data-carve-ref-attrs` | `<a>`, `<img>` | the attributes and the language that the definition of the reference merged into it | new in 0.2 (C2-H-224) |
 | `data-carve-autolink` | `<a>` | the link is an autolink | stays |
 | `data-carve-footnote-label` | the reference `<a>`, the note `<li>` | the footnote key | stays |
 | `data-carve-inline-footnote` | the note `<li>` | the note is an inline footnote | stays |
@@ -1932,7 +1933,7 @@ A renderer that writes each block as soon as it is parsed needs the following st
 
 Five carriers go: `data-char`, `data-carve-id-slot`, `data-carve-escaped`, `data-carve-col-widths` and `data-carve-substitution`.
 
-**C2-H-115** The reserved names are the 24 names of this table that stay, are new or stay reserved: 15 stay, 8 are new, and `data-carve-src` stays reserved. The set is a list, not a prefix: another `data-carve-` name is an ordinary authored attribute.
+**C2-H-115** The reserved names are the 25 names of this table that stay, are new or stay reserved: 15 stay, 9 are new, and `data-carve-src` stays reserved. The set is a list, not a prefix: another `data-carve-` name is an ordinary authored attribute.
 
 **C2-H-116** An authored attribute with a reserved name is dropped on every element, with `roundtrip` on or off, and reported as the render loss `carrier-attribute-dropped`. The attribute line of a definition inside an abbreviation template (C2-H-179) is text and not an attribute of an element: it keeps every key it holds, a reserved name included.
 
@@ -1958,7 +1959,7 @@ Reported: `carrier-attribute-dropped`.
 
 **C2-H-119** The quote form, the form of a hard-break block, the numbering form of an ordered list, continuation rows, the table form, the declared head count of a delimited table and the verbatim text of a reference are sidecar facts (C2-L-016 to C2-L-023, C2-L-057) and have no carrier. Source that is imported back from HTML is written with the defaults of C2-L-030 to C2-L-041.
 
-**C2-H-120** The HTML importer is part of 0.2.0. It reads the 23 carriers of C2-H-115, the abbreviation and snippet templates among them, and the reserved name `data-carve-src`, as the section "Import" states (CARVE-P10-017, CARVE-P10-021), and maps every other element and attribute as `import-html.md` states.
+**C2-H-120** The HTML importer is part of 0.2.0. It reads the 24 carriers of C2-H-115, the abbreviation and snippet templates among them, and the reserved name `data-carve-src`, as the section "Import" states (CARVE-P10-017, CARVE-P10-021), and maps every other element and attribute as `import-html.md` states.
 
 The 0.1 engine writes three of these carriers with the value `1`. The expected output has the bare names of C2-H-117.
 
@@ -2005,6 +2006,25 @@ in
 **C2-H-138** `data-carve-tight` is written on every tight list, with no test on its items. `data-carve-loose` is written on every loose list with two or more items, also with no test on its items. A loose list with one item carries neither: C2-B-062 makes every one-item list tight, so its spacing does not survive an import (C2-H-195 row 23).
 
 **C2-H-140** Under `roundtrip` a resolved reference written in the collapsed form carries the presence carrier `data-carve-ref-collapsed` beside `data-carve-ref`. A reference in the full form carries `data-carve-ref` alone. A shortcut reference carries the presence carrier `data-carve-ref-shortcut` beside `data-carve-ref`.
+
+**C2-H-224** Under `roundtrip` a resolved reference whose definition has attributes or a `lang` (C2-H-141) carries `data-carve-ref-attrs` after its other reference carriers. Its value is the attributes and the language of the definition as one attribute block, spelled as C2-H-139 spells one: the definition, not the merge, so an id or a key that the reference overrides stays in it. A reader can then tell the attributes the definition gave the element from the reference's own (C2-H-225). A reference that resolves to a heading has no definition and carries none (C2-H-198).
+
+Example 87 (unverified, `--roundtrip`)
+
+::: compare
+
+```carve
+[a] and [b][a]{#i k=2}
+
+{.c k=1}
+[a]: /u
+```
+
+```html
+<p><a href="/u" data-carve-ref="a" data-carve-ref-shortcut data-carve-ref-attrs="{.c k=1}" class="c" k="1">a</a> and <a href="/u" data-carve-ref="a" data-carve-ref-attrs="{.c k=1}" id="i" class="c" k="2">b</a></p>
+```
+
+:::
 
 **C2-H-178** With `roundtrip` on, each maximal run of consecutive `abbreviation_def` nodes among the children of the document is written at the place of the run as one `<template data-carve-abbreviations>`. A node of any other type ends the run, a comment included, so two definitions with a comment between them give two templates. A template stands where the first definition of its run would stand, inside the section that holds that place when `sections` is on (C2-H-026). With `roundtrip` off a definition writes nothing (C2-H-071). A profile does not degrade an `abbreviation_def`, also one outside the profile (C2-H-165): the template is data and no presentation, so it is written under every profile, and the definition is not reported as degraded.
 
@@ -2159,7 +2179,7 @@ Reported: `profile-construct-degraded`.
 
 ## Import
 
-**C2-H-182** The HTML importer reads an HTML fragment and returns a tree. This section states what it does with the 24 reserved names of C2-H-115, how it rebuilds the definitions that have no carrier, and what does not survive. An element that carries none of them is read as `import-html.md` maps that element (C2-M-007). Where this section says that a carrier is ignored, the importer reads its element in the same way, as if the carrier were not there: the HTML is read as it stands.
+**C2-H-182** The HTML importer reads an HTML fragment and returns a tree. This section states what it does with the 25 reserved names of C2-H-115, how it rebuilds the definitions that have no carrier, and what does not survive. An element that carries none of them is read as `import-html.md` maps that element (C2-M-007). Where this section says that a carrier is ignored, the importer reads its element in the same way, as if the carrier were not there: the HTML is read as it stands.
 
 **C2-H-197** A carrier sets only the facts its row of C2-H-186 names. How the importer reads an element that carries no carrier does not depend on carriers elsewhere in the document, except a carrier of an ancestor whose row names that reading, as `data-carve-line-block` does for the lines it holds. So `<p>a&nbsp;b</p>` imports to the same tree alone and beside `<ul data-carve-tight>`, and a render with `roundtrip` that holds no carrier imports as every other render does.
 
@@ -2182,6 +2202,7 @@ Reported: `profile-construct-degraded`.
 | `data-carve-ref` | `<a>`, `<img>` | the link or image is a reference: `key` is the value, `namespace` is `link` and `refForm` is `full` | the value is empty or differs from its folded form (C2-A-104); the element carries `data-carve-autolink` or `data-carve-xref`; the key has no spelling, or the definition it would give has no destination (C2-H-185) |
 | `data-carve-ref-collapsed` | an `<a>` or `<img>` whose `data-carve-ref` is read | `refForm` is `collapsed` | the element carries `data-carve-ref-shortcut`; its text has no spelling as a collapsed label: the `<a>` imports with no content or with only spaces, tabs and line breaks, or the `alt` of the `<img>` is absent or holds only those, which folds to an empty key (C2-I-072, C2-I-079); its text does not spell the key in that form: the element written as a collapsed reference, beside a definition of the key where the document has one, parses back to no collapsed reference or to one with another key, as the text `x` for the key `u` or a label that holds a line break. The test is this read-back, not a comparison of the HTML text with the key: `<strong>x</strong>` for the key `*x*` is written `*x*` and keeps its form, and a smart punctuation glyph, which a render writes for its source (C2-M-091), spells another key. The `data-carve-ref` of such an element is still read, so it is a full reference |
 | `data-carve-ref-shortcut` | an `<a>` or `<img>` whose `data-carve-ref` is read | `refForm` is `shortcut` | the element carries `data-carve-ref-collapsed`; its text has no spelling as a shortcut label: the `<a>` imports with no content or with only spaces, tabs and line breaks, or the `alt` of the `<img>` is absent or holds only those, which folds to an empty key (C2-I-072, C2-I-079); its text does not spell the key in that form: the element written as a shortcut reference, beside a definition of the key where the document has one, parses back to no shortcut reference or to one with another key, as the text `x` for the key `u` or a label that holds a line break. The test is this read-back, not a comparison of the HTML text with the key: `<strong>x</strong>` for the key `*x*` is written `*x*` and keeps its form, and a smart punctuation glyph, which a render writes for its source (C2-M-091), spells another key. The `data-carve-ref` of such an element is still read, so it is a full reference |
+| `data-carve-ref-attrs` | an `<a>` or `<img>` whose `data-carve-ref` is read | the definition gave the element the attributes and the language of the value: they are the attributes of the rebuilt definition, and the reference keeps only its own (C2-H-225) | the value is no valid attribute block (C2-I-028); the element does not hold what the merge of C2-H-141 gives it: its classes do not start with the classes of the value, each written once (C2-H-009), or it has no id or no `lang` where the value has one; the first element of the key carries no `data-carve-ref-attrs` that is read, or one with another value (C2-H-192) |
 | `data-carve-autolink` | `<a>` | an `autolink` whose `href` is the `href` of the element, with `text` where the text of the element differs from it (C2-A-216) | the `<a>` holds an element or has no `href`; its `href` holds whitespace; it carries `data-carve-ref` or `data-carve-xref` |
 | `data-carve-footnote-label` | a footnote reference `<a>` (C2-H-088); a note `<li>` of the footnote section (C2-H-089) | the `key` of the `footnote_ref`, or of the `footnote` the note is read as, is the value | the value is empty or differs from its folded form; the `<a>` and the note it points to carry different values; the `<li>` carries `data-carve-inline-footnote`; the `<a>` carries `data-carve-xref` |
 | `data-carve-inline-footnote` | a note `<li>` of the footnote section | the reference that points to the note is an `inline_footnote` whose `children` are the inline content of the note without its backlink | the `<li>` carries `data-carve-footnote-label`; the note holds more than one paragraph; no reference points to it |
@@ -2200,7 +2221,9 @@ Reported: `profile-construct-degraded`.
 
 **C2-H-187** A `<template data-carve-abbreviations>` is read only at the top level of the flow: as a child of the fragment, or of a `<section>` that the importer reads as the section of a heading (C2-H-026). Its text is parsed with the Carve block reader as a document of its own, with no second grammar. When that document holds at least one block and every block is an `abbreviation_def`, those nodes are inserted, in their order, among the children of the document at the place of the template, with their attributes and without `pos` (C2-A-159). Otherwise the template gives no definition.
 
-**C2-H-191** A link definition renders nothing (C2-H-071) and has no carrier, as in 0.1. The importer rebuilds the definitions from the references whose `data-carve-ref` it reads. For each key it makes one `link_reference_definition` whose `href` is the `href` and whose `tooltip` is the `title` of the first `<a>` or `<img>` in document order that carries the key. The rebuilt definitions stand after the last block of the document, in the order in which their keys are first met, and the footnote definitions follow them (C2-H-194). A rebuilt definition has no attributes: the attributes that a definition merged into its references (C2-H-141) are read as attributes of each reference.
+**C2-H-191** A link definition renders nothing (C2-H-071) and has no carrier, as in 0.1. The importer rebuilds the definitions from the references whose `data-carve-ref` it reads. For each key it makes one `link_reference_definition` whose `href` is the `href` and whose `tooltip` is the `title` of the first `<a>` or `<img>` in document order that carries the key. The rebuilt definitions stand after the last block of the document, in the order in which their keys are first met, and the footnote definitions follow them (C2-H-194). A rebuilt definition takes its attributes and its language from the `data-carve-ref-attrs` of that first element (C2-H-225). Without that carrier it has none, and the attributes that a definition merged into its references (C2-H-141) are read as attributes of each reference.
+
+**C2-H-225** Where the importer reads `data-carve-ref-attrs`, the reference keeps of the element's attributes only those that the merge of C2-H-141 needs beside the value to give them: the classes of the value, each counted once, are removed from the front of the classes of the element, and an id, a `lang` and each key whose name and value equal those of the value are removed. What is left is the reference's own. A key of the value that the element does not hold, such as one the render drops (C2-H-116, C2-H-161), is not given to the definition. Where no definition of the key is rebuilt (C2-H-198), or none can be because no element of the key has a destination, the attributes of the value stay on each reference, as without the carrier. The read-back of a collapsed or shortcut form (C2-H-185) writes the reference with its own attributes: so a shortcut use whose definition carries a class keeps its form. Without the carrier every attribute of the element is the reference's own, and `<a href="/u" data-carve-ref="b" data-carve-ref-shortcut id="r">b</a>` reads back as `[b]{#r}`, a span: it is a full reference, `[b][b]{#r}`. An id, a `lang`, a class or a key of the reference that the definition also gives is not told apart from it and comes back on the definition alone (C2-H-195 row 14).
 
 **Exception C2-H-198** No definition is rebuilt for a key whose first element is an `<a>` with the `href` `#ID`, where the heading lookup of the key (C2-I-084) finds the heading with the id ID in the imported tree. That reference resolved to the heading and needs no definition. A key that the lookup does not match, such as `d` in `[x][d]` with `[d]: #intro`, gets its definition.
 
@@ -2295,7 +2318,7 @@ Importing this HTML gives the paragraphs `A[^n], B[^m] and ^[inline] C[^n].` and
 | 11 | a paragraph that holds only one display math node and has no role, in a supplied tree | the tree of `` $$`more` `` without `role` | `` $$`more` ``: a paragraph of the role `math`, which writes the same element (C2-H-077) |
 | 12 | the case of an attribute name | `[s]{Clk=v}` | `[s]{clk=v}`: the HTML parser lowers the case of attribute names (C2-H-183) |
 | 13 | a link definition whose destination is the heading its key finds | `[Intro][]⏎⏎[Intro]: #intro⏎⏎{#intro}⏎# Intro` | `[Intro][]⏎⏎{#intro}⏎= Intro`: no definition, by C2-H-198; the reference resolves to the heading |
-| 14 | the attributes of a link definition | `[x][r]⏎⏎{.c}⏎[r]: /u` | `[x][r]{.c}⏎⏎[r]: /u`: the attributes stand on the reference (C2-H-191) |
+| 14 | an id, a language, a class or a key of a reference that its definition also gives | `[x][r]{k=1}⏎⏎{k=1}⏎[r]: /u` | `[x][r]⏎⏎{k=1}⏎[r]: /u`: the element holds `k="1"` once, and C2-H-225 gives it to the definition |
 | 15 | the whitespace at the edge of a delimited-table cell | ```` {table}⏎```csv⏎a, d⏎``` ```` | `\|= a \|= d \|`: the cell is written `<th scope="col"> d</th>`, and the import removes the space at the edge of its inline content (C2-M-018) |
 | 16 | an authored key with the name of a structural attribute that its element does not generate | `[a](/u){title=x}` | `[a](/u "x")`: the import reads the attribute as the structure it names (C2-H-013); `{type=A}` above `. a` comes back as a list of the style `A` the same way |
 | 17 | a hard break that ends a line of a line block other than the last line of its stanza, where the line holds more than the break and its last inline node before the break is no text ending in a space or tab | `::: \|⏎a\⏎b⏎:::` | `::: \|⏎a⏎b⏎:::`: the one `<br>` reads as the line end (C2-H-043); a line that holds only the break, or whose last inline node before it is text ending in a space or tab, keeps it, since an empty line ends a stanza (C2-A-069) and only a backslash keeps that whitespace (C2-I-002, C2-I-102) |
@@ -2865,12 +2888,12 @@ A paged renderer or a print stylesheet starts a new page at that break, for exam
 | Cross-references and abbreviations | 5 | 1 | 1 | 1 |
 | Mentions, tags and symbols | 2 | 0 | 1 | 3 |
 | State beyond the current block | 10 | 0 | 0 | 0 |
-| Roundtrip carriers | 17 | 0 | 0 | 8 |
-| Import | 18 | 1 | 0 | 2 |
+| Roundtrip carriers | 18 | 0 | 0 | 9 |
+| Import | 19 | 1 | 0 | 2 |
 | Options | 30 | 0 | 3 | 11 |
 | The option list | 1 | 0 | 0 | 0 |
 | Further clauses | 4 | 0 | 0 | 3 |
 | Readable tree differences | 4 | 0 | 0 | 0 |
-| **Total** | **215** | **6** | **33** | **53** |
+| **Total** | **217** | **6** | **33** | **54** |
 
-The document has 215 clauses, 6 of them marked with the word "Exception", and 86 examples, 33 generated and 53 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted C2-H-028, C2-H-059, Exception C2-H-084, C2-H-097, C2-H-118 and C2-H-135, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-H-023, whose rule other clauses state or give; its id is not reused.
+The document has 217 clauses, 6 of them marked with the word "Exception", and 87 examples, 33 generated and 54 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted C2-H-028, C2-H-059, Exception C2-H-084, C2-H-097, C2-H-118 and C2-H-135, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-H-023, whose rule other clauses state or give; its id is not reused.
