@@ -1199,7 +1199,6 @@
         {"file":"import/test/html-br-attributes-7250.test.ts","test":"C2-M-052: maps id, class and keys of a break onto one attrs","cases":["test-html-4352e60d23"]},
         {"file":"import/test/html-br-attributes-7250.test.ts","test":"C2-M-082: reports a trimmed break at its br, also with whitespace behind it","cases":["test-html-1722ca90ea"]},
         {"file":"import/test/html-br-attributes-7250.test.ts","test":"C2-M-082: reports no cell break inside code as dropped","cases":["test-html-8484e8b355"]},
-        {"file":"import/test/html-br-attributes-7250.test.ts","test":"C2-M-082: reports the attributes of a cell break the import reads as a space","cases":["test-html-e84c849526"]},
         {"file":"import/test/html-br-attributes-7250.test.ts","test":"C2-W-117: leaves the break attribute out within <blockquote><p>a<br title=\"x\">b</p></blockquote>","cases":["test-html-e24b1c419c"]},
         {"file":"import/test/html-br-attributes-7250.test.ts","test":"C2-W-117: leaves the break attribute out within <h2>a<br title=\"x\">b</h2>","cases":["test-html-c7a49377bb"]},
         {"file":"import/test/html-br-attributes-7250.test.ts","test":"C2-W-117: leaves the break attribute out within <ul><li>a<br title=\"x\">b</li></ul>","cases":["test-html-fbcb5260ee"]},
@@ -1544,8 +1543,6 @@
         {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells HTML line endings at inline edges: <ul>\n<li>a\n    b</li>\n</ul>","cases":["test-html-7c73c633ef"]},
         {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells HTML line endings at inline edges: <ul><li><input type=\"checkbox\"> foo\nbar\n</li></ul>","cases":["test-html-5421b84f41"]},
         {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells a nested HTML list with its supported spacing","cases":["test-html-304ae59727"]},
-        {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells an HTML table cell line ending: <table><tr><td><a href=\"http://x.y\">a\nb</a></td></tr></table>","cases":["test-html-77a3521329"]},
-        {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells an HTML table cell line ending: <table><tr><td><b>a\nb</b></td></tr></table>","cases":["test-html-7846a436e8"]},
         {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells an HTML table cell line ending: <table><tr><td>a\nb</td></tr></table>","cases":["test-html-6b153b5e92"]},
         {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells an HTML table cell line ending: <table><tr><td>a <b>x</b>\n b</td></tr></table>","cases":["test-html-54f04fbc94"]},
         {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells an HTML table cell line ending: <table><tr><td>a<br>t</td><td>b</td></tr></table>","cases":["test-html-e530b3a080"]},
@@ -2318,7 +2315,10 @@
         {"file":"test/writer-blank-line-verbatim-5987.test.ts","test":"reports the leaf through inline and block wrappers","cases":["test-html-7937729430","test-html-eb132fee18"]},
         {"file":"import/test/image-alt-6804.test.ts","test":"carve#6804: the three alt states of an imported image > C2-W-011, C2-T-034: the import writes empty brackets and reports only the unknown alt, without refusing","cases":["test-html-838511636c","test-html-8b98ac9ada","test-html-d89db692b1-strict"]},
         {"file":"import/test/import-html.test.ts","test":"strict import losses > C2-M-082, C2-H-130: strictLosses promotes all render-loss diagnostics","cases":["test-html-74627a459a-strict","test-html-d41e88e9f7"]},
-        {"file":"test/image-src-unknown-6975.test.ts","test":"carve#6975: an image with neither src nor key > C2-T-034: an import does not fail on it, strict losses does","cases":["test-html-22fe25b2bb-strict","test-html-7240939440"]}
+        {"file":"test/image-src-unknown-6975.test.ts","test":"carve#6975: an image with neither src nor key > C2-T-034: an import does not fail on it, strict losses does","cases":["test-html-22fe25b2bb-strict","test-html-7240939440"]},
+        {"file":"import/test/html-br-attributes-7250.test.ts","test":"C2-M-082: reports the attributes of a cell break the import reads as a space","cases":["test-html-e84c849526-joined"]},
+        {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells an HTML table cell line ending: <table><tr><td><a href=\"http://x.y\">a\nb</a></td></tr></table>","cases":["test-html-77a3521329-joined"]},
+        {"file":"import/test/import.test.ts","test":"Carve 0.2 importers > C2-W-007 spells an HTML table cell line ending: <table><tr><td><b>a\nb</b></td></tr></table>","cases":["test-html-7846a436e8-joined"]}
       ]
     },
     "php": {
@@ -4683,7 +4683,6 @@
         {"file":"tests/render/html_br_attributes_7250","test":"html_br_attributes_7250::a_trimmed_break_is_reported_at_its_br","cases":["test-html-1722ca90ea"]},
         {"file":"tests/render/html_br_attributes_7250","test":"html_br_attributes_7250::break_attributes_are_left_out_in_containers","cases":["test-html-c7a49377bb","test-html-e24b1c419c","test-html-fbcb5260ee"]},
         {"file":"tests/render/html_br_attributes_7250","test":"html_br_attributes_7250::cc_2705_keeps_the_break_attributes_and_reports_them_once","cases":["test-html-2e415bd457"]},
-        {"file":"tests/render/html_br_attributes_7250","test":"html_br_attributes_7250::cell_breaks_read_as_spaces_report_their_attributes","cases":["test-html-e84c849526"]},
         {"file":"tests/render/html_br_attributes_7250","test":"html_br_attributes_7250::event_handler_is_dropped_beside_kept_attributes","cases":["test-html-f66b9d6f90"]},
         {"file":"tests/render/html_br_attributes_7250","test":"html_br_attributes_7250::id_class_and_keys_map_onto_one_attrs","cases":["test-html-4352e60d23"]},
         {"file":"tests/render/html_br_attributes_7250","test":"html_br_attributes_7250::line_block_keeps_a_kept_break_and_reports_a_separator","cases":["test-html-c3a86c98a3"]},
@@ -4804,7 +4803,8 @@
         {"file":"tests/inline/image_alt_lines_7516","test":"image_alt_lines_7516::html_gives_an_ordinary_paragraph","cases":["test-html-31b9b6c08c","test-html-61ff8257a8","test-html-672729018b","test-html-b801d64242","test-html-eee301cb27","ticket-carve-js-6191"]},
         {"file":"tests/inline/reference_key_7492","test":"reference_key_7492::a_denied_image_alone_in_its_block_is_its_alt_text","cases":["ticket-carve-js-6165"]},
         {"file":"tests/layout/list_loose_carrier_6844","test":"list_loose_carrier_6844::the_carrier_over_a_bare_run_is_ignored","cases":["test-html-2612d5b597","test-html-374c64efdc","test-html-af35b9cf0f","test-html-c52af2964a","test-html-d0fcbd5e1e"]},
-        {"file":"tests/layout/list_table_import_6853","test":"list_table_import_6853::the_json_boundary_reads_list_table_for_html_only","cases":["test-html-54b57e3767"]}
+        {"file":"tests/layout/list_table_import_6853","test":"list_table_import_6853::the_json_boundary_reads_list_table_for_html_only","cases":["test-html-54b57e3767"]},
+        {"file":"tests/render/html_br_attributes_7250","test":"html_br_attributes_7250::cell_breaks_read_as_spaces_report_their_attributes","cases":["test-html-e84c849526-joined"]}
       ]
     }
   }
