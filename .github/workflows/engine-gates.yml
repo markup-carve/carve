@@ -58,18 +58,12 @@ jobs:
           path: _gates/ratchet-base.json
           key: conformance-ratchet-v1-${{ inputs.engine }}-${{ github.event.pull_request.base.sha }}-
           restore-keys: conformance-ratchet-v1-${{ inputs.engine }}-${{ github.event.pull_request.base.sha }}-
-      - name: Choose the carve commit
-        id: carve
-        run: |
-          ref=main
-          if test -f "$GATES/ratchet-base.json"; then ref=$(node -p 'require(process.argv[1]).carveHead' "$GATES/ratchet-base.json"); fi
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v6
         with:
           repository: markup-carve/carve
-          ref: ${{ steps.carve.outputs.ref }}
+          ref: ${{ inputs.carve-ref }}
           path: carve
-      # The report script from carve-ref: the carve checkout above follows the stored replay and can predate it.
+      # Keep the report script in a separate read-only checkout.
       - uses: actions/checkout@v6
         with:
           repository: markup-carve/carve
@@ -86,6 +80,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Check whether the stored replay uses this carve commit
+        if: env.IS_PR == 'true'
+        id: baseline
+        run: |
+          matches=false
+          if test -f "$GATES/ratchet-base.json" && test "$(node -p 'require(process.argv[1]).carveHead' "$GATES/ratchet-base.json")" = "$(git -C carve rev-parse HEAD)"; then
+            matches=true
+          fi
+          echo "matches=$matches" >> "$GITHUB_OUTPUT"
       - uses: shivammathur/setup-php@v2
         if: inputs.engine == 'php'
         with:
@@ -108,7 +111,7 @@ jobs:
       - name: Replay the readiness corpus
         run: carve/scripts/engine-gates.sh replay "$GATES/head"
       - name: Replay the engine main when no stored replay matches
-        if: env.IS_PR == 'true' && steps.base.outputs.cache-matched-key == ''
+        if: env.IS_PR == 'true' && steps.baseline.outputs.matches != 'true'
         run: |
           git -C "$ENGINE_DIR" checkout --detach "$BASE_SHA"
           git -C "$ENGINE_DIR" submodule update --init --recursive
