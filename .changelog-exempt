@@ -209,3 +209,10 @@ b01bd0df6: 0.1.14 - reached main without a pull request; the attribute line betw
 7416: 0.2.0 - readiness case data under scripts/ only; no clause text changed.
 7435: 0.2.0 - readiness case data under scripts/ only; no clause text changed.
 7493: 0.2.0 - readiness case data under scripts/ only; no clause text changed.
+7698: 0.2.1 - engine expected-failure lists in the shared import fixture manifest only; no case or clause changed.
+7709: 0.2.1 - engine expected-failure lists in the shared import fixture manifest only; no case or clause changed.
+7713: 0.2.1 - engine expected-failure lists in the shared import fixture manifest only; no case or clause changed.
+7715: 0.2.1 - engine expected-failure lists in the shared import fixture manifest only; no case or clause changed.
+7725: 0.2.1 - engine expected-failure lists in the shared import fixture manifest only; no case or clause changed.
+7729: 0.2.1 - engine expected-failure lists in the shared import fixture manifest only; no case or clause changed.
+7731: 0.2.1 - engine expected-failure lists in the shared import fixture manifest only; no case or clause changed.
