@@ -117188,6 +117188,116 @@
   "options": {},
   "expected": {"children": [{"type": "paragraph", "children": [{"type": "link", "children": [{"type": "text", "value": "x"}], "href": "/u", "key": "b", "namespace": "link", "refForm": "full"}, {"type": "text", "value": " "}, {"type": "link", "children": [{"type": "text", "value": "y"}], "href": "/u", "key": "b", "namespace": "link", "refForm": "full", "attrs": {"classes": ["d"]}}]}, {"type": "link_reference_definition", "key": "b", "namespace": "link", "href": "/u", "attrs": {"classes": ["c"]}}], "carve": "[x][b] [y][b]{.d}\n\n{.c}\n[b]: /u\n", "diagnostics": [{"code": "import-carrier-ignored", "channel": "render-loss", "severity": "warning", "line": 1, "column": 80}], "diagnosticsComplete": true},
   "from": []
+ },
+  {
+  "id": "CC-3276",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block ... In text written by this procedure, a backslash it does not place is a defect C2-W-125: The writer applies the nine repairs below in their numbered order, once, to the bare candidate before its verify parse.",
+  "summary": "a semicolon behind an inline footnote stays bare when both backtick runs take the escape (carve#7701)",
+  "kind": "format",
+  "input": "^[\\` ];`",
+  "options": {},
+  "expected": {
+   "carve": "^[\\` ];\\`\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3277",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-091"
+  ],
+  "why": "C2-W-088: Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree. C2-W-091: The ordered procedure of C2-W-088, including its reported-openers and authored-block fallbacks, gives one form for a tree and its available source-backed layout.",
+  "summary": "a code-span and link paragraph whose escape candidates fail readback keeps its authored source (carve#7701)",
+  "kind": "format",
+  "input": "``a[\\`a]()a`",
+  "options": {},
+  "expected": {
+   "carve": "``a[\\`a]()a`\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3278",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-125: another case backslash does not cancel a kind from the same bare parse.",
+  "summary": "bracket spans report the bracket kind, so the final text bracket takes the bulk escape (carve#7701)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "span",
+       "children": [
+        {
+         "type": "text",
+         "value": "["
+        }
+       ],
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "span",
+       "children": [
+        {
+         "type": "text",
+         "value": "]"
+        }
+       ],
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "span",
+       "children": [
+        {
+         "type": "text",
+         "value": "["
+        }
+       ],
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "value": "[x]"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "[\\[]{.c}[\\]]{.c}[\\[]{.c}\\[x]\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
