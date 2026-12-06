@@ -36,6 +36,7 @@ fn diagnostics(items: Vec<carve::diagnostic::Diagnostic>) -> Value {
         "column": d.pos.as_ref().map(|p| p.start_column),
         "endLine": d.pos.as_ref().map(|p| p.end_line),
         "endColumn": d.pos.as_ref().map(|p| p.end_column),
+        "range": d.pos.as_ref().map(|p| json!({"startOffset": p.start_offset, "endOffset": p.end_offset})),
     })).collect())
 }
 
@@ -358,7 +359,8 @@ fn run(c: &Value) -> Value {
             } else { refused }
         });
     }
-    if boundary && c.get("files").is_some() && (c.get("host").is_some() || kind == "view") {
+    if boundary && c.get("files").is_some() && (c.get("host").is_some() || kind == "view"
+        || (kind == "render" && c["options"].get("extensions").is_some())) {
         // Host transforms and render views run only through the boundary, so the case's files go in as its resolver.
         let mut case = c.clone();
         if let Some(options) = case["options"].as_object_mut() { options.remove("includes"); }
