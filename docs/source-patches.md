@@ -8,9 +8,9 @@ A tree edit often needs a small source edit. Carve 0.2 specifies `createSourcePa
 
 ## Create a patch from a tree edit
 
-`createSourcePatch(snapshot, targetTree)` takes a `SourceSnapshot` containing the source, tree and layout from one `parseWithLayout` run. The layout and tree must belong to those exact bytes. The target is a valid 2.0 tree.
+`createSourcePatch(snapshot, targetTree)` takes a `SourceSnapshot` containing the source, tree and layout from one `parseWithLayout` run. The layout and tree must belong to those exact bytes. A host may add a valid optional `carve.identity` declaration and ids to the parsed tree before making the snapshot, without changing its layout or any other tree field. The target is a valid 2.0 tree.
 
-The result is `Ready` with a patch, or `Unresolved` with ordered diagnostics and no applicable patch. A ready patch is returned only after its complete edited source parses back as the target under the snapshot's parse and extension context. The writer's readback comparison omits host identity, which plain source cannot encode, but checks every spellable tree field. A writer loss such as `field-unspellable` or `structure-unspellable` refuses the patch atomically.
+The result is `Ready` with a patch, or `Unresolved` with ordered diagnostics and no applicable patch. A ready patch is returned only after its complete edited source parses back as the target under the snapshot's parse and extension context. Readback carries host identity from the snapshot under C2-A-227 and compares the trees under C2-A-162; that equality skips source geometry. A writer loss such as `field-unspellable` or `structure-unspellable` refuses the patch atomically.
 
 The planner uses host identity and unambiguous structure to find changed nodes, then source positions and layout ranges to locate safe edit islands. It copies bytes outside those islands exactly, including BOM, CRLF, comments, tabs and noncanonical spelling. If a local edit would change parsing elsewhere, the island can expand to a parent. It checks the whole candidate after the writer's ordered escape repair. This is safe minimality, not a promise of the globally shortest diff or identical edit boundaries in every engine. A failed narrow plan does not silently become a full-document rewrite.
 
@@ -20,7 +20,7 @@ The version 2 JSON schema describes the wire shape. A patch has `version: 2`, `s
 
 `applySourcePatch(source, patch)` checks the version, original byte count and source fingerprint before any edit. It then checks order, overlap, bounds and UTF-8 boundaries. Two insertions at one offset are refused as ambiguous. A stale or malformed patch throws `CarveSourcePatchError` with a stable `reason` and a `path` into the patch, empty for stale source. No partial source is returned.
 
-Untouched bytes are copied exactly, including ill-formed bytes in byte input. Text input returns text; byte input returns bytes. Applying a patch does not parse the result or normalize line endings. `targetTreeFingerprint` identifies the requested target tree as supplied. A plain reparse can lack its host identity and source geometry, so a caller verifies readback by comparing trees under C2-A-161 after eliding host identity, not by comparing that reparse fingerprint with `targetTreeFingerprint`.
+Untouched bytes are copied exactly, including ill-formed bytes in byte input. Text input returns text; byte input returns bytes. Applying a patch does not parse the result or normalize line endings. `targetTreeFingerprint` identifies the requested target tree exactly as supplied, including identity and source geometry. A caller with the snapshot verifies readback by reparsing with identity carried from the snapshot and comparing under C2-A-162. The exact fingerprint of a plain reparse is not this equality check.
 
 ## Patch the formatter's output
 
@@ -32,7 +32,7 @@ Untouched bytes are copied exactly, including ill-formed bytes in byte input. Te
 
 The reference engine's editor session has UTF-16 UI ranges and stable session identities. Version 2 source patch ranges use UTF-8 bytes. Hosts convert offsets explicitly when bridging the two.
 
-The 68 staged clause cases include narrow edits, separated edits, multibyte offsets, CRLF, BOM, tables, stale fingerprints, invalid boundaries and formatter refusal. Engine ports materialize and run these cases before they join the shared readiness gate.
+The 71 staged clause cases include narrow edits, separated edits, multibyte offsets, CRLF, BOM, tables, stale fingerprints, invalid boundaries and formatter refusal. Engine ports materialize and run these cases before they join the shared readiness gate.
 
 ## From 0.1
 

@@ -675,8 +675,8 @@
         "C2-T-066",
         "C2-T-067"
       ],
-      "scenario": "A target carries `carve.identity` on an unchanged node",
-      "expected": "the same source patch as without that id, and a successful identity-insensitive readback",
+      "scenario": "The snapshot and target carry the same `carve.identity` on an unchanged node",
+      "expected": "the same source edit as without that id; carry the id from the snapshot on reparse and compare by C2-A-162",
       "status": "staged"
     },
     {
@@ -1199,6 +1199,40 @@
       "scenario": "Source that formats to itself despite parse diagnostics",
       "expected": "zero edits and the diagnostics preserved in the result",
       "status": "staged"
+    },
+    {
+      "id": "CC-3192",
+      "draftId": "S16",
+      "kind": "createSourcePatch",
+      "clauses": ["C2-T-046", "C2-T-066", "C2-A-162", "C2-A-227", "C2-A-228"],
+      "scenario": "A host adds the optional carve.identity declaration and id `p-1` to unchanged paragraph `b` of the parseWithLayout tree for source `a\\n\\nb\\n`, then snapshots it; target source is `A\\n\\nb\\n` and its target tree has positions off while the readback has positions on",
+      "expected": "Ready with the exact targetTreeFingerprint including the supplied id and absent pos; after applying the edit, reparse with identity carried from the snapshot and compare equal under C2-A-162 even though the plain reparse fingerprint differs",
+      "status": "staged",
+      "source": "a\n\nb\n",
+      "targetSource": "A\n\nb\n"
+    },
+    {
+      "id": "CC-3193",
+      "draftId": "A15",
+      "kind": "applySourcePatch",
+      "clauses": ["C2-T-006", "C2-T-040", "C2-T-068"],
+      "scenario": "Apply a version 2 patch whose source fingerprint does not match the supplied source",
+      "expected": "the public CarveSourcePatchError with empty path and stale-source reason; the ast-json-invalid error mapping is distinct from a structural merge result",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3194",
+      "draftId": "C13",
+      "kind": "carve merge",
+      "clauses": ["C2-T-006", "C2-T-039", "C2-T-040", "C2-T-044", "C2-T-065"],
+      "scenario": "Base `a\\n`, ours `b\\n`, theirs `c\\n` produce a structural conflict",
+      "expected": "status 1 with carve[merge-conflict]: on the first stderr line and no plain stdout; mergeTree returns Conflicted, not CarveMergeError or a JSON Patch merge",
+      "status": "staged",
+      "files": {"base.crv": "a\n", "ours.crv": "b\n", "theirs.crv": "c\n"},
+      "args": ["merge", "base.crv", "ours.crv", "theirs.crv"],
+      "expectedStatus": 1,
+      "expectedStdout": "",
+      "expectedStderrCategory": "merge-conflict"
     }
   ]
 }
