@@ -8,7 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "spec2:data": "node scripts/spec2-data-check.mjs",
+    "spec2:data": "node scripts/spec2-data-check.mjs && npm run import:fixtures:check",
     "spec2:unicode": "node scripts/spec2-unicode.mjs --check",
     "spec2:status": "node scripts/spec2-status-counts.mjs --check",
     "expected:check": "node scripts/expected-check.mjs",
@@ -27,7 +27,8 @@
     "links:check": "node scripts/check-external-links.mjs",
     "lint:mermaid": "mermaid-lint --quiet",
     "lint:parity": "node scripts/lint-parity.mjs",
-    "test": "node scripts/run-tests.mjs"
+    "test": "node scripts/run-tests.mjs",
+    "import:fixtures:check": "node scripts/import-fixtures-check.mjs"
   },
   "devDependencies": {
     "@markup-carve/carve": "github:markup-carve/carve-js#264a2f3cecb492411ec7aa6ac104ee8576ffe8ba",
