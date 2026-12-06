@@ -85,6 +85,10 @@
     {
       "ticket": "carve#7459",
       "cases": 159
+    },
+    {
+      "ticket": "carve#7679",
+      "cases": 456
     }
   ],
   "added": [
