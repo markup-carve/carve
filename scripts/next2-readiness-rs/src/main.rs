@@ -484,6 +484,12 @@ fn run(c: &Value) -> Value {
             let second = match decode(&carve::tree_json(c["equivalentInput"].as_str().unwrap_or(""), &o)) { Ok(tree) => tree, Err(error) => return error };
             json!({"applies": without_source_positions(first) == without_source_positions(second)})
         }
+        // Reached only with fixture files and no host; `o` carries their resolver.
+        "view" if c.get("inputBytes").is_some() => json!({"unsupported":"view case with fixture files reads text input"}),
+        "view" => match carve::api::render_view(input, &o) {
+            Ok(view) => json!({"tree":view}),
+            Err(error) => json!({"accepted":false,"error":error.spec_name(),"path":error.path()}),
+        },
         _ => json!({"unsupported":format!("{kind} has no 0.2 Rust API")}),
     }
 }
