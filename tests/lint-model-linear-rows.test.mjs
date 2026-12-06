@@ -41,6 +41,14 @@ function growth(shapes, run) {
 
 const repeat = (unit, n) => unit.repeat(Math.ceil(n / unit.length))
 
+test('unmatched quoted attribute range does not backtrack on escaped text', () => {
+  const [range] = tests(rule('inline-attribute-as-text').range)
+  assert.ok(range)
+  const source = `{key="a}${'\\a'.repeat(25)}"`
+  assert.equal(range.pattern.test(source), false)
+  assert.ok(timed(() => range.pattern.test(source)) < 100)
+})
+
 test('bare-html-tag grows linearly', () => {
   const patterns = tests(rule('bare-html-tag').when).map((entry) => entry.pattern)
   const run = (text) => patterns.forEach((pattern) => pattern.exec(text))
