@@ -116756,11 +116756,11 @@
      "code": "plus-attach",
      "line": 1,
      "column": 3,
-     "endLine": 1,
-     "endColumn": 4,
+     "endLine": 3,
+     "endColumn": 1,
      "range": {
       "startOffset": 2,
-      "endOffset": 3
+      "endOffset": 9
      },
      "channel": "lint",
      "severity": "hint"
@@ -116786,11 +116786,11 @@
      "code": "plus-attach",
      "line": 2,
      "column": 1,
-     "endLine": 2,
-     "endColumn": 2,
+     "endLine": 4,
+     "endColumn": 1,
      "range": {
       "startOffset": 4,
-      "endOffset": 5
+      "endOffset": 11
      },
      "channel": "lint",
      "severity": "hint"
