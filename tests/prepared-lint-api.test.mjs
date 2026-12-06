@@ -6,7 +6,7 @@ test('a prepared lint handle reuses a parse and preserves the lint record', () =
   const source = '= Alpha\n\nSee [missing][].\n\n|= Name |= Value |\n| a | b |\n'
   const options = { upgrade: true }
   const prepared = prepareLint(source, options)
-  assert.deepEqual(prepared.document, parseWithDiagnostics(source).document)
+  assert.deepEqual(prepared.document, parseWithDiagnostics(source).tree)
   assert.deepEqual(lint(prepared), lint(source, options))
 })
 
