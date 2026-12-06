@@ -96,6 +96,7 @@ Superscript and subscript have **no bare delimiter** in Carve: `^text^` and `,te
 
 Djot leaves attribute keys largely unconstrained, so `[x]{12=v}` is a span with the attribute `12`. Carve accepts digit-leading class and id values, because HTML permits them, but a key, a bare key and an inline extension name must begin with an ASCII letter or `_` (C2-I-030). A block with one part that fits no shape is no attribute block at all, so it stays visible as text instead of being dropped.
 
+<!-- carve-sample {"lint":"shows an invalid inline attribute as text"} -->
 ::: compare
 ```crv
 [x]{12=v} and [y]{.123}

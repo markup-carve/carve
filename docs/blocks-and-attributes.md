@@ -772,6 +772,7 @@ The language part is not a key. When a block holds both `:tag` and a `lang` key,
 
 A tag that is not well formed leaves the whole block as literal text: `{:en_US}`, `{:-en}` and `{:français}` stay visible in the output. The sigil takes no space after it: `{: fr}` is the empty language plus a separate boolean attribute `fr`.
 
+<!-- carve-sample {"lint":"shows an invalid inline attribute as text"} -->
 ::: compare
 ```crv
 [a]{:en_US} and [b]{: fr}

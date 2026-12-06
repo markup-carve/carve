@@ -663,7 +663,7 @@ Some other text
 
 `+` is not a Carve bullet (unlike Markdown and Djot). Carve bullets are `-` and `*`. In 0.2 a lone `+` at document column 0 directly under a list item or quote can attach the next block (C2-B-240 to C2-B-253). A line that starts with `+` and ends with a pipe directly below a table row is a table continuation row. Other plus lines are text.
 
-<!-- carve-sample {"lint":"shows a plus attachment or a refused plus","fmtSkip":"pending plus attachment engine port"} -->
+<!-- carve-sample {"lint":"shows a plus attachment or a refused plus","fmtSkip":"formatter expands plus attachment to indentation"} -->
 ::: compare
 ```crv
 - item
@@ -678,8 +678,8 @@ Some other text
 ```html
 <ul>
   <li>item
-+
-&gt; note</li>
+    <blockquote><p>note</p></blockquote>
+  </li>
 </ul>
 <table>
   <tbody>
@@ -690,7 +690,7 @@ Some other text
 ```
 :::
 
-The continuation row joins `cont` to the cell above. To attach a block to a list item, indent it to the item's content column after a blank line; `npx carve upgrade` writes this for a 0.1 `+` line:
+The first `+` attaches the quote to the list item. The continuation row joins `cont` to the cell above. An indented block is equivalent; `npx carve upgrade` writes this form for a 0.1 `+` line:
 
 ::: compare
 ```crv
