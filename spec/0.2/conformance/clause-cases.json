@@ -116501,6 +116501,24 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3123",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-125: where a text character directly behind a node would lengthen that node, it gets the backslash, as a backtick behind a code span C2-W-088: In text written by this procedure, a backslash it does not place is a defect",
+  "summary": "a text backtick before a code span leaves a later unpaired run bare",
+  "kind": "format",
+  "input": "a \\``x` `q",
+  "options": {},
+  "expected": {
+   "carve": "a \\``x` `q\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
