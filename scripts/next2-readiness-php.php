@@ -32,7 +32,8 @@ if (!class_exists(Carve2::class)) {
         if (str_starts_with($class, 'MarkupCarve\\Carve2\\')) {
             $target = 'MarkupCarve\\Carve\\' . substr($class, strlen('MarkupCarve\\Carve2\\'));
             if ($target === 'MarkupCarve\\Carve\\Carve2') {
-                $target = 'MarkupCarve\\Carve\\Carve';
+                // The typed carve-php facade (carve-php#6658) keeps the array and engine-tree calls on `Engine`.
+                $target = class_exists('MarkupCarve\\Carve\\Engine') ? 'MarkupCarve\\Carve\\Engine' : 'MarkupCarve\\Carve\\Carve';
             }
             if (class_exists($target)) {
                 class_alias($target, $class);
@@ -384,7 +385,11 @@ function runCase(array $case): array
                 if ($exporter === null || !class_exists($exporter)) {
                     return ['unsupported' => 'export to ' . ($case['to'] ?? '?') . ' is not offered'];
                 }
-                $result = (new $exporter())->export(Carve2::parse($source, parseOptions($options)), $options);
+                $tree = Carve2::parse($source, parseOptions($options));
+                // The typed exporters take a readonly tree (carve-php#6658); `Exports` runs them on the engine tree.
+                $result = class_exists('MarkupCarve\\Carve\\Export\\Exports')
+                    ? \MarkupCarve\Carve\Export\Exports::run($case['to'], $tree, $options)
+                    : (new $exporter())->export($tree, $options);
                 return ['output' => $result->output, 'diagnostics' => findings($result->diagnostics)];
             case 'tree-fixture':
                 return ['accepted' => true, 'tree' => json_decode(Carve2::toJson($source, parseOptions($options)), true, 4096, JSON_THROW_ON_ERROR)];
