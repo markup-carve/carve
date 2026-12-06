@@ -21,6 +21,7 @@
         ],
         "php": [
           "example-41",
+          "row-adapters-generic",
           "row-elements-body",
           "row-elements-html",
           "ticket-carve-7257",

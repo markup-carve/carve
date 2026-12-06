@@ -51,7 +51,8 @@
         "carve": "- x ![a\n  \\- b](/o) y\n"
       },
       "clauses": [
-        "C2-M-031"
+        "C2-M-031",
+        "C2-W-088"
       ],
       "origin": {
         "sweep": "import/7523-alt-marker/0-0-0"
@@ -111,7 +112,8 @@
         "carve": ":: t\n: x ![a\n  \\- b](/o) y\n"
       },
       "clauses": [
-        "C2-M-036"
+        "C2-M-036",
+        "C2-W-088"
       ],
       "origin": {
         "sweep": "import/7523-alt-marker/2-0-0"
