@@ -66,11 +66,19 @@ function assertClauseCase(entry, format) {
   if (!staged.expected?.fixtures?.includes(entry.id)) fail(`${entry.id}: ${entry.origin.clauseCase} does not name this fixture`)
   if (!entry.clauses.some(clause => staged.clauses.includes(clause))) fail(`${entry.id}: no deciding clause from ${entry.origin.clauseCase}`)
 }
-function assertCase(entry, format, ids, coveredRows, coveredExamples) {
+function assertCase(entry, format, group, ids, coveredRows, coveredExamples) {
   if (entry.format !== format) fail(`${entry.id}: format differs from its manifest directory`)
   if (ids.has(entry.id)) fail(`duplicate case id ${entry.id}`)
   ids.add(entry.id)
-  for (const option of Object.keys(entry.options)) if (!options.has(option)) fail(`${entry.id}: unknown option ${option}`)
+  const formatOptions = new Set(group.options ?? [])
+  for (const option of Object.keys(entry.options)) {
+    if (!options.has(option) && !formatOptions.has(option)) fail(`${entry.id}: unknown option ${option}`)
+  }
+  if (!entry.expected.tree && !entry.expected.refusal && !group.outsideSpec) fail(`${entry.id}: a specified format needs a tree or a refusal`)
+  if (entry.origin.shared) {
+    const [file, id] = entry.origin.shared.split('#')
+    if (!sharedExamples(file).has(id)) fail(`${entry.id}: unknown shared example ${entry.origin.shared}`)
+  }
   for (const clause of entry.clauses) if (!clauses.has(clause)) fail(`${entry.id}: unknown clause ${clause}`)
   if (entry.inputParts && entry.input !== '') fail(`${entry.id}: input must be empty when inputParts is present`)
   if (entry.origin.clauseCase) assertClauseCase(entry, format)
@@ -114,12 +122,57 @@ function assertClauseCaseFixtures(ids) {
     }
   }
 }
+const sharedCache = new Map()
+function sharedExamples(file) {
+  if (!sharedCache.has(file)) sharedCache.set(file, new Set(read(join(spec, 'conformance', file)).cases.map(entry => entry.id)))
+  return sharedCache.get(file)
+}
+function gitShow(base, path) {
+  return execFileSync('git', ['show', `${base}:${path}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 28 })
+}
+// Every expected failure of a format with a cause table belongs to exactly the causes that count it.
+function assertCauses(format, group, formatIds) {
+  if (!group.causes) return
+  const seen = new Set()
+  const caused = new Set()
+  for (const cause of group.causes) {
+    if (seen.has(cause.id)) fail(`${format}: duplicate cause ${cause.id}`)
+    seen.add(cause.id)
+    for (const id of cause.cases) {
+      if (!formatIds.has(id)) fail(`${format}/${cause.id}: unknown case ${id}`)
+      if (caused.has(id)) fail(`${format}/${cause.id}: case ${id} is in another cause`)
+      caused.add(id)
+    }
+    for (const engine of ['js', 'php', 'rs']) {
+      const failing = new Set(group.expectedFails[engine])
+      const count = cause.cases.filter(id => failing.has(id)).length
+      if (count !== cause.fails[engine]) fail(`${format}/${cause.id}: ${engine} fails ${count}, the table says ${cause.fails[engine]}`)
+    }
+  }
+  for (const engine of ['js', 'php', 'rs']) for (const id of group.expectedFails[engine]) {
+    if (!caused.has(id)) fail(`${format}/${engine}: expected failure ${id} has no cause`)
+  }
+}
+function assertLocalTests(ids) {
+  const local = read(join(dir, 'local-tests.json'))
+  for (const [engine, lists] of Object.entries(local.engines)) for (const kind of ['covered', 'partial']) {
+    for (const entry of lists[kind]) for (const id of entry.cases) {
+      if (!ids.has(id)) fail(`local-tests ${engine}/${kind}: unknown case ${id} for ${entry.file}`)
+    }
+  }
+}
 function previousManifest() {
   const base = process.env.IMPORT_FIXTURES_BASE || 'origin/main'
   const path = 'spec/0.2/conformance/import/manifest.json'
   try {
-    const json = execFileSync('git', ['show', `${base}:${path}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
-    return JSON.parse(json)
+    const previous = JSON.parse(gitShow(base, path))
+    previous.caseIds = new Set()
+    for (const group of Object.values(previous.formats)) for (const file of group.files) {
+      try {
+        for (const entry of JSON.parse(gitShow(base, `spec/0.2/conformance/import/${file}`)).cases) previous.caseIds.add(entry.id)
+      } catch { /* a file added later holds no earlier case */ }
+    }
+    return previous
   } catch (error) {
     if (process.env.IMPORT_FIXTURES_BASE) {
       const entries = execFileSync('git', ['ls-tree', '-r', '--name-only', base, '--', path], { cwd: root, encoding: 'utf8' })
@@ -135,7 +188,8 @@ function assertRatchet(previous, current) {
     if (!next) fail(`removed format ${format}`)
     for (const engine of ['js', 'php', 'rs']) {
       const existing = new Set(old.expectedFails[engine])
-      const added = next.expectedFails[engine].filter(id => !existing.has(id))
+      // A case new in this change brings its own baseline; an existing case never gains an entry.
+      const added = next.expectedFails[engine].filter(id => !existing.has(id) && previous.caseIds.has(id))
       if (added.length) fail(`${format}/${engine}: expected-fail ratchet added ${added.join(', ')}`)
     }
   }
@@ -146,15 +200,17 @@ export function checkImportFixtures() {
   const coveredRows = new Set()
   const coveredExamples = new Set()
   const sweepOrigins = new Set()
-  let sweepCount = 0
   for (const [format, group] of Object.entries(manifest.formats)) {
+    const formatIds = new Set()
+    let sweepCount = 0
     for (const path of group.files) {
       if (!path.startsWith(`${format}/`)) fail(`${path}: path is outside ${format}`)
       const file = read(join(dir, path))
       assertSchema(file, path)
       if (file.format !== format) fail(`${path}: wrong format`)
       for (const entry of file.cases) {
-        assertCase(entry, format, ids, coveredRows, coveredExamples)
+        assertCase(entry, format, group, ids, coveredRows, coveredExamples)
+        formatIds.add(entry.id)
         if (entry.origin.sweep) {
           sweepCount++
           if (sweepOrigins.has(entry.origin.sweep)) fail(`${entry.id}: duplicate sweep input`)
@@ -162,9 +218,11 @@ export function checkImportFixtures() {
         }
       }
     }
+    if (sweepCount > 300) fail(`${format} sweep sample exceeds 300: ${sweepCount}`)
     for (const engine of ['js', 'php', 'rs']) for (const id of group.expectedFails[engine]) {
-      if (!ids.has(id)) fail(`${format}/${engine}: unknown expected-fail ${id}`)
+      if (!formatIds.has(id)) fail(`${format}/${engine}: unknown expected-fail ${id}`)
     }
+    assertCauses(format, group, formatIds)
   }
   for (const [format, rows] of Object.entries(rowsByFormat)) {
     if (!manifest.formats[format]) continue
@@ -172,7 +230,7 @@ export function checkImportFixtures() {
   }
   assertClauseCaseFixtures(ids)
   for (const example of examples) if (!coveredExamples.has(example)) fail(`missing HTML example ${example}`)
-  if (sweepCount > 300) fail(`HTML sweep sample exceeds 300: ${sweepCount}`)
+  assertLocalTests(ids)
   assertRatchet(previousManifest(), manifest)
   return {
     cases: ids.size,
@@ -181,6 +239,7 @@ export function checkImportFixtures() {
       [format, [...coveredRows].filter(key => key.startsWith(`${format}:`)).length])),
     expectedFails: Object.fromEntries(Object.entries(manifest.formats).map(([format, group]) =>
       [format, Object.fromEntries(['js', 'php', 'rs'].map(engine => [engine, group.expectedFails[engine].length]))])),
+    causes: Object.fromEntries(Object.entries(manifest.formats).map(([format, group]) => [format, group.causes?.length ?? 0])),
   }
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) console.log(JSON.stringify(checkImportFixtures()))

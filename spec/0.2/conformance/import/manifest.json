@@ -6,13 +6,17 @@
         "html/examples.json",
         "html/rows.json",
         "html/sweep.json",
-        "html/tickets.json"
+        "html/tickets.json",
+        "html/tickets-extra.json",
+        "html/shared.json",
+        "html/tests.json"
       ],
       "expectedFails": {
         "js": [
           "ticket-carve-7441",
           "ticket-carve-js-6165",
           "ticket-carve-js-6191",
+          "ticket-carve-js-6319",
           "ticket-carve-php-6554"
         ],
         "php": [
@@ -20,6 +24,45 @@
           "row-adapters-generic",
           "row-elements-body",
           "row-elements-html",
+          "test-html-027800ddc6",
+          "test-html-053e004a45",
+          "test-html-0a8c4cdbd9",
+          "test-html-0ca7146bee",
+          "test-html-0cad2bf203",
+          "test-html-1552df2c8c",
+          "test-html-1722ca90ea",
+          "test-html-1b36449aa2",
+          "test-html-1c703b8b0b",
+          "test-html-252f2b78d9",
+          "test-html-2a20950088",
+          "test-html-3fa0c7a9e3",
+          "test-html-671e0b23b4",
+          "test-html-717ca194f9",
+          "test-html-7624cd3f70",
+          "test-html-77a3521329",
+          "test-html-7846a436e8",
+          "test-html-7937729430",
+          "test-html-7e9115347b",
+          "test-html-821e1d5b73",
+          "test-html-854fe66848",
+          "test-html-953a9c86e4",
+          "test-html-9c3c1f2148",
+          "test-html-b1db8373a8",
+          "test-html-b5639e41ad",
+          "test-html-b588523fd0",
+          "test-html-b925aab139",
+          "test-html-cd6add6fb3",
+          "test-html-d12f238998",
+          "test-html-e58f57c33c",
+          "test-html-e84c849526",
+          "test-html-eb132fee18",
+          "test-html-eda1b1fcda",
+          "test-html-ee6556c782",
+          "test-html-f123b3178e",
+          "test-html-f2964cf569",
+          "test-html-f92248b601",
+          "test-html-f9a0402bef",
+          "test-html-fdba892687",
           "ticket-carve-7257",
           "ticket-carve-7441",
           "ticket-carve-7515",
@@ -35,6 +78,25 @@
           "ticket-carve-php-6567"
         ],
         "rs": [
+          "test-html-001ef85677",
+          "test-html-1e088d7fea",
+          "test-html-205a8ceb71",
+          "test-html-22fe25b2bb",
+          "test-html-2d18986c6f",
+          "test-html-49b00cf785",
+          "test-html-52ef8d9f0c",
+          "test-html-5ab80434f5",
+          "test-html-6d07eef488",
+          "test-html-74627a459a",
+          "test-html-87a8a50748",
+          "test-html-96e94c6b10",
+          "test-html-9c93d23c81",
+          "test-html-a4b468b0e8",
+          "test-html-ac8334a96b",
+          "test-html-b043ef145b",
+          "test-html-c0df670900",
+          "test-html-d89db692b1",
+          "test-html-f99d2a34cc",
           "ticket-carve-7257",
           "ticket-carve-7441",
           "ticket-carve-7547",
@@ -46,10 +108,617 @@
           "ticket-carve-js-6173",
           "ticket-carve-js-6191",
           "ticket-carve-js-6194",
+          "ticket-carve-js-6319",
           "ticket-carve-php-6554",
           "ticket-carve-php-6567"
         ]
-      }
+      },
+      "causes": [
+        {
+          "id": "html-adapters",
+          "summary": "Cases harvested from import/test/adapters.test.ts",
+          "cases": [
+            "test-html-1552df2c8c",
+            "test-html-eda1b1fcda"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-admonition-authored-name",
+          "summary": "Cases harvested from tests/render/html_admonition_authored_name_5193",
+          "cases": [
+            "test-html-b588523fd0"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-br-attributes",
+          "summary": "Cases harvested from import/test/html-br-attributes-7250.test.ts",
+          "cases": [
+            "test-html-1722ca90ea",
+            "test-html-e84c849526"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-break-loss-source",
+          "summary": "Cases harvested from import/test/html-break-loss-source-7347.test.ts",
+          "cases": [
+            "test-html-2a20950088"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-candidate",
+          "summary": "Cases harvested from import/test/candidate5.test.ts",
+          "cases": [
+            "test-html-1c703b8b0b",
+            "test-html-f92248b601"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-carrier-reports",
+          "summary": "HTML import reports for carriers and attributes that are ignored, replaced or hidden by another loss",
+          "cases": [
+            "ticket-carve-7547",
+            "ticket-carve-7550",
+            "ticket-carve-js-6194",
+            "ticket-carve-js-6266",
+            "ticket-carve-php-6554",
+            "ticket-carve-php-6562",
+            "ticket-carve-php-6567"
+          ],
+          "tickets": [
+            "markup-carve/carve#7547",
+            "markup-carve/carve#7550",
+            "markup-carve/carve-js#6194",
+            "markup-carve/carve-js#6266",
+            "markup-carve/carve-php#6554",
+            "markup-carve/carve-php#6562",
+            "markup-carve/carve-php#6567"
+          ],
+          "fails": {
+            "js": 1,
+            "php": 3,
+            "rs": 5
+          }
+        },
+        {
+          "id": "html-carriers",
+          "summary": "Cases harvested from import/test/carriers.test.ts",
+          "cases": [
+            "test-html-205a8ceb71",
+            "test-html-2d18986c6f",
+            "test-html-52ef8d9f0c",
+            "test-html-6d07eef488",
+            "test-html-821e1d5b73",
+            "test-html-9c93d23c81",
+            "test-html-a4b468b0e8"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 6
+          }
+        },
+        {
+          "id": "html-cell-text",
+          "summary": "HTML table cells: adjacent text nodes inside inline elements",
+          "cases": [
+            "ticket-carve-js-6319"
+          ],
+          "tickets": [
+            "markup-carve/carve-js#6319"
+          ],
+          "fails": {
+            "js": 1,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "html-dl-group-attributes",
+          "summary": "Cases harvested from import/test/html-dl-group-attributes-7223.test.ts",
+          "cases": [
+            "test-html-3fa0c7a9e3",
+            "test-html-e58f57c33c"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-document-lang",
+          "summary": "HTML rows for the html and body elements: a lang on either becomes the document lang",
+          "cases": [
+            "row-elements-body",
+            "row-elements-html"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-image-alt",
+          "summary": "Cases harvested from import/test/image-alt-6804.test.ts",
+          "cases": [
+            "test-html-d89db692b1"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "html-image-src-unknown",
+          "summary": "Cases harvested from test/image-src-unknown-6975.test.ts",
+          "cases": [
+            "test-html-22fe25b2bb"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "html-implied-head-range",
+          "summary": "Cases harvested from tests/render/html_implied_head_range_7346",
+          "cases": [
+            "test-html-252f2b78d9",
+            "test-html-717ca194f9",
+            "test-html-ee6556c782"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-import",
+          "summary": "Cases harvested from tests/import_html/html_import_5353",
+          "cases": [
+            "test-html-1e088d7fea",
+            "test-html-77a3521329",
+            "test-html-7846a436e8",
+            "test-html-b1db8373a8"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 1
+          }
+        },
+        {
+          "id": "html-import-cases",
+          "summary": "Cases harvested from tests/import/import_cases",
+          "cases": [
+            "test-html-96e94c6b10"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "html-import-html",
+          "summary": "Cases harvested from import/test/import-html.test.ts",
+          "cases": [
+            "test-html-49b00cf785",
+            "test-html-74627a459a",
+            "test-html-7e9115347b",
+            "test-html-ac8334a96b",
+            "test-html-f123b3178e",
+            "test-html-f9a0402bef"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 3
+          }
+        },
+        {
+          "id": "html-import-html-tiptap-task",
+          "summary": "Cases harvested from tests/import_html/import_html_tiptap_task_7100",
+          "cases": [
+            "test-html-9c3c1f2148"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-import-label",
+          "summary": "Cases harvested from tests/import/import_label_7087",
+          "cases": [
+            "test-html-b5639e41ad"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-import-nested-anchor-range",
+          "summary": "Cases harvested from tests/import_html/html_import_nested_anchor_range_5355",
+          "cases": [
+            "test-html-001ef85677",
+            "test-html-87a8a50748"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 2
+          }
+        },
+        {
+          "id": "html-import-node-budget",
+          "summary": "Cases harvested from tests/import_html/html_import_node_budget_7073",
+          "cases": [
+            "test-html-0ca7146bee",
+            "test-html-b925aab139"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-import-options-labels",
+          "summary": "Cases harvested from tests/import/import_options_labels_5059",
+          "cases": [
+            "test-html-c0df670900"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "html-kind-rounds",
+          "summary": "Cases harvested from import/test/kind-rounds.test.ts",
+          "cases": [
+            "test-html-0a8c4cdbd9"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-label",
+          "summary": "Cases harvested from import/test/html-label-7087.test.ts",
+          "cases": [
+            "test-html-671e0b23b4"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-line-blocks",
+          "summary": "HTML line-block stanzas: breaks, form feeds and code spans at line ends",
+          "cases": [
+            "ticket-carve-7463",
+            "ticket-carve-php-6495",
+            "ticket-carve-rs-5354"
+          ],
+          "tickets": [
+            "markup-carve/carve#7463",
+            "markup-carve/carve-php#6495",
+            "markup-carve/carve-rs#5354"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-loss-hints",
+          "summary": "HTML import hints for caption and title whitespace",
+          "cases": [
+            "ticket-carve-js-6173",
+            "ticket-carve-js-6182"
+          ],
+          "tickets": [
+            "markup-carve/carve-js#6173",
+            "markup-carve/carve-js#6182"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "html-nesting-time",
+          "summary": "HTML import time on deeply nested lists before the depth refusal",
+          "cases": [
+            "ticket-carve-7563"
+          ],
+          "tickets": [
+            "markup-carve/carve#7563"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-office-notes",
+          "summary": "Generic adapter row: Word note markup without the word adapter",
+          "cases": [
+            "row-adapters-generic"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-prototype-names",
+          "summary": "Cases harvested from import/test/prototype-names-6166.test.ts",
+          "cases": [
+            "test-html-0cad2bf203",
+            "test-html-854fe66848",
+            "test-html-cd6add6fb3",
+            "test-html-f2964cf569"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-range-index",
+          "summary": "Cases harvested from test/html-range-index-5719-5694.test.ts",
+          "cases": [
+            "test-html-027800ddc6"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-ranged-comment-dropped-empty",
+          "summary": "Cases harvested from tests/core/ranged_comment_dropped_empty_6834",
+          "cases": [
+            "test-html-1b36449aa2",
+            "test-html-953a9c86e4"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-ranged-comment-empty",
+          "summary": "Cases harvested from test/ranged-comment-empty-6834.test.ts",
+          "cases": [
+            "test-html-7624cd3f70"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-raw-comments",
+          "summary": "Spec example 41: comments, a script and an iframe with rawHtml off",
+          "cases": [
+            "example-41"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-reference-spelling",
+          "summary": "HTML import of references whose key or form Carve cannot spell directly",
+          "cases": [
+            "ticket-carve-7441",
+            "ticket-carve-7515",
+            "ticket-carve-php-6549"
+          ],
+          "tickets": [
+            "markup-carve/carve#7441",
+            "markup-carve/carve#7515",
+            "markup-carve/carve-php#6549"
+          ],
+          "fails": {
+            "js": 1,
+            "php": 2,
+            "rs": 1
+          }
+        },
+        {
+          "id": "html-refused-alt-text",
+          "summary": "HTML import refuses or loses images whose alt text or carrier needs a fallback",
+          "cases": [
+            "ticket-carve-js-6165",
+            "ticket-carve-js-6189",
+            "ticket-carve-js-6191"
+          ],
+          "tickets": [
+            "markup-carve/carve-js#6165",
+            "markup-carve/carve-js#6189",
+            "markup-carve/carve-js#6191"
+          ],
+          "fails": {
+            "js": 2,
+            "php": 2,
+            "rs": 2
+          }
+        },
+        {
+          "id": "html-revision-metadata",
+          "summary": "Cases harvested from test/revision-metadata-6788.test.ts",
+          "cases": [
+            "test-html-053e004a45",
+            "test-html-b043ef145b",
+            "test-html-fdba892687"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 1
+          }
+        },
+        {
+          "id": "html-rsapi-import-losses",
+          "summary": "Cases harvested from tests/api/rsapi3_import_losses",
+          "cases": [
+            "test-html-5ab80434f5"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "html-source-ranges",
+          "summary": "HTML import loss ranges for anchors that the parser closes, clones or nests",
+          "cases": [
+            "ticket-carve-7681",
+            "ticket-carve-7683",
+            "ticket-carve-7686",
+            "ticket-carve-7686-table"
+          ],
+          "tickets": [
+            "markup-carve/carve#7681",
+            "markup-carve/carve#7683",
+            "markup-carve/carve#7686"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 3
+          }
+        },
+        {
+          "id": "html-table-budget",
+          "summary": "Cases harvested from tests/Import/HtmlTableBudget7102Test.php",
+          "cases": [
+            "test-html-f99d2a34cc"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "html-writer-blank-line-verbatim",
+          "summary": "Cases harvested from test/writer-blank-line-verbatim-5987.test.ts",
+          "cases": [
+            "test-html-7937729430",
+            "test-html-d12f238998",
+            "test-html-eb132fee18"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 0
+          }
+        },
+        {
+          "id": "html-writer-escapes",
+          "summary": "Writer escapes of imported HTML: needless or missing canonical repairs",
+          "cases": [
+            "ticket-carve-7257",
+            "ticket-carve-php-6396",
+            "ticket-carve-rs-5192"
+          ],
+          "tickets": [
+            "markup-carve/carve#7257",
+            "markup-carve/carve-php#6396",
+            "markup-carve/carve-rs#5192"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 1
+          }
+        }
+      ]
     },
     "bbcode": {
       "files": [
@@ -215,6 +884,3710 @@
           "ticket-carve-7706-row"
         ]
       }
+    },
+    "djot": {
+      "from": "djot",
+      "outsideSpec": true,
+      "options": [
+        "allowLosses",
+        "constructs",
+        "maxLosses",
+        "strictLosses"
+      ],
+      "files": [
+        "djot/tickets.json",
+        "djot/shared.json",
+        "djot/tests.json",
+        "djot/sweep.json"
+      ],
+      "expectedFails": {
+        "js": [
+          "ticket-carve-7475",
+          "ticket-carve-7573",
+          "ticket-carve-7602",
+          "ticket-carve-js-6205",
+          "ticket-carve-rs-5414"
+        ],
+        "php": [
+          "shared-cc-2760",
+          "shared-cc-3117",
+          "shared-import-djot-note-below-empty-heading-js6201",
+          "shared-import-djot-referenced-heading-after-empty-rs5298",
+          "test-djot-001431e2ad",
+          "test-djot-01d85b7567",
+          "test-djot-04d05c3e50",
+          "test-djot-053dce81be",
+          "test-djot-066a8db766",
+          "test-djot-07dea3e621",
+          "test-djot-0833f71ad2",
+          "test-djot-0b78a0ed98",
+          "test-djot-0bcbc25ccc",
+          "test-djot-0ce3f4ccf0",
+          "test-djot-0e323f5b91",
+          "test-djot-0e3f8898e1",
+          "test-djot-0e4017d0db",
+          "test-djot-0e8419876d",
+          "test-djot-1071c7c3fe",
+          "test-djot-109d426191",
+          "test-djot-11560ac11f",
+          "test-djot-14d5e09868",
+          "test-djot-15aead06e9",
+          "test-djot-16e9db6e2e",
+          "test-djot-17e75ef97e",
+          "test-djot-18dafddbc1",
+          "test-djot-1935678312",
+          "test-djot-19ad32aa82",
+          "test-djot-19e754b42e",
+          "test-djot-1cd7fb90c5",
+          "test-djot-1dbb3ffca7",
+          "test-djot-2114437b43",
+          "test-djot-22fb8c0c07",
+          "test-djot-2503aaa864",
+          "test-djot-252a2d404d",
+          "test-djot-2531040ecd",
+          "test-djot-255e8e0b4e",
+          "test-djot-265ff6a075",
+          "test-djot-283999bb5c",
+          "test-djot-2904227fd1",
+          "test-djot-29ef9a9706",
+          "test-djot-2c42d250c5",
+          "test-djot-2cced43688",
+          "test-djot-2e0d5c8204",
+          "test-djot-2e26e561e6",
+          "test-djot-30892e4ff6",
+          "test-djot-32fdacc5d8",
+          "test-djot-34bbfa2530",
+          "test-djot-3688463955",
+          "test-djot-373743157c",
+          "test-djot-38e404e76c",
+          "test-djot-397a92a116",
+          "test-djot-3a4ebd3ab7",
+          "test-djot-3a52bad6ca",
+          "test-djot-3b046e2f0f",
+          "test-djot-3b6b9140bd",
+          "test-djot-3d10409c09",
+          "test-djot-3f62d13dc5",
+          "test-djot-3f7d284c02",
+          "test-djot-431d94b287",
+          "test-djot-4327d164a1",
+          "test-djot-449e7ab1ef",
+          "test-djot-44c5394a36",
+          "test-djot-453449dea0",
+          "test-djot-45817fa0f7",
+          "test-djot-458f185a60",
+          "test-djot-467751025a",
+          "test-djot-46a26e0355",
+          "test-djot-49cbfa75d5",
+          "test-djot-4a1228fc07",
+          "test-djot-4a5abe96c0",
+          "test-djot-4b91a32ce2",
+          "test-djot-4c8e90347d",
+          "test-djot-4d2838b0e3",
+          "test-djot-4de74a6a54",
+          "test-djot-4e0730152f",
+          "test-djot-4ed631c5fa",
+          "test-djot-4f86f11c94",
+          "test-djot-50b4547290",
+          "test-djot-517a558c9c",
+          "test-djot-52011897c9",
+          "test-djot-5244fa8b8c",
+          "test-djot-52decc39c3",
+          "test-djot-5334772a8f",
+          "test-djot-53b17c6cde",
+          "test-djot-54133634c0",
+          "test-djot-5542a74970",
+          "test-djot-5661bff763",
+          "test-djot-5778bd93ad",
+          "test-djot-581aa29c23",
+          "test-djot-58fcce2ebb",
+          "test-djot-5ac76f12c3",
+          "test-djot-5cb4d43b69",
+          "test-djot-5d7bc077ad",
+          "test-djot-5e80ee4657",
+          "test-djot-5e8b0e6348",
+          "test-djot-611235e316",
+          "test-djot-6261a2b454",
+          "test-djot-62f9a5e32d",
+          "test-djot-659ca58122",
+          "test-djot-65e1b58902",
+          "test-djot-675c8090a1",
+          "test-djot-67dd116245",
+          "test-djot-690b9ea4f4",
+          "test-djot-698db663f7",
+          "test-djot-6b53ddbe14",
+          "test-djot-6b9b2e7adb",
+          "test-djot-6c1c7c1251",
+          "test-djot-6e9de07db4",
+          "test-djot-6f361eba6b",
+          "test-djot-70a0d2a1f5",
+          "test-djot-716686b1f0",
+          "test-djot-72fe8e46c0",
+          "test-djot-738d48bde8",
+          "test-djot-74b43655e7",
+          "test-djot-76a01c7b6f",
+          "test-djot-773e7947f1",
+          "test-djot-78ce58dd80",
+          "test-djot-796383861b",
+          "test-djot-7b09110e96",
+          "test-djot-7e5534d9c9",
+          "test-djot-7f0145168c",
+          "test-djot-7f04c8895c",
+          "test-djot-7f41c6ce9a",
+          "test-djot-7f75056827",
+          "test-djot-8298a30073",
+          "test-djot-843559bc38",
+          "test-djot-847fd26bd9",
+          "test-djot-88a227be60",
+          "test-djot-88dc492a75",
+          "test-djot-8a8b30251f",
+          "test-djot-8cfc70f69b",
+          "test-djot-8d51d35e7f",
+          "test-djot-8e91c04f3c",
+          "test-djot-8f33059ddb",
+          "test-djot-8fa638e3a2",
+          "test-djot-9037dfbfb6",
+          "test-djot-90ebf1924c",
+          "test-djot-92ab2ea142",
+          "test-djot-93a137e502",
+          "test-djot-967ff058e7",
+          "test-djot-991b066522",
+          "test-djot-9e4577086d",
+          "test-djot-9e7d7f9cca",
+          "test-djot-9ea8b8b9dd",
+          "test-djot-9f8db23c5b",
+          "test-djot-a2ddb32d19",
+          "test-djot-a2df3c1935",
+          "test-djot-a437e6901d",
+          "test-djot-a4d37fe2d1",
+          "test-djot-a512fb4b3f",
+          "test-djot-a6c615d0ad",
+          "test-djot-a783ce0b1c",
+          "test-djot-a884cb9a1a",
+          "test-djot-aac3850bac",
+          "test-djot-ad2b366ded",
+          "test-djot-ad84c369a0",
+          "test-djot-aeb1b0ce6e",
+          "test-djot-b15c7e8cbd",
+          "test-djot-b2606f0f5a",
+          "test-djot-b3ad718f8a",
+          "test-djot-b81bdfabfa",
+          "test-djot-b8f45bd699",
+          "test-djot-b9e2422b24",
+          "test-djot-baa8678648",
+          "test-djot-bbb721c1f1",
+          "test-djot-bbddd9dfaa",
+          "test-djot-bc51f0bc9e",
+          "test-djot-bd3ebde1e5",
+          "test-djot-bd8ad26bf1",
+          "test-djot-c26ab84dfd",
+          "test-djot-c29e3ccd52",
+          "test-djot-c3b7550044",
+          "test-djot-c454c5338d",
+          "test-djot-ca277acdfb",
+          "test-djot-ca2af13eff",
+          "test-djot-caa03b11de",
+          "test-djot-cbad06d5c5",
+          "test-djot-ccb449cfc8",
+          "test-djot-ccd7f64fd1",
+          "test-djot-ceec227c83",
+          "test-djot-cf095fd273",
+          "test-djot-cf33360e82",
+          "test-djot-d0d7c1c489",
+          "test-djot-d17e1cc5ad",
+          "test-djot-d1c8475616",
+          "test-djot-d20c02cafe",
+          "test-djot-d397ad95aa",
+          "test-djot-d4bf3a477d",
+          "test-djot-d553e66888",
+          "test-djot-d5b1e9f68a",
+          "test-djot-d690916521",
+          "test-djot-d7588ebc23",
+          "test-djot-d8551bb7c0",
+          "test-djot-dedced85ea",
+          "test-djot-df230872dd",
+          "test-djot-e29cac2430",
+          "test-djot-e2cc443b8f",
+          "test-djot-e5bc963003",
+          "test-djot-e8cecce3e0",
+          "test-djot-e8d3e18e9a",
+          "test-djot-e8efdb2a28",
+          "test-djot-eb77d396b9",
+          "test-djot-ebee53b8b9",
+          "test-djot-ed94dd8faf",
+          "test-djot-edb0722156",
+          "test-djot-ee04eab5fe",
+          "test-djot-ee6070d2f6",
+          "test-djot-f001d20268",
+          "test-djot-f14d58e4ba",
+          "test-djot-f1a4ae2ac2",
+          "test-djot-f2a3e1a7a6",
+          "test-djot-f2f331044f",
+          "test-djot-f40be0839c",
+          "test-djot-f46c22cf91",
+          "test-djot-f9369718a7",
+          "test-djot-fb696a0121",
+          "test-djot-fcdf6395a8",
+          "test-djot-fdda8bd15a",
+          "test-djot-ffe39f48f7",
+          "ticket-carve-7473",
+          "ticket-carve-7475",
+          "ticket-carve-7507-sibling",
+          "ticket-carve-7508",
+          "ticket-carve-7573",
+          "ticket-carve-7576",
+          "ticket-carve-js-6190",
+          "ticket-carve-js-6205",
+          "ticket-carve-php-6503",
+          "ticket-carve-php-6504",
+          "ticket-carve-php-6529",
+          "ticket-carve-php-6585-raw-format",
+          "ticket-carve-php-6585-term-group",
+          "ticket-carve-php-6589-twice",
+          "ticket-carve-php-6594",
+          "ticket-carve-php-6594-empty-id",
+          "ticket-carve-php-6600",
+          "ticket-carve-php-6606-escaped-apostrophe",
+          "ticket-carve-php-6606-note-heading",
+          "ticket-carve-php-6606-percent-id",
+          "ticket-carve-php-6606-symbol-heading",
+          "ticket-carve-rs-5390"
+        ],
+        "rs": [
+          "shared-import-djot-note-below-empty-heading-js6201",
+          "shared-import-djot-note-reference-uppercase-id-6207",
+          "shared-import-djot-referenced-heading-after-empty-rs5298",
+          "test-djot-001431e2ad",
+          "test-djot-0096acc87c",
+          "test-djot-053dce81be",
+          "test-djot-066a8db766",
+          "test-djot-0833f71ad2",
+          "test-djot-0b78a0ed98",
+          "test-djot-0bcbc25ccc",
+          "test-djot-0ecc631757",
+          "test-djot-0f9e17ff7b",
+          "test-djot-151376bbc1",
+          "test-djot-16e9db6e2e",
+          "test-djot-18dafddbc1",
+          "test-djot-1f336f7f3d",
+          "test-djot-2513facbf9",
+          "test-djot-2c1e1e3fac",
+          "test-djot-2c42d250c5",
+          "test-djot-2e0d5c8204",
+          "test-djot-30892e4ff6",
+          "test-djot-37028bdc65",
+          "test-djot-37d51a0574",
+          "test-djot-38e404e76c",
+          "test-djot-3955ec55a0",
+          "test-djot-3a4e992635",
+          "test-djot-3a52bad6ca",
+          "test-djot-3a7daf2241",
+          "test-djot-3d10409c09",
+          "test-djot-3eaa40fcc1",
+          "test-djot-427b88d761",
+          "test-djot-4327d164a1",
+          "test-djot-432d937cc4",
+          "test-djot-449e7ab1ef",
+          "test-djot-44e95fc72f",
+          "test-djot-458f185a60",
+          "test-djot-46a26e0355",
+          "test-djot-4b91a32ce2",
+          "test-djot-4d97484306",
+          "test-djot-4de74a6a54",
+          "test-djot-4f86f11c94",
+          "test-djot-50b4547290",
+          "test-djot-511fce5ee7",
+          "test-djot-52011897c9",
+          "test-djot-53b17c6cde",
+          "test-djot-5542a74970",
+          "test-djot-5618c3741a",
+          "test-djot-5853c1c0d8",
+          "test-djot-58fcce2ebb",
+          "test-djot-59c2a4e6bb",
+          "test-djot-5e80ee4657",
+          "test-djot-6051412bab",
+          "test-djot-6261a2b454",
+          "test-djot-62a5cd7384",
+          "test-djot-62f9a5e32d",
+          "test-djot-659ca58122",
+          "test-djot-67dd116245",
+          "test-djot-6843714e5b",
+          "test-djot-685377247a",
+          "test-djot-6b4e91c17f",
+          "test-djot-6ef7d710cc",
+          "test-djot-70a0d2a1f5",
+          "test-djot-72fe8e46c0",
+          "test-djot-738d48bde8",
+          "test-djot-7683e00828",
+          "test-djot-773e7947f1",
+          "test-djot-79bd62c909",
+          "test-djot-7ac30c9728",
+          "test-djot-7e5534d9c9",
+          "test-djot-7f41c6ce9a",
+          "test-djot-7f75056827",
+          "test-djot-7f95fa1032",
+          "test-djot-80e9113311",
+          "test-djot-83f20e5ada",
+          "test-djot-8bb2461b7b",
+          "test-djot-8ed624ceba",
+          "test-djot-9141df2c63",
+          "test-djot-92ab2ea142",
+          "test-djot-9e7d7f9cca",
+          "test-djot-a1295f5627",
+          "test-djot-a3313a625c",
+          "test-djot-a38e6e53f5",
+          "test-djot-a5508601cf",
+          "test-djot-a65baf01f6",
+          "test-djot-a6c615d0ad",
+          "test-djot-a783ce0b1c",
+          "test-djot-a884cb9a1a",
+          "test-djot-ab7920ccf1",
+          "test-djot-ac38356d00",
+          "test-djot-b2606f0f5a",
+          "test-djot-b8f45bd699",
+          "test-djot-baa8678648",
+          "test-djot-bbddd9dfaa",
+          "test-djot-c1a4409814",
+          "test-djot-c23e1fc7b2",
+          "test-djot-c26ab84dfd",
+          "test-djot-c657e33c3c",
+          "test-djot-cbd5b352bd",
+          "test-djot-ccd7f64fd1",
+          "test-djot-ccdc08f776",
+          "test-djot-cd4e83c7e3",
+          "test-djot-ce21fee88a",
+          "test-djot-ceec227c83",
+          "test-djot-d0d7c1c489",
+          "test-djot-d397ad95aa",
+          "test-djot-d43a080b8c",
+          "test-djot-d4bf3a477d",
+          "test-djot-d553e66888",
+          "test-djot-da160a5502",
+          "test-djot-da42781879",
+          "test-djot-df230872dd",
+          "test-djot-e2cc443b8f",
+          "test-djot-e3e8a52bac",
+          "test-djot-ee1091aae6",
+          "test-djot-f14d58e4ba",
+          "test-djot-f2f331044f",
+          "test-djot-f414b6f9d1",
+          "test-djot-f5bb448f46",
+          "test-djot-f8c38c2793",
+          "test-djot-f9369718a7",
+          "test-djot-fdda8bd15a",
+          "test-djot-ffd3c002e7",
+          "test-djot-ffe39f48f7",
+          "ticket-carve-7439",
+          "ticket-carve-7473",
+          "ticket-carve-7508",
+          "ticket-carve-7573",
+          "ticket-carve-7576",
+          "ticket-carve-7582",
+          "ticket-carve-js-6190",
+          "ticket-carve-js-6205",
+          "ticket-carve-php-6504",
+          "ticket-carve-php-6594-empty-id",
+          "ticket-carve-php-6606-note-heading",
+          "ticket-carve-rs-5307",
+          "ticket-carve-rs-5330",
+          "ticket-carve-rs-5331",
+          "ticket-carve-rs-5358",
+          "ticket-carve-rs-5390",
+          "ticket-carve-rs-5414"
+        ]
+      },
+      "causes": [
+        {
+          "id": "djot-attribute-groups",
+          "summary": "Djot attribute groups: empty, wrapped, CRLF-wrapped, quoted or repeated ids and keys",
+          "cases": [
+            "ticket-carve-7473",
+            "ticket-carve-js-6190",
+            "ticket-carve-php-6529",
+            "ticket-carve-php-6585-term-group",
+            "ticket-carve-php-6589",
+            "ticket-carve-php-6589-twice",
+            "ticket-carve-php-6606-brace-value",
+            "ticket-carve-php-6606-percent-id",
+            "ticket-carve-rs-5358"
+          ],
+          "tickets": [
+            "markup-carve/carve#7473",
+            "markup-carve/carve-js#6190",
+            "markup-carve/carve-php#6529",
+            "markup-carve/carve-php#6585",
+            "markup-carve/carve-php#6589",
+            "markup-carve/carve-php#6606",
+            "markup-carve/carve-rs#5358"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 6,
+            "rs": 3
+          }
+        },
+        {
+          "id": "djot-attribute-import",
+          "summary": "Cases harvested from tests/import_djot/djot_attribute_import_5140_5143",
+          "cases": [
+            "test-djot-1dbb3ffca7",
+            "test-djot-3f7d284c02",
+            "test-djot-581aa29c23",
+            "test-djot-5ac76f12c3",
+            "test-djot-5d7bc077ad",
+            "test-djot-8f33059ddb",
+            "test-djot-d7588ebc23"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 7,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-attribute-keys",
+          "summary": "Cases harvested from tests/Import/DjotAttributeKeys6557Test.php",
+          "cases": [
+            "test-djot-d20c02cafe"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-attribute-line-lazy",
+          "summary": "Cases harvested from tests/Import/DjotAttributeLineLazy7398Test.php",
+          "cases": [
+            "test-djot-37d51a0574"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-block-attributes",
+          "summary": "Cases harvested from import/test/djot-block-attributes-7402.test.ts",
+          "cases": [
+            "test-djot-72fe8e46c0",
+            "test-djot-ceec227c83"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 2
+          }
+        },
+        {
+          "id": "djot-block-ownership",
+          "summary": "Djot block ownership: which item, description or term a following block or lazy line joins",
+          "cases": [
+            "ticket-carve-7439",
+            "ticket-carve-7507",
+            "ticket-carve-7507-sibling",
+            "ticket-carve-7508",
+            "ticket-carve-php-6502",
+            "ticket-carve-php-6503",
+            "ticket-carve-php-6507",
+            "ticket-carve-php-6507-single",
+            "ticket-carve-rs-5330"
+          ],
+          "tickets": [
+            "markup-carve/carve#7439",
+            "markup-carve/carve#7507",
+            "markup-carve/carve#7508",
+            "markup-carve/carve-php#6502",
+            "markup-carve/carve-php#6503",
+            "markup-carve/carve-php#6507",
+            "markup-carve/carve-rs#5330"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 3
+          }
+        },
+        {
+          "id": "djot-braced-opener-run-linearity",
+          "summary": "Cases harvested from tests/Writer/BracedOpenerRunLinearityTest.php",
+          "cases": [
+            "test-djot-d690916521"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-carryover",
+          "summary": "Cases harvested from import/test/carryover-01.test.ts",
+          "cases": [
+            "test-djot-e5bc963003"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-collapsed-key",
+          "summary": "Cases harvested from tests/import_djot/djot_collapsed_key_7336",
+          "cases": [
+            "test-djot-3688463955"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-comment-space",
+          "summary": "Cases harvested from import/test/djot-comment-space-7040.test.ts",
+          "cases": [
+            "test-djot-6c1c7c1251",
+            "test-djot-79bd62c909",
+            "test-djot-967ff058e7",
+            "test-djot-ac38356d00"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 2
+          }
+        },
+        {
+          "id": "djot-constructs",
+          "summary": "Cases harvested from import/test/constructs.test.ts",
+          "cases": [
+            "test-djot-62f9a5e32d",
+            "test-djot-70a0d2a1f5",
+            "test-djot-e2cc443b8f"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 3
+          }
+        },
+        {
+          "id": "djot-definition-next-line",
+          "summary": "Cases harvested from tests/Import/DjotDefinitionNextLine6523Test.php",
+          "cases": [
+            "test-djot-7683e00828"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-definition-spaces",
+          "summary": "Cases harvested from tests/Import/DjotDefinitionSpaces7495Test.php",
+          "cases": [
+            "test-djot-a1295f5627"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-definition-table-boundary",
+          "summary": "Cases harvested from tests/import_djot/djot_definition_table_boundary_5152",
+          "cases": [
+            "test-djot-7f04c8895c"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-description-boundary",
+          "summary": "Cases harvested from import/test/djot-description-boundary-5823.test.ts",
+          "cases": [
+            "test-djot-d0d7c1c489",
+            "test-djot-fdda8bd15a"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 2
+          }
+        },
+        {
+          "id": "djot-description-tab",
+          "summary": "Cases harvested from tests/Import/DjotDescriptionTab6537Test.php",
+          "cases": [
+            "test-djot-14d5e09868",
+            "test-djot-2c1e1e3fac",
+            "test-djot-a38e6e53f5",
+            "test-djot-ccdc08f776",
+            "test-djot-ffd3c002e7"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 4
+          }
+        },
+        {
+          "id": "djot-div-marker-fence",
+          "summary": "Cases harvested from tests/import_djot/djot_div_marker_fence_5127",
+          "cases": [
+            "test-djot-0096acc87c"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-empty-heading-loss",
+          "summary": "Cases harvested from tests/Import/DjotEmptyHeadingLoss6525Test.php",
+          "cases": [
+            "shared-import-djot-referenced-heading-after-empty-rs5298",
+            "test-djot-659ca58122",
+            "test-djot-93a137e502",
+            "test-djot-bbddd9dfaa"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 3
+          }
+        },
+        {
+          "id": "djot-fence-closer-attributes",
+          "summary": "Cases harvested from tests/Import/DjotFenceCloserAttributes7127Test.php",
+          "cases": [
+            "test-djot-6051412bab"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-fence-host",
+          "summary": "Cases harvested from import/test/djot-fence-host-6015.test.ts",
+          "cases": [
+            "test-djot-83f20e5ada"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-footnote-attributes",
+          "summary": "Cases harvested from import/test/djot-footnote-attributes-7561.test.ts",
+          "cases": [
+            "shared-import-djot-note-reference-uppercase-id-6207",
+            "test-djot-4de74a6a54",
+            "test-djot-67dd116245",
+            "test-djot-6b4e91c17f",
+            "test-djot-b8f45bd699",
+            "test-djot-b9e2422b24"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 5
+          }
+        },
+        {
+          "id": "djot-frontmatter",
+          "summary": "Cases harvested from import/test/djot-frontmatter-5820.test.ts",
+          "cases": [
+            "test-djot-0b78a0ed98"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-fullref-brace",
+          "summary": "Cases harvested from import/test/djot-fullref-brace-7326.test.ts",
+          "cases": [
+            "shared-cc-2760"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-heading-references",
+          "summary": "Djot implicit heading references and generated ids",
+          "cases": [
+            "ticket-carve-7582",
+            "ticket-carve-php-6594",
+            "ticket-carve-php-6594-empty-id",
+            "ticket-carve-php-6606-note-heading",
+            "ticket-carve-php-6606-symbol-heading"
+          ],
+          "tickets": [
+            "markup-carve/carve#7582",
+            "markup-carve/carve-php#6594",
+            "markup-carve/carve-php#6606"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 3
+          }
+        },
+        {
+          "id": "djot-heading-refs",
+          "summary": "Cases harvested from import/test/djot-heading-refs-7221.test.ts",
+          "cases": [
+            "shared-cc-3117",
+            "test-djot-0e8419876d",
+            "test-djot-151376bbc1",
+            "test-djot-54133634c0",
+            "test-djot-58fcce2ebb",
+            "test-djot-8d51d35e7f",
+            "test-djot-991b066522",
+            "test-djot-ad2b366ded"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 7,
+            "rs": 2
+          }
+        },
+        {
+          "id": "djot-heading-section",
+          "summary": "Cases harvested from tests/Import/DjotHeadingSection7542Test.php",
+          "cases": [
+            "test-djot-ccb449cfc8"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-hub-importer",
+          "summary": "Cases harvested from tests/Import/HubImporterTest.php",
+          "cases": [
+            "test-djot-001431e2ad",
+            "test-djot-0ecc631757",
+            "test-djot-1f336f7f3d",
+            "test-djot-255e8e0b4e",
+            "test-djot-44e95fc72f",
+            "test-djot-53b17c6cde",
+            "test-djot-59c2a4e6bb",
+            "test-djot-65e1b58902",
+            "test-djot-a5508601cf",
+            "test-djot-cd4e83c7e3"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 8
+          }
+        },
+        {
+          "id": "djot-image-alt",
+          "summary": "Cases harvested from import/test/djot-image-alt-7205.test.ts",
+          "cases": [
+            "test-djot-0f9e17ff7b",
+            "test-djot-432d937cc4",
+            "test-djot-511fce5ee7",
+            "test-djot-5618c3741a",
+            "test-djot-5853c1c0d8",
+            "test-djot-6ef7d710cc",
+            "test-djot-ab7920ccf1",
+            "test-djot-c1a4409814",
+            "test-djot-cbd5b352bd",
+            "test-djot-ce21fee88a",
+            "test-djot-d43a080b8c",
+            "test-djot-da42781879",
+            "test-djot-e3e8a52bac",
+            "test-djot-f5bb448f46"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 14
+          }
+        },
+        {
+          "id": "djot-image-alt-raw",
+          "summary": "Cases harvested from tests/import_djot/djot_image_alt_raw_5155",
+          "cases": [
+            "test-djot-74b43655e7"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-image-escaped-note-alt",
+          "summary": "Cases harvested from import/test/djot-image-escaped-note-alt-7335.test.ts",
+          "cases": [
+            "test-djot-3b6b9140bd",
+            "test-djot-4c8e90347d",
+            "test-djot-685377247a"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-import-batch",
+          "summary": "Cases harvested from tests/import_djot/djot_import_batch5_5208_5211",
+          "cases": [
+            "test-djot-109d426191",
+            "test-djot-1935678312",
+            "test-djot-2cced43688",
+            "test-djot-3f62d13dc5",
+            "test-djot-4d2838b0e3",
+            "test-djot-52decc39c3",
+            "test-djot-5334772a8f",
+            "test-djot-611235e316",
+            "test-djot-6f361eba6b",
+            "test-djot-796383861b",
+            "test-djot-8298a30073",
+            "test-djot-847fd26bd9",
+            "test-djot-8fa638e3a2",
+            "test-djot-9037dfbfb6",
+            "test-djot-90ebf1924c",
+            "test-djot-9ea8b8b9dd",
+            "test-djot-9f8db23c5b",
+            "test-djot-a783ce0b1c",
+            "test-djot-bd3ebde1e5",
+            "test-djot-c454c5338d",
+            "test-djot-ca2af13eff",
+            "test-djot-caa03b11de",
+            "test-djot-ccd7f64fd1",
+            "test-djot-d17e1cc5ad",
+            "test-djot-d8551bb7c0",
+            "test-djot-e8efdb2a28",
+            "test-djot-f14d58e4ba",
+            "test-djot-f2a3e1a7a6",
+            "test-djot-f40be0839c"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 29,
+            "rs": 3
+          }
+        },
+        {
+          "id": "djot-import-broken-outer-link",
+          "summary": "Cases harvested from tests/import_djot/djot_import_broken_outer_link_5116",
+          "cases": [
+            "test-djot-1071c7c3fe",
+            "test-djot-a2df3c1935",
+            "test-djot-d5b1e9f68a"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-import-conformance",
+          "summary": "Cases harvested from tests/import/import_conformance_47",
+          "cases": [
+            "test-djot-04d05c3e50",
+            "test-djot-ee04eab5fe"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-import-destination",
+          "summary": "Cases harvested from tests/import_djot/djot_import_destination_5207",
+          "cases": [
+            "test-djot-17e75ef97e",
+            "test-djot-2503aaa864",
+            "test-djot-3a4ebd3ab7",
+            "test-djot-431d94b287",
+            "test-djot-5778bd93ad",
+            "test-djot-6b53ddbe14"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 6,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-import-frontmatter",
+          "summary": "Cases harvested from tests/import_djot/djot_import_frontmatter_5121",
+          "cases": [
+            "test-djot-453449dea0"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-import-heading-refs",
+          "summary": "Cases harvested from tests/import_djot/djot_import_heading_refs_5164_7221",
+          "cases": [
+            "test-djot-0ce3f4ccf0",
+            "test-djot-19e754b42e",
+            "test-djot-2114437b43",
+            "test-djot-265ff6a075",
+            "test-djot-467751025a",
+            "test-djot-5244fa8b8c",
+            "test-djot-7f0145168c",
+            "test-djot-a512fb4b3f",
+            "test-djot-bd8ad26bf1",
+            "test-djot-ed94dd8faf"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 10,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-import-image-alt",
+          "summary": "Cases harvested from tests/import_djot/djot_import_image_alt_5117",
+          "cases": [
+            "test-djot-88a227be60"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-import-note-keys",
+          "summary": "Cases harvested from tests/import_djot/djot_import_note_keys_7109",
+          "cases": [
+            "test-djot-3a7daf2241",
+            "test-djot-9141df2c63"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 2
+          }
+        },
+        {
+          "id": "djot-import-note-order",
+          "summary": "Cases harvested from tests/import/import_note_order_7094",
+          "cases": [
+            "test-djot-0e323f5b91",
+            "test-djot-675c8090a1",
+            "test-djot-a4d37fe2d1",
+            "test-djot-e8d3e18e9a",
+            "test-djot-fcdf6395a8"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 5,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-import-padded-separator",
+          "summary": "Cases harvested from tests/import_djot/djot_import_padded_separator_5189",
+          "cases": [
+            "test-djot-5661bff763"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-import-pending-attributes",
+          "summary": "Cases harvested from tests/import_djot/djot_import_pending_attributes_5209",
+          "cases": [
+            "test-djot-f46c22cf91",
+            "test-djot-fb696a0121"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-import-ports-batch",
+          "summary": "Cases harvested from tests/Import/DjotImportPortsBatch3Test.php",
+          "cases": [
+            "test-djot-6e9de07db4"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-import-rejected-brace",
+          "summary": "Cases harvested from tests/import_djot/djot_import_rejected_brace_5120",
+          "cases": [
+            "test-djot-22fb8c0c07"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-import-unicode-id",
+          "summary": "Cases harvested from tests/import_djot/djot_import_unicode_id_5115",
+          "cases": [
+            "test-djot-3b046e2f0f",
+            "test-djot-cf095fd273"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-import-whitespace",
+          "summary": "Cases harvested from tests/import_djot/djot_import_whitespace_7228",
+          "cases": [
+            "test-djot-ad84c369a0"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-importpt",
+          "summary": "Cases harvested from tests/import_djot/djot_import_0pt3_7040_7042_7045_7047_7053",
+          "cases": [
+            "test-djot-2e0d5c8204",
+            "test-djot-4a1228fc07"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-inline-escapes",
+          "summary": "Djot brackets, quotes, raw formats and destinations that must stay text or escape",
+          "cases": [
+            "ticket-carve-js-6177",
+            "ticket-carve-php-5986",
+            "ticket-carve-php-5986-nested",
+            "ticket-carve-php-6585-raw-format",
+            "ticket-carve-php-6606-escaped-apostrophe",
+            "ticket-carve-php-6606-quote-emphasis",
+            "ticket-carve-rs-5390",
+            "ticket-carve-rs-5414"
+          ],
+          "tickets": [
+            "markup-carve/carve-js#6177",
+            "markup-carve/carve-php#5986",
+            "markup-carve/carve-php#6585",
+            "markup-carve/carve-php#6606",
+            "markup-carve/carve-rs#5390",
+            "markup-carve/carve-rs#5414"
+          ],
+          "fails": {
+            "js": 1,
+            "php": 3,
+            "rs": 2
+          }
+        },
+        {
+          "id": "djot-list-spacing",
+          "summary": "Djot list spacing: tight or loose after nested items, breaks and divs",
+          "cases": [
+            "ticket-carve-7475",
+            "ticket-carve-7602",
+            "ticket-carve-php-6504"
+          ],
+          "tickets": [
+            "markup-carve/carve#7475",
+            "markup-carve/carve#7602",
+            "markup-carve/carve-php#6504"
+          ],
+          "fails": {
+            "js": 2,
+            "php": 2,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-nested-item-ownership",
+          "summary": "Cases harvested from tests/Import/DjotNestedItemOwnership7507Test.php",
+          "cases": [
+            "test-djot-c657e33c3c"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-nested-links",
+          "summary": "Cases harvested from tests/import_djot/djot_nested_links_7237",
+          "cases": [
+            "test-djot-0e4017d0db"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-nested-start-list",
+          "summary": "Cases harvested from tests/Import/DjotNestedStartList7506Test.php",
+          "cases": [
+            "test-djot-3a52bad6ca",
+            "test-djot-46a26e0355",
+            "test-djot-50b4547290",
+            "test-djot-b2606f0f5a"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 4
+          }
+        },
+        {
+          "id": "djot-note-attributes",
+          "summary": "Cases harvested from import/test/djot-note-attributes-5833.test.ts",
+          "cases": [
+            "test-djot-0e3f8898e1",
+            "test-djot-2531040ecd",
+            "test-djot-4ed631c5fa",
+            "test-djot-d1c8475616"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-note-heading-ids",
+          "summary": "Cases harvested from import/test/djot-note-heading-ids-7053.test.ts",
+          "cases": [
+            "test-djot-066a8db766",
+            "test-djot-ee1091aae6"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 2
+          }
+        },
+        {
+          "id": "djot-note-order",
+          "summary": "Cases harvested from import/test/djot-note-order-6201.test.ts",
+          "cases": [
+            "test-djot-0833f71ad2",
+            "test-djot-0bcbc25ccc",
+            "test-djot-16e9db6e2e",
+            "test-djot-18dafddbc1",
+            "test-djot-1cd7fb90c5",
+            "test-djot-2904227fd1",
+            "test-djot-2c42d250c5",
+            "test-djot-30892e4ff6",
+            "test-djot-397a92a116",
+            "test-djot-3d10409c09",
+            "test-djot-4327d164a1",
+            "test-djot-449e7ab1ef",
+            "test-djot-458f185a60",
+            "test-djot-4f86f11c94",
+            "test-djot-52011897c9",
+            "test-djot-5542a74970",
+            "test-djot-6261a2b454",
+            "test-djot-7f41c6ce9a",
+            "test-djot-7f75056827",
+            "test-djot-7f95fa1032",
+            "test-djot-80e9113311",
+            "test-djot-8cfc70f69b",
+            "test-djot-a3313a625c",
+            "test-djot-a6c615d0ad",
+            "test-djot-baa8678648",
+            "test-djot-d397ad95aa",
+            "test-djot-d4bf3a477d",
+            "test-djot-d553e66888",
+            "test-djot-f9369718a7",
+            "test-djot-ffe39f48f7"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 27,
+            "rs": 26
+          }
+        },
+        {
+          "id": "djot-note-placement",
+          "summary": "Djot footnote definitions: order, position and nested or duplicate definitions",
+          "cases": [
+            "test-djot-3955ec55a0",
+            "test-djot-5e80ee4657",
+            "test-djot-7e5534d9c9",
+            "test-djot-b81bdfabfa",
+            "test-djot-c26ab84dfd",
+            "ticket-carve-7576",
+            "ticket-carve-js-6205",
+            "ticket-carve-rs-5307",
+            "ticket-carve-rs-5331"
+          ],
+          "tickets": [
+            "markup-carve/carve#7576",
+            "markup-carve/carve-js#6205",
+            "markup-carve/carve-rs#5307",
+            "markup-carve/carve-rs#5331"
+          ],
+          "fails": {
+            "js": 1,
+            "php": 6,
+            "rs": 8
+          }
+        },
+        {
+          "id": "djot-note-references",
+          "summary": "Djot note references: attributes on the call, calls inside image alt text, duplicate labels",
+          "cases": [
+            "ticket-carve-7573",
+            "ticket-carve-php-6498",
+            "ticket-carve-php-6600"
+          ],
+          "tickets": [
+            "markup-carve/carve#7573",
+            "markup-carve/carve-php#6498",
+            "markup-carve/carve-php#6600"
+          ],
+          "fails": {
+            "js": 1,
+            "php": 2,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-prototype-names",
+          "summary": "Cases harvested from import/test/prototype-names-6166.test.ts",
+          "cases": [
+            "test-djot-2513facbf9",
+            "test-djot-252a2d404d",
+            "test-djot-37028bdc65",
+            "test-djot-373743157c",
+            "test-djot-3a4e992635",
+            "test-djot-3eaa40fcc1",
+            "test-djot-427b88d761",
+            "test-djot-44c5394a36",
+            "test-djot-45817fa0f7",
+            "test-djot-49cbfa75d5",
+            "test-djot-4a5abe96c0",
+            "test-djot-517a558c9c",
+            "test-djot-5cb4d43b69",
+            "test-djot-62a5cd7384",
+            "test-djot-6843714e5b",
+            "test-djot-716686b1f0",
+            "test-djot-7b09110e96",
+            "test-djot-843559bc38",
+            "test-djot-88dc492a75",
+            "test-djot-8a8b30251f",
+            "test-djot-8bb2461b7b",
+            "test-djot-8ed624ceba",
+            "test-djot-a65baf01f6",
+            "test-djot-aeb1b0ce6e",
+            "test-djot-b3ad718f8a",
+            "test-djot-c23e1fc7b2",
+            "test-djot-da160a5502",
+            "test-djot-e8cecce3e0",
+            "test-djot-ee6070d2f6",
+            "test-djot-f001d20268",
+            "test-djot-f414b6f9d1",
+            "test-djot-f8c38c2793"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 18,
+            "rs": 14
+          }
+        },
+        {
+          "id": "djot-raw-block-line-endings",
+          "summary": "Cases harvested from import/test/raw-block-line-endings-6183.test.ts",
+          "cases": [
+            "test-djot-7ac30c9728"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-reference-key",
+          "summary": "Cases harvested from tests/inline/reference_key_7492",
+          "cases": [
+            "test-djot-15aead06e9",
+            "test-djot-698db663f7",
+            "test-djot-b15c7e8cbd",
+            "test-djot-c3b7550044",
+            "test-djot-ca277acdfb",
+            "test-djot-cf33360e82",
+            "test-djot-e29cac2430",
+            "test-djot-edb0722156"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 8,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-rejected-multiline-comment",
+          "summary": "Cases harvested from tests/import_djot/djot_rejected_multiline_comment_5157",
+          "cases": [
+            "test-djot-92ab2ea142",
+            "test-djot-9e7d7f9cca"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 2
+          }
+        },
+        {
+          "id": "djot-shared",
+          "summary": "Cases harvested from shared",
+          "cases": [
+            "shared-import-djot-note-below-empty-heading-js6201"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-task-raw",
+          "summary": "Cases harvested from tests/import_djot/djot_task_raw_7330",
+          "cases": [
+            "test-djot-29ef9a9706"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-task-raw-padding",
+          "summary": "Cases harvested from tests/Import/DjotTaskRawPadding7330Test.php",
+          "cases": [
+            "test-djot-4d97484306"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "djot-unresolved-nul",
+          "summary": "Cases harvested from import/test/djot-unresolved-nul-7231-7232.test.ts",
+          "cases": [
+            "test-djot-34bbfa2530",
+            "test-djot-4e0730152f"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-unresolved-references",
+          "summary": "Cases harvested from tests/Import/DjotUnresolvedReferences7232Test.php",
+          "cases": [
+            "test-djot-76a01c7b6f",
+            "test-djot-8e91c04f3c"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-whitespace-loss",
+          "summary": "Cases harvested from import/test/djot-whitespace-loss-7228.test.ts",
+          "cases": [
+            "test-djot-053dce81be",
+            "test-djot-df230872dd"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 2
+          }
+        },
+        {
+          "id": "djot-word-attributes",
+          "summary": "Cases harvested from import/test/djot-word-attributes-5952.test.ts",
+          "cases": [
+            "test-djot-01d85b7567",
+            "test-djot-07dea3e621",
+            "test-djot-11560ac11f",
+            "test-djot-19ad32aa82",
+            "test-djot-283999bb5c",
+            "test-djot-2e26e561e6",
+            "test-djot-32fdacc5d8",
+            "test-djot-38e404e76c",
+            "test-djot-4b91a32ce2",
+            "test-djot-5e8b0e6348",
+            "test-djot-690b9ea4f4",
+            "test-djot-6b9b2e7adb",
+            "test-djot-738d48bde8",
+            "test-djot-773e7947f1",
+            "test-djot-78ce58dd80",
+            "test-djot-9e4577086d",
+            "test-djot-a2ddb32d19",
+            "test-djot-a437e6901d",
+            "test-djot-a884cb9a1a",
+            "test-djot-aac3850bac",
+            "test-djot-bbb721c1f1",
+            "test-djot-bc51f0bc9e",
+            "test-djot-c29e3ccd52",
+            "test-djot-cbad06d5c5",
+            "test-djot-dedced85ea",
+            "test-djot-eb77d396b9",
+            "test-djot-ebee53b8b9",
+            "test-djot-f1a4ae2ac2",
+            "test-djot-f2f331044f"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 29,
+            "rs": 6
+          }
+        }
+      ]
+    },
+    "gfm": {
+      "from": "gfm",
+      "outsideSpec": true,
+      "options": [
+        "abbreviations",
+        "allowLosses",
+        "attributes",
+        "constructs",
+        "fencedDivs",
+        "highlight",
+        "inlineFootnotes",
+        "labels",
+        "math",
+        "maxLosses",
+        "preserveHeadingIds",
+        "strictLosses",
+        "superscript"
+      ],
+      "files": [
+        "gfm/tickets.json",
+        "gfm/shared.json",
+        "gfm/tests.json",
+        "gfm/sweep.json"
+      ],
+      "expectedFails": {
+        "js": [
+          "ticket-carve-7548",
+          "ticket-carve-js-6094",
+          "ticket-carve-js-6094-lazy-table",
+          "ticket-carve-js-6131",
+          "ticket-carve-js-6147",
+          "ticket-carve-js-6164",
+          "ticket-carve-js-6192"
+        ],
+        "php": [
+          "test-gfm-0011984741",
+          "test-gfm-00987a4e56",
+          "test-gfm-029f6d3147",
+          "test-gfm-04296ca613",
+          "test-gfm-0c1707573f",
+          "test-gfm-0d25ea518f",
+          "test-gfm-0d8604c21a",
+          "test-gfm-0ecd8ee197",
+          "test-gfm-10bbe8f22d",
+          "test-gfm-10de745c17",
+          "test-gfm-11468df409",
+          "test-gfm-114dbf74b5",
+          "test-gfm-12d61f1bb4",
+          "test-gfm-150963ae40",
+          "test-gfm-18552aa625",
+          "test-gfm-18fd32c0bf",
+          "test-gfm-19e02468b5",
+          "test-gfm-1b4c0ac375",
+          "test-gfm-1d59c845a5",
+          "test-gfm-227c58863b",
+          "test-gfm-2430d44a78",
+          "test-gfm-26bf1c9a4c",
+          "test-gfm-278d4549e1",
+          "test-gfm-2a2aa43676",
+          "test-gfm-2bda6f1674",
+          "test-gfm-2dee5d13c5",
+          "test-gfm-30ddab73b3",
+          "test-gfm-31cd627ef3",
+          "test-gfm-32076330e1",
+          "test-gfm-32d39bd311",
+          "test-gfm-368a809388",
+          "test-gfm-3767a0ce12",
+          "test-gfm-39860cb0d2",
+          "test-gfm-398bb76083",
+          "test-gfm-3d33358365",
+          "test-gfm-3da16c2163",
+          "test-gfm-407d5dcc20",
+          "test-gfm-41d744bad5",
+          "test-gfm-41d7d6338a",
+          "test-gfm-422b107e5d",
+          "test-gfm-440ced0b83",
+          "test-gfm-4443a417e0",
+          "test-gfm-456526be84",
+          "test-gfm-46572b24bd",
+          "test-gfm-4b576c152f",
+          "test-gfm-4d2d340393",
+          "test-gfm-4d54bc5e53",
+          "test-gfm-4e7c1a25b7",
+          "test-gfm-5189d559b2",
+          "test-gfm-51ed31265c",
+          "test-gfm-548943288d",
+          "test-gfm-549558331c",
+          "test-gfm-56b5f776dc",
+          "test-gfm-57cfd097f3",
+          "test-gfm-581639aa77",
+          "test-gfm-581a7ba594",
+          "test-gfm-589b011aeb",
+          "test-gfm-5b5381c2d8",
+          "test-gfm-5eebcfcfbb",
+          "test-gfm-60ee88a568",
+          "test-gfm-6178af9252",
+          "test-gfm-61a81ae8ca",
+          "test-gfm-624531339a",
+          "test-gfm-64861a70b5",
+          "test-gfm-6556f18a42",
+          "test-gfm-662ab9bfd1",
+          "test-gfm-6bc91e3a93",
+          "test-gfm-6bca31889b",
+          "test-gfm-6bd61d2cd7",
+          "test-gfm-70279f1972",
+          "test-gfm-70302815b9",
+          "test-gfm-71ea293057",
+          "test-gfm-7363c28e14",
+          "test-gfm-7433b3af55",
+          "test-gfm-743539f17f",
+          "test-gfm-77574f9c94",
+          "test-gfm-79619fba7d",
+          "test-gfm-7a99b3cb74",
+          "test-gfm-7d41b38f71",
+          "test-gfm-80b957e429",
+          "test-gfm-831902cd36",
+          "test-gfm-848ba2a62d",
+          "test-gfm-84fea587b1",
+          "test-gfm-8506440778",
+          "test-gfm-851feb11fe",
+          "test-gfm-86c63b094f",
+          "test-gfm-87162bd428",
+          "test-gfm-87b18e89ef",
+          "test-gfm-886355bacf",
+          "test-gfm-898a5ab4ca",
+          "test-gfm-8ae3e9a8d6",
+          "test-gfm-8cb54f380d",
+          "test-gfm-8d0f3a8aad",
+          "test-gfm-8d903ae5a5",
+          "test-gfm-8dfdff64a8",
+          "test-gfm-8f4199723a",
+          "test-gfm-92d48992b6",
+          "test-gfm-99ec75d8eb",
+          "test-gfm-9c83971cf8",
+          "test-gfm-9dbccd3607",
+          "test-gfm-9e8afaf9cc",
+          "test-gfm-9ff3c7a9d7",
+          "test-gfm-a0d2e749d7",
+          "test-gfm-a1fa4c5b20",
+          "test-gfm-a7f5f28941",
+          "test-gfm-a8be1f0a6b",
+          "test-gfm-a8f0db2a02",
+          "test-gfm-a9bb8646cf",
+          "test-gfm-ac1ad91f1f",
+          "test-gfm-ae7fd75711",
+          "test-gfm-b16369fa4e",
+          "test-gfm-b270a83614",
+          "test-gfm-b3b3811d5e",
+          "test-gfm-b5226786eb",
+          "test-gfm-b965d7c558",
+          "test-gfm-bb0a2770d7",
+          "test-gfm-bb7a6207c6",
+          "test-gfm-bbea555fdf",
+          "test-gfm-be97e5eac7",
+          "test-gfm-c169319010",
+          "test-gfm-c2265c125b",
+          "test-gfm-c2ea74687d",
+          "test-gfm-c5325d1c32",
+          "test-gfm-c640dd8609",
+          "test-gfm-c8b3b96188",
+          "test-gfm-c8c0d5f011",
+          "test-gfm-c960172cc6",
+          "test-gfm-ca056edbe9",
+          "test-gfm-cbac89bb84",
+          "test-gfm-cbb0415f00",
+          "test-gfm-ccade88b74",
+          "test-gfm-ce950ec423",
+          "test-gfm-ce9b2f1bdf",
+          "test-gfm-d254599206",
+          "test-gfm-d2d2c96def",
+          "test-gfm-d2de17737a",
+          "test-gfm-d48e0c89b5",
+          "test-gfm-d4f4b68280",
+          "test-gfm-d8cbcc669f",
+          "test-gfm-d9a76b5b48",
+          "test-gfm-dcf3b7ad5b",
+          "test-gfm-dd17fc509e",
+          "test-gfm-ddcce7cd77",
+          "test-gfm-dffb416453",
+          "test-gfm-e18ecb0abc",
+          "test-gfm-e249101c93",
+          "test-gfm-e2a4a33598",
+          "test-gfm-e3a870a88c",
+          "test-gfm-e40cb46451",
+          "test-gfm-e43d4db778",
+          "test-gfm-e501b13696",
+          "test-gfm-e83c50a799",
+          "test-gfm-e97103bfa0",
+          "test-gfm-ebb381e9fc",
+          "test-gfm-edfd8d8f05",
+          "test-gfm-ee49fef8ff",
+          "test-gfm-eecdd9dd25",
+          "test-gfm-eed6efd929",
+          "test-gfm-f00e07a4ff",
+          "test-gfm-f13c2fff7b",
+          "test-gfm-f1cf8bcf25",
+          "test-gfm-f1fc542d7b",
+          "test-gfm-f83a61ad82",
+          "test-gfm-f849fc4867",
+          "test-gfm-f84b587fc5",
+          "test-gfm-f9f1ad40ca",
+          "test-gfm-fa3fb96a29",
+          "test-gfm-fb54b5e8c7",
+          "test-gfm-fc20ac1d8b",
+          "test-gfm-fd1557fd4d",
+          "test-gfm-fdc3498b16",
+          "test-gfm-fe488193ec",
+          "ticket-carve-7444",
+          "ticket-carve-7444-taken",
+          "ticket-carve-7548",
+          "ticket-carve-js-6147",
+          "ticket-carve-php-6524",
+          "ticket-carve-php-6534",
+          "ticket-carve-php-6585-long-label",
+          "ticket-carve-php-6626",
+          "ticket-carve-rs-5348"
+        ],
+        "rs": [
+          "test-gfm-00987a4e56",
+          "test-gfm-04373a7bf5",
+          "test-gfm-09c1719f57",
+          "test-gfm-0ac0189fa8",
+          "test-gfm-0d8604c21a",
+          "test-gfm-0e091327cc",
+          "test-gfm-0ecd8ee197",
+          "test-gfm-0eee18b885",
+          "test-gfm-0f72b976b0",
+          "test-gfm-0fa28f65c4",
+          "test-gfm-0fd95b8f9b",
+          "test-gfm-10bbe8f22d",
+          "test-gfm-10de745c17",
+          "test-gfm-11468df409",
+          "test-gfm-12d61f1bb4",
+          "test-gfm-13c92e085f",
+          "test-gfm-14a86f2a84",
+          "test-gfm-150963ae40",
+          "test-gfm-17061a5cd8",
+          "test-gfm-17a5404b59",
+          "test-gfm-18552aa625",
+          "test-gfm-18fd32c0bf",
+          "test-gfm-1988532091",
+          "test-gfm-19972943cb",
+          "test-gfm-19e02468b5",
+          "test-gfm-1b429845c8",
+          "test-gfm-1d07568965",
+          "test-gfm-1d7e11b240",
+          "test-gfm-1e7fcf111f",
+          "test-gfm-213a7226a1",
+          "test-gfm-227c58863b",
+          "test-gfm-22d0c50fc1",
+          "test-gfm-250d70dbd7",
+          "test-gfm-26bf1c9a4c",
+          "test-gfm-26dffdf1a1",
+          "test-gfm-278d4549e1",
+          "test-gfm-29fa40e2d3",
+          "test-gfm-2c7f00f7f5",
+          "test-gfm-2db1294593",
+          "test-gfm-2eafd3c165",
+          "test-gfm-2fa29f5c3a",
+          "test-gfm-30ddab73b3",
+          "test-gfm-3347f34956",
+          "test-gfm-35ca1aba2c",
+          "test-gfm-368a809388",
+          "test-gfm-3767a0ce12",
+          "test-gfm-37ab2d5947",
+          "test-gfm-39860cb0d2",
+          "test-gfm-3a453ea548",
+          "test-gfm-3accee6066",
+          "test-gfm-3bc5e6a15c",
+          "test-gfm-3d33358365",
+          "test-gfm-3d5020083a",
+          "test-gfm-3d54b8b921",
+          "test-gfm-3e25387aee",
+          "test-gfm-3e2c33d3bf",
+          "test-gfm-3e85e052e9",
+          "test-gfm-407d5dcc20",
+          "test-gfm-41d744bad5",
+          "test-gfm-422b107e5d",
+          "test-gfm-42438bc9fe",
+          "test-gfm-4443a417e0",
+          "test-gfm-444e35f2d1",
+          "test-gfm-456526be84",
+          "test-gfm-48429be288",
+          "test-gfm-4929bdad90",
+          "test-gfm-49c2571ba8",
+          "test-gfm-4b576c152f",
+          "test-gfm-4ba8c5e133",
+          "test-gfm-4d54bc5e53",
+          "test-gfm-4e7c1a25b7",
+          "test-gfm-5168dcf246",
+          "test-gfm-5189d559b2",
+          "test-gfm-51ed31265c",
+          "test-gfm-521ab924f1",
+          "test-gfm-53e8894aec",
+          "test-gfm-549558331c",
+          "test-gfm-560062eff0",
+          "test-gfm-56b5f776dc",
+          "test-gfm-581639aa77",
+          "test-gfm-581a7ba594",
+          "test-gfm-5882aeeb6c",
+          "test-gfm-589b011aeb",
+          "test-gfm-58d6a11d89",
+          "test-gfm-5c03a47f62",
+          "test-gfm-5c217b1d02",
+          "test-gfm-5c242d2782",
+          "test-gfm-5e9489375c",
+          "test-gfm-5ea5481886",
+          "test-gfm-5eb73414e4",
+          "test-gfm-5eebcfcfbb",
+          "test-gfm-5f6aeaa085",
+          "test-gfm-5fa95df7e7",
+          "test-gfm-6028aaa6b4",
+          "test-gfm-6085ec65a6",
+          "test-gfm-60ee88a568",
+          "test-gfm-6178af9252",
+          "test-gfm-61a81ae8ca",
+          "test-gfm-63500e9eb8",
+          "test-gfm-64861a70b5",
+          "test-gfm-674b07df4c",
+          "test-gfm-6bd61d2cd7",
+          "test-gfm-6c19f536a1",
+          "test-gfm-6c30e3c221",
+          "test-gfm-6f50da0208",
+          "test-gfm-70279f1972",
+          "test-gfm-70302815b9",
+          "test-gfm-70fcb2c33c",
+          "test-gfm-71fc30738b",
+          "test-gfm-729ce6c5b1",
+          "test-gfm-72ce0fe0d9",
+          "test-gfm-73027773d4",
+          "test-gfm-7363c28e14",
+          "test-gfm-74d332bf33",
+          "test-gfm-7643d29d69",
+          "test-gfm-7701d441b2",
+          "test-gfm-77574f9c94",
+          "test-gfm-781c3c9a5a",
+          "test-gfm-79e16e49ec",
+          "test-gfm-7a99b3cb74",
+          "test-gfm-7d60a1cd3e",
+          "test-gfm-831902cd36",
+          "test-gfm-8388688d1e",
+          "test-gfm-84353803b1",
+          "test-gfm-8506440778",
+          "test-gfm-851feb11fe",
+          "test-gfm-85f154e9aa",
+          "test-gfm-86c63b094f",
+          "test-gfm-870824e9cb",
+          "test-gfm-87162bd428",
+          "test-gfm-87b18e89ef",
+          "test-gfm-87fcf7b108",
+          "test-gfm-886355bacf",
+          "test-gfm-88ae6f861e",
+          "test-gfm-898a5ab4ca",
+          "test-gfm-8b1ca5fea3",
+          "test-gfm-8cb54f380d",
+          "test-gfm-8d903ae5a5",
+          "test-gfm-97a998b933",
+          "test-gfm-98ecaf43d0",
+          "test-gfm-99801cfdc4",
+          "test-gfm-99a6270ca3",
+          "test-gfm-9c917ea1f8",
+          "test-gfm-9dbccd3607",
+          "test-gfm-9df3ead9f9",
+          "test-gfm-9e3ffe895b",
+          "test-gfm-9f77be3632",
+          "test-gfm-9ff3c7a9d7",
+          "test-gfm-a0d2e749d7",
+          "test-gfm-a1c63d622c",
+          "test-gfm-a1fa4c5b20",
+          "test-gfm-a3299fa1be",
+          "test-gfm-a33ffae3bf",
+          "test-gfm-a53455b319",
+          "test-gfm-a62c64fa92",
+          "test-gfm-a8be1f0a6b",
+          "test-gfm-a8f0db2a02",
+          "test-gfm-a99f7b72f3",
+          "test-gfm-a9bb8646cf",
+          "test-gfm-aadd268686",
+          "test-gfm-ae7fd75711",
+          "test-gfm-b0282cd0a7",
+          "test-gfm-b0c0b7eb24",
+          "test-gfm-b10dc25a45",
+          "test-gfm-b16369fa4e",
+          "test-gfm-b372ca2f7a",
+          "test-gfm-b3b3811d5e",
+          "test-gfm-b5226786eb",
+          "test-gfm-b8890bab0c",
+          "test-gfm-b965d7c558",
+          "test-gfm-ba2eead5e7",
+          "test-gfm-bb7a6207c6",
+          "test-gfm-bbea555fdf",
+          "test-gfm-be97e5eac7",
+          "test-gfm-bfac50bb0a",
+          "test-gfm-c169319010",
+          "test-gfm-c2265c125b",
+          "test-gfm-c22fb650a3",
+          "test-gfm-c26c5ac9bc",
+          "test-gfm-c2ea74687d",
+          "test-gfm-c50ffc263d",
+          "test-gfm-c5325d1c32",
+          "test-gfm-c640dd8609",
+          "test-gfm-c79f609f0f",
+          "test-gfm-c84cf215c7",
+          "test-gfm-c8b3b96188",
+          "test-gfm-c8c0d5f011",
+          "test-gfm-c960172cc6",
+          "test-gfm-ca056edbe9",
+          "test-gfm-cb546bd06c",
+          "test-gfm-cd463f73ef",
+          "test-gfm-ce950ec423",
+          "test-gfm-ce9b2f1bdf",
+          "test-gfm-cef863282d",
+          "test-gfm-d15fc20aa0",
+          "test-gfm-d1b22cfe00",
+          "test-gfm-d254599206",
+          "test-gfm-d2d2c96def",
+          "test-gfm-d48e0c89b5",
+          "test-gfm-d4f4b68280",
+          "test-gfm-d67da8a22b",
+          "test-gfm-d7b936bd7b",
+          "test-gfm-d8cbcc669f",
+          "test-gfm-d9a6260777",
+          "test-gfm-d9a76b5b48",
+          "test-gfm-da4ccfed6f",
+          "test-gfm-dbe6fab7b7",
+          "test-gfm-dc9348b9e9",
+          "test-gfm-dcf3b7ad5b",
+          "test-gfm-dd17fc509e",
+          "test-gfm-ded20c5ee4",
+          "test-gfm-dffb416453",
+          "test-gfm-e0d66a5cc0",
+          "test-gfm-e18ecb0abc",
+          "test-gfm-e218865790",
+          "test-gfm-e249101c93",
+          "test-gfm-e3a870a88c",
+          "test-gfm-e3f6ae0ecd",
+          "test-gfm-e40cb46451",
+          "test-gfm-e501b13696",
+          "test-gfm-e58e532385",
+          "test-gfm-e84d5009b9",
+          "test-gfm-e97103bfa0",
+          "test-gfm-e9f1418d5f",
+          "test-gfm-ebb381e9fc",
+          "test-gfm-eca8408f65",
+          "test-gfm-ed901bbc95",
+          "test-gfm-edfd8d8f05",
+          "test-gfm-ee49fef8ff",
+          "test-gfm-eecdd9dd25",
+          "test-gfm-eed6efd929",
+          "test-gfm-efeffc865e",
+          "test-gfm-f00e07a4ff",
+          "test-gfm-f13c2fff7b",
+          "test-gfm-f1cf8bcf25",
+          "test-gfm-f1fc542d7b",
+          "test-gfm-f7058290e3",
+          "test-gfm-f74bf945d9",
+          "test-gfm-f817afacfd",
+          "test-gfm-f83a61ad82",
+          "test-gfm-f849fc4867",
+          "test-gfm-f84b587fc5",
+          "test-gfm-f9f1ad40ca",
+          "test-gfm-fa3fb96a29",
+          "test-gfm-fb10e4beb3",
+          "test-gfm-fb54b5e8c7",
+          "test-gfm-fc20ac1d8b",
+          "test-gfm-fd344cdd19",
+          "test-gfm-fdc3498b16",
+          "test-gfm-ffab732e71",
+          "ticket-carve-7444-taken",
+          "ticket-carve-php-6534",
+          "ticket-carve-php-6585-long-label",
+          "ticket-carve-rs-5346",
+          "ticket-carve-rs-5348",
+          "ticket-carve-rs-5375",
+          "ticket-carve-rs-5375-empty-note",
+          "ticket-carve-rs-5388"
+        ]
+      },
+      "causes": [
+        {
+          "id": "gfm",
+          "summary": "Cases harvested from import/test/gfm-7070.test.ts",
+          "cases": [
+            "test-gfm-0fa28f65c4",
+            "test-gfm-37ab2d5947",
+            "test-gfm-42438bc9fe",
+            "test-gfm-440ced0b83",
+            "test-gfm-6028aaa6b4",
+            "test-gfm-9f77be3632",
+            "test-gfm-a9bb8646cf",
+            "test-gfm-aadd268686"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 7
+          }
+        },
+        {
+          "id": "gfm-abbreviation-containers",
+          "summary": "Cases harvested from import/test/gfm-abbreviation-containers-5889.test.ts",
+          "cases": [
+            "test-gfm-3e2c33d3bf",
+            "test-gfm-72ce0fe0d9",
+            "test-gfm-7701d441b2",
+            "test-gfm-b0282cd0a7",
+            "test-gfm-fd344cdd19"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 5
+          }
+        },
+        {
+          "id": "gfm-abbreviation-expansion-port",
+          "summary": "Cases harvested from tests/Import/GfmAbbreviationExpansionPortTest.php",
+          "cases": [
+            "test-gfm-9e3ffe895b",
+            "test-gfm-cd463f73ef",
+            "test-gfm-ded20c5ee4",
+            "test-gfm-fb10e4beb3"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 4
+          }
+        },
+        {
+          "id": "gfm-abbreviation-references",
+          "summary": "Cases harvested from import/test/gfm-abbreviation-references-7138.test.ts",
+          "cases": [
+            "test-gfm-1b4c0ac375",
+            "test-gfm-1d59c845a5",
+            "test-gfm-31cd627ef3",
+            "test-gfm-3da16c2163",
+            "test-gfm-5189d559b2",
+            "test-gfm-548943288d",
+            "test-gfm-6bca31889b",
+            "test-gfm-743539f17f",
+            "test-gfm-8ae3e9a8d6",
+            "test-gfm-9e8afaf9cc",
+            "test-gfm-ddcce7cd77",
+            "test-gfm-e83c50a799"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 12,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-adjacent-footnote-definition",
+          "summary": "Cases harvested from tests/Import/GfmAdjacentFootnoteDefinitionTest.php",
+          "cases": [
+            "test-gfm-d67da8a22b"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-authored-destinations",
+          "summary": "Cases harvested from import/test/authored-destinations-7461.test.ts",
+          "cases": [
+            "test-gfm-79619fba7d",
+            "test-gfm-e249101c93"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-autolink-assessment",
+          "summary": "Cases harvested from import/test/gfm-autolink-assessment-5953.test.ts",
+          "cases": [
+            "test-gfm-227c58863b",
+            "test-gfm-368a809388",
+            "test-gfm-4d54bc5e53",
+            "test-gfm-51ed31265c",
+            "test-gfm-60ee88a568",
+            "test-gfm-6bd61d2cd7",
+            "test-gfm-70302815b9",
+            "test-gfm-c2265c125b",
+            "test-gfm-ce9b2f1bdf",
+            "test-gfm-d48e0c89b5",
+            "test-gfm-d9a76b5b48",
+            "test-gfm-f1cf8bcf25",
+            "test-gfm-f1fc542d7b"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 13,
+            "rs": 13
+          }
+        },
+        {
+          "id": "gfm-carryover",
+          "summary": "Cases harvested from import/test/carryover-01.test.ts",
+          "cases": [
+            "test-gfm-10de745c17",
+            "test-gfm-18552aa625",
+            "test-gfm-2eafd3c165",
+            "test-gfm-6085ec65a6",
+            "test-gfm-86c63b094f",
+            "test-gfm-886355bacf",
+            "test-gfm-b5226786eb",
+            "test-gfm-eed6efd929"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 6,
+            "rs": 8
+          }
+        },
+        {
+          "id": "gfm-comment-nested-list",
+          "summary": "Cases harvested from tests/import_markdown/gfm_comment_nested_list_7527",
+          "cases": [
+            "test-gfm-26bf1c9a4c"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-commonmark-link-forms",
+          "summary": "Cases harvested from import/test/commonmark-link-forms-7258.test.ts",
+          "cases": [
+            "test-gfm-f849fc4867"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-constructs",
+          "summary": "Cases harvested from import/test/constructs.test.ts",
+          "cases": [
+            "test-gfm-bb7a6207c6",
+            "test-gfm-d4f4b68280"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 2
+          }
+        },
+        {
+          "id": "gfm-control-url",
+          "summary": "Cases harvested from tests/Import/GfmControlUrl7212Test.php",
+          "cases": [
+            "test-gfm-560062eff0",
+            "test-gfm-d2de17737a"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-directive-names",
+          "summary": "Cases harvested from tests/Import/GfmDirectiveNames6579Test.php",
+          "cases": [
+            "test-gfm-22d0c50fc1",
+            "test-gfm-c79f609f0f"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 2
+          }
+        },
+        {
+          "id": "gfm-djot-footnote-attributes",
+          "summary": "Cases harvested from import/test/djot-footnote-attributes-7561.test.ts",
+          "cases": [
+            "test-gfm-444e35f2d1",
+            "test-gfm-53e8894aec",
+            "test-gfm-5e9489375c",
+            "test-gfm-831902cd36",
+            "test-gfm-97a998b933",
+            "test-gfm-ed901bbc95",
+            "test-gfm-fb54b5e8c7"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 7
+          }
+        },
+        {
+          "id": "gfm-escaped-title",
+          "summary": "Cases harvested from tests/import_markdown/gfm_escaped_title_5387",
+          "cases": [
+            "test-gfm-278d4549e1",
+            "test-gfm-ac1ad91f1f"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-export-markdown-raw-escapes",
+          "summary": "Cases harvested from test/export-markdown-raw-escapes-6125.test.ts",
+          "cases": [
+            "test-gfm-7433b3af55"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "gfm-glued-sigil-beside-loss",
+          "summary": "Cases harvested from tests/Writer/GluedSigilBesideLossTest.php",
+          "cases": [
+            "test-gfm-edfd8d8f05"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-heading-fragment-case",
+          "summary": "Cases harvested from import/test/heading-fragment-case-7024.test.ts",
+          "cases": [
+            "test-gfm-581639aa77",
+            "test-gfm-61a81ae8ca",
+            "test-gfm-c640dd8609",
+            "test-gfm-fdc3498b16"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 4
+          }
+        },
+        {
+          "id": "gfm-hub",
+          "summary": "Cases harvested from import/test/hub.test.ts",
+          "cases": [
+            "test-gfm-213a7226a1",
+            "test-gfm-848ba2a62d"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-hub-nesting-linearity",
+          "summary": "Cases harvested from tests/Import/HubNestingLinearityTest.php",
+          "cases": [
+            "test-gfm-5f6aeaa085",
+            "test-gfm-a3299fa1be",
+            "test-gfm-e0d66a5cc0",
+            "test-gfm-e3f6ae0ecd"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 4
+          }
+        },
+        {
+          "id": "gfm-import-code-span",
+          "summary": "Cases harvested from tests/import_markdown/gfm_import_code_span_5079",
+          "cases": [
+            "test-gfm-57cfd097f3",
+            "test-gfm-be97e5eac7",
+            "test-gfm-c960172cc6"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 2
+          }
+        },
+        {
+          "id": "gfm-import-dialect-flags",
+          "summary": "Cases harvested from test/import-dialect-flags-7193.test.ts",
+          "cases": [
+            "test-gfm-09c1719f57",
+            "test-gfm-0ac0189fa8",
+            "test-gfm-0e091327cc",
+            "test-gfm-14a86f2a84",
+            "test-gfm-17061a5cd8",
+            "test-gfm-19972943cb",
+            "test-gfm-1d7e11b240",
+            "test-gfm-29fa40e2d3",
+            "test-gfm-3347f34956",
+            "test-gfm-3d54b8b921",
+            "test-gfm-3e85e052e9",
+            "test-gfm-521ab924f1",
+            "test-gfm-5c217b1d02",
+            "test-gfm-5ea5481886",
+            "test-gfm-5fa95df7e7",
+            "test-gfm-674b07df4c",
+            "test-gfm-6f50da0208",
+            "test-gfm-7643d29d69",
+            "test-gfm-8388688d1e",
+            "test-gfm-85f154e9aa",
+            "test-gfm-9c917ea1f8",
+            "test-gfm-a62c64fa92",
+            "test-gfm-a99f7b72f3",
+            "test-gfm-b10dc25a45",
+            "test-gfm-b372ca2f7a",
+            "test-gfm-b8890bab0c",
+            "test-gfm-ba2eead5e7",
+            "test-gfm-c84cf215c7",
+            "test-gfm-cb546bd06c",
+            "test-gfm-d1b22cfe00",
+            "test-gfm-e218865790"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 31
+          }
+        },
+        {
+          "id": "gfm-import-gfm-abbreviations",
+          "summary": "Cases harvested from tests/import_markdown/import_gfm_abbreviations_7065",
+          "cases": [
+            "test-gfm-029f6d3147",
+            "test-gfm-2bda6f1674",
+            "test-gfm-8f4199723a"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 0
+          }
+        },
+        {
+          "id": "gfm-import-heading-fragments",
+          "summary": "Cases harvested from tests/import/import_heading_fragments_7024",
+          "cases": [
+            "test-gfm-39860cb0d2",
+            "test-gfm-a8f0db2a02",
+            "test-gfm-bbea555fdf"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 3
+          }
+        },
+        {
+          "id": "gfm-import-hub-rs-pa",
+          "summary": "Cases harvested from tests/import/import_hub_rs_pa",
+          "cases": [
+            "test-gfm-4b576c152f",
+            "test-gfm-5b5381c2d8"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-import-prototype-scope",
+          "summary": "Cases harvested from import/test/import-prototype-scope.test.ts",
+          "cases": [
+            "test-gfm-729ce6c5b1"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-import-readinessto",
+          "summary": "Cases harvested from tests/Import/ImportReadiness7379To7381Test.php",
+          "cases": [
+            "test-gfm-5882aeeb6c"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-importer-port-batch",
+          "summary": "Cases harvested from tests/Import/ImporterPortBatch6Test.php",
+          "cases": [
+            "test-gfm-2a2aa43676",
+            "test-gfm-32d39bd311",
+            "test-gfm-6556f18a42"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 0
+          }
+        },
+        {
+          "id": "gfm-importpt",
+          "summary": "Cases harvested from tests/import_markdown/gfm_import_0pt27",
+          "cases": [
+            "test-gfm-0011984741",
+            "test-gfm-0c1707573f",
+            "test-gfm-6bc91e3a93",
+            "test-gfm-8d0f3a8aad",
+            "test-gfm-99ec75d8eb",
+            "test-gfm-fe488193ec"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 6,
+            "rs": 0
+          }
+        },
+        {
+          "id": "gfm-label-case-fold",
+          "summary": "Cases harvested from tests/import_markdown/gfm_label_case_fold_5339",
+          "cases": [
+            "test-gfm-ebb381e9fc"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-link-boundaries",
+          "summary": "Cases harvested from import/test/gfm-link-boundaries-6168-6169-7517.test.ts",
+          "cases": [
+            "test-gfm-3bc5e6a15c",
+            "test-gfm-5eebcfcfbb",
+            "test-gfm-9c83971cf8",
+            "test-gfm-f84b587fc5",
+            "test-gfm-f9f1ad40ca"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 4
+          }
+        },
+        {
+          "id": "gfm-list-spacing",
+          "summary": "GFM list spacing around footnote definitions and comments",
+          "cases": [
+            "ticket-carve-7548",
+            "ticket-carve-js-6164",
+            "ticket-carve-rs-5375",
+            "ticket-carve-rs-5375-empty-note"
+          ],
+          "tickets": [
+            "markup-carve/carve#7548",
+            "markup-carve/carve-js#6164",
+            "markup-carve/carve-rs#5375"
+          ],
+          "fails": {
+            "js": 2,
+            "php": 1,
+            "rs": 2
+          }
+        },
+        {
+          "id": "gfm-markdown-dialect-flags",
+          "summary": "Cases harvested from tests/Import/MarkdownDialectFlags7193Test.php",
+          "cases": [
+            "test-gfm-0fd95b8f9b",
+            "test-gfm-1b429845c8",
+            "test-gfm-26dffdf1a1",
+            "test-gfm-35ca1aba2c",
+            "test-gfm-3a453ea548",
+            "test-gfm-6c19f536a1",
+            "test-gfm-70fcb2c33c",
+            "test-gfm-781c3c9a5a",
+            "test-gfm-87fcf7b108",
+            "test-gfm-88ae6f861e",
+            "test-gfm-8d903ae5a5",
+            "test-gfm-b0c0b7eb24",
+            "test-gfm-bfac50bb0a",
+            "test-gfm-c50ffc263d",
+            "test-gfm-da4ccfed6f",
+            "test-gfm-dc9348b9e9",
+            "test-gfm-efeffc865e",
+            "test-gfm-f7058290e3",
+            "test-gfm-f817afacfd"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 19
+          }
+        },
+        {
+          "id": "gfm-markdown-frontmatter",
+          "summary": "Cases harvested from tests/import_markdown/markdown_frontmatter_6939",
+          "cases": [
+            "test-gfm-49c2571ba8",
+            "test-gfm-5c242d2782",
+            "test-gfm-9df3ead9f9"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 3
+          }
+        },
+        {
+          "id": "gfm-math-first-line",
+          "summary": "Cases harvested from tests/Import/GfmMathFirstLine6351Test.php",
+          "cases": [
+            "test-gfm-00987a4e56",
+            "test-gfm-3d33358365",
+            "test-gfm-e97103bfa0"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 3
+          }
+        },
+        {
+          "id": "gfm-math-flow-indent",
+          "summary": "Cases harvested from import/test/gfm-math-flow-indent-5984.test.ts",
+          "cases": [
+            "test-gfm-18fd32c0bf",
+            "test-gfm-3767a0ce12",
+            "test-gfm-4e7c1a25b7",
+            "test-gfm-7a99b3cb74",
+            "test-gfm-8506440778",
+            "test-gfm-e40cb46451",
+            "test-gfm-fc20ac1d8b"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 7,
+            "rs": 7
+          }
+        },
+        {
+          "id": "gfm-math-opt-in",
+          "summary": "Cases harvested from import/test/math-opt-in-7026.test.ts",
+          "cases": [
+            "test-gfm-589b011aeb",
+            "test-gfm-c169319010",
+            "test-gfm-f13c2fff7b"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 3
+          }
+        },
+        {
+          "id": "gfm-mixed-writer-loss",
+          "summary": "Cases harvested from tests/Import/GfmMixedWriterLoss6360Test.php",
+          "cases": [
+            "test-gfm-662ab9bfd1"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "gfm-nested-footnote",
+          "summary": "Cases harvested from tests/import_markdown/gfm_nested_footnote_5222",
+          "cases": [
+            "test-gfm-41d7d6338a"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "gfm-note-keys",
+          "summary": "Cases harvested from import/test/note-keys-7491.test.ts",
+          "cases": [
+            "test-gfm-0f72b976b0",
+            "test-gfm-48429be288",
+            "test-gfm-5eb73414e4",
+            "test-gfm-71fc30738b"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 4
+          }
+        },
+        {
+          "id": "gfm-note-placement",
+          "summary": "GFM footnote definitions: order and contained blocks",
+          "cases": [
+            "ticket-carve-7466",
+            "ticket-carve-rs-5376"
+          ],
+          "tickets": [
+            "markup-carve/carve#7466",
+            "markup-carve/carve-rs#5376"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 0
+          }
+        },
+        {
+          "id": "gfm-one-column-table",
+          "summary": "Cases harvested from import/test/gfm-one-column-table-7203.test.ts",
+          "cases": [
+            "test-gfm-114dbf74b5",
+            "test-gfm-8dfdff64a8",
+            "test-gfm-92d48992b6",
+            "test-gfm-cbb0415f00"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 0
+          }
+        },
+        {
+          "id": "gfm-paren-titles",
+          "summary": "Cases harvested from import/test/paren-titles-7185.test.ts",
+          "cases": [
+            "test-gfm-5c03a47f62",
+            "test-gfm-e18ecb0abc"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 2
+          }
+        },
+        {
+          "id": "gfm-plus-hyphen-run",
+          "summary": "Cases harvested from tests/Import/PlusHyphenRun6275Test.php",
+          "cases": [
+            "test-gfm-2dee5d13c5"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "gfm-port",
+          "summary": "Cases harvested from import/test/gfm-01-port.test.ts",
+          "cases": [
+            "test-gfm-87162bd428",
+            "test-gfm-898a5ab4ca"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 2
+          }
+        },
+        {
+          "id": "gfm-port-abbreviation",
+          "summary": "Cases harvested from import/test/port-abbreviation-7065.test.ts",
+          "cases": [
+            "test-gfm-4443a417e0",
+            "test-gfm-c8c0d5f011",
+            "test-gfm-d8cbcc669f"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 3
+          }
+        },
+        {
+          "id": "gfm-port-abbreviation-expansion",
+          "summary": "Cases harvested from import/test/port-abbreviation-expansion-7123.test.ts",
+          "cases": [
+            "test-gfm-0d25ea518f",
+            "test-gfm-1988532091",
+            "test-gfm-3d5020083a",
+            "test-gfm-4929bdad90",
+            "test-gfm-58d6a11d89",
+            "test-gfm-d9a6260777",
+            "test-gfm-e84d5009b9",
+            "test-gfm-eca8408f65"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 7
+          }
+        },
+        {
+          "id": "gfm-port-abbreviation-raw",
+          "summary": "Cases harvested from import/test/port-abbreviation-raw-7130.test.ts",
+          "cases": [
+            "test-gfm-04373a7bf5",
+            "test-gfm-0eee18b885",
+            "test-gfm-13c92e085f",
+            "test-gfm-17a5404b59",
+            "test-gfm-3accee6066",
+            "test-gfm-3e25387aee",
+            "test-gfm-5168dcf246",
+            "test-gfm-63500e9eb8",
+            "test-gfm-6c30e3c221",
+            "test-gfm-73027773d4",
+            "test-gfm-79e16e49ec",
+            "test-gfm-7d60a1cd3e",
+            "test-gfm-870824e9cb",
+            "test-gfm-99801cfdc4",
+            "test-gfm-99a6270ca3",
+            "test-gfm-a53455b319",
+            "test-gfm-c22fb650a3",
+            "test-gfm-e9f1418d5f",
+            "test-gfm-f74bf945d9"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 19
+          }
+        },
+        {
+          "id": "gfm-portgfm-batch",
+          "summary": "Cases harvested from tests/Import/Port01GfmBatch5Test.php",
+          "cases": [
+            "test-gfm-2c7f00f7f5",
+            "test-gfm-2fa29f5c3a",
+            "test-gfm-74d332bf33",
+            "test-gfm-84353803b1",
+            "test-gfm-84fea587b1",
+            "test-gfm-8b1ca5fea3",
+            "test-gfm-a1c63d622c",
+            "test-gfm-cef863282d",
+            "test-gfm-dbe6fab7b7",
+            "test-gfm-e58e532385",
+            "test-gfm-fd1557fd4d"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 9
+          }
+        },
+        {
+          "id": "gfm-portgfm-urls",
+          "summary": "Cases harvested from tests/Import/Port01GfmUrlsTest.php",
+          "cases": [
+            "test-gfm-fa3fb96a29"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-portheading-fragments",
+          "summary": "Cases harvested from tests/Import/Port01HeadingFragmentsTest.php",
+          "cases": [
+            "test-gfm-6178af9252",
+            "test-gfm-87b18e89ef",
+            "test-gfm-b965d7c558",
+            "test-gfm-f83a61ad82"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 4
+          }
+        },
+        {
+          "id": "gfm-portpt-gfm",
+          "summary": "Cases harvested from import/test/port-0pt27-gfm.test.ts",
+          "cases": [
+            "test-gfm-250d70dbd7",
+            "test-gfm-41d744bad5",
+            "test-gfm-4ba8c5e133",
+            "test-gfm-56b5f776dc",
+            "test-gfm-71ea293057",
+            "test-gfm-98ecaf43d0",
+            "test-gfm-d15fc20aa0",
+            "test-gfm-ee49fef8ff"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 7
+          }
+        },
+        {
+          "id": "gfm-private-use",
+          "summary": "Cases harvested from tests/import_markdown/gfm_private_use_5162",
+          "cases": [
+            "test-gfm-4d2d340393"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "gfm-prototype-names",
+          "summary": "Cases harvested from import/test/prototype-names-6166.test.ts",
+          "cases": [
+            "test-gfm-0ecd8ee197",
+            "test-gfm-11468df409",
+            "test-gfm-456526be84",
+            "test-gfm-581a7ba594",
+            "test-gfm-70279f1972",
+            "test-gfm-7363c28e14",
+            "test-gfm-9ff3c7a9d7",
+            "test-gfm-a0d2e749d7",
+            "test-gfm-a1fa4c5b20",
+            "test-gfm-b16369fa4e",
+            "test-gfm-dd17fc509e",
+            "test-gfm-dffb416453",
+            "test-gfm-e3a870a88c",
+            "test-gfm-f00e07a4ff"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 14,
+            "rs": 14
+          }
+        },
+        {
+          "id": "gfm-quote-cap-continuation",
+          "summary": "Cases harvested from import/test/gfm-quote-cap-continuation-5921.test.ts",
+          "cases": [
+            "test-gfm-2430d44a78",
+            "test-gfm-e43d4db778"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "gfm-recovery-after-failed-destination",
+          "summary": "Cases harvested from import/test/gfm-recovery-after-failed-destination-5946.test.ts",
+          "cases": [
+            "test-gfm-1e7fcf111f",
+            "test-gfm-30ddab73b3",
+            "test-gfm-ae7fd75711",
+            "test-gfm-c26c5ac9bc"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 4
+          }
+        },
+        {
+          "id": "gfm-reference-key-case",
+          "summary": "Cases harvested from import/test/gfm-reference-key-case-7150.test.ts",
+          "cases": [
+            "test-gfm-12d61f1bb4",
+            "test-gfm-46572b24bd",
+            "test-gfm-a8be1f0a6b"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 2
+          }
+        },
+        {
+          "id": "gfm-reference-labels",
+          "summary": "GFM reference labels and definitions: escapes, titles, nested links, label length",
+          "cases": [
+            "ticket-carve-js-6147",
+            "ticket-carve-js-6192",
+            "ticket-carve-php-6524",
+            "ticket-carve-php-6534",
+            "ticket-carve-php-6585-long-label",
+            "ticket-carve-php-6626",
+            "ticket-carve-rs-5388"
+          ],
+          "tickets": [
+            "markup-carve/carve-js#6147",
+            "markup-carve/carve-js#6192",
+            "markup-carve/carve-php#6524",
+            "markup-carve/carve-php#6534",
+            "markup-carve/carve-php#6585",
+            "markup-carve/carve-php#6626",
+            "markup-carve/carve-rs#5388"
+          ],
+          "fails": {
+            "js": 2,
+            "php": 5,
+            "rs": 3
+          }
+        },
+        {
+          "id": "gfm-references",
+          "summary": "Cases harvested from tests/import_markdown/gfm_references_7070",
+          "cases": [
+            "test-gfm-10bbe8f22d",
+            "test-gfm-407d5dcc20",
+            "test-gfm-851feb11fe",
+            "test-gfm-eecdd9dd25"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 4,
+            "rs": 4
+          }
+        },
+        {
+          "id": "gfm-simple-gfm",
+          "summary": "Cases harvested from import/test/simple-gfm-7202.test.ts",
+          "cases": [
+            "test-gfm-0d8604c21a",
+            "test-gfm-19e02468b5",
+            "test-gfm-422b107e5d",
+            "test-gfm-549558331c",
+            "test-gfm-64861a70b5",
+            "test-gfm-77574f9c94",
+            "test-gfm-8cb54f380d",
+            "test-gfm-9dbccd3607",
+            "test-gfm-ce950ec423",
+            "test-gfm-e501b13696"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 10,
+            "rs": 10
+          }
+        },
+        {
+          "id": "gfm-table-labels",
+          "summary": "Cases harvested from import/test/gfm-table-labels-6116.test.ts",
+          "cases": [
+            "test-gfm-04296ca613",
+            "test-gfm-150963ae40",
+            "test-gfm-398bb76083",
+            "test-gfm-624531339a",
+            "test-gfm-80b957e429",
+            "test-gfm-a7f5f28941",
+            "test-gfm-b270a83614",
+            "test-gfm-b3b3811d5e",
+            "test-gfm-c2ea74687d",
+            "test-gfm-c5325d1c32",
+            "test-gfm-c8b3b96188",
+            "test-gfm-ccade88b74",
+            "test-gfm-d254599206",
+            "test-gfm-d2d2c96def",
+            "test-gfm-dcf3b7ad5b"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 15,
+            "rs": 8
+          }
+        },
+        {
+          "id": "gfm-table-links",
+          "summary": "Cases harvested from import/test/gfm-table-links-6121.test.ts",
+          "cases": [
+            "test-gfm-cbac89bb84",
+            "test-gfm-d7b936bd7b"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
+        {
+          "id": "gfm-table-note-labels",
+          "summary": "GFM table cells: escaped-pipe note and reference labels and their definitions",
+          "cases": [
+            "ticket-carve-7444",
+            "ticket-carve-7444-taken",
+            "ticket-carve-js-6094",
+            "ticket-carve-js-6094-lazy-table",
+            "ticket-carve-js-6131",
+            "ticket-carve-rs-5346",
+            "ticket-carve-rs-5348"
+          ],
+          "tickets": [
+            "markup-carve/carve#7444",
+            "markup-carve/carve-js#6094",
+            "markup-carve/carve-js#6131",
+            "markup-carve/carve-rs#5346",
+            "markup-carve/carve-rs#5348"
+          ],
+          "fails": {
+            "js": 3,
+            "php": 3,
+            "rs": 3
+          }
+        },
+        {
+          "id": "gfm-text-emails",
+          "summary": "Cases harvested from import/test/gfm-text-emails-5887.test.ts",
+          "cases": [
+            "test-gfm-2db1294593",
+            "test-gfm-32076330e1",
+            "test-gfm-7d41b38f71",
+            "test-gfm-a33ffae3bf",
+            "test-gfm-bb0a2770d7",
+            "test-gfm-ca056edbe9",
+            "test-gfm-e2a4a33598"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 5,
+            "rs": 3
+          }
+        },
+        {
+          "id": "gfm-uncalled-notes",
+          "summary": "Cases harvested from import/test/gfm-uncalled-notes-6146.test.ts",
+          "cases": [
+            "test-gfm-1d07568965",
+            "test-gfm-ffab732e71"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 2
+          }
+        }
+      ]
+    },
+    "commonmark": {
+      "from": "markdown",
+      "outsideSpec": true,
+      "options": [
+        "abbreviations",
+        "adapter",
+        "allowLosses",
+        "attributes",
+        "constructs",
+        "fencedDivs",
+        "highlight",
+        "inlineFootnotes",
+        "math",
+        "maxLosses",
+        "preserveHeadingIds",
+        "strictLosses"
+      ],
+      "files": [
+        "commonmark/tickets.json",
+        "commonmark/shared.json",
+        "commonmark/tests.json",
+        "commonmark/sweep.json"
+      ],
+      "expectedFails": {
+        "js": [
+          "ticket-carve-rs-5381"
+        ],
+        "php": [
+          "test-commonmark-085018a036",
+          "test-commonmark-09e13c05f1",
+          "test-commonmark-0eec86526e",
+          "test-commonmark-20b8467662",
+          "test-commonmark-2458011aee",
+          "test-commonmark-29ca47bad0",
+          "test-commonmark-2aaf759f48",
+          "test-commonmark-2c58708f17",
+          "test-commonmark-3896038f78",
+          "test-commonmark-44bce6b326",
+          "test-commonmark-47697409d9",
+          "test-commonmark-689d67eecc",
+          "test-commonmark-6918bf4d83",
+          "test-commonmark-71d6c903a9",
+          "test-commonmark-73568f4782",
+          "test-commonmark-795ba45112",
+          "test-commonmark-7f9beff535",
+          "test-commonmark-885f24cc07",
+          "test-commonmark-8c7a0480f7",
+          "test-commonmark-8faf5ae06e",
+          "test-commonmark-90083aeb7f",
+          "test-commonmark-911ca1827f",
+          "test-commonmark-a82095fc83",
+          "test-commonmark-ac17869e78",
+          "test-commonmark-ac85070e57",
+          "test-commonmark-ae55a0cefc",
+          "test-commonmark-af2e4869d0",
+          "test-commonmark-b97915318c",
+          "test-commonmark-bd15427be7",
+          "test-commonmark-c268df461a",
+          "test-commonmark-d5552a4e62",
+          "test-commonmark-dadc1b41f5",
+          "test-commonmark-df507823a4",
+          "test-commonmark-e7d97c43d8",
+          "test-commonmark-f3b5e1aab5",
+          "test-commonmark-f8e27dca6b",
+          "test-commonmark-fac487ae35",
+          "ticket-carve-rs-5381"
+        ],
+        "rs": [
+          "test-commonmark-03b013fab1",
+          "test-commonmark-085018a036",
+          "test-commonmark-09626553eb",
+          "test-commonmark-09b4c1ddbf",
+          "test-commonmark-0aaa115c58",
+          "test-commonmark-0be0b112a8",
+          "test-commonmark-0eec86526e",
+          "test-commonmark-0fd5c72e27",
+          "test-commonmark-17d864c47c",
+          "test-commonmark-195b98b766",
+          "test-commonmark-20b8467662",
+          "test-commonmark-225c7308f5",
+          "test-commonmark-2414a60c04",
+          "test-commonmark-2458011aee",
+          "test-commonmark-29ca47bad0",
+          "test-commonmark-2aaf759f48",
+          "test-commonmark-2c58708f17",
+          "test-commonmark-2d4ec9b67f",
+          "test-commonmark-2ec887e3e2",
+          "test-commonmark-34a744229f",
+          "test-commonmark-3896038f78",
+          "test-commonmark-3943460f7b",
+          "test-commonmark-426a5b1327",
+          "test-commonmark-44bce6b326",
+          "test-commonmark-4eb43ad0fc",
+          "test-commonmark-52271e2c29",
+          "test-commonmark-5c66c6691f",
+          "test-commonmark-60241b0f37",
+          "test-commonmark-65afb932bd",
+          "test-commonmark-689d67eecc",
+          "test-commonmark-6918bf4d83",
+          "test-commonmark-71d6c903a9",
+          "test-commonmark-795ba45112",
+          "test-commonmark-7a60fed139",
+          "test-commonmark-7bf44e211d",
+          "test-commonmark-84d734a87f",
+          "test-commonmark-85d871dd3d",
+          "test-commonmark-86b8032f3c",
+          "test-commonmark-885f24cc07",
+          "test-commonmark-89651c116c",
+          "test-commonmark-8c7a0480f7",
+          "test-commonmark-8e066b89f2",
+          "test-commonmark-8faf5ae06e",
+          "test-commonmark-911ca1827f",
+          "test-commonmark-a219021f6e",
+          "test-commonmark-a3af3948cd",
+          "test-commonmark-a7cb5c5fdc",
+          "test-commonmark-a82095fc83",
+          "test-commonmark-a92eb205c7",
+          "test-commonmark-ac17869e78",
+          "test-commonmark-ac512b72f0",
+          "test-commonmark-adc67b6c42",
+          "test-commonmark-ae55a0cefc",
+          "test-commonmark-af2e4869d0",
+          "test-commonmark-b2c68f99e0",
+          "test-commonmark-b43cd89900",
+          "test-commonmark-b60e13ef95",
+          "test-commonmark-b97915318c",
+          "test-commonmark-bd15427be7",
+          "test-commonmark-c268df461a",
+          "test-commonmark-cd0e27ff40",
+          "test-commonmark-d5552a4e62",
+          "test-commonmark-d97d322554",
+          "test-commonmark-df507823a4",
+          "test-commonmark-e0546a296a",
+          "test-commonmark-e186d2c251",
+          "test-commonmark-e65577e127",
+          "test-commonmark-f1072eb0b0",
+          "test-commonmark-f3b5e1aab5",
+          "test-commonmark-f468bb4b59",
+          "test-commonmark-f5b7867999",
+          "test-commonmark-f8e27dca6b",
+          "test-commonmark-f9568ee570",
+          "test-commonmark-fac487ae35",
+          "ticket-carve-rs-5340",
+          "ticket-carve-rs-5377",
+          "ticket-carve-rs-5381"
+        ]
+      },
+      "causes": [
+        {
+          "id": "commonmark-authored-destinations",
+          "summary": "Cases harvested from import/test/authored-destinations-7461.test.ts",
+          "cases": [
+            "test-commonmark-73568f4782",
+            "test-commonmark-df507823a4"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 1
+          }
+        },
+        {
+          "id": "commonmark-bracket-runs",
+          "summary": "Cases harvested from import/test/bracket-runs-6474.test.ts",
+          "cases": [
+            "test-commonmark-47697409d9",
+            "test-commonmark-7f9beff535"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        },
+        {
+          "id": "commonmark-constructs",
+          "summary": "Cases harvested from import/test/constructs.test.ts",
+          "cases": [
+            "test-commonmark-2458011aee",
+            "test-commonmark-44bce6b326",
+            "test-commonmark-689d67eecc",
+            "test-commonmark-71d6c903a9",
+            "test-commonmark-795ba45112",
+            "test-commonmark-8faf5ae06e"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 6,
+            "rs": 6
+          }
+        },
+        {
+          "id": "commonmark-djot-footnote-attributes",
+          "summary": "Cases harvested from import/test/djot-footnote-attributes-7561.test.ts",
+          "cases": [
+            "test-commonmark-03b013fab1",
+            "test-commonmark-17d864c47c",
+            "test-commonmark-2ec887e3e2",
+            "test-commonmark-e65577e127",
+            "test-commonmark-f5b7867999"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 5
+          }
+        },
+        {
+          "id": "commonmark-escapes",
+          "summary": "CommonMark import escapes and rejected constructs",
+          "cases": [
+            "ticket-carve-rs-5340",
+            "ticket-carve-rs-5377",
+            "ticket-carve-rs-5381"
+          ],
+          "tickets": [
+            "markup-carve/carve-rs#5340",
+            "markup-carve/carve-rs#5377",
+            "markup-carve/carve-rs#5381"
+          ],
+          "fails": {
+            "js": 1,
+            "php": 1,
+            "rs": 3
+          }
+        },
+        {
+          "id": "commonmark-gfm-import-code-span",
+          "summary": "Cases harvested from tests/import_markdown/gfm_import_code_span_5079",
+          "cases": [
+            "test-commonmark-e7d97c43d8"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 0
+          }
+        },
+        {
+          "id": "commonmark-hub",
+          "summary": "Cases harvested from import/test/hub.test.ts",
+          "cases": [
+            "test-commonmark-09626553eb"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "commonmark-hub-importer",
+          "summary": "Cases harvested from tests/Import/HubImporterTest.php",
+          "cases": [
+            "test-commonmark-0be0b112a8",
+            "test-commonmark-a92eb205c7",
+            "test-commonmark-ac512b72f0"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 3
+          }
+        },
+        {
+          "id": "commonmark-hub-nesting-linearity",
+          "summary": "Cases harvested from tests/Import/HubNestingLinearityTest.php",
+          "cases": [
+            "test-commonmark-2414a60c04",
+            "test-commonmark-4eb43ad0fc",
+            "test-commonmark-86b8032f3c",
+            "test-commonmark-e0546a296a"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 4
+          }
+        },
+        {
+          "id": "commonmark-import",
+          "summary": "Cases harvested from import/test/import.test.ts",
+          "cases": [
+            "test-commonmark-b2c68f99e0"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "commonmark-import-dialect-flags",
+          "summary": "Cases harvested from test/import-dialect-flags-7193.test.ts",
+          "cases": [
+            "test-commonmark-a7cb5c5fdc",
+            "test-commonmark-f9568ee570"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 2
+          }
+        },
+        {
+          "id": "commonmark-import-hub-rs-pa",
+          "summary": "Cases harvested from tests/import/import_hub_rs_pa",
+          "cases": [
+            "test-commonmark-90083aeb7f",
+            "test-commonmark-b60e13ef95",
+            "test-commonmark-f8e27dca6b"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 2
+          }
+        },
+        {
+          "id": "commonmark-importer-port-batch",
+          "summary": "Cases harvested from tests/Import/ImporterPortBatch6Test.php",
+          "cases": [
+            "test-commonmark-3896038f78",
+            "test-commonmark-af2e4869d0"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 2
+          }
+        },
+        {
+          "id": "commonmark-leading-frontmatter",
+          "summary": "Cases harvested from import/test/leading-frontmatter-6939.test.ts",
+          "cases": [
+            "test-commonmark-426a5b1327",
+            "test-commonmark-ac85070e57"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
+        {
+          "id": "commonmark-link-forms",
+          "summary": "Cases harvested from import/test/commonmark-link-forms-7258.test.ts",
+          "cases": [
+            "test-commonmark-b97915318c"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
+        {
+          "id": "commonmark-markdown-dialect-flags",
+          "summary": "Cases harvested from tests/Import/MarkdownDialectFlags7193Test.php",
+          "cases": [
+            "test-commonmark-0aaa115c58",
+            "test-commonmark-0fd5c72e27",
+            "test-commonmark-195b98b766",
+            "test-commonmark-225c7308f5",
+            "test-commonmark-2d4ec9b67f",
+            "test-commonmark-3943460f7b",
+            "test-commonmark-52271e2c29",
+            "test-commonmark-5c66c6691f",
+            "test-commonmark-60241b0f37",
+            "test-commonmark-65afb932bd",
+            "test-commonmark-7bf44e211d",
+            "test-commonmark-84d734a87f",
+            "test-commonmark-85d871dd3d",
+            "test-commonmark-8e066b89f2",
+            "test-commonmark-a219021f6e",
+            "test-commonmark-a3af3948cd",
+            "test-commonmark-adc67b6c42",
+            "test-commonmark-b43cd89900",
+            "test-commonmark-cd0e27ff40",
+            "test-commonmark-d97d322554",
+            "test-commonmark-f468bb4b59"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 21
+          }
+        },
+        {
+          "id": "commonmark-markdown-frontmatter",
+          "summary": "Cases harvested from tests/import_markdown/markdown_frontmatter_6939",
+          "cases": [
+            "test-commonmark-09b4c1ddbf",
+            "test-commonmark-34a744229f",
+            "test-commonmark-e186d2c251"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 3
+          }
+        },
+        {
+          "id": "commonmark-math-opt-in",
+          "summary": "Cases harvested from import/test/math-opt-in-7026.test.ts",
+          "cases": [
+            "test-commonmark-085018a036",
+            "test-commonmark-911ca1827f",
+            "test-commonmark-c268df461a"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 3
+          }
+        },
+        {
+          "id": "commonmark-paren-titles",
+          "summary": "Cases harvested from import/test/paren-titles-7185.test.ts",
+          "cases": [
+            "test-commonmark-29ca47bad0",
+            "test-commonmark-7a60fed139"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 2
+          }
+        },
+        {
+          "id": "commonmark-portgfm-batch",
+          "summary": "Cases harvested from tests/Import/Port01GfmBatch5Test.php",
+          "cases": [
+            "test-commonmark-89651c116c"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "commonmark-prototype-names",
+          "summary": "Cases harvested from import/test/prototype-names-6166.test.ts",
+          "cases": [
+            "test-commonmark-0eec86526e",
+            "test-commonmark-20b8467662",
+            "test-commonmark-2aaf759f48",
+            "test-commonmark-2c58708f17",
+            "test-commonmark-6918bf4d83",
+            "test-commonmark-885f24cc07",
+            "test-commonmark-8c7a0480f7",
+            "test-commonmark-a82095fc83",
+            "test-commonmark-ac17869e78",
+            "test-commonmark-ae55a0cefc",
+            "test-commonmark-bd15427be7",
+            "test-commonmark-d5552a4e62",
+            "test-commonmark-f3b5e1aab5",
+            "test-commonmark-fac487ae35"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 14,
+            "rs": 14
+          }
+        },
+        {
+          "id": "commonmark-rsapi-hub",
+          "summary": "Cases harvested from tests/api/rsapi3_hub",
+          "cases": [
+            "test-commonmark-f1072eb0b0"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
+        {
+          "id": "commonmark-writer-escape-chain",
+          "summary": "Cases harvested from test/writer-escape-chain-7184.test.ts",
+          "cases": [
+            "test-commonmark-09e13c05f1",
+            "test-commonmark-dadc1b41f5"
+          ],
+          "tickets": [],
+          "fails": {
+            "js": 0,
+            "php": 2,
+            "rs": 0
+          }
+        }
+      ]
     }
   }
 }
