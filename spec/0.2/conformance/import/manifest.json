@@ -18,8 +18,7 @@
           "test-html-74627a459a-strict",
           "test-html-96e94c6b10-strict",
           "test-html-d89db692b1-strict",
-          "ticket-carve-js-6319",
-          "ticket-carve-php-6554"
+          "ticket-carve-js-6319"
         ],
         "php": [
           "example-41",
@@ -78,14 +77,12 @@
           "ticket-carve-7686-table",
           "ticket-carve-php-6396",
           "ticket-carve-php-6495",
-          "ticket-carve-php-6554",
           "ticket-carve-php-6562",
           "ticket-carve-php-6567"
         ],
         "rs": [
           "ticket-carve-7441",
-          "ticket-carve-js-6319",
-          "ticket-carve-php-6554"
+          "ticket-carve-js-6319"
         ]
       },
       "causes": [
@@ -179,9 +176,9 @@
             "markup-carve/carve-php#6567"
           ],
           "fails": {
-            "js": 1,
-            "php": 3,
-            "rs": 1
+            "js": 0,
+            "php": 2,
+            "rs": 0
           }
         },
         {
