@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://markup-carve.github.io/carve/spec/0.2/data/source-patch.schema.json",
+  "title": "Carve 0.2 source patch version 2",
+  "description": "The version 2 patch of C2-T-066 to C2-T-068. Order, overlap, byte bounds and UTF-8 boundary checks are semantic rules of C2-T-068.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "sourceFingerprint", "sourceBytes", "targetTreeFingerprint", "edits"],
+  "properties": {
+    "version": { "const": 2 },
+    "sourceFingerprint": { "$ref": "#/$defs/fingerprint" },
+    "sourceBytes": { "type": "integer", "minimum": 0 },
+    "targetTreeFingerprint": { "$ref": "#/$defs/fingerprint" },
+    "edits": { "type": "array", "items": { "$ref": "#/$defs/edit" } }
+  },
+  "$defs": {
+    "fingerprint": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "edit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startByte", "endByte", "replacement"],
+      "properties": {
+        "startByte": { "type": "integer", "minimum": 0 },
+        "endByte": { "type": "integer", "minimum": 0 },
+        "replacement": { "type": "string", "description": "Text encoded as UTF-8 bytes when applied." }
+      }
+    }
+  }
+}

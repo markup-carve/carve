@@ -6,13 +6,13 @@ description: "Upgrading from 0.1: The shared 0.2 commands, the flags that moved,
 
 # Command line and lint {#cli}
 
-Tooling specifies the 0.2 commands every engine offers: `render`, `ast`, `fmt`, `lint`, `diagnostics`, `import`, `migrate-ast`, `flatten` and `fix`. The reference engine adds `upgrade`.
+Tooling specifies the 0.2 commands every engine offers: `render`, `ast`, `fmt`, `lint`, `diagnostics`, `import`, `migrate-ast`, `flatten`, `fix` and `merge`. The reference engine adds `upgrade`.
 
 ::: warning fmt output may change in 0.2.x
 Any 0.2.x release may write different `carve fmt` bytes for the same input while the writer escape procedure is rebuilt ([#6579](https://github.com/markup-carve/carve/issues/6579)). The output still parses to the same tree, and running `fmt` on its own output changes nothing, unless `fmt` reports a loss or refuses the input. Pin the exact engine version where CI runs `carve fmt --check`, and commit the `fmt --write` rewrite after an upgrade on its own.
 :::
 
-Most 0.1 flags keep their names. The ones that move: `--json` and `--ast` become `carve ast`; `migrate --from html` becomes `carve import --from html`, and `migrate --from markdown` becomes `carve import --from gfm`; `--no-raw-html` and `--safe` are the default, and `--raw-html` turns raw HTML on; `fmt --migrate` becomes `carve upgrade --migrate`. The 0.1 `merge` and `trace` commands have no 0.2 replacement: 0.2 has no three-way merge (C2-T-044) and no portable decision trace. `carve lint` exits with 1 only for a warning or an error, so a hint never fails a CI job; `--strict` restores the 0.1 status (C2-T-031, C2-T-051). The full flag table is in Command line and missing features.
+Most 0.1 flags keep their names. The ones that move: `--json` and `--ast` become `carve ast`; `migrate --from html` becomes `carve import --from html`, and `migrate --from markdown` becomes `carve import --from gfm`; `--no-raw-html` and `--safe` are the default, and `--raw-html` turns raw HTML on; `fmt --migrate` becomes `carve upgrade --migrate`. `carve merge` is restored in 0.2.x with typed conflicts (C2-T-065); `trace` has no 0.2 replacement because there is no portable decision trace. `carve lint` exits with 1 only for a warning or an error, so a hint never fails a CI job; `--strict` restores the 0.1 status (C2-T-031, C2-T-051). The full flag table is in Command line and missing features.
 
 **U-372** <Badge type="danger" text="report" /> Consecutive marker-shaped paragraph lines: `a` then `- b` then `- c`
 Tool: Each marker-shaped line reports; HTML is unchanged.

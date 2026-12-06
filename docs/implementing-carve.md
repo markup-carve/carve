@@ -22,7 +22,7 @@ Non-normative pages that help along the way:
 - The [case study](./case-study/) records the design rationale behind the rules, including [Parsing and AST](./case-study/parsing-ast) and [Implementation and reflection](./case-study/implementation). It is historical and describes the 0.1 line.
 - [Syntax edge cases](./parsing-ambiguities) and [Divergence from Djot](./divergence-from-djot) cover the corners where Carve makes a specific, tested choice.
 - [Decision trace](./decision-trace) explains how to find the first line where two engines decide differently. 0.2 specifies no trace format, so report mismatches by conformance case id and clause.
-- [Source-preserving patches](./source-patches) explains why 0.2 specifies no patch API and what an editor integration uses instead.
+- [Three-way tree merge](./tree-merge) and [Source-preserving patches](./source-patches) explain the restored 0.2 merge and version 2 source patch contracts.
 
 ## Conformance tiers
 

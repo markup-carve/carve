@@ -1126,7 +1126,7 @@ U-260 and U-261 are withdrawn: `{valigns="top,bottom"}` above a table and the ce
 | --- | --- | --- |
 | JavaScript | One large package API with parse, resolve, render, import, lint, and extension helpers. | Port to the functions of the package root. |
 | HTML | Existing section, list, table, footnote, and raw HTML conventions. | Compare rendered pages and update CSS and scripts. The source rewrite check hides some HTML changes. |
-| CLI | `dist/cli.js` offers render, fmt, lint, flatten, fix, diff, merge, portability, trace, and migrate. | [Tooling](tooling.md) specifies the 0.2 commands `render`, `ast`, `fmt`, `lint`, `diagnostics`, `import`, `migrate-ast`, `flatten` and `fix`. The reference engine ships them as `carve` and adds `upgrade`. |
+| CLI | `dist/cli.js` offers render, fmt, lint, flatten, fix, diff, merge, portability, trace, and migrate. | [Tooling](tooling.md) specifies the 0.2 commands `render`, `ast`, `fmt`, `lint`, `diagnostics`, `import`, `migrate-ast`, `flatten`, `fix` and `merge`. The reference engine ships them as `carve` and adds `upgrade`. |
 | Missing runtime features | Lint, extension pipeline, include expansion, importers, and other output formats work in 0.1. | 0.2 has lint, include expansion, the HTML importer, and Markdown, plain-text and ANSI export renderers (C2-T-003). Export output and options are engine behavior outside the specification. |
 
 ### JavaScript API
@@ -1145,12 +1145,12 @@ The 0.2 entry point is the `carve-js` package root. These are the function repla
 | `fromAstJson`, `fromAstEnvelope` | `decodeTree`; it accepts a 2.0 bare tree or envelope and refuses 1.x. |
 | `parseWithSourceLayout`, `toSourceLayout` | `parseWithLayout`; use its `document`, `layout`, and `diagnostics`. |
 | `renderCarve`, `carveToCarve`, `renderCarveWithReport`, `carveToCarveWithReport` | `write` or `writeWithDiagnostics` for a 2.0 tree. |
-| `carveToCarvePatch`, `createSourcePatch`, `applySourcePatch` | No 0.2 source patch counterpart. For tree changes, use `diffTree` and `applyPatch` with JSON Patch (C2-T-043 to C2-T-045); they do not edit source text. |
+| `carveToCarvePatch`, `createSourcePatch`, `applySourcePatch` | Use `createSourcePatch` with a `SourceSnapshot`, `applySourcePatch` with a version 2 SHA-256 patch, or `formatSourcePatch` for formatter output (C2-T-066 to C2-T-069). The 0.1 FNV patch is incompatible and must be rebuilt. |
 | `renderMarkdown`, `renderPlainText`, `renderAnsi` and each `carveTo*` or `*WithReport` variant | Use the engine's library export renderer for the target (C2-T-003); the old entry point names and report shapes are not specified. |
 | `carveToMarkdown`, `carveToPlainText`, `carveToAnsi` and report variants | Use the engine's library export renderer or `carve render --to markdown`, `--to plain` or `--to ansi` (C2-T-003). |
 | `createEditorSession` | The same name in the 0.2 entry point. `snapshot()` holds the revision, the source, its resolved 2.0 tree and UTF-16 node ranges; `update(changes)` takes sorted, nonoverlapping `{ from, to, insert }` edits and returns the new snapshot with `changedPaths`; an invalid range throws `EditorChangeError`. Unchanged nodes keep their ids across snapshots. |
 | `parseWithProvenance`, `astNodePaths`, node identity, provenance and annotation-range helpers | `parseWithLayout` covers source layout. Supply an annotation-range sidecar to `validateTree` or `decodeTree` to check it against a tree (C2-T-005, C2-A-203). Node identity uses the optional declared `carve.identity` data namespace (C2-A-224 to C2-A-228); provenance has no 0.2 sidecar or call. |
-| `diffAst`, `mergeAst`, `createAstPatch`, `applyAstPatch`, reversible patch and change-format helpers | Use `diffTree` and `applyPatch` for JSON Patch on 2.0 trees (C2-T-043 to C2-T-045). Reversible patches, three-way merge and the old change formats have no 0.2 counterpart. |
+| `diffAst`, `mergeAst`, `createAstPatch`, `applyAstPatch`, reversible patch and change-format helpers | Use `diffTree` and `applyPatch` for JSON Patch on 2.0 trees (C2-T-043 to C2-T-045). `mergeTree` restores typed three-way merge (C2-T-063 to C2-T-064); reversible patches and the old change formats remain outside 0.2. |
 | `lintCarve`, `lintIncludes`, `lintAccessibility`, `formatLintWarnings` | `lint(source, options)` with `rules`, `platforms` and `includes` (C2-W-103 to C2-W-109, C2-N-085); the command is `carve lint` (C2-T-031), and its lines replace `formatLintWarnings` (C2-T-019). `parseWithDiagnostics` reports parser and resolution findings. |
 | `htmlToAst`, `htmlToCarve` | The HTML importer is part of 0.2.0: it reads the roundtrip carriers (C2-H-120, C2-H-182 to C2-H-190) and maps every other element as `import-html.md` states. With the import option `rawHtml` off, the default, it drops comments, scripts, styles and embedded content (C2-M-066). The 0.1 `mode` option (`safe`, `semantic`, `roundtrip`) is gone: the importer reads every input the same way (C2-M-008). The reference engine has it as `importDocument(html, { from: 'html', rawHtml })` in `import/src/index.ts`, outside the `v2/src` entry point, and as `carve import --from html`. |
 | the import option `adapter` of carve-js, `importAdapter` of carve-php (`new HtmlToCarve(importAdapter: 'word')`), `adapter` of carve-rs | the import option `adapter` with the same seven values (C2-M-102), which every engine offers: `importDocument(html, { from: 'html', adapter: 'word' })`. `word` and `google-docs` read a word processor's notes as footnotes (C2-M-103 to C2-M-110); the other five give the tree of `generic`, as in 0.1. |
@@ -1170,7 +1170,7 @@ The table audits the remaining 0.1 function exports. Many moved to `@markup-carv
 | --- | --- |
 | `abc` | The `abc` fenced-render preset in `@markup-carve/carve/extensions`. |
 | `applyMigrationFixes` | `fix(source, { rules })` with the `djot-` rules turned on (C2-T-049); `fixEdits` returns the edits of one finding. The fixable `djot-` rules are `djot-emphasis-underscore`, `djot-intraword-underscore`, `djot-subscript-tilde`, `djot-superscript-caret` and `djot-plus-bullet`. |
-| `applyReversibleAstPatch` | Removed: "There is no reversible patch and no three-way merge" (C2-T-044). Keep the old tree to undo a change; `diffTree` and `applyPatch` give a JSON Patch (C2-T-043). |
+| `applyReversibleAstPatch` | Removed: "There is no reversible JSON Patch; `mergeTree` is the separate three-way operation" (C2-T-044). Keep the old tree to undo a change; `diffTree` and `applyPatch` give a JSON Patch (C2-T-043). |
 | `autolink` | The `autolink()` navigation extension in `@markup-carve/carve/extensions`. Links bare URLs and email addresses; `allowedSchemes` defaults to `https`, `http`, and `mailto`. |
 | `buildMarker` | No 0.2 counterpart. A 0.1 stamp stays a comment. The frontmatter key `carve` declares the version, which the lint rule `carve-version-unsupported` checks. |
 | `canonicalType` | Part of the 0.1 profile object API, which the `profile` string replaces (row `Profile` above). 0.2 has no aliased node types; `NODE_TYPES` lists the vocabulary. No replacement needed. |
@@ -1183,7 +1183,7 @@ The table audits the remaining 0.1 function exports. Many moved to `@markup-carv
 | `codeGroup` | The `codeGroup` factory in `@markup-carve/carve/extensions`. |
 | `colorSwatch` | The `colorSwatch` factory in `@markup-carve/carve/extensions`. |
 | `compareSpecVersions` | No 0.2 counterpart. A 0.1 stamp stays a comment. The frontmatter key `carve` declares the version, which the lint rule `carve-version-unsupported` checks. |
-| `createReversibleAstPatch` | Removed: "There is no reversible patch and no three-way merge" (C2-T-044). Keep the old tree to undo a change; `diffTree` and `applyPatch` give a JSON Patch (C2-T-043). |
+| `createReversibleAstPatch` | Removed: "There is no reversible JSON Patch; `mergeTree` is the separate three-way operation" (C2-T-044). Keep the old tree to undo a change; `diffTree` and `applyPatch` give a JSON Patch (C2-T-043). |
 | `d2` | The `d2` fenced-render preset in `@markup-carve/carve/extensions`. |
 | `decisionTraceJsonLines` | No 0.2 counterpart and no `trace` command; the portable trace was dropped (markup-carve/carve#6264). |
 | `defaultAttributes` | The `defaultAttributes` factory in `@markup-carve/carve/extensions`. |
@@ -1688,7 +1688,7 @@ The 0.1 Tiptap kit tests of carve-grammars turned up these changes in the editor
 
 ### Rust API
 
-The `carve` crate drops its 0.1 engine, and the 0.2 calls live in `carve::api`: `to_html` becomes `api::render`, `parse` becomes `api::parse`, `to_json` becomes `api::parse` then `api::encode_tree`, and `carve::Options::new()` becomes `api::Options::default()`. The 0.2 `carve` command replaces the 0.1 one. [Migrating from 0.1](https://github.com/markup-carve/carve-rs/blob/main/README.md#migrating-from-01) in the carve-rs README maps the 0.1 calls the bindings (carve-py, carve-rb, carve-wasm) use and marks the ones 0.2 drops, such as `merge_ast` and `decision_trace`.
+The `carve` crate drops its 0.1 engine, and the 0.2 calls live in `carve::api`: `to_html` becomes `api::render`, `parse` becomes `api::parse`, `to_json` becomes `api::parse` then `api::encode_tree`, and `carve::Options::new()` becomes `api::Options::default()`. The 0.2 `carve` command replaces the 0.1 one. [Migrating from 0.1](https://github.com/markup-carve/carve-rs/blob/main/README.md#migrating-from-01) in the carve-rs README maps the 0.1 calls the bindings (carve-py, carve-rb, carve-wasm) use and marks the old signatures 0.2 replaced, including `merge_ast`; `decision_trace` remains removed.
 
 ### Markdown import is GFM import
 
@@ -1766,7 +1766,7 @@ A direct top-level heading and a direct footnote, by contrast, produced the same
 
 ### Command line and missing features
 
-The 0.1 CLI at `dist/cli.js` exists and accepts a file or stdin. It has render targets for HTML, Markdown, plain text, ANSI, Carve, and AST JSON; `fmt`, `flatten`, `fix`, `lint`, `diff`, `merge`, `portability`, `trace`, and `migrate --from html|markdown|djot|bbcode`. It can expand includes. The 0.2 command line is specified in [tooling](tooling.md): `render`, `ast`, `fmt`, `lint`, `diagnostics`, `import`, `migrate-ast`, `flatten` and `fix`, with their flags, exit codes and reports. The reference engine ships it as `carve`, so far without the reports that `tooling.md` adds; its `upgrade` command and `node upgrade/src/cli.ts` are the rewrite program described in Part 1.
+The 0.1 CLI at `dist/cli.js` exists and accepts a file or stdin. It has render targets for HTML, Markdown, plain text, ANSI, Carve, and AST JSON; `fmt`, `flatten`, `fix`, `lint`, `diff`, `merge`, `portability`, `trace`, and `migrate --from html|markdown|djot|bbcode`. It can expand includes. The 0.2 command line is specified in [tooling](tooling.md): `render`, `ast`, `fmt`, `lint`, `diagnostics`, `import`, `migrate-ast`, `flatten`, `fix` and `merge`, with their flags, exit codes and reports. The reference engine ships it as `carve`, so far without the reports that `tooling.md` adds; its `upgrade` command and `node upgrade/src/cli.ts` are the rewrite program described in Part 1.
 
 The 0.1 flags map to the 0.2 command line as follows. A 0.1 flag that the table does not name keeps its name where `tooling.md` lists it, or belongs to a target or command that 0.2 does not have.
 
@@ -1810,13 +1810,15 @@ The Rust engine keeps its directory migration helpers `try_migrate_markdown_for_
 
 Not carried over:
 
-- The `merge` and `trace` commands. 0.2 has no three-way merge (C2-T-044) and no portable decision trace (markup-carve/carve#6264), so neither command has a 0.2 replacement. `migrate` is not lost: it maps to `carve import`, as the table above shows.
+- The `trace` command has no portable decision trace (markup-carve/carve#6264). `carve merge` is restored with typed conflicts (C2-T-065). `migrate` is not lost: it maps to `carve import`, as the table above shows.
 - The PHP engine's `PlusBulletExtension`, which read `+` as a bullet. An extension adds no line shape in 0.2.0 (C2-X-013), and a line that starts with `+ ` is a paragraph. `carve lint --fix --rules '{"djot-plus-bullet":"on"}'` rewrites each such line to a `-` item (C2-T-049).
 - The `icons` argument of the PHP engine's `AdmonitionExtension`, which wrote `<span class="admonition-icon">` into the title. The admonition HTML is core output and an extension does not change it; the class of the admonition, as `admonition note`, carries the kind, so a stylesheet rule such as `.admonition.note > .admonition-title::before` gives the icon.
 - The `./editor` web component of carve-grammars, which edited the 0.1 tree (carve-grammars#903). It is dropped for good; an editor builds on the 0.2 Tiptap kit, `@markup-carve/carve-grammars/tiptap` (carve-grammars#913).
 - `migrate --from djot --djot-php`, the Djot-PHP import mode of the PHP engine (titles and labeled code fences of Djot-PHP). 0.2 specifies no Djot importer; the Markdown, GFM and Djot importers of the JavaScript engine are outside the 0.2 specification (C2-T-003).
 
-0.2 offers Markdown, plain-text and ANSI export renderers through the library and command line (C2-T-003), plus `diffTree`, `applyPatch`, `sourceFingerprint` and `treeFingerprint` for tree patches (C2-T-043 to C2-T-046). Callers that need the old source patch, reversible patch or three-way merge helpers must replace those workflows; the editor adapters of the HTML importer are the import option `adapter` (C2-M-102).
+The 0.2.0 compatibility audit keeps its release-time anchors as historical text: "No 0.2 source patch counterpart."; "Reversible patches, three-way merge and the old change formats have no 0.2 counterpart."; and "The `merge` and `trace` commands. 0.2 has no three-way merge (C2-T-044)". Those sentences describe the 0.2.0 release only. C2-T-063 to C2-T-069 supersede their merge and source-patch claims for 0.2.x; `trace` and reversible JSON Patch remain absent.
+
+0.2 offers Markdown, plain-text and ANSI export renderers through the library and command line (C2-T-003), plus `diffTree`, `applyPatch`, `sourceFingerprint` and `treeFingerprint` for tree patches (C2-T-043 to C2-T-046). Callers use `mergeTree` for three-way merges and version 2 source patches for source edits (C2-T-063 to C2-T-069); reversible patches remain outside 0.2. The editor adapters of the HTML importer are the import option `adapter` (C2-M-102).
 
 ### `fmt` output across 0.2.x releases
 

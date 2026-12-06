@@ -1,0 +1,1204 @@
+{
+  "kind": "merge-source-patch",
+  "description": "Staged clause cases for C2-T-063 through C2-T-069. Outcomes are contractual; engine lanes materialize exact trees, byte edits and stderr where the scenario permits them. Not loaded by the current readiness runner until the ports implement the new calls.",
+  "status": "staged",
+  "cases": [
+    {
+      "id": "CC-3124",
+      "draftId": "M01",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=O=T=`a\\n`",
+      "expected": "Merged equal to B, with empty conflicts and no positions",
+      "status": "staged",
+      "input": {
+        "base": "a\n",
+        "ours": "a\n",
+        "theirs": "a\n"
+      },
+      "expectedSource": "a\n"
+    },
+    {
+      "id": "CC-3125",
+      "draftId": "M02",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=`a\\n`, O=`b\\n`, T=B",
+      "expected": "Merged equal to O apart from positions",
+      "status": "staged",
+      "input": {
+        "base": "a\n",
+        "ours": "b\n",
+        "theirs": "a\n"
+      },
+      "expectedSource": "b\n"
+    },
+    {
+      "id": "CC-3126",
+      "draftId": "M03",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=`a\\n`, O=T=`b\\n`",
+      "expected": "one `b` and no conflict",
+      "status": "staged",
+      "input": {
+        "base": "a\n",
+        "ours": "b\n",
+        "theirs": "b\n"
+      },
+      "expectedSource": "b\n"
+    },
+    {
+      "id": "CC-3127",
+      "draftId": "M04",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=`# Old\\n\\nSee [docs](/a).\\n`, O changes `Old` to `New`, T changes `/a` to `/b`",
+      "expected": "heading `New` and link `/b`",
+      "status": "staged",
+      "input": {
+        "base": "# Old\n\nSee [docs](/a).\n",
+        "ours": "# New\n\nSee [docs](/a).\n",
+        "theirs": "# Old\n\nSee [docs](/b).\n"
+      },
+      "expectedSource": "# New\n\nSee [docs](/b).\n"
+    },
+    {
+      "id": "CC-3128",
+      "draftId": "M05",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=`a\\n`, O=`a\\n\\nb\\n`, T=`a\\n\\nc\\n`",
+      "expected": "children `a`, `b`, `c` in that order",
+      "status": "staged",
+      "input": {
+        "base": "a\n",
+        "ours": "a\n\nb\n",
+        "theirs": "a\n\nc\n"
+      },
+      "expectedSource": "a\n\nb\n\nc\n"
+    },
+    {
+      "id": "CC-3129",
+      "draftId": "M06",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=`a\\n`, O=T=`a\\n\\nb\\n`",
+      "expected": "one inserted `b`",
+      "status": "staged",
+      "input": {
+        "base": "a\n",
+        "ours": "a\n\nb\n",
+        "theirs": "a\n\nb\n"
+      },
+      "expectedSource": "a\n\nb\n"
+    },
+    {
+      "id": "CC-3130",
+      "draftId": "M07",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=`a\\n\\nb\\n`, O=`b\\n\\na\\n`, T=`a\\n\\nb changed\\n`, with shared host id on `b`",
+      "expected": "order `b changed`, `a` and the id retained",
+      "status": "staged",
+      "input": {
+        "base": "a\n\nb\n",
+        "ours": "b\n\na\n",
+        "theirs": "a\n\nb changed\n"
+      },
+      "expectedSource": "b changed\n\na\n"
+    },
+    {
+      "id": "CC-3131",
+      "draftId": "M08",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=`a\\n\\nb\\n`, O=`a\\n`, T=`a\\n\\nb edited\\n`",
+      "expected": "Conflicted, `delete-edit` at base `/children/1`",
+      "status": "staged",
+      "input": {
+        "base": "a\n\nb\n",
+        "ours": "a\n",
+        "theirs": "a\n\nb edited\n"
+      },
+      "expectedConflict": {
+        "reason": "delete-edit",
+        "path": "/children/1"
+      }
+    },
+    {
+      "id": "CC-3132",
+      "draftId": "M09",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=`# Base\\n`, O=`# Ours\\n`, T=`# Theirs\\n`",
+      "expected": "Conflicted, `both-changed` at the text value pointer",
+      "status": "staged",
+      "input": {
+        "base": "# Base\n",
+        "ours": "# Ours\n",
+        "theirs": "# Theirs\n"
+      },
+      "expectedConflict": {
+        "reason": "both-changed",
+        "path": "/children/0/children/0/value"
+      }
+    },
+    {
+      "id": "CC-3133",
+      "draftId": "M10",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=`a\\n\\nb\\n\\nc\\n`, O=`b\\n\\na\\n\\nc\\n`, T=`a\\n\\nc\\n\\nb\\n`",
+      "expected": "`concurrent-sequence-edit` at `/children`",
+      "status": "staged",
+      "input": {
+        "base": "a\n\nb\n\nc\n",
+        "ours": "b\n\na\n\nc\n",
+        "theirs": "a\n\nc\n\nb\n"
+      },
+      "expectedConflict": {
+        "reason": "concurrent-sequence-edit",
+        "path": "/children"
+      }
+    },
+    {
+      "id": "CC-3134",
+      "draftId": "M11",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "The same base node has id `n`; O edits its text and T moves it with id `n`",
+      "expected": "both changes and id `n` on one node",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3135",
+      "draftId": "M12",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B has no new node, O and T insert distinct nodes with the same new id `n`",
+      "expected": "`identity-collision`, no tree",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3136",
+      "draftId": "M13",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B contains two identical sibling paragraphs without ids; O changes the first, T changes the second without distinct anchors",
+      "expected": "`concurrent-sequence-edit`, not a guessed pairing",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3137",
+      "draftId": "M14",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "Base paragraph has a soft break; ours removes it; theirs changes later nonoverlapping text",
+      "expected": "Merged tree contains both the soft-break removal and the later text edit; it never equates ours with base",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3138",
+      "draftId": "M15",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "All three trees retain a valid registered extension declaration; ours edits a core sibling and theirs adds a node using that extension",
+      "expected": "Merged tree contains both changes and passes validateTree with the registered extension",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3139",
+      "draftId": "C01",
+      "kind": "carve merge",
+      "clauses": [
+        "C2-T-065"
+      ],
+      "scenario": "Three files containing `a\\n`",
+      "expected": "status 0, stdout `a\\n`, empty stderr",
+      "status": "staged",
+      "files": {
+        "base.crv": "a\n",
+        "ours.crv": "a\n",
+        "theirs.crv": "a\n"
+      },
+      "args": [
+        "merge",
+        "base.crv",
+        "ours.crv",
+        "theirs.crv"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "a\n"
+    },
+    {
+      "id": "CC-3140",
+      "draftId": "C02",
+      "kind": "carve merge",
+      "clauses": [
+        "C2-T-065"
+      ],
+      "scenario": "Base and theirs `a\\n`, ours `b\\n`",
+      "expected": "status 0, stdout `b\\n`",
+      "status": "staged",
+      "files": {
+        "base.crv": "a\n",
+        "ours.crv": "b\n",
+        "theirs.crv": "a\n"
+      },
+      "args": [
+        "merge",
+        "base.crv",
+        "ours.crv",
+        "theirs.crv"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "b\n"
+    },
+    {
+      "id": "CC-3141",
+      "draftId": "C03",
+      "kind": "carve merge",
+      "clauses": [
+        "C2-T-065"
+      ],
+      "scenario": "Base `a\\n`, ours adds `b\\n`, theirs adds `c\\n`",
+      "expected": "status 0 and three blocks in ours-then-theirs order",
+      "status": "staged",
+      "files": {
+        "base.crv": "a\n",
+        "ours.crv": "a\n\nb\n",
+        "theirs.crv": "a\n\nc\n"
+      },
+      "args": [
+        "merge",
+        "base.crv",
+        "ours.crv",
+        "theirs.crv"
+      ],
+      "expectedStatus": 0,
+      "expectedStdout": "a\n\nb\n\nc\n"
+    },
+    {
+      "id": "CC-3142",
+      "draftId": "C04",
+      "kind": "carve merge",
+      "clauses": [
+        "C2-T-065"
+      ],
+      "scenario": "Base `a\\n`, ours `b\\n`, theirs `c\\n`",
+      "expected": "status 1, empty stdout, first stderr line `carve[merge-conflict]:`",
+      "status": "staged",
+      "files": {
+        "base.crv": "a\n",
+        "ours.crv": "b\n",
+        "theirs.crv": "c\n"
+      },
+      "args": [
+        "merge",
+        "base.crv",
+        "ours.crv",
+        "theirs.crv"
+      ],
+      "expectedStatus": 1,
+      "expectedStdout": "",
+      "expectedStderrCategory": "merge-conflict"
+    },
+    {
+      "id": "CC-3143",
+      "draftId": "C05",
+      "kind": "carve merge",
+      "clauses": [
+        "C2-T-065"
+      ],
+      "scenario": "Same files as C04 with `--json`",
+      "expected": "status 1, JSON `status:\"conflicted\"`, `tree:null`, at least one `both-changed`, and the same stderr category",
+      "status": "staged",
+      "files": {
+        "base.crv": "a\n",
+        "ours.crv": "b\n",
+        "theirs.crv": "c\n"
+      },
+      "args": [
+        "merge",
+        "--json",
+        "base.crv",
+        "ours.crv",
+        "theirs.crv"
+      ],
+      "expectedStatus": 1,
+      "expectedStderrCategory": "merge-conflict"
+    },
+    {
+      "id": "CC-3144",
+      "draftId": "C06",
+      "kind": "carve merge",
+      "clauses": [
+        "C2-T-065"
+      ],
+      "scenario": "C01 with `--json`",
+      "expected": "status 0, JSON `status:\"merged\"`, a 2.0 tree, `conflicts:[]` and one trailing LF",
+      "status": "staged",
+      "files": {
+        "base.crv": "a\n",
+        "ours.crv": "a\n",
+        "theirs.crv": "a\n"
+      },
+      "args": [
+        "merge",
+        "--json",
+        "base.crv",
+        "ours.crv",
+        "theirs.crv"
+      ],
+      "expectedStatus": 0
+    },
+    {
+      "id": "CC-3145",
+      "draftId": "C07",
+      "kind": "carve merge",
+      "clauses": [
+        "C2-T-065"
+      ],
+      "scenario": "Missing BASE file",
+      "expected": "status 2, empty stdout, `carve[input-unreadable]:` on stderr",
+      "status": "staged",
+      "files": {
+        "ours.crv": "a\n",
+        "theirs.crv": "a\n"
+      },
+      "args": [
+        "merge",
+        "base.crv",
+        "ours.crv",
+        "theirs.crv"
+      ],
+      "expectedStatus": 2,
+      "expectedStdout": "",
+      "expectedStderrCategory": "input-unreadable"
+    },
+    {
+      "id": "CC-3146",
+      "draftId": "C08",
+      "kind": "carve merge",
+      "clauses": [
+        "C2-T-065"
+      ],
+      "scenario": "Two positional files",
+      "expected": "status 2 and `carve[usage]:`",
+      "status": "staged",
+      "args": [
+        "merge",
+        "a.crv",
+        "b.crv"
+      ],
+      "expectedStatus": 2,
+      "expectedStderrCategory": "usage"
+    },
+    {
+      "id": "CC-3147",
+      "draftId": "C09",
+      "kind": "carve merge",
+      "clauses": [
+        "C2-T-065"
+      ],
+      "scenario": "Four positional files",
+      "expected": "status 2 and `carve[usage]:`",
+      "status": "staged",
+      "args": [
+        "merge",
+        "a.crv",
+        "b.crv",
+        "c.crv",
+        "d.crv"
+      ],
+      "expectedStatus": 2,
+      "expectedStderrCategory": "usage"
+    },
+    {
+      "id": "CC-3148",
+      "draftId": "C10",
+      "kind": "carve merge",
+      "clauses": [
+        "C2-T-065"
+      ],
+      "scenario": "Unknown flag",
+      "expected": "status 2 and `carve[usage]:`",
+      "status": "staged",
+      "args": [
+        "merge",
+        "--unknown",
+        "a.crv",
+        "b.crv",
+        "c.crv"
+      ],
+      "expectedStatus": 2,
+      "expectedStderrCategory": "usage"
+    },
+    {
+      "id": "CC-3149",
+      "draftId": "C11",
+      "kind": "carve merge",
+      "clauses": [
+        "C2-T-065"
+      ],
+      "scenario": "`--write` supplied",
+      "expected": "status 2 and `carve[usage]:`",
+      "status": "staged",
+      "args": [
+        "merge",
+        "--write",
+        "a.crv",
+        "b.crv",
+        "c.crv"
+      ],
+      "expectedStatus": 2,
+      "expectedStderrCategory": "usage"
+    },
+    {
+      "id": "CC-3150",
+      "draftId": "C12",
+      "kind": "carve merge",
+      "clauses": [
+        "C2-T-065"
+      ],
+      "scenario": "A merged valid tree that the writer reports as unspellable",
+      "expected": "Plain mode exits 1 with no stdout and writer-refused stderr; --json returns the valid merged tree at status 0",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3151",
+      "draftId": "S01",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "Source `a\\n`, target equal to the parsed tree",
+      "expected": "Ready with zero edits and application byte-identical",
+      "status": "staged",
+      "source": "a\n",
+      "targetSource": "a\n",
+      "expectedEditCount": 0
+    },
+    {
+      "id": "CC-3152",
+      "draftId": "S02",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "Source `a\\n\\nb\\n`, target changes only `a` to `A`",
+      "expected": "one edit entirely before the blank separator and unchanged `b\\n` bytes",
+      "status": "staged",
+      "source": "a\n\nb\n",
+      "targetSource": "A\n\nb\n",
+      "expectedEditCount": 1
+    },
+    {
+      "id": "CC-3153",
+      "draftId": "S03",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "Same source, target changes both `a` and `b`",
+      "expected": "two nonoverlapping edits with the separator copied",
+      "status": "staged",
+      "source": "a\n\nb\n",
+      "targetSource": "A\n\nB\n",
+      "expectedEditCount": 2
+    },
+    {
+      "id": "CC-3154",
+      "draftId": "S04",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "Source `lead ä\\nbody\\n`, target changes `body` to `tail`",
+      "expected": "UTF-8 byte offsets after the two-byte `ä`, with the first line copied exactly",
+      "status": "staged",
+      "source": "lead ä\nbody\n",
+      "targetSource": "lead ä\ntail\n",
+      "expectedEditCount": 1
+    },
+    {
+      "id": "CC-3155",
+      "draftId": "S05",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "Source uses CRLF for two blocks; target changes only the second block",
+      "expected": "first block and its CRLF copied byte for byte",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3156",
+      "draftId": "S06",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "Source begins with a UTF-8 BOM; target edits a later paragraph",
+      "expected": "BOM outside the edits and still present",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3157",
+      "draftId": "S07",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "Source has a noncanonical list marker and a trailing comment in one unchanged block; target edits a later block",
+      "expected": "marker and comment bytes unchanged",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3158",
+      "draftId": "S08",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "Source has a pipe table; target changes one cell",
+      "expected": "unchanged source rows copied and the replacement to read back as the target, possibly with an expanded row island",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3159",
+      "draftId": "S09",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "Source has a reference definition used earlier; target changes its destination",
+      "expected": "the full candidate's resolved tree checked and a patch only if the target reflects every changed reference",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3160",
+      "draftId": "S10",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "A target text value would form a new emphasis or link opener when written bare",
+      "expected": "the C2-W-088 escape in the replacement and readback to the literal text target",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3161",
+      "draftId": "S11",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "A changed list child needs a different indentation to stay inside the list",
+      "expected": "the smallest safe parent island, not a local edit that reparses outside it",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3162",
+      "draftId": "S12",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "A changed node lacks a contiguous source position under C2-L-013",
+      "expected": "Parent-island expansion or Unresolved; the disjoint range is never used as a trusted leaf span",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3163",
+      "draftId": "S13",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "A target carries `carve.identity` on an unchanged node",
+      "expected": "the same source patch as without that id, and a successful identity-insensitive readback",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3164",
+      "draftId": "S14",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "A target has an unspellable core field",
+      "expected": "Unresolved with `field-unspellable`, no applicable edits",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3165",
+      "draftId": "S15",
+      "kind": "createSourcePatch",
+      "clauses": [
+        "C2-T-066",
+        "C2-T-067"
+      ],
+      "scenario": "The supplied layout belongs to another source or tree",
+      "expected": "`CarveLayoutError` before planning",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3166",
+      "draftId": "A01",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "Zero edits on `a\\n`",
+      "expected": "`a\\n` exactly",
+      "status": "staged",
+      "source": "a\n",
+      "edits": [],
+      "expectedSource": "a\n",
+      "sourceFingerprint": "sha256:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+      "sourceBytes": 2
+    },
+    {
+      "id": "CC-3167",
+      "draftId": "A02",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "One edit `[0,1)` replacing `a` with `b` on `a\\n`",
+      "expected": "`b\\n`",
+      "status": "staged",
+      "source": "a\n",
+      "edits": [
+        {
+          "startByte": 0,
+          "endByte": 1,
+          "replacement": "b"
+        }
+      ],
+      "expectedSource": "b\n",
+      "sourceFingerprint": "sha256:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+      "sourceBytes": 2
+    },
+    {
+      "id": "CC-3168",
+      "draftId": "A03",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "Two ordered edits on `a\\nb\\n` replacing each letter",
+      "expected": "`A\\nB\\n`, with both line feeds copied",
+      "status": "staged",
+      "source": "a\nb\n",
+      "edits": [
+        {
+          "startByte": 0,
+          "endByte": 1,
+          "replacement": "A"
+        },
+        {
+          "startByte": 2,
+          "endByte": 3,
+          "replacement": "B"
+        }
+      ],
+      "expectedSource": "A\nB\n",
+      "sourceFingerprint": "sha256:911169ddaaf146aff539f58c26c489af3b892dff0fe283c1c264c65ae5aa59a2",
+      "sourceBytes": 4
+    },
+    {
+      "id": "CC-3169",
+      "draftId": "A04",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "One insertion `[1,1)` of `b` on `a\\n`",
+      "expected": "`ab\\n`",
+      "status": "staged",
+      "source": "a\n",
+      "edits": [
+        {
+          "startByte": 1,
+          "endByte": 1,
+          "replacement": "b"
+        }
+      ],
+      "expectedSource": "ab\n",
+      "sourceFingerprint": "sha256:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+      "sourceBytes": 2
+    },
+    {
+      "id": "CC-3170",
+      "draftId": "A05",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "One deletion `[0,1)` on `a\\n`",
+      "expected": "`\\n`",
+      "status": "staged",
+      "source": "a\n",
+      "edits": [
+        {
+          "startByte": 0,
+          "endByte": 1,
+          "replacement": ""
+        }
+      ],
+      "expectedSource": "\n",
+      "sourceFingerprint": "sha256:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+      "sourceBytes": 2
+    },
+    {
+      "id": "CC-3171",
+      "draftId": "A06",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "Patch for `a\\n` applied to `x\\n`",
+      "expected": "`CarveSourcePatchError` with empty path and stale-source reason",
+      "status": "staged",
+      "source": "x\n",
+      "edits": [
+        {
+          "startByte": 0,
+          "endByte": 1,
+          "replacement": "b"
+        }
+      ],
+      "sourceFingerprint": "sha256:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+      "sourceBytes": 2,
+      "expectedError": {
+        "type": "CarveSourcePatchError",
+        "path": ""
+      }
+    },
+    {
+      "id": "CC-3172",
+      "draftId": "A07",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "Correct fingerprint but wrong source byte count",
+      "expected": "stale-source refusal before edits",
+      "status": "staged",
+      "source": "a\n",
+      "edits": [
+        {
+          "startByte": 0,
+          "endByte": 1,
+          "replacement": "b"
+        }
+      ],
+      "sourceFingerprint": "sha256:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+      "sourceBytes": 3,
+      "expectedError": {
+        "type": "CarveSourcePatchError",
+        "path": ""
+      }
+    },
+    {
+      "id": "CC-3173",
+      "draftId": "A08",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "Unsupported patch version 1",
+      "expected": "error at `/version`",
+      "status": "staged",
+      "source": "a\n",
+      "edits": [
+        {
+          "startByte": 0,
+          "endByte": 1,
+          "replacement": "b"
+        }
+      ],
+      "sourceFingerprint": "sha256:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+      "sourceBytes": 2,
+      "version": 1,
+      "expectedError": {
+        "type": "CarveSourcePatchError",
+        "path": "/version"
+      }
+    },
+    {
+      "id": "CC-3174",
+      "draftId": "A09",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "An edit ends beyond source length",
+      "expected": "error at `/edits/0/end`",
+      "status": "staged",
+      "source": "a\n",
+      "edits": [
+        {
+          "startByte": 0,
+          "endByte": 3,
+          "replacement": "b"
+        }
+      ],
+      "sourceFingerprint": "sha256:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+      "sourceBytes": 2,
+      "expectedError": {
+        "type": "CarveSourcePatchError",
+        "path": "/edits/0/endByte"
+      }
+    },
+    {
+      "id": "CC-3175",
+      "draftId": "A10",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "Two edits overlap",
+      "expected": "error at `/edits/1/start`",
+      "status": "staged",
+      "source": "a\nb\n",
+      "edits": [
+        {
+          "startByte": 0,
+          "endByte": 2,
+          "replacement": "A"
+        },
+        {
+          "startByte": 1,
+          "endByte": 3,
+          "replacement": "B"
+        }
+      ],
+      "sourceFingerprint": "sha256:911169ddaaf146aff539f58c26c489af3b892dff0fe283c1c264c65ae5aa59a2",
+      "sourceBytes": 4,
+      "expectedError": {
+        "type": "CarveSourcePatchError",
+        "path": "/edits/1/startByte"
+      }
+    },
+    {
+      "id": "CC-3176",
+      "draftId": "A11",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "A range cuts between the two UTF-8 bytes of `ä`",
+      "expected": "invalid-boundary error at that edit's range",
+      "status": "staged",
+      "source": "ä\n",
+      "edits": [
+        {
+          "startByte": 1,
+          "endByte": 2,
+          "replacement": "b"
+        }
+      ],
+      "sourceFingerprint": "sha256:ac6f010e65c9ea739dbdaa21427edd5ef60c6d461ef4d619c003e3ab62453a56",
+      "sourceBytes": 3,
+      "expectedError": {
+        "type": "CarveSourcePatchError",
+        "path": "/edits/0/startByte"
+      }
+    },
+    {
+      "id": "CC-3177",
+      "draftId": "A12",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "An ill-formed byte outside a valid edit is copied unchanged for byte input",
+      "expected": "byte output with that same byte",
+      "status": "staged",
+      "edits": [
+        {
+          "startByte": 0,
+          "endByte": 1,
+          "replacement": "A"
+        }
+      ],
+      "inputBytes": "61 FF 62",
+      "expectedBytes": "41 FF 62",
+      "sourceFingerprint": "sha256:01ce0241d2a0e71a4fecd5a8d71157fe2787197732fc15d889cbcf36c38e3c68",
+      "sourceBytes": 3
+    },
+    {
+      "id": "CC-3178",
+      "draftId": "A13",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "Two insertions at the same offset",
+      "expected": "ambiguous-order error at the second edit",
+      "status": "staged",
+      "source": "a\n",
+      "edits": [
+        {
+          "startByte": 1,
+          "endByte": 1,
+          "replacement": "b"
+        },
+        {
+          "startByte": 1,
+          "endByte": 1,
+          "replacement": "c"
+        }
+      ],
+      "sourceFingerprint": "sha256:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+      "sourceBytes": 2,
+      "expectedError": {
+        "type": "CarveSourcePatchError",
+        "path": "/edits/1/startByte"
+      }
+    },
+    {
+      "id": "CC-3179",
+      "draftId": "A14",
+      "kind": "applySourcePatch",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "scenario": "Edits out of source order",
+      "expected": "error at `/edits/1/start`",
+      "status": "staged",
+      "source": "a\nb\n",
+      "edits": [
+        {
+          "startByte": 2,
+          "endByte": 3,
+          "replacement": "B"
+        },
+        {
+          "startByte": 0,
+          "endByte": 1,
+          "replacement": "A"
+        }
+      ],
+      "sourceFingerprint": "sha256:911169ddaaf146aff539f58c26c489af3b892dff0fe283c1c264c65ae5aa59a2",
+      "sourceBytes": 4,
+      "expectedError": {
+        "type": "CarveSourcePatchError",
+        "path": "/edits/1/startByte"
+      }
+    },
+    {
+      "id": "CC-3180",
+      "draftId": "F01",
+      "kind": "formatSourcePatch",
+      "clauses": [
+        "C2-T-069"
+      ],
+      "scenario": "Already canonical `a\\n`",
+      "expected": "Ready with zero edits",
+      "status": "staged",
+      "source": "a\n",
+      "expectedEditCount": 0
+    },
+    {
+      "id": "CC-3181",
+      "draftId": "F02",
+      "kind": "formatSourcePatch",
+      "clauses": [
+        "C2-T-069"
+      ],
+      "scenario": "Missing final LF in `a`",
+      "expected": "a patch that inserts the writer's final LF",
+      "status": "staged",
+      "source": "a",
+      "expectedSource": "a\n"
+    },
+    {
+      "id": "CC-3182",
+      "draftId": "F03",
+      "kind": "formatSourcePatch",
+      "clauses": [
+        "C2-T-069"
+      ],
+      "scenario": "Trailing spaces in a paragraph",
+      "expected": "the same bytes as `format`, with unrelated earlier blocks copied",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3183",
+      "draftId": "F04",
+      "kind": "formatSourcePatch",
+      "clauses": [
+        "C2-T-069"
+      ],
+      "scenario": "Two distant formatting changes",
+      "expected": "two edits when the islands are independently safe",
+      "status": "staged",
+      "source": "# A\n\nBetween.\n\n# C\n"
+    },
+    {
+      "id": "CC-3184",
+      "draftId": "F05",
+      "kind": "formatSourcePatch",
+      "clauses": [
+        "C2-T-069"
+      ],
+      "scenario": "Pipe table with `alignTables:true`",
+      "expected": "the aligned writer output and a table-local edit",
+      "status": "staged",
+      "source": "|= Name |= Qty |\n| Apples | 3 |\n",
+      "options": {
+        "alignTables": true
+      }
+    },
+    {
+      "id": "CC-3185",
+      "draftId": "F06",
+      "kind": "formatSourcePatch",
+      "clauses": [
+        "C2-T-069"
+      ],
+      "scenario": "Same table with `alignTables:false`",
+      "expected": "the ordinary writer output, which may have a different patch",
+      "status": "staged",
+      "source": "|= Name |= Qty |\n| Apples | 3 |\n",
+      "options": {
+        "alignTables": false
+      }
+    },
+    {
+      "id": "CC-3186",
+      "draftId": "F07",
+      "kind": "formatSourcePatch",
+      "clauses": [
+        "C2-T-069"
+      ],
+      "scenario": "Source with a noncanonical form that layout preserves",
+      "expected": "default format follows that layout fact and patch matches it",
+      "status": "staged",
+      "source": "* a\n"
+    },
+    {
+      "id": "CC-3187",
+      "draftId": "F08",
+      "kind": "formatSourcePatch",
+      "clauses": [
+        "C2-T-069"
+      ],
+      "scenario": "Same source with `normalize:true`",
+      "expected": "layout is withheld and patch matches normalized output",
+      "status": "staged",
+      "source": "* a\n",
+      "options": {
+        "normalize": true
+      }
+    },
+    {
+      "id": "CC-3188",
+      "draftId": "F09",
+      "kind": "formatSourcePatch",
+      "clauses": [
+        "C2-T-069"
+      ],
+      "scenario": "Source containing a reference whose writer escape procedure adds a backslash",
+      "expected": "the exact C2-W-088 output, not a locally guessed escape",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3189",
+      "draftId": "F10",
+      "kind": "formatSourcePatch",
+      "clauses": [
+        "C2-T-069"
+      ],
+      "scenario": "Source with a writer `structure-unspellable` loss",
+      "expected": "Unresolved with no applicable patch",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3190",
+      "draftId": "F11",
+      "kind": "formatSourcePatch",
+      "clauses": [
+        "C2-T-069"
+      ],
+      "scenario": "Source that exhausts C2-W-133 repair budget",
+      "expected": "Unresolved with `writer-refused`, with no raised limit",
+      "status": "staged"
+    },
+    {
+      "id": "CC-3191",
+      "draftId": "F12",
+      "kind": "formatSourcePatch",
+      "clauses": [
+        "C2-T-069"
+      ],
+      "scenario": "Source that formats to itself despite parse diagnostics",
+      "expected": "zero edits and the diagnostics preserved in the result",
+      "status": "staged"
+    }
+  ]
+}

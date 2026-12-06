@@ -1,6 +1,6 @@
 # Conformance corpus of Carve 0.2
 
-One corpus for every engine. Three core JSON files have one schema (`schema.json`, JSON Schema 2020-12). Each has `$schema`, `kind` and `description`, and one list. `extensions.json` holds the standard extension corpus (see "Extensions"); it is outside the schema and is part of the readiness gate. `diff-render.json` is staged outside the readiness gate.
+One corpus for every engine. Three core JSON files have one schema (`schema.json`, JSON Schema 2020-12). Each has `$schema`, `kind` and `description`, and one list. `extensions.json` holds the standard extension corpus (see "Extensions"); it is outside the schema and is part of the readiness gate. `diff-render.json` and `merge-source-patch.json` are staged outside the readiness gate.
 
 | File | `kind` | List | Made by |
 |---|---|---|---|
@@ -13,6 +13,8 @@ One corpus for every engine. Three core JSON files have one schema (`schema.json
 `writer-escape-sample.json` pins 41 format cases covering the C2-W-088 and C2-W-125 repair families for carve#6579, plus the still divergent carve#6574 reproduction. `node scripts/next2-readiness.mjs --writer-escape-sample --skip-upgrade` runs this fixed sample against the three engines. The clause cases are referenced by ID, so their expected bytes are not copied. In the generated writer table, `when_glued_target_is_tree_node` gives the alternate C2-W-090 placement before a sigil when its following bracket or backtick opens a node of the tree.
 
 `diff-render.json` holds the staged `renderDiff` cases (DR-001 to DR-012). Each case gives `before` and `after` as Carve source to parse with positions off, the render `options`, and exact `expected.html`. Its `status` is `staged`: the readiness runner does not load it, so an engine without this new library call does not fail existing conformance. When an engine implements the call, it runs this file directly; the shared readiness gate can adopt it after all three ports land.
+
+`merge-source-patch.json` holds 68 staged clause cases (CC-3124 to CC-3191) for the four new library calls and `carve merge`: 15 tree merge, 12 command, 15 source-patch creation, 14 application and 12 formatter-patch scenarios. Each case names its deciding C2-T clause, input scenario and expected outcome. The cases are staged because their exact tree and byte-edit fixtures can be materialized only as the engine ports add these calls. The readiness runner does not load them yet; a port must check every case for its surface before activating it in the shared gate.
 
 `id-prefix.json` holds the staged C2-H-223 HTML cases (IP-001 to IP-010). Each case records the output of the current engine in `before` and the output with `idPrefix` in `expected`. Its `status` is `staged`, so the shared readiness runner does not load it until the engines implement the render option. A port runs these cases directly before adopting them into the shared gate.
 

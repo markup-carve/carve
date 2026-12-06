@@ -229,7 +229,7 @@ Explicit raw HTML now needs `rawHtml: true` or `carve render --raw-html`; in 0.1
 ### New library calls
 
 - `positionOf(source, offset)` turns a byte offset into a line and column.
-- `diffTree` returns a standard JSON Patch (RFC 6902), and `applyPatch` applies one. Given a `treeFingerprint`, `applyPatch` refuses a patch made against another tree. The 0.1 change format and three-way merge are gone.
+- `diffTree` returns a standard JSON Patch (RFC 6902), and `applyPatch` applies one. Given a `treeFingerprint`, `applyPatch` refuses a patch made against another tree. The 0.1 change format is gone; 0.2.x restores three-way merge as `mergeTree` with typed conflicts (C2-T-063 to C2-T-064).
 - `prepareLint` lets a caller parse once and reuse the result for lint; `includeRegion` selects a named region from a string. See [Validation](./validation) and [Includes](./includes).
 - `headingId`, `NODE_TYPES`, `VERSION` and `SPEC_VERSION` help tools inspect generated heading ids, AST types and the engine's spec revision. See [AST JSON](./ast-json) and [Versioning](./versioning).
 
