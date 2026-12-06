@@ -257,6 +257,62 @@
       "origin": {
         "ticket": "markup-carve/carve#7706"
       }
+    },
+    {
+      "id": "ticket-carve-js-6318",
+      "format": "bbcode",
+      "input": "a[c][/c]b",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "ab"
+                }
+              ]
+            }
+          ]
+        },
+        "carve": "ab\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-M-069",
+        "C2-W-116"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-js#6318"
+      }
+    },
+    {
+      "id": "ticket-carve-js-6318-icode",
+      "format": "bbcode",
+      "input": "[icode][/icode]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": []
+        },
+        "carve": "\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-M-069",
+        "C2-W-116"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve-js#6318"
+      }
     }
   ]
 }
