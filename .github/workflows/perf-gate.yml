@@ -68,7 +68,7 @@ jobs:
           CARGO_TARGET_DIR="$GITHUB_WORKSPACE/.target-rs-main" cargo build --release --manifest-path engines/carve-rs/Cargo.toml --bin carve
           CARGO_TARGET_DIR="$GITHUB_WORKSPACE/.target-rs-release" cargo build --release --manifest-path engines/carve-rs-release/Cargo.toml --bin carve
       - name: Test the gate
-        run: node --test tests/perf-gate.test.mjs
+        run: node --test tests/perf-gate.test.mjs tests/perf-gate-signal.test.mjs tests/perf-gate-js-warm.test.mjs
       - name: Measure every construct family
         env:
           RELEASE_REF: ${{ steps.releases.outputs.tag }}
