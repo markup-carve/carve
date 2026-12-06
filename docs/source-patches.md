@@ -20,7 +20,7 @@ The version 2 JSON schema describes the wire shape. A patch has `version: 2`, `s
 
 `applySourcePatch(source, patch)` checks the version, original byte count and source fingerprint before any edit. It then checks order, overlap, bounds and UTF-8 boundaries. Two insertions at one offset are refused as ambiguous. A stale or malformed patch throws `CarveSourcePatchError` with a stable `reason` and a `path` into the patch, empty for stale source. No partial source is returned.
 
-Untouched bytes are copied exactly, including ill-formed bytes in byte input. Text input returns text; byte input returns bytes. Applying a patch does not parse the result or normalize line endings. A caller can use `targetTreeFingerprint` to verify its own postcondition.
+Untouched bytes are copied exactly, including ill-formed bytes in byte input. Text input returns text; byte input returns bytes. Applying a patch does not parse the result or normalize line endings. `targetTreeFingerprint` identifies the requested target tree as supplied. A plain reparse can lack its host identity and source geometry, so a caller verifies readback by comparing trees under C2-A-161 after eliding host identity, not by comparing that reparse fingerprint with `targetTreeFingerprint`.
 
 ## Patch the formatter's output
 
