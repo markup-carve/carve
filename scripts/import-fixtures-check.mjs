@@ -72,10 +72,18 @@ function assertCase(entry, format, ids, coveredRows, coveredExamples) {
   }
 }
 function previousManifest() {
+  const base = process.env.IMPORT_FIXTURES_BASE || 'origin/main'
+  const path = 'spec/0.2/conformance/import/manifest.json'
   try {
-    const json = execFileSync('git', ['show', 'origin/main:spec/0.2/conformance/import/manifest.json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+    const json = execFileSync('git', ['show', `${base}:${path}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
     return JSON.parse(json)
-  } catch { return null }
+  } catch (error) {
+    if (process.env.IMPORT_FIXTURES_BASE) {
+      const entries = execFileSync('git', ['ls-tree', '-r', '--name-only', base, '--', path], { cwd: root, encoding: 'utf8' })
+      if (entries.trim()) throw error
+    }
+    return null
+  }
 }
 function assertRatchet(previous, current) {
   if (!previous) return

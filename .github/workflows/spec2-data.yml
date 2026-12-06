@@ -49,5 +49,7 @@ jobs:
         with:
           node-version: 24
       - run: npm run spec2:data
+        env:
+          IMPORT_FIXTURES_BASE: ${{ github.event_name == 'push' && github.event.before || 'origin/main' }}
       # Fetches UnicodeData.txt of the pinned version and regenerates the category ranges.
       - run: npm run spec2:unicode

@@ -987,7 +987,7 @@
         "losses": [
           {
             "code": "structure-unspellable",
-            "path": "/children/0/children/0"
+            "path": "/children/0/children/1"
           }
         ]
       },
