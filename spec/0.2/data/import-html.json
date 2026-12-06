@@ -177,6 +177,7 @@
     {"name": "data-carve-loose", "comes_back": "spacing by C2-M-033: a loose list reads as tight if no item begins with an attribute-free `<p>` and no item holds more than one block that is no list", "clauses": ["C2-H-186", "C2-M-091"]},
     {"name": "data-carve-raw", "comes_back": "the payload as text", "clauses": ["C2-H-186", "C2-M-091"]},
     {"name": "data-carve-ref", "comes_back": "an inline link or image with its `href`, `src` and `title`; no definition is rebuilt", "clauses": ["C2-H-186", "C2-M-091"]},
+    {"name": "data-carve-ref-attrs", "comes_back": "as `data-carve-ref`: the attributes the definition merged stand on each link or image", "clauses": ["C2-H-186", "C2-M-091"]},
     {"name": "data-carve-ref-collapsed", "comes_back": "as `data-carve-ref`", "clauses": ["C2-H-186", "C2-M-091"]},
     {"name": "data-carve-ref-shortcut", "comes_back": "as `data-carve-ref`", "clauses": ["C2-H-186", "C2-M-091"]},
     {"name": "data-carve-snippet", "comes_back": "the copied content as ordinary content in place of each use", "clauses": ["C2-H-186", "C2-M-091"]},

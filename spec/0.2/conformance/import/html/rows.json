@@ -6991,6 +6991,50 @@
       }
     },
     {
+      "id": "row-losses-data-carve-ref-attrs",
+      "format": "html",
+      "input": "<p><a href=\"/u\" class=\"c\">x</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "href": "/u",
+                  "attrs": {
+                    "classes": [
+                      "c"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "[x](/u){.c}\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-ref-attrs"
+      }
+    },
+    {
       "id": "row-losses-data-carve-ref-collapsed",
       "format": "html",
       "input": "<p><a href=\"/u\">x</a></p>",

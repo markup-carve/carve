@@ -117102,6 +117102,92 @@
   "options": {},
   "expected": {"notReported": ["plus-refused"]},
   "from": []
+ },
+ {
+  "id": "CC-3279",
+  "clauses": ["C2-H-224", "C2-H-141", "C2-H-140"],
+  "why": "C2-H-224: Under `roundtrip` a resolved reference whose definition has attributes or a `lang` (C2-H-141) carries `data-carve-ref-attrs` after its other reference carriers.",
+  "summary": "a shortcut reference whose definition has a class carries the definition attributes under roundtrip (carve#7441)",
+  "input": "[a]: /url\n  \"Title\"\n  {.c}\n\nSee [a].",
+  "options": {"roundtrip": true},
+  "expected": {"html": "<p>See <a href=\"/url\" title=\"Title\" data-carve-ref=\"a\" data-carve-ref-shortcut data-carve-ref-attrs=\"{.c}\" class=\"c\">a</a>.</p>", "children": [{"type": "link_reference_definition", "key": "a", "namespace": "link", "href": "/url", "tooltip": "Title", "attrs": {"classes": ["c"]}}, {"type": "paragraph", "children": [{"type": "text", "value": "See "}, {"type": "link", "key": "a", "namespace": "link", "refForm": "shortcut", "children": [{"type": "text", "value": "a"}], "href": "/url", "tooltip": "Title"}, {"type": "text", "value": "."}]}]},
+  "from": []
+ },
+ {
+  "id": "CC-3280",
+  "clauses": ["C2-H-224", "C2-H-141"],
+  "why": "C2-H-224: Under `roundtrip` a resolved reference whose definition has attributes or a `lang` (C2-H-141) carries `data-carve-ref-attrs` after its other reference carriers. ... the definition, not the merge, so an id or a key that the reference overrides stays in it.",
+  "summary": "the definition attributes carrier holds the definition, also where the reference overrides an id, a key and the language (carve#7441)",
+  "input": "![b][a]{#i :fr k=2}\n\n{#d .c :de k=1}\n[a]: /i.png",
+  "options": {"roundtrip": true},
+  "expected": {"html": "<img src=\"/i.png\" alt=\"b\" data-carve-ref=\"a\" data-carve-ref-attrs=\"{#d .c :de k=1}\" id=\"i\" class=\"c\" lang=\"fr\" k=\"2\">", "children": [{"type": "paragraph", "children": [{"type": "image", "key": "a", "namespace": "link", "refForm": "full", "alt": "b", "attrs": {"id": "i", "keyValues": [["k", "2"]]}, "lang": "fr", "src": "/i.png"}], "role": "image"}, {"type": "link_reference_definition", "key": "a", "namespace": "link", "href": "/i.png", "attrs": {"id": "d", "classes": ["c"], "keyValues": [["k", "1"]]}, "lang": "de"}]},
+  "from": []
+ },
+ {
+  "id": "CC-3281",
+  "clauses": ["C2-H-225", "C2-H-191", "C2-H-185", "C2-H-188"],
+  "why": "C2-H-225: Where the importer reads `data-carve-ref-attrs`, the reference keeps of the element's attributes only those that the merge of C2-H-141 needs beside the value to give them ... The read-back of a collapsed or shortcut form (C2-H-185) writes the reference with its own attributes: so a shortcut use whose definition carries a class keeps its form.",
+  "summary": "unchanged round-trip HTML of a shortcut use whose definition has a class keeps the shortcut form and the definition class (carve#7441)",
+  "kind": "import",
+  "html": "<p>See <a href=\"/url\" title=\"Title\" data-carve-ref=\"a\" data-carve-ref-shortcut data-carve-ref-attrs=\"{.c}\" class=\"c\">a</a>.</p>",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "children": [{"type": "text", "value": "See "}, {"type": "link", "children": [{"type": "text", "value": "a"}], "href": "/url", "key": "a", "namespace": "link", "refForm": "shortcut"}, {"type": "text", "value": "."}]}, {"type": "link_reference_definition", "key": "a", "namespace": "link", "href": "/url", "tooltip": "Title", "attrs": {"classes": ["c"]}}], "carve": "See [a].\n\n{.c}\n[a]: /url \"Title\"\n", "diagnostics": [], "diagnosticsComplete": true},
+  "from": []
+ },
+ {
+  "id": "CC-3282",
+  "clauses": ["C2-H-225", "C2-H-191"],
+  "why": "C2-H-225: Where the importer reads `data-carve-ref-attrs`, the reference keeps of the element's attributes only those that the merge of C2-H-141 needs beside the value to give them",
+  "summary": "the reference keeps its own id and key beside the definition attributes, and the definition gets them back (carve#7441)",
+  "kind": "import",
+  "html": "<p><a href=\"/u\" data-carve-ref=\"a\" data-carve-ref-shortcut data-carve-ref-attrs=\"{.c k=1}\" class=\"c\" k=\"1\">a</a> and <a href=\"/u\" data-carve-ref=\"a\" data-carve-ref-attrs=\"{.c k=1}\" id=\"i\" class=\"c d\" k=\"2\">b</a></p>",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "children": [{"type": "link", "children": [{"type": "text", "value": "a"}], "href": "/u", "key": "a", "namespace": "link", "refForm": "shortcut"}, {"type": "text", "value": " and "}, {"type": "link", "children": [{"type": "text", "value": "b"}], "href": "/u", "key": "a", "namespace": "link", "refForm": "full", "attrs": {"id": "i", "classes": ["d"], "keyValues": [["k", "2"]]}}]}, {"type": "link_reference_definition", "key": "a", "namespace": "link", "href": "/u", "attrs": {"classes": ["c"], "keyValues": [["k", "1"]]}}], "carve": "[a] and [b][a]{#i .d k=2}\n\n{.c k=1}\n[a]: /u\n", "diagnostics": [], "diagnosticsComplete": true},
+  "from": []
+ },
+ {
+  "id": "CC-3283",
+  "clauses": ["C2-H-225", "C2-H-195"],
+  "why": "C2-H-225: An id, a `lang`, a class or a key of the reference that the definition also gives is not told apart from it and comes back on the definition alone (C2-H-195 row 14).",
+  "summary": "a key the reference and its definition both give comes back on the definition alone (carve#7441)",
+  "kind": "import",
+  "html": "<p><a href=\"/u\" data-carve-ref=\"r\" data-carve-ref-attrs=\"{k=1}\" k=\"1\">x</a></p>",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "children": [{"type": "link", "children": [{"type": "text", "value": "x"}], "href": "/u", "key": "r", "namespace": "link", "refForm": "full"}]}, {"type": "link_reference_definition", "key": "r", "namespace": "link", "href": "/u", "attrs": {"keyValues": [["k", "1"]]}}], "carve": "[x][r]\n\n{k=1}\n[r]: /u\n", "diagnostics": [], "diagnosticsComplete": true},
+  "from": []
+ },
+ {
+  "id": "CC-3284",
+  "clauses": ["C2-H-185", "C2-H-186", "C2-M-009"],
+  "why": "C2-H-185: A carrier whose value is malformed, which contradicts the HTML around it or which contradicts another carrier of its element is ignored. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+  "summary": "a definition attributes carrier that is no attribute block is ignored, and the shortcut form whose class makes a span is ignored too (carve#7441)",
+  "kind": "import",
+  "html": "<p>x <a href=\"/u\" data-carve-ref=\"b\" data-carve-ref-shortcut data-carve-ref-attrs=\"{.c\" class=\"c\">b</a></p>",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "children": [{"type": "text", "value": "x "}, {"type": "link", "children": [{"type": "text", "value": "b"}], "href": "/u", "key": "b", "namespace": "link", "refForm": "full", "attrs": {"classes": ["c"]}}]}, {"type": "link_reference_definition", "key": "b", "namespace": "link", "href": "/u"}], "carve": "x [b][b]{.c}\n\n[b]: /u\n", "diagnostics": [{"code": "import-carrier-ignored", "channel": "render-loss", "severity": "warning", "line": 1, "column": 6}, {"code": "import-carrier-ignored", "channel": "render-loss", "severity": "warning", "line": 1, "column": 6}], "diagnosticsComplete": true},
+  "from": []
+ },
+ {
+  "id": "CC-3285",
+  "clauses": ["C2-H-185", "C2-H-186", "C2-M-009"],
+  "why": "C2-H-185: A carrier whose value is malformed, which contradicts the HTML around it or which contradicts another carrier of its element is ignored. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+  "summary": "a definition attributes carrier whose classes the element does not start with is ignored (carve#7441)",
+  "kind": "import",
+  "html": "<p><a href=\"/u\" data-carve-ref=\"b\" data-carve-ref-attrs=\"{.c}\" class=\"d c\">x</a></p>",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "children": [{"type": "link", "children": [{"type": "text", "value": "x"}], "href": "/u", "key": "b", "namespace": "link", "refForm": "full", "attrs": {"classes": ["d", "c"]}}]}, {"type": "link_reference_definition", "key": "b", "namespace": "link", "href": "/u"}], "carve": "[x][b]{.d .c}\n\n[b]: /u\n", "diagnostics": [{"code": "import-carrier-ignored", "channel": "render-loss", "severity": "warning", "line": 1, "column": 4}], "diagnosticsComplete": true},
+  "from": []
+ },
+ {
+  "id": "CC-3286",
+  "clauses": ["C2-H-192", "C2-H-186", "C2-M-009"],
+  "why": "C2-H-192: The first element decides the definition. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+  "summary": "a later element whose definition attributes carrier differs from the first element of its key is read without it (carve#7441)",
+  "kind": "import",
+  "html": "<p><a href=\"/u\" data-carve-ref=\"b\" data-carve-ref-attrs=\"{.c}\" class=\"c\">x</a> <a href=\"/u\" data-carve-ref=\"b\" data-carve-ref-attrs=\"{.d}\" class=\"d\">y</a></p>",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "children": [{"type": "link", "children": [{"type": "text", "value": "x"}], "href": "/u", "key": "b", "namespace": "link", "refForm": "full"}, {"type": "text", "value": " "}, {"type": "link", "children": [{"type": "text", "value": "y"}], "href": "/u", "key": "b", "namespace": "link", "refForm": "full", "attrs": {"classes": ["d"]}}]}, {"type": "link_reference_definition", "key": "b", "namespace": "link", "href": "/u", "attrs": {"classes": ["c"]}}], "carve": "[x][b] [y][b]{.d}\n\n{.c}\n[b]: /u\n", "diagnostics": [{"code": "import-carrier-ignored", "channel": "render-loss", "severity": "warning", "line": 1, "column": 80}], "diagnosticsComplete": true},
+  "from": []
  }
  ]
 }
