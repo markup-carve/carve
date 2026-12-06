@@ -18,8 +18,6 @@
           "test-html-74627a459a-strict",
           "test-html-96e94c6b10-strict",
           "test-html-d89db692b1-strict",
-          "ticket-carve-js-6165",
-          "ticket-carve-js-6191",
           "ticket-carve-js-6319",
           "ticket-carve-php-6554"
         ],
@@ -78,8 +76,6 @@
           "ticket-carve-7681",
           "ticket-carve-7683",
           "ticket-carve-7686-table",
-          "ticket-carve-js-6165",
-          "ticket-carve-js-6191",
           "ticket-carve-php-6396",
           "ticket-carve-php-6495",
           "ticket-carve-php-6554",
@@ -88,8 +84,6 @@
         ],
         "rs": [
           "ticket-carve-7441",
-          "ticket-carve-js-6165",
-          "ticket-carve-js-6191",
           "ticket-carve-js-6319",
           "ticket-carve-php-6554"
         ]
@@ -559,9 +553,9 @@
             "markup-carve/carve-js#6191"
           ],
           "fails": {
-            "js": 2,
-            "php": 2,
-            "rs": 2
+            "js": 0,
+            "php": 0,
+            "rs": 0
           }
         },
         {
