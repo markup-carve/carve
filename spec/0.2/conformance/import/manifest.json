@@ -80,18 +80,12 @@
         "rs": [
           "test-html-001ef85677",
           "test-html-1e088d7fea",
-          "test-html-205a8ceb71",
           "test-html-22fe25b2bb",
-          "test-html-2d18986c6f",
           "test-html-49b00cf785",
-          "test-html-52ef8d9f0c",
           "test-html-5ab80434f5",
-          "test-html-6d07eef488",
           "test-html-74627a459a",
           "test-html-87a8a50748",
           "test-html-96e94c6b10",
-          "test-html-9c93d23c81",
-          "test-html-a4b468b0e8",
           "test-html-ac8334a96b",
           "test-html-b043ef145b",
           "test-html-c0df670900",
@@ -222,7 +216,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 6
+            "rs": 0
           }
         },
         {
