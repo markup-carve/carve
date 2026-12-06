@@ -21,6 +21,7 @@ Releases before 0.1.6 are archived in
 - Definition attributes merged into a reference survive the HTML round trip in `data-carve-ref-attrs`, and the rebuilt definition subtracts only what it keeps (C2-H-224, C2-H-225, #7716, #7719).
 - Clause cases correct the render-view origin of a block snippet use and a paragraph position (CC-3019, CC-3021, #7620, #7627), pin a lazy list marker line below a quoted list in a description or footnote (#7640), and the final-brace lint range of an unmatched quoted attribute (#7691, #7697).
 - Caption cross-reference titles use later number marks, header hard breaks format stably, and a task item without text gets an accessible name (#7647, #7677).
+- HTML import refuses an `allowLosses` value that is no render-loss code and a `maxLosses` that is no count, as the render does (C2-H-204, C2-H-205, #7735).
 
 ### Improvements
 
