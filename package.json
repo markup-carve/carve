@@ -33,7 +33,7 @@
   "devDependencies": {
     "@markup-carve/carve": "github:markup-carve/carve-js#ac785290cc65b52d9a9413bb6c4b6f9c7b665311",
     "@markup-carve/carve-css": "github:markup-carve/carve-css#b95e688b0659799952b2149ebd94ae3c8cea85c6",
-    "@markup-carve/carve-grammars": "github:markup-carve/carve-grammars#0720b8df3c3acb39a377fec56da6baab7f7bfb0d",
+    "@markup-carve/carve-grammars": "github:markup-carve/carve-grammars#73dd5b500ce3fe225a5f64ba4e24f92f1acff649",
     "@markup-carve/vite-plugin-carve": "git+https://github.com/markup-carve/vite-plugin-carve.git#190ca99bb1cecd98647d0aa468a7f9d4112538b5",
     "@mermaid-lint/cli": "^0.53.1",
     "ajv": "^8.20.0",
