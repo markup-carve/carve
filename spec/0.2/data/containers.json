@@ -168,6 +168,10 @@
         "C2-B-058",
         "C2-B-061",
         "C2-B-062",
+        "C2-B-241",
+        "C2-B-242",
+        "C2-B-245",
+        "C2-B-251",
         "C2-H-034",
         "C2-H-035",
         "C2-B-190"
@@ -181,7 +185,7 @@
       "closes_on": ["blank_line_without_mark", "interrupter_without_mark", "caption_line_without_mark", "list_marker_without_mark_inside_item", "container_end"],
       "body": "blocks",
       "counts_toward_depth": true,
-      "clauses": ["C2-B-003", "C2-B-008", "C2-B-018", "C2-B-021", "C2-B-025", "C2-B-026", "C2-B-031", "C2-B-032", "C2-B-190"]
+      "clauses": ["C2-B-003", "C2-B-008", "C2-B-018", "C2-B-021", "C2-B-025", "C2-B-026", "C2-B-031", "C2-B-032", "C2-B-190", "C2-B-242", "C2-B-245", "C2-B-251"]
     },
     {
       "name": "quote_fence",

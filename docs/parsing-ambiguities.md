@@ -661,9 +661,9 @@ Some other text
 
 ## The plus sign `+`
 
-`+` is not a Carve bullet (unlike Markdown and Djot). Carve bullets are `-` and `*`. In 0.2 the plus sign has one block role left: a line that starts with `+` and ends with a pipe, directly below a table row, is a table continuation row. Every other line that starts with `+` is text.
+`+` is not a Carve bullet (unlike Markdown and Djot). Carve bullets are `-` and `*`. In 0.2 a lone `+` at document column 0 directly under a list item or quote can attach the next block (C2-B-240 to C2-B-253). A line that starts with `+` and ends with a pipe directly below a table row is a table continuation row. Other plus lines are text.
 
-<!-- carve-sample {"lint":"shows the old + continuation line as text","fmtSkip":"keeps the 0.1 + line as typed"} -->
+<!-- carve-sample {"lint":"shows a plus attachment or a refused plus","fmtSkip":"pending plus attachment engine port"} -->
 ::: compare
 ```crv
 - item
@@ -991,7 +991,7 @@ These 0.1 ambiguities no longer exist:
 
 - **Bare `_`, `~` and `=` delimiters.** Only `/` and `*` are bare delimiters (C2-I-046); underline, strike and highlight are always braced, `{_u_}`, `{~s~}`, `{=h=}`. `npx carve upgrade` adds the braces.
 - **A caption after a blank line.** A caption must stand directly below its block (C2-B-149); after a blank line it is text and `unattached-caption` reports it. `npx carve upgrade` removes the blank line.
-- **The `+` list-continuation marker.** A lone `+` line is text (C2-B-059). `npx carve upgrade` replaces it with a blank line and indents the block into its item.
+- **The broad 0.1 `+` continuation marker.** Only the narrow column-0 forms of C2-B-240 to C2-B-253 returned. `npx carve upgrade` still replaces 0.1 spellings with blank lines and indentation.
 - **Headings, quotes, attribute lines and definitions interrupting a paragraph.** They are lazy lines (C2-B-024). `npx carve upgrade` adds the blank line.
 - **Nothing folds into a heading.** A heading takes indented lines below it as a label (C2-B-234).
 - **Invalid bare same-kind nesting.** A kind nests in itself (C2-I-051).

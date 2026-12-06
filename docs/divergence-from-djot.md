@@ -445,9 +445,9 @@ intro
 
 **Why.** Two traps disappear. A lone dash used as a separator or placeholder no longer becomes a one-item list, and trailing whitespace stops carrying meaning, so an editor that strips it cannot change `- ` into something else.
 
-### `+` is text
+### `+` is not a bullet
 
-Djot and CommonMark accept `+` as a third bullet. Carve bullets are `-` and `*` only. Carve 0.1 used a lone `+` as a continuation marker that attached the next block to a list item; 0.2 removed it, and a line starting with `+` is text unless it continues a table row (C2-B-059). Later blocks of an item are indented under its text instead, as in Djot. [Upgrading from 0.1](./upgrade-0-2) shows the rewrite.
+Djot and CommonMark accept `+` as a third bullet. Carve bullets are `-` and `*` only. Carve 0.1 used a broader `+` continuation marker. In 0.2, a lone `+` at column 0 directly under a list item or quote attaches the next block when that block starts at column 0 (C2-B-240 to C2-B-253). A table continuation row also starts with `+` (C2-B-175). Other plus lines are text. The canonical form indents later blocks under the item text. [Upgrading from 0.1](./upgrade-0-2) shows the rewrite.
 
 ### No parenthesized ordered markers
 
@@ -678,7 +678,7 @@ A description holds as many blocks as a Djot body does:
 ```
 :::
 
-The marks of the two languages do not mix: a Djot `: term` line followed by a blank line is a description line with no term above it in Carve, which is text, and `djot-definition-list` can report it. Two colons for a term and one for a description leave three colons for a div. Carve 0.1 also attached a following block with a lone `+`; 0.2 removed that, and the indented form is the only one.
+The marks of the two languages do not mix: a Djot `: term` line followed by a blank line is a description line with no term above it in Carve, which is text, and `djot-definition-list` can report it. Two colons for a term and one for a description leave three colons for a div. Carve 0.1 also attached a following block with a broader `+` form. Carve 0.2 keeps only the column-0 form directly under an item or quote (C2-B-240 to C2-B-253); canonical output uses indentation.
 
 ### Footnote labels
 

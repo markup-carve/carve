@@ -167,7 +167,40 @@ B.  need two spaces
 - step two
 ```
 
-`+` lines have no meaning in 0.2: indent a block under the item to attach it.
+A lone `+` at column 0 directly under an item or quote can attach the next block. The canonical form uses a blank line and the container prefix; `carve fmt` and `carve fix` write that form (C2-B-240 to C2-B-253).
+
+### Attaching a block with `+`
+
+A column-0 `+` directly under an item or quote stands for a blank line and that container's indentation. The next block must start at column 0. A marker-line `+` needs its block on the next physical line. These four examples use the short form:
+
+````text
+- Step one
++
+```sh
+make
+```
+- Step two
+````
+
+```text
+> Quote
++
+More text
+```
+
+````text
+- +
+```sh
+make
+```
+````
+
+```text
+- [ ] +
+Text
+```
+
+`- +` followed by an indented line, `> +`, and a `+` after a blank line stay text. The 0.1 form inside descriptions and footnotes did not return.
 
 ### Task items
 

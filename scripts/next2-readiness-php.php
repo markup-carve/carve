@@ -10,6 +10,16 @@ use MarkupCarve\Carve2\Json\TreeEncoder;
 use MarkupCarve\Carve2\Json\TreeReader;
 use MarkupCarve\Carve2\Snippet\Expander as SnippetExpander;
 
+function withoutSourcePositions(array $value): array
+{
+    $result = [];
+    foreach ($value as $key => $child) {
+        if (in_array($key, ['pos', 'segments', 'srcByteLength'], true)) continue;
+        $result[$key] = is_array($child) ? withoutSourcePositions($child) : $child;
+    }
+    return $result;
+}
+
 $engine = getenv('CARVE_PHP_DIR');
 if (!$engine || !is_file($engine . '/vendor/autoload.php')) {
     fwrite(STDERR, "CARVE_PHP_DIR must be an installed next2 checkout\n");
@@ -245,6 +255,10 @@ function runCase(array $case): array
     }
     try {
         switch ($kind) {
+            case 'equivalent':
+                $first = json_decode(Carve2::toJson($source, parseOptions($options)), true, 4096, JSON_THROW_ON_ERROR);
+                $second = json_decode(Carve2::toJson($case['equivalentInput'], parseOptions($options)), true, 4096, JSON_THROW_ON_ERROR);
+                return ['applies' => withoutSourcePositions($first) === withoutSourcePositions($second)];
             case 'migrate':
                 if (!method_exists(Carve2::class, 'migrateTree')) {
                     return ['unsupported' => 'migrate has no 0.2 PHP API'];

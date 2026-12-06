@@ -23,7 +23,7 @@ Terms:
 - The *indent* of a line is the column of its first character that is not a space or a tab. Indent that remains after the prefixes of the open containers is skipped before the shape of a line is tested, so a heading, a quote, a table row or a list marker may stand at any indent. The clauses that pin a column say so: a definition and a frontmatter opener stand at column 0 (C2-B-081, C2-B-161).
 - A marker, a mark or an opener that needs *content* needs at least one character that is not a space or a tab behind it on its line. Spaces and tabs alone are no content, since they are dropped at the end of a line (C2-I-002).
 
-**C2-B-001** The role of a line depends only on that line, the stack of open blocks and five facts the scanner keeps about the lines directly above. The stack of open blocks is the open containers and, innermost, the open leaf with what its opener set: the kind of the leaf, the first line and the line count of a text leaf (C2-B-017, C2-B-157), the marker column of a label (C2-B-234), the part of its tail an open link definition may still take (C2-B-083), the closer and the opener column of a fence (C2-B-109, C2-B-110), and the rows and head of a table (C2-B-178, C2-B-187). The five facts are: whether the line is line 1 of the document (C2-B-161), the pending attribute lines (C2-B-090), the number of blank lines directly above (C2-B-052), the block that closed directly above, for a caption (C2-B-146), and the blank lines held back at the end of an opaque body (C2-B-113). The blank-line count and pending attribute lines also decide a typed metadata opener after line 1 (C2-B-232, C2-B-233). A pending attribute line waits for the next line (C2-B-092); no other block fact waits for a later line.
+**C2-B-001** The role of a line depends only on that line, the stack of open blocks and six facts the scanner keeps about the lines directly above. The stack of open blocks is the open containers and, innermost, the open leaf with what its opener set: the kind of the leaf, the first line and the line count of a text leaf (C2-B-017, C2-B-157), the marker column of a label (C2-B-234), the part of its tail an open link definition may still take (C2-B-083), the closer and the opener column of a fence (C2-B-109, C2-B-110), and the rows and head of a table (C2-B-178, C2-B-187). The six facts are: whether the line is line 1 of the document (C2-B-161), the pending attribute lines (C2-B-090), a pending plus form (C2-B-243), the number of blank lines directly above (C2-B-052), the block that closed directly above, for a caption (C2-B-146), and the blank lines held back at the end of an opaque body (C2-B-113). The blank-line count and pending attribute lines also decide a typed metadata opener after line 1 (C2-B-232, C2-B-233). A pending attribute line and a pending plus form wait for a later line (C2-B-092, C2-B-243); no other block fact does.
 
 **C2-B-003** Columns count code points from 0, starting after the quote marks of the open quotes: column 0 of quoted content is the column directly behind the innermost quote mark and its one space.
 
@@ -248,7 +248,7 @@ An *interrupter* is a line that ends an open paragraph without a blank line. The
 
 **Exception C2-B-022** A description list is not a list for interrupter (b): a list marker at its column, directly after term or description text, is a lazy line, and `list-marker-without-blank-line` reports it.
 
-**C2-B-024** Every line that is not one of the six interrupters and not a region marker line (C2-B-137) is a lazy line of an open paragraph. These lines are no interrupters and so are lazy lines: a heading, a quote, an attribute line, a definition, an include directive, a leaf extension line (C2-B-239), a block snippet use (C2-B-237), a `%%` comment other than a region marker (C2-B-137), and a list marker that interrupter (b) does not take (C2-B-015). An open stanza of a line block takes lazy lines as an open paragraph does, as in 0.1, except a heading, a quote, an attribute line and a definition, which end the stanza: `- ::: |`, `  a`, `b` is one stanza of two lines in the item. A lazy include directive or list marker is a line of text of the stanza (C2-B-123). So is a lazy snippet use, whose use is an inline use (C2-I-128). A lazy `%%` line, one that the container of the line block does not own, is a comment-only line (C2-B-137) and no line of the stanza: its comment is an inline child at the end of the `line` above it, and the stanza goes on below it. A `%%` line that the container owns is a line of the body and is text (C2-B-135).
+**C2-B-024** Every line that is not one of the six interrupters and not a region marker line (C2-B-137) is a lazy line of an open paragraph. A plus line refused under C2-B-242 or C2-B-244 follows this rule as text. These lines are no interrupters and so are lazy lines: a heading, a quote, an attribute line, a definition, an include directive, a leaf extension line (C2-B-239), a block snippet use (C2-B-237), a `%%` comment other than a region marker (C2-B-137), and a list marker that interrupter (b) does not take (C2-B-015). An open stanza of a line block takes lazy lines as an open paragraph does, as in 0.1, except a heading, a quote, an attribute line and a definition, which end the stanza: `- ::: |`, `  a`, `b` is one stanza of two lines in the item. A lazy include directive or list marker is a line of text of the stanza (C2-B-123). So is a lazy snippet use, whose use is an inline use (C2-I-128). A lazy `%%` line, one that the container of the line block does not own, is a comment-only line (C2-B-137) and no line of the stanza: its comment is an inline child at the end of the `line` above it, and the stanza goes on below it. A `%%` line that the container owns is a line of the body and is text (C2-B-135).
 
 `b` is not indented, so the item does not own it, but it is a lazy line of the open stanza, and the item stays open (C2-B-024).
 
@@ -1407,7 +1407,7 @@ Example 246 (unverified)
 
 **C2-B-051** One or two blank lines do not end a bullet list, an ordered list or a description list.
 
-**C2-B-052** Three or more blank lines before a marker at the list's column end the list, and that marker starts a new one.
+**C2-B-052** Three or more blank lines before a marker at the list's column end the list, and that marker starts a new one. An effective standalone plus counts as a blank line in its host (C2-B-245).
 
 **C2-B-053** Two lists of the same kind in one container, with nothing between them but fewer than three blank lines and comment-only lines (C2-B-137), are one list. Any other block between them keeps them apart, a `%%%` block at column 0 among them, which sits at top level (C2-B-014, C2-B-228).
 
@@ -1577,7 +1577,7 @@ Example 270 (generated)
 
 **C2-B-058** A marker line that holds another marker with content has a nested list as the item's first block.
 
-**C2-B-059** A line that starts with `+` is text unless it is a table continuation row (C2-B-175).
+**C2-B-059** A `+` is text unless C2-B-240 to C2-B-253 attach a block, or C2-B-175 takes it as a table continuation row.
 
 **C2-B-060** An ordered nested list may start at any number.
 
@@ -1709,9 +1709,39 @@ Example 57 (generated)
 
 :::
 
+## Attaching a block with plus
+
+**C2-B-240** A standalone plus is `+` at document column 0 followed only by spaces and tabs. A plus behind a quote mark or indentation is no standalone plus.
+
+**C2-B-241** A marker-line plus is a list item marker followed by its separator, an optional task box (C2-B-046), then `+` and only spaces and tabs. The item may be nested or ordered. The required character after a task box stays behind the box in the merged line (C2-B-046, C2-B-252). `> +` is no marker-line plus.
+
+**C2-B-242** Test a standalone plus against the open stack at the start of its line, after an opaque body, an open line block and a table continuation row have had their turn (C2-B-123, C2-B-131, C2-B-175), before line ownership closes a container (C2-B-025, C2-B-026). Its host is the innermost open container only if that container is a list item or quote. Its preceding physical line must exist and must be neither blank nor made only of quote marks. The plus closes nothing by itself. A marker-line plus hosts itself in its own item. Test both forms only outside an attachment region (C2-B-246).
+
+**C2-B-243** Hold a standalone or marker-line plus pending until the next line block structure sees. Comment-only lines do not settle it (C2-B-137). A marker-line plus still needs its target on the next physical line (C2-B-244).
+
+**C2-B-244** A pending plus takes effect only when its host exists and the next line seen by block structure is nonblank, is no region marker (C2-B-217), and starts at document column 0. A marker-line plus also refuses a sibling marker of its own list (C2-B-015), an attribute line, or an intervening comment-only line. Otherwise the standalone plus is ordinary text, and the marker-line plus is item text `+`: `- +` followed by `- -` gives two items whose texts are `+` and `-`.
+
+**C2-B-245** An effective standalone plus adds no text or node. It reads as a blank line in its host, closing an open paragraph and settling pending attributes there before the next line (C2-B-092). It counts as a blank line for C2-B-052 and C2-B-062. An effective marker-line plus adds no text or node and reads as the merged marker line of C2-B-252, without a blank line.
+
+**C2-B-246** The attachment region begins at the line after a standalone plus, including skipped comment-only lines, or on the merged marker line of a marker-line plus. Classify each prospective region line using the continuation prefix of C2-B-251 and the current parse state. The target is the first block opened there. Leading attribute and comment-only lines belong to the region; if attributes settle as a paragraph, that paragraph is the target. For a marker-line plus, the host item and its list are not the target. For a standalone plus, even a first line with the host list's marker opens the target: `- Step` / `+` / `- detail` starts a nested list.
+
+**C2-B-247** Before a target opens, test a region marker's ownership on its authored line (C2-B-217). If it closes the host, end the region before it and settle pending attributes as a paragraph in the host (C2-B-092). Otherwise classify the marker with its virtual prefix and keep the attributes pending.
+
+**C2-B-248** After the target opens, a line in an open fence, div or comment body of the region, including its closer and blank lines, belongs to the region (C2-B-109 to C2-B-113). An unclosed body runs to the end of input. Otherwise a marker that continues the host item's list without the prefix ends the region (C2-B-015). Thus `- a` / `+` / an unclosed fence / `- b` keeps `- b` as code.
+
+**C2-B-249** A caption of the target and its continuation lines belong to the region (C2-B-146). Comment-only lines after a captionable target closes belong to the region while that target remains eligible for a caption. A member line whose virtual reading places it in the target or its descendant also belongs to the region.
+
+**C2-B-250** Every other line ends the region: a blank line outside an open body, a sibling block in the host, or a line that closes the target without belonging to it. End of input also ends it. Pending leading attributes then settle under C2-B-092; the ending line is read without a prefix. Each decision uses only the current line and parse state.
+
+**C2-B-251** Build the host's continuation prefix through every open ancestor from outside in (C2-B-008). Start at column 0. For a quote, emit `> ` and reset the column; for an item, description or footnote body, emit spaces to its content column (C2-B-025, C2-B-027). A div and list wrapper emit nothing. A task box does not widen an item's content column (C2-B-027). The prefix contains no tabs. Thus `- a` gives two spaces, `10. a` gives four, `> - a` gives `>   `, and a quote in a footnote keeps the footnote's indentation before `> `. Tabs in a region line use stops from the virtual line's start (C2-B-004, C2-B-005).
+
+**C2-B-252** Construct the plus-free form `D'` with the host prefix `P` of C2-B-251 and `B`, which is `P` without trailing spaces and tabs. Replace an effective standalone plus line's content with `B`. For a marker-line plus, merge all bytes before its `+` with the target's first physical line, keep that target line's terminator and drop the marker line's terminator. Prepend `P` to every other nonblank region line and replace each blank region line's content with `B`; keep their terminators. `- +` / `text` becomes `- text`, and `> a` / `+` / `> b` becomes `> a` / `>` / `> > b`.
+
+**C2-B-253** A `+` produced in `D'`, including one on a merged marker line, is escaped as `\+` if it would otherwise take effect under C2-B-240 to C2-B-244. It remains text. After removing `pos`, `segments` and `srcByteLength` from both trees, `parse(D)` and `parse(D')` agree on every remaining field, including resolution fields and `paragraph.role`.
+
 ## Tightness
 
-**C2-B-062** A list is loose only when a blank line stands between two of its items, so a list with one item is tight.
+**C2-B-062** A list is loose only when a blank line stands between two of its items, so a list with one item is tight. An effective standalone plus is a blank line inside its host item and does not loosen that list (C2-B-245).
 
 A tight list writes a paragraph bare only when it is the first block of its item (C2-H-034); a loose list gives every paragraph `<p>` (C2-H-035).
 
@@ -7014,6 +7044,7 @@ Budget: at most 25 exceptions. Every normative statement of the chapter has a cl
 | Task items | 3 | 0 | 1 | 5 |
 | Siblings, adjacency and the three-blank-line boundary | 7 | 1 | 6 | 1 |
 | Nested lists and the marker line | 5 | 0 | 5 | 1 |
+| Attaching a block with plus | 14 | 0 | 0 | 0 |
 | Tightness | 3 | 0 | 2 | 3 |
 | Description lists | 14 | 0 | 12 | 5 |
 | Definitions | 9 | 0 | 7 | 12 |
@@ -7030,9 +7061,9 @@ Budget: at most 25 exceptions. Every normative statement of the chapter has a cl
 | Tables | 35 | 0 | 22 | 21 |
 | The fallback rule | 2 | 0 | 3 | 1 |
 | Facts set at close | 1 | 0 | 2 | 0 |
-| **Total** | **218** | **8** | **170** | **127** |
+| **Total** | **232** | **8** | **170** | **127** |
 
-The chapter has 218 clauses, and 8 exceptions against a budget of 25. The clause count includes the exceptions. Clause ids are stable: a clause added after id 191 takes the next free number and stands at the end of its section, so ids are not in document order from there on. Freeze candidate 4 deleted C2-B-006, C2-B-023, C2-B-047, C2-B-056, C2-B-134, C2-B-139, C2-B-142, C2-B-143 and C2-B-177, and freeze candidate 5 deleted C2-B-086, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-B-002, C2-B-063, C2-B-064, C2-B-094, C2-B-099, C2-B-103, C2-B-114, C2-B-129, C2-B-144 and C2-B-150, whose rule other clauses state or give; their ids are not reused.
+The chapter has 232 clauses, and 8 exceptions against a budget of 25. The clause count includes the exceptions. Clause ids are stable: a clause added after id 191 takes the next free number and stands at the end of its section, so ids are not in document order from there on. Freeze candidate 4 deleted C2-B-006, C2-B-023, C2-B-047, C2-B-056, C2-B-134, C2-B-139, C2-B-142, C2-B-143 and C2-B-177, and freeze candidate 5 deleted C2-B-086, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-B-002, C2-B-063, C2-B-064, C2-B-094, C2-B-099, C2-B-103, C2-B-114, C2-B-129, C2-B-144 and C2-B-150, whose rule other clauses state or give; their ids are not reused.
 
 ## Not covered
 

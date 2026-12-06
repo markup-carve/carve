@@ -11,7 +11,7 @@ Carve 0.2 is a source break. A 0.1 document can parse in 0.2 without an error an
 The largest changes:
 
 - A block marker directly under a paragraph line no longer starts a block; insert a blank line ([paragraphs](./upgrade-0-2/paragraphs)).
-- `---` and `___` breaks, `~~~` fences, `+` continuation lines, bare `_`, `~` and `=` pairs, and GFM separator rows lose their 0.1 meanings ([breaks](./upgrade-0-2/breaks), [lists](./upgrade-0-2/lists), [inline marks](./upgrade-0-2/inline), [tables](./upgrade-0-2/tables)).
+- `---` and `___` breaks, `~~~` fences, the broad 0.1 `+` continuation, bare `_`, `~` and `=` pairs, and GFM separator rows lose their 0.1 meanings ([breaks](./upgrade-0-2/breaks), [lists](./upgrade-0-2/lists), [inline marks](./upgrade-0-2/inline), [tables](./upgrade-0-2/tables)).
 - Raw HTML is escaped unless the host turns on `rawHtml` ([raw HTML](./upgrade-0-2/html)).
 - Stored trees move to AST 2.0 ([AST](./upgrade-0-2/ast)).
 
@@ -46,7 +46,7 @@ Each area page opens with what 0.2 changed for one construct and why, then lists
 | [Paragraphs and continuation](./upgrade-0-2/paragraphs) | A paragraph takes the next nonblank line, so a block marker under a paragraph line needs a blank line before it. |
 | [Headings](./upgrade-0-2/headings) | `#` headings read as before; `=` headings are new, and tabs, comments and line endings in a heading line changed. |
 | [Thematic breaks and typography](./upgrade-0-2/breaks) | `***` is the only thematic break; hyphen runs follow the dash rule, and smart quotes follow one opening rule. |
-| [Lists and task items](./upgrade-0-2/lists) | Blank lines and content columns shape lists: `+` continuation lines and `{loose}` are gone. |
+| [Lists and task items](./upgrade-0-2/lists) | Blank lines and content columns shape lists; a narrow column-0 `+` form returned, while the broad 0.1 form and `{loose}` remain gone. |
 | [Description lists](./upgrade-0-2/descriptions) | Terms and descriptions own lines by column; an unindented line after a term ends it. |
 | [Tables and captions](./upgrade-0-2/tables) | Header cells start with `\|=` and carry their alignment; the GFM separator row is gone. |
 | [Emphasis and inline marks](./upgrade-0-2/inline) | Only `/` and `*` pair bare; underline, strike and highlight need the braced forms. |

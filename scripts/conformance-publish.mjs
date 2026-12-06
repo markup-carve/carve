@@ -15,7 +15,7 @@ export const engines = { js: 'carve-js', php: 'carve-php', rs: 'carve-rs' }
 // Clause case kinds by the area they are published under; every other runner area is its own area.
 const clauseAreas = {
   render: 'render', view: 'render', import: 'import', export: 'export', format: 'format', write: 'write', cli: 'cli', lint: 'lint',
-  parse: 'parse', layout: 'parse', position: 'parse',
+  parse: 'parse', layout: 'parse', position: 'parse', equivalent: 'parse',
   tree: 'tree', diff: 'tree', patch: 'tree', fingerprint: 'tree', migrate: 'tree',
 }
 

@@ -2,22 +2,23 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://markup-carve.github.io/carve/spec/0.2/conformance/schema.json",
   "title": "Carve 0.2 conformance corpus",
-  "description": "One schema for the three files of spec/0.2/conformance: examples.json, clause-cases.json and refused-trees.json. See README.md.",
+  "description": "One schema for the four core files of spec/0.2/conformance: examples.json, clause-cases.json, refused-trees.json and equivalent.json. See README.md.",
   "type": "object",
   "required": ["$schema", "kind", "description"],
   "properties": {
     "$schema": { "const": "./schema.json" },
-    "kind": { "enum": ["examples", "clause-cases", "refused-trees"] },
+    "kind": { "enum": ["examples", "clause-cases", "refused-trees", "equivalent"] },
     "description": { "type": "string" },
     "examples": { "type": "array", "items": { "$ref": "#/$defs/example" } },
-    "cases": { "type": "array", "items": { "$ref": "#/$defs/clauseCase" } },
+    "cases": { "type": "array", "items": { "oneOf": [{ "$ref": "#/$defs/clauseCase" }, { "$ref": "#/$defs/equivalentCase" }] } },
     "trees": { "type": "array", "items": { "$ref": "#/$defs/refusedTree" } }
   },
   "additionalProperties": false,
   "allOf": [
     { "if": { "properties": { "kind": { "const": "examples" } } }, "then": { "required": ["examples"], "properties": { "examples": true } } },
-    { "if": { "properties": { "kind": { "const": "clause-cases" } } }, "then": { "required": ["cases"], "properties": { "cases": true } } },
-    { "if": { "properties": { "kind": { "const": "refused-trees" } } }, "then": { "required": ["trees"], "properties": { "trees": true } } }
+    { "if": { "properties": { "kind": { "const": "clause-cases" } } }, "then": { "required": ["cases"], "properties": { "cases": { "type": "array", "items": { "$ref": "#/$defs/clauseCase" } } } } },
+    { "if": { "properties": { "kind": { "const": "refused-trees" } } }, "then": { "required": ["trees"], "properties": { "trees": true } } },
+    { "if": { "properties": { "kind": { "const": "equivalent" } } }, "then": { "required": ["cases"], "properties": { "cases": { "type": "array", "items": { "$ref": "#/$defs/equivalentCase" } } } } }
   ],
   "$defs": {
     "clauseId": { "type": "string", "pattern": "^C2-[ABHILMNTWX]-[0-9]{3}$" },
@@ -154,6 +155,21 @@
         "note": { "type": "string" }
       },
       "additionalProperties": false
+    },
+    "equivalentCase": {
+      "type": "object",
+      "required": ["id", "input", "equivalentInput", "options", "from", "why"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^EQ-[0-9]+$" },
+        "input": { "type": "string" },
+        "equivalentInput": { "type": "string" },
+        "options": { "$ref": "#/$defs/options" },
+        "from": { "enum": ["hand", "generated"] },
+        "clauses": { "$ref": "#/$defs/clauses" },
+        "why": { "type": "string" }
+      },
+      "additionalProperties": false,
+      "allOf": [{ "if": { "properties": { "from": { "const": "hand" } } }, "then": { "required": ["clauses"], "properties": { "clauses": true } } }]
     },
     "clauseCase": {
       "type": "object",

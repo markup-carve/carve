@@ -363,7 +363,7 @@ with accessibility tools.
 
 ## Lint rule catalog
 
-The following 127 lint-channel rows, every row except the two with status `void`, come from the shared rule catalog `spec/0.2/data/lint-rules.json`, which also defines the parse and render-loss codes, the exact messages and the conditions. `on` and `off` are the default settings; `upgrade` marks a [migration notice](#migration-notices), off unless the document declares Carve 0.1 or `--upgrade` is given; `platforms` marks a [platform rule](#platform-autolink-rules), off unless the option `platforms` selects its platform. The catalog is authoritative if a row changes. Each rule has an example in [Rule examples](#rule-examples) below.
+The following 129 lint-channel rows, every row except the two with status `void`, come from the shared rule catalog `spec/0.2/data/lint-rules.json`, which also defines the parse and render-loss codes, the exact messages and the conditions. `on` and `off` are the default settings; `upgrade` marks a [migration notice](#migration-notices), off unless the document declares Carve 0.1 or `--upgrade` is given; `platforms` marks a [platform rule](#platform-autolink-rules), off unless the option `platforms` selects its platform. The catalog is authoritative if a row changes. Each rule has an example in [Rule examples](#rule-examples) below.
 
 | Rule id | Severity | Default |
 | --- | --- | --- |
@@ -460,6 +460,8 @@ The following 127 lint-channel rows, every row except the two with status `void`
 | `ordered-marker-right-aligned` | warning | on |
 | `platform-issue-reference` | warning | platforms |
 | `platform-mention-token` | warning | platforms |
+| `plus-attach` | hint | on |
+| `plus-refused` | hint | on |
 | `quote-fence-ends-the-quote-above` | warning | on |
 | `region-marker-renders-as-text` | warning | on |
 | `reserved-syntax` | warning | on |
@@ -959,9 +961,15 @@ $ carve lint doc.crv
 doc.crv:4:3: warning deprecated-cell-alignment The table cell alignment prefix "<" is the deprecated 0.1.13 spelling, removed in 0.2.0. Alignment symbols now lead the cell's attribute block: write "{<}". In 0.2 the old prefix is cell text, so the formatter leaves it; the upgrade tool rewrites it.
 ```
 
+### `plus-attach` and `plus-refused`
+
+Both rules are on by default and have severity `hint`. `plus-attach` reports an effective column-0 plus or marker-line plus and offers the exact plus-free replacement as a fix. `plus-refused` explains why a plus in or directly after an item or quote remains text, for example a blank or indented next line, a prior blank line, or a comment after a marker-line plus. `carve fix` selects `plus-attach` (C2-W-162, C2-W-163).
+
+For `plus-attach`, `- +` followed by `Text` reads as `- Text`. For `plus-refused`, `- +` followed by an indented `  Text` keeps `+` as item text; the next line already belongs to the item.
+
 ### `deprecated-continuation-marker`
 
-Severity `warning`, a migration notice, off unless the document declares Carve 0.1 or `--upgrade` is given. Reports a line whose content behind its quote marks and indentation is a single `+`, with only spaces and tabs before and after it, and a list item, with or without a task box, whose text on its marker line is a single `+`, both text in 0.2 where 0.1 read a list continuation marker; `++`, `+a` and a table cell holding `+` are not reported; once per line, the range is the `+`.
+Severity `warning`, a migration notice, off unless the document declares Carve 0.1 or `--upgrade` is given. Reports only 0.1 plus spellings whose 0.2 reading differs from 0.1. An effective narrow plus receives `plus-attach` instead (C2-W-163).
 
 <!-- carve-sample {"lint":"shows deprecated-continuation-marker","fmtSkip":true} -->
 ```crv
@@ -973,7 +981,7 @@ carve: 0.1
 
 ```txt
 $ carve lint doc.crv
-doc.crv:4:1: warning deprecated-continuation-marker The plus continuation marker was removed in 0.2 and is text here. If a block was intended, write that block after a blank line.
+doc.crv:4:1: warning deprecated-continuation-marker This 0.1 plus continuation reads as text in 0.2; write its intended block with indentation.
 ```
 
 ### `deprecated-indented-line-under-heading`

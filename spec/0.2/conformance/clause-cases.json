@@ -45165,7 +45165,7 @@
     "C2-B-034",
     "C2-B-059"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-034: A bullet marker is `-` or `*`. C2-B-059: A line that starts with `+` is text unless it is a table continuation row (C2-B-175).",
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-034: A bullet marker is `-` or `*`. C2-B-059: A `+` is text unless C2-B-240 to C2-B-253 attach a block, or C2-B-175 takes it as a table continuation row.",
    "summary": "a plus bullet line",
    "kind": "lint",
    "input": "+ a\n",
@@ -45194,7 +45194,7 @@
     "C2-B-034",
     "C2-B-059"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-034: A bullet marker is `-` or `*`. C2-B-059: A line that starts with `+` is text unless it is a table continuation row (C2-B-175).",
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-034: A bullet marker is `-` or `*`. C2-B-059: A `+` is text unless C2-B-240 to C2-B-253 attach a block, or C2-B-175 takes it as a table continuation row.",
    "summary": "near miss: a hyphen bullet",
    "kind": "lint",
    "input": "- a\n",
@@ -50718,7 +50718,7 @@
     "C2-W-106",
     "C2-B-059"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-059: A line that starts with `+` is text unless it is a table continuation row (C2-B-175).",
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-059: A `+` is text unless C2-B-240 to C2-B-253 attach a block, or C2-B-175 takes it as a table continuation row.",
    "summary": "a plus as the only text of a list item's marker line is reported",
    "kind": "lint",
    "input": "- +\n  b\n",
@@ -50742,7 +50742,7 @@
     "C2-W-106",
     "C2-B-059"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-059: A line that starts with `+` is text unless it is a table continuation row (C2-B-175).",
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-059: A `+` is text unless C2-B-240 to C2-B-253 attach a block, or C2-B-175 takes it as a table continuation row.",
    "summary": "a plus line behind a quote mark is reported",
    "kind": "lint",
    "input": "> - a\n> +\n> b\n",
@@ -50766,7 +50766,7 @@
     "C2-W-106",
     "C2-B-059"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-059: A line that starts with `+` is text unless it is a table continuation row (C2-B-175).",
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-059: A `+` is text unless C2-B-240 to C2-B-253 attach a block, or C2-B-175 takes it as a table continuation row.",
    "summary": "two plus signs on a line are not reported",
    "kind": "lint",
    "input": "++\n",
@@ -51550,7 +51550,7 @@
     "C2-W-106",
     "C2-B-059"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-059: A line that starts with `+` is text unless it is a table continuation row (C2-B-175).",
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-059: A `+` is text unless C2-B-240 to C2-B-253 attach a block, or C2-B-175 takes it as a table continuation row.",
    "summary": "a plus line is no list marker and is not reported",
    "kind": "lint",
    "input": "x\n+ y\n",
@@ -54975,7 +54975,7 @@
    "clauses": [
     "C2-B-059"
    ],
-   "why": "Catalog deprecated-continuation-marker: a line whose content behind its quote marks and indentation is a single `+`, with only spaces and tabs before and after it, and a list item, with or without a task box, whose text on its marker line is a single `+`, both text in 0.2 where 0.1 read a list continuation marker (C2-B-059); `++`, `+a` and a table cell holding `+` are not reported; once per line, the range is the `+` (C2-B-059)",
+   "why": "Catalog deprecated-continuation-marker: a plus spelling in a document that declares Carve 0.1 or has the upgrade option, whose 0.2 reading differs from its 0.1 continuation reading; excludes effective plus forms, which receive plus-attach; once per plus, with range on the plus (C2-W-163)",
    "summary": "marker-line plus selects list-item variant",
    "kind": "lint",
    "input": "- +\n",
@@ -68488,7 +68488,7 @@
    "clauses": [
     "C2-B-059"
    ],
-   "why": "Catalog deprecated-continuation-marker: a line whose content behind its quote marks and indentation is a single `+`, with only spaces and tabs before and after it, and a list item, with or without a task box, whose text on its marker line is a single `+`, both text in 0.2 where 0.1 read a list continuation marker (C2-B-059); `++`, `+a` and a table cell holding `+` are not reported; once per line, the range is the `+` (C2-B-059)",
+   "why": "Catalog deprecated-continuation-marker: a plus spelling in a document that declares Carve 0.1 or has the upgrade option, whose 0.2 reading differs from its 0.1 continuation reading; excludes effective plus forms, which receive plus-attach; once per plus, with range on the plus (C2-W-163)",
    "summary": "plus after a list marker and quote marks is not a continuation marker",
    "kind": "lint",
    "input": "* > > +\n",
@@ -116674,6 +116674,433 @@
    "diagnostics": [],
    "diagnosticsComplete": true
   },
+  "from": []
+ },
+  {
+  "id": "CC-3257",
+  "clauses": [
+   "C2-W-163",
+   "C2-B-244"
+  ],
+  "why": "C2-W-163: `plus-refused` reports a plus refused by C2-B-242 or C2-B-244 in or directly after a list item or quote, with the reason. (hand-derived, verify with the reference engine)",
+  "summary": "CC-974 shape receives a complete plus-refused diagnostic",
+  "kind": "lint",
+  "input": "- +\n  b\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "plus-refused",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 4,
+     "range": {
+      "startOffset": 2,
+      "endOffset": 3
+     },
+     "channel": "lint",
+     "severity": "hint",
+     "messageWhen": "the next line is indented"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3258",
+  "clauses": [
+   "C2-W-163",
+   "C2-B-244"
+  ],
+  "why": "C2-W-163: `plus-refused` reports a plus refused by C2-B-242 or C2-B-244 in or directly after a list item or quote, with the reason. (hand-derived, verify with the reference engine)",
+  "summary": "CC-1164 shape receives a complete plus-refused diagnostic",
+  "kind": "lint",
+  "input": "- +\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "plus-refused",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 4,
+     "range": {
+      "startOffset": 2,
+      "endOffset": 3
+     },
+     "channel": "lint",
+     "severity": "hint",
+     "messageWhen": "another condition refuses the plus"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3259",
+  "clauses": [
+   "C2-W-162"
+  ],
+  "why": "C2-W-162: `plus-attach` reports each effective plus form with severity hint and default on. (hand-derived, verify with the reference engine)",
+  "summary": "marker-line plus reports plus-attach",
+  "kind": "lint",
+  "input": "- +\ntext\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "plus-attach",
+     "line": 1,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 1,
+     "range": {
+      "startOffset": 0,
+      "endOffset": 9
+     },
+     "channel": "lint",
+     "severity": "hint"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3260",
+  "clauses": [
+   "C2-W-162"
+  ],
+  "why": "C2-W-162: `plus-attach` reports each effective plus form with severity hint and default on. (hand-derived, verify with the reference engine)",
+  "summary": "standalone plus reports plus-attach",
+  "kind": "lint",
+  "input": "- a\n+\ntext\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "plus-attach",
+     "line": 2,
+     "column": 1,
+     "endLine": 4,
+     "endColumn": 1,
+     "range": {
+      "startOffset": 4,
+      "endOffset": 11
+     },
+     "channel": "lint",
+     "severity": "hint"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3261",
+  "clauses": [
+   "C2-W-161"
+  ],
+  "why": "C2-W-161: For a parsed plus form, `fmt` writes its plus-free reading of C2-B-252.",
+  "summary": "marker-line plus formats to merged line",
+  "kind": "format",
+  "input": "- +\ntext\n",
+  "options": {},
+  "expected": {
+   "carve": "- text\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3262",
+  "clauses": [
+   "C2-W-161"
+  ],
+  "why": "C2-W-161: For a parsed plus form, `fmt` writes its plus-free reading of C2-B-252.",
+  "summary": "standalone plus formats to indented block",
+  "kind": "format",
+  "input": "- a\n+\ntext\n",
+  "options": {},
+  "expected": {
+   "carve": "- a\n\n  text\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3263",
+  "clauses": [
+   "C2-W-090",
+   "C2-W-161"
+  ],
+  "why": "C2-W-161: The writer emits no effective plus form (C2-B-240 to C2-B-245).",
+  "summary": "format removes an unnecessary plus escape after separation",
+  "kind": "format",
+  "input": "- \\+\n\ntext\n",
+  "options": {},
+  "expected": {
+   "carve": "- +\n\ntext\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3264",
+  "clauses": [
+   "C2-L-025",
+   "C2-L-028"
+  ],
+  "why": "C2-L-025: For an effective plus, use the virtual continuation lines of C2-B-251 to choose the value, not their authored columns. (hand-derived, verify with the reference engine)",
+  "summary": "attached standalone paragraph uses virtual indent with authored source",
+  "kind": "layout",
+  "input": "- a\n+\nText\n",
+  "options": {},
+  "expected": {
+   "layout": {
+    "source": "- a\n+\nText\n",
+    "nodes": [
+     {
+      "path": "/children/0/children/0",
+      "startByte": 0,
+      "endByte": 10,
+      "continuationStyle": "indent",
+      "blankLinesBefore": 0,
+      "blankLinesAfter": 0
+     }
+    ]
+   }
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3265",
+  "clauses": [
+   "C2-L-028",
+   "C2-L-052"
+  ],
+  "why": "C2-L-028: A consumed plus has no node or layout entry (C2-B-245). (hand-derived, verify with the reference engine)",
+  "summary": "marker-line plus has authored range and marker-line continuation style",
+  "kind": "layout",
+  "input": "- +\ntext\n",
+  "options": {},
+  "expected": {
+   "layout": {
+    "source": "- +\ntext\n",
+    "nodes": [
+     {
+      "path": "/children/0/children/0",
+      "startByte": 0,
+      "endByte": 8,
+      "continuationStyle": "marker_line",
+      "blankLinesBefore": 0,
+      "blankLinesAfter": 0
+     }
+    ]
+   }
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3266",
+  "clauses": [
+   "C2-L-028",
+   "C2-T-041"
+  ],
+  "why": "C2-L-028: An attached block keeps authored source, byte ranges, marker columns and blank-line counts; its `attachment` and its host's `continuationStyle` follow the virtual reading of C2-B-251. (hand-derived, verify with the reference engine)",
+  "summary": "position of attached text uses its authored column",
+  "kind": "position",
+  "input": "- a\n+\nText\n",
+  "offset": 6,
+  "options": {},
+  "expected": {
+   "line": 3,
+   "column": 1
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3267",
+  "clauses": [
+   "C2-L-052",
+   "C2-T-041"
+  ],
+  "why": "C2-L-052: For an effective plus, classify its region lines with the virtual prefix of C2-B-251; positions and spans still use authored offsets and columns (C2-L-028). (hand-derived, verify with the reference engine)",
+  "summary": "position of the marker-line plus uses authored column",
+  "kind": "position",
+  "input": "- +\ntext\n",
+  "offset": 2,
+  "options": {},
+  "expected": {
+   "line": 1,
+   "column": 3
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3268",
+  "clauses": [
+   "C2-W-162",
+   "C2-T-049"
+  ],
+  "why": "C2-W-162: Plain `carve fix` selects it.",
+  "summary": "fix --write merges a marker-line plus",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "- +\ntext\n"
+   }
+  },
+  "args": [
+   "fix",
+   "--write",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "",
+   "stderrCategory": null,
+   "filesAfter": {
+    "a.crv": {
+     "text": "- text\n"
+    }
+   }
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3269",
+  "clauses": [
+   "C2-W-162",
+   "C2-T-049"
+  ],
+  "why": "C2-W-162: Plain `carve fix` selects it.",
+  "summary": "fix --write expands a standalone plus",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "- a\n+\ntext\n"
+   }
+  },
+  "args": [
+   "fix",
+   "--write",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "",
+   "stderrCategory": null,
+   "filesAfter": {
+    "a.crv": {
+     "text": "- a\n\n  text\n"
+    }
+   }
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3270",
+  "clauses": [
+   "C2-W-162"
+  ],
+  "why": "C2-W-162: Its fix range starts at the plus line, or at the marker line of a marker-line plus, and ends after the last region line.",
+  "summary": "fix replaces only the attachment slice between surrounding blocks",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "Before.\n\n- a\n+\n```sh\nmake\n```\n- b\n"
+   }
+  },
+  "args": [
+   "fix",
+   "--write",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "",
+   "stderrCategory": null,
+   "filesAfter": {
+    "a.crv": {
+     "text": "Before.\n\n- a\n\n  ```sh\n  make\n  ```\n- b\n"
+    }
+   }
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3271",
+  "clauses": [
+   "C2-W-161",
+   "C2-W-024"
+  ],
+  "why": "C2-W-161: The writer emits no effective plus form (C2-B-240 to C2-B-245).",
+  "summary": "literal plus in item text gets a continuation prefix",
+  "kind": "format",
+  "input": "- a\n\\+\ntext\n",
+  "options": {},
+  "expected": {
+   "carve": "- a\n  +\n  text\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3272",
+  "clauses": [
+   "C2-W-161",
+   "C2-W-024"
+  ],
+  "why": "C2-W-161: The writer emits no effective plus form (C2-B-240 to C2-B-245).",
+  "summary": "literal plus in quote text gets a quote prefix",
+  "kind": "format",
+  "input": "> a\n\\+\ntext\n",
+  "options": {},
+  "expected": {
+   "carve": "> a\n> +\n> text\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3273",
+  "clauses": [
+   "C2-W-161",
+   "C2-W-090"
+  ],
+  "why": "C2-W-161: The writer emits no effective plus form (C2-B-240 to C2-B-245).",
+  "summary": "literal task-item plus remains text when next line is indented",
+  "kind": "format",
+  "input": "- [ ] \\+\ntext\n",
+  "options": {},
+  "expected": {
+   "carve": "- [ ] +\n  text\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3274",
+  "clauses": ["C2-W-162"],
+  "why": "C2-W-162: `plus-attach` reports each effective plus form with severity hint and default on.",
+  "summary": "plus-attach near miss after a blank line",
+  "kind": "lint",
+  "input": "- a\n\n+\ntext\n",
+  "options": {},
+  "expected": {"notReported": ["plus-attach"]},
+  "from": []
+ },
+  {
+  "id": "CC-3275",
+  "clauses": ["C2-W-163"],
+  "why": "C2-W-163: `plus-refused` reports a plus refused by C2-B-242 or C2-B-244 in or directly after a list item or quote, with the reason.",
+  "summary": "plus-refused near miss for effective marker-line plus",
+  "kind": "lint",
+  "input": "- +\ntext\n",
+  "options": {},
+  "expected": {"notReported": ["plus-refused"]},
   "from": []
  }
  ]

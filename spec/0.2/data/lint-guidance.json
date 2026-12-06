@@ -91,6 +91,8 @@
   "markdown-strong-double-star": "Use a single star for Carve strong text.",
   "migration-loss": "Rewrite the source construct in a supported Carve form.",
   "ordered-list-kind-split": "Use one ordered-list marker style across the list.",
+  "plus-attach": "Write the attached block at its owning container's content column.",
+  "plus-refused": "Check the next line and the owning container.",
   "profile-construct-degraded": "Choose a profile that supports the construct or rewrite it.",
   "raw-format-dropped": "Use a raw format supported by the render target.",
   "region-marker-renders-as-text": "Use `%% #region name` and `%% #endregion` in Carve source.",

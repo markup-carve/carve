@@ -27904,7 +27904,7 @@
     {"file":"test/strict-column0-attr-caption.test.ts","test":"Direct HTML render assertion [line 111]","input":"65d1586e9f9a7fd2","status":"open","ref":"unpinned"},
     {"file":"test/strict-column0-attr-caption.test.ts","test":"*","input":null,"status":"open","ref":"not-audited"},
     {"file":"test/substitution-scanner.test.ts","test":"*","input":null,"status":"open","ref":"not-audited"},
-    {"file":"test/successive-first-block-descriptions.test.ts","test":"short test source :: t\\n: +\\n: +\\n- a list\\n [line 1]","input":"7135b4be7f71ce88","status":"removed","ref":"carve:spec/0.2/UPGRADING.md#The 0.1 continuation marker `+` no longer owns a following block in 0.2 under C2-B-059."},
+    {"file":"test/successive-first-block-descriptions.test.ts","test":"short test source :: t\\n: +\\n: +\\n- a list\\n [line 1]","input":"7135b4be7f71ce88","status":"removed","ref":"carve:spec/0.2/UPGRADING.md#The broader 0.1 continuation marker remains gone"},
     {"file":"test/successive-item-continuations.test.ts","test":"Direct HTML render assertion [line 5]","input":"63ec83a999e7e685","status":"open","ref":"unpinned"},
     {"file":"test/successive-item-continuations.test.ts","test":"Direct HTML render assertion [line 11]","input":"8c366f178bf32679","status":"open","ref":"unpinned"},
     {"file":"test/superseding-rulings-of-the-clean-audit.test.ts","test":"*","input":null,"status":"open","ref":"not-audited"},
