@@ -1,0 +1,1496 @@
+{
+  "format": "bbcode",
+  "cases": [
+    {
+      "id": "row-tags-item",
+      "format": "bbcode",
+      "input": "[list][*]a[/list]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        }
+                      ],
+                      "type": "paragraph"
+                    }
+                  ],
+                  "type": "list_item"
+                }
+              ],
+              "marker": {
+                "char": "-",
+                "kind": "bullet"
+              },
+              "spacing": "tight",
+              "type": "list"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "- a\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/*"
+      }
+    },
+    {
+      "id": "row-tags-b",
+      "format": "bbcode",
+      "input": "[b]x[/b]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "type": "strong"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "*x*\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/b"
+      }
+    },
+    {
+      "id": "row-tags-c",
+      "format": "bbcode",
+      "input": "[c][b]x[/b][/c]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "type": "code",
+                  "value": "[b]x[/b]"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "`[b]x[/b]`\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/c"
+      }
+    },
+    {
+      "id": "row-tags-center",
+      "format": "bbcode",
+      "input": "[center]x[/center]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "attrs": {
+                "keyValues": [
+                  [
+                    "align",
+                    "center"
+                  ]
+                ]
+              },
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "type": "paragraph"
+                }
+              ],
+              "type": "div"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "{align=center}\n:::\nx\n:::\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/center"
+      }
+    },
+    {
+      "id": "row-tags-code",
+      "format": "bbcode",
+      "input": "[code]x[/code]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "type": "code_block",
+              "value": "x\n"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "```\nx\n```\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/code"
+      }
+    },
+    {
+      "id": "row-tags-color",
+      "format": "bbcode",
+      "input": "[color=red]x[/color]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "x\n",
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 11
+            }
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/color"
+      }
+    },
+    {
+      "id": "row-tags-email",
+      "format": "bbcode",
+      "input": "[email=a@b.test]mail[/email]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "mail"
+                    }
+                  ],
+                  "href": "mailto:a@b.test",
+                  "type": "link"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "[mail](mailto:a@b.test)\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/email"
+      }
+    },
+    {
+      "id": "row-tags-font",
+      "format": "bbcode",
+      "input": "[font=serif]x[/font]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "x\n",
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 12
+            }
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/font"
+      }
+    },
+    {
+      "id": "row-tags-hr",
+      "format": "bbcode",
+      "input": "a[hr]b",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "type": "thematic_break"
+            },
+            {
+              "children": [
+                {
+                  "type": "text",
+                  "value": "b"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "a\n\n***\n\nb\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/hr"
+      }
+    },
+    {
+      "id": "row-tags-i",
+      "format": "bbcode",
+      "input": "[i]x[/i]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "type": "emphasis"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "/x/\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/i"
+      }
+    },
+    {
+      "id": "row-tags-icode",
+      "format": "bbcode",
+      "input": "[icode][b]x[/b][/icode]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "type": "code",
+                  "value": "[b]x[/b]"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "`[b]x[/b]`\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/icode"
+      }
+    },
+    {
+      "id": "row-tags-img",
+      "format": "bbcode",
+      "input": "[img]https://e.test/x.png[/img]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "src": "https://e.test/x.png",
+                  "type": "image"
+                }
+              ],
+              "role": "image",
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "![](https://e.test/x.png)\n",
+        "losses": [
+          {
+            "code": "image-alt-unknown",
+            "path": "/children/0/children/0"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/img"
+      }
+    },
+    {
+      "id": "row-tags-left",
+      "format": "bbcode",
+      "input": "[left]x[/left]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "attrs": {
+                "keyValues": [
+                  [
+                    "align",
+                    "left"
+                  ]
+                ]
+              },
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "type": "paragraph"
+                }
+              ],
+              "type": "div"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "{align=left}\n:::\nx\n:::\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/left"
+      }
+    },
+    {
+      "id": "row-tags-list",
+      "format": "bbcode",
+      "input": "[list=1][*]a[*]b[/list]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        }
+                      ],
+                      "type": "paragraph"
+                    }
+                  ],
+                  "type": "list_item"
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "b"
+                        }
+                      ],
+                      "type": "paragraph"
+                    }
+                  ],
+                  "type": "list_item"
+                }
+              ],
+              "marker": {
+                "delimiter": ".",
+                "kind": "ordered",
+                "style": "1"
+              },
+              "spacing": "tight",
+              "type": "list"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": ". a\n. b\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/list"
+      }
+    },
+    {
+      "id": "row-tags-noparse",
+      "format": "bbcode",
+      "input": "[noparse][i]x[/i][/noparse]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "type": "text",
+                  "value": "[i]x[/i]"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "[i]x[/i]\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/noparse"
+      }
+    },
+    {
+      "id": "row-tags-quote",
+      "format": "bbcode",
+      "input": "[quote]x[/quote]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "type": "paragraph"
+                }
+              ],
+              "type": "block_quote"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "> x\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/quote"
+      }
+    },
+    {
+      "id": "row-tags-right",
+      "format": "bbcode",
+      "input": "[right]x[/right]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "attrs": {
+                "keyValues": [
+                  [
+                    "align",
+                    "right"
+                  ]
+                ]
+              },
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "type": "paragraph"
+                }
+              ],
+              "type": "div"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "{align=right}\n:::\nx\n:::\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/right"
+      }
+    },
+    {
+      "id": "row-tags-s",
+      "format": "bbcode",
+      "input": "[s]x[/s]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "type": "strike"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "{~x~}\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/s"
+      }
+    },
+    {
+      "id": "row-tags-size",
+      "format": "bbcode",
+      "input": "[size=2]x[/size]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "x\n",
+        "losses": [
+          {
+            "code": "import-attribute-dropped",
+            "range": {
+              "startOffset": 0,
+              "endOffset": 8
+            }
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/size"
+      }
+    },
+    {
+      "id": "row-tags-spoiler",
+      "format": "bbcode",
+      "input": "[spoiler]x[/spoiler]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "attrs": {
+                "classes": [
+                  "spoiler"
+                ]
+              },
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "type": "paragraph"
+                }
+              ],
+              "type": "div"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "::: spoiler\nx\n:::\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/spoiler"
+      }
+    },
+    {
+      "id": "row-tags-strike",
+      "format": "bbcode",
+      "input": "[strike]x[/strike]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "type": "delete"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "{-x-}\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/strike"
+      }
+    },
+    {
+      "id": "row-tags-sub",
+      "format": "bbcode",
+      "input": "a[sub]2[/sub]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a"
+                },
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "2"
+                    }
+                  ],
+                  "type": "subscript"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "a{,2,}\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/sub"
+      }
+    },
+    {
+      "id": "row-tags-sup",
+      "format": "bbcode",
+      "input": "a[sup]2[/sup]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a"
+                },
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "2"
+                    }
+                  ],
+                  "type": "superscript"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "a{^2^}\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/sup"
+      }
+    },
+    {
+      "id": "row-tags-table",
+      "format": "bbcode",
+      "input": "[table][tr][td]x[/td][/tr][/table]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ],
+                              "type": "cell_paragraph"
+                            }
+                          ],
+                          "header": false,
+                          "type": "table_cell"
+                        }
+                      ],
+                      "type": "table_row"
+                    }
+                  ],
+                  "type": "table_body"
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ],
+              "type": "table"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "| x |\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/table"
+      }
+    },
+    {
+      "id": "row-tags-td",
+      "format": "bbcode",
+      "input": "[table][tr][td]x[/td][td]y[/td][/tr][/table]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "x"
+                                }
+                              ],
+                              "type": "cell_paragraph"
+                            }
+                          ],
+                          "header": false,
+                          "type": "table_cell"
+                        },
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "y"
+                                }
+                              ],
+                              "type": "cell_paragraph"
+                            }
+                          ],
+                          "header": false,
+                          "type": "table_cell"
+                        }
+                      ],
+                      "type": "table_row"
+                    }
+                  ],
+                  "type": "table_body"
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                },
+                {
+                  "type": "table_column"
+                }
+              ],
+              "type": "table"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "| x | y |\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/td"
+      }
+    },
+    {
+      "id": "row-tags-th",
+      "format": "bbcode",
+      "input": "[table][tr][th]H[/th][th]K[/th][/tr][/table]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "H"
+                                }
+                              ],
+                              "type": "cell_paragraph"
+                            }
+                          ],
+                          "header": true,
+                          "type": "table_cell"
+                        },
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "K"
+                                }
+                              ],
+                              "type": "cell_paragraph"
+                            }
+                          ],
+                          "header": true,
+                          "type": "table_cell"
+                        }
+                      ],
+                      "type": "table_row"
+                    }
+                  ],
+                  "type": "table_head"
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                },
+                {
+                  "type": "table_column"
+                }
+              ],
+              "type": "table"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "|= H |= K |\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/th"
+      }
+    },
+    {
+      "id": "row-tags-tr",
+      "format": "bbcode",
+      "input": "[table][tr][td]a[/td][/tr][tr][td]b[/td][/tr][/table]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "a"
+                                }
+                              ],
+                              "type": "cell_paragraph"
+                            }
+                          ],
+                          "header": false,
+                          "type": "table_cell"
+                        }
+                      ],
+                      "type": "table_row"
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "b"
+                                }
+                              ],
+                              "type": "cell_paragraph"
+                            }
+                          ],
+                          "header": false,
+                          "type": "table_cell"
+                        }
+                      ],
+                      "type": "table_row"
+                    }
+                  ],
+                  "type": "table_body"
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ],
+              "type": "table"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "| a |\n| b |\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/tr"
+      }
+    },
+    {
+      "id": "row-tags-u",
+      "format": "bbcode",
+      "input": "[u]x[/u]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "type": "underline"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "{_x_}\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/u"
+      }
+    },
+    {
+      "id": "row-tags-url",
+      "format": "bbcode",
+      "input": "[url=https://e.test]x[/url]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "href": "https://e.test",
+                  "type": "link"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "[x](https://e.test)\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/url"
+      }
+    },
+    {
+      "id": "row-tags-youtube",
+      "format": "bbcode",
+      "input": "[youtube]abc_1[/youtube]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "https://www.youtube.com/watch?v=abc_1"
+                    }
+                  ],
+                  "href": "https://www.youtube.com/watch?v=abc_1",
+                  "type": "link"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "[https://www.youtube.com/watch?v=abc_1](https://www.youtube.com/watch?v=abc_1)\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "tags/youtube"
+      }
+    },
+    {
+      "id": "row-policy-tag-names",
+      "format": "bbcode",
+      "input": "[B]x[/b] [Url=https://e.test]y[/URL]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "type": "strong"
+                },
+                {
+                  "type": "text",
+                  "value": " "
+                },
+                {
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "y"
+                    }
+                  ],
+                  "href": "https://e.test",
+                  "type": "link"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "*x* [y](https://e.test)\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "policy/tagNames"
+      }
+    },
+    {
+      "id": "row-policy-input-byte-limit",
+      "format": "bbcode",
+      "input": "",
+      "inputParts": [
+        {
+          "text": "\n",
+          "repeat": 262145
+        }
+      ],
+      "options": {},
+      "expected": {
+        "refusal": "import-input-invalid",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-078"
+      ],
+      "origin": {
+        "row": "policy/inputByteLimit"
+      }
+    },
+    {
+      "id": "row-policy-unclosed-known-tag",
+      "format": "bbcode",
+      "input": "[i]x [b]y",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "type": "text",
+                  "value": "[i]x [b]y"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "[i]x [b]y\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "policy/unclosedKnownTag"
+      }
+    },
+    {
+      "id": "row-policy-stray-closer",
+      "format": "bbcode",
+      "input": "x[/quote] y[/i]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x[/quote] y[/i]"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "x[/quote] y[/i]\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "policy/strayCloser"
+      }
+    },
+    {
+      "id": "row-policy-unknown-tag",
+      "format": "bbcode",
+      "input": "a [widget=1]x[/widget] b",
+      "options": {},
+      "expected": {
+        "tree": {
+          "astVersion": "2.0",
+          "children": [
+            {
+              "children": [
+                {
+                  "type": "text",
+                  "value": "a x b"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "document"
+        },
+        "carve": "a x b\n",
+        "losses": [
+          {
+            "code": "import-element-mapped"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077"
+      ],
+      "origin": {
+        "row": "policy/unknownTag"
+      }
+    }
+  ]
+}

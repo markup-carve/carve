@@ -1,6 +1,6 @@
 {
   "kind": "restore-capabilities",
-  "description": "Staged contract cases for C2-T-070 to C2-T-079. Engine ports materialize exact trees, output and diagnostics before readiness adoption. These cases are not run by the existing readiness gate.",
+  "description": "Staged contract cases for C2-T-070 to C2-T-079. Engine ports materialize exact trees, output and diagnostics before readiness adoption. These cases are not run by the existing readiness gate. BBCode cases with an `expected.fixtures` list are materialized in conformance/import/bbcode/clause-cases.json, which holds their input and expected result.",
   "status": "staged",
   "cases": [
     {
@@ -530,12 +530,13 @@
         "C2-T-078",
         "C2-T-079"
       ],
-      "scenario": "Empty input gives an empty document, empty canonical source and no loss.",
+      "scenario": "Empty input gives an empty document, the writer's single line feed as canonical source (C2-W-022) and no loss.",
       "status": "staged",
-      "input": {
-        "bbcode": ""
-      },
-      "expected": "Empty input gives an empty document, empty canonical source and no loss."
+      "expected": {
+        "fixtures": [
+          "cc-3229"
+        ]
+      }
     },
     {
       "id": "CC-3230",
@@ -549,10 +550,11 @@
       ],
       "scenario": "Plain `a` followed by CRLF and `b` gives two source lines with LF, with the original text retained.",
       "status": "staged",
-      "input": {
-        "bbcode": "a\r\nb"
-      },
-      "expected": "Plain `a` followed by CRLF and `b` gives two source lines with LF, with the original text retained."
+      "expected": {
+        "fixtures": [
+          "cc-3230"
+        ]
+      }
     },
     {
       "id": "CC-3231",
@@ -566,18 +568,10 @@
       ],
       "scenario": "`[b]bold[/b] [i]em[/i] [u]under[/u] [s]strike[/s]` gives four distinct 2.0 inline node kinds and canonical 0.2 spelling.",
       "status": "staged",
-      "input": {
-        "bbcode": "[b]bold[/b] [i]em[/i] [u]under[/u] [s]strike[/s]"
-      },
       "expected": {
-        "source": "*bold* /em/ {_under_} {~strike~}\n",
-        "inlineTypes": [
-          "strong",
-          "emphasis",
-          "underline",
-          "strike"
-        ],
-        "diagnostics": []
+        "fixtures": [
+          "cc-3231"
+        ]
       }
     },
     {
@@ -592,10 +586,11 @@
       ],
       "scenario": "Nested `[b]a[i]b[/i]c[/b]` keeps nesting and text order; closing tags are not emitted as text.",
       "status": "staged",
-      "input": {
-        "bbcode": "[b]a[i]b[/i]c[/b]"
-      },
-      "expected": "Nested `[b]a[i]b[/i]c[/b]` keeps nesting and text order; closing tags are not emitted as text."
+      "expected": {
+        "fixtures": [
+          "cc-3232"
+        ]
+      }
     },
     {
       "id": "CC-3233",
@@ -609,10 +604,12 @@
       ],
       "scenario": "`[url=https://e.test]label[/url]` gives a link with that destination; `[url]https://e.test[/url]` uses its body as destination.",
       "status": "staged",
-      "input": {
-        "bbcode": "[url=https://e.test]label[/url]"
-      },
-      "expected": "`[url=https://e.test]label[/url]` gives a link with that destination; `[url]https://e.test[/url]` uses its body as destination."
+      "expected": {
+        "fixtures": [
+          "cc-3233",
+          "cc-3233-body"
+        ]
+      }
     },
     {
       "id": "CC-3234",
@@ -626,10 +623,12 @@
       ],
       "scenario": "`[email]a@b.test[/email]` gives a mailto destination; an invalid or unsafe destination follows the common URL rule and reports any loss.",
       "status": "staged",
-      "input": {
-        "bbcode": "[email]a@b.test[/email]"
-      },
-      "expected": "`[email]a@b.test[/email]` gives a mailto destination; an invalid or unsafe destination follows the common URL rule and reports any loss."
+      "expected": {
+        "fixtures": [
+          "cc-3234",
+          "cc-3234-unsafe"
+        ]
+      }
     },
     {
       "id": "CC-3235",
@@ -643,14 +642,10 @@
       ],
       "scenario": "`[img]x.png[/img]` gives an image with source `x.png`; missing alt remains unknown, not an invented decorative alt.",
       "status": "staged",
-      "input": {
-        "bbcode": "[img]x.png[/img]"
-      },
       "expected": {
-        "source": "![](x.png)\n",
-        "imageAlt": "unknown",
-        "writerLoss": "image-alt-unknown",
-        "readbackMayDiffer": true
+        "fixtures": [
+          "cc-3235"
+        ]
       }
     },
     {
@@ -665,10 +660,11 @@
       ],
       "scenario": "`[code=js][b]x[/b][/code]` gives a code block whose value contains the literal BBCode marks and whose syntax is `js`.",
       "status": "staged",
-      "input": {
-        "bbcode": "[code=js][b]x[/b][/code]"
-      },
-      "expected": "`[code=js][b]x[/b][/code]` gives a code block whose value contains the literal BBCode marks and whose syntax is `js`."
+      "expected": {
+        "fixtures": [
+          "cc-3236"
+        ]
+      }
     },
     {
       "id": "CC-3237",
@@ -682,10 +678,12 @@
       ],
       "scenario": "`[c][i]x[/i][/c]` gives a code span with literal `[i]x[/i]`; `noparse` keeps Carve punctuation as literal text through writer readback.",
       "status": "staged",
-      "input": {
-        "bbcode": "[c][i]x[/i][/c]"
-      },
-      "expected": "`[c][i]x[/i][/c]` gives a code span with literal `[i]x[/i]`; `noparse` keeps Carve punctuation as literal text through writer readback."
+      "expected": {
+        "fixtures": [
+          "cc-3237",
+          "cc-3237-noparse"
+        ]
+      }
     },
     {
       "id": "CC-3238",
@@ -699,10 +697,12 @@
       ],
       "scenario": "`[quote=Alice]x[/quote]` gives a quote with typed attribution/caption content; an unsupported quote field yields a located diagnostic.",
       "status": "staged",
-      "input": {
-        "bbcode": "[quote=Alice]x[/quote]"
-      },
-      "expected": "`[quote=Alice]x[/quote]` gives a quote with typed attribution/caption content; an unsupported quote field yields a located diagnostic."
+      "expected": {
+        "fixtures": [
+          "cc-3238",
+          "cc-3238-field"
+        ]
+      }
     },
     {
       "id": "CC-3239",
@@ -716,10 +716,12 @@
       ],
       "scenario": "`[list][*]a[*]b[/list]` gives two bullet items; `[list=1][*]a[/list]` gives an ordered item at 1.",
       "status": "staged",
-      "input": {
-        "bbcode": "[list][*]a[*]b[/list]"
-      },
-      "expected": "`[list][*]a[*]b[/list]` gives two bullet items; `[list=1][*]a[/list]` gives an ordered item at 1."
+      "expected": {
+        "fixtures": [
+          "cc-3239",
+          "cc-3239-ordered"
+        ]
+      }
     },
     {
       "id": "CC-3240",
@@ -733,10 +735,11 @@
       ],
       "scenario": "Nested quote and list tags preserve container ownership and order, including a blank line and a sibling after the container.",
       "status": "staged",
-      "input": {
-        "bbcode": "[quote]a[list][*]b[/list][/quote]c"
-      },
-      "expected": "Nested quote and list tags preserve container ownership and order, including a blank line and a sibling after the container."
+      "expected": {
+        "fixtures": [
+          "cc-3240"
+        ]
+      }
     },
     {
       "id": "CC-3241",
@@ -750,10 +753,11 @@
       ],
       "scenario": "`[table][tr][th]H[/th][/tr][tr][td]x[/td][/tr][/table]` gives one table with head and body groups and correct header roles; `source` uses native `|=` headers.",
       "status": "staged",
-      "input": {
-        "bbcode": "[table][tr][th]H[/th][/tr][tr][td]x[/td][/tr][/table]"
-      },
-      "expected": "`[table][tr][th]H[/th][/tr][tr][td]x[/td][/tr][/table]` gives one table with head and body groups and correct header roles; `source` uses native `|=` headers."
+      "expected": {
+        "fixtures": [
+          "cc-3241"
+        ]
+      }
     },
     {
       "id": "CC-3242",
@@ -767,10 +771,11 @@
       ],
       "scenario": "`[size=2]x[/size]`, `[color=red]x[/color]` and `[font=serif]x[/font]` keep `x` and each report the styling wrapper that was dropped.",
       "status": "staged",
-      "input": {
-        "bbcode": "[size=2]x[/size] [color=red]x[/color] [font=serif]x[/font]"
-      },
-      "expected": "`[size=2]x[/size]`, `[color=red]x[/color]` and `[font=serif]x[/font]` keep `x` and each report the styling wrapper that was dropped."
+      "expected": {
+        "fixtures": [
+          "cc-3242"
+        ]
+      }
     },
     {
       "id": "CC-3243",
@@ -784,10 +789,11 @@
       ],
       "scenario": "`[spoiler=t]x[/spoiler]` and `[youtube]abc_1[/youtube]` follow their mapping rows; `source` reads back to the same extension or fallback tree.",
       "status": "staged",
-      "input": {
-        "bbcode": "[spoiler=t]x[/spoiler] [youtube]abc_1[/youtube]"
-      },
-      "expected": "`[spoiler=t]x[/spoiler]` and `[youtube]abc_1[/youtube]` follow their mapping rows; `source` reads back to the same extension or fallback tree."
+      "expected": {
+        "fixtures": [
+          "cc-3243"
+        ]
+      }
     },
     {
       "id": "CC-3244",
@@ -801,12 +807,12 @@
       ],
       "scenario": "A stray `[/b]` and an unclosed `[b]x` remain visible literal text under the 0.2 policy; no text is dropped by balancing guesses.",
       "status": "staged",
-      "input": {
-        "bbcode": "[/b] [b]x"
-      },
       "expected": {
-        "literalOpenAndCloser": true,
-        "droppedText": false
+        "fixtures": [
+          "cc-3244",
+          "cc-3244-inner-unclosed",
+          "cc-3244-misnested"
+        ]
       }
     },
     {
@@ -821,10 +827,13 @@
       ],
       "scenario": "A tag-like string inside `[noparse]` or `[code]` is not recognized as a nested tag; an authored private-use character is not expanded as an internal sentinel.",
       "status": "staged",
-      "input": {
-        "bbcode": "[noparse][b]x[/b][/noparse]"
-      },
-      "expected": "A tag-like string inside `[noparse]` or `[code]` is not recognized as a nested tag; an authored private-use character is not expanded as an internal sentinel."
+      "expected": {
+        "fixtures": [
+          "cc-3245",
+          "cc-3245-code",
+          "cc-3245-private-use"
+        ]
+      }
     },
     {
       "id": "CC-3246",
@@ -838,10 +847,12 @@
       ],
       "scenario": "Text containing U+0000, CR and CRLF is normalized at the foreign-input boundary, with stable text and an import normalization diagnostic where the common contract requires one.",
       "status": "staged",
-      "input": {
-        "bbcode": "a\u0000b\r\nc"
-      },
-      "expected": "Text containing U+0000, CR and CRLF is normalized at the foreign-input boundary, with stable text and an import normalization diagnostic where the common contract requires one."
+      "expected": {
+        "fixtures": [
+          "cc-3246",
+          "cc-3246-cr"
+        ]
+      }
     },
     {
       "id": "CC-3247",
@@ -855,16 +866,11 @@
       ],
       "scenario": "Exactly 262,144 UTF-8 bytes are accepted; 262,145 bytes are refused before tree creation, including a multibyte character crossing the limit.",
       "status": "staged",
-      "input": {
-        "sizeBytes": [
-          262144,
-          262145
-        ]
-      },
       "expected": {
-        "acceptedBytes": 262144,
-        "refusedBytes": 262145,
-        "error": "ImportInputError"
+        "fixtures": [
+          "cc-3247",
+          "cc-3247-multibyte"
+        ]
       }
     },
     {
@@ -891,12 +897,13 @@
         "C2-T-078",
         "C2-T-079"
       ],
-      "scenario": "An unknown `[widget]x[/widget]` preserves visible `x` and reports the unmapped tag; strict-loss mode refuses even with `maxLosses: 0`.",
+      "scenario": "An unknown `[widget]x[/widget]` preserves visible `x` and reports the unmapped tag. Strict-loss mode makes that entry an error (C2-M-082); the fixture does not compare severity.",
       "status": "staged",
-      "input": {
-        "bbcode": "[widget]x[/widget]"
-      },
-      "expected": "An unknown `[widget]x[/widget]` preserves visible `x` and reports the unmapped tag; strict-loss mode refuses even with `maxLosses: 0`."
+      "expected": {
+        "fixtures": [
+          "cc-3249"
+        ]
+      }
     },
     {
       "id": "CC-3250",
