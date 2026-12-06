@@ -75,10 +75,7 @@ function assertCase(entry, format, group, ids, coveredRows, coveredExamples) {
     if (!options.has(option) && !formatOptions.has(option)) fail(`${entry.id}: unknown option ${option}`)
   }
   if (!entry.expected.tree && !entry.expected.refusal && !group.outsideSpec) fail(`${entry.id}: a specified format needs a tree or a refusal`)
-  if (entry.origin.shared) {
-    const [file, id] = entry.origin.shared.split('#')
-    if (!sharedExamples(file).has(id)) fail(`${entry.id}: unknown shared example ${entry.origin.shared}`)
-  }
+  if (entry.origin.shared) assertShared(entry, format)
   for (const clause of entry.clauses) if (!clauses.has(clause)) fail(`${entry.id}: unknown clause ${clause}`)
   if (entry.inputParts && entry.input !== '') fail(`${entry.id}: input must be empty when inputParts is present`)
   if (entry.origin.clauseCase) assertClauseCase(entry, format)
@@ -123,9 +120,17 @@ function assertClauseCaseFixtures(ids) {
   }
 }
 const sharedCache = new Map()
-function sharedExamples(file) {
-  if (!sharedCache.has(file)) sharedCache.set(file, new Set(read(join(spec, 'conformance', file)).cases.map(entry => entry.id)))
-  return sharedCache.get(file)
+const sharedFormats = { markdown: 'commonmark' }
+// A shared case copies its example: the same format, input, options and expected source.
+function assertShared(entry, format) {
+  const [file, id] = entry.origin.shared.split('#')
+  if (!sharedCache.has(file)) sharedCache.set(file, new Map(read(join(spec, 'conformance', file)).cases.map(item => [item.id, item])))
+  const example = sharedCache.get(file).get(id)
+  if (!example) fail(`${entry.id}: unknown shared example ${entry.origin.shared}`)
+  if ((sharedFormats[example.importFormat] ?? example.importFormat) !== format) fail(`${entry.id}: format differs from ${entry.origin.shared}`)
+  if (example.input !== entry.input) fail(`${entry.id}: input differs from ${entry.origin.shared}`)
+  if (JSON.stringify(example.options) !== JSON.stringify(entry.options)) fail(`${entry.id}: options differ from ${entry.origin.shared}`)
+  if (example.expected.carve !== entry.expected.carve) fail(`${entry.id}: expected source differs from ${entry.origin.shared}`)
 }
 function gitShow(base, path) {
   return execFileSync('git', ['show', `${base}:${path}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 28 })
