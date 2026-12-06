@@ -7,10 +7,8 @@ description: Convert Carve to and from other formats through the AST and the HTM
 Carve 0.2 converts documents along a small number of specified paths and a few
 engine paths beside them. The specified paths are HTML output, HTML import, the
 2.0 AST in JSON, and the canonical Carve writer. Every engine also exports
-Markdown, plain text and ANSI terminal text, and the reference JavaScript engine
-imports Markdown, GFM, Djot and BBCode. Those exports and importers work, and
-this page shows what they do, but their output is engine behavior that the
-specification does not define. Bridges to other document models, such as Pandoc
+Markdown, plain text and ANSI terminal text, and all three engines
+import BBCode, while the reference JavaScript engine also imports Markdown, GFM and Djot. Those paths work. BBCode import has the shared mapping and loss contract of C2-T-076 to C2-T-079; the other foreign importers and the export text have engine-specific behavior outside the specification. Bridges to other document models, such as Pandoc
 and ProseMirror editors, are separate projects that read and write the 2.0 tree.
 
 ## Choose a path
@@ -19,7 +17,8 @@ and ProseMirror editors, are separate projects that read and write the 2.0 tree.
 |---|---|---|
 | HTML for display | `carve render`, or `render` in the library | The HTML and the render-loss entries |
 | Carve from HTML | `carve import --from html`, or `importDocument(html, { from: 'html' })` | The tree, the written source, and the importer and writer losses |
-| Carve from Markdown, GFM, Djot or BBCode | `carve import --from gfm` (or `markdown`, `djot`, `bbcode`) in the reference engine | The written source and the losses; the importers are outside the specification |
+| Carve from Markdown, GFM or Djot | `carve import --from gfm` (or `markdown`, `djot`) in the reference engine | The written source and the losses; these importers are outside the specification |
+| Carve from BBCode | `carve import --from bbcode` or `importDocument(input, { from: 'bbcode' })` in every engine | The 2.0 tree, source and losses; see [BBCode import](/bbcode-import) |
 | Markdown, plain text or ANSI | `carve render --to markdown` (or `plain`, `ansi`), or `toMarkdown`, `toPlainText`, `toAnsi` from `@markup-carve/carve/export` | The output and the export losses; the exports are engine behavior |
 | Structure for another tool | The 2.0 AST: `carve ast --envelope`, or `parse` and `encodeEnvelope` | The version, the extension declarations, fallbacks, and what the reading side validates |
 | DOCX, LaTeX, Typst, EPUB or another Pandoc format | A Pandoc bridge over the 2.0 AST, such as [pandoc-carve](https://github.com/markup-carve/pandoc-carve) | The bridge's own loss report |
@@ -403,9 +402,7 @@ fragments; `#install-steps` stays as written.
 
 ## BBCode import
 
-The reference engine reads forum BBCode with `--from bbcode`. Like the other
-foreign importers it is outside the specification. Inputs past a size limit are
-refused with `BbcodeInputTooLargeError`.
+Every engine reads forum BBCode with `--from bbcode` under C2-T-076 to C2-T-079. Inputs over 262,144 UTF-8 bytes are refused with `ImportInputError`. See [BBCode import](/bbcode-import) for the shared mapping and loss rules.
 
 ### Quote attribution
 

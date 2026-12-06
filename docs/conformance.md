@@ -270,7 +270,7 @@ results are in the `engine-gates-<engine>` artifact.
 
 - Inputs no example or case is near. The corpus grows from the specification and
   from engine findings, so a cause no case touches can stay unseen.
-- Engine behavior outside the specification: the Markdown, GFM, Djot and BBCode
+- Engine behavior outside the specification: the Markdown, GFM and Djot
   importers, the Markdown, plain-text and ANSI exports beyond the few `export`
   cases, the `upgrade` command, and any engine-specific flag or call. The frozen
   sweep corpus holds the engines to the output they agreed on, which is a

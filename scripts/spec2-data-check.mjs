@@ -32,6 +32,7 @@ const DOCUMENTS = {
 
 // file -> the lists it holds, with the key that identifies a row and how the list is ordered.
 const FILES = {
+  'bbcode-import': { tags: ['tag', 'tag'] },
   'attribute-block': { parts: ['name', 'name'], shapes: ['name', 'name'], order: ['name', 'rank'], folds: ['key', 'key'], merges: ['name', 'name'], contexts: ['name', 'name'] },
   'caption-number': { not_a_mark: ['name', 'name'] },
   cli: { commands: ['name', 'name'], flags: ['name', 'name'], categories: ['name', 'name'], library: ['name', 'name'], entry_fields: ['name', 'name'] },

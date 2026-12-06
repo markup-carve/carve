@@ -32,7 +32,7 @@ Representability depends on the shape and its values, not only on the node type.
 
 ## Editing APIs
 
-Every engine offers `diffTree` and `applyPatch`, which exchange RFC 6902 JSON Patch over the encoded tree, and `treeFingerprint`, which `applyPatch` takes as a stale-edit guard. There is no reversible JSON Patch; `mergeTree` is the separate typed three-way operation (C2-T-063 to C2-T-064). Validate operation names, values, and pointer paths from untrusted callers; `applyPatch` refuses a bad patch with `CarvePatchError` and applies nothing. [Source-preserving patches](/source-patches) covers the details.
+Every engine offers `diffTree` and `applyPatch`, which exchange RFC 6902 JSON Patch over the encoded tree, and `treeFingerprint`, which `applyPatch` takes as a stale-edit guard. `createReversibleTreePatch` packages an inverse list and endpoint fingerprints for offline undo (C2-T-070 to C2-T-072); `mergeTree` is the separate typed three-way operation (C2-T-063 to C2-T-064). Validate operation names, values, and pointer paths from untrusted callers; `applyPatch` refuses a bad patch with `CarvePatchError` and applies nothing. [Source-preserving patches](/source-patches) covers the details.
 
 Engine-specific editor APIs are outside the contract. The JavaScript reference engine's `createEditorSession` is described under [node identity](/ast-node-identity).
 

@@ -172,7 +172,7 @@ Decide which codes you accept, pass them with `--allow-loss`, and run the bulk i
 
 The command is `carve import --from html`; the 0.1 `carve migrate --from html` is gone. The 0.1 modes `safe`, `semantic` and `roundtrip` are gone too: the importer reads every input the same way, raw content is controlled by `rawHtml`, and Carve HTML is recognized by its `data-carve-*` attributes. The diagnostic codes now start with `import-`, and `info` became `hint`. HTML comments are no longer imported as Carve comments; they are dropped, or kept as raw HTML with `--raw-html`.
 
-The specified import path is HTML. The reference JavaScript engine also offers Markdown, GFM, Djot and BBCode importers through `--from`, but they are outside the 0.2 import contract. To move one of those formats through the specified path, convert it to HTML first and import that HTML. See [Upgrading from 0.1](/upgrade-0-2) for the rest of the changes.
+The specified import path is HTML. All three engines also offer BBCode import through `--from bbcode` (C2-T-076 to C2-T-079). The reference JavaScript engine offers Markdown, GFM and Djot importers outside the 0.2 import contract. To move one of those formats through the specified path, convert it to HTML first and import that HTML. See [Upgrading from 0.1](/upgrade-0-2) for the rest of the changes.
 
 ## Technical reference
 

@@ -15,7 +15,7 @@ The `carve` command reads standard input when you omit a file or pass `-`. For e
 | `fmt` | Canonical Carve source; `--check` compares without writing and `--write` replaces files |
 | `lint` | Authoring and migration findings; `--json` writes a report and `--fix` applies available fixes |
 | `diagnostics` | Parse findings without the lint rules |
-| `import` | Carve source from HTML; the reference engine also imports Markdown, GFM, Djot and BBCode |
+| `import` | Carve source from HTML or BBCode; the reference engine also imports Markdown, GFM and Djot |
 | `flatten` | Carve source with file includes expanded |
 | `fix` | The same lint fixes as `lint --fix` |
 | `migrate-ast` | A stored AST 1.x tree rewritten as AST 2.0 |

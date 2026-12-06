@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Carve 0.2 BBCode import mapping",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "kind", "clauses", "inputByteLimit", "tagNames", "tags", "unclosedKnownTag", "strayCloser", "unknownTag"],
+  "properties": {
+    "$schema": {"const": "schemas/bbcode-import.schema.json"},
+    "kind": {"const": "bbcode-import-mapping"},
+    "clauses": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "inputByteLimit": {"const": 262144},
+    "tagNames": {"const": "ASCII case-insensitive"},
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tag", "node", "clauses"],
+        "properties": {
+          "tag": {"enum": ["*", "b", "c", "center", "code", "color", "email", "font", "hr", "i", "icode", "img", "left", "list", "noparse", "quote", "right", "s", "size", "spoiler", "strike", "sub", "sup", "table", "td", "th", "tr", "u", "url", "youtube"]},
+          "node": {"enum": ["strong", "emphasis", "underline", "strike", "delete", "superscript", "subscript", "link", "image", "code_block", "code", "text", "block_quote", "list", "list_item", "table", "table_row", "table_cell", "thematic_break", "div", "children"]},
+          "attribute": {"type": "string"},
+          "protected": {"type": "boolean"},
+          "loss": {"type": "string"},
+          "clauses": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+        }
+      }
+    },
+    "unclosedKnownTag": {"type": "string"},
+    "strayCloser": {"type": "string"},
+    "unknownTag": {"type": "string"}
+  }
+}
