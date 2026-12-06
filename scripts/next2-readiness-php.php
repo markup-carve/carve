@@ -10,13 +10,12 @@ use MarkupCarve\Carve2\Json\TreeEncoder;
 use MarkupCarve\Carve2\Json\TreeReader;
 use MarkupCarve\Carve2\Snippet\Expander as SnippetExpander;
 
-function withoutSourcePositions(mixed $value): mixed
+function withoutSourcePositions(array $value): array
 {
-    if (!is_array($value)) return $value;
     $result = [];
     foreach ($value as $key => $child) {
         if (in_array($key, ['pos', 'segments', 'srcByteLength'], true)) continue;
-        $result[$key] = withoutSourcePositions($child);
+        $result[$key] = is_array($child) ? withoutSourcePositions($child) : $child;
     }
     return $result;
 }
