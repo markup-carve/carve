@@ -5,6 +5,24 @@ use std::sync::Arc;
 use std::collections::BTreeMap;
 use std::cell::RefCell;
 
+/// The readiness replay runs both its pinned engine and a candidate engine.
+/// Their callback node representations differ across the approved API break.
+trait CodeSyntax {
+    fn code_syntax(&self) -> Option<&str>;
+}
+
+impl CodeSyntax for Value {
+    fn code_syntax(&self) -> Option<&str> {
+        self.get("syntax").and_then(Value::as_str)
+    }
+}
+
+impl CodeSyntax for carve::ast::CodeBlock<'_> {
+    fn code_syntax(&self) -> Option<&str> {
+        self.syntax
+    }
+}
+
 thread_local! {
     /// The include resolver of the current case's `files`, for the boundary calls.
     static INCLUDES: RefCell<Option<carve::include::Includes>> = const { RefCell::new(None) };
@@ -75,7 +93,7 @@ fn options(v: &Value, files: Option<&Value>) -> carve::Options {
         let syntax = spec.get("syntax").and_then(Value::as_str).map(str::to_owned);
         let result = spec.get("result").and_then(Value::as_str).map(str::to_owned);
         o.code_block_renderer = Some(carve::options::CodeBlockRenderer::new(move |node, default_html| {
-            if syntax.as_deref().is_some_and(|s| node["syntax"].as_str() != Some(s)) { return None; }
+            if syntax.as_deref().is_some_and(|s| node.code_syntax() != Some(s)) { return None; }
             result.as_ref().map(|template| {
                 let mut rest = template.as_str();
                 let mut html = String::with_capacity(rest.len() + default_html.len());
@@ -85,7 +103,7 @@ fn options(v: &Value, files: Option<&Value>) -> carve::Options {
                     let (token, value) = if tail.starts_with("{default}") {
                         ("{default}", default_html)
                     } else if tail.starts_with("{syntax}") {
-                        ("{syntax}", node["syntax"].as_str().unwrap_or(""))
+                        ("{syntax}", node.code_syntax().unwrap_or(""))
                     } else { ("{", "{") };
                     html.push_str(value);
                     rest = &tail[token.len()..];
