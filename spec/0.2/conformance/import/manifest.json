@@ -99,8 +99,6 @@
           "test-html-f99d2a34cc",
           "ticket-carve-7257",
           "ticket-carve-7441",
-          "ticket-carve-7547",
-          "ticket-carve-7550",
           "ticket-carve-7683",
           "ticket-carve-7686",
           "ticket-carve-7686-table",
@@ -109,8 +107,7 @@
           "ticket-carve-js-6191",
           "ticket-carve-js-6194",
           "ticket-carve-js-6319",
-          "ticket-carve-php-6554",
-          "ticket-carve-php-6567"
+          "ticket-carve-php-6554"
         ]
       },
       "causes": [
@@ -206,7 +203,7 @@
           "fails": {
             "js": 1,
             "php": 3,
-            "rs": 5
+            "rs": 2
           }
         },
         {
