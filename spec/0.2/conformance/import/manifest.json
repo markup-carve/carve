@@ -71,11 +71,7 @@
           "ticket-carve-php-6567"
         ],
         "rs": [
-          "test-html-77a3521329-joined",
-          "test-html-7846a436e8-joined",
-          "test-html-e84c849526-joined",
-          "ticket-carve-7441",
-          "ticket-carve-js-6319"
+          "ticket-carve-7441"
         ]
       },
       "causes": [
@@ -208,7 +204,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 4
+            "rs": 0
           }
         },
         {
