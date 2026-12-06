@@ -729,7 +729,7 @@
             "code": "import-carrier-ignored",
             "range": {
               "startOffset": 3,
-              "endOffset": 3
+              "endOffset": 73
             }
           }
         ],
@@ -738,7 +738,8 @@
       },
       "clauses": [
         "C2-B-197",
-        "C2-M-023"
+        "C2-M-023",
+        "C2-M-081"
       ],
       "origin": {
         "ticket": "markup-carve/carve-js#6191"
@@ -1037,16 +1038,12 @@
             }
           ]
         },
-        "losses": [
-          {
-            "code": "field-unspellable",
-            "path": "/children/0/caption/children/0/role"
-          }
-        ],
+        "losses": [],
         "lossesComplete": true
       },
       "clauses": [
-        "C2-W-117"
+        "C2-W-117",
+        "C2-W-011"
       ],
       "origin": {
         "ticket": "markup-carve/carve-php#6554"
@@ -1318,14 +1315,14 @@
             "code": "import-destination-denied",
             "range": {
               "startOffset": 3,
-              "endOffset": 3
+              "endOffset": 81
             }
           },
           {
             "code": "import-carrier-ignored",
             "range": {
               "startOffset": 3,
-              "endOffset": 3
+              "endOffset": 81
             }
           }
         ],
@@ -1333,7 +1330,8 @@
       },
       "clauses": [
         "C2-M-051",
-        "C2-H-185"
+        "C2-H-185",
+        "C2-M-081"
       ],
       "origin": {
         "ticket": "markup-carve/carve-js#6165"
