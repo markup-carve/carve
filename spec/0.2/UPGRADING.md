@@ -626,7 +626,7 @@ A second ruling of 24 November extends #6499 to every rule whose only job is hel
 | --- | --- | --- |
 | `deprecated-bare-underline`, `deprecated-bare-strike`, `deprecated-bare-highlight` | a bare `_`, `~` or `=` pair, which is text | underline, strike or highlight |
 | `deprecated-cell-alignment` | a cell that starts with an alignment prefix such as `<`, which is cell text | the alignment of the cell |
-| `deprecated-continuation-marker` | a line that holds only `+`, which is text | a list continuation marker |
+| `deprecated-continuation-marker` | a 0.1 `+` spelling whose 0.2 reading differs; an effective narrow plus gets `plus-attach` instead | a broader list continuation marker |
 | `deprecated-loose-attribute` | the key `loose` on a list, which is a plain attribute | a loose list |
 | `deprecated-separator-row` | a row of hyphens below the first row, which is a body row | the end of a Markdown head |
 | `deprecated-spaced-thematic-break` | `* * *`, `- - -` or `_ _ _`, which are list items or text | a thematic break |
@@ -899,7 +899,7 @@ The tool renders the old input in 0.1 and the proposed output in 0.2. It compare
 
 #### Measured continuation rewrites
 
-The 0.1 continuation marker `+` no longer owns a following block in 0.2 under C2-B-059. Write the block at the indentation of its owning list item, description, footnote, or quote. The tool checks the HTML before applying these rewrites.
+A narrow plus form returned in 0.2 after the 5-6 December ruling (C2-B-240 to C2-B-253): a lone `+` at document column 0 directly under a list item or quote can attach the next block, and `- +` can start an item with the next physical line. The broader 0.1 continuation marker remains gone: descriptions and footnotes are not hosts, and an indented or quote-prefixed plus does not attach. The upgrade tool still writes the plus-free indented form and checks HTML before applying its historical rewrites.
 
 | ID | Before in 0.1 | 0.2 unchanged input | After in 0.2 |
 | --- | --- | --- | --- |

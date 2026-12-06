@@ -6,7 +6,7 @@ description: "Upgrading from 0.1: Quotes, divs and line blocks follow the top-le
 
 # Quotes, divs and admonitions {#containers}
 
-Quotes, divs and line blocks follow the same paragraph and column rules as the top level, so a `+` line no longer joins blocks inside a quote, and a line belongs to the container whose column it reaches. Div labels and titles are read only in their metadata slot (C2-B-119, C2-B-121).
+Quotes, divs and line blocks follow the same paragraph and column rules as the top level, so a column-0 `+` directly under an open quote can attach the next block (C2-B-240 to C2-B-253), while a quote-prefixed `> +` stays text, and a line belongs to the container whose column it reaches. Div labels and titles are read only in their metadata slot (C2-B-119, C2-B-121).
 
 **U-016** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `+` line in a quote
 

@@ -13,7 +13,7 @@ In 0.1, PART 0 of the grammar stated ownership as one procedure of steps S1 to S
 0.2 has no PART 0 and no step ids. The headings below keep the 0.1 step names so that older notes still map, but each step now cites C2-B clauses. Three changes matter most:
 
 - One paragraph rule. An open paragraph takes every nonblank line that is not one of six interrupters, at any column. In 0.1 each block kind had its own answer to whether it interrupted a paragraph.
-- `+` is text. The 0.1 continuation marker that let a block attach to a list item, quote, definition or footnote body is gone (C2-B-059). Indent the block to the owner's content column instead.
+- A lone column-0 `+` directly under a list item or quote can attach the next block (C2-B-240 to C2-B-253). The broader 0.1 form for definitions and footnotes is gone. Canonical output indents the block to its owner's content column.
 - Attribute lines and footnote definitions no longer interrupt a paragraph. They are lazy lines of it (C2-B-024).
 
 See [What's new in 0.2](./whats-new-0-2) and [Upgrading to 0.2](./upgrade-0-2) for the rewrites.
@@ -81,7 +81,7 @@ With no paragraph open, the owner is the innermost open item, description or foo
 ```
 :::
 
-The 0.1 rule that a lone `+` reached only the marker column of an open container has no 0.2 counterpart, since `+` is text (C2-B-059).
+The 0.1 marker-column rule has no 0.2 counterpart. The narrow plus test uses document column 0 and the open host stack before ordinary ownership can close it (C2-B-242).
 
 ## S3 Form
 

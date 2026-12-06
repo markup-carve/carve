@@ -11,7 +11,7 @@ Carve 0.2 adds snippets, `=` headings, multi-line headings, terms and definition
 0.1 had too many surprises. 0.2 fixes their causes:
 
 - **Paragraphs stay paragraphs.** In 0.1, a wrapped line that started with `-` or `#` could turn into a list or a heading. In 0.2, a list, quote or heading after paragraph text needs a blank line before it.
-- **Fewer ways to write the same thing.** `---` and `___` breaks, `~~~` fences and `+` continuation lines are gone.
+- **Fewer ways to write the same thing.** `---` and `___` breaks, `~~~` fences are gone; only a narrow column-0 `+` attachment returned (C2-B-240 to C2-B-253).
 - **A cleaned-up specification.** The specification was rewritten from scratch, shorter and clearer.
 - **Safer by default.** Raw HTML is off unless you turn it on.
 - **Faster.** Every engine is 2 to 10 times faster than 0.1 ([benchmarks](https://github.com/markup-carve/carve-bench)).
@@ -200,7 +200,7 @@ Extension names are stricter than in 0.1. A name never ends in `-` or `_`, so `:
 
 ### One spelling per construct
 
-0.2 drops several 0.1 spellings that meant the same thing as another one or surprised authors. A list or quote directly under a paragraph line needs a blank line before it, `~~~` fences, `+` continuation lines and GFM separator rows are gone, and only `/` and `*` pair as bare emphasis delimiters. These are the changes `carve upgrade` rewrites; [Upgrading from 0.1](./upgrade-0-2) lists each one with the old and the new source.
+0.2 drops several 0.1 spellings that meant the same thing as another one or surprised authors. A list or quote directly under a paragraph line needs a blank line before it, `~~~` fences and GFM separator rows are gone, and the broad 0.1 `+` continuation became a narrow column-0 form (C2-B-240 to C2-B-253), and only `/` and `*` pair as bare emphasis delimiters. These are the changes `carve upgrade` rewrites; [Upgrading from 0.1](./upgrade-0-2) lists each one with the old and the new source.
 
 ## For hosts
 

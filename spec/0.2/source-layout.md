@@ -143,13 +143,13 @@ These facts are ported from the draft. Columns in them are the zero-based column
 
 **C2-L-024** `markerRaw` is the exact source text of the marker that opened the node. For a heading it tells `#` from `=`, and for a fence `openerRaw` gives the length of the run.
 
-**C2-L-025** `continuationStyle` has one value, chosen in this order: `lazy` when a paragraph line stands left of the content column, else `indent` when a later line reaches the content column, else `marker_line` when all content is on the marker line, else `none`.
+**C2-L-025** `continuationStyle` has one value, chosen in this order: `lazy` when a paragraph line stands left of the content column, else `indent` when a later line reaches the content column, else `marker_line` when all content is on the marker line, else `none`. For an effective plus, use the virtual continuation lines of C2-B-251 to choose the value, not their authored columns.
 
 **C2-L-026** `blankLinesBefore` and `blankLinesAfter` are the authored counts, not a normalized 0 or 1.
 
 **C2-L-027** `openerRaw` and `closerRaw` come as a pair. An unclosed block has `closerRaw` present and empty. `openerRaw` is never empty.
 
-**C2-L-028** `continuationStyle` has no value for a list continuation marker and `attachment` has none for a block attached by one, since 0.2 has no such marker. No fact records a leading or a trailing pipe, since a row always starts and ends with a pipe (C2-B-166).
+**C2-L-028** A consumed plus has no node or layout entry (C2-B-245). The virtual prefix has zero width. An attached block keeps authored source, byte ranges, marker columns and blank-line counts; its `attachment` and its host's `continuationStyle` follow the virtual reading of C2-B-251. A block's authored range may enclose the consumed plus (C2-L-012, C2-L-013). No fact records a leading or a trailing pipe, since a row always starts and ends with a pipe (C2-B-166).
 
 **C2-L-029** A fact that the schema declares and this document does not define is a defect.
 
@@ -214,7 +214,7 @@ Where 0.2 has one canonical form, the formatter writes it whatever the sidecar r
 
 **C2-L-051** A task box is item text and does not move the item’s content column: `contentColumn` of `- [x] a` is 2, the task mark’s column after the list marker (C2-B-027). Attribute blocks glued to a marker are not item content. The marker tests of the block chapter read the text behind the marker before the box is taken out (C2-B-229).
 
-**C2-L-052** `continuationStyle` stands on every `list_item`, `definition_description` and `footnote`, with `marker_line` when the node has no later line. `lazy` is a later line of a paragraph inside the node, at any depth, that stands left of the content column; `indent` is a later line at or right of it. A parse never gives `none`, which occurs only in a supplied record, as for `attachment` (C2-L-054).
+**C2-L-052** `continuationStyle` stands on every `list_item`, `definition_description` and `footnote`, with `marker_line` when the node has no later line. `lazy` is a later line of a paragraph inside the node, at any depth, that stands left of the content column; `indent` is a later line at or right of it. A parse never gives `none`, which occurs only in a supplied record, as for `attachment` (C2-L-054). For an effective plus, classify its region lines with the virtual prefix of C2-B-251; positions and spans still use authored offsets and columns (C2-L-028).
 
 **C2-L-053** A line is blank inside a quote when it carries exactly the marks of the open quotes and nothing else. Blank lines behind the last content of a quote that still carry its mark are counted as `blankLinesAfter` of the last block of the quote; a blank line without the mark is outside the quote and counts for the blocks around the quote.
 

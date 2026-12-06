@@ -230,6 +230,17 @@ fn patch_case(c: &Value, kind: &str) -> Result<Value, Value> {
     invoke(request)
 }
 
+/// C2-B-253: an equivalent pair compares trees without `pos`, `segments` and `srcByteLength`.
+fn without_source_positions(v: Value) -> Value {
+    match v {
+        Value::Array(items) => Value::Array(items.into_iter().map(without_source_positions).collect()),
+        Value::Object(map) => Value::Object(map.into_iter()
+            .filter(|(k, _)| !["pos", "segments", "srcByteLength"].contains(&k.as_str()))
+            .map(|(k, v)| (k, without_source_positions(v))).collect()),
+        other => other,
+    }
+}
+
 fn parse_options(v: &Value) -> Value {
     Value::Object(v.as_object().into_iter().flatten()
         .filter(|(k, _)| ["includes", "extensions", "headingIds"].contains(&k.as_str()))
@@ -463,6 +474,14 @@ fn run(c: &Value) -> Value {
                 },
                 Err(error) => json!({"accepted":false,"error":error.spec_name(),"path":error.path()}),
             }
+        }
+        "equivalent" => {
+            if c["options"].get("extensions").is_some() {
+                return json!({"unsupported":"case options need a host configuration"});
+            }
+            let first = match decode(&carve::tree_json(input, &o)) { Ok(tree) => tree, Err(error) => return error };
+            let second = match decode(&carve::tree_json(c["equivalentInput"].as_str().unwrap_or(""), &o)) { Ok(tree) => tree, Err(error) => return error };
+            json!({"applies": without_source_positions(first) == without_source_positions(second)})
         }
         _ => json!({"unsupported":format!("{kind} has no 0.2 Rust API")}),
     }

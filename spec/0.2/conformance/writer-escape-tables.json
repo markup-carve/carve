@@ -146,6 +146,43 @@
       ]
     },
     {
+      "name": "continuation_plus_marker",
+      "group": "block",
+      "triggers": [
+        "+"
+      ],
+      "positions": [
+        "behind_item_marker_when_next_line_attaches"
+      ],
+      "shapes": [
+        "bullet",
+        "ordered"
+      ],
+      "clauses": [
+        "C2-W-090",
+        "C2-W-161",
+        "C2-B-241"
+      ]
+    },
+    {
+      "name": "continuation_plus_standalone",
+      "group": "block",
+      "triggers": [
+        "+"
+      ],
+      "positions": [
+        "column_0_when_next_line_attaches"
+      ],
+      "shapes": [
+        "text"
+      ],
+      "clauses": [
+        "C2-W-090",
+        "C2-W-161",
+        "C2-B-240"
+      ]
+    },
+    {
       "name": "definition_shape",
       "group": "block",
       "triggers": [

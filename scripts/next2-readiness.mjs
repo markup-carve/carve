@@ -38,12 +38,14 @@ if (writerEscapeSample && (corpusPath || Number.isFinite(limit) || args.has('--e
 }
 const read = path => JSON.parse(readFileSync(resolve(spec, path), 'utf8'))
 const clauses = read('conformance/clause-cases.json').cases
+const equivalent = read('conformance/equivalent.json').cases
 const examples = read('conformance/examples.json').examples
 const rules = read('data/lint-rules.json').rules
 const ruleById = new Map(rules.map(r => [r.id, r]))
 const treeFiles = readdirSync(resolve(spec, 'trees')).filter(name => name.endsWith('.json') && name.startsWith('examples-')).sort()
 const cases = [
   ...clauses.map(c => ({ ...c, area: 'clauses', kind: c.kind ?? 'render' })),
+  ...equivalent.map(c => ({ ...c, area: 'clauses', kind: 'equivalent', expected: { applies: true } })),
   ...examples.map(c => ({ ...c, area: 'examples', kind: c.kind === 'write' ? 'write-example' : c.kind })),
   ...read('conformance/examples/import/gfm-djot.json').cases.map(c => ({ ...c, area: 'examples', kind: 'import' })),
   ...treeFiles.flatMap(file => read(`trees/${file}`).trees.map(c => ({ ...c, area: 'trees', kind: 'tree-fixture', input: c.source, expected: { tree: c.tree, accepted: true } }))),
@@ -92,6 +94,13 @@ const normalize = value => {
   return value
 }
 const same = (a, b) => isDeepStrictEqual(normalize(a), normalize(b))
+const withoutSourcePositions = value => {
+  if (Array.isArray(value)) return value.map(withoutSourcePositions)
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value)
+    .filter(([key]) => !['pos', 'segments', 'srcByteLength'].includes(key))
+    .map(([key, child]) => [key, withoutSourcePositions(child)]))
+  return value
+}
 // C2-A-162: tree equality skips srcByteLength, so it is compared only where the case states it.
 const noLength = value => value && typeof value === 'object' && !Array.isArray(value) ? Object.fromEntries(Object.entries(value).filter(([k]) => k !== 'srcByteLength')) : value
 // C2-N-017 and C2-N-081: an include's expansion is a resolution result, not tree content.
@@ -377,6 +386,7 @@ function jsRunCase(c) {
   let options
   try { options = jsOptions(c) } catch (e) { return { accepted: false, error: e.name, message: e.message } }
   try {
+    if (kind === 'equivalent') return { applies: same(withoutSourcePositions(js.parse(input, parseOptions(options))), withoutSourcePositions(js.parse(c.equivalentInput, parseOptions(options)))) }
     if (kind === 'refused-tree' || kind === 'supplied-tree' || kind === 'tree') {
       const tree = js.decodeTree(c.json ?? JSON.stringify(c.tree), undefined, options.extensions, c.annotations)
       return { accepted: true, tree }

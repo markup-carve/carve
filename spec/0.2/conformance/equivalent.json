@@ -1,0 +1,924 @@
+{
+  "$schema": "./schema.json",
+  "kind": "equivalent",
+  "description": "Hand-derived plus attachment pairs. Compare parsed trees after dropping pos, segments and srcByteLength from both.",
+  "cases": [
+    {
+      "id": "EQ-1",
+      "input": "- Step one\n+\n```sh\nmake\n```\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  ```sh\n  make\n  ```\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E1: Code fence directly under item text. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-2",
+      "input": "- Step one\n+\nRun this first.\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  Run this first.\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E2: Paragraph directly under item text. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-3",
+      "input": "- Step one\n+\n![shot](a.png)\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  ![shot](a.png)\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E3: Image directly under item text. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-4",
+      "input": "- Step one\n+\n== Details\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  == Details\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E4: Heading. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-5",
+      "input": "- Step one\n+\n| a | b |\n| 1 | 2 |\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  | a | b |\n  | 1 | 2 |\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E5: Table. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-6",
+      "input": "- Step one\n+\n| a | b |\n^ Prices\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  | a | b |\n  ^ Prices\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E6: Table with caption. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-7",
+      "input": "- Step one\n+\n::: note\nCareful.\n:::\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  ::: note\n  Careful.\n  :::\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E7: Div. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-8",
+      "input": "- Step one\n+\n***\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  ***\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E8: Thematic break. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-9",
+      "input": "- Step one\n+\n> Quoted\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  > Quoted\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E9: Quote into an item. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-10",
+      "input": "- Step one\n+\n- detail\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  - detail\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E10: Nested list with the host's marker: one item only. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-11",
+      "input": "- Step one\n+\n* first\n* second\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  * first\n  * second\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E11: Nested list with another marker: several items. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-12",
+      "input": "- Step one\n+\n{.wide}\n| a | b |\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  {.wide}\n  | a | b |\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E12: Attribute line after the plus. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-13",
+      "input": "- Step one\n+\n```py\ndef a():\n\n    return 1\n```\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  ```py\n  def a():\n\n      return 1\n  ```\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E13: Blank lines inside an attached fence. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-14",
+      "input": "- Step one\n+\n```sh\nmake\n",
+      "equivalentInput": "- Step one\n\n  ```sh\n  make\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E14: Unclosed fence. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-15",
+      "input": "- Step one\n+\n```sh\nmake\n```\n+\nThen run it.\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  ```sh\n  make\n  ```\n\n  Then run it.\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E16: Two blocks: two pluses. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-16",
+      "input": "10. Step ten\n+\n```sh\nmake\n```\n11. Step eleven\n",
+      "equivalentInput": "10. Step ten\n\n    ```sh\n    make\n    ```\n11. Step eleven\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E17: Ordered item, wide marker. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-17",
+      "input": "- outer\n  - inner\n+\n```sh\nmake\n```\n",
+      "equivalentInput": "- outer\n  - inner\n\n    ```sh\n    make\n    ```\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E18: Nested items: always the innermost. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-18",
+      "input": "- [ ] Install\n+\n```sh\nmake\n```\n",
+      "equivalentInput": "- [ ] Install\n\n  ```sh\n  make\n  ```\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E19: Task item. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-19",
+      "input": "> Quote\n+\nMore text\n",
+      "equivalentInput": "> Quote\n>\n> More text\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E20: Paragraph into a quote. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-20",
+      "input": "> Quote\n+\n```js\nx\n```\n",
+      "equivalentInput": "> Quote\n>\n> ```js\n> x\n> ```\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E21: Fence into a quote. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-21",
+      "input": "> Quote\n+\n> Inner\n",
+      "equivalentInput": "> Quote\n>\n> > Inner\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E22: A `>` line after the plus: nested quote. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-22",
+      "input": "> - Step\n+\n```sh\nmake\n```\n",
+      "equivalentInput": "> - Step\n>\n>   ```sh\n>   make\n>   ```\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E23: Item inside a quote. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-23",
+      "input": "- Step\n\n  > Quote\n+\n```sh\nmake\n```\n",
+      "equivalentInput": "- Step\n\n  > Quote\n  >\n  > ```sh\n  > make\n  > ```\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E24: Quote inside an item. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-24",
+      "input": "- +\n```sh\nmake\n```\n- next\n",
+      "equivalentInput": "- ```sh\n  make\n  ```\n- next\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E25: `- +` with a fence. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-25",
+      "input": "- +\nSome text\n- next\n",
+      "equivalentInput": "- Some text\n- next\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E26: `- +` with text. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-26",
+      "input": "1. +\n- a\n- b\n2. next\n",
+      "equivalentInput": "1. - a\n   - b\n2. next\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E27: `1. +` with a nested list of another kind. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-27",
+      "input": "- Step one\n+\nRun this first.\n```sh\nmake\n```\n",
+      "equivalentInput": "- Step one\n\n  Run this first.\n```sh\nmake\n```\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E28: A sibling block after an attached paragraph. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-28",
+      "input": "- Step one\n+\nRun this first.\n\nAfter the list.\n",
+      "equivalentInput": "- Step one\n\n  Run this first.\n\nAfter the list.\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E29: Blank line ends a paragraph target. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-29",
+      "input": "- Step one\n+\nRun this\n+\nfirst.\n",
+      "equivalentInput": "- Step one\n\n  Run this\n  +\n  first.\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E31: A second `+` inside a region stays text. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-30",
+      "input": "- Step one\n+   \nMore.\n",
+      "equivalentInput": "- Step one\n\n  More.\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E30: Trailing spaces after the plus. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-31",
+      "input": "- Step one\n+\n%% note\nText\n- Step two\n",
+      "equivalentInput": "- Step one\n\n  %% note\n  Text\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E32: A comment between the `+` and the block. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-32",
+      "input": "- [ ] +\nText\n",
+      "equivalentInput": "- [ ] Text\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E33: `- [ ] +` with text. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-33",
+      "input": "- [ ] +\n```sh\nmake\n```\n",
+      "equivalentInput": "- [ ] ```sh\n  make\n  ```\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "E34: `- [ ] +` with a fence. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-34",
+      "input": "Some text\n+\nmore\n",
+      "equivalentInput": "Some text\n\\+\nmore\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R1: No list item or quote above. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-35",
+      "input": "- Step one\n+\n\nAfter.\n",
+      "equivalentInput": "- Step one\n\\+\n\nAfter.\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R2: Next line blank. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-36",
+      "input": "- Step one\n+\n  indented\n",
+      "equivalentInput": "- Step one\n\\+\n  indented\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R3: Next line indented. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-37",
+      "input": "- Step one\n+\n%% note\n\nAfter\n",
+      "equivalentInput": "- Step one\n\\+\n%% note\n\nAfter\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R4: Only a comment, then a blank line. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-38",
+      "input": "- +\n- -\n- x\n",
+      "equivalentInput": "- \\+\n- -\n- x\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R5: `- +` followed by a sibling. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-39",
+      "input": "- +\n",
+      "equivalentInput": "- \\+\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R6: `- +` at the end of the input. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-40",
+      "input": "- +\n{.x}\nText\n",
+      "equivalentInput": "- \\+\n{.x}\nText\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R7: `- +` followed by an attribute line. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-42",
+      "input": "- Step one\n  +\n  more\n",
+      "equivalentInput": "- Step one\n  \\+\n  more\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R9: `+` not at column 0. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-43",
+      "input": "- Step one\n+ more\n++\n",
+      "equivalentInput": "- Step one\n\\+ more\n\\++\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R10: `+` with other characters. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-44",
+      "input": "> Quote\n\n+\ntext\n",
+      "equivalentInput": "> Quote\n\n\\+\ntext\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R11: Quote ended by an unmarked blank line. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-45",
+      "input": "::: note\nText\n+\nmore\n:::\n",
+      "equivalentInput": "::: note\nText\n\\+\nmore\n:::\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R12: Innermost container is a div. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-46",
+      "input": "- [ ] +\n  Text\n",
+      "equivalentInput": "- [ ] \\+\n  Text\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R13: `- [ ] +` with an indented next line. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-48",
+      "input": "- Step one\n+\n%% #region intro\nText\n",
+      "equivalentInput": "- Step one\n\\+\n%% #region intro\nText\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R15: Next line is a region marker. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-49",
+      "input": "- ::: |\n  a\n+\nb\n",
+      "equivalentInput": "- ::: |\n  a\n\\+\nb\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R16: `+` inside an open line block. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-50",
+      "input": "- Step one\n\n+\nMore text.\n- Step two\n",
+      "equivalentInput": "- Step one\n\n\\+\nMore text.\n- Step two\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R17: `+` after a blank line. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-51",
+      "input": "- +\n%% note\nText\n",
+      "equivalentInput": "- \\+\n%% note\nText\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "R18: `- +`, then a comment. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-52",
+      "input": "- a\n\n  {.x}\n+\ntext\n",
+      "equivalentInput": "- a\n\n  {.x}\n\n  text\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "attribute-pending: attribute pending. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-53",
+      "input": "- a\n  {.x}\n+\ntext\n",
+      "equivalentInput": "- a\n  {.x}\n\n  text\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "attribute-lazy: attribute lazy. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-54",
+      "input": "- a\n+\n{.x}\n\n",
+      "equivalentInput": "- a\n\n  {.x}\n\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "attribute-only-blank: attribute only blank. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-55",
+      "input": "- a\n+\n{.x}",
+      "equivalentInput": "- a\n\n  {.x}",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "attribute-only-eof: attribute only eof. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-56",
+      "input": "- a\n+\n![x](a.png)\n^ Caption\n- b\n",
+      "equivalentInput": "- a\n\n  ![x](a.png)\n  ^ Caption\n- b\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "image-caption: image caption. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-57",
+      "input": "- a\n+\n$$x$$\n^ Formula\n- b\n",
+      "equivalentInput": "- a\n\n  $$x$$\n  ^ Formula\n- b\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "math-caption: math caption. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-58",
+      "input": "- a\n+\n> Quoted\n^ Caption\n- b\n",
+      "equivalentInput": "- a\n\n  > Quoted\n  ^ Caption\n- b\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "quote-caption: quote caption. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-59",
+      "input": "- a\n+\n```\nx\n```\n%% note\n^ Caption\n- b\n",
+      "equivalentInput": "- a\n\n  ```\n  x\n  ```\n  %% note\n  ^ Caption\n- b\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "closed-fence-comment-caption: closed fence comment caption. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-60",
+      "input": "- a\n+\n```\nx\n```\n%% note\nAfter\n",
+      "equivalentInput": "- a\n\n  ```\n  x\n  ```\n  %% note\nAfter\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "closed-fence-comment-no-caption: closed fence comment no caption. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-61",
+      "input": "- a\n+\n***\n%% note\nAfter\n",
+      "equivalentInput": "- a\n\n  ***\n%% note\nAfter\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "thematic-comment: thematic comment. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-62",
+      "input": "- a\n+\n{.x}\n%% note\n| a |\n- b\n",
+      "equivalentInput": "- a\n\n  {.x}\n  %% note\n  | a |\n- b\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "attribute-comment-table: attribute comment table. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-63",
+      "input": "- Step\n+\n* first\n* +\n- Next\n",
+      "equivalentInput": "- Step\n\n  * first\n  * \\+\n- Next\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "no-new-inner-plus: no new inner plus. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-64",
+      "input": "- +\n+\n```\nx\n```\n",
+      "equivalentInput": "- \\+\n```\nx\n```\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "no-new-merged-plus: no new merged plus. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-65",
+      "input": "- +\n```\nx\n```\nAfter\n",
+      "equivalentInput": "- ```\n  x\n  ```\nAfter\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "marker-target-fence-end: marker target fence end. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-66",
+      "input": "- a\n+\n```\nx\n- b\n",
+      "equivalentInput": "- a\n\n  ```\n  x\n  - b\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "open-body-host-sibling: open body host sibling. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-67",
+      "input": "[^n]: note\n\n      > Quote\n+\ntext\n",
+      "equivalentInput": "[^n]: note\n\n      > Quote\n      >\n      > text\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "footnote-quote-host: footnote quote host. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-68",
+      "input": ":: Term\n: Body\n\n  > Quote\n+\ntext\n",
+      "equivalentInput": ":: Term\n: Body\n\n  > Quote\n  >\n  > text\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "description-quote-host: description quote host. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-69",
+      "input": "- a\n+\n{.x}\n  %% #region x\n  Text\n",
+      "equivalentInput": "- a\n\n  {.x}\n    %% #region x\n    Text\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "owned-region-marker: owned region marker. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-70",
+      "input": "- a\n+\n{.x}\n%% #region x\n",
+      "equivalentInput": "- a\n\n  {.x}\n%% #region x\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "closing-region-marker: closing region marker. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-71",
+      "input": "- a\n+\n%%% note\ninside\n%%%\n- b\n",
+      "equivalentInput": "- a\n\n  %%% note\n  inside\n  %%%\n- b\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "comment-block: comment block. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-72",
+      "input": "- [ ] +\n| a | b |\n| 1 | 2 |\n",
+      "equivalentInput": "- [ ] | a | b |\n  | 1 | 2 |\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "task-table: task table. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-73",
+      "input": "- a\n+\n::: note\nx\n\ny\n:::\n- b\n",
+      "equivalentInput": "- a\n\n  ::: note\n  x\n\n  y\n  :::\n- b\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "blank-in-div: blank in div. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-74",
+      "input": "- a\n+\nText\n\n- b\n",
+      "equivalentInput": "- a\n\n  Text\n\n- b\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-253",
+        "C2-B-252"
+      ],
+      "why": "loose-after-target: loose after target. The plus-free input must parse to the same semantic tree."
+    },
+    {
+      "id": "EQ-75",
+      "input": "- a\n+",
+      "equivalentInput": "- a\n\\+",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "plus-eof: plus eof. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-76",
+      "input": "+\nText\n",
+      "equivalentInput": "\\+\nText\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "plus-line-1: plus line 1. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-77",
+      "input": "> Quote\n>\n+\nText\n",
+      "equivalentInput": "> Quote\n>\n\\+\nText\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "quote-mark-only-prev: quote mark only prev. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-78",
+      "input": "[^n]: note\n+\ntext\n",
+      "equivalentInput": "[^n]: note\n\\+\ntext\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "footnote-not-host: footnote not host. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-79",
+      "input": ":: Term\n: Body\n+\ntext\n",
+      "equivalentInput": ":: Term\n: Body\n\\+\ntext\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-244"
+      ],
+      "why": "description-not-host: description not host. The plus is refused and remains text."
+    },
+    {
+      "id": "EQ-80",
+      "input": "- a\n+\n+\ntext\n",
+      "equivalentInput": "- a\n\n  +\n  text\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-242",
+        "C2-B-244",
+        "C2-B-246",
+        "C2-B-252"
+      ],
+      "why": "stacked-plus: the first plus takes effect; inside its region the second `+` reads as `  +`, text of the target paragraph, so plus forms never stack (C2-B-242, C2-B-252)."
+    }
+  ]
+}

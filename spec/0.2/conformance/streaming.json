@@ -19,6 +19,11 @@
     {"id": "stream-profiled-caption", "input": "|= A |= B |\n| x | y |\n^ See </#t>.\n\nOther.\n\n{#t}\n= Foobar", "options": {"profile": "minimal"}, "expected": {"split": 54, "changed": [0, 2], "html": "<p>A | B<br>\nx | y</p>\n<p>See Foobar.</p>\n<p>Other.</p>\n<p># Foobar</p>"}},
     {"id": "stream-stable-endnotes", "input": "A^[note]\n\nB.", "expected": {"split": 10, "changed": [1], "html": "<p>A<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<p>B.</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>note<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"}},
     {"id": "stream-stable-section-closer", "input": "= H\n\nA.\n\nB.", "expected": {"split": 9, "changed": [2], "html": "<section id=\"H\">\n  <h1>H</h1>\n  <p>A.</p>\n  <p>B.</p>\n</section>"}},
-    {"id": "stream-section-with-new-endnotes", "input": "= H\n\nA.\n\nB^[x]", "expected": {"split": 9, "changed": [2], "html": "<section id=\"H\">\n  <h1>H</h1>\n  <p>A.</p>\n  <p>B<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n</section>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>x<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"}}
+    {"id": "stream-section-with-new-endnotes", "input": "= H\n\nA.\n\nB^[x]", "expected": {"split": 9, "changed": [2], "html": "<section id=\"H\">\n  <h1>H</h1>\n  <p>A.</p>\n  <p>B<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n</section>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>x<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"}},
+    {"id": "stream-plus-pending-line", "input": "- a\n+\nText\n"},
+    {"id": "stream-plus-pending-comment", "input": "- a\n+\n%% note\nText\n"},
+    {"id": "stream-plus-sibling-end", "input": "- a\n+\n* inner\n- sibling\n"},
+    {"id": "stream-plus-opaque-end", "input": "- a\n+\n```\nx\n- sibling\n"},
+    {"id": "stream-plus-region-marker-end", "input": "- a\n+\n{.x}\n%% #region x\n"}
   ]
 }

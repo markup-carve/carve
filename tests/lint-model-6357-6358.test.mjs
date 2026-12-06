@@ -6,35 +6,18 @@ const model = JSON.parse(readFileSync(new URL('../spec/0.2/data/lint-model.json'
 const catalog = JSON.parse(readFileSync(new URL('../spec/0.2/data/lint-rules.json', import.meta.url), 'utf8'))
 const cases = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/clause-cases.json', import.meta.url), 'utf8')).cases
 
-test('continuation marker row admits only quote prefixes or a final item marker', () => {
-  const row = model.rules.find(({ id }) => id === 'deprecated-continuation-marker')
-  const prefix = row.when.all.find((condition) => condition.matches)?.matches
-  assert.ok(prefix, 'the row must check the source prefix')
-  const pattern = new RegExp(prefix[1])
-  for (const text of ['+', '> > +', '- +', '- [x] +', '> - +', '- > - +']) {
-    const prefix = text.slice(0, -1)
-    assert.ok(pattern.test(prefix), text)
-  }
-  for (const text of ['* > > +', '1. > +', '- [ ] > +']) {
-    assert.ok(!pattern.test(text.slice(0, -1)), text)
-  }
+test('legacy continuation notices exclude effective plus forms', () => {
+  const row = catalog.rules.find(({ id }) => id === 'deprecated-continuation-marker')
+  assert.equal(row.default, 'upgrade')
+  assert.match(row.reports, /excludes effective plus forms/)
+  assert.match(row.hand_written, /parser state/)
+  assert.ok(!model.rules.some(({ id }) => id === row.id))
   assert.deepEqual(cases.find(({ id }) => id === 'CC-1615')?.expected.notReported, ['deprecated-continuation-marker'])
-  let checked = 0
-  const markers = ['-', '*', '1.', '9)', 'a.', 'I)', 'II.', 'iv)', '.']
-  for (const marker of markers) {
-    for (let depth = 0; depth < 8; depth++) {
-      for (const task of ['', '[ ] ', '[x] ']) {
-        for (const suffix of ['', '> ', '> > ', '> > > ']) {
-          for (const lead of ['', ' ', '\t', '> ']) {
-            const sourcePrefix = `${lead}${'> '.repeat(depth)}${marker} ${task}${suffix}`
-            assert.equal(pattern.test(sourcePrefix), suffix === '', sourcePrefix)
-            checked++
-          }
-        }
-      }
-    }
+  for (const id of ['CC-3257', 'CC-3258']) {
+    const expected = cases.find((entry) => entry.id === id)?.expected
+    assert.equal(expected?.diagnosticsComplete, true)
+    assert.equal(expected?.diagnostics?.[0]?.code, 'plus-refused')
   }
-  assert.equal(checked, 3456)
 })
 
 test('case-only message notes use the diagnostic phrase without quotes', () => {
