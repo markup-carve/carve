@@ -12,4 +12,4 @@ Call `applyReversibleTreePatch(tree, patch, 'forward')` on the before tree or us
 
 For an edit to original Carve bytes, use [source-preserving patches](/source-patches). A reversible tree patch changes a tree, not the source-layout sidecar or authored spelling. The 0.1 AST and FNV patch formats do not replay as version 2 patches.
 
-**Specification:** [C2-T-070 to C2-T-073](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#library), [staged cases](https://github.com/markup-carve/carve/blob/main/spec/0.2/conformance/restore-capabilities.json).
+**Specification (external):** [C2-T-070 to C2-T-073](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#library), [staged cases](https://github.com/markup-carve/carve/blob/main/spec/0.2/conformance/restore-capabilities.json).

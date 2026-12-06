@@ -19,7 +19,12 @@
         "before": "a\n",
         "after": "a\n"
       },
-      "expected": "both patches empty, equal fingerprints and empty summary."
+      "expected": {
+        "forward": [],
+        "inverse": [],
+        "fingerprintsEqual": true,
+        "summary": []
+      }
     },
     {
       "id": "CC-3196",
@@ -37,7 +42,37 @@
         "before": "a\n",
         "after": "b\n"
       },
-      "expected": "F equals after, I equals before, and one text-field change."
+      "expected": {
+        "forwardChildren": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "b"
+              }
+            ]
+          }
+        ],
+        "inverseChildren": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "a"
+              }
+            ]
+          }
+        ],
+        "summary": [
+          {
+            "kind": "changed",
+            "path": "/children/0/children/0",
+            "field": "value"
+          }
+        ]
+      }
     },
     {
       "id": "CC-3197",
@@ -251,7 +286,16 @@
       ],
       "scenario": "A document with no table assessed for all four targets has `totalDiagnostics: 0`, `complete: false` and the same declared checked/unchecked lists for that target.",
       "status": "staged",
-      "expected": "A document with no table assessed for all four targets has `totalDiagnostics: 0`, `complete: false` and the same declared checked/unchecked lists for that target."
+      "expected": {
+        "totalDiagnostics": 0,
+        "complete": false,
+        "targets": [
+          "html",
+          "markdown",
+          "plain",
+          "ansi"
+        ]
+      }
     },
     {
       "id": "CC-3211",
@@ -263,7 +307,14 @@
       ],
       "scenario": "A simple native table with `|= Name |= Qty |` and one body row has no HTML structural findings.",
       "status": "staged",
-      "expected": "A simple native table with `|= Name |= Qty |` and one body row has no HTML structural findings."
+      "expected": {
+        "totalDiagnostics": 0,
+        "complete": false
+      },
+      "input": {
+        "source": "|= Name |= Qty |\n| Apples | 3 |\n",
+        "target": "html"
+      }
     },
     {
       "id": "CC-3212",
@@ -518,7 +569,16 @@
       "input": {
         "bbcode": "[b]bold[/b] [i]em[/i] [u]under[/u] [s]strike[/s]"
       },
-      "expected": "`[b]bold[/b] [i]em[/i] [u]under[/u] [s]strike[/s]` gives four distinct 2.0 inline node kinds and canonical 0.2 spelling."
+      "expected": {
+        "source": "*bold* /em/ {_under_} {~strike~}\n",
+        "inlineTypes": [
+          "strong",
+          "emphasis",
+          "underline",
+          "strike"
+        ],
+        "diagnostics": []
+      }
     },
     {
       "id": "CC-3232",
@@ -587,6 +647,7 @@
         "bbcode": "[img]x.png[/img]"
       },
       "expected": {
+        "source": "![](x.png)\n",
         "imageAlt": "unknown",
         "writerLoss": "image-alt-unknown",
         "readbackMayDiffer": true
@@ -743,7 +804,10 @@
       "input": {
         "bbcode": "[/b] [b]x"
       },
-      "expected": "A stray `[/b]` and an unclosed `[b]x` remain visible literal text under the 0.2 policy; no text is dropped by balancing guesses."
+      "expected": {
+        "literalOpenAndCloser": true,
+        "droppedText": false
+      }
     },
     {
       "id": "CC-3245",

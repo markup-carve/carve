@@ -12,4 +12,4 @@ The shared matrix checks caption association and short captions, table groups, r
 
 This replaces the 0.1 `assessTablePreservation` shape and `carveToPreservationReport` workflow with typed 2.0 paths. The old flat row paths and a claim of full document fidelity do not carry over.
 
-**Specification:** [C2-T-074 to C2-T-075](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#library), [staged cases](https://github.com/markup-carve/carve/blob/main/spec/0.2/conformance/restore-capabilities.json).
+**Specification (external):** [C2-T-074 to C2-T-075](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#library), [staged cases](https://github.com/markup-carve/carve/blob/main/spec/0.2/conformance/restore-capabilities.json).

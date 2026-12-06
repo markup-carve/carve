@@ -243,7 +243,7 @@
       "attribute": "https://www.youtube.com/watch?v= plus encoded trimmed body"
     }
   ],
-  "unclosedKnownTag": "literal source text including opener",
+  "unclosedKnownTag": "literal source text including opener, except void hr and list-item *",
   "strayCloser": "literal source text including closer",
   "unknownTag": "retain visible content and report import-element-mapped",
   "$schema": "schemas/bbcode-import.schema.json"
