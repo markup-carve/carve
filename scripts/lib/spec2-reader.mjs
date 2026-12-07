@@ -156,12 +156,13 @@ export function readerChecks (spec) {
         })
       }
       if (type === 'table_row') {
-        // C2-A-093: a colspan count against the colspan marks that follow its cell.
+        // C2-A-093: a supplied colspan count against the colspan marks that follow its cell; a count the tree leaves
+        // out is derived from the marks (C2-A-135).
         node.children.forEach((cell, at) => {
-          if (cell.span) return
+          if (cell.span || cell.colspan === undefined) return
           let marks = 0
           while (node.children[at + 1 + marks]?.span === 'colspan') marks++
-          if (marks && (cell.colspan ?? 1) !== marks + 1) add(`${path}/children/${at}`, 'C2-A-093', `colspan ${cell.colspan ?? 1} against ${marks} colspan marks`)
+          if (marks && cell.colspan !== marks + 1) add(`${path}/children/${at}`, 'C2-A-093', `colspan ${cell.colspan ?? 1} against ${marks} colspan marks`)
         })
       }
       if (type === 'table_cell') {
