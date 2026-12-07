@@ -937,7 +937,6 @@
         "rs": [
           "shared-import-djot-note-below-empty-heading-js6201",
           "shared-import-djot-referenced-heading-after-empty-rs5298",
-          "test-djot-001431e2ad",
           "test-djot-0096acc87c",
           "test-djot-053dce81be",
           "test-djot-066a8db766",
@@ -970,7 +969,6 @@
           "test-djot-44e95fc72f",
           "test-djot-458f185a60",
           "test-djot-46a26e0355",
-          "test-djot-4b91a32ce2",
           "test-djot-4d97484306",
           "test-djot-4f86f11c94",
           "test-djot-50b4547290",
@@ -1042,7 +1040,6 @@
           "test-djot-e3e8a52bac",
           "test-djot-ee1091aae6",
           "test-djot-f14d58e4ba",
-          "test-djot-f2f331044f",
           "test-djot-f414b6f9d1",
           "test-djot-f5bb448f46",
           "test-djot-f8c38c2793",
@@ -1511,7 +1508,7 @@
           "fails": {
             "js": 0,
             "php": 4,
-            "rs": 8
+            "rs": 7
           }
         },
         {
@@ -2246,7 +2243,7 @@
           "fails": {
             "js": 0,
             "php": 29,
-            "rs": 6
+            "rs": 4
           }
         }
       ],
