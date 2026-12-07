@@ -648,11 +648,7 @@
           "ticket-carve-7706-row",
           "ticket-carve-7706-table"
         ],
-        "php": [
-          "ticket-carve-7705-list-start",
-          "ticket-carve-7705-image-size",
-          "ticket-carve-7705-spoiler-title"
-        ],
+        "php": [],
         "rs": [
           "cc-3247",
           "row-tags-center",
