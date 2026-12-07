@@ -628,7 +628,10 @@
             "rs": 0
           }
         }
-      ]
+      ],
+      "verifiedBaseline": {
+        "rs": true
+      }
     },
     "bbcode": {
       "files": [
@@ -654,81 +657,17 @@
           "ticket-carve-7706-row"
         ],
         "rs": [
-          "cc-3229",
-          "cc-3230",
-          "cc-3231",
-          "cc-3232",
-          "cc-3233",
-          "cc-3233-body",
-          "cc-3234",
-          "cc-3234-unsafe",
-          "cc-3235",
-          "cc-3236",
-          "cc-3237",
-          "cc-3237-noparse",
-          "cc-3238",
-          "cc-3238-field",
-          "cc-3239",
-          "cc-3239-ordered",
-          "cc-3240",
-          "cc-3241",
-          "cc-3242",
-          "cc-3243",
-          "cc-3244",
-          "cc-3244-inner-unclosed",
-          "cc-3244-misnested",
-          "cc-3245",
-          "cc-3245-code",
-          "cc-3245-private-use",
-          "cc-3246",
-          "cc-3246-cr",
           "cc-3247",
-          "cc-3247-multibyte",
-          "cc-3249",
-          "row-tags-item",
-          "row-tags-b",
-          "row-tags-c",
           "row-tags-center",
-          "row-tags-code",
-          "row-tags-color",
-          "row-tags-email",
-          "row-tags-font",
-          "row-tags-hr",
-          "row-tags-i",
-          "row-tags-icode",
-          "row-tags-img",
           "row-tags-left",
-          "row-tags-list",
-          "row-tags-noparse",
-          "row-tags-quote",
           "row-tags-right",
-          "row-tags-s",
-          "row-tags-size",
-          "row-tags-spoiler",
-          "row-tags-strike",
-          "row-tags-sub",
-          "row-tags-sup",
-          "row-tags-table",
-          "row-tags-td",
-          "row-tags-th",
-          "row-tags-tr",
-          "row-tags-u",
-          "row-tags-url",
-          "row-tags-youtube",
-          "row-policy-tag-names",
-          "row-policy-input-byte-limit",
-          "row-policy-unclosed-known-tag",
-          "row-policy-stray-closer",
-          "row-policy-unknown-tag",
-          "ticket-carve-7705-list-start",
-          "ticket-carve-7705-image-size",
-          "ticket-carve-7705-spoiler-title",
           "ticket-carve-7706-list",
-          "ticket-carve-7706-table",
           "ticket-carve-7706-row",
-          "ticket-carve-js-6318",
-          "ticket-carve-js-6318-icode"
+          "ticket-carve-7706-table"
         ]
+      },
+      "verifiedBaseline": {
+        "rs": true
       }
     },
     "djot": {
@@ -1078,7 +1017,6 @@
           "test-djot-92ab2ea142",
           "test-djot-9e7d7f9cca",
           "test-djot-a1295f5627",
-          "test-djot-a3313a625c",
           "test-djot-a38e6e53f5",
           "test-djot-a5508601cf",
           "test-djot-a65baf01f6",
@@ -2045,7 +1983,7 @@
           "fails": {
             "js": 0,
             "php": 27,
-            "rs": 26
+            "rs": 25
           }
         },
         {
@@ -2306,7 +2244,10 @@
             "rs": 6
           }
         }
-      ]
+      ],
+      "verifiedBaseline": {
+        "rs": true
+      }
     },
     "gfm": {
       "from": "gfm",
@@ -3917,7 +3858,10 @@
             "rs": 2
           }
         }
-      ]
+      ],
+      "verifiedBaseline": {
+        "rs": true
+      }
     },
     "commonmark": {
       "from": "markdown",
@@ -4432,7 +4376,10 @@
             "rs": 0
           }
         }
-      ]
+      ],
+      "verifiedBaseline": {
+        "rs": true
+      }
     }
   }
 }

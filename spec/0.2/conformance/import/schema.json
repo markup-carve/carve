@@ -22,6 +22,7 @@
               "properties": {
                 "from": { "enum": ["html", "markdown", "gfm", "djot", "bbcode"] },
                 "outsideSpec": { "type": "boolean" },
+                "verifiedBaseline": { "type": "object", "properties": { "rs": { "type": "boolean" } }, "additionalProperties": false },
                 "options": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" } },
                 "causes": { "type": "array", "items": { "$ref": "#/$defs/cause" } },
                 "files": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9-]*\\.json$" } },
