@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: Carve
-  text: A markup language for documents
-  tagline: Syntax for headings, tables, captions, references, math, snippets, includes, and optional extensions.
+  text: A post-Markdown lightweight markup language
+  tagline: Write plain text and get clean HTML. It reads like Markdown, with fewer surprises, and tables, captions, and cross-references are built in.
   image:
     src: /logo.svg
     alt: Carve logo
@@ -23,24 +23,26 @@ hero:
       link: /whats-new-0-2
 
 features:
-  - title: Specified behavior
-    details: Ten specification documents define source, trees, HTML, includes, and canonical writing. Every example in them is a test case for the engines.
-  - title: Three engines and more
-    details: JavaScript, PHP, and Rust engines share the same test cases and the same carve command line, with the same flags and exit codes. Bindings, editor plugins, and framework integrations build on them.
+  - title: Same result in every tool
+    details: A written specification says what each line of Carve means and which HTML it becomes, so every tool that follows it renders your document the same way.
+  - title: Use it from your language
+    details: The JavaScript, PHP, and Rust libraries pass the same tests and share one carve command with the same options. Packages for other languages, editor plugins, and site generator plugins build on them.
     link: /ecosystem
     linkText: Ecosystem
   - title: HTML, PDF, and more
-    details: HTML is the specified output. Every engine also exports Markdown, plain text, and ANSI terminal text. Ecosystem tools add PDF, and pandoc-carve reaches LaTeX, Typst, DOCX, and every other pandoc format.
+    details: Carve renders to HTML. The libraries also write Markdown, plain text, and colored terminal text. Other tools add PDF, and pandoc-carve converts to LaTeX, Typst, DOCX, and other pandoc formats.
     link: /ecosystem#pdf-output
     linkText: Output tools
   - title: Reuse without copying
     details: Snippets repeat a value inside a document. Includes pull in sections, lines, regions, or code from other files.
   - title: Safe by default
-    details: Bare HTML renders as text. Raw HTML needs an explicit raw form and a host that turns it on.
+    details: HTML tags you type show as text, so a pasted comment cannot inject markup. Raw HTML needs a marked form and a site that allows it.
   - title: Tools included
-    details: The shared command line covers fmt, lint, fix, flatten, and HTML import. The JavaScript engine's carve upgrade rewrites 0.1 documents.
+    details: The carve command tidies your files, checks them for mistakes, fixes what it can, expands included files into one file, and converts HTML to Carve. In the JavaScript library, carve upgrade rewrites 0.1 documents.
 description: Carve syntax, specification, engines, and tools.
 ---
+
+Carve is a lightweight markup language for documents: you write plain text with a few marks, and Carve turns it into HTML. It reads like Markdown, with fewer surprises, and tables, captions, and cross-references are built in.
 
 ## Write a document
 
@@ -57,7 +59,7 @@ This has /emphasis/, *strong text*, and {=highlight=}.
 ^ Published packages
 
 ::: note
-Containers hold admonitions and application-defined blocks.
+A note box sets a tip or a warning apart from the main text.
 :::
 ```
 
@@ -69,14 +71,13 @@ Containers hold admonitions and application-defined blocks.
 | Superscript, subscript | `{^2^}`, `{,2,}` |
 | Link | `[text](https://example.com)` |
 | Image | `![alt](image.png)` |
-| Cross-reference | `</#heading-id>` |
+| Cross-reference | `</#Install>` links the heading `= Install`; the id keeps the heading's case |
 | Footnote | `[^note]` |
 | Inline math | `` $`x + y` `` |
 | Attributes | `{#id .class key=value}` on the line above a block |
 | Definition | `:: Term` then `: Definition` |
-| Admonition | `::: note` |
+| Note box | `::: note` |
 | Snippet | `{$ver}: 0.2.0`, then <code v-pre>{{ $ver }}</code> |
-| Inline extension | `:name[content]` |
 
 The [cheat sheet](./cheatsheet) lists every construct. [Examples](./examples) show Carve source beside its HTML output. Try any of it in the [playground](./playground).
 
@@ -85,20 +86,14 @@ The [cheat sheet](./cheatsheet) lists every construct. [Examples](./examples) sh
 - Cross-references and numbered captions keep labels and link text in sync.
 - Tables have captions, alignment, rowspan, and colspan without HTML.
 - Headings, terms, and captions can run over several lines.
-- The JavaScript, PHP, and Rust engines are tested against the same Carve inputs and expected HTML.
-- One `carve` command line works the same in every engine: `render`, `ast`, `fmt`, `lint`, `fix`, `flatten`, `diagnostics`, and `import --from html`.
-- If a host does not recognize an extension, its content stays in an ordinary span or div.
-- Bare HTML is literal text. Raw HTML is off unless the host enables it.
+- Every Carve library is tested against the same Carve inputs and expected HTML.
+- One `carve` command line works the same in every library: `render`, `ast`, `fmt`, `lint`, `fix`, `flatten`, `diagnostics`, and `import --from html`.
+- Text written for a feature your site does not support still shows up as plain text instead of disappearing.
+- HTML tags you type are literal text. Raw HTML is off unless your site turns it on.
 
 ## Coming from 0.1
 
 Carve 0.2 is a source break: some 0.1 documents render differently. [What's new in 0.2](./whats-new-0-2) lists the additions, and [Upgrading from 0.1](./upgrade-0-2) lists each change with the old and the new source. `carve upgrade` rewrites a 0.1 document for you.
-
-## Scope
-
-Carve 0.2 is the current version. Before 1.0 a minor release may change the grammar; see [Versioning](./versioning). The block and inline chapters define source syntax, and the HTML chapter defines output; the [specification map](./grammar) introduces all ten documents.
-
-A `.crv` file is Carve source. The 0.2 output contract is HTML. Every engine also exports Markdown, plain text, and ANSI, but that output is engine behavior outside the specification. See [security](./security) and the [specification map](./grammar#the-ten-documents) for the tooling chapter.
 
 ## Influences
 
@@ -116,5 +111,11 @@ A `.crv` file is Carve source. The 0.2 output contract is HTML. Every engine als
 - [Implementation comparison](./implementation-comparison)
 - [Ecosystem](./ecosystem)
 - [Terms used in this documentation](./terms)
+
+## Scope
+
+Carve 0.2 is the current version. Before 1.0 a minor release may change the syntax; see [Versioning](./versioning). The [specification map](./grammar) introduces the specification: it says how Carve source is read and which HTML it becomes.
+
+A `.crv` file is Carve source. The specification fixes the HTML output only. Every library also writes Markdown, plain text, and terminal text, but each library decides the exact shape of that output. See [security](./security) for how Carve handles text from untrusted writers.
 
 **Specification (external):** [freeze status](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md), [block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md), [inline syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md), [HTML](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md), [tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md).

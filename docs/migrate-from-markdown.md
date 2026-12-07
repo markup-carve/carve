@@ -27,7 +27,23 @@ const { source } = importDocument(markdownSource, { from: 'gfm' })
 ```
 
 The converter handles the mechanical substitutions. Review the output for emphasis, tables and raw HTML. In 0.1 this command was `carve migrate --from markdown`.
+
+Markdown import is an extra of the JavaScript engine, carve-js. The `import` command that every engine shares reads HTML and BBCode. With the PHP or Rust engine, convert Markdown with carve-js, or render it to HTML first and import that.
 :::
+
+## Habits that change meaning silently
+
+These Markdown habits still render, so nothing looks broken until you read the output. Most of them get no lint warning.
+
+| You write | Carve renders | Write instead |
+| --- | --- | --- |
+| `*italic*` | bold: `<p><strong>italic</strong></p>` | `/italic/` |
+| `***both***` | the text `***both***`, asterisks included | `/*both*/` |
+| `---` between two paragraphs | a paragraph with an em dash: `<p>—</p>` | `***` for a thematic break |
+| `---` as the first line, with no closing `---` | nothing: the whole file is read as frontmatter. `carve lint` reports `unclosed-frontmatter` | `***`, or close the frontmatter with a second `---` |
+| `+ item` | the text `+ item` in a paragraph | `- item` |
+| `line<br>` | the text `line<br>`, tag included. `carve lint` reports `bare-html-tag` | a `\` at the end of the line |
+| `= Release notes`, then `</#release-notes>` | the reference as literal text. `carve lint` reports `broken-crossref` | `</#Release-notes>`: a heading id keeps the case of the heading |
 
 ## Convert a directory
 
@@ -50,10 +66,10 @@ The table covers the constructs you use most often. Rows marked *same* work as i
 
 | Construct | Markdown | Carve | Notes |
 | --- | --- | --- | --- |
-| Headings | `# H1` to `###### H6` | `= H1` to `====== H6` | *changed*: `#` headings still work, but `=` is the canonical marker and `carve fmt` writes it. A trailing `{#id}` is **not** an attribute (see below) |
+| Headings | `# H1` to `###### H6` | `= H1` to `====== H6` | *changed*: `#` headings still work, but `=` is the usual form, and `carve fmt` rewrites `#` to `=`. A trailing `{#id}` is **not** an attribute (see below) |
 | Links | `[text](url)` | same | |
 | Reference links | `[text][ref]` and `[ref]: url` | same | |
-| Shortcut reference links | `[ref]` and `[ref]: url` | same | A shortcut never resolves to a heading: link a heading with `[Heading][]`. |
+| Shortcut reference links | `[ref]` and `[ref]: url` | same | `[ref]` links only to a `[ref]: url` definition, never to a heading of the same name. To link a heading, write `[Heading][]`. |
 | Images | `![alt](src)` | same | |
 | Inline code | `` `code` `` | same | |
 | Fenced code | three backticks and a language | same | Write the language directly after the fence. Tilde fences are text |
@@ -69,7 +85,7 @@ The table covers the constructs you use most often. Rows marked *same* work as i
 | Bold | `**bold**` or `__bold__` | `*bold*` | *changed*, see below |
 | Bold and italic | `***both***` | `/*both*/` | *changed* |
 | Underline | (not standard) | `{_underline_}` | Carve adds this |
-| Strikethrough | `~~strike~~` (GFM) | `{~strike~}` | *changed*: braced, single tilde |
+| Strikethrough | `~~strike~~` (GFM) | `{~strike~}` | *changed*: braced, single tilde. The importer writes `~~strike~~` as deleted text, `{-strike-}` |
 | Highlight | (not standard) | `{=highlight=}` | Carve adds this |
 | Tables | GFM pipe tables with a separator row | `\|=` header cells | *changed*, see below |
 | Footnotes | `[^label]` and `[^label]: text` | same | plus inline `^[...]` |
@@ -124,7 +140,7 @@ def hello():
 
 One space before the language is also accepted, and `carve fmt` removes it. Tilde fences (`~~~`) are not fences in 0.2; convert them to backticks.
 
-The info string is structured: an optional language, then an optional `"title"`, then an optional `[label]`. Markdown metadata such as `js {1,3}` or `js title="x"` still opens a `js` code block, and the extra words are dropped. Move a title into the quoted header, ` ```js "x" `, and attributes onto the line above the fence.
+The text after the opening backticks has a fixed order: an optional language, then an optional `"title"`, then an optional `[label]`. Markdown metadata such as `js {1,3}` or `js title="x"` still opens a `js` code block, and the extra words are dropped. Move a title into the quoted header, ` ```js "x" `, and attributes onto the line above the fence.
 
 ## Tables
 

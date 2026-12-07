@@ -5,11 +5,44 @@ description: Definitions for Carve-specific and markup-language terms.
 
 # Terms Used in This Documentation
 
-Most pages use the terms below. Pages about parser implementation use further
-programming terms and define them where they appear. The terms follow the 0.2
-specification; where a page uses an older 0.1 name, it says so.
+## Writing Carve
 
-## Language and specification
+These words come up as soon as you write your first document.
+
+- **Admonition**: a box that sets a note, tip or warning apart from the main
+  text. Open it with `::: note` (or `tip`, `warning` and others) and close it
+  with `:::`.
+- **Attribute line**: a line such as `{#install .wide}` directly above a block.
+  It gives the block an id, classes or other HTML attributes. Inside a
+  paragraph, the braces go right after the text they belong to: `[Tab]{kbd}`.
+- **Caption**: a line starting with `^` directly after a table, image, quote,
+  code block or display math. Its text becomes the caption, as in
+  `^ Prices in 2026`.
+- **Code fence**: three backticks on a line of their own, then the code, then
+  three backticks again. Write the language right after the opening backticks:
+  ```` ```python ````.
+- **Cross-reference**: `</#id>` links to the heading, figure or table with that
+  id and fills in its title or number, such as "Table 2". Ids are case
+  sensitive: the heading `= Install` has the id `Install`, so its reference is
+  `</#Install>`.
+- **Frontmatter**: settings at the very top of a file, between two `---` lines,
+  such as a page title. They are not shown in the output. Without the closing
+  `---`, the whole file counts as frontmatter and nothing is shown.
+- **Lint**: `carve lint` checks a file for likely mistakes, such as a reference
+  to an id that does not exist, and reports each one with its line. It changes
+  nothing; `carve fix` applies the fixes it can.
+- **Snippet**: a value you define once, as in `{$ver}: 0.2.0`, and insert
+  anywhere with <code v-pre>{{ $ver }}</code>. Change the definition and every
+  use changes with it.
+
+## Terms for tool authors
+
+Pages about integrating or implementing Carve use the terms below. Pages about
+parser implementation use further programming terms and define them where they
+appear. The terms follow the 0.2 specification; where a page uses an older 0.1
+name, it says so.
+
+### Language and specification
 
 - **Core syntax**: source forms every 0.2 parser recognizes without an
   extension, such as headings, lists, tables, `/emphasis/`, `*strong*` and the
@@ -21,7 +54,7 @@ specification; where a page uses an older 0.1 name, it says so.
   specification calls some optional features, such as citations, Tier 2
   extensions.
 - **Specification**: the rules that define valid Carve input and what it means.
-  For 0.2 these are ten documents of numbered clauses (ids such as `C2-B-013`)
+  For 0.2 these are documents of numbered clauses (ids such as `C2-B-013`)
   plus JSON data tables; see [the specification overview](./grammar). Only the
   specification is normative. Explanations, tutorials and design notes,
   including these documentation pages, are not.
@@ -37,7 +70,7 @@ specification; where a page uses an older 0.1 name, it says so.
   it the **canonical form**, and the writer that produces it the canonical
   writer.
 
-## Parsing and output
+### Parsing and output
 
 - **Source**: the authored `.crv` text.
 - **Block**: a part of a document that owns lines, such as a paragraph, list,
@@ -67,7 +100,8 @@ specification; where a page uses an older 0.1 name, it says so.
   it a **render loss**.
 - **Fallback output**: the core rendering of an extension node's fallback, used
   when no renderer for that extension is registered. An inline extension such as
-  `:kbd[Ctrl]` renders its content in a span when nothing handles it. Some pages
+  `:spoiler[the ending]` renders its content in a span,
+  `<span class="ext-spoiler">the ending</span>`, when nothing handles it. Some pages
   call the wider idea **graceful degradation**; see
   [graceful degradation](./graceful-degradation).
 - **Round trip**: convert a document to another representation and back, then
@@ -83,7 +117,7 @@ specification; where a page uses an older 0.1 name, it says so.
   from a root the host allows. Includes expand only when the host provides one.
   See [includes](./includes).
 
-## Extensions and hosts
+### Extensions and hosts
 
 - **Extension**: a versioned behavior with a qualified name, such as `carve.tabs`,
   that claims a core node after parsing and controls how it renders. It never adds
@@ -109,7 +143,7 @@ option changes processing or output without changing what the source means as
 written. An included file is authored source, while a layout sidecar is a record
 of how source was written.
 
-## Similar terms that are not interchangeable
+### Similar terms that are not interchangeable
 
 - **Parse** reads Carve and creates the tree.
 - **Format** writes that tree back as canonical Carve source (`carve fmt`).
