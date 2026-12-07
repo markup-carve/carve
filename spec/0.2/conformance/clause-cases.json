@@ -118577,6 +118577,25 @@
    ]
   },
   "from": []
+ },
+ {
+  "id": "CC-3311",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-040",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: an empty block in the glued run of a span or inline extension is valid, and an empty block behind any other host is reported (C2-B-193, C2-I-040)",
+  "summary": "an empty block in an outer span's run stays silent after an inner span (carve#7756)",
+  "kind": "lint",
+  "input": "[a [b]{#x} c]{}{#y}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
  }
  ]
 }
