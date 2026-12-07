@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: Carve
-  text: A post-Markdown lightweight markup language
+  text: A markup language for documents
   tagline: Write plain text and get clean HTML. It reads like Markdown, with fewer surprises, and tables, captions, and cross-references are built in.
   image:
     src: /logo.svg
