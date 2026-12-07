@@ -1073,3 +1073,10 @@ The maintainer ruling on #7441 adds the carrier `data-carve-ref-attrs` (C2-H-224
 
 - `carve-js` first: the renderer writes the carrier, the importer reads it and tests the read-back with the reference's own attributes.
 - `carve-php` and `carve-rs`: port after JavaScript.
+
+## Engine gaps from the semantic name spelling of 7 December (#7779)
+
+`carve.semanticSpan` claims no `:name[...]` form, as 0.2.0 already renders (C2-X-066). The migration notice `deprecated-semantic-name-form` reports the 0.1 spelling of `abbr`, `time`, `kbd`, `samp`, `var` and `dfn`, with the fix `[...]{name}`, and the upgrade entry U-449 rewrites it where the 0.1 host registered the semantic span extension. Clause cases CC-3324 to CC-3334 and extension case EXT-161.
+
+- `carve-js` first: the rule, its fix and U-449 in `carve upgrade`.
+- `carve-php` and `carve-rs`: the rule and its fix after JavaScript.

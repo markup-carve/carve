@@ -280,4 +280,15 @@ stray
 ```
 :::
 
+**U-449** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Press :kbd[Tab]. (former semantic span host extension; also `:abbr`, `:time`, `:var`, `:cite` and `:dfn`)
+
+::: compare no-render
+```text
+Press :kbd[Tab].
+```
+```crv
+Press [Tab]{kbd}.
+```
+:::
+
 **Specification (external):** [upgrade guide, Extension rulings of 18 November](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#extension-rulings-of-18-november); [upgrade guide, Extension rulings of 19 November](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#extension-rulings-of-19-november); [upgrade guide, Ruling of 1 December 2026: inline extension names and glued div names](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#ruling-of-1-december-2026-inline-extension-names-and-glued-div-names).

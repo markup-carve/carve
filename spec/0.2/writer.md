@@ -1393,7 +1393,7 @@ Of the 29, 28 stay and one is void.
 
 ### Rules added for findings the syntax chapters promise
 
-Nine findings of the syntax chapters, one of the tree and writer chapters, three differences to 0.1 that stay (U-340, the continuation rulings of 24 November and the code span padding ruling of 24 November, U-441), five Djot constructs that Carve 0.2 reads otherwise with no other finding (the ruling on #6522 of 24 November), the shape reserved by C2-N-089 and the snippet findings (the rulings on #6395 of 25 and 26 November) had no rule. Their ids are new in this document. The five `djot-` rules have no fix.
+Nine findings of the syntax chapters, one of the tree and writer chapters, three differences to 0.1 that stay (U-340, the continuation rulings of 24 November and the code span padding ruling of 24 November, U-441), five Djot constructs that Carve 0.2 reads otherwise with no other finding (the ruling on #6522 of 24 November), the shape reserved by C2-N-089, the snippet findings (the rulings on #6395 of 25 and 26 November) and the 0.1 spelling `:name[...]` of the semantic names (#7779) had no rule. Their ids are new in this document. The five `djot-` rules have no fix.
 
 | Rule | Severity | Reports |
 |---|---|---|
@@ -1415,6 +1415,7 @@ Nine findings of the syntax chapters, one of the tree and writer chapters, three
 | `djot-ordered-marker` | hint, opt-in Djot check (C2-W-156) | the first line of a paragraph, or a lazy line at or left of the marker column of the list item that holds it, that starts with an ordered marker Djot reads and Carve does not: a marker in parentheses such as `(1)`, or an uppercase marker with a dot and one space such as `A. x` (C2-B-036, C2-B-040) |
 | `djot-tag-mention` | hint, opt-in Djot check (C2-W-156) | a tag `#word` or a mention `@word`, which Djot reads as text (C2-I-090 to C2-I-092) |
 | `code-span-padding-kept` | warning, migration notice (C2-W-156) | a code, literal-text, math or raw inline span whose value differs from the 0.1 value: 0.1 removed one space from each end when both ends held one, and 0.2 removes only a space between a backtick and the run (C2-I-016, U-441) |
+| `deprecated-semantic-name-form` | warning, migration notice (C2-W-156) | an unqualified inline extension named `abbr`, `time`, `kbd`, `samp`, `var` or `dfn`, which the 0.1 semantic span extension read as that element and 0.2 writes as a span with the class `ext-NAME`; the fix writes `[...]{NAME}` (C2-A-124, C2-X-066) |
 | `reserved-syntax` | warning | a directive with a section and no path, `{{ #id }}`, inside a sentence or on its own line, which stays text (C2-N-089) |
 | `snippet-definition-id` | warning | a snippet definition line whose marker holds an id, which makes the line text (C2-B-236) |
 | `snippet-in-heading-id` | warning | a heading with no authored id whose text holds a snippet use (C2-N-097) |

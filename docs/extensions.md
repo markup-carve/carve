@@ -512,6 +512,8 @@ npx carve render --extensions '["carve.semanticSpan"]' semantic.crv
 <p>Type <samp>ls -la</samp> and set <var>n</var> to 3.</p>
 ```
 
+The extension reads only the span key. The 0.1 spelling `:samp[ls -la]` is an inline extension in 0.2 and renders `<span class="ext-samp">ls -la</span>`, with or without `semanticSpan`. Under `--upgrade`, `carve lint` reports it as `deprecated-semantic-name-form` and `carve fix` writes `[ls -la]{samp}`.
+
 ## Code callouts
 
 `codeCallouts` claims a code block whose lines end in `<n>` together with the paragraph of `<n> text` lines directly below it:
