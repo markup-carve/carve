@@ -118596,6 +118596,24 @@
    ]
   },
   "from": []
+ },
+ {
+  "id": "CC-3312",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-091"
+  ],
+  "why": "C2-W-088: Otherwise compare the failed verify parse with the tree. Rebuild one reported-openers-only candidate from the bare text: escape only the individual openers reported by either the bare or the failed verify parse, not every potential opener of their kinds, and apply the C2-W-125 repairs that those parses and their proposed escapes require. C2-W-091: A verified candidate keeps its placed backslashes, even when another backslash would have made one unnecessary; the writer does not prune them.",
+  "summary": "a code-span and link paragraph whose bulk backtick candidate fails readback takes the reported-openers-only fallback (carve-js#6360)",
+  "kind": "format",
+  "input": "z ```a[\\`\\`a]()a`` *b*",
+  "options": {},
+  "expected": {
+   "carve": "z `\\``a[\\``a]()a`` *b*\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
