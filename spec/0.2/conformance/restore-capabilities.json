@@ -1016,7 +1016,7 @@
         "C2-T-078",
         "C2-T-079"
       ],
-      "scenario": "A BBCode input whose source writer cannot spell its imported tree produces the existing writer refusal, not a mismatched `document` and `source` pair.",
+      "scenario": "A BBCode input whose source writer cannot spell its imported tree produces the existing writer refusal, not a mismatched `tree` and `source` pair.",
       "status": "staged",
       "expected": {
         "writerRefusal": "C2-W-134",
