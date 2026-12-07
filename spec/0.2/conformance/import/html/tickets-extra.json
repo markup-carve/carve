@@ -1,6 +1,6 @@
 {
   "format": "html",
   "cases": [
-    {"id":"ticket-carve-js-6319","format":"html","input":"<table><tr><td><del>\nx</del></td></tr></table>","options":{},"expected":{"tree":{"type":"document","astVersion":"2.0","children":[{"type":"table","children":[{"type":"table_body","children":[{"type":"table_row","children":[{"type":"table_cell","header":false,"children":[{"type":"cell_paragraph","children":[{"type":"delete","children":[{"type":"text","value":" x"}]}]}]}]}]}],"columns":[{"type":"table_column"}]}]},"carve":"| {- x-} |\n","losses":[{"code":"import-whitespace-normalized","range":{"startOffset":11,"endOffset":33}}],"lossesComplete":true},"clauses":["C2-M-015"],"origin":{"ticket":"markup-carve/carve-js#6319"}}
+    {"id":"ticket-carve-js-6319","format":"html","input":"<table><tr><td><del>\nx</del></td></tr></table>","options":{},"expected":{"tree":{"type":"document","astVersion":"3.0","children":[{"type":"table","children":[{"type":"table_body","children":[{"type":"table_row","children":[{"type":"table_cell","header":false,"children":[{"type":"cell_paragraph","children":[{"type":"delete","children":[{"type":"text","value":" x"}]}]}]}]}]}],"columns":[{"type":"table_column"}]}]},"carve":"| {- x-} |\n","losses":[{"code":"import-whitespace-normalized","range":{"startOffset":11,"endOffset":33}}],"lossesComplete":true},"clauses":["C2-M-015"],"origin":{"ticket":"markup-carve/carve-js#6319"}}
   ]
 }

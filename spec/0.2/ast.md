@@ -1,4 +1,4 @@
-# Carve 0.2: the AST, contract 2.0
+# Carve 0.2: the AST, contract 3.0
 
 Status: part of Carve 0.2.0; see `STATUS.md`.
 
@@ -8,7 +8,7 @@ Conventions:
 
 - A clause is a paragraph that starts with an id of the form `C2-A-nnn`. The prefix is new in 0.2. No 0.1 clause id is reused.
 - `C2-B-nnn` and `C2-I-nnn` name clauses of the block and inline chapters, `C2-L-nnn` clauses of the source-layout document.
-- The machine-readable form of this contract is `spec/0.2/data/ast-schema.json`. The schema and this document define the same 2.0 contract.
+- The machine-readable form of this contract is `spec/0.2/data/ast-schema.json`. The schema and this document define the same 3.0 contract.
 - JSON examples are complete, valid JSON. They leave out `pos` unless the example is about positions.
 - A clause that starts with the word "Exception" is a carve-out from a more general clause.
 - A *producer* writes a tree, a *reader* ingests one, a *writer* turns a tree into Carve source or another format.
@@ -36,7 +36,7 @@ Conventions:
 
 ## Root, envelope and versions
 
-**C2-A-008** The root is a `document` node with block `children` and `astVersion` in the form `2.MINOR`, where MINOR is a non-negative decimal integer without a leading zero; a 2.0 producer writes `"2.0"`.
+**C2-A-008** The root is a `document` node with block `children` and `astVersion` in the form `3.MINOR`, where MINOR is a non-negative decimal integer without a leading zero; a 3.0 producer writes `"3.0"`.
 
 **C2-A-009** The root may carry `srcByteLength`, `extensions`, `stages`, `resources` and the common node fields (C2-A-027). No other root field is allowed.
 
@@ -47,7 +47,7 @@ Conventions:
 ```json
 {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "srcByteLength": 5,
   "children": [
     { "type": "paragraph", "children": [{ "type": "text", "value": "Hello" }] }
@@ -65,13 +65,13 @@ Conventions:
 
 ```json
 {
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [{ "name": "org.example.notes", "version": "1", "required": false, "slots": [] }],
-  "document": { "type": "document", "astVersion": "2.0", "children": [] }
+  "document": { "type": "document", "astVersion": "3.0", "children": [] }
 }
 ```
 
-**C2-A-014** `astVersion` is `major.minor` and versions this contract, not the language. A leading zero is refused. Until the 0.2.0 release, contract 2.0 may still change; the rules of this section on what a version may change apply from that release on.
+**C2-A-014** `astVersion` is `major.minor` and versions this contract, not the language. A leading zero is refused. Until the 0.2.0 release, contract 2.0 may still change; the rules of this section on what a version may change apply from that release on. Contract 3.0 replaces 2.0 from the 0.2.1 release on. Its one change is the core `id` field (C2-A-224), which C2-A-016 does not let a minor version add.
 
 **C2-A-015** A major version may remove, rename or reinterpret a field or a node type. Every major version ships a migration function from the previous major version (C2-A-176).
 
@@ -92,9 +92,9 @@ Conventions:
 
 **C2-A-017** An extension declaration has a qualified `name`, a boolean `required`, a nonempty `version` and `slots`, an ordered list of distinct slot names. The names in one list of declarations are distinct, and a reader refuses a list that holds one name twice. A reader matches the version as an exact string under C2-X-003. If both the root and envelope declare one name, their version, required flag and ordered slots agree.
 
-**C2-A-018** A reader refuses a higher major version, an unknown required extension, an unknown core field, an unknown core node type and an extension node without a valid fallback.
+**C2-A-018** A reader refuses a major version other than its own, an unknown required extension, an unknown core field, an unknown core node type and an extension node without a valid fallback. A tree of an earlier major version goes through the migration function (C2-A-176).
 
-**C2-A-019** A reader accepts every minor version of major 2 that it can read under the additions allowed by C2-A-016.
+**C2-A-019** A reader accepts every minor version of major 3 that it can read under the additions allowed by C2-A-016.
 
 ## Node grammar
 
@@ -110,7 +110,7 @@ Conventions:
 
 **C2-A-026** `spec/0.2/data/node-slots.json` is generated from `spec/0.2/data/ast-schema.json` and `data/extensions.json`. It names every node-bearing child slot and its walk order.
 
-**C2-A-027** Every typed node may carry the common fields `attrs`, `data`, `pos`, `segments`, `metadata`, `dir` and `lang`, as far as its schema definition allows.
+**C2-A-027** Every typed node may carry the common fields `id`, `attrs`, `data`, `pos`, `segments`, `metadata`, `dir` and `lang`, as far as its schema definition allows.
 
 **C2-A-028** Nodes are closed: a reader refuses a field the schema does not name on a node type (C2-A-167). Unknown fields inside `task`, `marker`, a payload alternative or a manifest entry are refused as well.
 
@@ -121,6 +121,22 @@ Conventions:
 **C2-A-030** `metadata` is a closed object with optional `title` and `subtitle` inline lists, `authors` as strings, `date` as a string, and `bibliography` as the typed object of C2-A-121. Root metadata also admits `abstract` as blocks, `keywords` as strings, `fields` as named metadata values, and `headers` and `footers`. Each header or footer is a closed object with `placement` set to `default`, `first` or `even` and a `children` slot of blocks. A walker visits every declared metadata slot. Extension `props` is opaque JSON. A reader refuses a node inside `metadata` outside a declared slot or inside `props`.
 
 **C2-A-031** `dir` is `ltr`, `rtl` or `auto`. `dir` and `lang` are inherited from the nearest ancestor that carries them.
+
+### Node identity
+
+**C2-A-224** `id` is a common field (C2-A-027) that any node may carry: one nonempty string supplied by the host. It is not an authored `attrs.id` or a heading `generatedId`, and no parser generates one. The name `carve.identity` is reserved: a reader refuses an extension declaration of that name, whatever its version, at `/extensions`, as for other declaration faults. A `data` key of that name then has no valid declaration (C2-A-029). Contract 2 kept node identity in that data namespace; the migration function moves it (C2-A-229).
+
+**C2-A-225** A reader refuses the second occurrence of one `id` value in a tree at the second node's `id` path, as `/children/1/id`. An id identifies one node within its tree; its spelling and allocation across trees belong to the host. The second occurrence is determined in the structural walk order of C2-A-025, independent of JSON member order. The reader does not infer a node match from equal authored ids, heading ids, text, paths or positions alone.
+
+**C2-A-226** `applyPatch` keeps the `id` of a node that its JSON Patch leaves in place or moves as a whole (C2-T-044). A patch that removes or replaces that node removes its old id unless the replacement explicitly carries it. A patch may add or change an id, and its result is subject to C2-A-225. The call creates no ids and does not change the supplied tree.
+
+**C2-A-227** When an editing session reparses source with a prior tree whose nodes carry `id`, Carve carries an old id to the uniquely matched new node. A node with unchanged source bytes, node type and matched parent across the edit is a match even when a sibling insertion moves its path. An edited node may be matched where the session can establish one-to-one continuity; an unmatched or ambiguous node gets no old id. A new node has an id only when the host supplies one. A plain `parse` or `parseWithLayout` call has no prior tree and produces no `id`; this contract adds no required editor session call or option.
+
+**C2-A-228** A node's `id` is compared by equality (C2-A-161) and preserved by tree encoding and decoding (C2-A-217). The core HTML renderer writes nothing for it, and the Carve writer ignores it without reporting a loss, as it does for `data` (C2-A-193). A source write followed by a plain reparse has no ids; C2-A-227 applies only where an editing session keeps a prior tree.
+
+```json
+{"type":"document","astVersion":"3.0","children":[{"type":"paragraph","id":"p-17","children":[{"type":"text","value":"First."}]}]}
+```
 
 ### Attributes
 
@@ -280,7 +296,7 @@ The table is written from the schema. "blocks" and "inlines" mean any block node
 
 **C2-A-060** A task item carries `task`, a closed object with only `mark`. `mark` is one of the eight characters space, `x`, `_`, `-`, `/`, `!`, `>` and `?`; a parsed `X` becomes `x`.
 
-**C2-A-061** A consumer derives task status from `mark` using `data/task-states.json`; `status` is never stored in the 2.0 tree. This replaces the earlier draft pair of `mark` and `status`.
+**C2-A-061** A consumer derives task status from `mark` using `data/task-states.json`; `status` is never stored in the tree. This replaces the earlier draft pair of `mark` and `status`.
 
 ```json
 {
@@ -652,9 +668,9 @@ The invariants below are written so that a test can check each one on any tree a
 
 ## Migration
 
-**C2-A-176** Trees of other contract versions are upgraded by a migration function, not by the reader: a 2.0 reader refuses a tree that holds `escaped_text`, `critic_substitution`, `cell_wrap` or `figure` (C2-A-018).
+**C2-A-176** Trees of other contract versions are upgraded by a migration function, not by the reader: a 3.0 reader refuses a tree of major version 2 or 1 by its `astVersion`, and a tree that holds `escaped_text`, `critic_substitution`, `cell_wrap` or `figure` (C2-A-018).
 
-**C2-A-177** A 2.0 producer writes `"2.0"`. The `next-ast2` draft never shipped. A migration function recognizes its tree or an earlier 0.2 draft tree by the retired node types and fields in the table below, not by `astVersion`, which a draft tree may hold as `"2.0"`.
+**C2-A-177** A 2.0 producer wrote `"2.0"`; a 3.0 producer writes `"3.0"`. The `next-ast2` draft never shipped. A migration function recognizes its tree or an earlier 0.2 draft tree by the retired node types and fields in the table below, not by `astVersion`, which a draft tree may hold as `"2.0"`.
 
 **C2-A-178** For a tree written by `next-ast2` or an earlier 0.2 draft the migration function applies the matching rows:
 
@@ -695,6 +711,20 @@ The invariants below are written so that a test can check each one on any tree a
 
 **C2-A-180** The migration is lossy for spelling by design and reports nothing for it. A `migration-loss` entry for a stored fact other than spelling that migration could not preserve has the render-loss channel and severity warning. Its path names that fact in the input tree or envelope.
 
+**C2-A-229** A tree of contract 2 migrates to 3.0 as follows. The root and envelope `astVersion` become `"3.0"`. On each node, a `carve.identity` value under a declaration with version `"1"` moves its `id` string to the node's `id` field and leaves `data`; a `data` object left empty is dropped. Every `carve.identity` declaration leaves the root and envelope `extensions`; a list left empty is dropped. A `carve.identity` value under another version has no 3.0 reading: migration drops it and reports `migration-loss` at its input path (C2-A-180). Everything else is kept as it stands.
+
+**C2-A-230** `migrateTree` takes a tree of contract 1, a draft tree or a tree of contract 2 and returns a 3.0 tree: C2-A-179 and C2-A-178 apply first where their shapes occur, then C2-A-229. A 3.0 tree is returned unchanged with an empty record, so migrating a migrated tree changes nothing.
+
+```json
+{"type":"document","astVersion":"2.0","extensions":[{"name":"carve.identity","version":"1","required":false,"slots":[]}],"children":[{"type":"paragraph","data":{"carve.identity":{"id":"p-17"}},"children":[{"type":"text","value":"First."}]}]}
+```
+
+migrates to
+
+```json
+{"type":"document","astVersion":"3.0","children":[{"type":"paragraph","id":"p-17","children":[{"type":"text","value":"First."}]}]}
+```
+
 ## Further clauses
 
 These clauses were added after other documents began to cite this one. They stand here so that no earlier id moves, and they go to their sections at the next renumbering.
@@ -730,15 +760,15 @@ The five facts that C2-B-191 sets when a block closes are tree fields, compared 
 
 ## Standard data namespaces
 
-**C2-A-190** `carve.source`, `carve.style` and `carve.annotation` are optional declared data namespaces with the value schemas in `data/`. The same holds for `carve.identity` (C2-A-224).
+**C2-A-190** `carve.source`, `carve.style` and `carve.annotation` are optional declared data namespaces with the value schemas in `data/`. The name `carve.identity` is reserved; node identity is the core `id` field (C2-A-224).
 
 **C2-A-191** Parsing Carve source produces none of these namespaces.
 
-**C2-A-192** The core HTML renderer ignores all three namespaces. It writes nothing for root metadata `headers`, `footers`, `abstract`, `keywords` or `fields` and reports no notice. It also ignores `carve.identity`.
+**C2-A-192** The core HTML renderer ignores all three namespaces. It writes nothing for root metadata `headers`, `footers`, `abstract`, `keywords` or `fields` and reports no notice.
 
 **C2-A-193** A Carve source writer ignores all three namespaces and reports no loss for them, because data is not content. It cannot spell root metadata `headers`, `footers`, `abstract` or `keywords` and reports each under C2-W-011 as `field-unspellable` at the path of that field, as `/metadata/keywords`. It reports `fields` the same way, also beside a leading frontmatter node (C2-W-011).
 
-**C2-A-194** Equality compares all three data values under C2-A-161. It also compares `carve.identity` data.
+**C2-A-194** Equality compares all three data values under C2-A-161.
 
 **C2-A-195** `carve.source` may stand on any node and records the foreign format, a locator with a part, element path or id, and the importer name and version.
 
@@ -755,7 +785,7 @@ The five facts that C2-B-191 sets when a block closes are tree fields, compared 
 **C2-A-199** An importer stores only style facts it can read and a target writer may ignore facts it cannot express. An importer that reads a page break the source shows as a break writes the thematic break with class page-break (the convention), not carve.style.pageBreakBefore.
 
 ```json
-{"type":"document","astVersion":"2.0","children":[],"extensions":[{"name":"carve.style","version":"1","required":false,"slots":[]}],"data":{"carve.style":{"namedStyles":{"Body":{"alignment":"start","spacingAfterPt":6}},"page":{"widthPt":595.28,"heightPt":841.89,"marginsPt":{"top":72,"right":72,"bottom":72,"left":72}}}},"metadata":{"headers":[{"placement":"default","children":[{"type":"paragraph","children":[{"type":"text","value":"Report"}]}]}],"footers":[]}}
+{"type":"document","astVersion":"3.0","children":[],"extensions":[{"name":"carve.style","version":"1","required":false,"slots":[]}],"data":{"carve.style":{"namedStyles":{"Body":{"alignment":"start","spacingAfterPt":6}},"page":{"widthPt":595.28,"heightPt":841.89,"marginsPt":{"top":72,"right":72,"bottom":72,"left":72}}}},"metadata":{"headers":[{"placement":"default","children":[{"type":"paragraph","children":[{"type":"text","value":"Report"}]}]}],"footers":[]}}
 ```
 
 **C2-A-200** Font families, font sizes, colors, borders, floats, columns, section breaks and arbitrary CSS remain outside `carve.style` because no small shared round-trip vocabulary covers them.
@@ -774,21 +804,7 @@ The five facts that C2-B-191 sets when a block closes are tree fields, compared 
 {"type":"paragraph","children":[{"type":"text","value":"Draft"}],"data":{"carve.annotation":{"ids":["comment-7","revision-2"]}}}
 ```
 
-**C2-A-206** The three namespace schemas validate only their own values. A tree-only reader checks declaration, namespace placement, duplicate annotation ids and root metadata child slots. The `carve.identity` schema validates only its value; a tree-only reader also checks duplicate identity ids (C2-A-225).
-
-**C2-A-224** `carve.identity` may stand on any node and has one nonempty string `id` supplied by the host. A host declares `carve.identity` as an optional extension with version `"1"` and no slots under C2-A-017 and C2-A-029. It is an opaque `data` value, not an authored `attrs.id`, a heading `generatedId`, or a core field. No parser generates an id by default. Its value schema is `data/schemas/carve-identity.schema.json`. A reader keeps a declaration of another optional version and its data opaque under C2-X-004.
-
-**C2-A-225** A reader refuses the second occurrence of one `carve.identity.id` in a tree at the second node's `/data/carve.identity/id` path. An id identifies one node within its tree; its spelling and allocation across trees belong to the host. The second occurrence is determined in the structural walk order of C2-A-025, independent of JSON member order. The reader does not infer a node match from equal authored ids, heading ids, text, paths or positions alone.
-
-**C2-A-226** `applyPatch` keeps a `carve.identity` value on a node that its JSON Patch leaves in place or moves as a whole (C2-T-044). A patch that removes or replaces that node removes its old value unless the replacement explicitly carries it. A patch may add a new host supplied id, and its result is subject to C2-A-225. The call creates no ids and does not change the supplied tree.
-
-**C2-A-227** When an editing session reparses source with a prior tree that holds `carve.identity`, Carve carries an old id to the uniquely matched new node. A node with unchanged source bytes, node type and matched parent across the edit is a match even when a sibling insertion moves its path. An edited node may be matched where the session can establish one-to-one continuity; an unmatched or ambiguous node gets no old id. A new node has an id only when the host supplies one. A plain `parse` or `parseWithLayout` call has no prior tree and produces no `carve.identity`; this contract adds no required editor session call or option.
-
-**C2-A-228** A tree's `carve.identity` is compared by equality (C2-A-161) and preserved by tree encoding and decoding (C2-A-217, C2-A-029). The core HTML renderer and Carve writer ignore it without reporting a loss (C2-A-192, C2-A-193). A source write followed by a plain reparse has no ids; C2-A-227 applies only where an editing session keeps a prior tree.
-
-```json
-{"type":"document","astVersion":"2.0","extensions":[{"name":"carve.identity","version":"1","required":false,"slots":[]}],"children":[{"type":"paragraph","data":{"carve.identity":{"id":"p-17"}},"children":[{"type":"text","value":"First."}]}]}
-```
+**C2-A-206** The three namespace schemas validate only their own values. A tree-only reader checks declaration, namespace placement, duplicate annotation ids and root metadata child slots. A tree-only reader also checks duplicate node ids (C2-A-225).
 
 **C2-A-207** Annotation text is the node's `value` or `alt` string, or `smart_punctuation.source`, followed by the projections of child slots in `data/node-slots.json` order, with no inserted separator; a soft or hard break contributes one LF and a nonbreaking space contributes one U+00A0, and offsets count the UTF-8 bytes of that text, as the layout sidecar does (C2-L-012), and a reader refuses an offset that falls inside the bytes of one character.
 
@@ -816,11 +832,11 @@ The fixtures of `spec/0.2/trees/`, including the typed metadata block trees of `
 
 | Section | Clauses | Exceptions |
 | --- | ---: | ---: |
-| Existing AST contract | 170 | 2 |
-| Further clauses and standard data namespaces | 40 | 1 |
-| **Total** | **210** | **3** |
+| Existing AST contract | 177 | 2 |
+| Further clauses and standard data namespaces | 35 | 1 |
+| **Total** | **212** | **3** |
 
-The clause count includes the exceptions. Ids run to C2-A-228; C2-A-020, C2-A-055, C2-A-057, C2-A-075, C2-A-076, C2-A-083, C2-A-085, C2-A-087, C2-A-090, C2-A-126, C2-A-127, C2-A-137, C2-A-147, C2-A-163, C2-A-164, C2-A-166, C2-A-169 and C2-A-185 are deleted.
+The clause count includes the exceptions. Ids run to C2-A-230; C2-A-020, C2-A-055, C2-A-057, C2-A-075, C2-A-076, C2-A-083, C2-A-085, C2-A-087, C2-A-090, C2-A-126, C2-A-127, C2-A-137, C2-A-147, C2-A-163, C2-A-164, C2-A-166, C2-A-169 and C2-A-185 are deleted.
 
 ## Schema
 

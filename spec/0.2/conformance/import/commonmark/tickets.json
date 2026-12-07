@@ -1,8 +1,8 @@
 {
   "format": "commonmark",
   "cases": [
-    {"id":"ticket-carve-rs-5340","format":"commonmark","input":"<foo\\+@bar.example.com>\n","options":{},"expected":{"tree":{"astVersion":"2.0","children":[{"children":[{"type":"text","value":"<foo+@bar.example.com>"}],"type":"paragraph"}],"type":"document"},"carve":"\\<foo+\\@bar.example.com>\n","losses":[]},"clauses":["C2-T-003"],"origin":{"ticket":"markup-carve/carve-rs#5340"}},
-    {"id":"ticket-carve-rs-5377","format":"commonmark","input":"[f]\n\n[f]: /x(&#92;z\n","options":{},"expected":{"tree":{"astVersion":"2.0","children":[{"children":[{"type":"text","value":"[f]"}],"type":"paragraph"},{"children":[{"type":"text","value":"[f]: /x(\\z"}],"type":"paragraph"}],"type":"document"},"carve":"[f]\n\n\\[f]: /x(\\z\n","losses":[]},"clauses":["C2-T-003"],"origin":{"ticket":"markup-carve/carve-rs#5377"}},
+    {"id":"ticket-carve-rs-5340","format":"commonmark","input":"<foo\\+@bar.example.com>\n","options":{},"expected":{"tree":{"astVersion":"3.0","children":[{"children":[{"type":"text","value":"<foo+@bar.example.com>"}],"type":"paragraph"}],"type":"document"},"carve":"\\<foo+\\@bar.example.com>\n","losses":[]},"clauses":["C2-T-003"],"origin":{"ticket":"markup-carve/carve-rs#5340"}},
+    {"id":"ticket-carve-rs-5377","format":"commonmark","input":"[f]\n\n[f]: /x(&#92;z\n","options":{},"expected":{"tree":{"astVersion":"3.0","children":[{"children":[{"type":"text","value":"[f]"}],"type":"paragraph"},{"children":[{"type":"text","value":"[f]: /x(\\z"}],"type":"paragraph"}],"type":"document"},"carve":"[f]\n\n\\[f]: /x(\\z\n","losses":[]},"clauses":["C2-T-003"],"origin":{"ticket":"markup-carve/carve-rs#5377"}},
     {"id":"ticket-carve-rs-5381","format":"commonmark","input":"[^x]: - text\n","options":{},"expected":{"carve":"\\[^x]: - text\n","losses":[]},"clauses":["C2-T-003"],"origin":{"ticket":"markup-carve/carve-rs#5381"}}
   ]
 }

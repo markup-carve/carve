@@ -21,18 +21,18 @@ Carve versions three things independently:
 | Version | What it covers | Where it appears |
 |---|---|---|
 | Language version | The Carve syntax and rendering rules, such as `0.2` | The engine's `SPEC_VERSION`; a document's `carve` frontmatter key |
-| AST version | The JSON tree contract, such as `2.0` | `astVersion` on the tree root and envelope |
+| AST version | The JSON tree contract, such as `3.0` | `astVersion` on the tree root and envelope |
 | Extension version | One qualified extension, such as `carve.tabs` version `1` | The extension declaration on the root and on each extension node |
 
 In the JavaScript package, `VERSION` is the package release version. `SPEC_VERSION.version` is the Carve language version it implements, and `SPEC_VERSION.commit` identifies the specification revision. Import both from `@markup-carve/carve` when a host records the engine and spec behind stored output.
 
 ### AST versions
 
-A 0.2 tree carries `astVersion: "2.0"`. The AST version has the form `major.minor` and versions the tree contract, not the language:
+A tree carries `astVersion: "3.0"` since Carve 0.2.1, which made node identity the core `id` field; Carve 0.2.0 wrote `"2.0"`. The AST version has the form `major.minor` and versions the tree contract, not the language:
 
 - A **major** version may remove, rename or reinterpret a field or a node type. Each major version ships a migration function from the previous one.
-- A **minor** version within 2.x adds only optional declared extensions, extension nodes with a fallback, and namespaced `data`. It adds no core field and no core node type, so a new construct first arrives as an extension node with a fallback and becomes a core node at the next major version.
-- A reader refuses a higher major version, an unknown core field or node type, an unknown required extension and an extension node without a valid fallback. It accepts every 2.x minor version it can read under those rules.
+- A **minor** version within 3.x adds only optional declared extensions, extension nodes with a fallback, and namespaced `data`. It adds no core field and no core node type, so a new construct first arrives as an extension node with a fallback and becomes a core node at the next major version.
+- A reader refuses another major version, an unknown core field or node type, an unknown required extension and an extension node without a valid fallback. It accepts every 3.x minor version it can read under those rules.
 
 These stability rules apply from the 0.2.0 release on. See [AST JSON](./ast-json).
 
@@ -84,7 +84,7 @@ The key also controls migration notices. Some lint rules report text that is val
 The [upgrade guide](./upgrade-0-2) separates source changes, JavaScript API and HTML changes, command changes and tree migration. Two tools do the mechanical part:
 
 - **`carve upgrade`** (JavaScript engine only, outside the specification) reads 0.1 source, renders it with the pinned 0.1 engine, proposes 0.2 source and checks that the 0.2 rendering matches. `--check` writes nothing and exits 1 when a change or a human review is needed, which makes it usable as a CI gate over a directory of 0.1 documents. `--json` prints the report, and `--write` rewrites the file. Run it once on 0.1 files only: it always reads its input as 0.1, so feeding it upgraded 0.2 source proposes wrong edits.
-- **`carve migrate-ast`** converts a 1.x or draft tree in JSON to a 2.0 tree.
+- **`carve migrate-ast`** converts a 1.x, draft or 2.x tree in JSON to a 3.0 tree.
 
 Neither is a version-string replacement. Review every report entry and the rendered output after conversion, and check host render options as well: raw HTML is off by default in 0.2 (see [Security](./security)).
 

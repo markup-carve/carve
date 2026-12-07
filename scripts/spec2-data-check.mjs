@@ -214,7 +214,7 @@ else {
 }
 
 // Names that one file takes from another.
-for (const name of ['carve-source', 'carve-style', 'carve-annotation', 'carve-identity', 'carve-range']) {
+for (const name of ['carve-source', 'carve-style', 'carve-annotation', 'carve-range']) {
   const path = join(dataDir, 'schemas', `${name}.schema.json`)
   if (!existsSync(path)) fail(`${name}.schema.json: missing`)
   else try { ajv.compile(JSON.parse(readFileSync(path, 'utf8'))) }

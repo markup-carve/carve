@@ -19,7 +19,7 @@
             ]
           }
         ],
-        "astVersion": "2.0"
+        "astVersion": "3.0"
       },
       "expected": {
         "type": "document",
@@ -34,7 +34,7 @@
             ]
           }
         ],
-        "astVersion": "2.0"
+        "astVersion": "3.0"
       },
       "inputAfter": {
         "type": "document",
@@ -49,7 +49,7 @@
             ]
           }
         ],
-        "astVersion": "2.0"
+        "astVersion": "3.0"
       }
     },
     {
@@ -68,7 +68,7 @@
             ]
           }
         ],
-        "astVersion": "2.0"
+        "astVersion": "3.0"
       },
       "expected": {
         "type": "document",
@@ -83,7 +83,7 @@
             ]
           }
         ],
-        "astVersion": "2.0"
+        "astVersion": "3.0"
       }
     },
     {
@@ -91,7 +91,7 @@
       "locale": "en",
       "input": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -106,7 +106,7 @@
       },
       "expected": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -125,7 +125,7 @@
       "locale": "en",
       "input": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -171,7 +171,7 @@
       },
       "expected": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -217,7 +217,7 @@
       },
       "inputAfter": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -267,7 +267,7 @@
       "locale": "en",
       "input": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -282,7 +282,7 @@
       },
       "expected": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -301,7 +301,7 @@
       "locale": "en",
       "input": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -338,7 +338,7 @@
       },
       "expected": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",

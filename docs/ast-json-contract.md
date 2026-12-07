@@ -4,7 +4,7 @@ description: Which parts of the Carve 0.2 tree contract an integration task need
 
 # Parsed document JSON contract
 
-This page is the interchange contract for parser, binding, converter, and editor implementers, written as a guide to the AST 2.0 rules of Carve 0.2. For traversal, common fields, and everyday use, start with [Parsed document JSON](/ast-json).
+This page is the interchange contract for parser, binding, converter, and editor implementers, written as a guide to the AST 3.0 rules of Carve 0.2.1. For traversal, common fields, and everyday use, start with [Parsed document JSON](/ast-json).
 
 > [!TIP]
 > Most application developers need only the shape in one document, the rules under it, and the sections on producing and validating trees. The node families further down are for parser, binding, and editor developers.
@@ -42,7 +42,7 @@ Engine-specific editor APIs are outside the contract. The JavaScript reference e
 
 ```json
 {
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
     {
       "children": [
@@ -80,7 +80,7 @@ Engine-specific editor APIs are outside the contract. The JavaScript reference e
 
 The rules that carry most of the weight follow.
 
-**The root.** The root is a `document` with `astVersion` and block `children`. It may also carry `srcByteLength`, `extensions`, `stages`, `resources`, and the common node fields; nothing else. `astVersion` has the form `2.MINOR`, and a 2.0 producer writes `"2.0"`. Frontmatter and definitions are nodes among the `children`, not root fields, because a root field cannot carry a position and both are source an editor navigates to.
+**The root.** The root is a `document` with `astVersion` and block `children`. It may also carry `srcByteLength`, `extensions`, `stages`, `resources`, and the common node fields; nothing else. `astVersion` has the form `3.MINOR`, and a 3.0 producer writes `"3.0"`. Frontmatter and definitions are nodes among the `children`, not root fields, because a root field cannot carry a position and both are source an editor navigates to.
 
 **Field names are spec surface.** `href`, `src`, `value`, `level`, `children`, and every other name come from the contract. An implementation whose internal tree differs maps it on output. It does not export its internal shape, does not invent a synonym, and does not publish a field the contract does not name. Nodes are closed: a reader refuses any field the schema does not name.
 
@@ -400,19 +400,19 @@ Some things are not refusals. A reader with no source keeps `srcByteLength` as s
 At a storage or process boundary, wrap the tree in an envelope with `astVersion` and `document`, and optionally `vocabulary` (an object) and `extensions`. An in-memory handoff and `carve ast` without `--envelope` use the bare tree. The envelope and its document carry equal `astVersion` strings:
 
 ```json
-{"astVersion":"2.0","document":{"type":"document","astVersion":"2.0","children":[],"srcByteLength":0,"stages":["referenceResolution","tableAlignment"],"extensions":[{"name":"org.example.notes","version":"1","required":false,"slots":[]}]},"extensions":[{"name":"org.example.notes","version":"1","required":false,"slots":[]}]}
+{"astVersion":"3.0","document":{"type":"document","astVersion":"3.0","children":[],"srcByteLength":0,"stages":["referenceResolution","tableAlignment"],"extensions":[{"name":"org.example.notes","version":"1","required":false,"slots":[]}]},"extensions":[{"name":"org.example.notes","version":"1","required":false,"slots":[]}]}
 ```
 
 That is `encodeEnvelope` of an empty document that declares one extension. An envelope field other than the four is refused.
 
-**Versions.** `astVersion` versions the contract, not the language. A major version may remove, rename, or reinterpret fields and node types, and ships a migration function from the previous major. A minor version adds only optional declared extensions, extension nodes with a fallback, and namespaced `data`; never a core field or core node type. A new construct therefore enters as an extension node and becomes a core node at the next major version. Until the 0.2.0 release, contract 2.0 may still change.
+**Versions.** `astVersion` versions the contract, not the language. A major version may remove, rename, or reinterpret fields and node types, and ships a migration function from the previous major. A minor version adds only optional declared extensions, extension nodes with a fallback, and namespaced `data`; never a core field or core node type. A new construct therefore enters as an extension node and becomes a core node at the next major version. Contract 3.0 replaced 2.0 in Carve 0.2.1 to make node identity the core `id` field.
 
 **Extension declarations.** Each declaration has a qualified `name` such as `org.example.notes`, a boolean `required`, a nonempty `version`, and `slots`, the ordered names of its node slots. Names in one list are distinct. If the root and the envelope both declare a name, they must agree.
 
 **Extension nodes.** A `block_extension` or qualified `inline_extension` carries `name`, `version`, opaque `props`, `children`, optional named `slots`, a same-role `fallback` of core nodes, and optional `payload` and `source`. A reader that does not know an optional extension renders its fallback; a writer writes the fallback and reports `structure-unspellable`:
 
 ```json
-{"type":"document","astVersion":"2.0","extensions":[{"name":"org.example.chart","version":"1","required":false,"slots":[]}],"children":[{"type":"block_extension","name":"org.example.chart","version":"1","props":{"kind":"bar"},"children":[],"fallback":[{"type":"paragraph","children":[{"type":"text","value":"Chart: sales"}]}]}]}
+{"type":"document","astVersion":"3.0","extensions":[{"name":"org.example.chart","version":"1","required":false,"slots":[]}],"children":[{"type":"block_extension","name":"org.example.chart","version":"1","props":{"kind":"bar"},"children":[],"fallback":[{"type":"paragraph","children":[{"type":"text","value":"Chart: sales"}]}]}]}
 ```
 
 renders `<p>Chart: sales</p>`. Marked `required: true`, the same tree is refused by a reader that does not implement the extension. An unqualified `inline_extension` such as `:kbd[Ctrl]` gives `"name": "kbd"` with its `children` as its fallback and needs no declaration. Reading a tree never runs anything in `payload`, `props`, or `data`. A reader bounds a decoded payload to 8 MiB per node.
@@ -452,7 +452,7 @@ Resolution visits `title`, then `children`, then `caption`, in source order, whi
 
 Two records travel beside the tree, never in it: the [source-layout sidecar](/ast-source-layout), which `parseWithLayout` returns, and [annotation ranges](/ast-annotation-ranges), which a host supplies to `validateTree` or `decodeTree`. Each validates against its own schema, addresses nodes by RFC 6901 pointers into the tree it came with, and does not survive a canonical write. Two documents that differ only in sidecar content are the same document.
 
-The 0.1 node identity and provenance sidecars have no 0.2 sidecar counterpart. Node identity uses optional declared `carve.identity` data; see [node identity](/ast-node-identity) and [provenance](/ast-provenance).
+The 0.1 node identity and provenance sidecars have no 0.2 sidecar counterpart. Node identity is the optional core `id` field of AST 3.0; see [node identity](/ast-node-identity) and [provenance](/ast-provenance).
 
 Diagnostics are not tree content either. A parse, render, write, and lint run report into one diagnostics record beside the tree. Each entry has a `code`, a `severity`, a `channel` (`parse`, `render-loss`, or `lint`), a `message`, and optionally a byte `range` and a `path` into the tree.
 
@@ -552,7 +552,7 @@ For example, a supplied `ruby` with one pair, base `漢` and annotation `kan`, r
 
 ## Migrating older trees
 
-A 2.0 reader refuses a tree of another major version, and it refuses the retired node types `escaped_text`, `critic_substitution`, `cell_wrap`, and `figure`. Upgrade stored trees with `migrateTree` or `carve migrate-ast`, which take a 1.x tree or an earlier 0.2 draft tree, bare or in an envelope. Changing `astVersion` by hand is not migration. The migration is lossy for spelling by design; it reports a `migration-loss` warning for any other stored fact it could not keep.
+A 3.0 reader refuses a tree of another major version, and it refuses the retired node types `escaped_text`, `critic_substitution`, `cell_wrap`, and `figure`. Upgrade stored trees with `migrateTree` or `carve migrate-ast`, which take a 1.x tree, an earlier 0.2 draft tree or a 2.x tree, bare or in an envelope. A 2.x tree only moves its `carve.identity` ids to the core `id` field (C2-A-229). Changing `astVersion` by hand is not migration. The migration is lossy for spelling by design; it reports a `migration-loss` warning for any other stored fact it could not keep.
 
 ```json
 {"type":"document","astVersion":"1.2","children":[{"type":"list","items":[{"type":"list_item","checked":true,"children":[{"type":"paragraph","children":[{"type":"text","value":"done"}]}]}]},{"type":"thematic_break","marker":"*"}],"srcByteLength":15}
@@ -561,7 +561,7 @@ A 2.0 reader refuses a tree of another major version, and it refuses the retired
 `carve migrate-ast` turns that 1.2 tree into:
 
 ```json
-{"astVersion":"2.0","children":[{"children":[{"children":[{"children":[{"type":"text","value":"done"}],"type":"paragraph"}],"task":{"mark":"x"},"type":"list_item"}],"marker":{"char":"-","kind":"bullet"},"spacing":"tight","type":"list"},{"type":"thematic_break"}],"srcByteLength":15,"type":"document"}
+{"astVersion":"3.0","children":[{"children":[{"children":[{"children":[{"type":"text","value":"done"}],"type":"paragraph"}],"task":{"mark":"x"},"type":"list_item"}],"marker":{"char":"-","kind":"bullet"},"spacing":"tight","type":"list"},{"type":"thematic_break"}],"srcByteLength":15,"type":"document"}
 ```
 
 The main changes from 1.x to 2.0:

@@ -162,7 +162,7 @@ Top.
 ```json
 {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "stages": ["includeExpansion", "referenceResolution", "tableAlignment"],
   "children": [
     {"type": "paragraph", "children": [{"type": "text", "value": "Top."}]},

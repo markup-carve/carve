@@ -288,7 +288,7 @@
       "input": {
         "before": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "extensions": [
             {
               "name": "carve.identity",
@@ -340,7 +340,7 @@
         },
         "after": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "extensions": [
             {
               "name": "carve.identity",

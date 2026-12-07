@@ -19,7 +19,7 @@ const spec = join(root, 'spec/0.2')
 const dir = join(spec, 'trees')
 const CHAPTERS = ['syntax-blocks', 'syntax-inline', 'html', 'writer']
 // C2-A-027: the common fields, required once each anywhere rather than on every type.
-const COMMON = new Set(['type', 'attrs', 'data', 'pos', 'segments', 'metadata', 'dir', 'lang'])
+const COMMON = new Set(['type', 'id', 'attrs', 'data', 'pos', 'segments', 'metadata', 'dir', 'lang'])
 const failures = []
 const fail = (message) => failures.push(message)
 
@@ -402,7 +402,7 @@ else {
 let imported = 0
 for (const example of importExamples()) {
   const label = `import-html.md ${example.id}`
-  const tree = { type: 'document', astVersion: '2.0', children: example.children }
+  const tree = { type: 'document', astVersion: '3.0', children: example.children }
   if (!Array.isArray(example.children)) { fail(`${label}: the json fence is not a list of blocks`); continue }
   if (JSON.stringify(example.children).includes('"pos"')) fail(`${label}: an imported tree states no positions`)
   checkPositive({ id: example.id, tree }, 'import-html.md')

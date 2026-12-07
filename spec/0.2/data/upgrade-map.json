@@ -3866,6 +3866,38 @@
       "to": "dropped; the groups hold the partition, and the count is written to a source-layout sidecar as headerRows when the caller asks for one and supplies the original source, and otherwise dropped",
       "migrationRule": "C2-A-088 C2-A-178",
       "silent": false
+    },
+    {
+      "id": "T-054",
+      "kind": "version",
+      "from": "2.x bare document or envelope",
+      "to": "document.astVersion = \"3.0\" and matching envelope.astVersion; a 3.0 reader refuses major version 2",
+      "migrationRule": "C2-A-018 C2-A-176 C2-A-229",
+      "silent": false
+    },
+    {
+      "id": "T-055",
+      "kind": "move",
+      "from": "data[\"carve.identity\"].id on any node, under a version \"1\" declaration",
+      "to": "the node's core id field; a data object left empty is dropped",
+      "migrationRule": "C2-A-224 C2-A-229",
+      "silent": false
+    },
+    {
+      "id": "T-056",
+      "kind": "drop",
+      "from": "a carve.identity declaration on the root or envelope",
+      "to": "dropped; an extensions list left empty is dropped",
+      "migrationRule": "C2-A-224 C2-A-229",
+      "silent": false
+    },
+    {
+      "id": "T-057",
+      "kind": "drop",
+      "from": "a carve.identity value under another version",
+      "to": "dropped and reported as migration-loss at its input path",
+      "migrationRule": "C2-A-180 C2-A-229",
+      "silent": false
     }
   ]
 }
