@@ -9956,53 +9956,105 @@
                           ]
                         },
                         {
-                          "matches": [
-                            {
-                              "slice": [
-                                {
-                                  "lookup": {
-                                    "over": "inline",
-                                    "types": [
-                                      "inline_extension",
-                                      "span"
-                                    ],
-                                    "key": true,
-                                    "value": true,
-                                    "before": true,
-                                    "from": {
-                                      "match": "block"
-                                    },
-                                    "field": "text"
-                                  }
-                                },
-                                0,
-                                {
-                                  "sub": [
-                                    {
-                                      "match": "block"
-                                    },
-                                    {
-                                      "lookup": {
-                                        "over": "inline",
-                                        "types": [
-                                          "inline_extension",
-                                          "span"
-                                        ],
-                                        "key": true,
-                                        "value": true,
-                                        "before": true,
-                                        "from": {
-                                          "match": "block"
-                                        },
-                                        "field": "start"
-                                      }
-                                    }
-                                  ]
+                          "not": {
+                            "in": [
+                              {
+                                "lookup": {
+                                  "over": "inline",
+                                  "types": [
+                                    "abbreviation",
+                                    "autolink",
+                                    "caption_number",
+                                    "citation_group",
+                                    "code",
+                                    "comment",
+                                    "critic_comment",
+                                    "delete",
+                                    "emphasis",
+                                    "footnote_ref",
+                                    "hard_break",
+                                    "highlight",
+                                    "image",
+                                    "inline_extension",
+                                    "inline_footnote",
+                                    "insert",
+                                    "link",
+                                    "literal_inline",
+                                    "math",
+                                    "mention",
+                                    "non_breaking_space",
+                                    "raw_inline",
+                                    "ruby",
+                                    "small_caps",
+                                    "smart_punctuation",
+                                    "snippet_use",
+                                    "span",
+                                    "strike",
+                                    "strong",
+                                    "subscript",
+                                    "superscript",
+                                    "symbol",
+                                    "tag",
+                                    "text_run",
+                                    "underline",
+                                    "xref"
+                                  ],
+                                  "key": "end",
+                                  "value": {
+                                    "match": "block"
+                                  },
+                                  "before": true,
+                                  "from": {
+                                    "add": [
+                                      {
+                                        "match": "block"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  "field": "type"
                                 }
+                              },
+                              [
+                                "abbreviation",
+                                "autolink",
+                                "caption_number",
+                                "citation_group",
+                                "code",
+                                "comment",
+                                "critic_comment",
+                                "delete",
+                                "emphasis",
+                                "footnote_ref",
+                                "hard_break",
+                                "highlight",
+                                "image",
+                                "inline_extension",
+                                "inline_footnote",
+                                "insert",
+                                "link",
+                                "literal_inline",
+                                "math",
+                                "mention",
+                                "non_breaking_space",
+                                "raw_inline",
+                                "ruby",
+                                "small_caps",
+                                "smart_punctuation",
+                                "snippet_use",
+                                "span",
+                                "strike",
+                                "strong",
+                                "subscript",
+                                "superscript",
+                                "symbol",
+                                "tag",
+                                "text_run",
+                                "underline",
+                                "xref"
                               ]
-                            },
-                            "^[\\s\\S]*\\](?:\\{(?:[^}\"'\\\\\\n]|\"(?:[^\"\\\\\\n]|\\\\[^\\n])*\"|'(?:[^'\\\\\\n]|\\\\[^\\n])*'|\\\\[^\\n])*\\})*$"
-                          ]
+                            ]
+                          }
                         }
                       ]
                     }
@@ -10454,53 +10506,105 @@
                           ]
                         },
                         {
-                          "matches": [
-                            {
-                              "slice": [
-                                {
-                                  "lookup": {
-                                    "over": "inline",
-                                    "types": [
-                                      "inline_extension",
-                                      "span"
-                                    ],
-                                    "key": true,
-                                    "value": true,
-                                    "before": true,
-                                    "from": {
-                                      "match": "block"
-                                    },
-                                    "field": "text"
-                                  }
-                                },
-                                0,
-                                {
-                                  "sub": [
-                                    {
-                                      "match": "block"
-                                    },
-                                    {
-                                      "lookup": {
-                                        "over": "inline",
-                                        "types": [
-                                          "inline_extension",
-                                          "span"
-                                        ],
-                                        "key": true,
-                                        "value": true,
-                                        "before": true,
-                                        "from": {
-                                          "match": "block"
-                                        },
-                                        "field": "start"
-                                      }
-                                    }
-                                  ]
+                          "not": {
+                            "in": [
+                              {
+                                "lookup": {
+                                  "over": "inline",
+                                  "types": [
+                                    "abbreviation",
+                                    "autolink",
+                                    "caption_number",
+                                    "citation_group",
+                                    "code",
+                                    "comment",
+                                    "critic_comment",
+                                    "delete",
+                                    "emphasis",
+                                    "footnote_ref",
+                                    "hard_break",
+                                    "highlight",
+                                    "image",
+                                    "inline_extension",
+                                    "inline_footnote",
+                                    "insert",
+                                    "link",
+                                    "literal_inline",
+                                    "math",
+                                    "mention",
+                                    "non_breaking_space",
+                                    "raw_inline",
+                                    "ruby",
+                                    "small_caps",
+                                    "smart_punctuation",
+                                    "snippet_use",
+                                    "span",
+                                    "strike",
+                                    "strong",
+                                    "subscript",
+                                    "superscript",
+                                    "symbol",
+                                    "tag",
+                                    "text_run",
+                                    "underline",
+                                    "xref"
+                                  ],
+                                  "key": "end",
+                                  "value": {
+                                    "match": "block"
+                                  },
+                                  "before": true,
+                                  "from": {
+                                    "add": [
+                                      {
+                                        "match": "block"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  "field": "type"
                                 }
+                              },
+                              [
+                                "abbreviation",
+                                "autolink",
+                                "caption_number",
+                                "citation_group",
+                                "code",
+                                "comment",
+                                "critic_comment",
+                                "delete",
+                                "emphasis",
+                                "footnote_ref",
+                                "hard_break",
+                                "highlight",
+                                "image",
+                                "inline_extension",
+                                "inline_footnote",
+                                "insert",
+                                "link",
+                                "literal_inline",
+                                "math",
+                                "mention",
+                                "non_breaking_space",
+                                "raw_inline",
+                                "ruby",
+                                "small_caps",
+                                "smart_punctuation",
+                                "snippet_use",
+                                "span",
+                                "strike",
+                                "strong",
+                                "subscript",
+                                "superscript",
+                                "symbol",
+                                "tag",
+                                "text_run",
+                                "underline",
+                                "xref"
                               ]
-                            },
-                            "^[\\s\\S]*\\](?:\\{(?:[^}\"'\\\\\\n]|\"(?:[^\"\\\\\\n]|\\\\[^\\n])*\"|'(?:[^'\\\\\\n]|\\\\[^\\n])*'|\\\\[^\\n])*\\})*$"
-                          ]
+                            ]
+                          }
                         }
                       ]
                     }
