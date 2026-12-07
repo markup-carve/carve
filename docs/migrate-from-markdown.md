@@ -28,7 +28,7 @@ const { source } = importDocument(markdownSource, { from: 'gfm' })
 
 The converter handles the mechanical substitutions. Review the output for emphasis, tables and raw HTML. In 0.1 this command was `carve migrate --from markdown`.
 
-Markdown import is an extra of the JavaScript engine, carve-js. The `import` command that every engine shares reads HTML and BBCode. With the PHP or Rust engine, convert Markdown with carve-js, or render it to HTML first and import that.
+The JavaScript, PHP and Rust engines all import Markdown. carve-php needs the `league/commonmark` package for it: `composer require league/commonmark`.
 :::
 
 ## Habits that change meaning silently
