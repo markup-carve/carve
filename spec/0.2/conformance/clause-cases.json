@@ -118614,6 +118614,42 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3314",
+  "clauses": [
+   "C2-B-081",
+   "C2-W-088"
+  ],
+  "why": "C2-B-081: A definition stands at column 0 outside every container, so a definition-shaped line inside a container is text, and `definition-in-container` reports it. C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
+  "summary": "a definition-shaped line below an escaped colon fence in a quote takes no bracket escape (carve-php#6324)",
+  "kind": "format",
+  "input": "> \\[a]: /u\n> \\:::\n> \\[a]: /u\n",
+  "options": {},
+  "expected": {
+   "carve": "> [a]: /u\n> \\:::\n> [a]: /u\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3313",
+  "clauses": [
+   "C2-B-081",
+   "C2-W-088"
+  ],
+  "why": "C2-B-081: A definition stands at column 0 outside every container, so a definition-shaped line inside a container is text, and `definition-in-container` reports it. C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
+  "summary": "a footnote-definition-shaped line below an escaped colon fence in a list item stays bare (carve-php#6324)",
+  "kind": "format",
+  "input": "- \\[a]: /u\n  \\::::\n  [^1]: x\n  v\n",
+  "options": {},
+  "expected": {
+   "carve": "- [a]: /u\n  \\::::\n  [^1]: x\n  v\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
