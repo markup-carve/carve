@@ -226,7 +226,7 @@
 ,
   "rowNotes": {
     "U-425": "only if your 0.1 site registered the `samp` extension: run `carve upgrade --write --registered-extension samp`, which rewrites it as shown. Without that flag the tool leaves the line as it is. In 0.2 the span writes `<samp>` only where the site registers `carve.semanticSpan`; without it the output is `<span samp=\"\">`.",
-    "U-449": "only if your 0.1 site registered the semantic span extension, change the line to the span form shown. `--registered-extension` accepts only `wikilinks` and `samp`, so `carve upgrade` leaves these lines as they are; edit them by hand. In 0.2 `kbd`, `abbr` and `time` spans write their elements in core, while `var`, `cite`, `dfn` and `samp` need `carve.semanticSpan` registered."
+    "U-449": "only if your 0.1 site registered the semantic span extension, change the line to the span form shown. `carve upgrade --registered-extension=samp` does it for you: `samp` names the whole 0.1 semantic span extension, so the same flag rewrites `:kbd[...]`, `:abbr[...]` and the others. In 0.2 `kbd`, `abbr` and `time` spans write their elements in core, while `var`, `cite`, `dfn` and `samp` need `carve.semanticSpan` registered."
   },
   "samples": {
     "U-445": "the attribute block is intentionally literal text after both brackets are escaped at the old shared depth cap",
