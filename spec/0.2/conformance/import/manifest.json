@@ -935,7 +935,6 @@
           "ticket-carve-rs-5390"
         ],
         "rs": [
-          "test-djot-0096acc87c",
           "test-djot-0bcbc25ccc",
           "test-djot-16e9db6e2e",
           "test-djot-2c42d250c5",
@@ -954,7 +953,6 @@
           "test-djot-7f75056827",
           "test-djot-7f95fa1032",
           "test-djot-80e9113311",
-          "test-djot-83f20e5ada",
           "test-djot-9e7d7f9cca",
           "test-djot-a1295f5627",
           "test-djot-a38e6e53f5",
@@ -1241,7 +1239,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -1283,7 +1281,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
