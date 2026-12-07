@@ -2510,7 +2510,6 @@
           "test-gfm-f84b587fc5",
           "test-gfm-f9f1ad40ca",
           "test-gfm-fa3fb96a29",
-          "test-gfm-fb54b5e8c7",
           "test-gfm-fc20ac1d8b",
           "ticket-carve-7444-taken",
           "ticket-carve-php-6585-long-label",
@@ -2755,7 +2754,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 1
+            "rs": 0
           }
         },
         {
