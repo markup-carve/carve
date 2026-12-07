@@ -119366,6 +119366,24 @@
    ]
   },
   "from": []
+ },
+{
+  "id": "CC-3339",
+  "clauses": [
+   "C2-I-035",
+   "C2-W-088"
+  ],
+  "why": "C2-I-035: One that attaches to nothing is printed as written: nothing inside it is transformed, smart quotes included. C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
+  "summary": "a brace line below an escaped colon fence stays bare when no later block claims it (carve-js#6370)",
+  "kind": "format",
+  "input": "x\n\\:::\n\\{.c}\n",
+  "options": {},
+  "expected": {
+   "carve": "x\n\\:::\n{.c}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
