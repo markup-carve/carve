@@ -937,14 +937,12 @@
         "rs": [
           "test-djot-0096acc87c",
           "test-djot-0bcbc25ccc",
-          "test-djot-0f9e17ff7b",
           "test-djot-16e9db6e2e",
           "test-djot-2c42d250c5",
           "test-djot-37d51a0574",
           "test-djot-3955ec55a0",
           "test-djot-3d10409c09",
           "test-djot-4327d164a1",
-          "test-djot-432d937cc4",
           "test-djot-449e7ab1ef",
           "test-djot-4d97484306",
           "test-djot-53b17c6cde",
@@ -1435,7 +1433,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 2
+            "rs": 0
           }
         },
         {
