@@ -938,7 +938,6 @@
         ],
         "rs": [
           "shared-import-djot-note-below-empty-heading-js6201",
-          "shared-import-djot-note-reference-uppercase-id-6207",
           "shared-import-djot-referenced-heading-after-empty-rs5298",
           "test-djot-001431e2ad",
           "test-djot-0096acc87c",
@@ -949,7 +948,6 @@
           "test-djot-0bcbc25ccc",
           "test-djot-0ecc631757",
           "test-djot-0f9e17ff7b",
-          "test-djot-151376bbc1",
           "test-djot-16e9db6e2e",
           "test-djot-18dafddbc1",
           "test-djot-1f336f7f3d",
@@ -976,7 +974,6 @@
           "test-djot-46a26e0355",
           "test-djot-4b91a32ce2",
           "test-djot-4d97484306",
-          "test-djot-4de74a6a54",
           "test-djot-4f86f11c94",
           "test-djot-50b4547290",
           "test-djot-511fce5ee7",
@@ -993,10 +990,8 @@
           "test-djot-62a5cd7384",
           "test-djot-62f9a5e32d",
           "test-djot-659ca58122",
-          "test-djot-67dd116245",
           "test-djot-6843714e5b",
           "test-djot-685377247a",
-          "test-djot-6b4e91c17f",
           "test-djot-6ef7d710cc",
           "test-djot-70a0d2a1f5",
           "test-djot-72fe8e46c0",
@@ -1026,7 +1021,6 @@
           "test-djot-ab7920ccf1",
           "test-djot-ac38356d00",
           "test-djot-b2606f0f5a",
-          "test-djot-b8f45bd699",
           "test-djot-baa8678648",
           "test-djot-bbddd9dfaa",
           "test-djot-c1a4409814",
@@ -1064,7 +1058,6 @@
           "ticket-carve-7508",
           "ticket-carve-7573",
           "ticket-carve-7576",
-          "ticket-carve-7582",
           "ticket-carve-js-6190",
           "ticket-carve-js-6205",
           "ticket-carve-php-6504",
@@ -1406,7 +1399,7 @@
           "fails": {
             "js": 0,
             "php": 4,
-            "rs": 5
+            "rs": 0
           }
         },
         {
@@ -1453,7 +1446,7 @@
           "fails": {
             "js": 0,
             "php": 4,
-            "rs": 3
+            "rs": 2
           }
         },
         {
@@ -1473,7 +1466,7 @@
           "fails": {
             "js": 0,
             "php": 7,
-            "rs": 2
+            "rs": 1
           }
         },
         {
