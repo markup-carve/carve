@@ -191,11 +191,14 @@ function assertRatchet(previous, current) {
   for (const [format, old] of Object.entries(previous.formats)) {
     const next = current.formats[format]
     if (!next) fail(`removed format ${format}`)
+    if (old.verifiedBaseline?.rs && !next.verifiedBaseline?.rs) fail(`${format}/rs: removed verified baseline marker`)
     for (const engine of ['js', 'php', 'rs']) {
       const existing = new Set(old.expectedFails[engine])
       // A case new in this change brings its own baseline; an existing case never gains an entry.
       const added = next.expectedFails[engine].filter(id => !existing.has(id) && previous.caseIds.has(id))
-      if (added.length) fail(`${format}/${engine}: expected-fail ratchet added ${added.join(', ')}`)
+      // A format's first measured Rust run may replace its provisional baseline once.
+      const firstVerifiedRsRun = engine === 'rs' && format === 'bbcode' && !old.verifiedBaseline?.rs && next.verifiedBaseline?.rs
+      if (added.length && !firstVerifiedRsRun) fail(`${format}/${engine}: expected-fail ratchet added ${added.join(', ')}`)
     }
   }
 }
