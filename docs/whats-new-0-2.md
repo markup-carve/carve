@@ -254,7 +254,7 @@ For JavaScript integrations, the [Cheat Sheet](./cheatsheet) names the Prettier 
 
 ### Lint
 
-Lint has 27 new rules that are on by default, such as `block-opener-without-blank-line` and `unattached-caption`. Another 16 migration notices report text that 0.1 read differently. They run with `carve lint --upgrade`, or when the frontmatter says `carve: 0.1`. See [Validation](./validation).
+Lint has new rules that are on by default, such as `block-opener-without-blank-line` and `unattached-caption`. Separate [migration notices](./validation#migration-notices), such as `code-span-padding-kept`, report text that 0.1 read differently. They run with `carve lint --upgrade`, or when the frontmatter says `carve: 0.1`. [Validation](./validation) lists every rule.
 
 ### AST 3.0
 
