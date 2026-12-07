@@ -5,7 +5,7 @@ description: Every Carve construct on one scannable page.
 
 # Cheat Sheet
 
-Every Carve 0.2 construct on one page. Rows marked **✦** need an extension the host turns on; everything else is core syntax. See [Optional Features and Extensions](./extensions) for availability.
+Every Carve 0.2 construct on one page. Rows marked **✦** need an extension that your site or tool turns on; everything else works everywhere. See [Optional Features and Extensions](./extensions) for availability.
 
 `crv` code blocks are valid documents. Where a block shows Rendered and HTML tabs, the HTML is what the 0.2 reference engine writes for that source. [Examples](./examples) shows more complete input and output. Coming from 0.1? [Upgrading from 0.1](./upgrade-0-2) lists every change.
 
@@ -20,13 +20,13 @@ Every Carve 0.2 construct on one page. Rows marked **✦** need an extension the
 | `/*bold italic*/` | ***both*** | combined |
 | `{_underline_}` | <u>underline</u> | the line sits below |
 | `{~strike~}` | ~~strike~~ | tilde runs through |
-| `{^super^}` | super<sup>script</sup> | caret points up |
-| `{,sub,}` | sub<sub>script</sub> | commas pull down |
+| `{^super^}` | <sup>super</sup> | caret points up |
+| `{,sub,}` | <sub>sub</sub> | commas pull down |
 | `{=highlight=}` | <mark>highlight</mark> | like a highlighter pen |
 | `` `code` `` | `code` | backticks |
 | `` !`/kaet/` `` | /kaet/ | inline literal: verbatim text without code styling |
 
-Bare `_`, `~` and `=` are ordinary characters in 0.2: underline, strike and highlight always use the braced form. Emphasis and strong also have braced forms, `{/x/}` and `{*x*}`, which work inside a word. The braces need content: an empty pair such as `{^^}` is text.
+Bare `_`, `~` and `=` are ordinary characters: underline, strike and highlight always use the braced form. Emphasis and strong also have braced forms, `{/x/}` and `{*x*}`, which work inside a word. The braces need content: an empty pair such as `{^^}` is text.
 
 In text without spaces between words, such as Chinese or Japanese, use `{/…/}` for emphasis and `{*…*}` for strong. A bare `/` or `*` next to a CJK letter stays literal because CJK letters count as word characters. See [Syntax edge cases](./parsing-ambiguities) for a worked example.
 
@@ -55,7 +55,7 @@ H<sub>2</sub>O and mc<sup>2</sup>, and a <strong>bold</strong>face word.</p>
 | `[^1]` and `^[inline note]` | footnote | reference and inline form |
 | `[span]{.class}` | span | `{...}` adds a class, id or attributes |
 | `:name[content]{attrs}` | inline extension | the syntax is core; a handler is an extension ✦ |
-| `::name[label]{attrs}` | leaf extension: a block of one line, such as an embed | the syntax is core; a handler is an extension ✦ |
+| `::name[label]{attrs}` | block embed: a line of its own, such as a video | the syntax is core; a handler is an extension ✦ |
 | `@user`, `#tag` | mention, tag | |
 
 ::: compare
@@ -97,9 +97,9 @@ A note.<a id="fnref1" href="#fn1" role="doc-noteref"><sup>1</sup></a> An <span c
 | `!=` `<=` `>=` `+-` `(tm)` | ≠ ≤ ≥ ± ™ | signs |
 | `\` at the end of a line | hard break | |
 | `\ ` (backslash, space) mid-line | no-break space | |
-| `` `<br>`{=html} `` | raw inline | written only when the host allows raw HTML; escaped otherwise |
+| `` `<small>fine print</small>`{=html} `` | raw inline HTML | written only when your site or tool allows raw HTML, else shown as text; for a line break use `\` at the end of the line |
 
-Every run of two or more hyphens becomes a dash, also in front of a word: write a command-line flag in a code span, `` `--verbose` ``, or escape it, `-\-verbose`. The 0.1 exception for flags and the braced `{--}` are gone. Straight quotes become curly quotes from their neighbors; type the curly character where the guess is wrong. A host can turn smart typography off.
+Every run of two or more hyphens becomes a dash, also in front of a word: write a command-line flag in a code span, `` `--verbose` ``, or escape it, `-\-verbose`. Straight quotes become curly quotes from their neighbors; type the curly character where the guess is wrong. Your site or tool can turn smart typography off.
 
 ## Blocks
 
@@ -118,7 +118,7 @@ A paragraph runs until a blank line.
 Lines join with a space.
 ```
 
-Headings are `=` to `======`, followed by one space. `#` to `######` also make headings, but a document should use one marker: `carve lint` reports a mix, and `carve fmt` rewrites `#` to `=`. Put attributes for a heading on the line above it, `{#id .class}`. A thematic break is `***`; `---` and `___` are no longer breaks.
+Headings are `=` to `======`, followed by one space. `#` to `######` also make headings, but a document should use one marker: `carve lint` reports a mix, and `carve fmt` rewrites `#` to `=`. Put attributes for a heading on the line above it, `{#id .class}`. A thematic break is `***`; `---` and `___` are not breaks.
 
 Most blocks need a blank line between them. Only a fence line, a table row, a `***` break, a caption after an image or display math, and a marker that continues an open list end a paragraph without one. Put a blank line above a heading, a quote, a description list or an attribute line that follows paragraph text.
 
@@ -156,8 +156,8 @@ B.  need two spaces
 ```
 
 - `. item` numbers the list from 1. Other ordered styles are `a.`, `A.`, `i.` and `I.`, and every style also takes the `)` delimiter. An uppercase letter or Roman marker with a dot needs two spaces after it, `A.  item`, so `A. Smith` and `II. Background` stay text; every other marker needs one.
-- The first marker fixes the list style, so `v.` followed by `vi.` starts a second, Roman list.
-- A blank line between items makes the list loose. List items take later blocks indented to their content column.
+- The first marker fixes the list style. A lone `v.` reads as the letter v, so that list counts letters from v (its HTML says `type="a" start="22"`), and a following `vi.` starts a second, Roman list. For Roman numerals from five, start with `i.` and put `{start=5}` on the line above.
+- A blank line between items makes the list loose: each item's text becomes its own paragraph. To put more blocks in an item, leave a blank line and indent them to line up with the item's text.
 
 ```crv
 - step one
@@ -167,11 +167,11 @@ B.  need two spaces
 - step two
 ```
 
-A lone `+` at column 0 directly under an item or quote can attach the next block. The canonical form uses a blank line and the container prefix; `carve fmt` and `carve fix` write that form (C2-B-240 to C2-B-253).
+A blank line plus indentation, as above, is the usual way to put a block in an item. A `+` line is a shortcut for it; `carve fmt` and `carve fix` write the blank-line form.
 
 ### Attaching a block with `+`
 
-A column-0 `+` directly under an item or quote stands for a blank line and that container's indentation. The next block must start at column 0. A marker-line `+` needs its block on the next physical line. These four examples use the short form:
+A `+` alone at the start of a line, directly under a list item or quote, stands for a blank line plus the indentation (or the `>`) the next block would need. The next block then starts at the left edge. A `+` right after the item marker, as in `- +`, works the same way, and the block has to start on the very next line. These four examples use the shortcut:
 
 ````text
 - Step one
@@ -200,7 +200,7 @@ make
 Text
 ```
 
-`- +` followed by an indented line, `> +`, and a `+` after a blank line stay text. The 0.1 form inside descriptions and footnotes did not return.
+`- +` followed by an indented line, `> +`, and a `+` after a blank line stay text. Descriptions and footnotes take no `+` line.
 
 ### Task items
 
@@ -273,11 +273,11 @@ const answer = 42
 ```
 
 ```=html
-<div>raw HTML, written only when the host allows it</div>
+<div>raw HTML, written only when your site or tool allows it</div>
 ```
 ````
 
-Write the language directly after the fence. A quoted `"Header"` becomes the `title` of the `<pre>`, and a `[Label]` names the block, for example a tab in a code group. Both are optional and come in that order. Code fences use backticks; `~~~` fences are text in 0.2.
+Write the language directly after the fence. A quoted `"Header"` becomes the `title` of the `<pre>`, and a `[Label]` names the block, for example a tab in a code group. Both are optional and come in that order. Code fences use backticks; a `~~~` line is plain text.
 
 ### Divs and admonitions
 
@@ -354,7 +354,7 @@ two</p>
 ```
 :::
 
-A cell that holds only `^` merges upward (rowspan), and one that holds only `<` merges leftward (colspan). A `+` row continues the row above it, cell by cell, joined with a space. A GFM separator row such as `|---|` is an ordinary data row in 0.2.
+A cell that holds only `^` merges upward (rowspan), and one that holds only `<` merges leftward (colspan). A `+` row continues the row above it, cell by cell, joined with a space. A GFM separator row such as `|---|` is an ordinary data row.
 
 ::: compare
 ```crv
@@ -486,7 +486,7 @@ Fields are literal text: no inline markup, span marks or cell attributes. `carve
 
 ### Aligned source formatting
 
-`carve fmt` writes one space on each side of a cell, whatever the column width. That is the canonical form. `carve fmt --align-tables` pads every cell to its column's width instead:
+`carve fmt` writes one space on each side of a cell, whatever the column width. That is the default. `carve fmt --align-tables` pads every cell to its column's width instead:
 
 ```crv
 |= Name |= Score |= Note |
@@ -628,7 +628,7 @@ Not rendered.
 %%%
 ```
 
-`{% ... %}` hides a note from the reader, and `{# ... #}` shows one to the reader. `{+...+}` and `{-...-}` mark insertions and deletions. These need content: an empty pair such as `{++}` is text. The 0.1 substitution form `{~old~>new~}` is gone; `{~...~}` is strike in 0.2.
+`{% ... %}` hides a note from the reader, and `{# ... #}` shows one to the reader. `{+...+}` and `{-...-}` mark insertions and deletions. These need content: an empty pair such as `{++}` is text. `{~...~}` is always strike.
 
 ## Diagrams and charts ✦
 
