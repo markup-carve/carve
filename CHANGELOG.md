@@ -12,11 +12,25 @@ Releases before 0.1.6 are archived in
 
 ### Breaking
 
+- Node identity is a core `id` field in AST 3.0; readers refuse older tree majors and `carve.identity` declarations, while `migrate-ast` converts stored trees (#7785).
 - A lone `+` at column 0 directly under a list item or quote attaches the next block, and `- +` starts an item on the next line; descriptions and footnotes are no hosts (C2-B-240 to C2-B-253, #7680). Source that used such a line as text changes shape: escape it as `\+`.
 - The writer follows the ordered Stage B escape procedure, so `carve fmt` writes different escapes for some inputs; the tree is unchanged (#7613, #7635, #7644, #7655, #7659, #7684, #7714). Pin the engine version where CI runs `carve fmt --check`.
 
 ### Fixes
 
+- Djot image references to a heading use its native id in shared import fixtures (#7758).
+- A CRLF Djot attribute line reports no removed soft break in the shared import fixtures (#7759).
+- Table cases pin head marks and cell columns after a row span crosses an empty row (#7760).
+- CRLF rejected-comment import cases agree with their LF counterparts (#7762).
+- Leaf-block writer cases cover backtick-kind rounds in headings and cells, and a caption reference (#7763).
+- Lint data emits one warning per unmatched attribute candidate and warns for empty blocks outside span runs (#7765).
+- A code-span link paragraph falls back to reported openers in its clause case (#7766).
+- Clause cases pin bracket-led lines below an escaped colon fence inside a container (#7767).
+- Shared import fixtures preserve an authored placeholder-like comment (#7774).
+- Tree merge reports a concurrent sequence edit when a move separates the anchors of another side's insertion (#7778).
+- Leaf-block cases limit heading and header-cell escapes to the reported backtick kind (#7784).
+- Render-loss cases pin source paths around snippet copies and following authored nodes (#7792).
+- Beginner docs correct Carve examples, AST version claims, and broken links (#7793).
 - HTML import under `strictLosses` refuses with `render-loss` instead of returning a result, and text broken by a line break inside an inline element of a table cell is joined (#7726, #7727).
 - Definition attributes merged into a reference survive the HTML round trip in `data-carve-ref-attrs`, and the rebuilt definition subtracts only what it keeps (C2-H-224, C2-H-225, #7716, #7719).
 - Clause cases correct the render-view origin of a block snippet use and a paragraph position (CC-3019, CC-3021, #7620, #7627), pin a lazy list marker line below a quoted list in a description or footnote (#7640), and the final-brace lint range of an unmatched quoted attribute (#7691, #7697).
@@ -26,6 +40,18 @@ Releases before 0.1.6 are archived in
 
 ### Improvements
 
+- The GFM linked image reference import fixture is covered by the shared ratchet (#7750).
+- A staged tree-summary case covers a move between reordered parents (#7757).
+- Shared import fixtures retire Rust reference-link holds (#7768).
+- Shared import fixtures retire a Rust Djot reference hold (#7769).
+- Shared import fixtures retire Rust holds fixed by dialect switches (#7770).
+- Shared import fixtures retire Rust GFM abbreviation and heading-id holds (#7771).
+- Shared import fixtures retire Rust Djot holds fixed by writer repairs (#7773).
+- A tree typography case covers metadata slots within a text run (#7775).
+- Shared import fixtures retire a Rust hold fixed by the attributes switch (#7776).
+- The upgrade path reports and rewrites 0.1 `:name[...]` semantic names (#7783).
+- Shared import fixtures retire Rust Djot holds fixed by the batch (#7786).
+- Shared import fixtures retire the remaining Rust Djot image-alt holds (#7787).
 - Rendering adds opt-in `idPrefix` for every generated id, cross-reference display forms, semantic `q` spans with cite precedence, and readable tree diff output (#7641, #7656, #7657, #7634, #7628, #7629).
 - Tooling adds render views with snippet origins, append-only streaming sessions, prepared lint handles, compact lint summaries, and tree typography for editor text (#7614, #7631, #7645, #7646, #7652, #7660, #7653).
 - 0.1 features return as 0.2.x contracts: three-way tree merge and version 2 source patches, reversible tree patches, the table preservation report and BBCode import (#7687, #7689, #7692).
