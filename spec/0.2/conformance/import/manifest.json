@@ -1007,7 +1007,6 @@
           "test-djot-8bb2461b7b",
           "test-djot-8ed624ceba",
           "test-djot-9141df2c63",
-          "test-djot-92ab2ea142",
           "test-djot-9e7d7f9cca",
           "test-djot-a1295f5627",
           "test-djot-a38e6e53f5",
@@ -2125,7 +2124,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 2
+            "rs": 1
           }
         },
         {
