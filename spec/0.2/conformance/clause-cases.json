@@ -117988,6 +117988,60 @@
    "html": "<table>\n  <tbody>\n    <tr><th colspan=\"2\" scope=\"row\">wide</th><td style=\"text-align: right;\">c</td></tr>\n    <tr><th colspan=\"2\" scope=\"row\">a</th><td style=\"text-align: right;\">d</td></tr>\n    <tr><th rowspan=\"2\" scope=\"row\">tall</th><th scope=\"row\">e</th><td style=\"text-align: right;\">f</td></tr>\n    <tr><th scope=\"row\">g</th><td style=\"text-align: right;\">h</td></tr>\n  </tbody>\n</table>"
   },
   "from": []
+ },
+ {
+  "id": "CC-3295",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash C2-W-088: A construct that opens on a node's own opener is that node, even when it ends elsewhere: C2-W-125 repairs the missing node",
+  "summary": "a nested braced opener repaired by its row reports no kind for an earlier opener",
+  "kind": "format",
+  "input": "{//a{/\\{//a}/}",
+  "options": {},
+  "expected": {
+   "carve": "{//a{/\\{//a}/}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3296",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-125: Five: where a closer, a lone bracket or a sigil inside a bracket label keeps a link or a braced span from forming or ends it early, its first character gets the backslash C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report",
+  "summary": "a caption strong keeps the star escape inside its content beside a reported backtick kind",
+  "kind": "format",
+  "input": "![x](i)\n^ {*\\`a \\*a**} b\\`",
+  "options": {},
+  "expected": {
+   "carve": "![x](i)\n^ {*\\`a \\*a**} b\\`\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3297",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-125: Six: where a text character directly behind a node would lengthen that node, it gets the backslash, as a backtick behind a code span C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report",
+  "summary": "a glued backtick behind a code span escapes the later backtick run of the text too",
+  "kind": "format",
+  "input": "![x](i)\n^ `w`\\`a ! \\`a",
+  "options": {},
+  "expected": {
+   "carve": "![x](i)\n^ `w`\\`a ! \\`a\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
