@@ -2273,8 +2273,7 @@
           "ticket-carve-js-6094-lazy-table",
           "ticket-carve-js-6131",
           "ticket-carve-js-6147",
-          "ticket-carve-js-6164",
-          "ticket-carve-js-6192"
+          "ticket-carve-js-6164"
         ],
         "php": [
           "test-gfm-0011984741",
@@ -3709,7 +3708,7 @@
             "markup-carve/carve-rs#5388"
           ],
           "fails": {
-            "js": 2,
+            "js": 1,
             "php": 5,
             "rs": 3
           }
