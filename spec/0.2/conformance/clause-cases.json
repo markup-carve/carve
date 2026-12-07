@@ -118375,6 +118375,60 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3302",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-091"
+  ],
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. The leaf block directly holds the affected inline content, such as a paragraph, heading, term or table cell C2-W-091: A verified candidate keeps its placed backslashes, even when another backslash would have made one unnecessary; the writer does not prune them",
+  "summary": "a heading reports the code span its bare text forms, so both backtick runs keep a backslash (carve#7752)",
+  "kind": "format",
+  "input": "intro\n\n= [\\`a]()a` *b*",
+  "options": {},
+  "expected": {
+   "carve": "intro\n\n= [\\`a]()a\\` *b*\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3303",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-091"
+  ],
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. The leaf block directly holds the affected inline content, such as a paragraph, heading, term or table cell C2-W-091: A verified candidate keeps its placed backslashes, even when another backslash would have made one unnecessary; the writer does not prune them",
+  "summary": "a table cell reports the code span its bare text forms, so both backtick runs keep a backslash (carve#7752)",
+  "kind": "format",
+  "input": "| [\\`a]()a` *b* | x |",
+  "options": {},
+  "expected": {
+   "carve": "| [\\`a]()a\\` *b* | x |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3304",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-075"
+  ],
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. The leaf block directly holds the affected inline content, such as a paragraph, heading, term or table cell C2-W-075: The verbatim text goes back after the candidate of C2-W-088, whose bare and verify parses read every reference from the tree",
+  "summary": "a caption reference is written from the tree in the bare parse, so the backtick behind it keeps a backslash (carve#7752)",
+  "kind": "format",
+  "input": "| a |\n^ [\\`a][r] a`",
+  "options": {},
+  "expected": {
+   "carve": "| a |\n^ [\\`a][r] a\\`\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
