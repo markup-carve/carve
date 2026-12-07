@@ -9954,6 +9954,55 @@
                               "at": "end"
                             }
                           ]
+                        },
+                        {
+                          "matches": [
+                            {
+                              "slice": [
+                                {
+                                  "lookup": {
+                                    "over": "inline",
+                                    "types": [
+                                      "inline_extension",
+                                      "span"
+                                    ],
+                                    "key": true,
+                                    "value": true,
+                                    "before": true,
+                                    "from": {
+                                      "match": "block"
+                                    },
+                                    "field": "text"
+                                  }
+                                },
+                                0,
+                                {
+                                  "sub": [
+                                    {
+                                      "match": "block"
+                                    },
+                                    {
+                                      "lookup": {
+                                        "over": "inline",
+                                        "types": [
+                                          "inline_extension",
+                                          "span"
+                                        ],
+                                        "key": true,
+                                        "value": true,
+                                        "before": true,
+                                        "from": {
+                                          "match": "block"
+                                        },
+                                        "field": "start"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "^[\\s\\S]*\\](?:\\{(?:[^}\"'\\\\\\n]|\"(?:[^\"\\\\\\n]|\\\\[^\\n])*\"|'(?:[^'\\\\\\n]|\\\\[^\\n])*'|\\\\[^\\n])*\\})*$"
+                          ]
                         }
                       ]
                     }
@@ -10402,6 +10451,55 @@
                               "match": "block",
                               "at": "end"
                             }
+                          ]
+                        },
+                        {
+                          "matches": [
+                            {
+                              "slice": [
+                                {
+                                  "lookup": {
+                                    "over": "inline",
+                                    "types": [
+                                      "inline_extension",
+                                      "span"
+                                    ],
+                                    "key": true,
+                                    "value": true,
+                                    "before": true,
+                                    "from": {
+                                      "match": "block"
+                                    },
+                                    "field": "text"
+                                  }
+                                },
+                                0,
+                                {
+                                  "sub": [
+                                    {
+                                      "match": "block"
+                                    },
+                                    {
+                                      "lookup": {
+                                        "over": "inline",
+                                        "types": [
+                                          "inline_extension",
+                                          "span"
+                                        ],
+                                        "key": true,
+                                        "value": true,
+                                        "before": true,
+                                        "from": {
+                                          "match": "block"
+                                        },
+                                        "field": "start"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "^[\\s\\S]*\\](?:\\{(?:[^}\"'\\\\\\n]|\"(?:[^\"\\\\\\n]|\\\\[^\\n])*\"|'(?:[^'\\\\\\n]|\\\\[^\\n])*'|\\\\[^\\n])*\\})*$"
                           ]
                         }
                       ]
