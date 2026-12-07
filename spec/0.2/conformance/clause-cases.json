@@ -118924,7 +118924,7 @@
    "C2-T-049",
    "C2-X-066"
   ],
-  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding. C2-X-066: The extension claims no source form: `:abbr[x]`, `:time[x]`, `:kbd[x]`, `:samp[x]`, `:var[x]` and `:dfn[x]` stay unqualified inline extensions (C2-A-124) with or without it, so `:samp[x]` writes `<span class=\"ext-samp\">x</span>`. The 0.1 extension also read that form; `deprecated-semantic-name-form` reports it (C2-W-110).",
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding ... The command `fix` is `lint --fix` with the same flags. C2-X-066: The extension claims no source form: `:abbr[x]`, `:time[x]`, `:kbd[x]`, `:samp[x]`, `:var[x]` and `:dfn[x]` stay unqualified inline extensions (C2-A-124) with or without it, so `:samp[x]` writes `<span class=\"ext-samp\">x</span>`. The 0.1 extension also read that form; `deprecated-semantic-name-form` reports it (C2-W-110).",
   "summary": "fix under upgrade writes the span key and keeps an authored attribute block glued",
   "kind": "cli",
   "args": [
@@ -118946,7 +118946,7 @@
    "C2-T-049",
    "C2-W-156"
   ],
-  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding. C2-W-156: Such a rule is off by default. It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding ... The command `fix` is `lint --fix` with the same flags. C2-W-156: Such a rule is off by default. It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
   "summary": "fix without upgrade keeps the old spelling of a 0.2 document",
   "kind": "cli",
   "args": [
