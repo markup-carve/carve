@@ -4,6 +4,10 @@ description: How Carve relates to Markdown and Djot documents, and the design qu
 
 # Compatibility, Comparison & Open Questions
 
+::: info Historical: Carve 0.1
+This page describes the 0.1 line, including tools and APIs of that time such as `markdownToCarve`. It is kept as history and is not updated for Carve 0.2. For current rules, read the [Carve 0.2 specification index](../grammar).
+:::
+
 ## Part 7: Compatibility and Migration
 
 ### 7.1 Migration Warnings

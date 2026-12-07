@@ -31,13 +31,13 @@ The cross-engine check for 0.2 is `scripts/next2-readiness.mjs`, run by the `nex
 - **Known failure**: unchanged and still failing as in the baseline. Reported.
 - **Newly passing**: unchanged and better than the baseline. Reported; advance the baseline to keep it.
 
-Pull requests replay the engine commits named in the baseline, so a red run means the pull request regressed spec data, a generator or the runner. Pushes and the daily schedule also replay the engine `next2` heads. To run it locally against freshly fetched and built engines:
+Pull requests replay the engine commits named in the baseline, so a red run means the pull request regressed spec data, a generator or the runner. Pushes and the daily schedule also replay the engines' `main` heads. To run it locally against freshly fetched and built engines:
 
 ```sh
 npm --prefix scripts run readiness:next2
 ```
 
-Add `-- --prepared` to replay engines you have already built, and `-- --write-baseline` to advance the baseline. `scripts/next2-readiness.md` describes every mode, the upgrade replay classes and the extension report. The dated result of a full run is in the [implementation comparison](./implementation-comparison#measured-0-2-readiness).
+Add `-- --prepared` to replay engines you have already built, and `-- --write-baseline` to advance the baseline. `scripts/next2-readiness.md` describes every mode, the upgrade replay classes and the extension report. The [implementation comparison](./implementation-comparison#measured-0-2-readiness) links the latest run.
 
 ## Timing
 
@@ -592,7 +592,7 @@ that does not require a host callback (markup-carve/carve-rs#1755).
 
 ### Converter corpus
 
-The 0.2 specification defines HTML import only. The Markdown, GFM and Djot importers of the JavaScript reference engine are outside it, so their 0.2 behavior has no shared expected result; see [Format conversion](./format-bridges).
+The 0.2 specification defines HTML and BBCode import. The Markdown, GFM and Djot importers of the JavaScript reference engine are outside it, so their 0.2 behavior has no shared expected result; see [Format conversion](./format-bridges).
 
 `--corpus=convert` runs the arrow the other way: `tests/corpus-convert/` pairs
 a foreign source (`input.md`, `input.html`, `input.bbcode`, `input.djot`) with
@@ -677,7 +677,7 @@ comparison removes only one final newline; content whitespace stays significant.
 This measures importer agreement, not conformance to CommonMark or Djot HTML.
 Migration-report diagnostics are outside this check; `import:report` compares
 the existing HTML roundtrip report fixtures.
-Four additional fixtures enforce the [shared import targets](./migrate-from-markdown#shared-importer-targets),
+Four additional fixtures enforce the [shared import targets](https://markup-carve.github.io/carve/0.1/migrate-from-markdown#shared-importer-targets) of the 0.1 documentation,
 including a case where all engines produce the same incorrect source.
 
 `npm run ast:ingest` recursively reads every `.crv` under `tests/corpus*`.

@@ -241,7 +241,7 @@ The engine copies the claimed node's attributes onto the extension node, so a tr
 
 After each document transform the host checks the result: an inserted or replaced node may not reuse an authored id that an earlier node already has, a directive may be claimed only once (the first registered transform owns it), and inserted extension nodes need their declaration, valid slots and a core fallback. A transform that fails these checks leaves its input view intact and reports a diagnostic naming the extension. Generated ids, heading ids included, are then allocated again over the final view, and references resolve against those final ids.
 
-In `carve-js` a definition carries its document transform as `documentTransform`. A standard bundle whose transform depends on directive claims returns it in a separate `transforms` list, which goes to `renderWithDocumentTransforms` (the `citations` and `index` bundles do this). Passing such a bundle to plain `render` registers the claims but never runs the transform: the citations then render as their fallback text and the `::: references` div stays empty.
+In `carve-js` a definition carries its document transform as `documentTransform`. A standard bundle whose transform depends on directive claims returns it in a separate `transforms` list, which goes to `renderWithDocumentTransforms` (the `citations` and `index` bundles do this). Spreading such a bundle into plain `render` throws, because `render` has no `transforms` option. Passing only its `extensions` and `renderers` registers the claims but never runs the transform: the citations then render as their key text and the `::: references` div renders its entries as a plain description list.
 
 **What replaced the 0.1 `beforeRender` context.** In 0.1 a `beforeRender` hook got a read-only context with the render options and the effective mode. A 0.2 document transform gets the view and nothing else. It cannot read `labels`, the URL policy or the mode, and so it cannot weaken them. An extension that needs a setting takes it as its own option, as `index({ backrefLabel })` does, and anything that depends on the mode belongs in the renderer, which receives the mode.
 
@@ -288,7 +288,7 @@ const bundle = withExtensions(details(), wikilinks())
 render(source, { extensions: bundle.extensions, renderers: bundle.renderers })
 ```
 
-`withExtensions` merges bundles and fails when two of them claim the same node.
+`withExtensions` merges bundles without checking them. `render` refuses the merged list when two definitions share a name (`duplicate name carve.details`) or claim the same node (`duplicate claim div:details`).
 
 On the command line `--extensions` takes a JSON list of standard extension names and registers each with its standard renderer; `--extension-options` takes their renderer options keyed by name. Host extensions are code and exist only in the library.
 
@@ -653,7 +653,7 @@ Every profile restriction and every URL policy check also applies inside slots a
 
 ### Edge cases a host hits
 
-**A block extension whose content holds an inline extension is not claimed.** In the pinned `carve-js`, a `tabs`, `details`, `spoiler` or `list-table` div whose body contains any `:name[...]`, a claimed `:wiki[...]` or an unclaimed `:foo[...]`, stays the core div, with the warning `Invalid transform of carve.details; the core source node was retained`.
+**A block extension may hold an inline extension.** A `tabs`, `details`, `spoiler` or `list-table` div whose body contains a claimed `:name[...]` is claimed too, and the inline extension inside it renders as usual.
 
 ```crv
 ::: details "X"
@@ -664,15 +664,13 @@ Y :wiki[Z].
 With `--extensions '["carve.details","carve.wiki"]'`:
 
 ```html
-<div class="details">
-  <p class="admonition-title">X</p>
+<details>
+  <summary>X</summary>
   <p>Y <a href="z" class="wikilink" data-wikilink="Z">Z</a>.</p>
-</div>
+</details>
 ```
 
-The wiki link still renders, because it is claimed on its own; only the disclosure is lost. Keep inline extensions out of block extensions until the engine changes, or check the diagnostics.
-
-**A bundle with `transforms` needs `renderWithDocumentTransforms`.** Plain `render` with the `citations` or `index` bundle registers the claims but runs no document transform, so citations render as their key text and the directive as an empty div, with no diagnostic that says why.
+**A bundle with `transforms` needs `renderWithDocumentTransforms`.** Plain `render` with the `extensions` and `renderers` of the `citations` or `index` bundle registers the claims but runs no document transform, so citations render as their key text and the directive as a plain div, with no diagnostic that says why. Spreading the whole bundle into `render` throws `CarveOptionError` for the unknown `transforms` option.
 
 **Static mode needs `buildTime`.** A renderer with only `render` writes the fallback in static mode (section 2.5). Test both modes for every extension you ship.
 
@@ -1574,4 +1572,4 @@ With `--extensions '["carve.smartQuotes"]' --extension-options '{"carve.smartQuo
 <p>„Hallo“ and ‚eins‘.</p>
 ```
 
-**Specification (external):** [Extensions: registration and matching](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#registration-and-matching) (C2-X-001 to C2-X-014), [transformation and carriage](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#transformation-and-carriage) (C2-X-015 to C2-X-031), [resolution, rendering and equality](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#resolution-rendering-and-equality) (C2-X-032 to C2-X-038, C2-X-050 to C2-X-055, C2-X-079), [standard tabs](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#standard-extension-tabs) (C2-X-039 to C2-X-048, C2-X-056), [standard source forms](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#standard-extension-source-forms) (C2-X-057 to C2-X-060), [standard extensions of the 0.1 catalog](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#standard-extensions-of-the-0-1-catalog) (C2-X-061 to C2-X-078), [writing consistency](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#writing-consistency) (C2-X-049); [AST extension nodes](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#extension-nodes-foreign-data-and-resources) (C2-A-122 to C2-A-132); [HTML render options](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md) (C2-H-122 mode, C2-H-125 labels, C2-H-126 social, C2-H-158 directives, C2-H-163 to C2-H-165 profiles); [writer](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md) (C2-W-039, C2-W-040, extension diagnostics); [tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md) (C2-T-010 `--extensions` and `--extension-options`).
+**Specification (external):** [Extensions: registration and matching](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#registration-and-matching) (C2-X-001 to C2-X-014), [transformation and carriage](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#transformation-and-carriage) (C2-X-015 to C2-X-031), [resolution, rendering and equality](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#resolution-rendering-and-equality) (C2-X-032 to C2-X-038, C2-X-050 to C2-X-055, C2-X-079), [standard tabs](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#standard-extension-tabs) (C2-X-039 to C2-X-048, C2-X-056), [standard source forms](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#standard-extension-source-forms) (C2-X-057 to C2-X-060), [standard extensions of the 0.1 catalog](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#standard-extensions-of-the-01-catalog) (C2-X-061 to C2-X-078), [writing consistency](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#writing-consistency) (C2-X-049); [AST extension nodes](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#extension-nodes-foreign-data-and-resources) (C2-A-122 to C2-A-132); [HTML render options](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md) (C2-H-122 mode, C2-H-125 labels, C2-H-126 social, C2-H-158 directives, C2-H-163 to C2-H-165 profiles); [writer](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md) (C2-W-039, C2-W-040, extension diagnostics); [tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md) (C2-T-010 `--extensions` and `--extension-options`).

@@ -8,7 +8,13 @@ This is the hands-on companion to [Optional features and extensions](./extension
 
 QR is a good teaching example because it is small but not trivial. The symbol only ever encodes a string, yet the kind of QR code (a URL, a vCard, a WiFi join, an SMS) is only a payload convention. That split, a pure payload builder in front of a renderer, is the shape most useful extensions take.
 
-The code on this page uses the JavaScript reference engine, `@markup-carve/carve`, and runs on Node.js 20 or later. Save each file as an ES module (`.mjs`) in a project that installs the package. The 0.2 extension interface is provisional and may change in a 0.2.x release, so pin the engine revision you build against.
+The code on this page uses the JavaScript reference engine, `@markup-carve/carve`, and runs on Node.js 20 or later. Save each file as an ES module (`.mjs`) in a project that installs the package:
+
+```sh
+npm install @markup-carve/carve
+```
+
+The 0.2 extension interface is provisional and may change in a 0.2.x release, so pin the engine revision you build against.
 
 The author writes any of these. The type rides on the hyphenated fence language (`qr-wifi`, `qr-sms`, and so on); a bare `qr` is a URL:
 
@@ -77,7 +83,17 @@ interface ExtensionRenderer {
 }
 ```
 
-A host passes the definitions as the `extensions` render option and the renderers as `renderers`, a map keyed by qualified name. The standard extension factories in `@markup-carve/carve/extensions` use the same shape: each returns `{ extensions, renderers }`, which you can spread straight into the render options. Other engines that implement the 0.2 extension interface follow the same claim, transform and render steps under their own function names.
+The `claim` a transform receives depends on the claimed form. Every claim has:
+
+- `form`: `inline`, `leaf`, `div` or `fence`;
+- `name`: the extension name, the div name or the fence language;
+- `attrs`: the authored attributes, when there are any;
+- `node`: the claimed core node;
+- `source`: the source record the writer uses to give the source back.
+
+A fence claim adds `value`, the code text, and an optional `title` and `label`. A div claim adds `body`, its blocks, with the same optional `title` and `label`. An inline or leaf claim adds `children`, its inline content.
+
+A host passes the definitions as the `extensions` render option and the renderers as `renderers`, a map keyed by qualified name. The standard extension factories in `@markup-carve/carve/extensions` use the same shape: most return `{ extensions, renderers }`, which you can spread straight into the render options. The exceptions are `citations()` and `index()`: they also return `transforms`, which plain `render` refuses as an unknown option, so pass their `transforms` to `renderWithDocumentTransforms` instead ([extension contract](./extension-contract)). Other engines that implement the 0.2 extension interface follow the same claim, transform and render steps under their own function names.
 
 ## Step 1: the payload conventions
 

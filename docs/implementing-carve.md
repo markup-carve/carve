@@ -4,16 +4,16 @@ description: A reading and test path for a Carve 0.2 implementation.
 
 # Implementing Carve 0.2
 
-Carve is designed to be re-implementable. The role of a block line depends only on that line, the open blocks and five facts about the lines directly above it, so a block parser reads the source in one forward pass and never waits for a later line except for a pending attribute line. Document-wide references resolve in a later pass, so a use can precede its definition. A shared conformance corpus gives reviewed inputs and expected output for every engine. This page is the starting point for writing a new parser, an editor integration or a framework plugin, and for getting it adopted into the [markup-carve](https://github.com/markup-carve) organization.
+Carve is designed to be re-implementable. The role of a block line depends only on that line, the open blocks and a few facts about the lines directly above it, so a block parser reads the source in one forward pass and never waits for a later line except for a pending attribute line or a pending plus form. Document-wide references resolve in a later pass, so a use can precede its definition. A shared conformance corpus gives reviewed inputs and expected output for every engine. This page is the starting point for writing a new parser, an editor integration or a framework plugin, and for getting it adopted into the [markup-carve](https://github.com/markup-carve) organization.
 
 The 0.2 specification is released as 0.2.0; its status page names what is frozen, what is provisional and what is open. The extension interface is provisional and not frozen with the core. Do not use the 0.1 aggregate EBNF or its `scripts/spec` model as a 0.2 oracle: both describe 0.1 syntax.
 
 ## The spec surface
 
-Everything normative lives in the `spec/0.2/` directory of the [carve](https://github.com/markup-carve/carve) repository, as ten documents with clause ids such as `C2-B-001`. The [specification index](./grammar) lists them. Read them in this order:
+Everything normative lives in the `spec/0.2/` directory of the [carve](https://github.com/markup-carve/carve) repository, as a set of documents with clause ids such as `C2-B-001`. The [specification index](./grammar) lists them. Read them in this order:
 
 1. **Block syntax** and **inline syntax** to build the parser. Start block parsing with the [container ownership](./ownership-procedure) page, which reads the ownership clauses as one procedure.
-2. **AST 2.0** and its JSON schema. Keep author spelling out of the tree, in the separate **source-layout sidecar** ([source layout](./ast-source-layout)).
+2. **AST 3.0** (Carve 0.2.0 writes 2.0) and its JSON schema. Keep author spelling out of the tree, in the separate **source-layout sidecar** ([source layout](./ast-source-layout)).
 3. **HTML** for resolution and rendering, then **writer** for canonical source, formatting and diagnostics.
 4. **Includes**, **HTML import** and the **tooling** contract. Read **extensions** when implementing its provisional interface ([extension contract](./extension-contract)).
 
@@ -35,13 +35,14 @@ A partial tool (highlighting only, an editor grammar, a one-way converter) is st
 
 ## Test against the shared cases
 
-Pin a release tag such as `0.2.0`, or a specific `main` commit, and record that pin in your engine. The corpus in `spec/0.2/conformance/` is three JSON files with one schema:
+Pin a release tag such as `0.2.0`, or a specific `main` commit, and record that pin in your engine. The corpus in `spec/0.2/conformance/` is a set of JSON files with one schema; its README (linked below as the conformance corpus) lists them all. The main ones:
 
-- `examples.json` holds every example of the ten documents, generated from them.
+- `examples.json` holds every example of the specification documents, generated from them.
 - `clause-cases.json` holds hand-curated inputs a clause decides that no example covers.
-- `refused-trees.json` holds trees a 2.0 reader refuses.
+- `refused-trees.json` holds trees a 3.0 reader refuses.
+- `extensions.json` holds the standard extension corpus.
 
-A fourth file, `extensions.json`, holds the standard extension corpus. Each entry names an operation (`render`, `write`, `lint`, `include`, `import`, and for clause cases also `parse`, `format`, `layout`, `tree`, `cli` and more), its input and options, and the expected fields. Run each entry's operation with its options, compare the expected fields, and use the case id in failure reports. HTML and Carve source are compared byte for byte. The tree fixtures exercise valid, imported and refused ASTs plus layout sidecars.
+Each entry names an operation (`render`, `write`, `lint`, `include`, `import`, and for clause cases also `parse`, `format`, `layout`, `tree`, `cli` and more), its input and options, and the expected fields. Run each entry's operation with its options, compare the expected fields, and use the case id in failure reports. HTML and Carve source are compared byte for byte. The tree fixtures exercise valid, imported and refused ASTs plus layout sidecars.
 
 Run `npm run spec2:data` in the spec checkout to verify the corpus before interpreting a mismatch. Examples marked unverified have output written by hand from the clauses: check the clause before treating a mismatch as an engine defect. The [comparison methodology](./implementation-comparison-methodology) explains how a reproducible comparison is run and the limits of a pass rate.
 
@@ -74,4 +75,4 @@ The org is curated, and the entry point is an issue, not a surprise transfer req
 
 Not every tool needs to join the org. External projects are welcome in [awesome-carve](https://github.com/markup-carve/awesome-carve); the org is for the maintained core and first-party tooling.
 
-**Specification (external):** [Status and document map](https://github.com/markup-carve/carve/blob/main/spec/0.2/README.md), [STATUS](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md), [Block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md) (C2-B-001), [Inline syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md) (C2-I-075), [AST 2.0](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md), [AST schema](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/ast-schema.json), [Source layout](https://github.com/markup-carve/carve/blob/main/spec/0.2/source-layout.md), [HTML](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md), [Writer](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md), [Includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md), [HTML import](https://github.com/markup-carve/carve/blob/main/spec/0.2/import-html.md), [Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#library) (C2-T-003, C2-T-005), [Extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md), [Conformance corpus](https://github.com/markup-carve/carve/blob/main/spec/0.2/conformance/README.md), [Tree fixtures](https://github.com/markup-carve/carve/blob/main/spec/0.2/trees/README.md).
+**Specification (external):** [Status and document map](https://github.com/markup-carve/carve/blob/main/spec/0.2/README.md), [STATUS](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md), [Block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md) (C2-B-001), [Inline syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md) (C2-I-075), [AST 3.0](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md), [AST schema](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/ast-schema.json), [Source layout](https://github.com/markup-carve/carve/blob/main/spec/0.2/source-layout.md), [HTML](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md), [Writer](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md), [Includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md), [HTML import](https://github.com/markup-carve/carve/blob/main/spec/0.2/import-html.md), [Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#library) (C2-T-003, C2-T-005), [Extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md), [Conformance corpus](https://github.com/markup-carve/carve/blob/main/spec/0.2/conformance/README.md), [Tree fixtures](https://github.com/markup-carve/carve/blob/main/spec/0.2/trees/README.md).
