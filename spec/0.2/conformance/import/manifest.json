@@ -706,7 +706,6 @@
           "test-djot-0833f71ad2",
           "test-djot-0b78a0ed98",
           "test-djot-0bcbc25ccc",
-          "test-djot-0ce3f4ccf0",
           "test-djot-0e323f5b91",
           "test-djot-0e3f8898e1",
           "test-djot-0e4017d0db",
@@ -721,16 +720,13 @@
           "test-djot-18dafddbc1",
           "test-djot-1935678312",
           "test-djot-19ad32aa82",
-          "test-djot-19e754b42e",
           "test-djot-1cd7fb90c5",
           "test-djot-1dbb3ffca7",
-          "test-djot-2114437b43",
           "test-djot-22fb8c0c07",
           "test-djot-2503aaa864",
           "test-djot-252a2d404d",
           "test-djot-2531040ecd",
           "test-djot-255e8e0b4e",
-          "test-djot-265ff6a075",
           "test-djot-283999bb5c",
           "test-djot-2904227fd1",
           "test-djot-29ef9a9706",
@@ -759,7 +755,6 @@
           "test-djot-453449dea0",
           "test-djot-45817fa0f7",
           "test-djot-458f185a60",
-          "test-djot-467751025a",
           "test-djot-46a26e0355",
           "test-djot-49cbfa75d5",
           "test-djot-4a1228fc07",
@@ -778,7 +773,6 @@
           "test-djot-52decc39c3",
           "test-djot-5334772a8f",
           "test-djot-53b17c6cde",
-          "test-djot-54133634c0",
           "test-djot-5542a74970",
           "test-djot-5661bff763",
           "test-djot-5778bd93ad",
@@ -814,7 +808,6 @@
           "test-djot-796383861b",
           "test-djot-7b09110e96",
           "test-djot-7e5534d9c9",
-          "test-djot-7f0145168c",
           "test-djot-7f04c8895c",
           "test-djot-7f41c6ce9a",
           "test-djot-7f75056827",
@@ -843,7 +836,6 @@
           "test-djot-a2df3c1935",
           "test-djot-a437e6901d",
           "test-djot-a4d37fe2d1",
-          "test-djot-a512fb4b3f",
           "test-djot-a6c615d0ad",
           "test-djot-a783ce0b1c",
           "test-djot-a884cb9a1a",
@@ -897,7 +889,6 @@
           "test-djot-e8efdb2a28",
           "test-djot-eb77d396b9",
           "test-djot-ebee53b8b9",
-          "test-djot-ed94dd8faf",
           "test-djot-edb0722156",
           "test-djot-ee04eab5fe",
           "test-djot-ee6070d2f6",
@@ -921,14 +912,21 @@
           "ticket-carve-7576",
           "ticket-carve-js-6190",
           "ticket-carve-js-6205",
+          "ticket-carve-js-6356-0ce3f4ccf0",
+          "ticket-carve-js-6356-19e754b42e",
+          "ticket-carve-js-6356-2114437b43",
+          "ticket-carve-js-6356-265ff6a075",
+          "ticket-carve-js-6356-7f0145168c",
+          "ticket-carve-js-6356-a512fb4b3f",
+          "ticket-carve-js-6356-ed94dd8faf",
           "ticket-carve-php-6503",
           "ticket-carve-php-6504",
           "ticket-carve-php-6529",
           "ticket-carve-php-6585-raw-format",
           "ticket-carve-php-6585-term-group",
           "ticket-carve-php-6589-twice",
-          "ticket-carve-php-6594",
           "ticket-carve-php-6594-empty-id",
+          "ticket-carve-php-6594-image",
           "ticket-carve-php-6600",
           "ticket-carve-php-6606-escaped-apostrophe",
           "ticket-carve-php-6606-note-heading",
@@ -1060,8 +1058,18 @@
           "ticket-carve-7576",
           "ticket-carve-js-6190",
           "ticket-carve-js-6205",
+          "ticket-carve-js-6356-0ce3f4ccf0",
+          "ticket-carve-js-6356-19e754b42e",
+          "ticket-carve-js-6356-2114437b43",
+          "ticket-carve-js-6356-265ff6a075",
+          "ticket-carve-js-6356-467751025a",
+          "ticket-carve-js-6356-7f0145168c",
+          "ticket-carve-js-6356-a512fb4b3f",
+          "ticket-carve-js-6356-ed94dd8faf",
+          "ticket-carve-js-6356-nested",
           "ticket-carve-php-6504",
           "ticket-carve-php-6594-empty-id",
+          "ticket-carve-php-6594-image",
           "ticket-carve-php-6606-note-heading",
           "ticket-carve-rs-5307",
           "ticket-carve-rs-5330",
@@ -1433,20 +1441,21 @@
           "summary": "Djot implicit heading references and generated ids",
           "cases": [
             "ticket-carve-7582",
-            "ticket-carve-php-6594",
             "ticket-carve-php-6594-empty-id",
+            "ticket-carve-php-6594-image",
             "ticket-carve-php-6606-note-heading",
             "ticket-carve-php-6606-symbol-heading"
           ],
           "tickets": [
             "markup-carve/carve#7582",
+            "markup-carve/carve-js#6356",
             "markup-carve/carve-php#6594",
             "markup-carve/carve-php#6606"
           ],
           "fails": {
             "js": 0,
             "php": 4,
-            "rs": 2
+            "rs": 3
           }
         },
         {
@@ -1456,17 +1465,20 @@
             "shared-cc-3117",
             "test-djot-0e8419876d",
             "test-djot-151376bbc1",
-            "test-djot-54133634c0",
             "test-djot-58fcce2ebb",
             "test-djot-8d51d35e7f",
             "test-djot-991b066522",
-            "test-djot-ad2b366ded"
+            "test-djot-ad2b366ded",
+            "ticket-carve-js-6356",
+            "ticket-carve-js-6356-nested"
           ],
-          "tickets": [],
+          "tickets": [
+            "markup-carve/carve-js#6356"
+          ],
           "fails": {
             "js": 0,
-            "php": 7,
-            "rs": 1
+            "php": 6,
+            "rs": 2
           }
         },
         {
@@ -1663,22 +1675,24 @@
           "id": "djot-import-heading-refs",
           "summary": "Cases harvested from tests/import_djot/djot_import_heading_refs_5164_7221",
           "cases": [
-            "test-djot-0ce3f4ccf0",
-            "test-djot-19e754b42e",
-            "test-djot-2114437b43",
-            "test-djot-265ff6a075",
-            "test-djot-467751025a",
             "test-djot-5244fa8b8c",
-            "test-djot-7f0145168c",
-            "test-djot-a512fb4b3f",
             "test-djot-bd8ad26bf1",
-            "test-djot-ed94dd8faf"
+            "ticket-carve-js-6356-0ce3f4ccf0",
+            "ticket-carve-js-6356-19e754b42e",
+            "ticket-carve-js-6356-2114437b43",
+            "ticket-carve-js-6356-265ff6a075",
+            "ticket-carve-js-6356-467751025a",
+            "ticket-carve-js-6356-7f0145168c",
+            "ticket-carve-js-6356-a512fb4b3f",
+            "ticket-carve-js-6356-ed94dd8faf"
           ],
-          "tickets": [],
+          "tickets": [
+            "markup-carve/carve-js#6356"
+          ],
           "fails": {
             "js": 0,
-            "php": 10,
-            "rs": 0
+            "php": 9,
+            "rs": 8
           }
         },
         {
