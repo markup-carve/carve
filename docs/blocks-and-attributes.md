@@ -4,22 +4,48 @@ description: Where an attribute attaches on a block versus an inline element, an
 
 # Blocks and Attributes
 
-Carve has two kinds of element, and an attribute attaches to each kind in a different place. Once this rule is clear, most attribute questions answer themselves.
+An attribute block `{…}` adds an id, classes or other HTML attributes to an element. Where you write it depends on the kind of element. Once this rule is clear, most attribute questions answer themselves.
+
+## The core rule {#core-rule}
 
 | Kind | Where the `{…}` goes |
 | --- | --- |
-| Block element | on its own line, directly above the block |
-| Inline element | glued to the end of the element, with no space |
+| Block element (paragraph, heading, list, table, code block, div, …) | on its own line, directly above the block |
+| Inline element (span, link, emphasis, code span, …) | glued to the end of the element, with no space |
 | List item or table cell | glued to the item marker or the cell pipe |
 
-This follows djot: block attributes lead the block, inline attributes trail the span. A block never takes a trailing attribute on its own line.
+A block never takes attributes on a line below it or at the end of its own line.
+
+### Quick reference
+
+````text
+{#id .class}          <- block: the line BEFORE the block
+== Heading
+
+text [span]{.c}       <- inline: glued AFTER, no space
+
+[phrase]{:fr}         <- language: renders lang="fr"
+
+[Tab]{kbd}            <- semantic span: <kbd>Tab</kbd>
+
+-{#item} list item    <- list item: abuts the marker, no space
+
+|{.c} cell |          <- table cell: abuts the pipe
+
+{.x}                  <- code block: the line BEFORE the fence
+```lang
+code
+```
+````
+
+The rest of this page goes through each case with its HTML output.
 
 ## Block elements
 
 A block starts on its own line and is separated from its neighbors by structure: a blank line, a marker or a fence.
 
 - Paragraph
-- Heading: `= …` to `====== …`, or `# …` to `###### …`
+- Heading: `= …` to `====== …`. `# …` to `###### …` works too, but prefer `=`: `carve fmt` rewrites `#` headings to `=`, and `carve lint` reports a document that mixes both.
 - Block quote: `> …`, or the same block fenced as `::: >`
 - List: bullet `-` or `*`, ordered `1.`, `1)`, letters and Roman numerals, task items such as `- [ ]`, and their list items
 - Description list: a term line `:: …` and a description line `: …`
@@ -32,11 +58,13 @@ A block starts on its own line and is separated from its neighbors by structure:
 - Link, footnote and abbreviation definitions
 - Caption: a `^ …` line below an image, table, code block, quote, math block or figure group
 
-A heading, a quote, a list or an attribute line directly after paragraph text becomes part of that paragraph. Put a blank line before it. A list item needs content on its marker line.
+A heading, a quote, a list or an attribute line directly after paragraph text becomes part of that paragraph. Put a blank line before it.
+
+A list marker with nothing behind it is plain text, so a list item needs something on its marker line: text, another block, or a brace block standing alone. A brace block alone there counts, because it attributes the item's first block; see [list items](#list-items).
 
 ### Task items
 
-Task states are `[ ]` and `[_]` (open), `[/]` (in progress), `[!]` (blocked), `[x]` or `[X]` (done), `[-]` (dropped), `[>]` (deferred) and `[?]` (uncertain). Only done is checked. Every state other than the plain open box is written as `data-task-state` on the `<li>`, so a stylesheet can tell them apart.
+Task states are `[ ]` and `[_]` (open), `[/]` (in progress), `[!]` (blocked), `[x]` or `[X]` (done), `[-]` (dropped), `[>]` (deferred) and `[?]` (uncertain). Only done is checked. Every state except `[ ]` is written as `data-task-state` on the `<li>`, so a stylesheet can tell them apart.
 
 ::: compare
 ```crv
@@ -89,7 +117,7 @@ On a top-level heading the id moves to the `<section>` around it, and every othe
 
 The same rule holds for every block: paragraphs, headings, quotes, lists, description lists, code blocks, divs and admonitions, line blocks, hard-break blocks, tables, thematic breaks, definitions and comment blocks. All of them take their attributes on the line above. A caption is the one block that takes no attribute line: its attributes go on the line above the block it captions.
 
-The attribute line must touch the block. In 0.1 an attribute line floated forward across blank lines; in 0.2 a blank line ends the attachment, and the attribute line becomes paragraph text that shows up in the page. `carve lint` reports it as `unattached-block-attribute`:
+The attribute line must touch the block. A blank line between them ends the attachment, and the attribute line becomes paragraph text that shows up in the page. `carve lint` reports it as `unattached-block-attribute`:
 
 <!-- carve-sample {"lint":"shows an attribute line cut off by a blank line"} -->
 ::: compare
@@ -106,7 +134,7 @@ The attribute line must touch the block. In 0.1 an attribute line floated forwar
 ```
 :::
 
-An attribute block sits on one line. 0.1 let a block wrap onto indented lines; 0.2 does not, and a brace block that runs over a line break is text. To spread attributes out, glue several blocks together or stack attribute lines. Both merge into one set: classes add up, and a later id or key replaces an earlier one.
+An attribute block sits on one line; a brace block that runs over a line break is text. To spread attributes out, glue several blocks together or stack attribute lines. Both merge into one set: classes add up, and a later id or key replaces an earlier one.
 
 <!-- carve-sample {"fmtSkip":"shows the split spelling that fmt merges into one block"} -->
 ::: compare
@@ -121,20 +149,6 @@ A paragraph with three attribute blocks.
 :::
 
 `carve fmt` writes the merged set back as one block in a fixed order: the id, the classes, the language, then the keys.
-
-A brace block alone on a list item's marker line is an attribute line for the item's first block, here the paragraph:
-
-::: compare
-```crv
-- {.note}
-  A paragraph inside the item.
-```
-```html
-<ul>
-  <li><p class="note">A paragraph inside the item.</p></li>
-</ul>
-```
-:::
 
 A trailing `{…}` on a heading line is not an attribute block. It stays in the heading text, and `carve lint` reports `heading-trailing-attribute`. Move it to the line above:
 
@@ -203,29 +217,32 @@ A blank line breaks the group apart. An attribute line with a blank line below i
 
 A caption continues on lines indented past its `^`. An unindented line below it starts the next block.
 
-### Code blocks: line numbers, titles and highlighting
+### Code blocks: line numbers, titles and highlighting {#code-blocks}
 
-A code block takes its attributes on the line above the fence, and they go onto the rendered `<pre>`. The fence line holds only structured metadata, in this order: the language, glued to the backticks, an optional quoted header and an optional bracketed label.
+A code block takes its attributes on the line above the fence, and they go onto the rendered `<pre>`. The fence line holds only the language, glued to the backticks, then an optional quoted header and an optional bracketed label, in that order.
 
 ::: compare
 ````crv
-{.line-numbers data-line-start=42}
+{.line-numbers data-line-start=42 data-highlight=1,3-5}
 ```php "src/app.php" [Backend]
-$x = compute();
-return $x;
+$a = 1;
+$b = 2;
 ```
 ````
 ```html
-<pre title="src/app.php" class="line-numbers" data-line-start="42"><code class="language-php">$x = compute();
-return $x;
+<pre title="src/app.php" class="line-numbers" data-line-start="42" data-highlight="1,3-5"><code class="language-php">$a = 1;
+$b = 2;
 </code></pre>
 ```
 :::
 
-- `.line-numbers` asks the host for a line-number gutter. Numbering is 1-based, as in editors, diffs and compiler messages.
-- `data-line-start=42` moves the start, so the gutter begins at 42. Use it for an excerpt from a larger file.
-- `"src/app.php"` is the header. The core writes it as `title` on the `<pre>`, and hosts often show it as a file name above the block.
-- `[Backend]` is a grouping label. The core writes nothing for it on a code block; the code-group extension uses it as the tab name.
+- `.line-numbers` asks for a line-number gutter. Numbering starts at 1, as in editors, diffs and compiler messages.
+- `data-line-start=42` moves the start, so the gutter begins at 42. Use it for an excerpt from a larger file. The value is a whole number of at least 1, written without a leading zero.
+- `data-highlight` lists the lines to highlight: line numbers and `a-b` ranges, separated by commas without spaces. The lines are counted from the first line of the block, not from `data-line-start`.
+- `"src/app.php"` is the header. Carve writes it as `title` on the `<pre>`, and many sites show it as a file name above the block.
+- `[Backend]` is a grouping label. Carve writes nothing for it on a code block; the code-group extension uses it as the tab name.
+
+Carve writes these attributes as it writes any other and does not check them; drawing the gutter and the highlighted lines is up to the highlighter your site or tool uses. On a block with a caption they stay on the `<pre>`, while its other attributes go on the `<figure>` around it. `carve fmt` and the HTML importer keep them. How common highlighters read these options is listed in [Code highlighting](./code-highlighting).
 
 If the attribute line also sets `title`, that attribute wins over the quoted header:
 
@@ -259,31 +276,6 @@ const a = 1;
 
 The same applies to a header without quotes, or a label before the header. Put attributes on the line above, like any other block.
 
-#### Line options
-
-Line numbers and highlighted lines are attributes on the line above the fence:
-
-::: compare
-````crv
-{.line-numbers data-line-start=42 data-highlight=1,3-5}
-```php "src/app.php"
-$a = 1;
-$b = 2;
-```
-````
-```html
-<pre title="src/app.php" class="line-numbers" data-line-start="42" data-highlight="1,3-5"><code class="language-php">$a = 1;
-$b = 2;
-</code></pre>
-```
-:::
-
-- `.line-numbers` asks for a line-number gutter.
-- `data-line-start` is the number of the first line. It is a decimal number of at least 1 without a leading zero; without it the gutter starts at 1.
-- `data-highlight` lists the lines to highlight: line numbers and `a-b` ranges, separated by commas without spaces. The lines are counted from the first line of the block, not from `data-line-start`.
-
-The renderer writes these keys as it writes any attribute, and does not check them. A host or highlighter reads them from the `<pre>`. On a block with a caption they stay on the `<pre>`, while its other attributes go on the `<figure>` around it. `carve fmt` and the HTML importer keep them.
-
 A code include does not set the start for you. With `@lines:4-5`, write the first selected line yourself:
 
 ```crv
@@ -291,29 +283,7 @@ A code include does not set the start for you. With `@lines:4-5`, write the firs
 {{ src/server.js @code:js @lines:4-5 }}
 ```
 
-`data-line-start=auto` is not a value: it is written to the `<pre>` as the text `auto`, and a host starts the gutter at 1.
-
-Common highlighters name these options differently. A host adapter maps them:
-
-| Highlighter | Reads |
-| --- | --- |
-| Prism | `data-start` and `data-line` on `<pre>` |
-| reveal.js | `data-line-numbers` on `<code>` |
-| Pygments, pymdownx | `linenums` and `hl_lines` |
-| Torchlight | `lineNumbersStart` |
-| Shiki | a transformer that reads the node's `attrs` |
-
-A host that highlights through `codeBlockRenderer` finds them in the node's `attrs`, also for a block with a caption.
-
-How highlighting, diff and focus marks look is up to the host, not Carve syntax. Torchlight reads annotations inside the code, so the signal lives in the code body and the fence line stays `lang "header" [label]`:
-
-````crv
-```php
-$safe = clean($in);   // [tl! highlight]
-$old  = legacy();     // [tl! --]
-$new  = modern();     // [tl! ++]
-```
-````
+`data-line-start=auto` is not a value: it is written to the `<pre>` as the text `auto`, and the gutter starts at 1.
 
 #### Language-aware instructional diffs
 
@@ -336,7 +306,7 @@ When a short code sample should keep its language highlighting while marking add
 ```
 :::
 
-The two signals stay independent: `js` names the language of the code, while `.diff` asks the host to present each line's leading `+`, `-` or space as a diff marker. Core HTML keeps both on `<pre class="diff"><code class="language-js">`; drawing the markers is the host's job. When the fence has a `^` caption, the figure takes the attribute line, so the class moves to it:
+The two signals stay independent: `js` names the language of the code, while `.diff` asks for each line's leading `+`, `-` or space to be shown as a diff marker. Carve keeps both on `<pre class="diff"><code class="language-js">`; drawing the markers is the job of your site's highlighter. When the fence has a `^` caption, the figure takes the attribute line, so the class moves to it:
 
 ::: compare
 ````crv
@@ -357,35 +327,7 @@ The two signals stay independent: `js` names the language of the code, while `.d
 ```
 :::
 
-A host has to check both shapes. Sites using Shiki can use the browser-safe transformer and baseline CSS from [`@markup-carve/carve-grammars`](https://github.com/markup-carve/carve-grammars):
-
-```js
-import { diffCodeTransformer } from '@markup-carve/carve-grammars/shiki/diff'
-import '@markup-carve/carve-grammars/shiki/carve.css'
-```
-
-For each code block whose `<pre>`, or the `<figure>` directly around it, has the `diff` class, create a fresh transformer and pass it with the fence language:
-
-```js
-const language = [...code.classList]
-  .find((name) => name.startsWith('language-'))
-  ?.slice('language-'.length)
-
-const isDiff = pre.classList.contains('diff')
-  || pre.parentElement?.matches('figure.diff')
-
-const transformers = isDiff
-  ? [diffCodeTransformer()]
-  : []
-
-const highlighted = highlighter.codeToHtml(code.textContent, {
-  lang: language,
-  theme: 'github-light',
-  transformers,
-})
-```
-
-The transformer removes the first marker character before language tokenization, then restores it as a `.diff-marker` span and gives added and removed lines the classes `diff add` and `diff remove`. The baseline CSS colors that span and the line background; it does not draw a second marker. This is meant for instructional code changes. Use a regular `diff` fence for a complete patch with file headers, hunk headers or other patch metadata.
+This is meant for instructional code changes. Use a regular `diff` fence for a complete patch with file headers, hunk headers or other patch metadata. Site builders find the Shiki setup for both shapes in [Code highlighting](./code-highlighting#instructional-diffs-with-shiki).
 
 ### Container fences: titles and labels
 
@@ -459,7 +401,7 @@ Both parts can end up visible, so the difference is their role, not their visibi
 | Code-group extension | the panel name when the code block has no label | the panel name |
 | Details extension | the `<summary>` | ignored |
 
-This changed in 0.2: a tab takes its name only from its quoted title. A bracket label, a `label` attribute or a first heading inside the tab no longer names it, and the tabs extension claims a `tabs` div only when every `tab` in it has a quoted title. See [Extensions](./extensions.md) for the tabs, code-group and details output.
+A tab takes its name only from its quoted title. A bracket label, a `label` attribute or a first heading inside the tab does not name it, and the tabs extension turns a `tabs` div into tabs only when every `tab` in it has a quoted title. See [Extensions](./extensions.md#tabs-and-code-groups) for the tabs, code-group and details output.
 
 ### Figure groups
 
@@ -536,19 +478,19 @@ Notes from the meeting:
 ```
 :::
 
-Both give the same tree and the same HTML. The fence is useful when the quote holds structure that would need a `>` on every line: a list, a code block, a table, a nested quote. A quote's lazy continuation only adds plain paragraph text, never new block structure.
+Both give the same HTML. The fence is useful when the quote holds structure that would need a `>` on every line: a list, a code block, a table, a nested quote. A line without `>` directly below quoted text joins that text as more of the same paragraph; it never starts a list, a heading or another block inside the quote.
 
-Three things follow from the two spellings being one node:
+Three things follow from the two spellings being one element:
 
 - `carve fmt` writes back whichever spelling you used. It never converts one into the other.
-- The fence nests at constant width. `::: >` inside `::: >` needs no longer fence, because a typed opener never closes anything and only a bare `:::` of the same length closes. To quote a block again, add an opener above and a closer below; nothing inside changes.
+- The fence nests without getting longer. `::: >` inside `::: >` needs no longer fence, because a typed opener never closes anything and only a bare `:::` of the same length closes. To quote a block again, add an opener above and a closer below; nothing inside changes.
 - It takes a `^` caption on its closing fence, and a captioned quote is a `<figure>` with either spelling.
 
 The separator is a space: `:::>` opens nothing and stays paragraph text, as `:::|` does.
 
 ### Fences and raw content
 
-A backtick fence makes a code block. A colon fence makes a container. A raw fence, such as `` ```=html ``, is explicit and needs the host to allow raw HTML; without that the HTML renderer writes its content as an escaped code block. A fence with no closer runs to the end of the document and is reported as `unclosed-code-fence` or `unclosed-container-fence`.
+A backtick fence makes a code block. A colon fence makes a container. A raw fence, such as `` ```=html ``, passes its content through as HTML only when your site or tool allows raw HTML; otherwise it is shown as an escaped code block. A fence with no closer runs to the end of the document and is reported as `unclosed-code-fence` or `unclosed-container-fence`.
 
 ### Tables
 
@@ -576,7 +518,7 @@ A table takes its attributes on the line above, and a caption below it becomes t
 ```
 :::
 
-An alignment mark on a header cell, such as `|={>}`, aligns its whole column. A few keys on the table's attribute line are read as structure instead of being written out; see [consumed structural keys](#consumed-structural-keys) below.
+An alignment mark on a header cell, such as `|={>}`, aligns its whole column. A few keys on the table's attribute line change the table's structure instead of being written out; see [keys that change the block](#consumed-structural-keys) below.
 
 ### Keeping line breaks: `::: |` and `::: \` {#keeping-line-breaks}
 
@@ -656,12 +598,15 @@ An inline element lives inside a line of text.
 
 - Emphasis `/…/`, strong `*…*`, underline `{_…_}`
 - Strikethrough `{~…~}`, highlight `{=…=}`, subscript `{,…,}`, superscript `{^…^}`
+- Insertion `{+…+}`, deletion `{-…-}`, visible comment `{#…#}`
 - Inline code `` `…` ``, inline literal `` !`…` `` (verbatim text, no code styling)
-- Link `[…](…)`, reference link `[…][…]`, image `![…](…)`
+- Link `[…](…)`, reference link `[…][…]`, cross-reference `</#id>`, image `![…](…)`
 - Span `[…]{…}`, autolink `<…>`, footnote reference `[^…]`, inline footnote `^[…]`
 - Math `` $`…` ``, symbol `:name:`, mention `@name`, tag `#name`
+- Snippet use <code v-pre>{{ $name }}</code>, see [Snippets](./snippets)
+- Inline extension `:name[…]`
 
-In 0.2 a bare `_`, `~` or `=` is plain text. Underline, strikethrough and highlight always use the braced form.
+A bare `_`, `~` or `=` is plain text. Underline, strikethrough and highlight always use the braced form. The [Cheat Sheet](./cheatsheet) shows each of these with its output.
 
 ### Attributing an inline
 
@@ -784,7 +729,7 @@ A tag that is not well formed leaves the whole block as literal text: `{:en_US}`
 
 ### Semantic spans: `{kbd}`, `{abbr="…"}`, `{time="…"}`
 
-On an inline span, three lower-case attribute names are consumed and become the HTML element of the same name: `abbr`, `time` and `kbd`.
+On an inline span, three lower-case attribute names turn the span into the HTML element of the same name: `abbr`, `time` and `kbd`.
 
 ::: compare
 ```crv
@@ -817,7 +762,7 @@ Several at once nest in a fixed order, `abbr` innermost, then `time`, then `kbd`
 ```
 :::
 
-Anything else rides the outermost element. A consumed name renames the span rather than wrapping it, so an id or class lands on the element you wrote it on:
+Anything else stays on the outermost element. The name renames the span rather than wrapping it, so an id or class lands on the element you wrote it on:
 
 ::: compare
 ```crv
@@ -830,19 +775,19 @@ Anything else rides the outermost element. A consumed name renames the span rath
 
 Three things worth knowing:
 
-- The `<span>` remains only when no name was consumed. `[x]{onclick="…"}` is still `<span>x</span>`: hardening removes attributes, never the element you wrote.
-- The scope is exactly an ordinary span. The same names on a code span, link, image or attribute line are ordinary attributes, so `` `c`{kbd} `` is `<code kbd="">c</code>`, not a `<kbd>`, and `carve lint` reports `semantic-attribute-outside-span`.
-- Only HTML changes. The tree keeps an ordinary span with the authored attributes, plain-text and terminal output show the content, and `carve fmt` writes the span back with its attributes, so `[Tab]{kbd}` formats to itself. The names match in lower case only: `{KBD}` is an ordinary attribute.
+- The `<span>` remains when none of the three names is present. `[x]{onclick="…"}` is still `<span>x</span>`: unsafe attributes such as `onclick` are removed from the output, but the element you wrote stays.
+- Only ordinary spans take these names. The same names on a code span, link, image or attribute line are ordinary attributes, so `` `c`{kbd} `` is `<code kbd="">c</code>`, not a `<kbd>`, and `carve lint` reports `semantic-attribute-outside-span`.
+- Only HTML changes. Plain-text and terminal output show the content, and `carve fmt` writes the span back with its attributes, so `[Tab]{kbd}` formats to itself. The names match in lower case only: `{KBD}` is an ordinary attribute.
 
 #### Why only three
 
 A name is reserved only where Carve has no other inline spelling for that element, and only where it belongs in the core: it carries data the author would otherwise lose (`abbr`, `time`), or it is common enough that needing an extension would make no sense (`kbd`).
 
 - `code` and `mark` need no name: `` `x` `` writes `<code>` and `{=x=}` writes `<mark>`.
-- `samp`, `var`, `cite`, `dfn` and `q` belong to the [semantic span extension](./extensions.md), with the same spelling and rules, off until a host enables it. Until then they stay ordinary attributes. Beside `q`, a valued `cite` supplies the HTML quote's source attribute.
+- `samp`, `var`, `cite`, `dfn` and `q` belong to the [semantic span extension](./extensions.md), with the same spelling and rules, off until your site or tool turns it on. Until then they stay ordinary attributes. Beside `q`, a valued `cite` supplies the HTML quote's source attribute.
 - An abbreviation definition (`*[HTML]: HyperText Markup Language`) also writes `<abbr>`, through a different mechanism: it expands every occurrence in the document, while `[HTML]{abbr="…"}` marks one occurrence with its own title, and can mark a term no definition declares.
 
-The `:name[content]` form is generic inline extension syntax. Without an extension that claims the name, `:kbd[Tab]` renders as `<span class="ext-kbd">Tab</span>`; write `[Tab]{kbd}` instead.
+The `:name[content]` form is generic inline extension syntax. Without an extension that handles the name, `:kbd[Tab]` renders as `<span class="ext-kbd">Tab</span>`; write `[Tab]{kbd}` instead.
 
 The name starts with a letter or `_`, goes on with letters, digits, `_` and `-`, and does not end with `_` or `-`. The form does not start directly behind a colon, so `std::vec[0]` stays text; write `\::name[x]` for a literal colon before an extension. An empty `{}` behind the bracket adds nothing, as on a span.
 
@@ -855,11 +800,11 @@ The name starts with a letter or `_`, goes on with letters, digits, `_` and `-`,
 ```
 :::
 
-Its block counterpart, `::name[label]{attrs}` alone on a line, is the [leaf extension line](./extensions.md#leaf-extension-line).
+Its block counterpart, `::name[label]{attrs}` alone on a line, is the [block embed](./extensions.md#leaf-extension-line).
 
-## Consumed structural keys
+## Keys that change the block {#consumed-structural-keys}
 
-A few names on a block attribute line are read as structure and consumed: they change what the block renders as, and they are not written back out as an HTML attribute. The spelling is the ordinary one; these are the names that mean something to the block below them.
+A few names on a block attribute line change what the block renders as. They are not written back out as an HTML attribute. The spelling is the ordinary one; these are the names that mean something to the block below them.
 
 | Key | On | What it does |
 | --- | --- | --- |
@@ -870,9 +815,9 @@ A few names on a block attribute line are read as structure and consumed: they c
 | `table` | a code fence whose language is `csv` or `tsv` | the fence becomes a table, its records the rows; see [CSV and TSV data](/cheatsheet#csv-and-tsv-data) |
 | `align=left\|right\|center` | a paragraph, div, heading, line block or hard-break block | writes the CSS `text-align` declaration instead of the legacy HTML attribute |
 
-Everything else on that line is an ordinary attribute and reaches the output as one, and so does a consumed name on another element or with an invalid value. `{align=justify}` before a paragraph stays `<p align="justify">`.
+Everything else on that line is an ordinary attribute and reaches the output as one, and so does one of these names on another element or with an invalid value. `{align=justify}` before a paragraph stays `<p align="justify">`.
 
-The table keys keep their 0.1 meaning with two changes: a list with one invalid entry now has no effect at all, and `header-rows` on a pipe table sets only which rows form the head, without turning their cells into header cells (mark those with `|=`). `carve upgrade` rewrites `header-rows` on a pipe table to `|=` header cells and reports it as `deprecated-table-attribute`.
+A table list with one invalid entry has no effect at all. `header-rows` on a pipe table sets only which rows form the head, without turning their cells into header cells: mark those with `|=`.
 
 ::: compare
 ```crv
@@ -935,7 +880,7 @@ A valid `start` sets the number of the first item, as a first marker of `5.` wou
 
 ### `{align=…}`: text alignment uses the CSS declaration
 
-On a paragraph, div, heading (`h1` to `h6`), line block or hard-break block, `align=left`, `right` or `center` means text alignment. The HTML renderer consumes the key and writes `style="text-align: VALUE;"`:
+On a paragraph, div, heading (`h1` to `h6`), line block or hard-break block, `align=left`, `right` or `center` means text alignment. The HTML output gets `style="text-align: VALUE;"` instead of the key:
 
 ::: compare
 ```crv
@@ -981,9 +926,9 @@ A paragraph.
 ```
 :::
 
-### `{loose}` is gone
+### Loose and tight lists {#loose-is-gone}
 
-0.1 had a `{loose}` key for the looseness a blank line could not spell. 0.2 removed it: a list is loose only when a blank line stands between two of its items, and `loose` is an ordinary attribute with no effect on spacing. `carve upgrade` removes the key and reports the lists whose output changes.
+No attribute makes a list loose. A list is loose only when a blank line stands between two of its items, and `{loose}` is an ordinary attribute with no effect on spacing:
 
 ::: compare
 ```crv
@@ -1050,7 +995,7 @@ A description gets `<p>` elements once it holds more than one block. A blank lin
 ```
 :::
 
-## The one outlier: list items
+## The one outlier: list items {#list-items}
 
 Every block takes its attributes on the line above, and every inline element takes them glued after, with one exception: a list item's attribute block abuts its marker.
 
@@ -1070,6 +1015,16 @@ An attribute line above a list attaches to the list, not to an item:
 ```
 :::
 
+On the item's own line, the space after the marker decides what a brace block does:
+
+| You write | The braces attribute | Output |
+| --- | --- | --- |
+| `-{.c} text`, glued to the marker | the `<li>` itself | `<li class="c">text</li>` |
+| `- {.c}` alone on the marker line, the text on the next line, indented | the item's first block | `<li><p class="c">text</p></li>` |
+| `- {.c} text`, a space and then text | nothing: the braces are literal text, and `carve lint` reports `block-marker-as-text` | `<li>{.c} text</li>` |
+
+The second row is how an item can start with only a brace block: the brace block counts as the content of the marker line. The glued form on the first row needs text behind it; `-{.c}` alone is plain text.
+
 To attribute one `<li>`, glue the attribute block to the marker with no space, then the marker's required space:
 
 ::: compare
@@ -1087,10 +1042,21 @@ To attribute one `<li>`, glue the attribute block to the marker with no space, t
 ```
 :::
 
-Whitespace decides:
+A brace block alone on the marker line attributes the item's first block, here the paragraph:
 
-- `-{.c} text`: the `{.c}` abuts the marker, so it is part of the marker and attributes the `<li>`.
-- `- {.c} text`: a space before `{`, so `{.c}` is item content and stays literal text, and `carve lint` reports `block-marker-as-text`.
+::: compare
+```crv
+- {.note}
+  A paragraph inside the item.
+```
+```html
+<ul>
+  <li><p class="note">A paragraph inside the item.</p></li>
+</ul>
+```
+:::
+
+With a space and text behind it, the brace block is part of the text:
 
 <!-- carve-sample {"lint":"shows a space between the marker and the brace block"} -->
 ::: compare
@@ -1104,32 +1070,10 @@ Whitespace decides:
 ```
 :::
 
-This is a Carve addition (djot cannot attribute list items) and the only way to reach the `<li>` element itself. For a task item the block abuts the marker before the box: `-{.c} [ ] text`. Table cells follow the same pattern: `|{.hot} a |` puts the class on that cell.
+The glued form is the only way to reach the `<li>` element itself. For a task item the block abuts the marker before the box: `-{.c} [ ] text`. Table cells follow the same pattern: `|{.hot} a |` puts the class on that cell.
 
 A description mark and a term mark take no glued brace block: `:{.c}` and `::{.c}` are not marks, so the line is text. Attribute a description list from the line above it.
 
 The `:::` type word that picks an admonition or a div, as in `::: note`, is about block type, not attributes; a div takes its attributes on the line above like any block. See [Examples: admonitions](/examples/extensions#admonitions).
-
-## Quick reference
-
-````text
-{#id .class}          <- block: the line BEFORE the block
-== Heading
-
-text [span]{.c}       <- inline: glued AFTER, no space
-
-[phrase]{:fr}         <- language: renders lang="fr"
-
-[Tab]{kbd}            <- semantic span: <kbd>Tab</kbd>
-
--{#item} list item    <- list item: abuts the marker, no space
-
-|{.c} cell |          <- table cell: abuts the pipe
-
-{.x}                  <- code block: the line BEFORE the fence
-```lang
-code
-```
-````
 
 **Specification (external):** [attribute lines](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#attribute-lines) (C2-B-090 to C2-B-106), [task items](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#task-items), [tightness](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#tightness), [fences](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#fences-divs-and-comment-blocks), [fence openers and titles](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#the-fence-opener-and-titles), [sigil divs](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#sigil-divs), [captions](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#captions), [tables](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#tables), [inline attribute blocks](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md#attribute-blocks), [HTML attributes](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md#attributes) (C2-H-009 to C2-H-015), [headings and sections](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md#paragraphs-headings-and-sections), [code and raw content](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md#code-and-raw-content) (C2-H-206, C2-H-211 to C2-H-213), [inline elements](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md#inline-elements) (C2-H-075, C2-H-076), [standard extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#standard-extension-tabs) (C2-X-039 to C2-X-066).

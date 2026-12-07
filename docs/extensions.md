@@ -4,9 +4,11 @@ description: How extensions claim existing Carve forms without adding new syntax
 
 # Optional features and extensions
 
-Carve documents remain readable when an optional feature is unavailable. The source still parses; only the richer behavior may be missing. Use this page to choose features for an application and to understand what a reader sees without them.
+Extensions reuse a few existing forms and add no new syntax: an inline `:name[content]`, a [block embed](#leaf-extension-line) `::name[label]` on a line of its own, a named div (`::: name`), or a code fence with a given language. A document stays readable when an extension is not turned on: the text is still there, only the richer behavior is missing. Use this page to see what each feature does and what a reader sees without it.
 
-Carve 0.2 keeps core syntax fixed. An extension claims an existing core form after core parsing: an inline `:name[content]`, a one-line [leaf](#leaf-extension-line) `::name[label]`, a named div (`::: name`), or a fenced code block by its language. It cannot add a new delimiter or line shape. A form that no registered extension claims stays the core node the parser built.
+::: tip For authors
+Whether a feature works depends on where your document is shown: your site, app or editor decides which extensions are turned on. Check its documentation; the VS Code preview of [vscode-carve](https://github.com/markup-carve/vscode-carve) draws most of the standard extensions, such as details, tabs, math and mermaid diagrams. When a feature is off, nothing breaks: you see plain text, a code block, or a `<div>` or `<span>` with your words in it. Each section below shows that output first, in a compare block, and then the output with the extension on.
+:::
 
 For the API rules used to implement an extension, read the [extension contract](./extension-contract). For a complete worked example, see [Write an extension](./extension-tutorial).
 
@@ -16,9 +18,9 @@ For the API rules used to implement an extension, read the [extension contract](
 |---|---|---|
 | **Core syntax** | Every conforming Carve processor supports it, including headings, links, lists, tables, captions, footnotes, math, and `@mention` / `#tag` recognition. | On |
 | **Default-on behavior** | Every reference processor supplies it, but applications may disable it. Smart typography is the main case; the `smartTypography` render option turns it off. | On |
-| **Standard extension** | The specification defines its source form, fallback and output, and the reference engines ship it, but a host registers it explicitly. | Off |
-| **Processor feature** | A host supplies file access, as with `{{ path }}` includes. Check that processor's settings. | Off without a file resolver |
-| **Application extension** | A particular implementation or host supplies it, through the same extension interface. Check that application. | Off |
+| **Standard extension** | The specification defines its source form, fallback and output, and the reference engines ship it, but your site or tool has to turn it on. | Off |
+| **Processor feature** | Your site or tool supplies file access, as with `{{ path }}` includes. Check that processor's settings. | Off without a file resolver |
+| **Application extension** | A particular implementation, site or tool supplies it, through the same extension interface. Check that application. | Off |
 
 These are availability groups, not quality levels. "Optional" means that a document has a useful fallback when the feature is not enabled. The standard extensions and the extension interface itself are provisional in Carve 0.2: they may change in a 0.2.x release, so pin the engine revision you build against.
 
@@ -140,7 +142,7 @@ npx carve render --extensions '["carve.details"]' details.crv
 </details>
 ```
 
-A spoiler can be inline or a block. The inline form hides a few words inside a sentence; the block form hides whole paragraphs behind a disclosure. Both use existing core forms, and a host registers the two names together:
+A spoiler can be inline or a block. The inline form hides a few words inside a sentence; the block form hides whole paragraphs behind a disclosure. Both use existing core forms, and the two names are turned on together:
 
 ::: compare
 ```crv
@@ -171,7 +173,7 @@ npx carve render --extensions '["carve.spoiler","carve.spoilerBlock"]' spoiler.c
 </details>
 ```
 
-Carve only marks the hidden content. The blur and the click to reveal come from the host's CSS. A spoiler block without a title gets `<summary>Spoiler</summary>`. In static mode nothing stays hidden: `details` writes `<details open>`, and the spoiler adds the `spoiler-revealed` class:
+Carve only marks the hidden content. The blur and the click to reveal come from your site's CSS. A spoiler block without a title gets `<summary>Spoiler</summary>`. In static mode nothing stays hidden: `details` writes `<details open>`, and the spoiler adds the `spoiler-revealed` class:
 
 ```sh
 npx carve render --mode static --extensions '["carve.spoiler","carve.spoilerBlock"]' spoiler.crv
@@ -225,7 +227,7 @@ npx carve render --extensions '["carve.tabs","carve.tab"]' tabs.crv
 <div class="tabs" role="group" aria-label="Tabs"><input type="radio" name="tabs-1" id="tabs-1-0" checked><label for="tabs-1-0">npm</label><input type="radio" name="tabs-1" id="tabs-1-1"><label for="tabs-1-1">pnpm</label><div class="tab-panel" role="group" aria-label="npm"><p>Run <code>npm install</code>.</p></div><div class="tab-panel" role="group" aria-label="pnpm"><p>Run <code>pnpm add</code>.</p></div></div>
 ```
 
-The default `css` mode uses radio inputs and needs no script. The `aria` mode writes WAI-ARIA tab buttons and panels; the host ships the script that switches them:
+The default `css` mode uses radio inputs and needs no script. The `aria` mode writes WAI-ARIA tab buttons and panels; the site ships the script that switches them:
 
 ```sh
 npx carve render --extensions '["carve.tabs","carve.tab"]' --extension-options '{"carve.tabs":{"mode":"aria"}}' tabs.crv
@@ -356,7 +358,7 @@ npx carve render --extensions '["carve.fencedRender.mermaid"]' mermaid.crv
   A --> B</pre>
 ```
 
-The engine makes no network call and draws nothing itself. In static mode a diagram has a renderer only where the host gives it a build function (`mermaid({ build })`); without one, the plain code block is written and the engine reports it:
+The engine makes no network call and draws nothing itself. In static mode a diagram has a renderer only where the site gives it a build function (`mermaid({ build })`); without one, the plain code block is written and the engine reports it:
 
 ```sh
 npx carve render --mode static --extensions '["carve.fencedRender.mermaid"]' mermaid.crv
@@ -416,7 +418,7 @@ npx carve render --extensions '["carve.imgFence.img","carve.imgFence.image"]' im
 <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2010%2010%22%3E%3Ccircle%20cx%3D%225%22%20cy%3D%225%22%20r%3D%224%22%20fill%3D%22blue%22%2F%3E%3C%2Fsvg%3E" alt="A blue dot">
 ```
 
-An SVG the sanitizer cannot reduce to a safe image is not written: the renderer writes the code block instead and reports the failure. In Carve 0.1 the `img` fence was core syntax; in 0.2 it is this extension.
+An SVG the sanitizer cannot reduce to a safe image is not written: the renderer writes the code block instead and reports the failure.
 
 ## Wiki links, citations, swatches and semantic spans
 
@@ -439,7 +441,7 @@ npx carve render --extensions '["carve.wiki"]' wiki.crv
 <p>See <a href="main-page" class="wikilink" data-wikilink="Main Page">the home page</a> and <a href="setup" class="wikilink" data-wikilink="Setup">Setup</a>.</p>
 ```
 
-`:cite[key]` cites an entry of a `references` or `bibliography` div, written as a description list with the key as the term. A locator is an attribute, and `:cite[a; b]` names several keys. The default mode writes numbers; `citations({ mode: 'author-date' })` writes author and year, and `citations({ bibliography })` takes CSL-JSON entries from the host:
+`:cite[key]` cites an entry of a `references` or `bibliography` div, written as a description list with the key as the term. A locator is an attribute, and `:cite[a; b]` names several keys. The default mode writes numbers; `citations({ mode: 'author-date' })` writes author and year, and `citations({ bibliography })` takes CSL-JSON entries from your site's data:
 
 ::: compare
 ```crv
@@ -512,7 +514,7 @@ npx carve render --extensions '["carve.semanticSpan"]' semantic.crv
 <p>Type <samp>ls -la</samp> and set <var>n</var> to 3.</p>
 ```
 
-The extension reads only the span key. The 0.1 spelling `:samp[ls -la]` is an inline extension in 0.2 and renders `<span class="ext-samp">ls -la</span>`, with or without `semanticSpan`. Under `--upgrade`, `carve lint` reports it as `deprecated-semantic-name-form` and `carve fix` writes `[ls -la]{samp}`.
+The extension reads only the span key. `:samp[ls -la]` is a generic inline extension and renders `<span class="ext-samp">ls -la</span>`, with or without `semanticSpan`; write `[ls -la]{samp}`. [Upgrading from 0.1](./upgrade-0-2/extensions) covers documents that use the older spelling.
 
 ## Code callouts
 
@@ -731,9 +733,9 @@ npx carve render --extensions '["carve.smartQuotes"]' --extension-options '{"car
 <p>Er sagte „hallo“ und ging.</p>
 ```
 
-## Leaf extension line
+## Block embeds {#leaf-extension-line}
 
-A leaf extension line is a block of one line for content that has no body: a video, a map, a widget, a placeholder that a host fills in. It is `::`, a name glued to it, a label in brackets, and optional attributes glued to the bracket. The line holds nothing else.
+A block embed is a line of its own for content that has no body: a video, a map, a widget, a placeholder that your site fills in. It is `::`, a name glued to it, a label in brackets, and optional attributes glued to the bracket. The line holds nothing else.
 
 ::: compare
 ```crv
@@ -758,9 +760,9 @@ Pick the form by what the content is:
 - `::name[label]` stands alone on its line and renders as a block, with no paragraph around it.
 - `::: name` opens a div that holds other blocks: paragraphs, lists, code.
 
-An attribute line above the leaf line works as on any block, and the attributes glued to the bracket merge after it. `carve fmt` writes the merged form, with everything glued to the bracket.
+An attribute line above the embed line works as on any block, and the attributes glued to the bracket merge after it. `carve fmt` writes the merged form, with everything glued to the bracket.
 
-<!-- carve-sample {"fmtSkip":"shows the attribute line above the leaf line, which fmt merges into the glued block"} -->
+<!-- carve-sample {"fmtSkip":"shows the attribute line above the embed line, which fmt merges into the glued block"} -->
 ::: compare
 ```crv
 {#intro}
@@ -771,7 +773,9 @@ An attribute line above the leaf line works as on any block, and the attributes 
 ```
 :::
 
-The line has to stand on its own. Directly below paragraph text, with no blank line between, it is a line of that paragraph. Any text behind the closing bracket or its attributes makes the whole line a paragraph too. A leaf line also works inside a list item, a quote, a div, a footnote or a description.
+With carve-php-media-embed, this source renders a player like the one above. The extension forwards only the attributes it knows, such as `title`, `width` and `loading`, so the `id` is kept in the iframe's `data-carve-source` but not set on the iframe.
+
+The line has to stand on its own. Directly below paragraph text, with no blank line between, it is a line of that paragraph. Any text behind the closing bracket or its attributes makes the whole line a paragraph too. An embed line also works inside a list item, a quote, a div, a footnote or a description. In editors, [tree-sitter-carve](https://github.com/markup-carve/tree-sitter-carve) highlights it as a block of its own.
 
 ::: compare
 ```crv
@@ -800,7 +804,7 @@ The label is inline content, and a bracket pair inside it nests. A bracket insid
 
 ## Unknown extension names
 
-The inline form `:name[text]`, the leaf form `::name[label]` and the block form `::: name` are core syntax. If no extension claims `name`, Carve writes a generic span, a one-line `<div class="ext-name">` or a container. This keeps the content present and gives applications a stable place to add behavior.
+The inline form `:name[text]`, the embed form `::name[label]` and the block form `::: name` are core syntax. If no extension claims `name`, Carve writes a generic span, a one-line `<div class="ext-name">` or a container. This keeps the content present and gives applications a stable place to add behavior.
 
 ::: compare
 ```crv
@@ -844,7 +848,7 @@ For the reasons behind these boundaries, see [Feature design notes](./native-fea
 
 ## Changed extension catalog
 
-Older documentation linked to heading-number and bibliography integrations at these anchors. Bibliographies are now part of the citation extension: a `bibliography` or `references` div holds the entries, and `citations({ bibliography })` adds CSL-JSON data from the host. Heading numbers are the `headingNumbers()` navigation extension described above. The 0.1 tier table does not classify 0.2 features; the availability groups at the top of this page replace it.
+Older documentation linked to heading-number and bibliography integrations at these anchors. Bibliographies are now part of the citation extension: a `bibliography` or `references` div holds the entries, and `citations({ bibliography })` adds CSL-JSON data from the host. Heading numbers are the `headingNumbers()` navigation extension described above. The availability groups at the top of this page replace the older tier table.
 
 ## Technical reference
 

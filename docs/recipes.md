@@ -12,16 +12,30 @@ Trees, cards and columns need no new Carve syntax. Containers, classes and attri
 | A span class | `[beta]{.badge}` | `<span class="badge">` |
 | An attribute line above a block | `{#id .x data-y="2"}` | the id, classes and `data-*` on that element |
 
-If the host has no extension named `name`, `::: name` becomes a div with the class `name`. The tree below therefore needs CSS but no parser extension or configuration.
+If your site or tool has no extension named `name`, `::: name` becomes a div with the class `name`. The tree below therefore needs CSS but no parser extension or configuration.
 
-[carve-css](https://github.com/markup-carve/carve-css) ships that CSS as an opt-in layer:
+[carve-css](https://github.com/markup-carve/carve-css) ships that CSS as an opt-in layer. Install it from npm:
+
+```sh
+npm i @markup-carve/carve-css
+```
+
+Then import the base styles and the recipes layer:
 
 ```css
 @import "@markup-carve/carve-css";
 @import "@markup-carve/carve-css/recipes.css";
 ```
 
-Its rules apply inside an element with the class `carve`, the wrapper a host puts around rendered Carve. Every example on this page is rendered live with that stylesheet: the Rendered tab shows the styled result, and the HTML tab shows what the engine writes.
+Its rules apply only inside an element with the class `carve`, so put the rendered HTML in a wrapper such as:
+
+```html
+<article class="carve">
+  <!-- the HTML that Carve rendered -->
+</article>
+```
+
+Every example on this page is rendered live with that stylesheet: the Rendered tab shows the styled result, and the HTML tab shows what the engine writes.
 
 ## Trees
 
@@ -323,7 +337,7 @@ The same class works on a code include, which pulls a file into the page as a li
 {{ src/server.js @code:js }}
 ```
 
-For keyboard scrolling the `<pre>` must be focusable, which depends on the host adding `tabindex="0"`. Do not insert manual line breaks to make code fit a narrow page: they change the code.
+For keyboard scrolling the `<pre>` must be focusable, which depends on your site adding `tabindex="0"`. Do not insert manual line breaks to make code fit a narrow page: they change the code.
 
 ## Page breaks
 
@@ -346,7 +360,13 @@ Text of page two.
 ```
 :::
 
-A print stylesheet can start a new page there and hide the rule:
+carve-css ships this in its print layer, `print.css`, which is not part of the main import. Load it for print only:
+
+```css
+@import "@markup-carve/carve-css/print.css" print;
+```
+
+Without carve-css, a print stylesheet of your own can start a new page there and hide the rule:
 
 ```css
 @media print { hr.page-break { break-after: page; border: 0; } }
@@ -360,13 +380,13 @@ CSS cannot hold state. Anything that has to remember whether it is open, or whic
 
 | You want | CSS alone? | Reach for |
 | --- | --- | --- |
-| A branch that folds | no | `::: details` per branch, or a host renderer |
-| Tabs | no | the [tabs extension](./extensions) |
+| A branch that folds | no | `::: details` per branch, or a custom renderer in your site |
+| Tabs | no | the [tabs extension](./extensions#tabs-and-code-groups) |
 | A copy button, search, sorting | no | your own page script |
 | Syntax highlighting | no | any highlighter, on the `language-*` class |
 | Highlighting particular code lines | no | a highlighter that writes per-line elements |
 
-The first one needs no custom code either. `::: details` is a standard extension that the host turns on with a single registration; nest one per branch and the tree folds, with no JavaScript at all. The cost is in the source: each branch becomes a container, and every container around it needs a longer fence.
+The first one needs no custom code either. `::: details` is a standard extension that your site or tool turns on with a single setting; nest one per branch and the tree folds, with no JavaScript at all. The cost is in the source: each branch becomes a container, and every container around it needs a longer fence.
 
 <!-- carve-example {"extensions":["details"]} -->
 ::::: compare
@@ -402,6 +422,6 @@ Without the extension, each `::: details` stays a div with its title as a paragr
 
 Every recipe here could have been a construct in the language. None of them needs to be. Ordinary containers and attributes keep the document readable when the stylesheet is absent, and they let a project add its own visual conventions without inventing syntax.
 
-That is also why these class names are a convention rather than a rule of the specification, and why the layer is a separate import: adding the stylesheet opts into the meaning that carve-css gives those words. A host that needs a new semantic node, not only a new look, uses an extension, which must keep a valid core fallback. See [Optional Features and Extensions](./extensions).
+That is also why these class names are a convention rather than a rule of the specification, and why the layer is a separate import: adding the stylesheet opts into the meaning that carve-css gives those words. A site that needs a new kind of element, not only a new look, uses an extension, which must keep a valid core fallback. See [Optional Features and Extensions](./extensions).
 
 **Specification (external):** [block structure](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md) (fences, divs and attribute lines; tables), [HTML output](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md) (quotes, divs and page breaks) and [extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md).

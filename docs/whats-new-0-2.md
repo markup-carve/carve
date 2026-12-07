@@ -11,7 +11,7 @@ Carve 0.2 adds snippets, `=` headings, multi-line headings, terms and definition
 0.1 had too many surprises. 0.2 fixes their causes:
 
 - **Paragraphs stay paragraphs.** In 0.1, a wrapped line that started with `#` or `>` could turn into a heading or a quote. In 0.2, a heading, quote or list after paragraph text needs a blank line before it.
-- **Fewer ways to write the same thing.** `---` and `___` breaks, `~~~` fences are gone; only a narrow column-0 `+` attachment returned (C2-B-240 to C2-B-253).
+- **Fewer ways to write the same thing.** `---` and `___` breaks and `~~~` fences are gone; of the `+` continuation only a narrow shortcut for attaching a block remains.
 - **A cleaned-up specification.** The specification was rewritten from scratch, shorter and clearer.
 - **Safer by default.** Raw HTML is off unless you turn it on.
 - **Faster.** Every engine is 2 to 10 times faster than 0.1 ([benchmarks](https://github.com/markup-carve/carve-bench)).
@@ -99,6 +99,10 @@ See [the HTML docs][a long
 label].
 ```
 
+```html
+<p>See <a href="https://example.com" title="The docs" class="ext">the <abbr title="Hyper Text Markup Language">HTML</abbr> docs</a>.</p>
+```
+
 ### References that resolve in more places
 
 - A shortcut reference `[text]` links when a definition `[text]:` exists. In 0.1 it stayed text.
@@ -113,6 +117,13 @@ See [the docs] and [the intro][Getting started].
 [the docs]: https://example.com "The docs"
 ````
 
+```html
+<p>See <a href="https://example.com" title="The docs">the docs</a> and <a href="#Getting-started">the intro</a>.</p>
+<section id="Getting-started">
+  <h1>Getting started</h1>
+</section>
+```
+
 ### Lists
 
 Ordered lists take task boxes, and a one-letter or roman marker needs only one space (`a. one`, `i. first`).
@@ -122,7 +133,14 @@ Ordered lists take task boxes, and a one-letter or roman marker needs only one s
 2. [ ] Review it
 ````
 
-A line indented short of an item's content column after a blank line now stays in the item instead of closing the list.
+```html
+<ol class="task-list">
+  <li data-task-state="x" class="task"><input type="checkbox" checked disabled aria-label="Write the draft"> Write the draft</li>
+  <li class="task"><input type="checkbox" disabled aria-label="Review it"> Review it</li>
+</ol>
+```
+
+A line indented less than the item text, after a blank line, now stays in the item.
 
 ### Nested emphasis and editorial marks
 
@@ -138,7 +156,7 @@ Emphasis of the same kind nests: `/a /b/ c/` gives `<em>a <em>b</em> c</em>`. Ed
 
 ### Metadata blocks after line 1
 
-The first block of a document may still start with bare `---`. Later in the file, a typed opener such as `---yaml`, `---toml` or `---json` at column 0 starts another metadata block, for example one per chapter. Hosts find these blocks in the tree; HTML rendering writes nothing for them.
+The first block of a document may still start with bare `---`. Later in the file, a typed opener such as `---yaml`, `---toml` or `---json` at column 0 starts another metadata block, for example one per chapter. The blocks hold data for your site or tool, such as a chapter's author; the HTML output shows nothing for them.
 
 ````carve
 ---
@@ -155,13 +173,20 @@ author: Ada
 Text.
 ````
 
+```html
+<section id="Chapter-1">
+  <h1>Chapter 1</h1>
+  <p>Text.</p>
+</section>
+```
+
 See [Metadata blocks](./metadata-blocks).
 
-### Block embeds: the leaf extension line
+### Block embeds
 
-A line that holds only `::name[label]`, with optional attributes glued to the bracket, is a block of its own: the leaf extension line. It is meant for content that has no body, such as a video, a map or a widget. The form is new in 0.2: a 0.1 reader treats the first colon as text and the rest as an inline extension. An attribute line above it works as on any other block. When no extension claims the name, core Carve keeps the label visible in a `<div>` named after it:
+A line that holds only `::name[label]`, with optional attributes glued to the bracket, is a block of its own. It is meant for content that has no body, such as a video, a map or a widget. An attribute line above it works as on any other block. When your site or tool has no extension for the name, the label stays visible in a `<div>` named after it:
 
-<!-- carve-sample {"fmtSkip":"shows the attribute line above the leaf line, which fmt merges into the glued block"} -->
+<!-- carve-sample {"fmtSkip":"shows the attribute line above the embed line, which fmt merges into the glued block"} -->
 ````carve
 {#intro}
 ::youtube[dQw4w9WgXcQ]{title="Never gonna give you up" width=640}
@@ -171,15 +196,7 @@ A line that holds only `::name[label]`, with optional attributes glued to the br
 <div id="intro" class="ext-youtube" title="Never gonna give you up" width="640">dQw4w9WgXcQ</div>
 ```
 
-A host that registers an extension for the name decides what the line becomes. With [carve-php-media-embed](https://github.com/markup-carve/carve-php-media-embed) registered, the same source renders as a YouTube player:
-
-```html
-<iframe data-carve-source="::youtube[dQw4w9WgXcQ]{#intro title=&quot;Never gonna give you up&quot; width=&quot;640&quot;}" src="//www.youtube.com/embed/dQw4w9WgXcQ?wmode=transparent" type="text/html" title="Never gonna give you up" width="640" height="295" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; picture-in-picture" frameborder="0" allowfullscreen></iframe>
-```
-
-The extension forwards only the attributes it knows, such as `title`, `width` and `loading`, so the `id` is kept in `data-carve-source` but not set on the iframe.
-
-`:youtube[ID]` inside running text is an inline extension and renders where it stands, inside the paragraph; `::youtube[ID]` stands alone on its line and renders as a block with no paragraph around it. Use the leaf line when the content has no body. When it holds paragraphs, lists or code, open a div with `::: name` instead. In editors, tree-sitter-carve highlights the leaf line. See [Leaf extension line](./extensions#leaf-extension-line).
+With a media embed extension turned on, the same line renders as a video player. `:youtube[ID]` inside running text renders where it stands, inside the paragraph; `::youtube[ID]` alone on its line renders as a block. When the content holds paragraphs, lists or code, open a div with `::: name` instead. See [Block embeds](./extensions#leaf-extension-line).
 
 ### Extension forms
 
@@ -200,7 +217,7 @@ Extension names are stricter than in 0.1. A name never ends in `-` or `_`, so `:
 
 ### One spelling per construct
 
-0.2 drops several 0.1 spellings that meant the same thing as another one or surprised authors. A heading or quote directly under a paragraph line needs a blank line before it, `~~~` fences and GFM separator rows are gone, and the broad 0.1 `+` continuation became a narrow column-0 form (C2-B-240 to C2-B-253), and only `/` and `*` pair as bare emphasis delimiters. These are the changes `carve upgrade` rewrites; [Upgrading from 0.1](./upgrade-0-2) lists each one with the old and the new source.
+0.2 drops several 0.1 spellings that meant the same thing as another one or surprised authors. A heading or quote directly under a paragraph line needs a blank line before it, `~~~` fences and GFM separator rows are gone, and the broad 0.1 `+` continuation became a narrow shortcut, and only `/` and `*` pair as bare emphasis delimiters. These are the changes `carve upgrade` rewrites; [Upgrading from 0.1](./upgrade-0-2) lists each one with the old and the new source.
 
 ## For hosts
 
@@ -229,7 +246,7 @@ Explicit raw HTML now needs `rawHtml: true` or `carve render --raw-html`; in 0.1
 ### New library calls
 
 - `positionOf(source, offset)` turns a byte offset into a line and column.
-- `diffTree` returns a standard JSON Patch (RFC 6902), and `applyPatch` applies one. Given a `treeFingerprint`, `applyPatch` refuses a patch made against another tree. The 0.1 change format is gone; 0.2.x restores three-way merge as `mergeTree` with typed conflicts (C2-T-063 to C2-T-064).
+- `diffTree` returns a standard JSON Patch (RFC 6902), and `applyPatch` applies one. Given a `treeFingerprint`, `applyPatch` refuses a patch made against another tree. The 0.1 change format is gone; 0.2.x restores three-way merge as `mergeTree` with typed conflicts.
 - `prepareLint` lets a caller parse once and reuse the result for lint; `includeRegion` selects a named region from a string. See [Validation](./validation) and [Includes](./includes).
 - `headingId`, `NODE_TYPES`, `VERSION` and `SPEC_VERSION` help tools inspect generated heading ids, AST types and the engine's spec revision. See [AST JSON](./ast-json) and [Versioning](./versioning).
 
@@ -262,7 +279,7 @@ Carve 0.2.0 moved trees to AST 2.0, and Carve 0.2.1 moves them to AST 3.0, whose
 
 ## A rewritten specification
 
-The 0.2 specification was written fresh in ten documents: block and inline syntax, HTML rendering, the AST, extensions, source layout, writer and fmt, includes, HTML import and tooling. Every example in it is also a case of the conformance corpus that the JavaScript, PHP and Rust engines test against. Start at the [0.2 specification](https://github.com/markup-carve/carve/blob/main/spec/0.2/README.md).
+The 0.2 specification was written fresh, in separate documents for block and inline syntax, HTML rendering, the AST, extensions, source layout, writer and fmt, includes, HTML import and tooling. Every example in it is also a test case that the engines run. Start at the [0.2 specification](https://github.com/markup-carve/carve/blob/main/spec/0.2/README.md).
 
 ## Next
 
