@@ -24,7 +24,7 @@ If you want the short version:
   back each have a contract of their own.
 
 This is not the normative spec. The canonical rules live in the
-[0.2 specification](./grammar), ten documents of numbered clauses; this page is
+[0.2 specification](./grammar), a set of documents of numbered clauses; this page is
 the human explanation. Most of the reasoning below was written for 0.1 and still
 holds. Where 0.2 changed a rule, the text says so.
 
@@ -556,7 +556,8 @@ marker that continues an open list, a description or term mark at an open
 description list's column, a caption line under a lone block image or display
 math line, a table row and a thematic break. A heading, a quote, an attribute
 line, a definition and a list marker that starts a new top-level list are lazy
-lines of the paragraph and need a blank line before them; lint reports them as
+lines of the paragraph and need a blank line before them; lint reports the list
+marker as `list-marker-without-blank-line` and the others as
 `block-opener-without-blank-line`. In 0.1 more openers interrupted. See
 [Paragraphs and interruption](./divergence-from-djot#paragraphs-and-interruption)
 and the [ownership procedure](./ownership-procedure) for the context rules.
@@ -602,8 +603,8 @@ familiarity with Markdown or 0.1 is not enough to predict a 0.2 result.
 
 ### Make the tree portable
 
-AST 2.0 defines node types, fields, equality, positions, reader checks and
-migration. Author spelling that should not affect tree equality belongs in the
+AST 3.0 (Carve 0.2.0 writes 2.0) defines node types, fields, equality,
+positions, reader checks and migration. Author spelling that should not affect tree equality belongs in the
 source-layout sidecar. The writer produces canonical source from a tree and
 reports when a supplied tree has no faithful source spelling. This gives
 editors and converters a clear boundary between meaning and source layout. See
@@ -620,7 +621,7 @@ it permits. The extension interface remains provisional for Carve 0.2.0.
 
 ### Make claims testable
 
-The ten documents have numbered clauses and a shared corpus of examples, extra
+The specification documents have numbered clauses and a shared corpus of examples, extra
 clause cases and refused trees. Data tables state finite sets such as options
 and lint codes. The specification checks internal consistency, while each
 engine tests its own result against those cases. A passing case is narrow
@@ -896,12 +897,13 @@ where 0.2 changed or removed it, the note says what 0.2 does instead.
 
 ### AST contract (0.1 PART 12 §5 to §16) {#ast-contract}
 
-AST 2.0 is ported from the contract 2.0 draft of 0.1 PART 12. Several fields
-these notes discuss changed on the way.
+The 0.2 tree contract (AST 3.0; Carve 0.2.0 wrote 2.0) is ported from the
+contract 2.0 draft of 0.1 PART 12. Several fields these notes discuss changed
+on the way.
 
 - CARVE-P12-023: a table of contents, a go-to-definition jump and a
   cross-document index each need the exact generated heading id, not a
-  plausible one. AST 2.0 publishes it in the heading field `generatedId`,
+  plausible one. The 0.2 tree publishes it in the heading field `generatedId`,
   never in `attrs.id` (C2-A-134).
 - CARVE-P12-026: hoisting reads like a violation of PART 11 §6 (a spelling the
   AST records is the author's), and is not one. It is accepted for footnotes
@@ -916,7 +918,7 @@ these notes discuss changed on the way.
   as false would say loose, the opposite of the default, while an absent
   `loose` means derived, which is the truth. It follows `list.bareMarker`, the
   other field that records an authored distinction the default spelling
-  cannot express. AST 2.0 drops the field: a `definition_list` has no spacing
+  cannot express. The 0.2 tree drops the field: a `definition_list` has no spacing
   field, and a renderer reads the blocks of each description (C2-A-064).
 - CARVE-P12-068 (c): refusing `{"type":"widget"}` inside `attrs.keyValues`
   would refuse a document the engine's own parser produced.
@@ -926,7 +928,7 @@ these notes discuss changed on the way.
   together because a partition missing one of them describes no structure:
   the omission would have to be read as a zero, and a zero head is a claim
   rather than a silence. An absent `rowGroups` is why the field breaks
-  nothing. AST 2.0 chose the other shape: the partition is held by
+  nothing. The 0.2 tree chose the other shape: the partition is held by
   `table_head`, `table_body` and `table_foot` nodes and the rows each holds,
   and no node carries a count of head rows (C2-A-086, C2-A-088).
 - CARVE-P12-035 `figure_group`: a `panels` array repeating the children would
@@ -934,7 +936,7 @@ these notes discuss changed on the way.
   counts-not-copies rule makes unrepresentable. A consumer telling a group from
   a `figure` by probing for the missing `target` would break silently the day
   either shape grows a field, which is why the group is a new type rather than
-  a target-less `figure`. AST 2.0 keeps `figure_group` as its own block type,
+  a target-less `figure`. The 0.2 tree keeps `figure_group` as its own block type,
   with its caption in its own slot (C2-A-082).
 
 ### Carve writer (0.1 PART 11 §6 to §8) {#carve-writer}

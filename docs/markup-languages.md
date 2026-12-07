@@ -233,9 +233,9 @@ In Carve, as in Djot, a list directly under a line of paragraph text needs a bla
 | GFM | Complex | CommonMark plus extensions |
 | AsciiDoc | Complex | Large spec |
 | reST | Complex | Large spec |
-| Carve 0.2 | Moderate | ten documents of numbered clauses, JSON data tables and a conformance corpus that every example belongs to |
+| Carve 0.2 | Moderate | documents of numbered clauses, JSON data tables and a conformance corpus that every example belongs to |
 
-A familiar spelling does not guarantee the same parse: container ownership, delimiter pairing and fallback rules belong to each language's specification. Carve 0.2 also defines a JSON document tree (AST 2.0), a canonical writer, an HTML import path and a command line that every engine offers.
+A familiar spelling does not guarantee the same parse: container ownership, delimiter pairing and fallback rules belong to each language's specification. Carve 0.2 also defines a JSON document tree (AST 3.0; Carve 0.2.0 writes 2.0), a canonical writer, an HTML import path and a command line that every engine offers.
 
 ## Recommendations
 
@@ -255,4 +255,4 @@ A familiar spelling does not guarantee the same parse: container ownership, deli
 
 Use the format required by the system that will publish or edit the document. For existing Markdown, see [Coming from Markdown](./migrate-from-markdown); the 0.2 migration path goes through HTML and the HTML importer, with engine-specific import helpers for Markdown, GFM and Djot. Read [Upgrading from 0.1](./upgrade-0-2) before converting 0.1 Carve documents. For a new Carve implementation, start with [Implementing Carve](./implementing-carve), and see the [0.2 specification index](./grammar).
 
-**Specification (external):** [Inline syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md), [Block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md) (C2-B-151, C2-B-171, C2-B-182), [AST 2.0](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md), [HTML import](https://github.com/markup-carve/carve/blob/main/spec/0.2/import-html.md), [Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md), [Upgrading from 0.1](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md).
+**Specification (external):** [Inline syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md), [Block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md) (C2-B-151, C2-B-171, C2-B-182), [AST 3.0](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md), [HTML import](https://github.com/markup-carve/carve/blob/main/spec/0.2/import-html.md), [Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md), [Upgrading from 0.1](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md).

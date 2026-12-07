@@ -4,19 +4,19 @@ description: The render, import, AST and format paths of the Carve 0.2 command l
 
 # Supported CLI paths
 
-The Carve 0.2 command line has one specified render target, HTML, and two specified import sources, HTML and BBCode. The BBCode contract is staged while engine ports and pins catch up. It also reads and writes versioned AST JSON and canonical Carve source through separate commands. Every engine calls the program `carve`.
+The Carve 0.2 command line has one specified render target, HTML, and two specified import sources, HTML and BBCode. The BBCode conformance cases are still staged outside the shared readiness gate. It also reads and writes versioned AST JSON and canonical Carve source through separate commands. Every engine calls the program `carve`.
 
 | Input | Command | Output |
 | --- | --- | --- |
 | Carve source | `carve render` | HTML |
-| 2.0 AST JSON | `carve render --from-ast` | HTML |
-| Carve source | `carve ast` | 2.0 tree JSON |
+| 3.0 AST JSON (Carve 0.2.0: 2.0) | `carve render --from-ast` | HTML |
+| Carve source | `carve ast` | 3.0 tree JSON |
 | Carve source | `carve fmt` | Canonical Carve source |
-| 2.0 AST JSON | `carve fmt --from-ast` | Canonical Carve source, with reported losses |
+| 3.0 AST JSON | `carve fmt --from-ast` | Canonical Carve source, with reported losses |
 | Carve source with includes | `carve flatten` | One canonical Carve document with every include expanded |
 | HTML | `carve import --from html` | Carve source, with reported losses |
 | BBCode | `carve import --from bbcode` | Carve source, with reported losses |
-| 1.x or draft AST JSON | `carve migrate-ast` | 2.0 tree or envelope JSON |
+| 1.x, 2.x or draft AST JSON | `carve migrate-ast` | 3.0 tree or envelope JSON |
 
 `carve lint`, `carve diagnostics` and `carve fix` read Carve source too; they report on it or apply lint fixes rather than convert it. `carve` with no command is `carve render`.
 

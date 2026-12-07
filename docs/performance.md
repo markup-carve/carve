@@ -1,12 +1,12 @@
 ---
-description: How 0.2 performance will be measured, and where the 0.1 engines stood on render speed.
+description: Where the Carve 0.2 throughput results live, how to measure performance, and where the 0.1 engines stood on render speed.
 ---
 
 # Performance
 
 This page is about **speed**: how fast the engines render HTML, and how they compare with the Markdown, CommonMark and Djot engines of the same language. For correctness and conformance across the implementations, see the [comparison methodology](./implementation-comparison-methodology), which measures a different axis (corpus pass rate, cross-implementation differences, extension surface).
 
-The 0.2 reference engine and specification are still changing, and no 0.2 throughput has been measured yet. Every number on this page was measured on 0.1 engines rendering 0.1 syntax. Those figures are kept as history and as a baseline for the 0.2 rerun; they are not 0.2 results.
+Carve 0.2 throughput is measured in [carve-bench](https://github.com/markup-carve/carve-bench): its README and the [benchmark site](https://markup-carve.github.io/carve-bench/) hold the current 0.2 results against the 0.1 engines and the peers of each language, with the run date, machine and engine commits. Read the numbers there; this page does not copy them. Every number on this page was measured on 0.1 engines rendering 0.1 syntax and is kept as history; none of it is a 0.2 result.
 
 ## Benchmark method for 0.2
 
@@ -14,7 +14,7 @@ Measure the same valid 0.2 source across implementations at the same spec pin. R
 
 For growth checks, use several input sizes and report both elapsed time and output agreement with the [0.2 corpus](./conformance). A fast renderer that produces a different result is not a comparable implementation. The writer's work bound and the specified limits are separate conformance requirements, not throughput claims.
 
-See [carve-bench](https://github.com/markup-carve/carve-bench) for the cross-engine benchmark harness.
+[carve-bench](https://github.com/markup-carve/carve-bench) is the cross-engine benchmark harness; its README explains what each engine builds and why the fastest peers are not like-for-like.
 
 > [!NOTE]
 > Throughput numbers are machine- and load-dependent. Absolute MB/s drift between runs on a loaded machine; the **ratios** between engines on the same run are the stable signal. Read the tables as "carve is roughly X% of engine Y", not as a fixed MB/s guarantee.

@@ -6,7 +6,7 @@ description: Projects that work with Carve, with their version boundaries.
 
 Everything that parses, displays, edits or converts Carve, grouped by role. All of it lives under the [markup-carve](https://github.com/markup-carve) organization.
 
-The JavaScript, PHP and Rust engines read 0.2 from their 0.2.0 release on. Many other integrations were written for 0.1 engines: a link here does not claim 0.2 support, and the project descriptions below were written for the 0.1 line unless a row says otherwise. Check each project's engine version before using it with 0.2 documents. The 0.2 reference implementation is [carve-js](https://github.com/markup-carve/carve-js), and its portable contract is in the [0.2 specification](./grammar). For how engines are compared against one spec pin, and the dated 0.1 measurements, see [Implementation comparison methodology](./implementation-comparison-methodology).
+The JavaScript, PHP and Rust engines read 0.2 from their 0.2.0 release on, and the integrations below pin a 0.2 engine unless a row is marked *0.1*. Pins move with each release, so check the engine version a project names before using it with 0.2 documents. The 0.2 reference implementation is [carve-js](https://github.com/markup-carve/carve-js), and its portable contract is in the [0.2 specification](./grammar). For how engines are compared against one spec pin, and the dated 0.1 measurements, see [Implementation comparison methodology](./implementation-comparison-methodology).
 
 ## Parsers
 
@@ -21,7 +21,7 @@ The engines that turn Carve source into an AST and HTML. Conformance is measured
 
 ## Language bindings
 
-Higher-level bindings and satellite packages that wrap one of the engines. Their language support does not imply that their bundled engine reads 0.2.
+Higher-level bindings and satellite packages that wrap one of the engines. Each one pins the engine release it bundles.
 
 On the 0.1 line, a binding over carve-rs exposed the complete core output surface: HTML, Markdown, plain text, ANSI, canonical Carve and the published AST. Importers were optional, but each binding declared every HTML, Markdown, Djot and BBCode importer as either implemented or out of scope. A machine-readable declaration, `resources/binding-contract.json` on the `0.1` branch, checked that the required output set was exact, that every importer had exactly one declaration, and that both kinds of declaration held against the source each binding shipped. The main branch carries no binding contract for 0.2, and in 0.2 Markdown, plain text and ANSI exports are engine behavior rather than specified output.
 
@@ -112,18 +112,18 @@ Render Carve documents to formats beyond HTML, or extract Carve from other forma
 
 Conversions between the Carve AST and another document model, in both directions. These are keyed by bridge rather than by repository, because one of them lives inside an engine rather than in a package of its own. Why the boundary sits at the AST, and what a bridge owes its caller: [Format conversion](./format-bridges).
 
-AST 2.0 is a new contract, so a bridge written against the 0.1 AST needs an explicit migration or port before it reads 0.2 trees. The directions below describe the 0.1 bridges.
+AST 3.0 (Carve 0.2.0 writes 2.0) is a new contract, so a bridge written against the 0.1 AST needs an explicit migration or port before it reads 0.2 trees.
 
 | Bridge | Model | Runtime | Carve to it | It to Carve |
 |---|---|---|---|---|
 | [pandoc-carve](https://github.com/markup-carve/pandoc-carve) | Pandoc AST | Node and `pandoc` | Yes, every pandoc writer | Yes, everything pandoc reads |
-| [unified-carve](https://github.com/markup-carve/unified-carve) | mdast (unified / remark) | Node | Yes, `carveParse` (not released yet) | Not yet |
+| [unified-carve](https://github.com/markup-carve/unified-carve) | mdast (unified / remark) | Node | Yes, `carveParse` (not released yet) | Not yet. *0.1*: still pins a 0.1 carve-js commit. |
 | [carve-grammars](https://github.com/markup-carve/carve-grammars) | ProseMirror / Tiptap | Node | Yes, `carveToProseMirror` | Yes, `serializeToCarve` |
 | [carve-php](https://github.com/markup-carve/carve-php/blob/main/docs/prosemirror.md) | ProseMirror / Tiptap | PHP | Yes, `ProseMirrorRenderer` | Yes, `ProseMirrorToCarve` |
 
 The same editor model is reached from two runtimes on purpose: an editor needs the model in whatever runtime the application already has. The carve-php pair is what lets a Tiptap editor in the browser and PHP rendering in a queue worker share one stored document with no Node runtime anywhere in the pipeline. carve-grammars owns the shared `CarveKit` schema and the name map both sides read.
 
-carve-js and carve-rs have no bridge of their own. On the 0.1 line their `prosemirror` HTML import adapter was a different job at a different stage; 0.2 specifies HTML import only (see [HTML import](./html-import)).
+carve-js and carve-rs have no bridge of their own. On the 0.1 line their `prosemirror` HTML import adapter was a different job at a different stage; 0.2 specifies HTML and BBCode import (see [HTML import](./html-import) and [BBCode import](./bbcode-import)).
 
 ## Extensions
 
@@ -136,12 +136,12 @@ Opt-in extensions outside the core. The 0.2 extension interface is provisional, 
 
 ## Evidence & benchmarks
 
-Measurements of the language and its engines, each published as a website built from committed results. Historical 0.1 figures do not measure 0.2. Use the [0.2 conformance cases](./conformance) and a new benchmark run.
+Measurements of the language and its engines, each published as a website built from committed results. Historical 0.1 figures do not measure 0.2; for 0.2 conformance use the [0.2 conformance cases](./conformance).
 
 | Project | Website | Description |
 |---|---|---|
-| [carve-conformance](https://github.com/markup-carve/carve-conformance) | [Conformance](https://markup-carve.github.io/carve-conformance/) | Machine-checked models of Carve parsing rules and cross-format AST compatibility, compared with the reference implementations. |
-| [carve-bench](https://github.com/markup-carve/carve-bench) | [Bench](https://markup-carve.github.io/carve-bench/) | Cross-engine render performance benchmarks (carve-js, carve-php, carve-rs). |
+| [carve-conformance](https://github.com/markup-carve/carve-conformance) | [Conformance](https://markup-carve.github.io/carve-conformance/) | *0.1*: machine-checked models of Carve parsing rules and cross-format AST compatibility, compared with the reference implementations. Its models still read the 0.1 specification. |
+| [carve-bench](https://github.com/markup-carve/carve-bench) | [Bench](https://markup-carve.github.io/carve-bench/) | Cross-engine render performance benchmarks (carve-js, carve-php, carve-rs), with Carve 0.2 results. |
 | [pandoc-format-fidelity](https://github.com/markup-carve/pandoc-format-fidelity) | [Fidelity](https://markup-carve.github.io/pandoc-format-fidelity/) | How much of a document survives a pandoc conversion, per format and feature, including the pandoc-carve bridge. |
 
 ## AI / agent tooling
@@ -167,4 +167,4 @@ Lists, installation helpers and sandboxes. Check which Carve version each uses.
 
 Building something new? See [Implementing Carve](./implementing-carve). External tools are welcome in [awesome-carve](https://github.com/markup-carve/awesome-carve) even if they do not live in the org.
 
-**Specification (external):** [AST 2.0](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md) and [Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md) (C2-T-003) define what an integration should exchange; [Extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md), [HTML import](https://github.com/markup-carve/carve/blob/main/spec/0.2/import-html.md).
+**Specification (external):** [AST 3.0](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md) and [Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md) (C2-T-003) define what an integration should exchange; [Extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md), [HTML import](https://github.com/markup-carve/carve/blob/main/spec/0.2/import-html.md).

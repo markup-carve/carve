@@ -5,7 +5,7 @@ description: Where to find the 0.2 syntax and processing rules.
 
 # Carve 0.2 specification
 
-The Carve 0.2 specification is a set of ten documents of numbered clauses, plus
+The Carve 0.2 specification is a set of documents of numbered clauses, plus
 JSON tables and schemas for the rules that have the shape of a table. It lives
 in `spec/0.2/` on the `main` branch of this repository and is released as
 0.2.0. The status page records the release, provisional parts and freeze candidate
@@ -27,23 +27,23 @@ which lines interrupt a paragraph or which options exist, into JSON tables an
 engine can load or generate code from.
 :::
 
-## The ten documents
+## The documents {#the-ten-documents}
 
 | Document | Clause prefix | Defines |
 |---|---|---|
 | `syntax-blocks.md` | `C2-B-` | Lines, containers, paragraphs and interrupters, lists, quotes, divs, definitions, captions, tables, frontmatter |
 | `syntax-inline.md` | `C2-I-` | Delimiters and pairing, escapes, links, references, footnotes, sigils, smart punctuation |
 | `html.md` | `C2-H-` | Resolution, HTML output, render options, profiles, roundtrip carriers |
-| `ast.md` | `C2-A-` | The 2.0 tree, its JSON form, equality, reader checks and migration from 1.x |
+| `ast.md` | `C2-A-` | The 3.0 tree (Carve 0.2.0 writes 2.0), its JSON form, equality, reader checks and migration from 1.x and 2.x |
 | `writer.md` | `C2-W-` | The canonical writer, `carve fmt`, escaping, diagnostics and lint |
 | `source-layout.md` | `C2-L-` | The optional sidecar of spelling facts beside a tree |
 | `includes.md` | `C2-N-` | Include expansion, resolvers, limits and dependency reports |
-| `import-html.md` | `C2-M-` | HTML to a 2.0 tree and canonical Carve source |
+| `import-html.md` | `C2-M-` | HTML to a 3.0 tree and canonical Carve source |
 | `tooling.md` | `C2-T-` | The library calls and command line every engine offers, flags, exit codes and reports |
 | `extensions.md` | `C2-X-` | Extension registration, transforms and the standard extensions |
 
 The extension mechanism is provisional and may still change within 0.2.x. The
-other nine documents are normative at tag `0.2.0`; their text changes only by
+other documents are normative at tag `0.2.0`; their text changes only by
 a ruling recorded with its reason.
 
 Beside them, `UPGRADING.md` maps every 0.1 behavior to its 0.2 counterpart for
@@ -132,7 +132,7 @@ JSON Schema in `data/schemas/` that says what every field means. Among them:
 | `lint-rules.json` | Every diagnostic code, with its channel, severity and reference message |
 | `cli.json` | The commands, flags, failure categories and library calls of the tooling document |
 | `import-html.json` | What the importer makes of each HTML element and attribute, its codes, and what a render without carriers loses |
-| `ast-schema.json`, `layout-schema.json` | The JSON Schemas of the 2.0 tree and of the source-layout sidecar |
+| `ast-schema.json`, `layout-schema.json` | The JSON Schemas of the 3.0 tree and of the source-layout sidecar |
 | `upgrade-map.json` | The machine-readable 0.1 to 0.2 upgrade map |
 
 The data directory's README lists every file. The schemas check the shape of a
@@ -141,9 +141,9 @@ states in prose, such as position ordering and id references.
 
 ## Conformance corpus
 
-Every example of the ten documents is also an entry of the shared corpus in
+Every example of these documents is also an entry of the shared corpus in
 `spec/0.2/conformance/`, next to clause cases written for inputs no example
-covers, trees a 2.0 reader must refuse, and the standard extension cases. The
+covers, trees a 3.0 reader must refuse, and the standard extension cases. The
 [conformance page](./conformance) explains the files and how an engine runs
 them.
 
@@ -186,4 +186,4 @@ explains one part of the writer document in detail, the
 [examples](./examples) show the HTML for each construct. For 0.1 source, use the
 0.1 specification on the `0.1` branch.
 
-**Specification (external):** [the 0.2 specification](https://github.com/markup-carve/carve/blob/main/spec/0.2/README.md), [release status and freeze candidate history](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md), [what is not frozen](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md#what-is-not-frozen), [block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md), [inline syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md), [HTML](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md), [AST 2.0](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md), [writer](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md), [source layout](https://github.com/markup-carve/carve/blob/main/spec/0.2/source-layout.md), [includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md), [HTML import](https://github.com/markup-carve/carve/blob/main/spec/0.2/import-html.md), [tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md), [extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md), [upgrading from 0.1](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md), [data tables](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/README.md), [conformance corpus](https://github.com/markup-carve/carve/blob/main/spec/0.2/conformance/README.md), [0.1 specification](https://github.com/markup-carve/carve/tree/0.1/resources/spec).
+**Specification (external):** [the 0.2 specification](https://github.com/markup-carve/carve/blob/main/spec/0.2/README.md), [release status and freeze candidate history](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md), [what is not frozen](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md#what-is-not-frozen), [block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md), [inline syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md), [HTML](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md), [AST 3.0](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md), [writer](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md), [source layout](https://github.com/markup-carve/carve/blob/main/spec/0.2/source-layout.md), [includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md), [HTML import](https://github.com/markup-carve/carve/blob/main/spec/0.2/import-html.md), [tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md), [extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md), [upgrading from 0.1](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md), [data tables](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/README.md), [conformance corpus](https://github.com/markup-carve/carve/blob/main/spec/0.2/conformance/README.md), [0.1 specification](https://github.com/markup-carve/carve/tree/0.1/resources/spec).

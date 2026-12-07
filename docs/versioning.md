@@ -28,7 +28,7 @@ In the JavaScript package, `VERSION` is the package release version. `SPEC_VERSI
 
 ### AST versions
 
-A tree carries `astVersion: "3.0"` since Carve 0.2.1, which made node identity the core `id` field; Carve 0.2.0 wrote `"2.0"`. The AST version has the form `major.minor` and versions the tree contract, not the language:
+A tree carries `astVersion: "3.0"` from Carve 0.2.1 on, which makes node identity the core `id` field; Carve 0.2.0 writes `"2.0"`. 0.2.1 is not released yet; the published packages are 0.2.0. The AST version has the form `major.minor` and versions the tree contract, not the language:
 
 - A **major** version may remove, rename or reinterpret a field or a node type. Each major version ships a migration function from the previous one.
 - A **minor** version within 3.x adds only optional declared extensions, extension nodes with a fallback, and namespaced `data`. It adds no core field and no core node type, so a new construct first arrives as an extension node with a fallback and becomes a core node at the next major version.

@@ -4,6 +4,10 @@ description: "Compatibility report for the ownership-first container state model
 
 # Container ownership experiment
 
+::: info Historical: Carve 0.1
+This report records an experiment on the 0.1 line, run against the 0.1 executable oracle and corpus, which `main` no longer carries. It is kept as history and is not updated for Carve 0.2. For current rules, read the [Carve 0.2 specification index](../grammar).
+:::
+
 For the current clause and collector map, see [Container ownership procedure
 map](../ownership-procedure). This report records the earlier state-split experiment.
 

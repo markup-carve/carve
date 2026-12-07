@@ -115,7 +115,7 @@ See [Security: How Carve compares on security](./security#how-carve-compares-on-
 - **Markdown:** broad parser and platform support; advanced document features depend on the selected Markdown variant or plugins.
 - **Djot:** specified parsing rules, attributes, tables and footnotes with a smaller implementation ecosystem.
 - **MDX:** Markdown combined with JavaScript components; suitable when the document source is also application code and authored components are the central workflow.
-- **Carve:** built-in cross-references, captions, table spans, a specified HTML output and a defined document tree (AST 2.0), with separate JavaScript, PHP and Rust implementations. A host can register extensions, and core source stays readable without them.
+- **Carve:** built-in cross-references, captions, table spans, a specified HTML output and a defined document tree (AST 3.0; Carve 0.2.0 writes 2.0), with separate JavaScript, PHP and Rust implementations. A host can register extensions, and core source stays readable without them.
 
 See [Technical rationale](./technical-rationale) for parsing decisions and [Divergence from Djot](./divergence-from-djot) for syntax changes.
 

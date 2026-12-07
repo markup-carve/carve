@@ -37,8 +37,8 @@ Every 0.2 engine offers the same library calls and the same `carve` program, wit
 - parsing Carve and rendering HTML;
 - canonical formatting back to Carve with `carve fmt`, and writing Carve from a tree;
 - lint, with the same rule ids, severities and meanings;
-- AST 2.0 JSON, reading and writing, and `carve migrate-ast` for stored 1.x trees;
-- HTML import with `carve import --from html`;
+- AST 3.0 JSON (Carve 0.2.0 writes 2.0), reading and writing, and `carve migrate-ast` for stored 1.x and 2.x trees;
+- HTML and BBCode import with `carve import --from html` and `--from bbcode`;
 - includes, with `carve flatten` to expand them;
 - the built-in URL policy and rendering profiles;
 - diagnostics for refused, lossy or degraded operations.
@@ -47,11 +47,11 @@ A shared language contract does not require identical package names or framework
 
 ## Output formats
 
-The 0.2 specification requires HTML, canonical Carve source and AST 2.0. Every engine also offers Markdown, plain text and ANSI export through its library and `carve render --to markdown`, `--to plain` and `--to ansi`, but their output is engine behavior outside the specification. Do not rely on two engines writing the same Markdown or plain text.
+The 0.2 specification requires HTML, canonical Carve source and AST 3.0. Every engine also offers Markdown, plain text and ANSI export through its library and `carve render --to markdown`, `--to plain` and `--to ansi`, but their output is engine behavior outside the specification. Do not rely on two engines writing the same Markdown or plain text.
 
 If an output cannot express a Carve feature, the renderer follows the [graceful-degradation rules](./graceful-degradation) and reports the loss where the API provides diagnostics.
 
-For importing, the common 0.2 contract is HTML import. The JavaScript reference engine also offers Markdown, GFM and Djot importers outside the specification. For DOCX, LaTeX, Typst, EPUB and other publishing formats, use a tool described in [Format conversion](./format-bridges).
+For importing, the common 0.2 contract is HTML and BBCode import. The JavaScript reference engine also offers Markdown, GFM and Djot importers outside the specification. For DOCX, LaTeX, Typst, EPUB and other publishing formats, use a tool described in [Format conversion](./format-bridges).
 
 ## Optional features
 
@@ -67,15 +67,9 @@ Use the latest compatible release of your chosen implementation. A release may t
 
 ### Measured 0.2 readiness
 
-On November 20, 2026, at 08:44 UTC, the 0.2 readiness gate replayed the 0.2 corpus through the engine `next2` heads below. Each cell is passing cases over total cases; no case failed or was unsupported.
+The [Carve 0.2 readiness workflow](https://github.com/markup-carve/carve/actions/workflows/next2-readiness.yml) replays the 0.2 conformance corpus, staged files aside, through the `main` heads of carve-js, carve-php and carve-rs on every push to the specification's `main` and every night. Its latest run is the current readiness evidence; a red run means an engine regressed.
 
-| Engine | Commit | Clause cases | Examples | Trees | Extensions |
-|---|---|---:|---:|---:|---:|
-| carve-js | `1acf5564` | 1347/1347 | 657/657 | 705/705 | 94/94 |
-| carve-php | `9766b867` | 1347/1347 | 657/657 | 705/705 | 94/94 |
-| carve-rs | `19f0453d` | 1347/1347 | 657/657 | 705/705 | 94/94 |
-
-The corpus has grown since that run, and the rulings of November 21 reopened parts of the candidate, so treat the table as dated evidence for those cases only.
+The last per-engine case counts published here were measured on November 20, 2026, against the engines' former `next2` branches. The corpus has grown since, so those counts are dated; the status page of the specification keeps that record under "Engine readiness, 20 November 2026" (linked below).
 
 ### Measured on 0.1 engines
 
@@ -83,6 +77,6 @@ On October 25, 2026, the pinned 0.1 engines each passed 3,249 scored core fixtur
 
 ## Performance
 
-Runtime startup, process invocation and embedding strategy often matter more than parser throughput for small documents. Compare implementations inside your own application rather than treating CLI timings from another machine as a benchmark. See [Performance](./performance) for the measurements Carve publishes, which are 0.1 measurements until a 0.2 benchmark rerun, and how to read them.
+Runtime startup, process invocation and embedding strategy often matter more than parser throughput for small documents. Compare implementations inside your own application rather than treating CLI timings from another machine as a benchmark. See [Performance](./performance) for the measurements Carve publishes and how to read them.
 
 **Specification (external):** [Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md) (C2-T-001 to C2-T-005), [Writer, out of scope](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md#out-of-scope), [Extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md), [Status, engine readiness](https://github.com/markup-carve/carve/blob/main/spec/0.2/STATUS.md#engine-readiness-20-november-2026).

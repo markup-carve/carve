@@ -7,13 +7,13 @@ description: Retired readings and compatibility evidence kept outside the curren
 
 ## Carve 0.2 freeze candidate
 
-Carve 0.2 is a new specification, developed on `main`. Its status page records the freeze candidates and their content commits. Carve 0.2.0 was released after that candidate history. The ten documents, introduced on the [specification map](./grammar#the-ten-documents), replace the 0.1 `CARVE-P` clause namespace with distinct identifiers:
+Carve 0.2 is a new specification, developed on `main`. Its status page records the freeze candidates and their content commits. Carve 0.2.0 was released after that candidate history. The specification documents, introduced on the [specification map](./grammar#the-ten-documents), replace the 0.1 `CARVE-P` clause namespace with distinct identifiers:
 
 | Document | Clause prefix | Subject |
 |---|---|---|
 | Syntax blocks | `C2-B` | Lines, containers and tables |
 | Syntax inline | `C2-I` | Inline parsing and resolution |
-| AST | `C2-A` | Tree contract 2.0 |
+| AST | `C2-A` | Tree contract 3.0 (Carve 0.2.0: 2.0) |
 | HTML | `C2-H` | Rendering |
 | Writer | `C2-W` | Canonical source, fmt and lint |
 | Source layout | `C2-L` | Layout sidecar |

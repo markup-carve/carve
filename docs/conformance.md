@@ -59,13 +59,15 @@ the 0.1 docs; they measured a different corpus with different rules.
 ## The corpus
 
 The corpus is plain JSON in `spec/0.2/conformance/`, with one JSON Schema
-(`schema.json`) for its three main files:
+(`schema.json`) for its core files. The corpus README, linked at the end of
+this page, lists every file, including the staged ones that the readiness gate does not
+load yet. The main files:
 
 | File | Holds | Made by |
 |---|---|---|
-| `examples.json` | Every example of the ten specification documents | Generated from the documents; not edited by hand |
+| `examples.json` | Every example of the specification documents | Generated from the documents; not edited by hand |
 | `clause-cases.json` | Inputs a clause decides that no example covers | Curated by hand |
-| `refused-trees.json` | Trees a 2.0 reader must refuse | Generated from the tree fixtures |
+| `refused-trees.json` | Trees a 3.0 reader must refuse (Carve 0.2.0: 2.0) | Generated from the tree fixtures |
 | `extensions.json` | The HTML of the standard extensions | Curated by hand; outside the schema |
 
 An engine needs a JSON reader and a loop: for each entry, run the operation its
@@ -151,7 +153,7 @@ differ on it without failing.
 
 Each refused tree has the clauses it breaks, a reason, and `refusedBy`: `schema`
 when the AST JSON Schema refuses it, or `reader` when only a reader check beyond
-the schema does. A 2.0 reader must refuse every one with `CarveTreeError`, and
+the schema does. A 3.0 reader must refuse every one with `CarveTreeError`, and
 where the entry gives a `path`, the error must point at that node or a field
 below it.
 
@@ -174,18 +176,28 @@ below it.
   names, and the runner registers the real thing.
 
 A minimal runner for the render cases, against the JavaScript engine, looks like
-this. A real runner also handles the other kinds, refusals, resolver files and
-the host registrations some cases need:
+this. It skips the cases that render a `tree` instead of source, the cases with
+resolver files, and the cases whose options name host code such as extensions;
+a real runner handles those too, along with the other kinds and refusals:
 
 ```js
 import { readFileSync } from 'node:fs'
 import { render } from '@markup-carve/carve'
 
+// Options that hold host code name it in the corpus; a real runner builds it.
+const hostCode = ['extensions', 'renderers', 'codeBlockRenderer']
+
 const { cases } = JSON.parse(readFileSync('spec/0.2/conformance/clause-cases.json', 'utf8'))
 for (const c of cases) {
-  if ((c.kind ?? 'render') !== 'render' || c.expected.html === undefined || c.files || c.host) continue
+  if ((c.kind ?? 'render') !== 'render' || c.expected.html === undefined) continue
+  if (c.tree || c.files || c.host || hostCode.some((name) => name in (c.options ?? {}))) continue
   let html
-  try { html = render(c.input, c.options) } catch (error) { html = `refused: ${error.name}` }
+  try {
+    html = render(c.input, c.options)
+  } catch (error) {
+    // A render refused under strictLosses writes no HTML (C2-H-130).
+    html = error.name === 'CarveRenderError' ? '' : `refused: ${error.name}`
+  }
   if (html.trimEnd() !== c.expected.html.trimEnd()) console.log(c.id)
 }
 ```

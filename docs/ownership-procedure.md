@@ -26,7 +26,7 @@ Columns count code points from 0, starting behind the quote marks of the open qu
 
 ## Decision order
 
-The role of a line depends only on that line, the stack of open blocks, and five facts about the lines directly above: whether this is line 1, the pending attribute lines, the number of blank lines directly above, the block that closed directly above, and the blank lines held back at the end of an opaque body (C2-B-001). A pending attribute line is the only block fact that waits for a later line. Each line goes through the steps below once, in order. No family, depth or marker adds a second way to belong.
+The role of a line depends only on that line, the stack of open blocks, and a few facts about the lines directly above: whether this is line 1, the pending attribute lines, a pending plus form, the number of blank lines directly above, the block that closed directly above, and the blank lines held back at the end of an opaque body (C2-B-001). A pending attribute line and a pending plus form are the only block facts that wait for a later line (C2-B-092, C2-B-243). Each line goes through the steps below once, in order. No family, depth or marker adds a second way to belong.
 
 ## S1 Payload
 

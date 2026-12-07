@@ -4,6 +4,10 @@ description: "Early syntax notes. Historical and not normative for Carve 0.2."
 
 # Original Syntax Write-up
 
+::: info Historical: Carve 0.1
+This page describes the 0.1 line. It is kept as history and is not updated for Carve 0.2.
+:::
+
 > **Non-normative.** This page is explanatory prose from the 0.1 design. The
 > normative specification of Carve 0.2 is [`spec/0.2/`](https://github.com/markup-carve/carve/tree/main/spec/0.2).
 > References below to `resources/grammar.ebnf` and `tests/corpus` name 0.1

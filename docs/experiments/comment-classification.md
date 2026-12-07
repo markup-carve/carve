@@ -4,6 +4,10 @@ description: "Compatibility report for classifying comments before visible block
 
 # Comment classification experiment
 
+::: info Historical: Carve 0.1
+This report records an experiment on the 0.1 line, run against the 0.1 executable oracle and corpus, which `main` no longer carries. It is kept as history and is not updated for Carve 0.2. For current rules, read the [Carve 0.2 specification index](../grammar).
+:::
+
 This report records the compatibility gate for [carve#1731](https://github.com/markup-carve/carve/issues/1731). The executable oracle now recognizes line and fenced comments as layout-transparent tokens after opaque-context handling and before visible block ownership.
 
 The token retains its kind and complete source extent. Visible classification skips that extent. The surrounding frame then applies the comment boundary from #1730: the container remains open and its paragraph closes.

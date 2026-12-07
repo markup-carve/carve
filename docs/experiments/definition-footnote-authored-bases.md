@@ -4,6 +4,10 @@ description: "Compatibility report for authored block bases in definition and fo
 
 # Definition and footnote authored-base experiment
 
+::: info Historical: Carve 0.1
+This report records an experiment on the 0.1 line, run against the 0.1 executable oracle and corpus, which `main` no longer carries. It is kept as history and is not updated for Carve 0.2. For current rules, read the [Carve 0.2 specification index](../grammar).
+:::
+
 This report records the decision gate for [carve#1729](https://github.com/markup-carve/carve/issues/1729). The executable oracle exposes `parse(source, { authoredBodyBases: true })` while the released reading remains available with `false` during the experiment commit.
 
 Lines are first stripped to the container body's minimum column: 3 for a definition description and 2 for a footnote. A recognized opener farther right establishes a local `block_base`. Lines at or beyond that base are stripped relative to it until the source returns left of the base. Payload indentation beyond the opener is retained.
