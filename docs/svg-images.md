@@ -6,7 +6,7 @@ description: "The img fence: rendering a sanitized inline SVG from a source bloc
 
 The standard `imgFence` extension renders an SVG image from SVG source written in a fenced block. The extension sanitizes the SVG and writes it as a sandboxed `<img>`, so the source block becomes a picture instead of a listing. It is the safe way to put SVG on a page without raw HTML, which 0.2 escapes by default.
 
-`imgFence` is an extension: off by default, and turned on by the host.
+`imgFence` is an extension: it is off by default, and the site or tool that renders your page decides whether to turn it on. If your page shows the SVG source as a code block instead of a picture, the feature is not turned on there. See [Enabling](#enabling).
 
 <!-- carve-example {"extensions":["imgFence"]} -->
 ::: compare
@@ -32,7 +32,7 @@ When the SVG is a trusted file of its own, an ordinary image reference is simple
 ![Diagram of the process](process.svg)
 ```
 
-The host's URL policy decides which image addresses are allowed, and the file is delivered like any other image.
+The site's URL rules decide which image addresses are allowed, and the file is delivered like any other image.
 
 ## How the image is written
 
@@ -59,11 +59,29 @@ Put the attributes on the line above the fence, because a fence opener carries n
 ```
 :::
 
-## Inline mode is gone
+## No inline SVG
 
-In 0.1 the extension had two modes. The default sandbox mode wrote the `<img>` described above. An opt-in inline mode, turned on by the host with `allowInline` and requested by the author with `{inline}`, wrote a live `<svg>` element into the page so that `currentColor`, CSS classes and dark mode applied to it.
+The image is always a sandboxed `<img>`, so page CSS such as `currentColor` or dark mode does not reach inside it. An `{inline}` flag on the attribute line does not change that: it is written on the `<img>` as an ordinary attribute and has no effect.
 
-The 0.2 standard extension has only the sandbox mode. An `{inline}` flag on the attribute line changes nothing, and the image is still a sandboxed `<img>`. A host that needs themeable inline icons registers its own extension for them, or serves the icons as trusted assets from its templates.
+<!-- carve-example {"extensions":["imgFence"]} -->
+::: compare
+````crv
+{inline}
+```img
+<svg viewBox="0 0 4 4"><rect width="4" height="4"/></svg>
+```
+````
+
+```html
+<img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%204%204%22%3E%3Crect%20width%3D%224%22%20height%3D%224%22%2F%3E%3C%2Fsvg%3E" alt="" inline="">
+```
+:::
+
+An `<img>` never takes the page's colors or dark mode, whatever its source. For icons that must follow them, use separate light and dark image files, a CSS mask, or ask the site owner for a dedicated extension.
+
+::: info Changed in 0.2
+In 0.1 the extension also had an opt-in inline mode (`allowInline` plus `{inline}`) that wrote a live `<svg>` into the page. 0.2 dropped it.
+:::
 
 ## Security
 
@@ -84,11 +102,13 @@ The sanitizer is part of the extension, and it is trusted. It removes unsafe ele
 
 The script, the foreign HTML content and the `javascript:` link are gone, and what is left is an empty image. The encoded URL may be at most 8 MiB long.
 
-Only the sanitizer's own result receives the exception that lets a `data:` URL through the host's URL policy, and only on that one `<img>`. An authored `data:` URL in an ordinary image or link, a copied sanitizer string or a value passed to another attribute gets no such exception. The host's profile and attribute filters still apply to the `<img>`. See [Security](./security).
+::: info For integrators
+Only the extension's own sanitized result may use a `data:` URL, and only on that one `<img>`. A `data:` URL you write in an ordinary image or link is still checked by the site's URL rules, and content profiles and attribute filters still apply. See [Security](./security).
+:::
 
-## Fallback
+## When the SVG cannot be used
 
-A body that is not a single well-formed SVG element, or one the sanitizer cannot make safe, becomes the plain code block. It is never blank and never written as raw HTML. The render reports `extension-renderer-failed`, so a host can find the block.
+A body that is not a single well-formed SVG element, or one the sanitizer cannot make safe, becomes the plain code block. It is never blank and never written as raw HTML. The render reports `extension-renderer-failed`, so the site's tools can find the block.
 
 <!-- carve-example {"extensions":["imgFence"]} -->
 ::: compare no-render
@@ -107,6 +127,12 @@ not an SVG image
 Without the extension, every `img` fence is that code block. Because the image is a self-contained `data:` URL, it needs no network and works offline and in static renders.
 
 ## Enabling
+
+On the command line, name the extension for each fence name you want, `carve.imgFence.img` and `carve.imgFence.image`:
+
+```sh
+carve render --extensions '["carve.imgFence.img", "carve.imgFence.image"]' page.crv > page.html
+```
 
 In JavaScript, register the `imgFence` factory from `@markup-carve/carve/extensions`:
 

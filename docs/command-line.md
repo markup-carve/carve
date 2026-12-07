@@ -4,24 +4,66 @@ description: The Carve 0.2 commands, output flags, input rules and exit statuses
 
 # Command line
 
-The `carve` command reads standard input when you omit a file or pass `-`. For each command's full flag list, run `carve COMMAND --help`. `carve COMMAND --version` prints the installed engine version. A switch such as `--sections` can be turned off with `--no-sections`; flags that take values accept either `--name value` or `--name=value`.
+The most common job is turning a Carve file into HTML:
+
+```sh
+carve render page.crv > page.html
+```
+
+`carve page.crv` without a command does the same, because `render` is the default command. The `carve` command reads standard input when you omit a file or pass `-`. For each command's full flag list, run `carve COMMAND --help`. `carve COMMAND --version` prints the installed engine version. A switch such as `--sections` can be turned off with `--no-sections`; flags that take values accept either `--name value` or `--name=value`.
 
 ## Choose a command
 
 | Command | Result |
 |---|---|
-| `render` | HTML, or an engine's Markdown, plain-text or ANSI export with `--to` |
-| `ast` | AST 3.0 JSON (Carve 0.2.0 writes 2.0); `--positions` includes source ranges (on by default), `--no-positions` omits them and `--envelope` adds storage metadata |
-| `fmt` | Canonical Carve source; `--check` compares without writing and `--write` replaces files |
+| `render` | HTML, the default when you give no command |
+| `ast` | The parsed document tree as JSON, in tree format 3.0 (Carve 0.2.0 writes 2.0); `--positions` includes source ranges (on by default), `--no-positions` omits them and `--envelope` adds storage metadata |
+| `fmt` | The source rewritten in Carve's standard layout; `--check` compares without writing and `--write` replaces files |
 | `lint` | Authoring and migration findings; `--json` writes a report and `--fix` applies available fixes |
 | `diagnostics` | Parse findings without the lint rules |
-| `import` | Carve source from HTML or staged BBCode; the reference engine also imports Markdown, GFM and Djot |
+| `import` | Carve source from HTML or BBCode; `--from` is required |
 | `flatten` | Carve source with file includes expanded |
 | `fix` | The same lint fixes as `lint --fix` |
 | `merge` | Two edited copies of a document merged with their common base: `carve merge BASE OURS THEIRS`; a conflict exits with status 1 |
-| `migrate-ast` | A stored AST 1.x or 2.x tree rewritten as AST 3.0 (Carve 0.2.0 rewrites 1.x as 2.0) |
+| `migrate-ast` | A stored tree in the older format 1.x or 2.x rewritten as format 3.0 (Carve 0.2.0 rewrites 1.x as 2.0) |
 
-The JavaScript reference engine also supplies `upgrade` for 0.1 source and `diff` for tree patches. See [Upgrading from 0.1](./upgrade-0-2#tool) for the rewrite workflow, [HTML import](./html-import) for importer options, and [Validation](./validation) for lint rules and diagnostics.
+The JavaScript reference engine also supplies `upgrade` for 0.1 source and `diff`, which compares two parsed documents. See [Upgrading from 0.1](./upgrade-0-2#tool) for the rewrite workflow, [HTML import](./html-import) for importer options, and [Validation](./validation) for lint rules and diagnostics.
+
+## Import another format
+
+`import` needs `--from` to know what it reads. `html` and `bbcode` work in every engine; the JavaScript reference engine also reads `markdown`, `gfm` and `djot`:
+
+```sh
+carve import --from html page.html > page.crv
+carve import --from gfm README.md > README.crv
+```
+
+Without `--from`, the command stops with a usage error and status 2.
+
+## Turn on features and profiles
+
+Optional features such as diagrams or tabs are [extensions](./extensions). They are off until you name them. Curly quotes and dashes are on by default; the `carve.smartQuotes` extension only picks the quote marks of a language. `--extensions` takes a JSON list of extension names, and `--extension-options` takes a JSON object of their settings, keyed by name:
+
+```sh
+carve render --extensions '["carve.fencedRender.mermaid"]' page.crv > page.html
+carve render --extensions '["carve.tabs"]' --extension-options '{"carve.tabs":{"mode":"aria"}}' page.crv
+```
+
+`render`, `fmt`, `lint` and `ast` accept both flags. The quotes around the JSON keep your shell from splitting it.
+
+`--profile` limits what a render may contain, for example for user comments: `full` (the default), `article`, `comment` or `minimal`. See [Content profiles](./profiles).
+
+```sh
+carve render --profile comment comment.crv
+```
+
+`--mode static` writes output that works without JavaScript in the browser, for PDF, email or feeds. A diagram without a build step then stays a code block. See [Output without JavaScript](./graceful-degradation).
+
+`-o PATH` (or `--output PATH`) writes the result to a file instead of the terminal. It works on `render`, `fmt`, `import` and `flatten`:
+
+```sh
+carve render -o page.html page.crv
+```
 
 ## Rendering controls
 
@@ -38,9 +80,17 @@ These flags change HTML output without changing the source or its parsed tree:
 
 For example, `carve render --no-sections --source-lines page.crv` writes source lines on paragraphs and headings without section wrappers. The [static rendering recipes](./static-rendering-recipes) explain heading shifts and soft breaks; [Security](./security) explains raw HTML and URL policy.
 
-The Rust engine also offers `render --quote-locale LOCALE` to select the `carve.smartQuotes` extension's locale. It is an engine flag, outside the shared 0.2 CLI.
+To set the quote style for a language, turn on the `carve.smartQuotes` extension and give it a locale:
 
-For ANSI output, the reference engine's `carve render --to ansi --no-color` leaves out terminal styling. The JavaScript `toAnsi` library call takes `{ useColors: false }` for the same result.
+```sh
+carve render --extensions '["carve.smartQuotes"]' --extension-options '{"carve.smartQuotes":{"locale":"de"}}' page.crv
+```
+
+The Rust engine also keeps a shortcut for this, `render --quote-locale LOCALE`. It is an extra of that engine, not part of the shared 0.2 command line.
+
+## Other output formats
+
+`carve render --to markdown`, `--to plain` and `--to ansi` write Markdown, plain text or colored terminal text instead of HTML. Each engine offers them, but their exact output is up to the engine and not fixed by the 0.2 specification. For ANSI output, the reference engine's `carve render --to ansi --no-color` leaves out terminal styling. The JavaScript `toAnsi` library call takes `{ useColors: false }` for the same result.
 
 ## Files, reports and status
 

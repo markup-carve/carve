@@ -4,18 +4,18 @@ description: "Frontmatter on line 1 and typed metadata blocks later in a Carve 0
 
 # Metadata blocks
 
-A metadata block holds data about the document, not content for the reader: a title, an author, tags, build settings, or settings for one chapter. Carve keeps the payload as opaque text and hands it to the host (a static site generator, a build script, an editor plugin), which parses it as YAML, TOML, JSON or whatever the block names. HTML rendering writes nothing for a metadata block.
+A metadata block holds data about the document, not content for the reader: a title, an author, tags, build settings, or settings for one chapter. Carve does not read the contents itself, except the `carve` and `carve-version` keys of a block on line 1, which say which Carve version the document is written for. It keeps the rest as written and passes them on to the program that builds your site (a static site generator, a build script, an editor plugin), which reads them as YAML, TOML, JSON or whatever the block names. HTML rendering writes nothing for a metadata block.
 
 Carve 0.2 has two places for one:
 
 - **Document frontmatter** on line 1, the classic `---` block that most Markdown tools also read.
 - **Typed metadata blocks** later in the file, for data that belongs to a part of the document, such as one chapter or one recipe.
 
-Both become the same `frontmatter` node in the tree. Use a metadata block when a program needs the data. Text the reader should see belongs in ordinary content.
+Carve treats both kinds the same way. Use a metadata block when a program needs the data. Text the reader should see belongs in ordinary content.
 
 ## Document frontmatter
 
-Put three hyphens on line 1, the payload on the lines below, and three hyphens again to close. Nothing may stand before the opener except a byte order mark, and the opener stands at column 0.
+Put three hyphens on line 1, the data on the lines below, and three hyphens again to close. Nothing may stand before the opener except a byte order mark, and the opener stands at column 0.
 
 ::: compare
 ```crv
@@ -32,7 +32,7 @@ The body starts here.
 ```
 :::
 
-The block renders nothing. Blank lines inside it are part of the payload and stay as written:
+The block renders nothing. Blank lines inside it are part of the data and stay as written:
 
 ::: compare
 ```crv
@@ -74,7 +74,7 @@ The closer is a line of exactly `---`, optionally followed by spaces or tabs. Th
 
 The format name is one word of ASCII letters and digits, in any case: `yaml`, `toml`, `json`, `JSON` and `1` are all format names, while `x-y`, `x_y` and `é` are not. Write it glued to the hyphens (`---toml`, the canonical form) or after one space (`--- toml`). The word must be the only thing on the line. A second word, any other character, or two spaces before the word leave the line as plain text.
 
-The name is kept exactly as written, so `---JSON` has the format `JSON`, which a host comparing against `json` will not match. The parser never reads the payload for any format.
+The name is kept exactly as written, so `---JSON` has the format `JSON`, which a program comparing against `json` will not match. Carve never reads the data itself, whatever the format.
 
 ## Typed metadata blocks later in the file
 
@@ -109,7 +109,7 @@ Text.
 
 A typed opener does not interrupt a paragraph. An opener that is indented, or that stands inside a block quote, list item, description, footnote or div, is text. Metadata blocks live only at the top level of the document (or of an included file).
 
-The attribute line can carry classes and key-value pairs as well as an id. The host sees them on the node; the HTML sees nothing:
+The attribute line can carry classes and key-value pairs as well as an id. Programs that read the document see them; the HTML shows nothing:
 
 ::: compare
 ```crv
@@ -151,7 +151,7 @@ Body.
 
 ## Keys are for lookup only
 
-An id on a metadata block lets a program find that block in the tree. It creates no HTML id, no link target and no cross-reference target, so `</#chapter-1>` pointing at a metadata block is a lint error (see the common mistakes below). The id still takes part in the duplicate-id check, so two metadata blocks with the same id, or a metadata block and a heading with the same id, get a `duplicate-id` warning.
+An id on a metadata block lets a program find that block in the parsed document. It creates no HTML id, no link target and no cross-reference target, so `</#chapter-1>` pointing at a metadata block is a lint error (see the common mistakes below). The id still takes part in the duplicate-id check, so two metadata blocks with the same id, or a metadata block and a heading with the same id, get a `duplicate-id` warning.
 
 ## The Carve version keys
 
@@ -171,37 +171,13 @@ Body.
 ```
 :::
 
-## In the AST
-
-Every metadata block, leading or later, is a `frontmatter` node among the top-level children of the document. It carries `format` (the word on its opener, or `"yaml"` for a bare opener), `value` (the payload exactly as written, ending with a line break), and `attrs` when attribute lines stand above it. The core never publishes parsed keys. Here is `npx carve ast` on the book example above, with the `pos` fields removed:
-
-```json
-[
-  {"type": "frontmatter", "format": "yaml", "value": "title: Book\n"},
-  {"type": "heading", "level": 1, "generatedId": "Chapter-1", "children": [{"type": "text", "value": "Chapter 1"}]},
-  {"type": "frontmatter", "format": "yaml", "value": "author: Ada\n", "attrs": {"id": "chapter-1"}},
-  {"type": "paragraph", "children": [{"type": "text", "value": "Text."}]}
-]
-```
-
-The node's `pos` begins at its first attribute line. From JavaScript, filter the tree and parse the payload yourself:
-
-```js
-import { parse } from '@markup-carve/carve'
-
-const tree = parse(source)
-const blocks = tree.children.filter((n) => n.type === 'frontmatter')
-const chapter = blocks.find((n) => n.attrs?.id === 'chapter-1')
-console.log(chapter?.format, chapter?.value) // yaml author: Ada
-```
-
 ## Included files
 
-When an [include](./include-files) takes an included file from line 1, that file's leading frontmatter becomes the first child of the include node. Later typed metadata blocks that the selection takes stay among the include's children in source order. None of them renders anything, and none of them becomes metadata of the including document. A selection that starts after line 1 cannot open leading frontmatter, but it can contain typed metadata blocks.
+When an [include](./include-files) takes an included file from line 1, that file's leading frontmatter comes along as the first block of the included part, and later typed metadata blocks follow in their order. None of them renders anything, and none of them becomes metadata of the including document. A selection that starts after line 1 cannot open leading frontmatter, but it can contain typed metadata blocks.
 
 ## How fmt writes it
 
-`carve fmt` writes leading YAML frontmatter without attributes with the bare `---` opener, also when the source wrote `---yaml`. Every other block gets its format glued to the opener: `---yaml`, `---toml`, `---json`, so `--- toml` becomes `---toml`. Attribute lines go directly above the opener. The payload is data and is written exactly as it was, blank lines included. An unclosed block gets its missing `---` closer at the end of the file, which keeps the parse the same.
+`carve fmt` writes leading YAML frontmatter without attributes with the bare `---` opener, also when the source wrote `---yaml`. Every other block gets its format glued to the opener: `---yaml`, `---toml`, `---json`, so `--- toml` becomes `---toml`. Attribute lines go directly above the opener. The data is written exactly as it was, blank lines included. An unclosed block gets its missing `---` closer at the end of the file, which keeps the parse the same.
 
 ## How lint reports problems
 
@@ -376,7 +352,7 @@ a: 1
 
 ### The Carve version in a later block
 
-`carve` and `carve-version` count only on line 1. In a later block they are ordinary payload: there is no finding, and the version is not set.
+`carve` and `carve-version` count only on line 1. In a later block they are ordinary data: there is no finding, and the version is not set.
 
 ::: compare
 ```crv
@@ -393,5 +369,33 @@ carve-version: 0.1
 :::
 
 Fix: declare the version in the line-1 block.
+
+## For tool authors
+
+This section is for people who write programs that read Carve documents.
+
+### The parsed tree
+
+Every metadata block, leading or later, is a `frontmatter` node among the top-level children of the document. It carries `format` (the word on its opener, or `"yaml"` for a bare opener), `value` (the data exactly as written, ending with a line break), and `attrs` when attribute lines stand above it. The core never publishes parsed keys. Here is `npx carve ast` on the book example above, with the `pos` fields removed:
+
+```json
+[
+  {"type": "frontmatter", "format": "yaml", "value": "title: Book\n"},
+  {"type": "heading", "level": 1, "generatedId": "Chapter-1", "children": [{"type": "text", "value": "Chapter 1"}]},
+  {"type": "frontmatter", "format": "yaml", "value": "author: Ada\n", "attrs": {"id": "chapter-1"}},
+  {"type": "paragraph", "children": [{"type": "text", "value": "Text."}]}
+]
+```
+
+The node's `pos` begins at its first attribute line. From JavaScript, filter the tree and read the data yourself:
+
+```js
+import { parse } from '@markup-carve/carve'
+
+const tree = parse(source)
+const blocks = tree.children.filter((n) => n.type === 'frontmatter')
+const chapter = blocks.find((n) => n.attrs?.id === 'chapter-1')
+console.log(chapter?.format, chapter?.value) // yaml author: Ada
+```
 
 **Specification (external):** [Block syntax, Frontmatter](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#frontmatter), clauses C2-B-161 to C2-B-165 and C2-B-231 to C2-B-233; [AST](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md), clauses C2-A-049 and C2-A-218; [HTML output](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md), clause C2-H-070; [Includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md), clauses C2-N-020 and C2-N-021; [Writer and lint](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md), clauses C2-W-052 and C2-W-153.

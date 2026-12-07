@@ -5,7 +5,9 @@ description: Draw UML, flowcharts, graphs and charts from fenced code blocks - d
 
 # Diagrams and Charts
 
-Carve stores diagram instructions in fenced code blocks. A host that registers a diagram extension turns the fence into an element that a drawing library or a build step replaces with the finished image. Without the extension the fence is an ordinary code block, so the source is never lost.
+Carve stores diagram instructions in fenced code blocks. When the site or tool that renders your page turns on a diagram extension, the fence becomes an element that a drawing library or a build step replaces with the finished image. Without the extension the fence is an ordinary code block, so the source is never lost.
+
+If your page shows a code block where you expected a diagram, the site has not turned the feature on. See [Enabling](#enabling) for how to turn it on.
 
 <!-- carve-example {"extensions":["mermaid"]} -->
 ::: compare
@@ -49,7 +51,7 @@ The standard diagram extensions claim these fence names. Each one writes an HTML
 | `vega-lite` | statistical charts from a grammar-of-graphics spec | json |
 | `chart` | Chart.js charts | json |
 
-In JavaScript each name has its own factory in `@markup-carve/carve/extensions` (`mermaid`, `d2`, `graphviz`, `wavedrom`, `abc`, `plantuml`, `vegaLite`, `chart`), and `presets()` registers all of them at once. A host can claim another fence name with `fencedRender({ language, cssClass, contentMode })`.
+In JavaScript each name has its own factory in `@markup-carve/carve/extensions` (`mermaid`, `d2`, `graphviz`, `wavedrom`, `abc`, `plantuml`, `vegaLite`, `chart`), and `presets()` registers all of them at once. An integration can claim another fence name with `fencedRender({ language, cssClass, contentMode })`.
 
 ## UML
 
@@ -168,9 +170,9 @@ flowchart LR
 ```
 :::
 
-The generated element carries that label together with `role="img"`. Without one, the extension uses its class name, such as `mermaid`, `graphviz` or `plantuml`. For text formats, the source stays in the labeled element until the drawing library replaces it. A host that wants unnamed fences without an image role or default label configures the extension with `label: ''`.
+The generated element carries that label together with `role="img"`. Without one, the extension uses its class name, such as `mermaid`, `graphviz` or `plantuml`. For text formats, the source stays in the labeled element until the drawing library replaces it. An integration that wants unnamed fences without an image role or default label configures the extension with `label: ''`.
 
-The label is an HTML attribute. Markdown and plain-text exports keep the diagram source but drop the attributes, so put a description in nearby visible prose when those outputs must explain the drawing. The same holds for an `aria-label` on math: HTML keeps the name, while text outputs show the formula.
+The label is an HTML attribute. Markdown and plain-text exports keep the diagram source but drop the attributes, so put a description in nearby visible prose when those outputs must explain the drawing.
 
 ## Rendering without a browser
 
@@ -193,11 +195,11 @@ const html = render(source, {
 The Rendered tabs on this page draw their diagrams with Mermaid and Chart.js in your browser. To try your own:
 
 - [Playground](./playground): paste a `mermaid` or `chart` fence and the browser draws it.
-- [carve-pdf `03-math-diagrams.pdf`](https://github.com/markup-carve/carve-pdf/blob/master/examples/03-math-diagrams.pdf): a PDF built from [`03-math-diagrams.crv`](https://github.com/markup-carve/carve-pdf/blob/master/examples/03-math-diagrams.crv), with Mermaid flowcharts, KaTeX math and a Chart.js chart drawn at print time. That example uses the released 0.1 engine.
+- [carve-pdf `03-math-diagrams.pdf`](https://github.com/markup-carve/carve-pdf/blob/main/examples/03-math-diagrams.pdf): a PDF built from [`03-math-diagrams.crv`](https://github.com/markup-carve/carve-pdf/blob/main/examples/03-math-diagrams.crv), with Mermaid flowcharts, KaTeX math and a Chart.js chart drawn at print time. carve-pdf and that source file now use Carve 0.2, but the PDF in the repository was built earlier, with the 0.1 engine.
 
 ## When a diagram cannot be drawn
 
-The fallback depends on how the document is rendered:
+What the reader sees instead depends on how the document is rendered:
 
 - With the extension off, the fence is an ordinary code block with its language class.
 - In browser output, text formats keep their source in the labeled element until a drawing library replaces it. JSON formats keep their data in the page, but no chart appears without the library.
@@ -223,7 +225,17 @@ The diagram never disappears silently, and its source stays in the document. See
 
 ## Enabling
 
-Diagram extensions are off by default. A host registers the ones it wants and passes them to the render call:
+Diagram extensions are off by default. Whoever runs the renderer turns on the ones they want.
+
+On the command line, name each extension in a JSON list:
+
+```sh
+carve render --extensions '["carve.fencedRender.mermaid", "carve.fencedRender.chart"]' page.crv > page.html
+```
+
+The other names follow the same pattern: `carve.fencedRender.d2`, `carve.fencedRender.graphviz`, `carve.fencedRender.plantuml`, `carve.fencedRender.vega-lite` and so on, one for each fence name in the table above.
+
+In JavaScript, register the extensions and pass them to the render call:
 
 ```js
 import { render } from '@markup-carve/carve'

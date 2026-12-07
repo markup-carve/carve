@@ -1,6 +1,6 @@
 ---
 title: Include files
-description: Split a long Carve document into several files and bring them together with the include directive, on the command line or through a host resolver.
+description: Split a long Carve document into several files and bring them together with the include directive, on the command line or in a site that reads included files.
 ---
 
 # Include Files
@@ -126,16 +126,16 @@ An attribute line above the directive and a caption line below it apply to the
 code block, as on an authored fence. A CSV or TSV file under `{table}` becomes
 a table, and `@rows` and `@cols` pick records and columns from it.
 
-A long code include can scroll with host CSS, see
+A long code include can scroll with your site's CSS, see
 [Scrolling code blocks](./recipes#scrolling-code-blocks). Selecting the part
 you need with `@lines` or `@region` is usually better than scrolling the whole
 file.
 
 ## Check the included files
 
-File inclusion is a processor feature. A parse without a resolver leaves each
-directive unexpanded and renders it as text; the browser Playground cannot read
-local files. Run lint on the entry file to check the included files too:
+Includes need a program that can read files, such as the `carve` command.
+Without one, each directive stays unexpanded and renders as text; the browser
+Playground cannot read local files. Run lint on the entry file to check the included files too:
 
 ```sh
 carve lint --include-root . handbook.crv
@@ -153,8 +153,8 @@ To turn a document into one file, run:
 carve flatten handbook.crv > handbook-all.crv
 ```
 
-It writes Carve source with every include expanded, so the result needs no
-resolver. It writes nothing and fails when an include does not resolve, or when
+It writes Carve source with every include expanded, so the result can be read
+without access to the other files. It writes nothing and fails when an include does not resolve, or when
 the flattened file would render differently, as when two included files define
 the same footnote or link reference key.
 
@@ -164,7 +164,8 @@ When a source file moves, check its relative paths, the section ids its
 includes name, and the region names they select. A failed include is reported
 and rendered as the directive text; it is never mistaken for included content.
 
-For the full rules, selection options, path containment, limits, and what a
-host must do to read files safely, see [File inclusion](./includes).
+The full rules, every selection option, path containment, limits, and what a
+site or tool must do to read files safely are in the integrator reference
+[File inclusion](./includes).
 
-**Specification (external):** [Includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md), clauses C2-N-001 to C2-N-096; [Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md), clauses C2-T-018 and C2-T-047 (command-line flags and `flatten`).
+**Specification (external):** [Includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md) (all `C2-N` clauses); [Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md), clauses C2-T-018 and C2-T-047 (command-line flags and `flatten`).

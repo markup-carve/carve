@@ -328,12 +328,7 @@ export default defineConfig({
           collapsed: true,
           items: [
             { text: 'Blocks & Attributes', link: '/blocks-and-attributes' },
-            {
-              text: 'Include Files',
-              link: '/include-files',
-              collapsed: true,
-              items: [{ text: 'File Inclusion Rules', link: '/includes' }],
-            },
+            { text: 'Include Files', link: '/include-files' },
             { text: 'Metadata Blocks', link: '/metadata-blocks' },
             { text: 'Snippets', link: '/snippets' },
             { text: 'Revision Metadata', link: '/revision-metadata' },
@@ -356,6 +351,7 @@ export default defineConfig({
             { text: 'Streaming Parse (staged)', link: '/streaming-parse' },
             { text: 'Typography for Editor Trees (staged)', link: '/tree-typography' },
             { text: 'Content Profiles', link: '/profiles' },
+            { text: 'File Inclusion Rules', link: '/includes' },
             { text: 'Validation', link: '/validation' },
             { text: 'Security', link: '/security' },
             { text: 'Output Without JavaScript', link: '/graceful-degradation' },
