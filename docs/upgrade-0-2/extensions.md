@@ -317,7 +317,7 @@ stray
 
 **U-449** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `Press :kbd[Tab].` (former semantic span host extension; also `:abbr`, `:time`, `:var`, `:cite` and `:dfn`)
 
-**What to do:** Only if your 0.1 site registered the semantic span extension, change the line to the span form shown. `carve upgrade --registered-extension=samp` does it for you: `samp` names the whole 0.1 semantic span extension, so the same flag rewrites `:kbd[...]`, `:abbr[...]` and the others. In 0.2 `kbd`, `abbr` and `time` spans write their elements in core, while `var`, `cite`, `dfn` and `samp` need `carve.semanticSpan` registered.
+**What to do:** Only if your 0.1 site registered the semantic span extension, change the line to the span form shown. `carve upgrade --write --registered-extension samp` does it for you: `samp` names the whole 0.1 semantic span extension, so the same flag rewrites `:kbd[...]`, `:abbr[...]` and the others. In 0.2 `kbd`, `abbr` and `time` spans write their elements in core, while `var`, `cite`, `dfn` and `samp` need `carve.semanticSpan` registered.
 
 ::: compare no-render
 ```text
