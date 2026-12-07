@@ -78,13 +78,13 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `syntax-inline.md` | C2-I | 111 | 339 | 66 | 15 | 133 |
 | `ast.md` | C2-A | 210 | 643 | 73 | 3 | 0 |
 | `html.md` | C2-H | 217 | 945 | 60 | 6 | 87 |
-| `writer.md` | C2-W | 154 | 793 | 72 | 6 | 47 |
+| `writer.md` | C2-W | 154 | 794 | 72 | 6 | 47 |
 | `source-layout.md` | C2-L | 54 | 151 | 8 | 0 | 0 |
 | `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
-| `extensions.md` | C2-X | 82 | 324 | 23 | 0 | 0 |
+| `extensions.md` | C2-X | 82 | 328 | 23 | 0 | 0 |
 | `import-html.md` | C2-M | 103 | 392 | 27 | 1 | 69 |
-| `tooling.md` | C2-T | 79 | 495 | 35 | 0 | 0 |
-| **Total** | | **1,339** | **5,099** | **474** | **41** | **674** |
+| `tooling.md` | C2-T | 79 | 497 | 35 | 0 | 0 |
+| **Total** | | **1,339** | **5,106** | **474** | **41** | **674** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1073,3 +1073,10 @@ The maintainer ruling on #7441 adds the carrier `data-carve-ref-attrs` (C2-H-224
 
 - `carve-js` first: the renderer writes the carrier, the importer reads it and tests the read-back with the reference's own attributes.
 - `carve-php` and `carve-rs`: port after JavaScript.
+
+## Engine gaps from the semantic name spelling of 7 December (#7779)
+
+`carve.semanticSpan` claims no `:name[...]` form, as 0.2.0 already renders (C2-X-066). The migration notice `deprecated-semantic-name-form` reports the 0.1 spelling of `abbr`, `time`, `kbd`, `samp`, `var` and `dfn`, with the fix `[...]{name}`, and the upgrade entry U-449 rewrites it where the 0.1 host registered the semantic span extension. Clause cases CC-3324 to CC-3334 and extension case EXT-161.
+
+- `carve-js` first: the rule, its fix and U-449 in `carve upgrade`.
+- `carve-php` and `carve-rs`: the rule and its fix after JavaScript.

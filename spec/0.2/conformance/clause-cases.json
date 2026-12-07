@@ -118650,6 +118650,316 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3324",
+  "clauses": [
+   "C2-X-066",
+   "C2-W-110"
+  ],
+  "why": "C2-X-066: The extension claims no source form: `:abbr[x]`, `:time[x]`, `:kbd[x]`, `:samp[x]`, `:var[x]` and `:dfn[x]` stay unqualified inline extensions (C2-A-124) with or without it, so `:samp[x]` writes `<span class=\"ext-samp\">x</span>`. The 0.1 extension also read that form; `deprecated-semantic-name-form` reports it (C2-W-110). C2-W-110: A rule whose id starts with `deprecated-` reports a spelling that 0.2 removed and that now reads as something else.",
+  "summary": "under upgrade a 0.1 keyboard spelling :kbd[...] is reported from the colon to the closing bracket",
+  "kind": "lint",
+  "input": "Press :kbd[Tab].\n",
+  "options": {
+   "upgrade": true
+  },
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "deprecated-semantic-name-form",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 16,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3325",
+  "clauses": [
+   "C2-W-156"
+  ],
+  "why": "C2-W-156: Such a rule is off by default. It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+  "summary": "without upgrade or a 0.1 declaration the migration notice stays off",
+  "kind": "lint",
+  "input": "Press :kbd[Tab].\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "deprecated-semantic-name-form"
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3326",
+  "clauses": [
+   "C2-X-066",
+   "C2-W-156"
+  ],
+  "why": "C2-X-066: The extension claims no source form: `:abbr[x]`, `:time[x]`, `:kbd[x]`, `:samp[x]`, `:var[x]` and `:dfn[x]` stay unqualified inline extensions (C2-A-124) with or without it, so `:samp[x]` writes `<span class=\"ext-samp\">x</span>`. The 0.1 extension also read that form; `deprecated-semantic-name-form` reports it (C2-W-110). C2-W-156: Such a rule is off by default. It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+  "summary": "a document that declares Carve 0.1 reports the old spelling",
+  "kind": "lint",
+  "input": "---\ncarve: 0.1\n---\nPress :kbd[Tab].\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "deprecated-semantic-name-form",
+     "line": 4,
+     "column": 7,
+     "endLine": 4,
+     "endColumn": 16,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3327",
+  "clauses": [
+   "C2-X-066",
+   "C2-W-110"
+  ],
+  "why": "C2-X-066: The extension claims no source form: `:abbr[x]`, `:time[x]`, `:kbd[x]`, `:samp[x]`, `:var[x]` and `:dfn[x]` stay unqualified inline extensions (C2-A-124) with or without it, so `:samp[x]` writes `<span class=\"ext-samp\">x</span>`. The 0.1 extension also read that form; `deprecated-semantic-name-form` reports it (C2-W-110). C2-W-110: A rule whose id starts with `deprecated-` reports a spelling that 0.2 removed and that now reads as something else.",
+  "summary": "each of abbr, time, samp, var and dfn is reported once",
+  "kind": "lint",
+  "input": ":abbr[a] :time[b] :samp[c] :var[d] :dfn[e]\n",
+  "options": {
+   "upgrade": true
+  },
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "deprecated-semantic-name-form",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 9,
+     "channel": "lint",
+     "severity": "warning"
+    },
+    {
+     "code": "deprecated-semantic-name-form",
+     "line": 1,
+     "column": 10,
+     "endLine": 1,
+     "endColumn": 18,
+     "channel": "lint",
+     "severity": "warning"
+    },
+    {
+     "code": "deprecated-semantic-name-form",
+     "line": 1,
+     "column": 19,
+     "endLine": 1,
+     "endColumn": 27,
+     "channel": "lint",
+     "severity": "warning"
+    },
+    {
+     "code": "deprecated-semantic-name-form",
+     "line": 1,
+     "column": 28,
+     "endLine": 1,
+     "endColumn": 35,
+     "channel": "lint",
+     "severity": "warning"
+    },
+    {
+     "code": "deprecated-semantic-name-form",
+     "line": 1,
+     "column": 36,
+     "endLine": 1,
+     "endColumn": 43,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3328",
+  "clauses": [
+   "C2-X-066",
+   "C2-X-058"
+  ],
+  "why": "C2-X-066: The extension claims no source form: `:abbr[x]`, `:time[x]`, `:kbd[x]`, `:samp[x]`, `:var[x]` and `:dfn[x]` stay unqualified inline extensions (C2-A-124) with or without it, so `:samp[x]` writes `<span class=\"ext-samp\">x</span>`. The 0.1 extension also read that form; `deprecated-semantic-name-form` reports it (C2-W-110). C2-X-058: A registered `cite` inline matcher claims `:cite[key]` as an inline extension with the key as its core-text fallback.",
+  "summary": "near misses: the citation form, the span key, another letter case and another name are not reported",
+  "kind": "lint",
+  "input": ":cite[doe] [Tab]{kbd} :Kbd[Tab] :key[x]\n",
+  "options": {
+   "upgrade": true
+  },
+  "expected": {
+   "notReported": [
+    "deprecated-semantic-name-form"
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3329",
+  "clauses": [
+   "C2-X-066",
+   "C2-W-110"
+  ],
+  "why": "C2-X-066: The extension claims no source form: `:abbr[x]`, `:time[x]`, `:kbd[x]`, `:samp[x]`, `:var[x]` and `:dfn[x]` stay unqualified inline extensions (C2-A-124) with or without it, so `:samp[x]` writes `<span class=\"ext-samp\">x</span>`. The 0.1 extension also read that form; `deprecated-semantic-name-form` reports it (C2-W-110). C2-W-110: A rule whose id starts with `deprecated-` reports a spelling that 0.2 removed and that now reads as something else.",
+  "summary": "the attribute block after the old spelling is outside the range",
+  "kind": "lint",
+  "input": ":abbr[HTML]{title=\"x\"} is short.\n",
+  "options": {
+   "upgrade": true
+  },
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "deprecated-semantic-name-form",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 12,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3330",
+  "clauses": [
+   "C2-X-066",
+   "C2-W-110"
+  ],
+  "why": "C2-X-066: The extension claims no source form: `:abbr[x]`, `:time[x]`, `:kbd[x]`, `:samp[x]`, `:var[x]` and `:dfn[x]` stay unqualified inline extensions (C2-A-124) with or without it, so `:samp[x]` writes `<span class=\"ext-samp\">x</span>`. The 0.1 extension also read that form; `deprecated-semantic-name-form` reports it (C2-W-110). C2-W-110: A rule whose id starts with `deprecated-` reports a spelling that 0.2 removed and that now reads as something else.",
+  "summary": "the old spelling inside a list item in a quote is reported",
+  "kind": "lint",
+  "input": "> - :samp[x]\n",
+  "options": {
+   "upgrade": true
+  },
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "deprecated-semantic-name-form",
+     "line": 1,
+     "column": 5,
+     "endLine": 1,
+     "endColumn": 13,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3331",
+  "clauses": [
+   "C2-X-066",
+   "C2-W-110"
+  ],
+  "why": "C2-X-066: The extension claims no source form: `:abbr[x]`, `:time[x]`, `:kbd[x]`, `:samp[x]`, `:var[x]` and `:dfn[x]` stay unqualified inline extensions (C2-A-124) with or without it, so `:samp[x]` writes `<span class=\"ext-samp\">x</span>`. The 0.1 extension also read that form; `deprecated-semantic-name-form` reports it (C2-W-110). C2-W-110: A rule whose id starts with `deprecated-` reports a spelling that 0.2 removed and that now reads as something else.",
+  "summary": "the old spelling in a heading is reported",
+  "kind": "lint",
+  "input": "= Press :kbd[K]\n",
+  "options": {
+   "upgrade": true
+  },
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "deprecated-semantic-name-form",
+     "line": 1,
+     "column": 9,
+     "endLine": 1,
+     "endColumn": 16,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3332",
+  "clauses": [
+   "C2-X-066",
+   "C2-W-110"
+  ],
+  "why": "C2-X-066: The extension claims no source form: `:abbr[x]`, `:time[x]`, `:kbd[x]`, `:samp[x]`, `:var[x]` and `:dfn[x]` stay unqualified inline extensions (C2-A-124) with or without it, so `:samp[x]` writes `<span class=\"ext-samp\">x</span>`. The 0.1 extension also read that form; `deprecated-semantic-name-form` reports it (C2-W-110). C2-W-110: A rule whose id starts with `deprecated-` reports a spelling that 0.2 removed and that now reads as something else.",
+  "summary": "the old spelling in a table cell is reported",
+  "kind": "lint",
+  "input": "| :var[n] | x |\n",
+  "options": {
+   "upgrade": true
+  },
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "deprecated-semantic-name-form",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 10,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3333",
+  "clauses": [
+   "C2-T-049",
+   "C2-X-066"
+  ],
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding ... The command `fix` is `lint --fix` with the same flags. C2-X-066: The extension claims no source form: `:abbr[x]`, `:time[x]`, `:kbd[x]`, `:samp[x]`, `:var[x]` and `:dfn[x]` stay unqualified inline extensions (C2-A-124) with or without it, so `:samp[x]` writes `<span class=\"ext-samp\">x</span>`. The 0.1 extension also read that form; `deprecated-semantic-name-form` reports it (C2-W-110).",
+  "summary": "fix under upgrade writes the span key and keeps an authored attribute block glued",
+  "kind": "cli",
+  "args": [
+   "fix",
+   "--upgrade"
+  ],
+  "stdin": "Press :kbd[Tab] and :abbr[HTML]{title=\"x\"}.\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "Press [Tab]{kbd} and [HTML]{abbr}{title=\"x\"}.\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3334",
+  "clauses": [
+   "C2-T-049",
+   "C2-W-156"
+  ],
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding ... The command `fix` is `lint --fix` with the same flags. C2-W-156: Such a rule is off by default. It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+  "summary": "fix without upgrade keeps the old spelling of a 0.2 document",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "Press :kbd[Tab].\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "Press :kbd[Tab].\n",
+   "stderrCategory": null
+  },
+  "from": []
  }
- ]
+]
 }

@@ -3381,6 +3381,17 @@
       "input": ":wiki[#config]{name=cookie}\n",
       "options": {"extensions": ["carve.wiki"], "renderers": {"carve.wiki": "standard"}, "idPrefix": "u-"},
       "expected": {"html": "<p><a href=\"#u-config\" class=\"wikilink\" data-wikilink=\"\" name=\"u-cookie\">#config</a></p>"}
+    },
+    {
+      "id": "EXT-161",
+      "extension": "carve.semanticSpan",
+      "summary": "the 0.1 spelling :name[...] stays an unqualified inline extension with the extension registered (carve#7779)",
+      "clauses": ["C2-X-066", "C2-A-124"],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": ":abbr[a] :time[b] :kbd[c] :samp[d] :var[e] :dfn[f] [g]{samp}\n",
+      "options": {"extensions": ["carve.semanticSpan"]},
+      "expected": {"html": "<p><span class=\"ext-abbr\">a</span> <span class=\"ext-time\">b</span> <span class=\"ext-kbd\">c</span> <span class=\"ext-samp\">d</span> <span class=\"ext-var\">e</span> <span class=\"ext-dfn\">f</span> <samp>g</samp></p>"}
     }
   ]
 }

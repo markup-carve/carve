@@ -363,7 +363,7 @@ with accessibility tools.
 
 ## Lint rule catalog
 
-The following 129 lint-channel rows, every row except the two with status `void`, come from the shared rule catalog `spec/0.2/data/lint-rules.json`, which also defines the parse and render-loss codes, the exact messages and the conditions. `on` and `off` are the default settings; `upgrade` marks a [migration notice](#migration-notices), off unless the document declares Carve 0.1 or `--upgrade` is given; `platforms` marks a [platform rule](#platform-autolink-rules), off unless the option `platforms` selects its platform. The catalog is authoritative if a row changes. Each rule has an example in [Rule examples](#rule-examples) below.
+The following 130 lint-channel rows, every row except the two with status `void`, come from the shared rule catalog `spec/0.2/data/lint-rules.json`, which also defines the parse and render-loss codes, the exact messages and the conditions. `on` and `off` are the default settings; `upgrade` marks a [migration notice](#migration-notices), off unless the document declares Carve 0.1 or `--upgrade` is given; `platforms` marks a [platform rule](#platform-autolink-rules), off unless the option `platforms` selects its platform. The catalog is authoritative if a row changes. Each rule has an example in [Rule examples](#rule-examples) below.
 
 | Rule id | Severity | Default |
 | --- | --- | --- |
@@ -400,6 +400,7 @@ The following 129 lint-channel rows, every row except the two with status `void`
 | `deprecated-continuation-marker` | warning | upgrade |
 | `deprecated-indented-line-under-heading` | warning | upgrade |
 | `deprecated-loose-attribute` | warning | upgrade |
+| `deprecated-semantic-name-form` | warning | upgrade |
 | `deprecated-separator-row` | warning | upgrade |
 | `deprecated-spaced-thematic-break` | warning | upgrade |
 | `deprecated-substitution-arrow` | warning | upgrade |
@@ -1019,6 +1020,25 @@ carve: 0.1
 $ carve lint doc.crv
 doc.crv:4:1: warning deprecated-loose-attribute The loose attribute was removed in 0.2 and is a plain attribute here. A list is loose when a blank line stands between two of its items.
 ```
+
+### `deprecated-semantic-name-form`
+
+Severity `warning`, a migration notice, off unless the document declares Carve 0.1 or `--upgrade` is given. Reports the 0.1 spelling `:abbr[...]`, `:time[...]`, `:kbd[...]`, `:samp[...]`, `:var[...]` or `:dfn[...]`, which 0.2 reads as an inline extension and renders as a span with the class `ext-NAME`. The range runs from the colon to the closing bracket. `:cite[...]` is not reported: it is the citation form.
+
+```crv
+---
+carve: 0.1
+---
+
+Press :kbd[Tab].
+```
+
+```txt
+$ carve lint doc.crv
+doc.crv:5:7: warning deprecated-semantic-name-form The 0.1 spelling :kbd[...] is an inline extension in 0.2 and renders as a span with the class ext-kbd. Write the span key: [...]{kbd}.
+```
+
+`carve fix` writes `Press [Tab]{kbd}.`; an attribute block after the bracket stays glued to the span, so `:abbr[HTML]{title="x"}` becomes `[HTML]{abbr}{title="x"}`.
 
 ### `deprecated-separator-row`
 

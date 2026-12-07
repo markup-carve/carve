@@ -1234,7 +1234,7 @@ For the merge and duplicate rules an added key is an ordinary attribute, not a c
 
 ### 11.1 The `:name[...]` spelling is gone
 
-0.1 also accepted `:samp[...]`, `:dfn[...]` and the other names as a soft-deprecated spelling. 0.2 does not: `:samp[z]` renders `<span class="ext-samp">z</span>` with or without the extension. Write the span attribute; it can also combine keys, as `[CSS]{dfn abbr="..."}` does.
+0.1 also accepted `:samp[...]`, `:dfn[...]` and the other names as a soft-deprecated spelling. 0.2 does not: `:samp[z]` renders `<span class="ext-samp">z</span>` with or without the extension. Write the span attribute; it can also combine keys, as `[CSS]{dfn abbr="..."}` does. The migration notice `deprecated-semantic-name-form` reports `:abbr[...]`, `:time[...]`, `:kbd[...]`, `:samp[...]`, `:var[...]` and `:dfn[...]`, and `carve fix --upgrade` rewrites each to the span key. `:cite[...]` is left alone, since 0.2 uses it for citations. `carve upgrade` rewrites the form too (U-425, U-449) when the 0.1 host registered the semantic span extension.
 
 ### 11.2 What is not here
 

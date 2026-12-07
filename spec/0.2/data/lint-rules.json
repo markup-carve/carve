@@ -483,6 +483,19 @@
       "clauses": ["C2-B-066"]
     },
     {
+      "id": "deprecated-semantic-name-form",
+      "severity": "warning",
+      "channel": "lint",
+      "status": "new",
+      "default": "upgrade",
+      "fix": {"before": "Press :kbd[Tab].\n", "after": "Press [Tab]{kbd}.\n"},
+      "messages": ["The 0.1 spelling :${name}[...] is an inline extension in 0.2 and renders as a span with the class ext-${name}. Write the span key: [...]{${name}}."],
+      "message_origin": "design",
+      "reports": "an unqualified inline extension (C2-A-124) whose name is `abbr`, `time`, `kbd`, `samp`, `var` or `dfn`, in lower case, which the 0.1 semantic span extension read as that element; `:cite[...]` is the citation form of C2-X-058 and is not reported, nor is a name in another case or a span with the key; once per extension, the range runs from the colon to the closing bracket, and an attribute block after it is outside the range, so the fix `[...]{name}` keeps it glued to the span (C2-A-124, C2-X-066, C2-W-110)",
+      "hand_written": "the finding depends on whether a matcher claims the inline extension, which the line model does not hold",
+      "clauses": ["C2-A-124", "C2-X-066", "C2-W-110"]
+    },
+    {
       "id": "deprecated-separator-row",
       "severity": "warning",
       "channel": "lint",

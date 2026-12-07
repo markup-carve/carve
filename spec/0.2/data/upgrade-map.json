@@ -3430,6 +3430,16 @@
       "meaning02": "0.1 renders a paragraph that holds only braced comments, whitespace and one image as a bare block image. 0.2 keeps that paragraph (C2-H-018), so `{% note %}![a](b.png)` gives `<p><img src=\"b.png\" alt=\"a\"></p>`. Move each non-empty comment into its own paragraph followed by a blank line, which renders nothing (C2-H-019), so the image line stands alone and renders the bare `<img>`. An empty `{%%}` is dropped under U-216, on every line where it occurs. Write only when the complete 0.1 and 0.2 HTML compare equal.",
       "toolEntry": "U-448",
       "silent": true
+    },
+    {
+      "id": "U-449",
+      "kind": "rewrite",
+      "group": "extension respellings",
+      "from": "Press :kbd[Tab].\n",
+      "to": "Press [Tab]{kbd}.\n",
+      "meaning02": "The 0.1 semantic span extension read `:abbr[...]`, `:time[...]`, `:kbd[...]`, `:var[...]`, `:cite[...]` and `:dfn[...]` as their elements, as U-425 does `:samp[...]`; 0.2 reads that form as an unqualified inline extension (C2-A-124, C2-X-066), except that a registered citation matcher claims `:cite[key]` as a citation (C2-X-058). The span key keeps the element: `abbr`, `time` and `kbd` are core keys (C2-H-075), and a registered semantic span extension writes the others. An attribute block after the bracket stays glued to the span and merges. Rewrite only where the 0.1 host registered the semantic span extension.",
+      "toolEntry": "U-449",
+      "silent": true
     }
   ],
   "tree": [
