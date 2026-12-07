@@ -173,7 +173,7 @@
       "title": "The AST 2.0 tree",
       "summary": "Stored trees move to AST 2.0; every tree and field change.",
       "why": "An AST 1.x reader refused any higher minor version, so every schema change was a flag day. AST 2.0 gives every node a must-ignore `data` slot, one node grammar and one reference model, so a later minor stays readable ([#3598](https://github.com/markup-carve/carve/issues/3598)).",
-      "body": "Stored trees need the 2.0 schema: run `migrateTree` or `carve migrate-ast` before a strict 2.0 decoder reads them, and validate the result. Source spelling moved out of the tree into the [source layout](./ast-source-layout) sidecar. Each row below is a tree change from the [tree and field migration index](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#tree-and-field-migration-index); a field marked dropped does not survive a tree-only migration."
+      "body": "Stored trees need the current schema: run `migrateTree` or `carve migrate-ast` before a strict decoder reads them, and validate the result. Carve 0.2.1 moved the contract to AST 3.0, whose one change is node identity as the core `id` field (rows T-054 to T-057); the same call migrates a 2.x tree. Source spelling moved out of the tree into the [source layout](./ast-source-layout) sidecar. Each row below is a tree change from the [tree and field migration index](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#tree-and-field-migration-index); a field marked dropped does not survive a tree-only migration."
     }
   ]
 ,

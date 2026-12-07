@@ -6,7 +6,7 @@
       "source": "a\n\n---yaml\nk: v\n---\n\nb\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -84,7 +84,7 @@
       "source": "a\n\n--- toml\nk = 1\n---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -137,7 +137,7 @@
       "source": "---\nt: 1\n---\n\nbody\n\n---json\n{}\n---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "frontmatter",
@@ -203,7 +203,7 @@
       "source": "a\n\n---\nk: v\n---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -318,7 +318,7 @@
       "source": "a\n\n ---yaml\nk: v\n---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -445,7 +445,7 @@
       "source": "a\n---yaml\nk: v\n---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -570,7 +570,7 @@
       "source": "::: note\n\n---yaml\nk: v\n---\n\n:::\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "admonition",
@@ -686,7 +686,7 @@
       "source": "> a\n>\n> ---yaml\n> k: v\n> ---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "block_quote",
@@ -826,7 +826,7 @@
       "source": "- a\n\n  ---yaml\n  k: v\n  ---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "list",
@@ -984,7 +984,7 @@
       "source": "- a\n- b\n\n---toml\nk = 1\n---\n\nx\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "list",
@@ -1131,7 +1131,7 @@
       "source": "## Ch\n\n{#ch1 scope=section}\n---yaml\nauthor: A\n---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "heading",
@@ -1195,7 +1195,7 @@
       "source": "a\n\n---yaml\nk: v\n\n# Lost\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -1248,7 +1248,7 @@
       "source": "{#only}\n---json\n{}\n---\n\nbody\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "frontmatter",
@@ -1304,7 +1304,7 @@
       "source": "a\n{#m}\n---yaml\nk: v\n---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -1452,7 +1452,7 @@
       "source": "a\n\n{#m}\n---yaml\nk: v\n---\n\nSee </#m>.\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -1558,7 +1558,7 @@
       "source": "a\n\n{#m}\n---yaml\nk: v\n---\n\n{#m}\n---toml\nk = 1\n---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -1630,7 +1630,7 @@
       "source": "a\n\n---yaml\ncarve: 9.9\n---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -1683,7 +1683,7 @@
       "source": "a\n\n\\---yaml\nk: v\n\\---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -1834,7 +1834,7 @@
       "source": "a\n\n---JSON\n{}\n---\n",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",
@@ -1887,7 +1887,7 @@
       "source": "a\n\n---toml\nk = 1",
       "tree": {
         "type": "document",
-        "astVersion": "2.0",
+        "astVersion": "3.0",
         "children": [
           {
             "type": "paragraph",

@@ -8,7 +8,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -55,7 +55,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -92,7 +92,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -124,7 +124,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "attrs": {
@@ -169,7 +169,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "code_block",
@@ -196,7 +196,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -236,7 +236,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -274,7 +274,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -314,7 +314,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -358,7 +358,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -395,7 +395,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -427,7 +427,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -465,7 +465,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "attrs": {
@@ -510,7 +510,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -572,7 +572,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -604,7 +604,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -641,7 +641,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "attrs": {
@@ -686,7 +686,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -723,7 +723,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -763,7 +763,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "attrs": {
@@ -805,7 +805,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -842,7 +842,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -883,7 +883,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -924,7 +924,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -982,7 +982,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -1058,7 +1058,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -1134,7 +1134,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -1212,7 +1212,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -1249,7 +1249,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -1287,7 +1287,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -1325,7 +1325,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -1399,7 +1399,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -1431,7 +1431,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [
@@ -1463,7 +1463,7 @@
       "options": {},
       "expected": {
         "tree": {
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "children": [

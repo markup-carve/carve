@@ -1150,7 +1150,7 @@ The 0.2 entry point is the `carve-js` package root. These are the function repla
 | `renderMarkdown`, `renderPlainText`, `renderAnsi` and each `carveTo*` or `*WithReport` variant | Use the engine's library export renderer for the target (C2-T-003); the old entry point names and report shapes are not specified. |
 | `carveToMarkdown`, `carveToPlainText`, `carveToAnsi` and report variants | Use the engine's library export renderer or `carve render --to markdown`, `--to plain` or `--to ansi` (C2-T-003). |
 | `createEditorSession` | The same name in the 0.2 entry point. `snapshot()` holds the revision, the source, its resolved 2.0 tree and UTF-16 node ranges; `update(changes)` takes sorted, nonoverlapping `{ from, to, insert }` edits and returns the new snapshot with `changedPaths`; an invalid range throws `EditorChangeError`. Unchanged nodes keep their ids across snapshots. |
-| `parseWithProvenance`, `astNodePaths`, node identity, provenance and annotation-range helpers | `parseWithLayout` covers source layout. Supply an annotation-range sidecar to `validateTree` or `decodeTree` to check it against a tree (C2-T-005, C2-A-203). Node identity uses the optional declared `carve.identity` data namespace (C2-A-224 to C2-A-228); provenance has no 0.2 sidecar or call. |
+| `parseWithProvenance`, `astNodePaths`, node identity, provenance and annotation-range helpers | `parseWithLayout` covers source layout. Supply an annotation-range sidecar to `validateTree` or `decodeTree` to check it against a tree (C2-T-005, C2-A-203). Node identity is the core `id` field of contract 3.0 (C2-A-224 to C2-A-228); provenance has no 0.2 sidecar or call. |
 | `diffAst`, `mergeAst`, `createAstPatch`, `applyAstPatch`, reversible patch and change-format helpers | Use `diffTree` and `applyPatch` for JSON Patch on 2.0 trees (C2-T-043 to C2-T-045), `mergeTree` for three-way merge (C2-T-063 to C2-T-064), `createReversibleTreePatch` and `applyReversibleTreePatch` for offline undo, and `summarizeTreeChanges` for typed changes (C2-T-070 to C2-T-073). The 0.1 patch wire shape is not accepted. |
 | `lintCarve`, `lintIncludes`, `lintAccessibility`, `formatLintWarnings` | `lint(source, options)` with `rules`, `platforms` and `includes` (C2-W-103 to C2-W-109, C2-N-085); the command is `carve lint` (C2-T-031), and its lines replace `formatLintWarnings` (C2-T-019). `parseWithDiagnostics` reports parser and resolution findings. |
 | `htmlToAst`, `htmlToCarve` | The HTML importer is part of 0.2.0: it reads the roundtrip carriers (C2-H-120, C2-H-182 to C2-H-190) and maps every other element as `import-html.md` states. With the import option `rawHtml` off, the default, it drops comments, scripts, styles and embedded content (C2-M-066). The 0.1 `mode` option (`safe`, `semantic`, `roundtrip`) is gone: the importer reads every input the same way (C2-M-008). The reference engine has it as `importDocument(html, { from: 'html', rawHtml })` in `import/src/index.ts`, outside the `v2/src` entry point, and as `carve import --from html`. |
@@ -1216,8 +1216,8 @@ The table audits the remaining 0.1 function exports. Many moved to `@markup-carv
 | `plantuml` | The `plantuml` fenced-render preset in `@markup-carve/carve/extensions`. |
 | `presets` | The `presets` collection of fenced-render factories in `@markup-carve/carve/extensions`. |
 | `readAnnotationRanges` | Supply the annotation-range sidecar to `validateTree` or `decodeTree` for its C2-A-203 reader check (C2-T-005). No 0.2 call builds the sidecar. |
-| `readNodeIdentity` | No 0.2 sidecar counterpart: node identity uses the declared `carve.identity` data namespace (C2-A-224), and provenance has no 0.2 sidecar or call. A diagnostic names its node by an RFC 6901 `path`. |
-| `readProvenance` | No 0.2 sidecar counterpart: node identity uses the declared `carve.identity` data namespace (C2-A-224), and provenance has no 0.2 sidecar or call. A diagnostic names its node by an RFC 6901 `path`. |
+| `readNodeIdentity` | No 0.2 sidecar counterpart: node identity is the core `id` field of contract 3.0 (C2-A-224), and provenance has no 0.2 sidecar or call. A diagnostic names its node by an RFC 6901 `path`. |
+| `readProvenance` | No 0.2 sidecar counterpart: node identity is the core `id` field of contract 3.0 (C2-A-224), and provenance has no 0.2 sidecar or call. A diagnostic names its node by an RFC 6901 `path`. |
 | `readStamp` | No 0.2 counterpart. A 0.1 stamp stays a plain comment; the frontmatter key `carve` or `carve-version` declares the version, `carve-version-unsupported` checks it, and `carve upgrade` replaces the review step. |
 | `renderAnsiWithReport` | `toAnsi` of `@markup-carve/carve/export`. It returns `output` and `diagnostics`; `strictLosses` throws `CarveExportError` instead (C2-T-003). |
 | `renderCarveWithConversionReport` | `writeWithDiagnostics`: a structure or field with no Carve spelling is a `structure-unspellable` or `field-unspellable` diagnostic (C2-W-104, C2-W-134); `write` throws `CarveWriteError` instead. |
@@ -1231,9 +1231,9 @@ The table audits the remaining 0.1 function exports. Many moved to `@markup-carv
 | `spoiler` | The `spoiler` factory in `@markup-carve/carve/extensions`. |
 | `stripTrailingMarker` | No 0.2 counterpart. A 0.1 stamp stays a plain comment; the frontmatter key `carve` or `carve-version` declares the version, `carve-version-unsupported` checks it, and `carve upgrade` replaces the review step. |
 | `toAnnotationRanges` | Supply the annotation-range sidecar to `validateTree` or `decodeTree` for its C2-A-203 reader check (C2-T-005). No 0.2 call builds the sidecar. |
-| `toAuthoredProvenance` | No 0.2 sidecar counterpart: node identity uses the declared `carve.identity` data namespace (C2-A-224), and provenance has no 0.2 sidecar or call. A diagnostic names its node by an RFC 6901 `path`. |
-| `toNodeIdentity` | No 0.2 sidecar counterpart: node identity uses the declared `carve.identity` data namespace (C2-A-224), and provenance has no 0.2 sidecar or call. A diagnostic names its node by an RFC 6901 `path`. |
-| `toProvenance` | No 0.2 sidecar counterpart: node identity uses the declared `carve.identity` data namespace (C2-A-224), and provenance has no 0.2 sidecar or call. A diagnostic names its node by an RFC 6901 `path`. |
+| `toAuthoredProvenance` | No 0.2 sidecar counterpart: node identity is the core `id` field of contract 3.0 (C2-A-224), and provenance has no 0.2 sidecar or call. A diagnostic names its node by an RFC 6901 `path`. |
+| `toNodeIdentity` | No 0.2 sidecar counterpart: node identity is the core `id` field of contract 3.0 (C2-A-224), and provenance has no 0.2 sidecar or call. A diagnostic names its node by an RFC 6901 `path`. |
+| `toProvenance` | No 0.2 sidecar counterpart: node identity is the core `id` field of contract 3.0 (C2-A-224), and provenance has no 0.2 sidecar or call. A diagnostic names its node by an RFC 6901 `path`. |
 | `tocPlacement` | The `tocPlacement()` navigation extension in `@markup-carve/carve/extensions`. Places the table of contents at each `::: toc` directive; use `{depth=N}` or `{from=X to=Y}` on the directive. |
 | `tryRenderHtmlStreaming` | `render`, which returns the same HTML in one string. 0.1 wrote it in chunks only after the whole source was accepted; 0.2.0 defines no streaming renderer (C2-H-111). |
 | `vegaLite` | The `vegaLite` fenced-render preset in `@markup-carve/carve/extensions`. |
@@ -1919,6 +1919,33 @@ A resolution result is computed beside authored content. In the 0.2 schema, exam
 For stored 1.x JSON, first identify the producer's exact contract version. Map old fields and node types using the table, preserve the order of authored children, and add `astVersion: "2.0"` to the root and envelope. Turn `list.items`, `table.rows` and `table_row.cells` into typed `children`; derive list `marker` and `spacing`; fold definition and reference labels into `key` and `namespace`; convert retired nodes; move only known spelling into a layout record if the original source is available. Keep `pos` byte offsets only if they still match the original source. Then validate against [the 2.0 schema](data/ast-schema.json) and decode with `decodeTree`. A 1.2 tree takes the earlier draft migration first, then the rows under `C2-A-178`. `migrateTree` migrates a stored 1.x or draft tree (C2-A-178 to C2-A-180), and `carve migrate-ast` does the same on the command line (C2-T-036). `decodeTree` validates a 2.0 tree and refuses the older shapes.
 
 Treat `data` as opaque JSON keyed by a declared qualified name. Preserve unknown optional data. Walk only declared child slots, including root metadata `headers`, `footers`, `abstract` and nested `fields` values. A metadata value tags a string, boolean, number, inline list, block list, ordered value list or named value map. The core HTML renderer ignores root metadata; the Carve writer reports `fields` when no frontmatter node preserves the raw source. The [0.2 extension interface](extensions.md) lets a registered matcher claim a core inline, div, or code-block node and transform it into a declared `inline_extension` or `block_extension`. Both need a valid same-role fallback containing only core nodes; qualified forms may carry a typed `source` record for the writer. Declarations on the root or envelope carry slot names in walk order. A tree-only reader checks annotation id shape and duplicates; a reader with the range sidecar also checks each referenced range. `carve.tabs` is the specified standard extension. An extension renderer is trusted host code and returns HTML unchanged; hosts use trusted renderers for untrusted documents. The interface is specified and the current engine exports it, including `tabsExtensions`. For unknown required extensions, refuse the tree; for unknown optional ones, use the valid fallback as the spec directs. Do not silently discard an extension's payload or `data` on storage round trips.
+
+## Part 4. Tree consumers: AST 2.0 to 3.0 (0.2.1)
+
+Carve 0.2.1 moves the tree contract to 3.0. Its one change is node identity: the host supplied id that 2.0 kept in the declared `carve.identity` data namespace is now the core `id` field of every node (C2-A-224 to C2-A-228). A core field needs a major version (C2-A-016), so a 3.0 reader refuses a 2.x tree and refuses a `carve.identity` declaration. There is no transition window in which both forms are read.
+
+Run stored trees through `migrateTree` or `carve migrate-ast` once (C2-A-229, C2-A-230). Migrating a 3.0 tree changes nothing, so the step is safe to repeat. `carve upgrade` rewrites Carve source, which holds no node ids; it does not touch stored trees.
+
+| ID | Change | 2.x form | 3.0 form | Rule |
+| --- | --- | --- | --- | --- |
+| T-054 | version | 2.x bare document or envelope | `astVersion` `"3.0"` on the document and a matching envelope; a 3.0 reader refuses major version 2 | C2-A-018 C2-A-176 C2-A-229 |
+| T-055 | move | `data["carve.identity"].id` on any node, under a version `"1"` declaration | the node's core `id` field; a `data` object left empty is dropped | C2-A-224 C2-A-229 |
+| T-056 | drop | a `carve.identity` declaration on the root or envelope | dropped; an `extensions` list left empty is dropped | C2-A-224 C2-A-229 |
+| T-057 | drop | a `carve.identity` value under another version | dropped, with `migration-loss` at its input path | C2-A-180 C2-A-229 |
+
+Before:
+
+```json
+{"type":"document","astVersion":"2.0","extensions":[{"name":"carve.identity","version":"1","required":false,"slots":[]}],"children":[{"type":"paragraph","data":{"carve.identity":{"id":"p-17"}},"children":[{"type":"text","value":"First."}]}]}
+```
+
+After:
+
+```json
+{"type":"document","astVersion":"3.0","children":[{"type":"paragraph","id":"p-17","children":[{"type":"text","value":"First."}]}]}
+```
+
+Code that read `node.data?.["carve.identity"]?.id` reads `node.id`. A host that writes ids drops its `carve.identity` declaration. The rules on uniqueness, patches, editing sessions, merges and source patches are unchanged; they name the field now.
 
 ## Tooling not yet shipped
 

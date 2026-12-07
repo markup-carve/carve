@@ -79,7 +79,7 @@ An importer that reads another format can record, on any node, where in the fore
 ```json
 {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [{ "name": "carve.source", "version": "1", "required": false, "slots": [] }],
   "children": [
     {

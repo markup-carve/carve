@@ -76,8 +76,8 @@ for (const [group, inputs] of [
 // The same single-mutation families as scripts/fuzz-tree.ts in carve-js: object field
 // changes, list changes, type swaps, enum swaps, and deep self nesting.
 const TYPES = Object.keys(schema.$defs).concat('escaped_text', 'unknown')
-const COMMON = ['attrs', 'data', 'pos', 'segments', 'metadata', 'dir', 'lang']
-const other = [null, 7, -1, 1.5, 0, true, '', 'x'.repeat(65536), 'r', '2.0', 'html', [], [null], [{}], [7], ['r'], {}, { a: null }, [['k', 'v']], { keyValues: [['k', 7]] }]
+const COMMON = ['id', 'attrs', 'data', 'pos', 'segments', 'metadata', 'dir', 'lang']
+const other = [null, 7, -1, 1.5, 0, true, '', 'x'.repeat(65536), 'r', '3.0', 'html', [], [null], [{}], [7], ['r'], {}, { a: null }, [['k', 'v']], { keyValues: [['k', 7]] }]
 let state = Number(process.env.AST_FUZZ_SEED ?? 1) >>> 0
 function rand() { state = (state + 0x6d2b79f5) >>> 0; let t = state; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296 }
 const pick = xs => xs[Math.floor(rand() * xs.length)]
@@ -125,7 +125,7 @@ function enumSwap(source) {
   if (!choices.length) return null
   const [node, key, value] = pick(choices); node[key] = value; return copy
 }
-const rare = { type: 'document', astVersion: '2.0', children: [
+const rare = { type: 'document', astVersion: '3.0', children: [
   { type: 'paragraph', children: [
     { type: 'ruby', pairs: [{ type: 'ruby_pair', base: [{ type: 'text', value: 'a' }], annotation: [] }] },
     { type: 'inline_extension', name: 'kbd', children: [{ type: 'text', value: 'a' }], fallback: [{ type: 'text', value: 'a' }], payload: [{ format: 'text/plain', value: 'a' }] },

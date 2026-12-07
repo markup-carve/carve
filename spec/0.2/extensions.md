@@ -149,7 +149,7 @@ Tree:
 ```json
 {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [
     { "name": "carve.tab", "version": "1", "required": false, "slots": ["title", "body"] },
     { "name": "carve.tabs", "version": "1", "required": false, "slots": ["tabs"] }

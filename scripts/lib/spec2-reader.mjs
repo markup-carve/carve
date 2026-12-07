@@ -48,6 +48,8 @@ export function readerChecks (spec) {
     for (const list of [tree.extensions ?? [], envelope?.extensions ?? []]) {
       const names = new Set()
       for (const decl of list) {
+        // C2-A-224: contract 3 reserves the name that contract 2 used for node identity.
+        if (decl.name === 'carve.identity') add('/extensions', 'C2-A-224', 'carve.identity is reserved; node identity is the core id field')
         if (names.has(decl.name)) add('/extensions', 'C2-A-017', `${decl.name} is declared twice in one list`)
         names.add(decl.name)
       }
@@ -58,9 +60,6 @@ export function readerChecks (spec) {
         add('/extensions', 'C2-A-017', `the root and the envelope declare ${decl.name} differently`)
       }
       declared.set(decl.name, decl)
-      if (decl.name === 'carve.identity' && decl.version === '1' && (decl.required || decl.slots.length !== 0)) {
-        add('/extensions', 'C2-A-224', 'carve.identity version 1 must be optional and have no slots')
-      }
       if (decl.name === 'carve.range' && decl.version === '1' && (decl.required || decl.slots.length !== 0)) {
         add('/extensions', 'C2-A-214', 'carve.range version 1 must be optional and have no slots')
       }
@@ -99,9 +98,6 @@ export function readerChecks (spec) {
         for (const [name, value] of Object.entries(node.data)) {
           if (!declared.has(name)) add(`${path}/data`, 'C2-A-029', `the data key ${name} has no declaration`)
           if (nodeShaped(value)) add(`${path}/data/${name}`, 'C2-A-189', 'a node-shaped object inside data')
-          if (name === 'carve.identity' && declared.get(name)?.version === '1' && (!isObject(value) || Object.keys(value).length !== 1 || typeof value.id !== 'string' || value.id.length === 0)) {
-            add(`${path}/data/${name}/id`, 'C2-A-224', 'carve.identity requires one nonempty string id')
-          }
           if (name === 'carve.annotation' && Array.isArray(value?.ids)) {
             const seen = new Set()
             for (const id of value.ids) {
@@ -223,7 +219,7 @@ export function readerChecks (spec) {
           if (ctx.extensionDepth + 1 > limits.extension_depth) add(path, 'C2-X-031', 'more than 32 nested qualified extension nodes')
         } else {
           // C2-A-124: an unqualified inline extension carries name, children and the common fields only.
-          const allowed = new Set(['type', 'name', 'children', 'attrs', 'data', 'pos', 'segments', 'metadata', 'dir', 'lang'])
+          const allowed = new Set(['type', 'name', 'children', 'id', 'attrs', 'data', 'pos', 'segments', 'metadata', 'dir', 'lang'])
           for (const field of Object.keys(node)) if (!allowed.has(field)) add(path, 'C2-A-124', `the field ${field} on an unqualified inline extension`)
           if (ctx.fallbackDepth + 1 > limits.extension_fallback_depth) add(path, 'C2-X-030', 'more than 32 nested unqualified inline extension nodes')
         }
@@ -265,7 +261,7 @@ export function readerChecks (spec) {
     visit(tree, '', { blockDepth: 0, inInline: false, inlineDepth: 0, qualifiedFallback: false, fallbackDepth: 0, extensionDepth: 0 }, null, null)
 
     // C2-A-225: report the second id in structural slot order, not JSON member order.
-    if (declared.get('carve.identity')?.version === '1') {
+    {
       const seen = new Set()
       const pointer = name => name.replaceAll('~', '~0').replaceAll('/', '~1')
       const walkValue = (value, path) => {
@@ -275,9 +271,9 @@ export function readerChecks (spec) {
         for (const name of Object.keys(value).sort()) walkValue(value[name], `${path}/${pointer(name)}`)
       }
       const walkNode = (node, path) => {
-        const id = node.data?.['carve.identity']?.id
+        const id = node.id
         if (typeof id === 'string' && id.length > 0) {
-          if (seen.has(id)) add(`${path}/data/carve.identity/id`, 'C2-A-225', `the identity id ${id} occurs twice`)
+          if (seen.has(id)) add(`${path}/id`, 'C2-A-225', `the node id ${id} occurs twice`)
           seen.add(id)
         }
         const slot = (value, parts, at) => {

@@ -426,7 +426,7 @@ for (const entry of cases.cases) {
   }
   if (entry.expected.children) {
     const validate = entry.kind === 'view' ? validateView : validateTree
-    if (!validate({ type: 'document', astVersion: '2.0', children: entry.expected.children })) fail(`clause-cases.json ${entry.id}: the ${entry.kind === 'view' ? 'render view' : 'AST'} schema refuses the expected children at ${validate.errors[0].instancePath || '/'}: ${validate.errors[0].message}`)
+    if (!validate({ type: 'document', astVersion: '3.0', children: entry.expected.children })) fail(`clause-cases.json ${entry.id}: the ${entry.kind === 'view' ? 'render view' : 'AST'} schema refuses the expected children at ${validate.errors[0].instancePath || '/'}: ${validate.errors[0].message}`)
   }
   if ((entry.kind ?? 'render') === 'render' && entry.input !== undefined && !entry.files && exampleInputs.has(JSON.stringify([entry.input, entry.options]))) fail(`clause-cases.json ${entry.id}: duplicates an example`)
   for (const problem of diagnosticProblems(entry)) fail(`clause-cases.json ${entry.id}: ${problem}`)

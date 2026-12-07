@@ -390,7 +390,7 @@ gives the tree below. The position objects are replaced by `"..."` here to keep 
 
 ```json
 {
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
     {
       "attrs": {

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://markup-carve.github.io/carve/spec/0.2/data/ast-schema.json",
   "title": "Carve 0.2 AST tree and interchange envelope",
-  "description": "C2-A-008 to C2-A-019; C2-A-050; C2-A-167 to C2-A-170. A bare document tree or its storage/process envelope.",
+  "description": "C2-A-008 to C2-A-019; C2-A-224; C2-A-050; C2-A-167 to C2-A-170. A bare document tree or its storage/process envelope.",
   "oneOf": [
     {
       "$ref": "#/$defs/document"
@@ -12,7 +12,7 @@
       "properties": {
         "astVersion": {
           "type": "string",
-          "pattern": "^2\\.(0|[1-9][0-9]*)$"
+          "pattern": "^3\\.(0|[1-9][0-9]*)$"
         },
         "document": {
           "$ref": "#/$defs/document"
@@ -69,6 +69,10 @@
       "properties": {
         "type": {
           "const": "abbreviation"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "key": {
           "type": "string"
@@ -245,6 +249,10 @@
         "type": {
           "const": "abbreviation_def"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "expansion": {
           "type": "string"
         },
@@ -419,6 +427,10 @@
       "properties": {
         "type": {
           "const": "admonition"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -817,6 +829,10 @@
         "type": {
           "const": "autolink"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "href": {
           "type": "string"
         },
@@ -986,6 +1002,10 @@
       "properties": {
         "type": {
           "const": "block_extension"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -1945,6 +1965,10 @@
         "type": {
           "const": "block_quote"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -2194,6 +2218,10 @@
       "properties": {
         "type": {
           "const": "caption"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -2576,6 +2604,10 @@
         "type": {
           "const": "caption_number"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "n": {
           "type": "integer",
           "minimum": 0,
@@ -2743,6 +2775,10 @@
       "properties": {
         "type": {
           "const": "cell_paragraph"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -3041,6 +3077,10 @@
       "properties": {
         "type": {
           "const": "citation"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "key": {
           "type": "string"
@@ -3642,6 +3682,10 @@
         "type": {
           "const": "citation_definition"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -3948,6 +3992,10 @@
         "type": {
           "const": "citation_group"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -4126,6 +4174,10 @@
         "type": {
           "const": "code"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "value": {
           "type": "string"
         },
@@ -4292,6 +4344,10 @@
       "properties": {
         "type": {
           "const": "code_block"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "value": {
           "type": "string"
@@ -4603,6 +4659,10 @@
         "type": {
           "const": "comment"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "form": {
           "enum": [
             "block",
@@ -4778,6 +4838,10 @@
         "type": {
           "const": "critic_comment"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "value": {
           "type": "string"
         },
@@ -4944,6 +5008,10 @@
       "properties": {
         "type": {
           "const": "definition_description"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -5192,6 +5260,10 @@
         "type": {
           "const": "definition_list"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -5371,6 +5443,10 @@
       "properties": {
         "type": {
           "const": "definition_term"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -5670,6 +5746,10 @@
         "type": {
           "const": "delete"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -5967,6 +6047,10 @@
       "properties": {
         "type": {
           "const": "directive"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -6371,6 +6455,10 @@
         "type": {
           "const": "div"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -6755,6 +6843,10 @@
         "type": {
           "const": "document"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -6858,7 +6950,7 @@
         },
         "astVersion": {
           "type": "string",
-          "pattern": "^2\\.(0|[1-9][0-9]*)$"
+          "pattern": "^3\\.(0|[1-9][0-9]*)$"
         },
         "srcByteLength": {
           "type": "integer",
@@ -7104,6 +7196,10 @@
       "properties": {
         "type": {
           "const": "emphasis"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -7403,6 +7499,10 @@
         "type": {
           "const": "figure_group"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -7652,6 +7752,10 @@
       "properties": {
         "type": {
           "const": "footnote"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -7908,6 +8012,10 @@
         "type": {
           "const": "footnote_ref"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "number": {
           "type": "integer",
           "minimum": 0,
@@ -8084,6 +8192,10 @@
         "type": {
           "const": "frontmatter"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "format": {
           "type": "string"
         },
@@ -8255,6 +8367,10 @@
         "type": {
           "const": "hard_break"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "attrs": {
           "type": "object",
           "properties": {
@@ -8417,6 +8533,10 @@
       "properties": {
         "type": {
           "const": "heading"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -8725,6 +8845,10 @@
         "type": {
           "const": "highlight"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -9022,6 +9146,10 @@
       "properties": {
         "type": {
           "const": "image"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "src": {
           "type": "string",
@@ -9363,6 +9491,10 @@
       "properties": {
         "type": {
           "const": "include"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "path": {
           "type": "string"
@@ -9710,6 +9842,10 @@
       "properties": {
         "type": {
           "const": "inline_extension"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -10407,6 +10543,10 @@
         "type": {
           "const": "inline_footnote"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -10710,6 +10850,10 @@
         "type": {
           "const": "insert"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -11007,6 +11151,10 @@
       "properties": {
         "type": {
           "const": "leaf_extension"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -11311,6 +11459,10 @@
         "type": {
           "const": "line"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -11609,6 +11761,10 @@
         "type": {
           "const": "line_block"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -11785,6 +11941,10 @@
       "properties": {
         "type": {
           "const": "link"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -12127,6 +12287,10 @@
         "type": {
           "const": "link_reference_definition"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "href": {
           "type": "string"
         },
@@ -12304,6 +12468,10 @@
       "properties": {
         "type": {
           "const": "list"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -12546,6 +12714,10 @@
       "properties": {
         "type": {
           "const": "list_item"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -12815,6 +12987,10 @@
         "type": {
           "const": "literal_inline"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "value": {
           "type": "string"
         },
@@ -12981,6 +13157,10 @@
       "properties": {
         "type": {
           "const": "math"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "display": {
           "type": "boolean"
@@ -13211,6 +13391,10 @@
         "type": {
           "const": "mention"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "target": {
           "type": "string"
         },
@@ -13385,6 +13569,10 @@
         "type": {
           "const": "non_breaking_space"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "attrs": {
           "type": "object",
           "properties": {
@@ -13547,6 +13735,10 @@
       "properties": {
         "type": {
           "const": "paragraph"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -13970,6 +14162,10 @@
         "type": {
           "const": "raw_block"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "format": {
           "type": "string"
         },
@@ -14140,6 +14336,10 @@
       "properties": {
         "type": {
           "const": "raw_inline"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "format": {
           "type": "string"
@@ -14312,6 +14512,10 @@
         "type": {
           "const": "ruby"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "pairs": {
           "type": "array",
           "items": {
@@ -14481,6 +14685,10 @@
       "properties": {
         "type": {
           "const": "section"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -14732,6 +14940,10 @@
       "properties": {
         "type": {
           "const": "small_caps"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -15031,6 +15243,10 @@
         "type": {
           "const": "smart_punctuation"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "kind": {
           "enum": [
             "not_equal",
@@ -15225,6 +15441,10 @@
       "properties": {
         "type": {
           "const": "snippet_definition"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "name": {
           "type": "string",
@@ -15527,6 +15747,10 @@
         "type": {
           "const": "snippet_use"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "name": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_][A-Za-z0-9_-]*$"
@@ -15652,6 +15876,10 @@
       "properties": {
         "type": {
           "const": "soft_break"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "attrs": {
           "type": "object",
@@ -15815,6 +16043,10 @@
       "properties": {
         "type": {
           "const": "span"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -16114,6 +16346,10 @@
         "type": {
           "const": "strike"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -16411,6 +16647,10 @@
       "properties": {
         "type": {
           "const": "strong"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -16710,6 +16950,10 @@
         "type": {
           "const": "subscript"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -17007,6 +17251,10 @@
       "properties": {
         "type": {
           "const": "superscript"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -17306,6 +17554,10 @@
         "type": {
           "const": "symbol"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "name": {
           "type": "string"
         },
@@ -17472,6 +17724,10 @@
       "properties": {
         "type": {
           "const": "table"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -17666,6 +17922,10 @@
         "type": {
           "const": "table_body"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -17846,6 +18106,10 @@
       "properties": {
         "type": {
           "const": "table_cell"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -18146,6 +18410,10 @@
         "type": {
           "const": "table_column"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "align": {
           "enum": [
             "left",
@@ -18346,6 +18614,10 @@
         "type": {
           "const": "table_foot"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -18522,6 +18794,10 @@
       "properties": {
         "type": {
           "const": "table_head"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -18700,6 +18976,10 @@
         "type": {
           "const": "table_row"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "children": {
           "type": "array",
           "items": {
@@ -18874,6 +19154,10 @@
         "type": {
           "const": "tag"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "name": {
           "type": "string"
         },
@@ -19040,6 +19324,10 @@
       "properties": {
         "type": {
           "const": "text"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "value": {
           "type": "string"
@@ -19208,6 +19496,10 @@
         "type": {
           "const": "thematic_break"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "attrs": {
           "type": "object",
           "properties": {
@@ -19370,6 +19662,10 @@
       "properties": {
         "type": {
           "const": "underline"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "children": {
           "type": "array",
@@ -19669,6 +19965,10 @@
         "type": {
           "const": "xref"
         },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
         "href": {
           "type": "string",
           "$comment": "resolution result"
@@ -19857,6 +20157,10 @@
       "properties": {
         "type": {
           "const": "ruby_pair"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
         "base": {
           "type": "array",

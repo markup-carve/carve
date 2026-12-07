@@ -19656,7 +19656,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -19790,7 +19790,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -19985,7 +19985,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -20149,7 +20149,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -20417,7 +20417,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -20917,7 +20917,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -20977,7 +20977,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -21036,7 +21036,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -21097,7 +21097,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -21157,7 +21157,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -21216,7 +21216,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -21284,7 +21284,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "block_quote",
@@ -21319,7 +21319,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "div",
@@ -21366,7 +21366,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "table",
@@ -21421,7 +21421,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "code_block",
@@ -21445,7 +21445,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "div",
@@ -21484,7 +21484,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "heading",
@@ -21514,7 +21514,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "thematic_break"
@@ -21537,7 +21537,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -21615,7 +21615,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -21677,7 +21677,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "frontmatter",
@@ -21702,7 +21702,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -22150,7 +22150,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "heading",
@@ -22197,7 +22197,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -22259,7 +22259,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "code_block",
@@ -22301,7 +22301,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "table",
@@ -23669,7 +23669,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -23725,7 +23725,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -23787,7 +23787,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.k",
@@ -23852,7 +23852,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -23932,7 +23932,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -23991,7 +23991,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -24058,7 +24058,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.tab",
@@ -24279,7 +24279,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.tab",
@@ -24424,7 +24424,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -24479,7 +24479,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -24534,7 +24534,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -24589,7 +24589,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -24649,7 +24649,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.tab",
@@ -24796,7 +24796,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -24856,7 +24856,7 @@
     "accepted": true,
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "extensions": [
       {
        "name": "ex.box",
@@ -24924,7 +24924,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.tab",
@@ -25026,7 +25026,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.tab",
@@ -25137,7 +25137,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.tab",
@@ -25269,7 +25269,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.tab",
@@ -25414,7 +25414,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.tab",
@@ -25552,7 +25552,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -25615,7 +25615,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -26337,7 +26337,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "ex.box",
@@ -27098,7 +27098,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -27141,7 +27141,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -27203,7 +27203,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "include",
@@ -27445,12 +27445,12 @@
    "clauses": [
     "C2-A-019"
    ],
-   "why": "C2-A-019: A reader accepts every minor version of major 2 that it can read under the additions allowed by C2-A-016.",
-   "summary": "a reader accepts a later minor version of major 2",
+   "why": "C2-A-019: A reader accepts every minor version of major 3 that it can read under the additions allowed by C2-A-016.",
+   "summary": "a reader accepts a later minor version of major 3",
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.3",
+    "astVersion": "3.3",
     "children": [
      {
       "type": "paragraph",
@@ -27477,12 +27477,12 @@
    "why": "C2-A-044: A reader replaces every U+0000 in an ingested string with U+FFFD before it uses the value.",
    "summary": "a reader replaces U+0000 in a string with U+FFFD",
    "kind": "tree",
-   "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"a\\u0000b\"}]}]}",
+   "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"a\\u0000b\"}]}]}",
    "options": {},
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -27508,7 +27508,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "code_block",
@@ -27520,7 +27520,7 @@
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -27541,7 +27541,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "org.example.run",
@@ -27583,7 +27583,7 @@
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "extensions": [
       {
        "name": "org.example.run",
@@ -27632,12 +27632,12 @@
    "why": "C2-A-165: `parse(x)`, encoded to JSON and decoded, equals `parse(x)` in every field, positions included. An encoder that drops a field is not conformant.",
    "summary": "decoding an encoded parse keeps every position field",
    "kind": "tree",
-   "json": "{\"type\": \"document\", \"astVersion\": \"2.0\", \"srcByteLength\": 3, \"children\": [{\"type\": \"paragraph\", \"pos\": {\"startLine\": 1, \"endLine\": 1, \"startColumn\": 1, \"endColumn\": 3, \"startOffset\": 0, \"endOffset\": 3}, \"children\": [{\"type\": \"text\", \"value\": \"é!\", \"pos\": {\"startLine\": 1, \"endLine\": 1, \"startColumn\": 1, \"endColumn\": 3, \"startOffset\": 0, \"endOffset\": 3}}]}]}",
+   "json": "{\"type\": \"document\", \"astVersion\": \"3.0\", \"srcByteLength\": 3, \"children\": [{\"type\": \"paragraph\", \"pos\": {\"startLine\": 1, \"endLine\": 1, \"startColumn\": 1, \"endColumn\": 3, \"startOffset\": 0, \"endOffset\": 3}, \"children\": [{\"type\": \"text\", \"value\": \"é!\", \"pos\": {\"startLine\": 1, \"endLine\": 1, \"startColumn\": 1, \"endColumn\": 3, \"startOffset\": 0, \"endOffset\": 3}}]}]}",
    "options": {},
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "srcByteLength": 3,
      "children": [
       {
@@ -27681,7 +27681,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -27712,7 +27712,7 @@
    "why": "C2-A-167: It does not truncate, repair, drop or crash, and it does not surface the error of a JSON library.",
    "summary": "JSON text that does not parse is refused with the typed tree error",
    "kind": "tree",
-   "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[",
+   "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[",
    "options": {},
    "expected": {
     "refusal": {
@@ -27731,7 +27731,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -27769,7 +27769,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -27807,7 +27807,7 @@
    "kind": "tree",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.source",
@@ -27845,7 +27845,7 @@
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "extensions": [
       {
        "name": "carve.source",
@@ -27892,7 +27892,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.source",
@@ -28014,7 +28014,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.source",
@@ -28082,7 +28082,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "metadata": {
      "keywords": [
       "k"
@@ -28145,7 +28145,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "metadata": {
      "fields": {
       "a": {
@@ -28224,7 +28224,7 @@
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -28292,7 +28292,7 @@
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "div",
@@ -28381,7 +28381,7 @@
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -28465,7 +28465,7 @@
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -28679,12 +28679,12 @@
     "C2-T-040",
     "C2-A-176"
    ],
-   "why": "C2-T-006: A call refuses with the typed error of its row in the table of C2-T-040, and with no other error C2-T-040: The failure categories, their status and the library error each comes from are the rows of this table. C2-A-176: a 2.0 reader refuses a tree that holds `escaped_text`",
+   "why": "C2-T-006: A call refuses with the typed error of its row in the table of C2-T-040, and with no other error C2-T-040: The failure categories, their status and the library error each comes from are the rows of this table. C2-A-176: a 3.0 reader refuses a tree of major version 2 or 1 by its `astVersion`, and a tree that holds `escaped_text`",
    "summary": "a render of a supplied tree with escaped_text throws CarveTreeError",
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -28719,7 +28719,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -28881,7 +28881,7 @@
     "status": 0,
     "stdoutJson": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -31022,7 +31022,7 @@
    "kind": "cli",
    "files": {
     "t.json": {
-     "text": "{\"type\": \"document\", \"astVersion\": \"2.0\", \"children\": []}"
+     "text": "{\"type\": \"document\", \"astVersion\": \"3.0\", \"children\": []}"
     }
    },
    "args": [
@@ -31079,7 +31079,7 @@
   "kind": "cli",
   "files": {
    "t.json": {
-    "text": "{\"type\": \"document\", \"astVersion\": \"2.0\", \"children\": [{\"type\": \"paragraph\", \"role\": \"image\", \"children\": [{\"type\": \"image\", \"src\": \"i.png\", \"decorative\": false, \"alt\": \"a\"}]}]}"
+    "text": "{\"type\": \"document\", \"astVersion\": \"3.0\", \"children\": [{\"type\": \"paragraph\", \"role\": \"image\", \"children\": [{\"type\": \"image\", \"src\": \"i.png\", \"decorative\": false, \"alt\": \"a\"}]}]}"
    }
   },
   "args": [
@@ -31100,12 +31100,12 @@
     "C2-T-040",
     "C2-A-176"
    ],
-   "why": "C2-T-040: The failure categories, their status and the library error each comes from are the rows of this table. C2-A-176: a 2.0 reader refuses a tree that holds `escaped_text`",
+   "why": "C2-T-040: The failure categories, their status and the library error each comes from are the rows of this table. C2-A-176: a 3.0 reader refuses a tree of major version 2 or 1 by its `astVersion`, and a tree that holds `escaped_text`",
    "summary": "render from a refused tree is ast-json-invalid",
    "kind": "cli",
    "files": {
     "t.json": {
-     "text": "{\"type\": \"document\", \"astVersion\": \"2.0\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"escaped_text\", \"value\": \"a\"}]}]}"
+     "text": "{\"type\": \"document\", \"astVersion\": \"3.0\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"escaped_text\", \"value\": \"a\"}]}]}"
     }
    },
    "args": [
@@ -31631,7 +31631,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "srcByteLength": 125000,
     "children": [
      {
@@ -36702,7 +36702,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "srcByteLength": 125126,
     "children": [
      {
@@ -43486,7 +43486,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.tab",
@@ -43630,7 +43630,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "carve.tab",
@@ -43776,7 +43776,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -43818,7 +43818,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -43859,7 +43859,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -43902,7 +43902,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -48920,7 +48920,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "table",
@@ -49105,7 +49105,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "org.example.foo",
@@ -52023,7 +52023,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "block_extension",
@@ -52278,7 +52278,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "table",
@@ -52306,7 +52306,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "div",
@@ -52353,7 +52353,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -52389,7 +52389,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -52502,7 +52502,7 @@
    },
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "div",
@@ -52579,7 +52579,7 @@
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -55451,7 +55451,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -55518,7 +55518,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -55581,7 +55581,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "table",
@@ -56028,7 +56028,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "code_block",
@@ -56059,7 +56059,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -56578,7 +56578,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -56668,7 +56668,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -56873,7 +56873,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "sample.insert",
@@ -57076,7 +57076,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "sample.first",
@@ -57165,7 +57165,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "sample.first",
@@ -59710,7 +59710,7 @@
    "of": "tree",
    "options": {},
    "expected": {
-    "fingerprint": "sha256:36023e95e92c19c8bebf17ef16d5c4c04cb330c4792d25e6c09f57087f1c76a5"
+    "fingerprint": "sha256:3968977cb3adb77a5969d65e1427e778d99fb65b4df40522bdf62d90c6be6b38"
    },
    "from": []
   },
@@ -60570,7 +60570,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "sample.first",
@@ -63483,7 +63483,7 @@
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [
    {
     "name": "carve.annotation",
@@ -63542,7 +63542,7 @@
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": []
  },
  "annotations": {
@@ -63590,7 +63590,7 @@
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [
    {
     "name": "carve.annotation",
@@ -63771,7 +63771,7 @@
  "kind": "write",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
    {
     "type": "table",
@@ -63928,7 +63928,7 @@
  "kind": "write",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
@@ -63959,7 +63959,7 @@
  "kind": "write",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
@@ -63990,7 +63990,7 @@
  "kind": "write",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
@@ -64021,7 +64021,7 @@
  "kind": "write",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
@@ -64052,7 +64052,7 @@
  "kind": "write",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
@@ -64083,7 +64083,7 @@
  "kind": "write",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
@@ -64114,7 +64114,7 @@
  "kind": "write",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
@@ -64961,7 +64961,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -64996,7 +64996,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -65044,7 +65044,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -65086,7 +65086,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -65129,7 +65129,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "heading",
@@ -65165,7 +65165,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "line_block",
@@ -65214,7 +65214,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -65265,7 +65265,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -65312,7 +65312,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "table",
@@ -65400,7 +65400,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -65440,7 +65440,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -65647,7 +65647,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "heading",
@@ -65682,7 +65682,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "heading",
@@ -68366,7 +68366,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -69140,7 +69140,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -69189,7 +69189,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -70574,7 +70574,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -70993,7 +70993,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -71105,7 +71105,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -71221,7 +71221,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -71360,7 +71360,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "definition_list",
@@ -71559,7 +71559,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -71672,7 +71672,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "definition_list",
@@ -71788,7 +71788,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -71877,7 +71877,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -71999,7 +71999,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -72106,7 +72106,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -72218,7 +72218,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -72320,7 +72320,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -72741,7 +72741,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -72785,7 +72785,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -72829,7 +72829,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -72873,7 +72873,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -72921,7 +72921,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -72974,7 +72974,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -73611,7 +73611,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -80572,7 +80572,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -80612,7 +80612,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -81084,7 +81084,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -81817,7 +81817,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -81999,7 +81999,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "table",
@@ -83020,7 +83020,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "table",
@@ -83135,7 +83135,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "table",
@@ -89836,12 +89836,12 @@
   "why": "C2-A-115: An image is in one of three states: it has alt text, held in `alt`; its alt text is unknown, with neither `alt` nor `decorative`; or it is decorative, with `decorative: true` and no `alt`.",
   "summary": "a tree with an image that has neither alt nor decorative is accepted",
   "kind": "tree",
-  "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[{\"type\":\"paragraph\",\"role\":\"image\",\"children\":[{\"type\":\"image\",\"src\":\"x\"}]}]}",
+  "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[{\"type\":\"paragraph\",\"role\":\"image\",\"children\":[{\"type\":\"image\",\"src\":\"x\"}]}]}",
   "options": {},
   "expected": {
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -89968,7 +89968,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -89999,7 +89999,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -90047,7 +90047,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -91540,7 +91540,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -91615,7 +91615,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -91676,7 +91676,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "list",
@@ -91940,7 +91940,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -92431,7 +92431,7 @@
   "why": "C2-A-219: A reader of JSON text takes the binary64 value nearest to each number and refuses the number, at its path, when there is no finite one or its spelling does not denote the same number as the text",
   "summary": "2^53 + 1 in a metadata number has no binary64 value of its own and is refused",
   "kind": "tree",
-  "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":9007199254740993}}}}",
+  "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":9007199254740993}}}}",
   "options": {},
   "expected": {
    "refusal": {
@@ -92449,7 +92449,7 @@
   "why": "C2-A-219: A reader of JSON text takes the binary64 value nearest to each number and refuses the number, at its path, when there is no finite one or its spelling does not denote the same number as the text",
   "summary": "a 20-digit metadata number is refused, not rounded",
   "kind": "tree",
-  "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":12345678901234567890}}}}",
+  "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":12345678901234567890}}}}",
   "options": {},
   "expected": {
    "refusal": {
@@ -92467,7 +92467,7 @@
   "why": "C2-A-219: A reader of JSON text takes the binary64 value nearest to each number and refuses the number, at its path, when there is no finite one or its spelling does not denote the same number as the text",
   "summary": "a metadata number with more digits than binary64 holds is refused, not read as 0.1",
   "kind": "tree",
-  "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":0.10000000000000000001}}}}",
+  "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":0.10000000000000000001}}}}",
   "options": {},
   "expected": {
    "refusal": {
@@ -92485,7 +92485,7 @@
   "why": "C2-A-219: A reader of JSON text takes the binary64 value nearest to each number and refuses the number, at its path, when there is no finite one or its spelling does not denote the same number as the text",
   "summary": "a metadata number that rounds to zero is refused",
   "kind": "tree",
-  "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":2e-324}}}}",
+  "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":2e-324}}}}",
   "options": {},
   "expected": {
    "refusal": {
@@ -92503,7 +92503,7 @@
   "why": "C2-A-219: A reader of JSON text takes the binary64 value nearest to each number and refuses the number, at its path, when there is no finite one or its spelling does not denote the same number as the text",
   "summary": "a metadata number beyond the binary64 range is refused",
   "kind": "tree",
-  "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":1e400}}}}",
+  "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":1e400}}}}",
   "options": {},
   "expected": {
    "refusal": {
@@ -92521,7 +92521,7 @@
   "why": "C2-A-219: A reader of JSON text takes the binary64 value nearest to each number and refuses the number, at its path, when there is no finite one or its spelling does not denote the same number as the text",
   "summary": "2^53 + 1 in the opaque props of an extension node is refused",
   "kind": "tree",
-  "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"extensions\":[{\"name\":\"ex.box\",\"version\":\"1\",\"required\":false,\"slots\":[]}],\"children\":[{\"type\":\"block_extension\",\"name\":\"ex.box\",\"version\":\"1\",\"children\":[],\"fallback\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"f\"}]}],\"props\":{\"k\":9007199254740993}}]}",
+  "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"extensions\":[{\"name\":\"ex.box\",\"version\":\"1\",\"required\":false,\"slots\":[]}],\"children\":[{\"type\":\"block_extension\",\"name\":\"ex.box\",\"version\":\"1\",\"children\":[],\"fallback\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"f\"}]}],\"props\":{\"k\":9007199254740993}}]}",
   "options": {},
   "expected": {
    "refusal": {
@@ -92539,7 +92539,7 @@
   "why": "C2-A-219: A reader of JSON text takes the binary64 value nearest to each number and refuses the number, at its path, when there is no finite one or its spelling does not denote the same number as the text",
   "summary": "2^53 + 1 as a heading level is refused",
   "kind": "tree",
-  "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[{\"type\":\"heading\",\"level\":9007199254740993,\"children\":[{\"type\":\"text\",\"value\":\"T\"}]}]}",
+  "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[{\"type\":\"heading\",\"level\":9007199254740993,\"children\":[{\"type\":\"text\",\"value\":\"T\"}]}]}",
   "options": {},
   "expected": {
    "refusal": {
@@ -92557,10 +92557,10 @@
   "why": "C2-A-219: A number in a tree, in any field and in opaque `props`, `data` and payload values, is a finite IEEE 754 binary64 value, and C2-A-217 writes it in the spelling RFC 8785 gives, the shortest that reads back as that value, with `-0` written `0`.",
   "summary": "2^53 is a binary64 value and is written as it stands: 9007199254740992",
   "kind": "fingerprint",
-  "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":9007199254740992}}}}",
+  "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":9007199254740992}}}}",
   "options": {},
   "expected": {
-   "fingerprint": "sha256:5f96905d442e7e8aab1f5d6fae4d7dc9986c90d22bc195ee5e7af5e95946778a"
+   "fingerprint": "sha256:a0208ff898ceb94ceba31c374557abd136bba43c7a8af642dd515ed149150fe1"
   },
   "from": []
  },
@@ -92572,10 +92572,10 @@
   "why": "C2-A-219: A number in a tree, in any field and in opaque `props`, `data` and payload values, is a finite IEEE 754 binary64 value, and C2-A-217 writes it in the spelling RFC 8785 gives, the shortest that reads back as that value, with `-0` written `0`.",
   "summary": "-0 is written 0, so its tree has the fingerprint of the tree with 0",
   "kind": "fingerprint",
-  "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":-0}}}}",
+  "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"number\",\"value\":-0}}}}",
   "options": {},
   "expected": {
-   "fingerprint": "sha256:5c90710c93f6e56324f47aa45d3c961f7bc665899a880f6493efca7a7f28e962"
+   "fingerprint": "sha256:2170dad29e35c053ae95c41d5dcc262db496c316677533986c4451ecfbb58d39"
   },
   "from": []
  },
@@ -92587,10 +92587,10 @@
   "why": "C2-A-219: A number in a tree, in any field and in opaque `props`, `data` and payload values, is a finite IEEE 754 binary64 value, and C2-A-217 writes it in the spelling RFC 8785 gives, the shortest that reads back as that value, with `-0` written `0`.",
   "summary": "1.0, 1E2, 0.1, 1e21, 1e-7, 5e-324 and -1.5E-7 are written 1, 100, 0.1, 1e+21, 1e-7, 5e-324 and -1.5e-7",
   "kind": "fingerprint",
-  "json": "{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"list\",\"value\":[{\"kind\":\"number\",\"value\":1.0},{\"kind\":\"number\",\"value\":1E2},{\"kind\":\"number\",\"value\":0.1},{\"kind\":\"number\",\"value\":1e21},{\"kind\":\"number\",\"value\":1e-7},{\"kind\":\"number\",\"value\":5e-324},{\"kind\":\"number\",\"value\":-1.5E-7}]}}}}",
+  "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[],\"metadata\":{\"fields\":{\"n\":{\"kind\":\"list\",\"value\":[{\"kind\":\"number\",\"value\":1.0},{\"kind\":\"number\",\"value\":1E2},{\"kind\":\"number\",\"value\":0.1},{\"kind\":\"number\",\"value\":1e21},{\"kind\":\"number\",\"value\":1e-7},{\"kind\":\"number\",\"value\":5e-324},{\"kind\":\"number\",\"value\":-1.5E-7}]}}}}",
   "options": {},
   "expected": {
-   "fingerprint": "sha256:142980e5e7472291b1480c89bf69a048589a88b6db43e2815a2cc40f971be1c5"
+   "fingerprint": "sha256:cd622f14b997637e0d4258703b2872bd1011d181dffc39b6baddf57703564c3b"
   },
   "from": []
  },
@@ -94069,7 +94069,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "snippet_definition",
@@ -94116,7 +94116,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "snippet_definition",
@@ -94169,7 +94169,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "snippet_definition",
@@ -94225,7 +94225,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "snippet_definition",
@@ -94362,7 +94362,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "snippet_definition",
@@ -94512,7 +94512,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "snippet_definition",
@@ -94558,7 +94558,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "snippet_definition",
@@ -97829,7 +97829,7 @@
   "kind": "tree",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "extensions": [
     {
      "name": "x.note",
@@ -97887,7 +97887,7 @@
   "kind": "tree",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -97939,7 +97939,7 @@
   "why": "C2-A-013: `decodeTree` of an envelope returns its `document` with each envelope declaration whose name the root lacks appended to the root's `extensions`, after the root's own, in envelope order. C2-A-029: Every `data` key has the qualified grammar of C2-A-123, matches a declaration on the root or envelope, and holds opaque JSON.",
   "summary": "decodeTree of an envelope lifts an envelope-only declaration onto the root, so node and range data under it stay declared",
   "kind": "tree",
-  "json": "{\"astVersion\":\"2.0\",\"extensions\":[{\"name\":\"x.note\",\"version\":\"1\",\"required\":false,\"slots\":[]}],\"document\":{\"type\":\"document\",\"astVersion\":\"2.0\",\"children\":[{\"type\":\"paragraph\",\"data\":{\"x.note\":{\"by\":\"a\"}},\"children\":[{\"type\":\"text\",\"value\":\"Hello\"}]}]}}",
+  "json": "{\"astVersion\":\"3.0\",\"extensions\":[{\"name\":\"x.note\",\"version\":\"1\",\"required\":false,\"slots\":[]}],\"document\":{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[{\"type\":\"paragraph\",\"data\":{\"x.note\":{\"by\":\"a\"}},\"children\":[{\"type\":\"text\",\"value\":\"Hello\"}]}]}}",
   "annotations": {
    "ranges": [
     {
@@ -97965,7 +97965,7 @@
    "accepted": true,
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -98004,7 +98004,7 @@
   "why": "C2-A-013: `decodeTree` of an envelope returns its `document` with each envelope declaration whose name the root lacks appended to the root's `extensions`, after the root's own, in envelope order. C2-A-012: An in-memory handoff and `carve ast` without `--envelope` use the bare tree. C2-A-029: Every `data` key has the qualified grammar of C2-A-123, matches a declaration on the root or envelope, and holds opaque JSON.",
   "summary": "the encodeTree text of a tree decoded from an envelope decodes again with its lifted declaration",
   "kind": "tree",
-  "json": "{\"astVersion\":\"2.0\",\"children\":[{\"children\":[{\"type\":\"text\",\"value\":\"Hello\"}],\"data\":{\"x.note\":{\"by\":\"a\"}},\"type\":\"paragraph\"}],\"extensions\":[{\"name\":\"x.note\",\"required\":false,\"slots\":[],\"version\":\"1\"}],\"type\":\"document\"}",
+  "json": "{\"astVersion\":\"3.0\",\"children\":[{\"children\":[{\"type\":\"text\",\"value\":\"Hello\"}],\"data\":{\"x.note\":{\"by\":\"a\"}},\"type\":\"paragraph\"}],\"extensions\":[{\"name\":\"x.note\",\"required\":false,\"slots\":[],\"version\":\"1\"}],\"type\":\"document\"}",
   "annotations": {
    "ranges": [
     {
@@ -98030,7 +98030,7 @@
    "accepted": true,
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -98068,13 +98068,13 @@
   "why": "C2-A-013: `decodeTree` of an envelope returns its `document` with each envelope declaration whose name the root lacks appended to the root's `extensions`, after the root's own, in envelope order. C2-A-017: If both the root and envelope declare one name, their version, required flag and ordered slots agree.",
   "summary": "decodeTree of an envelope keeps the root declarations first and appends only the envelope names the root lacks, in envelope order",
   "kind": "tree",
-  "json": "{\"astVersion\":\"2.0\",\"extensions\":[{\"name\":\"x.b\",\"version\":\"1\",\"required\":false,\"slots\":[]},{\"name\":\"x.a\",\"version\":\"1\",\"required\":false,\"slots\":[]},{\"name\":\"x.d\",\"version\":\"1\",\"required\":false,\"slots\":[]}],\"document\":{\"type\":\"document\",\"astVersion\":\"2.0\",\"extensions\":[{\"name\":\"x.c\",\"version\":\"1\",\"required\":false,\"slots\":[]},{\"name\":\"x.a\",\"version\":\"1\",\"required\":false,\"slots\":[]}],\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"a\"}]}]}}",
+  "json": "{\"astVersion\":\"3.0\",\"extensions\":[{\"name\":\"x.b\",\"version\":\"1\",\"required\":false,\"slots\":[]},{\"name\":\"x.a\",\"version\":\"1\",\"required\":false,\"slots\":[]},{\"name\":\"x.d\",\"version\":\"1\",\"required\":false,\"slots\":[]}],\"document\":{\"type\":\"document\",\"astVersion\":\"3.0\",\"extensions\":[{\"name\":\"x.c\",\"version\":\"1\",\"required\":false,\"slots\":[]},{\"name\":\"x.a\",\"version\":\"1\",\"required\":false,\"slots\":[]}],\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"a\"}]}]}}",
   "options": {},
   "expected": {
    "accepted": true,
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "extensions": [
      {
       "name": "x.c",
@@ -98872,7 +98872,7 @@
   "why": "C2-W-011: An image with neither `src` nor `key`, as an import of an `<img>` with no `src` attribute gives (C2-M-050), is written with an empty destination, `![alt]()`, which reads back as `src: \"\"` (C2-A-107), and reported with `image-src-unknown` at the path of the image. Neither code is a code of C2-W-134, so the write returns the source.",
   "summary": "the writer writes an image with neither src nor key with an empty destination and reports image-src-unknown at the image",
   "kind": "write",
-  "tree": {"type":"document","astVersion":"2.0","children":[{"type":"paragraph","children":[{"type":"text","value":"a "},{"type":"image","alt":"A","tooltip":"T"},{"type":"text","value":" b"}]}]},
+  "tree": {"type":"document","astVersion":"3.0","children":[{"type":"paragraph","children":[{"type":"text","value":"a "},{"type":"image","alt":"A","tooltip":"T"},{"type":"text","value":" b"}]}]},
   "options": {},
   "expected": {"carve":"a ![A]( \"T\") b\n","diagnostics":[{"code":"image-src-unknown","path":"/children/0/children/1","channel":"render-loss","severity":"warning"}],"diagnosticsComplete":true},
   "from": []
@@ -98978,7 +98978,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99013,7 +99013,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99048,7 +99048,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99083,7 +99083,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99118,7 +99118,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99153,7 +99153,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99188,7 +99188,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99223,7 +99223,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99258,7 +99258,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99293,7 +99293,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99328,7 +99328,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99363,7 +99363,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99398,7 +99398,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99433,7 +99433,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99468,7 +99468,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99503,7 +99503,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99538,7 +99538,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99573,7 +99573,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99608,7 +99608,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99643,7 +99643,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99678,7 +99678,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99713,7 +99713,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99748,7 +99748,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99783,7 +99783,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99818,7 +99818,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99853,7 +99853,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99888,7 +99888,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99923,7 +99923,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99958,7 +99958,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -99993,7 +99993,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -101499,7 +101499,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -101539,7 +101539,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -101640,7 +101640,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -101671,7 +101671,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -101702,7 +101702,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -101732,7 +101732,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -101770,7 +101770,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -101805,7 +101805,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -101854,7 +101854,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -101884,7 +101884,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -101925,7 +101925,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -101973,7 +101973,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -102008,7 +102008,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -102047,7 +102047,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -102102,7 +102102,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -102142,7 +102142,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -102177,7 +102177,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "block_quote",
@@ -102212,7 +102212,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "block_quote",
@@ -102246,7 +102246,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -103616,7 +103616,7 @@
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -103673,7 +103673,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "admonition",
@@ -103729,7 +103729,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "admonition",
@@ -104364,7 +104364,7 @@
     "C2-I-036",
     "C2-W-117"
    ],
-   "why": "C2-A-027: Every typed node may carry the common fields `attrs`, `data`, `pos`, `segments`, `metadata`, `dir` and `lang`, as far as its schema definition allows. C2-M-046: `<br>` is a `hard_break`. C2-M-052: Where the row says `key`, the attribute is a key of `attrs` with its name and its value as they stand, in the order the parser gives, except the attribute that C2-M-047 spells in upper case. C2-I-036: The hosts are: a span, a link, an image, an autolink, a reference, a code span without a raw marker (C2-I-021), a literal-text span, a math span, a footnote reference, an inline footnote, a symbol, an inline extension, an editorial comment, and every closed emphasis, strong or braced span. C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "why": "C2-A-027: Every typed node may carry the common fields `id`, `attrs`, `data`, `pos`, `segments`, `metadata`, `dir` and `lang`, as far as its schema definition allows. C2-M-046: `<br>` is a `hard_break`. C2-M-052: Where the row says `key`, the attribute is a key of `attrs` with its name and its value as they stand, in the order the parser gives, except the attribute that C2-M-047 spells in upper case. C2-I-036: The hosts are: a span, a link, an image, an autolink, a reference, a code span without a raw marker (C2-I-021), a literal-text span, a math span, a footnote reference, an inline footnote, a symbol, an inline extension, an editorial comment, and every closed emphasis, strong or braced span. C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
    "summary": "carve#7250: a harmless attribute on br stays on the hard_break and the writer reports it as unspellable",
    "kind": "import",
    "html": "<p>a<br aria-label=\"KEPT\">b</p>",
@@ -105877,7 +105877,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [{
      "type": "table",
      "columns": [{"type": "table_column"}],
@@ -105903,7 +105903,7 @@
     "kind": "write",
     "tree": {
       "type": "document",
-      "astVersion": "2.0",
+      "astVersion": "3.0",
       "children": [
         {
           "type": "leaf_extension",
@@ -106051,7 +106051,7 @@
    "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
    "summary": "carve#7345: an empty code caption is omitted with one caption loss",
    "kind": "write",
-   "tree": {"type": "document", "astVersion": "2.0", "children": [{"type": "code_block", "value": "x\n", "caption": {"type": "caption", "children": []}}]},
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "code_block", "value": "x\n", "caption": {"type": "caption", "children": []}}]},
    "options": {},
    "expected": {
     "carve": "```\nx\n```\n",
@@ -109921,7 +109921,7 @@
    "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
    "summary": "carve-rs#5338: a list flattened into a caption beside a paragraph is reported itself",
    "kind": "write",
-   "tree": {"type": "document", "astVersion": "2.0", "children": [{"type": "paragraph", "role": "image", "children": [{"type": "image", "src": "i", "alt": "x"}], "caption": {"type": "caption", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "First"}]}, {"type": "list", "marker": {"kind": "bullet", "char": "-"}, "spacing": "tight", "children": [{"type": "list_item", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "Second"}]}]}]}]}}]},
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "role": "image", "children": [{"type": "image", "src": "i", "alt": "x"}], "caption": {"type": "caption", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "First"}]}, {"type": "list", "marker": {"kind": "bullet", "char": "-"}, "spacing": "tight", "children": [{"type": "list_item", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "Second"}]}]}]}]}}]},
    "options": {},
    "expected": {
     "carve": "![x](i)\n^ First Second\n",
@@ -110567,7 +110567,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -112082,7 +112082,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "block_extension",
@@ -112801,7 +112801,7 @@
    "status": 0,
    "stdoutJson": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "snippet_definition",
@@ -113105,28 +113105,16 @@
  "clauses": [
   "C2-A-224"
  ],
- "why": "C2-A-224: `carve.identity` may stand on any node and has one nonempty string `id` supplied by the host.",
- "summary": "a declared host identity on a paragraph is accepted",
+ "why": "C2-A-224: `id` is a common field (C2-A-027) that any node may carry: one nonempty string supplied by the host.",
+ "summary": "a node id on a paragraph is accepted",
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
-  "extensions": [
-   {
-    "name": "carve.identity",
-    "version": "1",
-    "required": false,
-    "slots": []
-   }
-  ],
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
-    "data": {
-     "carve.identity": {
-      "id": "p-17"
-     }
-    },
+    "id": "p-17",
     "children": [
      {
       "type": "text",
@@ -113147,28 +113135,16 @@
  "clauses": [
   "C2-A-225"
  ],
- "why": "C2-A-225: A reader refuses the second occurrence of one `carve.identity.id` in a tree at the second node's `/data/carve.identity/id` path.",
- "summary": "a second node with the same host identity is refused",
+ "why": "C2-A-225: A reader refuses the second occurrence of one `id` value in a tree at the second node's `id` path, as `/children/1/id`.",
+ "summary": "a second node with the same id is refused",
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
-  "extensions": [
-   {
-    "name": "carve.identity",
-    "version": "1",
-    "required": false,
-    "slots": []
-   }
-  ],
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
-    "data": {
-     "carve.identity": {
-      "id": "p-17"
-     }
-    },
+    "id": "p-17",
     "children": [
      {
       "type": "text",
@@ -113178,11 +113154,7 @@
    },
    {
     "type": "paragraph",
-    "data": {
-     "carve.identity": {
-      "id": "p-17"
-     }
-    },
+    "id": "p-17",
     "children": [
      {
       "type": "text",
@@ -113196,7 +113168,7 @@
  "expected": {
   "refusal": {
    "error": "CarveTreeError",
-   "path": "/children/1/data/carve.identity/id"
+   "path": "/children/1/id"
   }
  },
  "from": []
@@ -113206,28 +113178,16 @@
  "clauses": [
   "C2-A-224"
  ],
- "why": "C2-A-224: `carve.identity` may stand on any node and has one nonempty string `id` supplied by the host.",
- "summary": "an empty host identity is refused by the value schema",
+ "why": "C2-A-224: `id` is a common field (C2-A-027) that any node may carry: one nonempty string supplied by the host.",
+ "summary": "an empty node id is refused by the schema",
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
-  "extensions": [
-   {
-    "name": "carve.identity",
-    "version": "1",
-    "required": false,
-    "slots": []
-   }
-  ],
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
-    "data": {
-     "carve.identity": {
-      "id": ""
-     }
-    },
+    "id": "",
     "children": [
      {
       "type": "text",
@@ -113241,7 +113201,7 @@
  "expected": {
   "refusal": {
    "error": "CarveTreeError",
-   "path": "/children/0/data/carve.identity/id"
+   "path": "/children/0/id"
   }
  },
  "from": []
@@ -113251,28 +113211,16 @@
  "clauses": [
   "C2-A-228"
  ],
- "why": "C2-A-228: The core HTML renderer and Carve writer ignore it without reporting a loss (C2-A-192, C2-A-193).",
- "summary": "HTML rendering ignores the host identity",
+ "why": "C2-A-228: The core HTML renderer writes nothing for it, and the Carve writer ignores it without reporting a loss, as it does for `data` (C2-A-193).",
+ "summary": "HTML rendering ignores the node id",
  "kind": "render",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
-  "extensions": [
-   {
-    "name": "carve.identity",
-    "version": "1",
-    "required": false,
-    "slots": []
-   }
-  ],
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
-    "data": {
-     "carve.identity": {
-      "id": "p-17"
-     }
-    },
+    "id": "p-17",
     "children": [
      {
       "type": "text",
@@ -113293,12 +113241,12 @@
  "clauses": [
   "C2-A-224"
  ],
- "why": "C2-A-224: A reader keeps a declaration of another optional version and its data opaque under C2-X-004.",
- "summary": "an unknown optional identity version keeps opaque data",
+ "why": "C2-A-224: The name `carve.identity` is reserved: a reader refuses an extension declaration of that name, whatever its version, at `/extensions`, as for other declaration faults.",
+ "summary": "a carve.identity declaration of another version is refused",
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [
    {
     "name": "carve.identity",
@@ -113310,11 +113258,6 @@
   "children": [
    {
     "type": "paragraph",
-    "data": {
-     "carve.identity": {
-      "opaque": 12
-     }
-    },
     "children": [
      {
       "type": "text",
@@ -113326,7 +113269,10 @@
  },
  "options": {},
  "expected": {
-  "accepted": true
+  "refusal": {
+   "error": "CarveTreeError",
+   "path": "/extensions"
+  }
  },
  "from": []
 },
@@ -113335,20 +113281,18 @@
  "clauses": [
   "C2-A-224"
  ],
- "why": "C2-A-224: A host declares `carve.identity` as an optional extension with version `\"1\"` and no slots under C2-A-017 and C2-A-029.",
- "summary": "identity version 1 cannot declare child slots",
+ "why": "C2-A-224: The name `carve.identity` is reserved: a reader refuses an extension declaration of that name, whatever its version, at `/extensions`, as for other declaration faults.",
+ "summary": "a contract 2 identity declaration and its data are refused in a 3.0 tree",
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [
    {
     "name": "carve.identity",
     "version": "1",
     "required": false,
-    "slots": [
-     "extra"
-    ]
+    "slots": []
    }
   ],
   "children": [
@@ -113383,41 +113327,25 @@
   "C2-A-225"
  ],
  "why": "C2-A-225: The second occurrence is determined in the structural walk order of C2-A-025, independent of JSON member order.",
- "summary": "a div child precedes its title for duplicate identity refusal",
+ "summary": "a div child precedes its title for duplicate id refusal",
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
-  "extensions": [
-   {
-    "name": "carve.identity",
-    "version": "1",
-    "required": false,
-    "slots": []
-   }
-  ],
+  "astVersion": "3.0",
   "children": [
    {
     "type": "div",
     "title": [
      {
       "type": "text",
-      "data": {
-       "carve.identity": {
-        "id": "x"
-       }
-      },
+      "id": "x",
       "value": "Title"
      }
     ],
     "children": [
      {
       "type": "paragraph",
-      "data": {
-       "carve.identity": {
-        "id": "x"
-       }
-      },
+      "id": "x",
       "children": [
        {
         "type": "text",
@@ -113433,7 +113361,7 @@
  "expected": {
   "refusal": {
    "error": "CarveTreeError",
-   "path": "/children/0/title/0/data/carve.identity/id"
+   "path": "/children/0/title/0/id"
   }
  },
  "from": []
@@ -113449,7 +113377,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -113527,7 +113455,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -113605,7 +113533,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -113683,7 +113611,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "heading",
@@ -113739,7 +113667,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "heading",
@@ -113795,7 +113723,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -113873,7 +113801,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -113950,7 +113878,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "figure_group",
@@ -114050,7 +113978,7 @@
    "kind": "render",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "figure_group",
@@ -114182,7 +114110,7 @@
  "kind": "render",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
@@ -114345,7 +114273,7 @@
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [
    {
     "name": "carve.range",
@@ -114408,7 +114336,7 @@
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [
    {
     "name": "carve.range",
@@ -114468,7 +114396,7 @@
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [
    {
     "name": "carve.range",
@@ -114526,7 +114454,7 @@
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [
    {
     "name": "carve.range",
@@ -114587,7 +114515,7 @@
  "kind": "tree",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [
    {
     "name": "carve.range",
@@ -114650,7 +114578,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -114861,7 +114789,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "paragraph",
@@ -114913,7 +114841,7 @@
    "kind": "write",
    "tree": {
     "type": "document",
-    "astVersion": "2.0",
+    "astVersion": "3.0",
     "children": [
      {
       "type": "heading",
@@ -116429,7 +116357,7 @@
  "kind": "render",
  "tree": {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
    {
     "type": "paragraph",
@@ -116535,7 +116463,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "table",
@@ -116610,7 +116538,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "block_quote",
@@ -117236,7 +117164,7 @@
   "kind": "write",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "paragraph",
@@ -117389,7 +117317,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "table",
@@ -117509,7 +117437,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "table",
@@ -117636,7 +117564,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "table",
@@ -117793,7 +117721,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "table",
@@ -118054,7 +117982,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "table",
@@ -118229,7 +118157,7 @@
   "kind": "render",
   "tree": {
    "type": "document",
-   "astVersion": "2.0",
+   "astVersion": "3.0",
    "children": [
     {
      "type": "table",
@@ -118994,6 +118922,393 @@
    "carve": "|= [a\\`](u)**\\` a |= x |\n| y | z |\n",
    "diagnostics": [],
    "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3318",
+  "clauses": [
+   "C2-A-229"
+  ],
+  "why": "C2-A-229: On each node, a `carve.identity` value under a declaration with version `\"1\"` moves its `id` string to the node's `id` field and leaves `data`; a `data` object left empty is dropped.",
+  "summary": "a contract 2 identity on a heading and its text moves to the core id field",
+  "kind": "migrate",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "extensions": [
+    {
+     "name": "carve.identity",
+     "version": "1",
+     "required": false,
+     "slots": []
+    }
+   ],
+   "children": [
+    {
+     "type": "heading",
+     "level": 1,
+     "data": {
+      "carve.identity": {
+       "id": "h-1"
+      }
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "Title",
+       "data": {
+        "carve.identity": {
+         "id": "t-1"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "Body."
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "id": "h-1",
+      "children": [
+       {
+        "type": "text",
+        "value": "Title",
+        "id": "t-1"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Body."
+       }
+      ]
+     }
+    ]
+   },
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3319",
+  "clauses": [
+   "C2-A-229"
+  ],
+  "why": "C2-A-229: Every `carve.identity` declaration leaves the root and envelope `extensions`; a list left empty is dropped.",
+  "summary": "migration keeps other declared data beside the moved identity",
+  "kind": "migrate",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "extensions": [
+    {
+     "name": "carve.identity",
+     "version": "1",
+     "required": false,
+     "slots": []
+    },
+    {
+     "name": "org.example.note",
+     "version": "1",
+     "required": false,
+     "slots": []
+    }
+   ],
+   "children": [
+    {
+     "type": "paragraph",
+     "data": {
+      "carve.identity": {
+       "id": "p-1"
+      },
+      "org.example.note": {
+       "n": 1
+      }
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "First."
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "org.example.note",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "id": "p-1",
+      "data": {
+       "org.example.note": {
+        "n": 1
+       }
+      },
+      "children": [
+       {
+        "type": "text",
+        "value": "First."
+       }
+      ]
+     }
+    ]
+   },
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3320",
+  "clauses": [
+   "C2-A-229",
+   "C2-A-180"
+  ],
+  "why": "C2-A-229: A `carve.identity` value under another version has no 3.0 reading: migration drops it and reports `migration-loss` at its input path (C2-A-180).",
+  "summary": "an identity value of another version is dropped with a migration loss",
+  "kind": "migrate",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "extensions": [
+    {
+     "name": "carve.identity",
+     "version": "2",
+     "required": false,
+     "slots": []
+    }
+   ],
+   "children": [
+    {
+     "type": "paragraph",
+     "data": {
+      "carve.identity": {
+       "opaque": 12
+      }
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "First."
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "First."
+       }
+      ]
+     }
+    ]
+   },
+   "diagnostics": [
+    {
+     "code": "migration-loss",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/data/carve.identity"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3321",
+  "clauses": [
+   "C2-A-230"
+  ],
+  "why": "C2-A-230: A 3.0 tree is returned unchanged with an empty record, so migrating a migrated tree changes nothing.",
+  "summary": "migrating a 3.0 tree with node ids changes nothing",
+  "kind": "migrate",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "heading",
+     "level": 1,
+     "id": "h-1",
+     "children": [
+      {
+       "type": "text",
+       "value": "Title",
+       "id": "t-1"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "Body."
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "id": "h-1",
+      "children": [
+       {
+        "type": "text",
+        "value": "Title",
+        "id": "t-1"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Body."
+       }
+      ]
+     }
+    ]
+   },
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3322",
+  "clauses": [
+   "C2-A-228"
+  ],
+  "why": "C2-A-228: The core HTML renderer writes nothing for it, and the Carve writer ignores it without reporting a loss, as it does for `data` (C2-A-193).",
+  "summary": "the Carve writer ignores node ids and reports no loss",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "heading",
+     "level": 1,
+     "id": "h-1",
+     "children": [
+      {
+       "type": "text",
+       "value": "Title",
+       "id": "t-1"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "id": "p-1",
+     "children": [
+      {
+       "type": "text",
+       "value": "Body."
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "= Title\n\nBody.\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3323",
+  "clauses": [
+   "C2-A-224",
+   "C2-A-225"
+  ],
+  "why": "C2-A-224: It is not an authored `attrs.id` or a heading `generatedId`, and no parser generates one.",
+  "summary": "a node id equal to an authored attrs.id of another node is no duplicate",
+  "kind": "tree",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "id": "x",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "id": "x"
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "b"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "accepted": true
   },
   "from": []
  }

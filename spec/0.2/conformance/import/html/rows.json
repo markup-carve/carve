@@ -9,7 +9,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -55,7 +55,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -95,7 +95,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -140,7 +140,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -187,7 +187,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -234,7 +234,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -281,7 +281,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -319,7 +319,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": []
         },
         "losses": [
@@ -352,7 +352,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -389,7 +389,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -438,7 +438,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -485,7 +485,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -532,7 +532,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -579,7 +579,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "block_quote",
@@ -616,7 +616,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -668,7 +668,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -707,7 +707,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -754,7 +754,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": []
         },
         "losses": [
@@ -787,7 +787,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "table",
@@ -860,7 +860,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -907,7 +907,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -954,7 +954,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -986,7 +986,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "table",
@@ -1044,7 +1044,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "table",
@@ -1102,7 +1102,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -1149,7 +1149,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "definition_list",
@@ -1201,7 +1201,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -1238,7 +1238,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -1283,7 +1283,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -1330,7 +1330,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -1377,7 +1377,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -1416,7 +1416,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "definition_list",
@@ -1467,7 +1467,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "definition_list",
@@ -1519,7 +1519,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -1556,7 +1556,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -1599,7 +1599,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -1646,7 +1646,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -1696,7 +1696,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "figure_group",
@@ -1735,7 +1735,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -1782,7 +1782,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -1829,7 +1829,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -1876,7 +1876,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "heading",
@@ -1910,7 +1910,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "heading",
@@ -1944,7 +1944,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "heading",
@@ -1978,7 +1978,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "heading",
@@ -2012,7 +2012,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "heading",
@@ -2046,7 +2046,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "heading",
@@ -2080,7 +2080,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -2129,7 +2129,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -2176,7 +2176,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -2223,7 +2223,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "thematic_break"
@@ -2249,7 +2249,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -2301,7 +2301,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -2338,7 +2338,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": []
         },
         "losses": [
@@ -2371,7 +2371,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -2406,7 +2406,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -2448,7 +2448,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -2485,7 +2485,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -2530,7 +2530,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -2577,7 +2577,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -2631,7 +2631,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "list",
@@ -2679,7 +2679,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -2728,7 +2728,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -2775,7 +2775,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": []
         },
         "losses": [
@@ -2808,7 +2808,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -2845,7 +2845,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -2885,7 +2885,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "list",
@@ -2932,7 +2932,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -2981,7 +2981,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": []
         },
         "losses": [
@@ -3014,7 +3014,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -3061,7 +3061,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": []
         },
         "losses": [
@@ -3094,7 +3094,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": []
         },
         "losses": [
@@ -3127,7 +3127,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "list",
@@ -3175,7 +3175,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3222,7 +3222,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3254,7 +3254,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3295,7 +3295,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3336,7 +3336,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "code_block",
@@ -3363,7 +3363,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": []
         },
         "losses": [
@@ -3396,7 +3396,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3443,7 +3443,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3496,7 +3496,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3550,7 +3550,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3603,7 +3603,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3643,7 +3643,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3680,7 +3680,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3727,7 +3727,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3770,7 +3770,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -3817,7 +3817,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -3864,7 +3864,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": []
         },
         "losses": [
@@ -3897,7 +3897,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3944,7 +3944,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -3994,7 +3994,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -4032,7 +4032,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -4069,7 +4069,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -4106,7 +4106,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -4156,7 +4156,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -4193,7 +4193,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -4248,7 +4248,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -4286,7 +4286,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": []
         },
         "losses": [
@@ -4319,7 +4319,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "table",
@@ -4378,7 +4378,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "table",
@@ -4436,7 +4436,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "table",
@@ -4498,7 +4498,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -4539,7 +4539,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": []
         },
         "losses": [
@@ -4572,7 +4572,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "table",
@@ -4655,7 +4655,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "table",
@@ -4717,7 +4717,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "table",
@@ -4800,7 +4800,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -4845,7 +4845,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -4894,7 +4894,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "table",
@@ -4952,7 +4952,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -4993,7 +4993,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5040,7 +5040,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5077,7 +5077,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "list",
@@ -5124,7 +5124,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5171,7 +5171,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": []
         },
         "losses": [
@@ -5204,7 +5204,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5246,7 +5246,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5287,7 +5287,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "list",
@@ -5338,7 +5338,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5378,7 +5378,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5420,7 +5420,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5459,7 +5459,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5500,7 +5500,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5537,7 +5537,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5571,7 +5571,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5612,7 +5612,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5653,7 +5653,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5696,7 +5696,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "admonition",
@@ -5734,7 +5734,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "admonition",
@@ -5779,7 +5779,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5811,7 +5811,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "directive",
@@ -5849,7 +5849,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -5888,7 +5888,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -5930,7 +5930,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "figure_group",
@@ -5973,7 +5973,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6015,7 +6015,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6057,7 +6057,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6099,7 +6099,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6151,7 +6151,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6191,7 +6191,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6231,7 +6231,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6277,7 +6277,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6330,7 +6330,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6382,7 +6382,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6437,7 +6437,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6483,7 +6483,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6522,7 +6522,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6571,7 +6571,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -6609,7 +6609,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6645,7 +6645,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "footnote",
@@ -6685,7 +6685,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "heading",
@@ -6722,7 +6722,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6786,7 +6786,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "code_block",
@@ -6814,7 +6814,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "div",
@@ -6864,7 +6864,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "list",
@@ -6926,7 +6926,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6959,7 +6959,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -6998,7 +6998,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7042,7 +7042,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7081,7 +7081,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7120,7 +7120,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7153,7 +7153,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7186,7 +7186,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7219,7 +7219,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7252,7 +7252,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "heading",
@@ -7286,7 +7286,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7321,7 +7321,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "list",
@@ -7383,7 +7383,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7422,7 +7422,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "list",
@@ -7472,7 +7472,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7506,7 +7506,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7665,7 +7665,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7732,7 +7732,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7766,7 +7766,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7800,7 +7800,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",
@@ -7834,7 +7834,7 @@
       "expected": {
         "tree": {
           "type": "document",
-          "astVersion": "2.0",
+          "astVersion": "3.0",
           "children": [
             {
               "type": "paragraph",

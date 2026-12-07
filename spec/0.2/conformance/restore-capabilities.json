@@ -198,9 +198,9 @@
         "C2-T-072",
         "C2-T-073"
       ],
-      "scenario": "A `carve.identity.id` changes while text does not; expect an identity data change and different fingerprints; never treat it as an authored `attrs.id` move.",
+      "scenario": "A node `id` changes while text does not; expect an `id` field change and different fingerprints; never treat it as an authored `attrs.id` move.",
       "status": "staged",
-      "expected": "an identity data change and different fingerprints; never treat it as an authored `attrs.id` move."
+      "expected": "an `id` field change and different fingerprints; never treat it as an authored `attrs.id` move."
     },
     {
       "id": "CC-3205",
@@ -288,23 +288,11 @@
       "input": {
         "before": {
           "type": "document",
-          "astVersion": "2.0",
-          "extensions": [
-            {
-              "name": "carve.identity",
-              "version": "1",
-              "required": false,
-              "slots": []
-            }
-          ],
+          "astVersion": "3.0",
           "children": [
             {
               "type": "block_quote",
-              "data": {
-                "carve.identity": {
-                  "id": "q0"
-                }
-              },
+              "id": "q0",
               "children": [
                 {
                   "type": "paragraph",
@@ -319,11 +307,7 @@
             },
             {
               "type": "block_quote",
-              "data": {
-                "carve.identity": {
-                  "id": "q1"
-                }
-              },
+              "id": "q1",
               "children": [
                 {
                   "type": "paragraph",
@@ -340,23 +324,11 @@
         },
         "after": {
           "type": "document",
-          "astVersion": "2.0",
-          "extensions": [
-            {
-              "name": "carve.identity",
-              "version": "1",
-              "required": false,
-              "slots": []
-            }
-          ],
+          "astVersion": "3.0",
           "children": [
             {
               "type": "block_quote",
-              "data": {
-                "carve.identity": {
-                  "id": "q1"
-                }
-              },
+              "id": "q1",
               "children": [
                 {
                   "type": "paragraph",
@@ -380,11 +352,7 @@
             },
             {
               "type": "block_quote",
-              "data": {
-                "carve.identity": {
-                  "id": "q0"
-                }
-              },
+              "id": "q0",
               "children": []
             }
           ]

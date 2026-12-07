@@ -9,12 +9,12 @@ const ajv = new Ajv2020({ strict: true })
 const source = ajv.compile(sourceSchema)
 const view = ajv.compile(viewSchema)
 const origin = { kind: 'snippet', name: 'outer', use: null, parent: { kind: 'snippet', name: 'inner', use: null } }
-const tree = { type: 'document', astVersion: '2.0', children: [{ type: 'paragraph', children: [{ type: 'text', value: 'X', origin }] }] }
+const tree = { type: 'document', astVersion: '3.0', children: [{ type: 'paragraph', children: [{ type: 'text', value: 'X', origin }] }] }
 
 test('render view origin is separate from the interchange tree', () => {
   assert.equal(view(tree), true)
   assert.equal(source(tree), false)
-  assert.equal(view({ astVersion: '2.0', document: tree }), false)
+  assert.equal(view({ astVersion: '3.0', document: tree }), false)
 })
 
 test('render view origin names follow the snippet grammar', () => {

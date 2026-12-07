@@ -6,7 +6,7 @@ description: The versioned semantic tree of Carve 0.2 and the records that accom
 
 A parser represents a Carve document as an **abstract syntax tree (AST)**: a tree of objects for headings, paragraphs, links, and other content. Use this JSON when an editor, linter, converter, or service needs document structure, references, or source positions rather than rendered HTML.
 
-Carve 0.2 publishes AST contract 2.0. Most applications need only the common shape on this page. Parser, binding, and editor authors can read the [complete AST contract](/ast-json-contract).
+Carve 0.2.1 publishes AST contract 3.0. Most applications need only the common shape on this page. Parser, binding, and editor authors can read the [complete AST contract](/ast-json-contract).
 
 ## Start with a small document
 
@@ -20,7 +20,7 @@ has a document root containing a paragraph and its inline children. This is `car
 
 ```json
 {
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "children": [
     {
       "children": [
@@ -88,6 +88,7 @@ const again = decodeTree(json) // runs the schema and every reader check
 | `value` | The literal text of `text`, `code`, `code_block`, `math`, comments, raw nodes, and `frontmatter` |
 | `attrs` | Attributes the author wrote: `id`, `classes`, and ordered `keyValues` |
 | `pos` | The source range of a node parsed from Carve source |
+| `id` | A node id the host supplied, unique in the tree; parsing never sets it, and HTML and Carve output ignore it ([node identity](/ast-node-identity)) |
 | `caption`, `title` | Named slots that also hold nodes; see the walker below |
 
 Consumers dispatch on `type` and read only the fields that type defines. Nodes are closed: a reader refuses a field the schema does not name, so do not attach your own fields to a node. Put application data under a declared `data` namespace instead (see the [complete contract](/ast-json-contract#extensions-data-and-the-envelope)).
@@ -146,7 +147,7 @@ Read this first.
 {"attrs":{"classes":["lead"],"id":"intro","keyValues":[["data-n","1"],["hidden",""]]},"children":[{"type":"text","value":"Read this first."}],"type":"paragraph"}
 ```
 
-A tool that needs the id the HTML will carry reads `attrs.id` first and falls back to `generatedId`. The default `headingIds` setting is `keep-case`, which is why the generated id keeps its capitals.
+A tool that needs the id the HTML will carry reads `attrs.id` first and falls back to `generatedId`. The top-level `id` field is different: it is the host's handle for the node and never reaches the HTML. The default `headingIds` setting is `keep-case`, which is why the generated id keeps its capitals.
 
 For text outside a parsed tree, the JavaScript helper `headingId(text, { headingIds })` gives the generated id under that mode, or `null` when the mode is `off`. It does not add the suffix that repeated ids receive in a document; read `generatedId` from a parsed heading when duplicates matter.
 
@@ -210,7 +211,7 @@ A path into the tree moves when a sibling is inserted before it, so anything tha
 
 ## Older trees
 
-A 2.0 reader refuses AST 1.x trees. Convert them with `migrateTree` or `carve migrate-ast` instead of changing `astVersion` by hand: the node types and fields differ throughout. The [complete contract](/ast-json-contract#migrating-older-trees) lists the main changes.
+A 3.0 reader refuses AST 1.x and 2.x trees. Convert them with `migrateTree` or `carve migrate-ast` instead of changing `astVersion` by hand: the node types and fields differ throughout. The [complete contract](/ast-json-contract#migrating-older-trees) lists the main changes.
 
 ## Schema and complete contract
 

@@ -27,7 +27,7 @@
     "html": "<ul>\n  <li>a\n    <p>b</p>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -145,7 +145,7 @@
     "html": "<p>-\ta</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -207,7 +207,7 @@
     "html": "<ul>\n  <li>\n    <blockquote><p>a\nb</p></blockquote>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -336,7 +336,7 @@
     "html": "<ul>\n  <li>a\n    <p>b</p>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -454,7 +454,7 @@
     "html": "<ul>\n  <li>a</li>\n</ul>\n<pre><code>- b\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -559,7 +559,7 @@
     "html": "<blockquote>\n  <ul>\n    <li>a\n      <ul>\n        <li>b</li>\n      </ul>\n    </li>\n  </ul>\n</blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -721,7 +721,7 @@
     "html": "<blockquote>\n  <ul>\n    <li>a\n      <ul>\n        <li>b</li>\n      </ul>\n      <p>c</p>\n    </li>\n  </ul>\n</blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -908,7 +908,7 @@
     "html": "<pre><code>\tcode\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -963,7 +963,7 @@
     "html": "<ul>\n  <li>\n    <div class=\"line-block\">\n      <p>a<br>\nb</p>\n    </div>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -1100,7 +1100,7 @@
     "html": "<ol>\n  <li>a\n{c}</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -1247,7 +1247,7 @@
     "html": "<p>Some text\n= not a heading\n- not a list</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -1361,7 +1361,7 @@
     "html": "<p>Some text\n# not a heading\n&gt; not a quote\n{.x}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -1498,7 +1498,7 @@
     "html": "<ul>\n  <li>a\nb\nc\nd</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -1666,7 +1666,7 @@
     "html": "<p>text</p>\n<pre><code>code\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -1746,7 +1746,7 @@
     "html": "<p>text</p>\n<table>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -1939,7 +1939,7 @@
     "html": "<blockquote>\n  <ul>\n    <li>a\n- b</li>\n  </ul>\n</blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -2074,7 +2074,7 @@
     "html": "<ul>\n  <li>\n    <blockquote><p>q</p></blockquote>\n    <ul>\n      <li>child</li>\n    </ul>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -2242,7 +2242,7 @@
     "html": "<ul>\n  <li>\n    <blockquote><p>q</p></blockquote>\n  </li>\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -2378,7 +2378,7 @@
     "html": "<figure>\n  <img src=\"a.png\" alt=\"a\">\n  <figcaption>The caption\ngoes on here</figcaption>\n</figure>\n<p>Next prose.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -2520,7 +2520,7 @@
     "html": "<dl>\n  <dt>Term</dt>\n</dl>\n<p>More prose.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -2618,7 +2618,7 @@
     "html": "<ul>\n  <li>a\n    <p>b</p>\n  </li>\n</ul>\n<p>c</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -2759,7 +2759,7 @@
     "html": "<ul>\n  <li>a\n    <p>b</p>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -2875,7 +2875,7 @@
     "html": "<ol start=\"9\">\n  <li>a</li>\n  <li>b</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -3006,7 +3006,7 @@
     "html": "<pre><code>a\n  b\nc\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -3053,7 +3053,7 @@
     "html": "<ul>\n  <li>\n    <pre><code>x\n y\n</code></pre>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -3131,7 +3131,7 @@
     "html": "<p>Text<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>.</p>\n<ul>\n  <li>x</li>\n</ul>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>note</p>\n      <ul>\n        <li>one</li>\n      </ul>\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -3369,7 +3369,7 @@
     "html": "<p>Text<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>.</p>\n<ol start=\"2\">\n  <li>x</li>\n</ol>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>note</p>\n      <ol>\n        <li>one</li>\n      </ol>\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -3610,7 +3610,7 @@
     "html": "<dl>\n  <dt>t</dt>\n  <dd>\n    <p>d</p>\n    <ul>\n      <li>one</li>\n    </ul>\n  </dd>\n</dl>\n<ul>\n  <li>x</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -3833,7 +3833,7 @@
     "html": "<p>Text<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>.</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>note</p>\n      <ul>\n        <li>one\nx</li>\n      </ul>\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -4038,7 +4038,7 @@
     "html": "<ul>\n  <li>x</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "footnote",
@@ -4195,7 +4195,7 @@
     "html": "<blockquote><p>a\nb</p></blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -4286,7 +4286,7 @@
     "html": "<blockquote>\n  <p>a</p>\n  <p>b</p>\n</blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -4379,7 +4379,7 @@
     "html": "<blockquote><p>a</p></blockquote>\n<blockquote><p>b</p></blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -4485,7 +4485,7 @@
     "html": "<blockquote>\n  <blockquote><p>a</p></blockquote>\n</blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -4566,7 +4566,7 @@
     "html": "<p>&gt;a</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -4622,7 +4622,7 @@
     "html": "<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -4747,7 +4747,7 @@
     "html": "<ul>\n  <li>a</li>\n</ul>\n<ul>\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -4890,7 +4890,7 @@
     "html": "<p>-a</p>\n<p>-</p>\n<p>1.</p>\n<p>*</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -5029,7 +5029,7 @@
     "html": "<ol type=\"a\" start=\"22\">\n  <li>x</li>\n</ol>\n<ol type=\"i\" start=\"6\">\n  <li>y</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -5184,7 +5184,7 @@
     "html": "<ol type=\"i\">\n  <li>a</li>\n</ol>\n<ol type=\"a\" start=\"11\">\n  <li>b</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -5341,7 +5341,7 @@
     "html": "<ol>\n  <li>a</li>\n  <li>b</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -5475,7 +5475,7 @@
     "html": "<ol>\n  <li>a</li>\n  <li>b</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -5609,7 +5609,7 @@
     "html": "<p>) a</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -5673,7 +5673,7 @@
     "html": "<ol start=\"3\">\n  <li>a</li>\n  <li>b</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -5808,7 +5808,7 @@
     "html": "<ol type=\"i\">\n  <li>a</li>\n  <li>b</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -5942,7 +5942,7 @@
     "html": "<ol type=\"a\" start=\"8\">\n  <li>x</li>\n  <li>y</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -6077,7 +6077,7 @@
     "html": "<p>A. Smith</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -6141,7 +6141,7 @@
     "html": "<ol>\n  <li>a</li>\n</ol>\n<ol start=\"2\" data-delim=\")\">\n  <li>b</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -6295,7 +6295,7 @@
     "html": "<p>1234567890. a</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -6359,7 +6359,7 @@
     "html": "<ol type=\"i\" start=\"4\">\n  <li>a</li>\n  <li>b</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -6494,7 +6494,7 @@
     "html": "<ol start=\"5\">\n  <li>a</li>\n  <li>b</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -6629,7 +6629,7 @@
     "html": "<p>mmmmmmmmmm) a</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -6685,7 +6685,7 @@
     "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"a\"> a</li>\n  <li data-task-state=\"x\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" checked disabled aria-label=\"b\"> b</li>\n  <li data-task-state=\"x\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" checked disabled aria-label=\"c\"> c</li>\n  <li data-task-state=\"_\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"d\"> d</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -6898,7 +6898,7 @@
     "html": "<ul>\n  <li>[ ]</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -6985,7 +6985,7 @@
     "html": "<ol class=\"task-list\">\n  <li data-task-state=\"x\" class=\"task\"><input type=\"checkbox\" checked disabled aria-label=\"a\"> a</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -7076,7 +7076,7 @@
     "html": "<ol type=\"I\" start=\"2\" data-delim=\")\" class=\"task-list\">\n  <li data-task-state=\"x\" class=\"task\"><input type=\"checkbox\" checked disabled aria-label=\"a\"> a</li>\n  <li>b</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -7206,7 +7206,7 @@
     "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"a\"> a</li>\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -7334,7 +7334,7 @@
     "html": "<ol class=\"task-list\">\n  <li data-task-state=\"x\" class=\"task\"><input type=\"checkbox\" checked disabled aria-label=\"x\"> \n    <ol>\n      <li>x</li>\n    </ol>\n  </li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -7461,7 +7461,7 @@
     "html": "<ul>\n  <li><p>a</p></li>\n  <li><p>b</p></li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -7590,7 +7590,7 @@
     "html": "<ul>\n  <li>a</li>\n</ul>\n<ul>\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -7737,7 +7737,7 @@
     "html": "<ul>\n  <li>a</li>\n</ul>\n<ol>\n  <li>b</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -7885,7 +7885,7 @@
     "html": "<ul>\n  <li>a\n    <ul>\n      <li>b</li>\n      <li>c</li>\n    </ul>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -8070,7 +8070,7 @@
     "html": "<ul>\n  <li><p>a</p></li>\n  <li><p>b</p></li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -8199,7 +8199,7 @@
     "html": "<ul>\n  <li>\n    <h1 id=\"a\">a</h1>\n  </li>\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -8330,7 +8330,7 @@
     "html": "<ul>\n  <li>a\n    <ul>\n      <li>b</li>\n    </ul>\n    <ol start=\"7\">\n      <li>c</li>\n    </ol>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -8533,7 +8533,7 @@
     "html": "<ul>\n  <li>item text\n    <ul>\n      <li>child</li>\n    </ul>\n    <ol start=\"3\">\n      <li>also a child list</li>\n    </ol>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -8736,7 +8736,7 @@
     "html": "<ul>\n  <li>\n    <blockquote><p>quote in the item</p></blockquote>\n    <p>second block of the item</p>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -8863,7 +8863,7 @@
     "html": "<ul>\n  <li>\n    <ul>\n      <li>a</li>\n    </ul>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -8983,7 +8983,7 @@
     "html": "<ul>\n  <li>a\n-</li>\n  <li>c</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -9133,7 +9133,7 @@
     "html": "<ul>\n  <li>\n    <ul>\n      <li>-</li>\n    </ul>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -9253,7 +9253,7 @@
     "html": "<p>+ a</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -9309,7 +9309,7 @@
     "html": "<ul>\n  <li><p>a</p>\n    <ul>\n      <li>b</li>\n    </ul>\n  </li>\n  <li><p>c</p></li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -9490,7 +9490,7 @@
     "html": "<ul>\n  <li>a\n    <p>b</p>\n  </li>\n  <li>c</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -9640,7 +9640,7 @@
     "html": "<ul>\n  <li>one</li>\n  <li>two\n    <pre><code>code\n</code></pre>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -9777,7 +9777,7 @@
     "html": "<ul>\n  <li>\n    <blockquote><p>q</p></blockquote>\n    <p>p</p>\n  </li>\n  <li>\n    <pre><code>code\n</code></pre>\n    <p>p2</p>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -9952,7 +9952,7 @@
     "html": "<ul loose=\"\">\n  <li>a</li>\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -10096,7 +10096,7 @@
     "html": "<dl>\n  <dt>x</dt>\n  <dd>d</dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -10214,7 +10214,7 @@
     "html": "<dl>\n  <dt>term</dt>\n  <dd>first description</dd>\n  <dd>second description</dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -10370,7 +10370,7 @@
     "html": "<dl>\n  <dt>term\nindented line</dt>\n  <dd>desc</dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -10511,7 +10511,7 @@
     "html": "<dl>\n  <dt>t</dt>\n  <dt>u</dt>\n  <dd>d</dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -10654,7 +10654,7 @@
     "html": "<p>: x</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -10721,7 +10721,7 @@
     "html": "<dl>\n  <dt>t</dt>\n  <dd>\n    <blockquote><p>quote</p></blockquote>\n  </dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -10852,7 +10852,7 @@
     "html": "<dl>\n  <dt>t</dt>\n  <dd>\n    <p>d</p>\n    <p>second paragraph</p>\n  </dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -10995,7 +10995,7 @@
     "html": "<dl>\n  <dt>t</dt>\n  <dd>d</dd>\n</dl>\n<p>not indented</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -11138,7 +11138,7 @@
     "html": "<dl>\n  <dt>term</dt>\n</dl>\n<pre><code>code\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -11230,7 +11230,7 @@
     "html": "<dl>\n  <dt>t</dt>\n  <dd>d</dd>\n</dl>\n<table>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -11431,7 +11431,7 @@
     "html": "<dl>\n  <dt>t</dt>\n  <dd>\n    <p>d</p>\n    <pre><code>code\n</code></pre>\n  </dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -11561,7 +11561,7 @@
     "html": "<dl>\n  <dt>t</dt>\n</dl>\n<p>x</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -11666,7 +11666,7 @@
     "html": "<dl>\n  <dt>t</dt>\n  <dd>d</dd>\n  <dd>d2</dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -11822,7 +11822,7 @@
     "html": "<dl>\n  <dt>&gt; q</dt>\n  <dd>d</dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -11940,7 +11940,7 @@
     "html": "<dl>\n  <dt>t</dt>\n  <dd>\n    <dl>\n      <dt>inner</dt>\n      <dd>innerd</dd>\n    </dl>\n  </dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -12109,7 +12109,7 @@
     "html": "<dl>\n  <dt>t</dt>\n  <dd>d\n- x</dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -12250,7 +12250,7 @@
     "html": "<ul>\n  <li>a\n:: term\n: def</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -12389,7 +12389,7 @@
     "html": "<p>See <a href=\"/url\" title=\"Title\">a</a>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "link_reference_definition",
@@ -12508,7 +12508,7 @@
     "html": "<p>guide.html</p>\n<p>See <a href=\"/docs/\">a</a>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "link_reference_definition",
@@ -12653,7 +12653,7 @@
     "html": "<p>See <a href=\"/url\" title=\"Title\" class=\"c\">a</a>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "link_reference_definition",
@@ -12777,7 +12777,7 @@
     "html": "<p><abbr title=\" Hyper Text\">HTML</abbr></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "abbreviation_def",
@@ -12855,7 +12855,7 @@
     "html": "<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "abbreviation_def",
@@ -12933,7 +12933,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>\n<p><abbr title=\"Hyper Text\">HTML</abbr></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "abbreviation_def",
@@ -13094,7 +13094,7 @@
     "html": "<p>x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>a<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -13281,7 +13281,7 @@
     "html": "<p>Text<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> here.</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>The note.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -13409,7 +13409,7 @@
     "html": "<p>Text<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>.</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>note</p>\n      <ul>\n        <li>one</li>\n      </ul>\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -13593,7 +13593,7 @@
     "html": "<p>One<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> two<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a>.</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>first<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>second<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -13787,7 +13787,7 @@
     "html": "<p>[^a]:\nbody</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -13885,7 +13885,7 @@
     "html": "<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr> is plain.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "abbreviation_def",
@@ -13975,7 +13975,7 @@
     "html": "<p>*[a-b]: x</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -14037,7 +14037,7 @@
     "html": "<p><a href=\"/one\">x</a></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "link_reference_definition",
@@ -14144,7 +14144,7 @@
     "html": "<p>[a]:</p>\n<p>[x][a]</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -14247,7 +14247,7 @@
     "html": "<p>text\n[a]: /u</p>\n<p>[x][a]</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -14373,7 +14373,7 @@
     "html": "<ul>\n  <li>[a]: /u</li>\n</ul>\n<p>[x][a]</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -14507,7 +14507,7 @@
     "html": "<p>[a]: /u extra</p>\n<p>[x][a]</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -14610,7 +14610,7 @@
     "html": "<p>See <a href=\"/a.png\" title=\"Home\" class=\"external\">Example</a> and <img src=\"/a.png\" alt=\"logo\" title=\"Home\" class=\"external wide\">.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -14776,7 +14776,7 @@
     "html": "<p class=\"x\">para</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -14851,7 +14851,7 @@
     "html": "<p id=\"a\" class=\"b\">para</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -14927,7 +14927,7 @@
     "html": "<p class=\"a b\">para</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -15003,7 +15003,7 @@
     "html": "<ul>\n  <li>a</li>\n</ul>\n<ul class=\"x\">\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -15165,7 +15165,7 @@
     "html": "<ul>\n  <li class=\"i\">b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -15271,7 +15271,7 @@
     "html": "<p>text\n{.x}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -15367,7 +15367,7 @@
     "html": "<ul>\n  <li>a\n    <p>{.x}</p>\n  </li>\n</ul>\n<p>b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -15518,7 +15518,7 @@
     "html": "<p>{.x}</p>\n<p>para</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -15613,7 +15613,7 @@
     "html": "<p>{.a}\n{.b}</p>\n<p>para</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -15731,7 +15731,7 @@
     "html": "<p>{}\npara</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -15824,7 +15824,7 @@
     "html": "<p>::{.c} t\n: d</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -15917,7 +15917,7 @@
     "html": "<p>para</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "comment",
@@ -16005,7 +16005,7 @@
     "html": "<p id=\"i\" class=\"c\" k=\"v\">para</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -16087,7 +16087,7 @@
     "html": "<p id=\"i\" class=\"c\" lang=\"en\" k=\"v\">para</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -16170,7 +16170,7 @@
     "html": "<p id=\"b\" class=\"x\">para</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -16246,7 +16246,7 @@
     "html": "<p><a href=\"/u\" class=\"c\">x</a></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "link_reference_definition",
@@ -16352,7 +16352,7 @@
     "html": "<p><span id=\"i\" class=\"a\">span</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -16441,7 +16441,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>\n<p>{.x}</p>\n<p>^ cap</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -16619,7 +16619,7 @@
     "html": "<ul>\n  <li><p class=\"c\">para</p></li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -16725,7 +16725,7 @@
     "html": "<ul>\n  <li>{.c\nx}</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -16849,7 +16849,7 @@
     "html": "<table id=\"f\" class=\"c\">\n  <caption>cap</caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -17021,7 +17021,7 @@
     "html": "<figure id=\"f\" class=\"c\">\n  <pre><code>code\n</code></pre>\n  <figcaption>cap</figcaption>\n</figure>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -17122,7 +17122,7 @@
     "html": "<pre><code class=\"language-js\">code\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -17173,7 +17173,7 @@
     "html": "<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>\n<p>after</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -17343,7 +17343,7 @@
     "html": "<pre><code>code\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -17393,7 +17393,7 @@
     "html": "<pre><code>```\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -17443,7 +17443,7 @@
     "html": "<pre><code>code\n``` not a closer\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -17493,7 +17493,7 @@
     "html": "<pre><code>code\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -17543,7 +17543,7 @@
     "html": "<ul>\n  <li>\n    <pre><code>code\n</code></pre>\n  </li>\n</ul>\n<p>after</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -17649,7 +17649,7 @@
     "html": "<ul>\n  <li>\n    <pre><code>code\n</code></pre>\n  </li>\n</ul>\n<p>after</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -17755,7 +17755,7 @@
     "html": "<pre><code>code\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -17805,7 +17805,7 @@
     "html": "<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>text</p>\n</aside>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "admonition",
@@ -17882,7 +17882,7 @@
     "html": "<p>after</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "comment",
@@ -17958,7 +17958,7 @@
     "html": "<pre><code class=\"language-html\">&lt;b&gt;x&lt;/b&gt;\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "raw_block",
@@ -18009,7 +18009,7 @@
     "html": "<p>after</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "comment",
@@ -18082,7 +18082,7 @@
     "html": "<pre><code class=\"language-js\">x\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -18130,7 +18130,7 @@
     "html": "<pre title=\"src/app.py\"><code class=\"language-python\">code\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -18192,7 +18192,7 @@
     "html": "<p>~~~\ncode\n~~~</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -18298,7 +18298,7 @@
     "html": "<aside class=\"admonition note\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\">Title</p>\n  <p>text</p>\n</aside>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "admonition",
@@ -18386,7 +18386,7 @@
     "html": "<p>```a`b\nx</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -18469,7 +18469,7 @@
     "html": "<pre title=\"t\"><code class=\"language-php\">code\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -18532,7 +18532,7 @@
     "html": "<pre><code class=\"language-js\">code\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -18580,7 +18580,7 @@
     "html": "<div class=\"glossary\">\n  <p>q</p>\n</div>\n<pre><code class=\"language-js\">code\n</code></pre>\n<pre><code class=\"language-html\">&lt;b&gt;x&lt;/b&gt;\n</code></pre>\n<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>n</p>\n</aside>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "directive",
@@ -18719,7 +18719,7 @@
     "html": "<div class=\"e\">\n  <p>x</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "div",
@@ -18800,7 +18800,7 @@
     "html": "<aside class=\"admonition note\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\">a</p>\n  <p>c</p>\n</aside>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "admonition",
@@ -18901,7 +18901,7 @@
     "html": "<pre><code>text\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -18948,7 +18948,7 @@
     "html": "<div>\n  <p class=\"admonition-title\">T</p>\n  <p>x</p>\n</div>\n<div>\n  <p class=\"div-label\">l</p>\n  <p>z</p>\n</div>\n<p>:::[x] y</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "div",
@@ -19099,7 +19099,7 @@
     "html": "<blockquote><p>x</p></blockquote>\n<div>\n  <p>y</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -19216,7 +19216,7 @@
     "html": "<div class=\"line-block\">\n  <p>a<br>\nb</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "line_block",
@@ -19330,7 +19330,7 @@
     "html": "<figure class=\"carve-figure-group\">\n  <figure class=\"carve-figure-panel\">\n    <img src=\"b.png\" alt=\"b\">\n    <figcaption>(b) B</figcaption>\n  </figure>\n  <div class=\"figure\">\n    <figure>\n      <img src=\"a.png\" alt=\"a\">\n      <figcaption>(a) A</figcaption>\n    </figure>\n  </div>\n</figure>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "figure_group",
@@ -19532,7 +19532,7 @@
     "html": "<div class=\"line-block\">\n  <p>- not a list<br>\n%% text, not a comment</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "line_block",
@@ -19633,7 +19633,7 @@
     "html": "<div class=\"line-block\">\n  <p>Roses are red<br>\n&nbsp;&nbsp;Violets are blue</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "line_block",
@@ -19734,7 +19734,7 @@
     "html": "<div class=\"hardbreaks\">\n  <p>one<br>\ntwo</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "div",
@@ -19838,7 +19838,7 @@
     "html": "<blockquote>\n  <p>quoted</p>\n  <p>second</p>\n</blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -19939,7 +19939,7 @@
     "html": "<aside class=\"admonition note\" aria-label=\"Note\">\n  <aside class=\"admonition tip\" aria-label=\"Tip\">\n    <p>inner</p>\n  </aside>\n  <p>outer</p>\n</aside>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "admonition",
@@ -20055,7 +20055,7 @@
     "html": "<div>\n  <div>\n    <p>x</p>\n  </div>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "div",
@@ -20144,7 +20144,7 @@
     "html": "<ul>\n  <li>\n    <aside class=\"admonition note\" aria-label=\"Note\">\n      <p>text</p>\n    </aside>\n  </li>\n</ul>\n<div>\n  <p>after</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -20290,7 +20290,7 @@
     "html": "<div class=\"spoiler\">\n  <p>x</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "div",
@@ -20371,7 +20371,7 @@
     "html": "<div class=\"spoiler x\">\n  <p>x</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "div",
@@ -20453,7 +20453,7 @@
     "html": "<div class=\"x hardbreaks\">\n  <p>a<br>\nb</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "div",
@@ -20558,7 +20558,7 @@
     "html": "<div class=\"line-block\">\n  <p>one<br>\n&nbsp;&nbsp;two</p>\n  <p>three</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "line_block",
@@ -20688,7 +20688,7 @@
     "html": "<p>:::|\na</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -20776,7 +20776,7 @@
     "html": "<div class=\"line-block\">\n  <p>a<br>\n%% note<br>\nb</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "line_block",
@@ -20907,7 +20907,7 @@
     "html": "<p>a</p>\n<p>b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -21047,7 +21047,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -21207,7 +21207,7 @@
     "html": "<ul>\n  <li>one\ntwo</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -21350,7 +21350,7 @@
     "html": "<p>text\nmore</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -21451,7 +21451,7 @@
     "html": "<p>a%% b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -21516,7 +21516,7 @@
     "html": "<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -21674,7 +21674,7 @@
     "html": "<ul>\n  <li></li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -21758,7 +21758,7 @@
     "html": "<blockquote>\n\n</blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -21824,7 +21824,7 @@
     "html": "<dl>\n  <dt></dt>\n  <dd>d</dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -21941,7 +21941,7 @@
     "html": "<ul>\n  <li><p>one</p></li>\n  <li><p>two</p></li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -22088,7 +22088,7 @@
     "html": "<blockquote><p>a</p></blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -22179,7 +22179,7 @@
     "html": "<pre><code>%% not a comment\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -22231,7 +22231,7 @@
     "html": "<ul>\n  <li>\n    <pre><code>code\n%% c\n</code></pre>\n  </li>\n</ul>\n<p>after</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -22339,7 +22339,7 @@
     "html": "<ul>\n  <li>\n    <pre><code>code\n</code></pre>\n  </li>\n</ul>\n<p>more</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -22463,7 +22463,7 @@
     "html": "<ul>\n  <li>a {% c</li>\n  <li>b %}</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -22597,7 +22597,7 @@
     "html": "<ul>\n  <li>a</li>\n</ul>\n<ul>\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -22762,7 +22762,7 @@
     "html": "<ul>\n  <li></li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -22859,7 +22859,7 @@
     "html": "<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -23019,7 +23019,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>\n<table>\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -23251,7 +23251,7 @@
     "html": "<p>See <a href=\"\">a</a>.</p>\n<p>See <a href=\"\">b</a>.</p>\n<p>See <a href=\"\">c</a>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "comment",
@@ -23532,7 +23532,7 @@
     "html": "<blockquote><p>Intro text</p></blockquote>\n<ul>\n  <li>one</li>\n</ul>\n<ul>\n  <li>two</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -23748,7 +23748,7 @@
     "html": "<ul>\n  <li>\n    <pre><code>a\n</code></pre>\n  </li>\n</ul>\n<p>b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -23869,7 +23869,7 @@
     "html": "<blockquote><p>{.a}</p></blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -23954,7 +23954,7 @@
     "html": "<pre><code class=\"language-html\">&lt;b&gt;x&lt;/b&gt;\n</code></pre>\n<p>^ cap</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "raw_block",
@@ -24026,7 +24026,7 @@
     "html": "<figure>\n  <img src=\"a.png\" alt=\"alt\">\n  <figcaption>Cap</figcaption>\n</figure>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -24125,7 +24125,7 @@
     "html": "<table>\n  <caption>Table</caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -24280,7 +24280,7 @@
     "html": "<figure>\n  <pre><code>code\n</code></pre>\n  <figcaption>Listing</figcaption>\n</figure>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -24364,7 +24364,7 @@
     "html": "<figure>\n  <blockquote><p>q</p></blockquote>\n  <figcaption>Attr</figcaption>\n</figure>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -24474,7 +24474,7 @@
     "html": "<figure>\n  <blockquote><p>q</p></blockquote>\n  <figcaption>Attr</figcaption>\n</figure>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -24584,7 +24584,7 @@
     "html": "<figure>\n  <blockquote>\n    <ul>\n      <li>a</li>\n    </ul>\n  </blockquote>\n  <figcaption>cap</figcaption>\n</figure>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -24725,7 +24725,7 @@
     "html": "<figure>\n  <p><span class=\"math display\" role=\"math\">\\[x^2\\]</span></p>\n  <figcaption>Equation</figcaption>\n</figure>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -24824,7 +24824,7 @@
     "html": "<figure class=\"carve-figure-group\">\n  <p><img src=\"a.png\" alt=\"a\">\n<img src=\"b.png\" alt=\"b\"></p>\n  <figcaption>Two images</figcaption>\n</figure>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "figure_group",
@@ -24959,7 +24959,7 @@
     "html": "<p>text\n^ not a caption</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -25041,7 +25041,7 @@
     "html": "<table>\n  <caption>one</caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>\n<p>^ two</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -25224,7 +25224,7 @@
     "html": "<img src=\"a.png\" alt=\"a\">\n<p>^ cap</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -25310,7 +25310,7 @@
     "html": "<ul>\n  <li>\n    <table>\n      <caption>in the item</caption>\n      <tbody>\n        <tr><td>a</td></tr>\n      </tbody>\n    </table>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -25496,7 +25496,7 @@
     "html": "<table>\n  <caption>indented caption</caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -25651,7 +25651,7 @@
     "html": "<table>\n  <caption>Table 1: one</caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -25829,7 +25829,7 @@
     "html": "<section id=\"A-long-heading-that-continues-here\">\n  <h2>A long heading that\ncontinues here</h2>\n  <p>and a paragraph</p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -25937,7 +25937,7 @@
     "html": "<section id=\"Title-continues\">\n  <h1>Title\ncontinues</h1>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -26044,7 +26044,7 @@
     "html": "<section id=\"Title\">\n  <h1>Title</h1>\n  <p>text</p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -26129,7 +26129,7 @@
     "html": "<section id=\"Title\">\n  <h1>Title</h1>\n  <p>text</p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -26214,7 +26214,7 @@
     "html": "<section id=\"Title\">\n  <h4>Title ==</h4>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -26274,7 +26274,7 @@
     "html": "<section id=\"A-c\">\n  <h1>A {.c}</h1>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -26334,7 +26334,7 @@
     "html": "<p>=</p>\n<p>======= seven</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -26417,7 +26417,7 @@
     "html": "<section id=\"top\">\n  <h2 class=\"big\">Section</h2>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -26482,7 +26482,7 @@
     "html": "<ul>\n  <li>\n    <h1 id=\"In-an-item\">In an item</h1>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -26570,7 +26570,7 @@
    "expected": {
     "html": "<div id=\"intro\" class=\"ext-youtube\" title=\"Never gonna give you up\" width=\"640\">dQw4w9WgXcQ</div>\n<div class=\"ext-embed\"></div>",
     "tree": {
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "attrs": {
@@ -26665,7 +26665,7 @@
     "html": "<p>{{ data.csv @code:csv }}</p>\n<p>next line</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -26747,7 +26747,7 @@
     "html": "<p>text\n{{ part.crv }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -26837,7 +26837,7 @@
     "html": "<img src=\"a.png\" alt=\"alt\">",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -26906,7 +26906,7 @@
     "html": "<p><img src=\"a.png\" alt=\"alt\">\nnext line</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -26997,7 +26997,7 @@
     "html": "<img src=\"a.png\" alt=\"a\" class=\"c\">",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -27071,7 +27071,7 @@
     "html": "<p><img src=\"a.png\" alt=\"a\"> <img src=\"b.png\" alt=\"b\"></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -27164,7 +27164,7 @@
     "html": "<p><span class=\"math display\" role=\"math\">\\[x^2\\]</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -27233,7 +27233,7 @@
     "html": "<p><span class=\"math display\" role=\"math\">\\[x^2\\]</span>\nmore</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -27324,7 +27324,7 @@
     "html": "<p>{{ \"my file.crv\" #Intro @lines:1-5 @shift:1 }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -27383,7 +27383,7 @@
     "html": "<p>{{ a.crv @shift:x @size:2 }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -27441,7 +27441,7 @@
     "html": "<p>{{ a.crv @shift:-123456789 }}</p>\n<p>{{ a.crv @shift:1234567890 }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -27513,7 +27513,7 @@
     "html": "<p>![ ][]\n^ cap</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -27603,7 +27603,7 @@
     "html": "<p>{{ a.crv @code:\"\" }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -27648,7 +27648,7 @@
     "html": "<p>a</p>\n<hr>\n<p>b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -27739,7 +27739,7 @@
     "html": "<hr>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "thematic_break",
@@ -27780,7 +27780,7 @@
     "html": "<ul>\n  <li>\n    <hr>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -27852,7 +27852,7 @@
     "html": "<p>text</p>\n<hr>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -27918,7 +27918,7 @@
     "html": "<p>a</p>\n<p>___</p>\n<p>b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -28029,7 +28029,7 @@
     "html": "<p>text</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "frontmatter",
@@ -28103,7 +28103,7 @@
     "html": "<p>text</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "frontmatter",
@@ -28177,7 +28177,7 @@
     "html": "<p>text</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "frontmatter",
@@ -28251,7 +28251,7 @@
     "html": "",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "frontmatter",
@@ -28300,7 +28300,7 @@
     "html": "<p>text</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "frontmatter",
@@ -28374,7 +28374,7 @@
     "html": "<p>text</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "frontmatter",
@@ -28448,7 +28448,7 @@
     "html": "<p>––\ntitle: x\n––</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -28614,7 +28614,7 @@
     "html": "<table>\n  <tbody>\n    <tr class=\"c\" title=\"p|q\"><td>a</td><td>b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -28813,7 +28813,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">Item</th><th scope=\"col\"></th><th scope=\"col\">&lt;x</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>tea</td><td>=SUM(A1:A3)</td><td>==2</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -29165,7 +29165,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">Name</th><th scope=\"col\">Role</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Ada</td><td>Lead</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -29433,7 +29433,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\" style=\"text-align: right; vertical-align: top;\">Qty</th><th scope=\"col\" style=\"vertical-align: bottom;\">Note</th></tr>\n  </thead>\n  <tbody>\n    <tr><td style=\"text-align: right; vertical-align: top;\">1</td><td style=\"text-align: left; vertical-align: middle;\">a</td></tr>\n    <tr><td style=\"text-align: right; vertical-align: top;\">2</td><td style=\"vertical-align: bottom;\">b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -29824,7 +29824,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>{^} a</td><td v=\"\">b</td><td>{&gt;^^} c</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -30062,7 +30062,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a b</td></tr>\n    <tr><td>c</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -30228,7 +30228,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">A</th><th scope=\"col\">B</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>1</td><td>2</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -30520,7 +30520,7 @@
     "html": "<table>\n  <tbody>\n    <tr class=\"r\"><td>1</td><td>2</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -30713,7 +30713,7 @@
     "html": "<table>\n  <tbody>\n    <tr class=\"r\"><td>1</td><td>2</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -30919,7 +30919,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n  </tbody>\n</table>\n<p>| c | d</p>\n<table>\n  <tbody>\n    <tr><td>e</td><td>f</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -31257,7 +31257,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>\n<p>|</p>\n<table>\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -31511,7 +31511,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td><code>a | b</code></td><td>c</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -31699,7 +31699,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -31900,7 +31900,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a</td></tr>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -32111,7 +32111,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\" style=\"text-align: right;\">A</th><th scope=\"col\" class=\"x\">B</th></tr>\n  </thead>\n  <tbody>\n    <tr><td style=\"text-align: left;\">1</td><td>2</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -32411,7 +32411,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td colspan=\"2\">a</td></tr>\n    <tr><td rowspan=\"2\">b</td><td>c</td></tr>\n    <tr><td>d</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -32733,7 +32733,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n    <tr><td>&lt;</td><td>c</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -33012,7 +33012,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td rowspan=\"2\">a</td><td>b</td></tr>\n    <tr><td>&lt;</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -33267,7 +33267,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">H</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>^</td></tr>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -33530,7 +33530,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">^</th><th scope=\"col\">A</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>1</td><td>2</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td>^</td><td>3</td></tr>\n  </tfoot>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -33926,7 +33926,7 @@
     "html": "<table>\n  <tbody>\n    <tr><th scope=\"row\"></th><td>^</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -34093,7 +34093,7 @@
     "html": "<table>\n  <thead>\n    <tr><th rowspan=\"2\" scope=\"col\">H</th></tr>\n    <tr></tr>\n  </thead>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -34332,7 +34332,7 @@
     "html": "<table>\n  <thead>\n    <tr><th rowspan=\"2\" scope=\"col\">H</th></tr>\n    <tr></tr>\n  </thead>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -34574,7 +34574,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">A</th><th scope=\"col\">B</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>1 a</td><td>2 b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -34810,7 +34810,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>1 a</td><td>2 b</td><td>c</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -34968,7 +34968,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>1</td><td>2</td></tr>\n  </tbody>\n</table>\n<p>+ note</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -35181,7 +35181,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>1</td><td>2</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -35345,7 +35345,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>1</td><td>2 b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -35501,7 +35501,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>`a b`</td><td>1 2</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -35633,7 +35633,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a | b</td><td>c</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -35821,7 +35821,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n    <tr><th scope=\"col\">c</th><th scope=\"col\">d</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>1</td><td>2</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -36020,7 +36020,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>1 ^</td><td>2 &lt;</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -36152,7 +36152,7 @@
     "html": "<table>\n  <thead>\n    <tr><td>a</td></tr>\n  </thead>\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -36363,7 +36363,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>1</td><td>2\n3,4</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -36527,7 +36527,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\" style=\"text-align: left; vertical-align: top;\">A</th><th scope=\"col\" style=\"text-align: right; vertical-align: top;\">B</th></tr>\n  </thead>\n  <tbody>\n    <tr><td style=\"text-align: left; vertical-align: top;\">a</td><td style=\"text-align: right; vertical-align: top;\">b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -36831,7 +36831,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">Item</th><th scope=\"col\">Qty</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">tea</th><td>2</td></tr>\n  </tbody>\n  <tbody>\n    <tr><th scope=\"row\">Later</th><th scope=\"row\"></th></tr>\n    <tr><td>milk</td><td>1</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td>Total</td><td>3</td></tr>\n  </tfoot>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -37403,7 +37403,7 @@
     "html": "<table>\n  <colgroup>\n    <col style=\"width: 25%;\">\n    <col style=\"width: 25%;\">\n    <col>\n  </colgroup>\n  <thead>\n    <tr><th scope=\"col\" style=\"text-align: right;\">Name</th><th scope=\"col\" style=\"text-align: left;\">Qty</th><th scope=\"col\" style=\"text-align: center;\">Note</th></tr>\n  </thead>\n  <tbody>\n    <tr><td style=\"text-align: right;\">tea</td><td style=\"text-align: center;\">2</td><td style=\"text-align: center;\">hot</td></tr>\n    <tr><td style=\"text-align: right;\">milk</td><td style=\"text-align: left;\">3</td><td style=\"text-align: center;\">cold</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -37917,7 +37917,7 @@
     "html": "<table class=\"t\">\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n    <tr><td>c</td><td>d</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -38215,7 +38215,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">Name</th><th scope=\"col\">Price</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>tea</td><td>2</td></tr>\n  </tbody>\n</table>\n<table>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n  </tbody>\n</table>\n<table>\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n    <tr><th scope=\"col\">c</th><th scope=\"col\">d</th></tr>\n  </thead>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -38536,7 +38536,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n    <tr><td>1</td><td>2</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -38815,7 +38815,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n    <tr><td>1</td><td>2</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -38974,7 +38974,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b \"q\" c</th><th scope=\"col\"> d</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>*x*</td><td></td></tr>\n    <tr><td></td></tr>\n    <tr><td>m\nnx</td><td>y</td></tr>\n  </tbody>\n</table>\n<pre table=\"\"><code class=\"language-CSV\">a,b\n</code></pre>\n<table>\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b,c</th></tr>\n  </thead>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -39283,7 +39283,7 @@
     "html": "<table>\n  <tbody>\n    <tr class=\"r\"><td>1</td><td>2</td></tr>\n    <tr><td>3</td><td>4</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -39580,7 +39580,7 @@
     "html": "<p>-a</p>\n<p>&gt;c</p>\n<p>:d</p>\n<p>=======</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -39710,7 +39710,7 @@
     "html": "<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>text</p>\n</aside>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "admonition",
@@ -39779,7 +39779,7 @@
     "html": "",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "comment",
@@ -39821,7 +39821,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a</td></tr>\n    <tr><td>b</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td>c</td></tr>\n  </tfoot>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -40050,7 +40050,7 @@
     "html": "<ul>\n  <li><p>one</p></li>\n  <li><p>two</p></li>\n  <li><p>three</p></li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -40220,7 +40220,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a<br>\n</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -40352,7 +40352,7 @@
     "html": "<p>*a</p>\n<p>b* and `c</p>\n<p>d`</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -40465,7 +40465,7 @@
     "html": "<blockquote><p><strong>a\nb</strong> c</p></blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -40589,7 +40589,7 @@
     "html": "<p>*a <code>b* c</code></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -40664,7 +40664,7 @@
     "html": "<p>*a <a href=\"/u\">b* c</a></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -40753,7 +40753,7 @@
     "html": "<p><strong>a [b</strong> c] d</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -40841,7 +40841,7 @@
     "html": "<p>𽀀*𰨌*</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -40898,7 +40898,7 @@
     "html": "<p>*not strong* and # and a&nbsp;b and \\a and C:\\dir</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -40978,7 +40978,7 @@
     "html": "<p><code>a\\*b</code> and <a href=\"/a(b\">x</a> and [not a span]{.c}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -41086,7 +41086,7 @@
     "html": "<p><code>code</code> and <code> a ` b </code> and <code> x </code> and <code>*a*</code></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -41216,7 +41216,7 @@
     "html": "<p>a <code>b\nc</code> d</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -41298,7 +41298,7 @@
     "html": "<p>see `unclosed <strong>x</strong> and <a href=\"/u\">y</a></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -41419,7 +41419,7 @@
     "html": "<p>/kaet/ and <span class=\"ipa\">a&lt;b&gt;</span> and !<code>x</code></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -41526,7 +41526,7 @@
     "html": "<p><span class=\"math inline\" role=\"math\">\\(x^2\\)</span> and <span class=\"math display\" role=\"math\">\\[E = mc^2\\]</span> and $5 and <span class=\"math inline c\" role=\"math\">\\(x\\)</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -41636,7 +41636,7 @@
     "html": "<p>the sum $`a + b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -41690,7 +41690,7 @@
     "html": "<p><code>x</code>{=_a}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -41756,7 +41756,7 @@
     "html": "<p>a &lt;br&gt; b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -41835,7 +41835,7 @@
     "html": "<p><code>&lt;br&gt;</code>{=html .c} and [s]{=html} and <span class=\"math inline\" role=\"math\">\\(x\\)</span>{=html}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -41929,7 +41929,7 @@
     "html": "<p>a ^[see b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -41999,7 +41999,7 @@
     "html": "<p>a\nb and 50%% and a%%b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -42092,7 +42092,7 @@
     "html": "<p><strong>a\nc</strong> d</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -42210,7 +42210,7 @@
     "html": "<p>[a</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -42280,7 +42280,7 @@
     "html": "<p><code>a %% b</code> and <a href=\"/u%%20c\">a</a> and <span k=\"a %% b\">a</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -42420,7 +42420,7 @@
     "html": "<p>a  b and <strong>bold</strong> and a {% oops</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -42572,7 +42572,7 @@
     "html": "<p>x{.c}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -42650,7 +42650,7 @@
     "html": "<p><span id=\"a\" class=\"b\" k=\"v\">s</span> <span k=\"v w\" k2=\"x\">s</span> <span lang=\"en\">s</span> <span class=\"a\">s</span> <span open=\"\">s</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -42914,7 +42914,7 @@
     "html": "<p>[s]{.a.b} [s]{k=} [s]{1=2} [s]{#} word{.c} a {.b} c</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -42979,7 +42979,7 @@
     "html": "<p><strong class=\"c\">bold</strong> <code class=\"c\">code</code> <a href=\"https://a.b\" class=\"c\">https://a.b</a> <span class=\"ext-note c\">x</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -43152,7 +43152,7 @@
     "html": "<p><span class=\"ext-x\">a</span> and <span class=\"ext-x c\">a</span> and <a href=\"u\">a</a>{}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -43324,7 +43324,7 @@
     "html": "<p><span class=\"mention\"><strong>@user</strong></span>{.c} and <span class=\"tag\"><strong>#tag</strong></span>{.c}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -43426,7 +43426,7 @@
     "html": "<p><strong>a {k=*} b</strong></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -43504,7 +43504,7 @@
     "html": "<p>a*{#b} c #}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -43569,7 +43569,7 @@
     "html": "<p>word{k=\"v\"} and “v”</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -43674,7 +43674,7 @@
     "html": "<p><span id=\"i\" class=\"a b\">x</span> and <span id=\"b\">s</span> and <span k=\"2\">s</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -43844,7 +43844,7 @@
     "html": "<p><span id=\"b\" class=\"a c\" k=\"v\">s</span> and <strong id=\"d\" class=\"c\">a</strong></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -43978,7 +43978,7 @@
     "html": "<p><span id=\"x\" class=\"y z\">s</span> and <span lang=\"en\" k=\"v\">s</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -44109,7 +44109,7 @@
     "html": "<p><span>s</span> and <span class=\"b\">s</span> and <strong>a</strong>{} and a {} b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -44268,7 +44268,7 @@
     "html": "<p><span id=\"id\">s</span> and [s]<span class=\"critic-comment\">id</span> and <span id=\"id\" k=\"v#\">s</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -44409,7 +44409,7 @@
     "html": "<p>a <mark>a}b</mark> c and <del>-</del> and [s]<mark>x</mark></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -44563,7 +44563,7 @@
     "html": "<p>a {_k=v_} b and <u>a</u></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -44643,7 +44643,7 @@
     "html": "<p>a {‘x’} b and {“a”: “b”}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -44860,7 +44860,7 @@
     "html": "<p><em>emphasis</em> and <strong>strong</strong> and <strong>a\nb</strong> and * a* and *a *</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -45043,7 +45043,7 @@
     "html": "<p>*́a* and <strong>a</strong></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -45129,7 +45129,7 @@
     "html": "<p><em>a <em>b</em> c</em></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -45240,7 +45240,7 @@
     "html": "<p>a_<strong>x</strong> and _<strong>x</strong>_</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -45375,7 +45375,7 @@
     "html": "<p><em><strong>both</strong></em> and <strong><em>both</em></strong></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -45512,7 +45512,7 @@
     "html": "<p>**bold** and *a** and ***x*** and /b// and //x//</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -45573,7 +45573,7 @@
     "html": "<p>a/b testing, 2 * 3 * 4, a*b*c, x^2, $5, 50%, a = b = c</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -45634,7 +45634,7 @@
     "html": "<p>x =1, y= 2 and ~/config and _id</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -45695,7 +45695,7 @@
     "html": "<p>snake_case_name and _private and __init__ and ~5 minutes~ and a == b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -45756,7 +45756,7 @@
     "html": "<p>the <em>etc</em> dir and /usr/local/ and /etc/hosts/ file</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -45854,7 +45854,7 @@
     "html": "<p>cd <em>tmp</em> &amp;&amp; ls <em>var</em></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -45977,7 +45977,7 @@
     "html": "<p>glob <strong>.js or src/</strong> and 5 <strong>3 and 4</strong> 2</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -46112,7 +46112,7 @@
     "html": "<p><strong>a /b</strong> c/</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -46199,7 +46199,7 @@
     "html": "<p><em>x</em> <strong>x</strong> <u>x</u> <s>x</s> <mark>x</mark> H<sub>2</sub>O mc<sup>2</sup> <ins>new</ins> <del>old</del></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -46570,7 +46570,7 @@
     "html": "<p>foo<strong>bar</strong>baz and <strong>a <em>b</em> c</strong> and <em>a/b</em> and <strong class=\"c\">a</strong></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -46810,7 +46810,7 @@
     "html": "<p><strong>bold {/note</strong>/} more*</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -46897,7 +46897,7 @@
     "html": "<p><strong>bold <em>note*</em> more</strong></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -47009,7 +47009,7 @@
     "html": "<p><em>a</em>} and <strong>a</strong>}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -47133,7 +47133,7 @@
     "html": "<p><ins>a {*b</ins> c*}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -47220,7 +47220,7 @@
     "html": "<p>{*unclosed and <strong>x</strong></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -47307,7 +47307,7 @@
     "html": "<p><del>old</del><ins>new</ins> and <del>old</del><ins class=\"k\">new</ins></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -47474,7 +47474,7 @@
     "html": "<p><s>a~&gt;b</s></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -47549,7 +47549,7 @@
     "html": "<p><span class=\"critic-comment\"> note *x* </span> and {**} and {==}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -47615,7 +47615,7 @@
     "html": "<p><span class=\"c\">text</span> and <span id=\"i\">a <em>b</em> c</span> and [text] {.c} and [text]</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -47776,7 +47776,7 @@
     "html": "<p>[<strong>x</strong>]{???} and <span class=\"c\"><a href=\"/v\">t</a></span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -47922,7 +47922,7 @@
     "html": "<img src=\"/i.png\" alt=\"5 * 3 [draft]\">",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -47989,7 +47989,7 @@
     "html": "<p><a href=\"/u\">a</a> <a href=\"/u\" title=\"T\">a</a> <a href=\"/u\" title=\"T\">a</a> <a href=\"\">a</a> <a href=\"/u(1)\">a</a> <a href=\"/u\"><strong>b</strong></a></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -48273,7 +48273,7 @@
     "html": "<p>[a](/u v) and [a](/u “T) and [a](/u\nv)</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -48387,7 +48387,7 @@
     "html": "<p><a href=\"/u\">a\nb</a> and <a href=\"/z\">x</a></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -48541,7 +48541,7 @@
     "html": "<p>a](b <strong>c) d</strong></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -48631,7 +48631,7 @@
     "html": "<p><a href=\"https://example.com/a_b?c=*d*\">https://example.com/a_b?c=*d*</a> and <a href=\"mailto:a@b.com\">a@b.com</a> and &lt;a@b&gt; and &lt;not a link&gt;</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -48733,7 +48733,7 @@
     "html": "<p><img src=\"/i.png\" alt=\"alt\"> and <img src=\"/i.png\" alt=\"*alt*\" title=\"T\" class=\"c\"> and a ![x] b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -48842,7 +48842,7 @@
     "html": "<p><a href=\"https://例え.jp/パス?q=1#f\">https://例え.jp/パス?q=1#f</a> <a href=\"h:x\">h:x</a> <a href=\"mailto:a@b.co.uk\">a@b.co.uk</a> <a href=\"mailto:x+y@b-c.de\">x+y@b-c.de</a></p>\n<p>&lt;1a:x&gt; &lt;http://a b&gt; &lt;http://a|b&gt; &lt;a@b.c1&gt; &lt;a_b@c_d.e-f&gt;</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -49007,7 +49007,7 @@
     "html": "<section id=\"s\">\n  <h1>:smile:</h1>\n  <p>[:smile:][]</p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -49116,7 +49116,7 @@
     "html": "<p>[x][no]{#i .c}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -49204,7 +49204,7 @@
     "html": "<p><a href=\"/u\">later</a> and <img src=\"/u\" alt=\"later\"> and [missing]</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -49341,7 +49341,7 @@
     "html": "<p><a href=\"/u\" title=\"T\">text</a> and <a href=\"/u\" title=\"T\">ref</a> and <a href=\"/u\" title=\"T\">ref</a> and <img src=\"/u\" alt=\"img\" title=\"T\"></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -49553,7 +49553,7 @@
     "html": "<p>[text][nope] and [nope][] and [a][nope]{.c}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -49720,7 +49720,7 @@
     "html": "<p>[<strong>a</strong>][nope] and [a <a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> b][nope]</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -49893,7 +49893,7 @@
     "html": "<p><a href=\"/u\">x</a> and [x][Foo]</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -50030,7 +50030,7 @@
     "html": "<section id=\"The-Title\">\n  <h1>The Title</h1>\n  <p><a href=\"#The-Title\">The Title</a> and [the title][]</p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -50180,7 +50180,7 @@
     "html": "<section id=\"The-Title\">\n  <h1>The Title</h1>\n  <p><a href=\"#The-Title\">go</a></p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -50290,7 +50290,7 @@
     "html": "<section id=\"The-Title\">\n  <h1>The Title</h1>\n  <p>![x][The Title]</p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -50387,7 +50387,7 @@
     "html": "<p><a href=\"/u\" class=\"def\" k=\"1\">a</a> and <a href=\"/u\" class=\"def own\" k=\"2\">b</a></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -50547,7 +50547,7 @@
     "html": "<p>[a][no pe]{#i .c}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -50635,7 +50635,7 @@
     "html": "<section id=\"A-bold-title\">\n  <h1>A <strong>bold</strong> title</h1>\n  <p><a href=\"#A-bold-title\">A <strong>bold</strong> title</a> and <a href=\"#A-bold-title\">A bold title</a></p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -50860,7 +50860,7 @@
     "html": "<p><a href=\"/u\"><strong>foo</strong>\nbar</a> and <a href=\"/v\">x</a></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -51048,7 +51048,7 @@
     "html": "<p>[x][a</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -51127,7 +51127,7 @@
     "html": "<p><a href=\"/u\">x</a></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -51224,7 +51224,7 @@
     "html": "<section id=\"A-bold-title\">\n  <h1>A bold title</h1>\n  <p><a href=\"#A-bold-title\">A <strong>bold</strong> title</a> and <a href=\"#A-bold-title\">x</a></p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -51412,7 +51412,7 @@
     "html": "<section id=\"A-bold-title\">\n  <h1>A <strong>bold</strong> title</h1>\n  <p><a href=\"#A-bold-title\">A <strong>bold</strong> title</a> and <a href=\"#A-bold-title\">A bold title</a></p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -51637,7 +51637,7 @@
     "html": "<section id=\"The-x-value-and-r-2\">\n  <h1>The <code>x</code> value and <span class=\"math inline\" role=\"math\">\\(r^2\\)</span></h1>\n  <p><a href=\"#The-x-value-and-r-2\">go</a> and <a href=\"#The-x-value-and-r-2\">The <code>x</code> value and <span class=\"math inline\" role=\"math\">\\(r^2\\)</span></a></p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -51862,7 +51862,7 @@
     "html": "<section id=\"It-s-a-b\">\n  <h1>It’s a*b</h1>\n  <p><a href=\"#It-s-a-b\">It’s a*b</a> and <a href=\"#It-s-a-b\">go</a> and [go][It\\'s a\\*b]</p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -52105,7 +52105,7 @@
     "html": "<section id=\"A-b\">\n  <h1>A <strong>b</strong></h1>\n</section>\n<section id=\"A-b-2\">\n  <h1>A b</h1>\n</section>\n<section id=\"A-c\">\n  <h1>A *c</h1>\n  <p><a href=\"#A-b\">A b</a> and <a href=\"#A-c\">x</a></p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -52335,7 +52335,7 @@
     "html": "<section id=\"manual\">\n  <h1>Intro</h1>\n  <p><a href=\"#manual\">Intro</a> and [manual][] and ![x][Intro] and [Intro] and <a href=\"/setup\">Setup</a></p>\n</section>\n<section id=\"Setup\">\n  <h1>Setup</h1>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -52586,7 +52586,7 @@
     "html": "<p>a <a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> d</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>see <strong>[^1]</strong> there<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -52757,7 +52757,7 @@
     "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> and b[^missing] and c<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a> and d^[unclosed</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>The note.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>inline <strong>note</strong><a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -52967,7 +52967,7 @@
     "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> b</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Text.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -53093,7 +53093,7 @@
     "html": "<p><span class=\"mention\"><strong>@user</strong></span> and (<span class=\"mention\"><strong>@user.name</strong></span>). and mail a@b.com and x@user</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -53191,7 +53191,7 @@
     "html": "<p>color <span class=\"tag\"><strong>#fff</strong></span>, issue #123, C# and <span class=\"tag\"><strong>#tag</strong></span>/sub and <span class=\"tag\"><strong>#release-1.0</strong></span>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -53323,7 +53323,7 @@
     "html": "<p>at 10:30:00 and :+1: and :-: and :a b: and <span class=\"ext-note\">a <strong>b</strong> c</span> and :1note[t] and :note[a</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -53482,7 +53482,7 @@
     "html": "<p><del><span class=\"mention\"><strong>@user</strong></span></del> and <span class=\"mention\"><strong>@user-name</strong></span> and <span class=\"tag\"><strong>#tag</strong></span>- x</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -53617,7 +53617,7 @@
     "html": "<p>see config:items[0]</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -53677,7 +53677,7 @@
     "html": "<p>é@user and _<span class=\"mention\"><strong>@user</strong></span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -53745,7 +53745,7 @@
     "html": "<p>std::vec[0] and ::name[x] and :<span class=\"ext-name\">x</span> and :a-[x] and <span class=\"ext-a_b\">x</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -53864,7 +53864,7 @@
     "html": "<section id=\"Café\">\n  <h1>Café</h1>\n  <p>See <a href=\"#Café\">Café</a>.</p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -53972,7 +53972,7 @@
     "html": "<section id=\"intro\">\n  <h1>Intro</h1>\n  <p>See <a href=\"#intro\">Intro</a> and &lt;/#Intro&gt; and <a href=\"#intro\">Intro</a>{.c}</p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -54134,7 +54134,7 @@
     "html": "<p>The <abbr title=\"Hypertext Markup Language\">HTML</abbr> spec and HTMLs and XHTML and <strong><abbr title=\"Hypertext Markup Language\">HTML</abbr></strong> and <code>HTML</code> and <a href=\"/u\"><abbr title=\"Hypertext Markup Language\">HTML</abbr></a>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -54331,7 +54331,7 @@
     "html": "<p>See [<span class=\"mention\"><strong>@doe2020</strong></span>] and [see <span class=\"mention\"><strong>@doe2020</strong></span>, p. 3; <span class=\"mention\"><strong>@roe</strong></span>].</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -54475,7 +54475,7 @@
     "html": "<blockquote><p>Roses are red,<br>\nviolets are blue,<br>\nsugar is sweet.</p></blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -54589,7 +54589,7 @@
     "html": "<p>a<br>\nb</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -54667,7 +54667,7 @@
     "html": "<p>line one\nline two\nline three</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -54768,7 +54768,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a<br>\n</td><td>b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -54939,7 +54939,7 @@
     "html": "<p>a =⇒ b ⇐&gt; c</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -55051,7 +55051,7 @@
     "html": "<p>“double” and ‘single’ and it’s and ’90s and “‘nested’”</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -55323,7 +55323,7 @@
     "html": "<p>‘tis the season and ‘em’ and rock ‘n’ roll and ‘I told ‘em so,’ he said, and ’tis.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -55579,7 +55579,7 @@
     "html": "<p>“Wait—” he said and he said—”Go” and “app/config/”. and and/”or”</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -55851,7 +55851,7 @@
     "html": "<p>‘I said ‘yes’ twice’ and ‘one’ ‘two’</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -56095,7 +56095,7 @@
     "html": "<p>say ‘word</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -56181,7 +56181,7 @@
     "html": "<p>pages 1–10 and a—b and a––b and <code>git log --oneline</code> and x — y</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -56383,7 +56383,7 @@
     "html": "<p>a—&gt;b and a&lt;—b and a → b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -56521,7 +56521,7 @@
     "html": "<p>x – y and wait… really and a → b ← c ↔ d ⇒ e ⇐ f ⇔ g</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -56789,7 +56789,7 @@
     "html": "<p>a ≠ b, a ≤ b, a ≥ b, 5 ± 1, Carve™, (c), x -&gt; y, k =&gt; v</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -56979,7 +56979,7 @@
     "html": "<p>\"straight\" and <code>\"code\"</code> and <a href=\"/u\" title=\"it&apos;s\">a</a></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -57090,7 +57090,7 @@
     "html": "<p><del>→</del> and <del>←</del> and <ins>±1</ins> and <ins>±</ins> and C++-style and a±b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -57345,7 +57345,7 @@
     "html": "<p><strong>‘a’</strong> and <code>x</code>’s and <a href=\"/u\">b</a>’s and ‘d’ and x’s</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -57646,7 +57646,7 @@
     "html": "<blockquote><p><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup>{^x</sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup>^}</p></blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -60325,7 +60325,7 @@
     "html": "<p><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup><sup>*[x](u) ![y](v)</sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></sup></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -62966,7 +62966,7 @@
     "html": "<p>[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[<span class=\"ext-n\">[</span>]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -63059,7 +63059,7 @@
     "html": "<p>[open and (x and {*y and {% z and ^[w and :ext[v and &lt;http://u</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -63114,7 +63114,7 @@
     "html": "<p>later markup still works: [a and <strong>b</strong> and {=c and <code>d</code></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -63217,7 +63217,7 @@
     "html": "<p><span class=\"math display\" role=\"math\">\\[E = mc^2\\]</span></p>\n<p>text <span class=\"math display\" role=\"math\">\\[E = mc^2\\]</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -63318,7 +63318,7 @@
     "html": "<div>\n\n</div>\n<blockquote>\n\n</blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "div",
@@ -63393,7 +63393,7 @@
     "html": "<div class=\"line-block\" style=\"text-align: center;\">\n  <p>Roses are red,<br>\nviolets are blue.</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "line_block",
@@ -63501,7 +63501,7 @@
     "html": "<p style=\"color:red; text-align: center;\" k=\"v\">Text.</p>\n<p k=\"v\" style=\"text-align: center;\">Text.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -63616,7 +63616,7 @@
     "html": "<p style=\"color: red; text-align: center;\">T</p>\n<p style=\"text-align: center;\">U</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -63727,7 +63727,7 @@
     "html": "<ul id=\"i\" class=\"c\" k=\"v\">\n  <li>a</li>\n</ul>\n<p><span id=\"y\" class=\"x\" z=\"1\">t</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -63882,7 +63882,7 @@
     "html": "<div class=\"verse line-block\">\n  <p>roses</p>\n</div>\n<ol data-delim=\")\">\n  <li>one</li>\n  <li>two</li>\n</ol>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "line_block",
@@ -64063,7 +64063,7 @@
     "html": "<p><br>\n</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -64130,7 +64130,7 @@
     "html": "<section id=\"fn1\">\n  <h1>fn1</h1>\n  <p>a<a id=\"fnref1\" href=\"#fn1-2\" role=\"doc-noteref\"><sup>1</sup></a></p>\n</section>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1-2\">\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -64279,7 +64279,7 @@
     "html": "<section id=\"One\">\n  <h1>One</h1>\n  <section id=\"Two-words\">\n    <h2>Two words</h2>\n  </section>\n</section>\n<section id=\"One-2\">\n  <h1>One</h1>\n  <section id=\"mine\">\n    <h2 class=\"c\" k=\"v\">Three</h2>\n    <blockquote>\n      <h1 id=\"Quoted\">Quoted</h1>\n    </blockquote>\n  </section>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -64481,7 +64481,7 @@
     "html": "<section id=\"Hello-World\">\n  <h1>Hello, World!</h1>\n</section>\n<section id=\"Don-t-stop-go\">\n  <h1>Don’t stop – go</h1>\n</section>\n<section id=\"Café-日本語\">\n  <h1>Café 日本語</h1>\n</section>\n<section id=\"s-2nd-try\">\n  <h1>2nd <strong>try</strong></h1>\n</section>\n<section id=\"s\">\n  <h1>***</h1>\n</section>\n<section id=\"Hello-World-2\">\n  <h1>Hello-World</h1>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -64765,7 +64765,7 @@
     "html": "<section id=\"Hello-World\">\n  <h1>Hello World</h1>\n</section>\n<section id=\"API-v2\">\n  <h1>API v2</h1>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -64864,7 +64864,7 @@
     "html": "<section id=\"ärger-mit-σασ\">\n  <h1>Ärger mit ΣΑΣ</h1>\n</section>\n<section id=\"i̇stanbul-straße\">\n  <h1>İstanbul Straße</h1>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -64961,7 +64961,7 @@
     "html": "<img src=\"x.png\" alt=\"a\" id=\"i\" class=\"c\">\n<img src=\"y.png\" alt=\"b\" lang=\"de\">\n<img src=\"z.png\" alt=\"c\">",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -65092,7 +65092,7 @@
     "html": "<blockquote>\n  <img src=\"y.png\" alt=\"a\" class=\"c\">\n</blockquote>\n<ul>\n  <li>\n    <img src=\"z.png\" alt=\"b\" id=\"i\">\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -65235,7 +65235,7 @@
     "html": "<ol data-delim=\")\">\n  <li>a</li>\n  <li>b</li>\n</ol>\n<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"open\"> open</li>\n  <li data-task-state=\"x\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" checked disabled aria-label=\"done\"> done</li>\n  <li data-task-state=\"-\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"dropped\"> dropped</li>\n  <li data-task-state=\"_\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"kept\"> kept</li>\n  <li data-task-state=\"/\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"half\"> half</li>\n  <li data-task-state=\"!\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"urgent\"> urgent</li>\n  <li data-task-state=\"&gt;\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"moved\"> moved</li>\n  <li data-task-state=\"?\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"unsure\"> unsure</li>\n  <li data-task-state=\"x\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" checked disabled aria-label=\"Done\"> Done</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -65754,7 +65754,7 @@
     "html": "<ul>\n  <li><p>one</p></li>\n  <li><p>two</p></li>\n  <li><p>three</p></li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -65923,7 +65923,7 @@
     "html": "<ul>\n  <li>a</li>\n  <li>b\n    <p>c</p>\n  </li>\n  <li>d</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -66117,7 +66117,7 @@
     "html": "<ul>\n  <li>\n    <blockquote><p>quote</p></blockquote>\n    <p>after</p>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -66248,7 +66248,7 @@
     "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"first a second\"> first <strong>a</strong>\n    <p>second</p>\n    <blockquote><p>quote</p></blockquote>\n  </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -66426,7 +66426,7 @@
     "html": "<dl>\n  <dt>T</dt>\n  <dd>\n    <img src=\"x.png\" alt=\"a\">\n  </dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -66535,7 +66535,7 @@
     "html": "<dl>\n  <dt>Term</dt>\n  <dd>one</dd>\n  <dt>Other</dt>\n  <dd>\n    <p>one</p>\n    <p>two</p>\n  </dd>\n</dl>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -66740,7 +66740,7 @@
     "html": "<div class=\"line-block\">\n  <p>a<br>\n<br>\nb</p>\n  <p>c<br>\n</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "line_block",
@@ -66919,7 +66919,7 @@
     "html": "<div class=\"line-block\">\n  <p>roses are red<br>\n&nbsp;&nbsp;violets</p>\n</div>\n<div class=\"hardbreaks\">\n  <p>a<br>\nb</p>\n</div>\n<div class=\"hardbreaks\">\n  <p>a<br>\nb</p>\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "line_block",
@@ -67155,7 +67155,7 @@
     "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>x<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>\n<p>b</p>\n<div class=\"footnotes\">\n\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -67326,7 +67326,7 @@
     "html": "<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>Plain.</p>\n</aside>\n<aside class=\"admonition warning\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\">Be careful</p>\n  <p>Body.</p>\n</aside>\n<aside class=\"admonition tip\" aria-label=\"Tip\">\n  <p class=\"div-label\">Tab</p>\n  <p>Labeled.</p>\n</aside>\n<div class=\"custom\">\n  <p class=\"admonition-title\">Title</p>\n  <p>c</p>\n</div>\n<div class=\"toc\">\n  <p class=\"admonition-title\">Contents</p>\n</div>\n<div class=\"index\">\n\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "admonition",
@@ -67596,7 +67596,7 @@
     "html": "<p>Text<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>.</p>\n<section role=\"doc-endnotes\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\">Notes</p>\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>A note.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>\n<div class=\"footnotes\">\n\n</div>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -67771,7 +67771,7 @@
     "html": "<pre><code class=\"language-html\">&lt;b&gt;x&lt;/b&gt;\n</code></pre>\n<p>a &lt;i&gt;y&lt;/i&gt; b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "raw_block",
@@ -67878,7 +67878,7 @@
     "html": "<p><span data-carve-raw=\"html\">&lt;b&gt;x&lt;/b&gt;</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -67940,7 +67940,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td style=\"vertical-align: middle;\">a</td></tr>\n    <tr><td style=\"color: red; vertical-align: bottom;\">b</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -68122,7 +68122,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td>a</td><td class=\"wide\">b</td></tr>\n    <tr><td>c</td><td>d</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -68393,7 +68393,7 @@
     "html": "<table>\n  <caption>Table 1: Drinks</caption>\n  <thead>\n    <tr><th scope=\"col\">Name</th><th scope=\"col\" style=\"text-align: right;\">Price</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>tea</td><td style=\"text-align: right;\">2</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -68725,7 +68725,7 @@
     "html": "<figure id=\"fig-sun\">\n  <img src=\"x.png\" alt=\"a\">\n  <figcaption>Figure 1: The sun</figcaption>\n</figure>\n<figure id=\"l1\">\n  <pre><code class=\"language-js\">x\n</code></pre>\n  <figcaption>Listing 1: Code</figcaption>\n</figure>\n<figure>\n  <blockquote><p>q</p></blockquote>\n  <figcaption>Someone</figcaption>\n</figure>\n<figure id=\"e1\">\n  <p><span class=\"math display\" role=\"math\">\\[E=mc^2\\]</span></p>\n  <figcaption>Equation 1: Mass</figcaption>\n</figure>\n<p>See <a href=\"#fig-sun\">Figure 1</a>, <a href=\"#l1\">Listing 1</a>, <a href=\"#e1\">Equation 1</a> and &lt;/#none&gt;.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -69230,7 +69230,7 @@
     "html": "<figure class=\"carve-figure-group\">\n  <figure class=\"carve-figure-panel\">\n    <img src=\"a.png\" alt=\"a\">\n    <figcaption>(a) First</figcaption>\n  </figure>\n  <figure class=\"carve-figure-panel\">\n    <img src=\"b.png\" alt=\"b\">\n    <figcaption>(b) Second</figcaption>\n  </figure>\n  <figcaption>Figure 1: Both</figcaption>\n</figure>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "figure_group",
@@ -69474,7 +69474,7 @@
     "html": "<figure>\n  <img src=\"a.png\" alt=\"a\">\n  <figcaption>Figure 1: One</figcaption>\n</figure>\n<figure>\n  <img src=\"b.png\" alt=\"b\">\n  <figcaption><strong>Figure</strong> 2. Two # more</figcaption>\n</figure>\n<figure>\n  <img src=\"c.png\" alt=\"c\">\n  <figcaption>Fig. 1 Three</figcaption>\n</figure>\n<figure>\n  <img src=\"d.png\" alt=\"d\">\n  <figcaption>figure 1: Four</figcaption>\n</figure>\n<figure>\n  <img src=\"e.png\" alt=\"e\">\n  <figcaption>Figure #5</figcaption>\n</figure>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -69959,7 +69959,7 @@
     "html": "<p>See<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>.</p>\n<figure>\n  <img src=\"a.png\" alt=\"a\">\n  <figcaption>Table 1: Body</figcaption>\n</figure>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Note.</p>\n      <table>\n        <caption>Table 2: In the note</caption>\n        <tbody>\n          <tr><td>x</td></tr>\n        </tbody>\n      </table>\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -70507,7 +70507,7 @@
     "html": "<figure class=\"carve-figure-group\">\n  <figure class=\"carve-figure-panel\">\n    <img src=\"a.png\" alt=\"a\">\n    <figcaption>First</figcaption>\n  </figure>\n  <figure class=\"carve-figure-panel\">\n    <table>\n      <caption>Second</caption>\n      <tbody>\n        <tr><td>t</td></tr>\n      </tbody>\n    </table>\n  </figure>\n</figure>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "figure_group",
@@ -70740,7 +70740,7 @@
     "html": "<p>a</p>\n<p>b  c</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -70901,7 +70901,7 @@
     "html": "<p>a\n<strong>x\n</strong> b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -71043,7 +71043,7 @@
     "html": "<ul>\n  <li>{{ a.crv }}</li>\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -71161,7 +71161,7 @@
     "html": "<ul>\n  <li>\n    <p>{{ a.txt @code }}</p>\n    <p>cap</p>\n  </li>\n  <li>b</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -71324,7 +71324,7 @@
     "html": "<p>Press <kbd>Tab</kbd> for <abbr title=\"HyperText Markup Language\">HTML</abbr> at <time datetime=\"12:00\" id=\"t\">noon</time>.</p>\n<p>“q” – a — b … → ™</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -71706,7 +71706,7 @@
     "html": "<p><time>x</time> and <abbr>y</abbr></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -71835,7 +71835,7 @@
     "html": "<p><span KBD=\"\">x</span> and <abbr title=\"a\" ABBR=\"b\">y</abbr></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -71967,7 +71967,7 @@
     "html": "<section id=\"Intro\">\n  <h1>Intro</h1>\n  <p>See <a href=\"#Intro\">Intro</a> and [x][nope] and ![i][nope] and [^zz].</p>\n  <p><a href=\"\">a</a> and <a href=\"https://example.org\">https://example.org</a></p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -72255,7 +72255,7 @@
     "html": "<section id=\"Intro\">\n  <h1>Intro</h1>\n  <p>See <a href=\"#Intro\">the intro</a>.</p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -72385,7 +72385,7 @@
     "html": "<p>See [<strong>a</strong>][nope]{#i .c} and [<em>b</em>][].</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -72559,7 +72559,7 @@
     "html": "<aside class=\"admonition note\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\"><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n  <p><a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a></p>\n</aside>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>A<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>B<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "admonition",
@@ -72733,7 +72733,7 @@
     "html": "<p>a<a id=\"fnref1\" href=\"#fn1-2\" role=\"doc-noteref\"><sup>1</sup></a> and b<a id=\"fn1\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1-2\">\n      <p>x<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>y<a href=\"#fn1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -72890,7 +72890,7 @@
     "html": "<p>a<a id=\"fnref2\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> b<a id=\"fnref2-2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>x<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>y<a href=\"#fnref2-2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -73019,7 +73019,7 @@
     "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>![a][nope]<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -73139,7 +73139,7 @@
     "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <img src=\"x.png\" alt=\"a\">\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -73257,7 +73257,7 @@
     "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> b<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a> c<a id=\"fnref1-2\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<p>After.</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Note.</p>\n      <p>More.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference 1\">↩<sup>1</sup></a> <a href=\"#fnref1-2\" role=\"doc-backlink\" aria-label=\"Back to reference 2\">↩<sup>2</sup></a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>inline <strong>x</strong><a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -73512,7 +73512,7 @@
     "html": "<p><a href=\"/u\">see <strong>this</strong> and  page</a><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a><a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a><a id=\"fnref3\" href=\"#fn3\" role=\"doc-noteref\"><sup>3</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>A<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>inline<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn3\">\n      <p>B<a href=\"#fnref3\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -73767,7 +73767,7 @@
     "html": "<figure id=\"fig-x\" class=\"carve-figure-group\">\n  <figure id=\"fig-x-a\" class=\"carve-figure-panel\">\n    <img src=\"a.png\" alt=\"a\">\n    <figcaption>Before</figcaption>\n  </figure>\n  <figure id=\"fig-x-b\" class=\"carve-figure-panel\">\n    <img src=\"b.png\" alt=\"b\">\n    <figcaption>After</figcaption>\n  </figure>\n  <figcaption>Figure 1: Both</figcaption>\n</figure>\n<p>See <a href=\"#fig-x-b\">Figure 1b</a> and <a href=\"#fig-x\">Figure 1</a>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "figure_group",
@@ -74091,7 +74091,7 @@
     "html": "<p><abbr title=\"HyperText Markup Language\">HTML</abbr> and <strong><abbr title=\"HyperText Markup Language\">HTML</abbr></strong> and <code>HTML</code>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "abbreviation_def",
@@ -74237,7 +74237,7 @@
     "html": "<p>Hi <span class=\"mention\"><strong>@ann</strong></span> and <span class=\"tag\"><strong>#tag</strong></span> and :smile: and <span class=\"ext-kbd\">Tab</span>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -74407,7 +74407,7 @@
     "html": "<p><a class=\"mention\" href=\"https://x.org/u/ann.b\">@ann.b</a> and <span class=\"tag\"><strong>#topic</strong></span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -74491,7 +74491,7 @@
     "html": "<p><a class=\"tag\" href=\"/t/news\">#news</a> and <span class=\"mention\"><strong>@ann</strong></span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -74576,7 +74576,7 @@
     "html": "<p><span class=\"mention\"><strong>@ann</strong></span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -74648,7 +74648,7 @@
     "html": "<p><span>&lt;img src=x onerror=alert(1)&gt;</span></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -74745,7 +74745,7 @@
     "html": "<section data-carve-generated-id id=\"H\">\n  <h1>H</h1>\n  <p><a href=\"/u\" data-carve-ref=\"r\">x</a> <a href=\"#H\" data-carve-xref>H</a> <a href=\"https://example.org\" data-carve-autolink>https://example.org</a> a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\" data-carve-footnote-label=\"n\"><sup>1</sup></a> <a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a></p>\n  <div data-carve-div>\n    <p>in</p>\n  </div>\n</section>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\" data-carve-footnote-label=\"n\">\n      <p>N.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\" data-carve-inline-footnote>\n      <p>inl<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -75067,7 +75067,7 @@
    "expected": {
     "html": "<p><a href=\"/u\" data-carve-ref=\"a\" data-carve-ref-shortcut data-carve-ref-attrs=\"{.c k=1}\" class=\"c\" k=\"1\">a</a> and <a href=\"/u\" data-carve-ref=\"a\" data-carve-ref-attrs=\"{.c k=1}\" id=\"i\" class=\"c\" k=\"2\">b</a></p>",
     "tree": {
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "children": [
@@ -75233,7 +75233,7 @@
     "html": "<template data-carve-abbreviations>*[HTML]: HyperText Markup Language\n\n*[CSS]: Cascading Style Sheets</template>\n<p><abbr title=\"HyperText Markup Language\">HTML</abbr> and <abbr title=\"Cascading Style Sheets\">CSS</abbr>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "abbreviation_def",
@@ -75374,7 +75374,7 @@
     "html": "<template data-carve-abbreviations>*[A]: Alpha</template>\n<section data-carve-generated-id id=\"H\">\n  <h1>H</h1>\n  <p><abbr title=\"Alpha\">A</abbr> and <abbr title=\"Beta\">B</abbr>.</p>\n  <template data-carve-abbreviations>*[B]: Beta</template>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "abbreviation_def",
@@ -75542,7 +75542,7 @@
     "html": "<template data-carve-abbreviations>{#x .c}\n*[A]: Alpha</template>\n<p><abbr title=\"Alpha\">A</abbr>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "abbreviation_def",
@@ -75649,7 +75649,7 @@
     "html": "<template data-carve-abbreviations>*[A]: First\n\n*[A]: Second\n\n*[U]: Unused</template>\n<p><abbr title=\"First\">A</abbr>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "abbreviation_def",
@@ -75781,7 +75781,7 @@
     "html": "<template data-carve-abbreviations>*[RnD]: R&amp;D &lt;research&gt; \"and\" development</template>\n<p><abbr title=\"R&amp;D &lt;research&gt; &quot;and&quot; development\">RnD</abbr>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "abbreviation_def",
@@ -75883,7 +75883,7 @@
     "html": "<template data-carve-abbreviations>*[A]: Able</template>\n<p>A b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "abbreviation_def",
@@ -75988,7 +75988,7 @@
     "html": "<p><a href=\"/dest\" title=\"Title\" data-carve-ref=\"r\">a</a> and <a href=\"/dest\" title=\"Title\" data-carve-ref=\"r\">b</a>, <a href=\"/dest\" title=\"Title\" data-carve-ref=\"r\" data-carve-ref-collapsed>r</a> and <a href=\"/dest\" title=\"Title\" data-carve-ref=\"r\" data-carve-ref-shortcut>r</a>.</p>\n<p>Tail.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -76289,7 +76289,7 @@
     "html": "<p>A<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\" data-carve-footnote-label=\"n\"><sup>1</sup></a>, B<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\" data-carve-footnote-label=\"m\"><sup>2</sup></a> and <a id=\"fnref3\" href=\"#fn3\" role=\"doc-noteref\"><sup>3</sup></a> C<a id=\"fnref1-2\" href=\"#fn1\" role=\"doc-noteref\" data-carve-footnote-label=\"n\"><sup>1</sup></a>.</p>\n<p>Middle.</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\" data-carve-footnote-label=\"n\">\n      <p>N.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference 1\">↩<sup>1</sup></a> <a href=\"#fnref1-2\" role=\"doc-backlink\" aria-label=\"Back to reference 2\">↩<sup>2</sup></a></p>\n    </li>\n    <li id=\"fn2\" data-carve-footnote-label=\"m\">\n      <p>M.<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn3\" data-carve-inline-footnote>\n      <p>inline<a href=\"#fnref3\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -76635,7 +76635,7 @@
     "html": "<ul>\n  <li><span class=\"math display\" role=\"math\">\\[x\\]</span></li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -76757,7 +76757,7 @@
     "html": "<img src=\"/i.png\" alt=\"x\" srcset=\"\">\n<p><a href=\"//x.org/p\">x</a></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -76898,7 +76898,7 @@
     "html": "<table>\n  <tbody>\n    <tr><td background=\"\">a</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -77056,7 +77056,7 @@
     "html": "<p style=\"\">Hello</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -77149,7 +77149,7 @@
     "html": "<p>See x and javascript:b[^1].</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -77404,7 +77404,7 @@
     "html": "<p>a  b m</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -77529,7 +77529,7 @@
     "html": "<p>a &lt;br&gt; b</p>\n<p>a:b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -77695,7 +77695,7 @@
     "html": "<ul>\n  <li># H</li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -77814,7 +77814,7 @@
     "html": "<p><a href=\"\">bad</a> <a href=\"\">JavaScript:x</a> <a href=\"/a#b\">ok</a> <img src=\"\" alt=\"p\"></p>\n<p title=\"\" style=\"\">Text.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -78044,7 +78044,7 @@
     "html": "<p>See <a href=\"https://x.org\" rel=\"nofollow ugc\">docs</a> and <strong>bold</strong>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -78204,7 +78204,7 @@
     "html": "<p>See docs and <strong>bold</strong>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -78367,7 +78367,7 @@
     "html": "<p>[img: i]</p>\n<p>Figure 1: cap</p>\n<p>t</p>\n<p>Table 1: tc</p>\n<p>Empty 1</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -78726,7 +78726,7 @@
     "html": "<p>[img: i]</p>\n<p>a x b m</p>\n<p>&gt; q c n</p>\n<p>p k</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -79004,7 +79004,7 @@
     "html": "<p>## Sub em code</p>\n<p>[Sub em code][] and Sub em code</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -79183,7 +79183,7 @@
     "html": "<ul class=\"task-list\">\n  <li data-task-state=\"x\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" checked disabled aria-label=\"Task\"> </li>\n</ul>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -79262,7 +79262,7 @@
     "html": "<p><abbr>a</abbr></p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -79340,7 +79340,7 @@
     "html": "<p>a�b</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -79406,7 +79406,7 @@
     "carve": ":: t\n: d\n\n\\: x\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "definition_list",
@@ -79548,7 +79548,7 @@
     "carve": "a\nb\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -79635,7 +79635,7 @@
     "carve": "![a](u)\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -79701,7 +79701,7 @@
     "carve": "$$`x`\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -79779,7 +79779,7 @@
     "carve": "- a\n\n  2. b\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -79944,7 +79944,7 @@
     "carve": "- a\n\n  {.c}\n  - b\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -80112,7 +80112,7 @@
     "carve": "- a\n\n{.c}\n%% x\n- b\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -80271,7 +80271,7 @@
    "expected": {
     "carve": "- a\n\n  %% carve-lint-disable-next-line\n- [b]()\n",
     "tree": {
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "children": [
@@ -80446,7 +80446,7 @@
     "carve": "== A\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -80526,7 +80526,7 @@
     "carve": "a\n\n***\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -80592,7 +80592,7 @@
     "carve": "```\na```b\n```\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -80657,7 +80657,7 @@
     "carve": "::: note\na\n:::\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "admonition",
@@ -80749,7 +80749,7 @@
     "carve": "{class=\"a.b\"}\n:::\nc\n:::\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "div",
@@ -80845,7 +80845,7 @@
     "carve": "```php \"f\" [L]\nx\n```\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -80926,7 +80926,7 @@
     "carve": "```php \"x\"\ny\n```\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -81006,7 +81006,7 @@
     "carve": "1. a\n2. b\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -81154,7 +81154,7 @@
     "carve": "a. x\nb. y\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -81302,7 +81302,7 @@
     "carve": "- [x] a\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -81414,7 +81414,7 @@
     "carve": "{.a .b}\npara\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -81498,7 +81498,7 @@
     "carve": "{#i .c k=v}\npara\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -81588,7 +81588,7 @@
     "carve": "[a]{kbd}\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -81687,7 +81687,7 @@
     "carve": "[a]{k=v}\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -81786,7 +81786,7 @@
     "carve": "-{.c} a\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -81900,7 +81900,7 @@
     "carve": "---\na: 1\n---\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "frontmatter",
@@ -81966,7 +81966,7 @@
     "carve": "![a](u)\n^ cap\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -82084,7 +82084,7 @@
     "carve": "x[^a]\n\n[^a]: note\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -82216,7 +82216,7 @@
     "carve": "[r]: /u \"t\"\n\n[x][r]\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "link_reference_definition",
@@ -82327,7 +82327,7 @@
     "carve": "- %%\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -82424,7 +82424,7 @@
     "carve": "{{ a.crv @code @lines:1-2 }}\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -82493,7 +82493,7 @@
     "carve": "{{ x.crv }}\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -82546,7 +82546,7 @@
     "carve": "|={>^} A |={?v} B |\n|{~~ .c} a | b |\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -82829,7 +82829,7 @@
     "carve": "{table}\n```csv\na\n\"\"\n```\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -82935,7 +82935,7 @@
     "carve": "|= Name     |={>} 価格 | Note |\n| tea       | 2        | <    |\n+ green tea |          |      |\n| café      | 12.5     | hot  |\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -83348,7 +83348,7 @@
     "carve": "| a |\n%% x\n+ |\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -83479,7 +83479,7 @@
     "carve": "Mail <a@b.org> or <mailto:a@b.org>\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -83584,7 +83584,7 @@
     "carve": "::: >\na\n:::\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "block_quote",
@@ -83656,7 +83656,7 @@
     "carve": "= A\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -83728,7 +83728,7 @@
     "carve": "|{title=\"a\\|b\"} x |\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -83864,7 +83864,7 @@
     "carve": "A line.\n\n\\# not a heading\n\n\\- not a list\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -83970,7 +83970,7 @@
     "carve": "````js\na\n```\nb\n````\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "code_block",
@@ -84014,7 +84014,7 @@
     "carve": "1. a\n2. b\n3. c\n\n\n\n1. d\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -84235,7 +84235,7 @@
     "carve": "[a](/u \"T\") and [x]{kbd}\n\n- [x] done\n- [ ] open\n  continued\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -84474,7 +84474,7 @@
     "carve": "{#b .a k=v}\n= Title\n\n- one\n\n  two\n- three\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -84662,7 +84662,7 @@
     "carve": "- ```js\n  x\n  ```\n\n- * inner\n",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -84813,7 +84813,7 @@
    "options": {},
    "expected": {
     "tree": {
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "format": "yaml",
@@ -84893,7 +84893,7 @@
    "options": {},
    "expected": {
     "tree": {
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "format": "yaml",
@@ -85022,7 +85022,7 @@
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "table",
@@ -85129,7 +85129,7 @@
     "html": "<p>See {{ part.crv }} here.</p>\n<p>Text\n{{ part.crv }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -85244,7 +85244,7 @@
     "html": "<p>{{ bad.crv }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -85303,7 +85303,7 @@
     "html": "<p>Before.</p>\n<pre><code class=\"language-js\">let x = 1;\n</code></pre>\n<p>After.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -85428,7 +85428,7 @@
     "html": "<p>Top.</p>\n<p>A says hello.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -85538,7 +85538,7 @@
     "html": "<p>Top.</p>\n<p>Hi</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -85648,7 +85648,7 @@
     "html": "<p>Top.</p>\n<p>Child body.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -85772,7 +85772,7 @@
     "html": "<p>—\nt: 1\n—</p>\n<p>para</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -85941,7 +85941,7 @@
     "html": "<pre><code>---\nx\n---\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -86015,7 +86015,7 @@
     "html": "<ul>\n  <li>Alpha</li>\n  <li>two</li>\n</ul>\n<blockquote><p>Alpha</p></blockquote>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "list",
@@ -86224,7 +86224,7 @@
     "html": "<p><abbr title=\"Hypertext Markup Language\">HTML</abbr> and <abbr title=\"Cascading Style Sheets\">CSS</abbr>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -86389,7 +86389,7 @@
     "html": "<p>{{ a.crv #Intro @lines:1-2 }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -86442,7 +86442,7 @@
     "html": "<p>{{ a.crv @lines:5-2 }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -86498,7 +86498,7 @@
     "html": "<section id=\"pick\">\n  <h1>B</h1>\n  <p>yes</p>\n  <section id=\"C\">\n    <h2>C</h2>\n    <p>more</p>\n  </section>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -86672,7 +86672,7 @@
     "html": "<p>{{ a.crv #pick }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -86727,7 +86727,7 @@
     "html": "<p>{{ a.crv #item }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -86782,7 +86782,7 @@
     "html": "<p id=\"use\">See <a href=\"https://example.org\">the site</a>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -86924,7 +86924,7 @@
     "html": "<pre><code>two\n</code></pre>\n<p>after</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -87019,7 +87019,7 @@
     "html": "<p>Kept.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -87103,7 +87103,7 @@
     "html": "<p>See <a href=\"/u\">s</a> and <abbr title=\"Hyper\">HTML</abbr>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -87290,7 +87290,7 @@
     "html": "<pre class=\"diff\" title=\"server.js\"><code class=\"language-js\">const server = http.createServer(handler)\nserver.listen(3000)\n</code></pre>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -87384,7 +87384,7 @@
    "expected": {
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -87456,7 +87456,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">Plan</th><th scope=\"col\">Seats</th><th scope=\"col\">Price</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Starter</td><td>1</td><td>$0</td></tr>\n    <tr><td>Team</td><td>10</td><td>$49, billed yearly</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -87707,7 +87707,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">Name</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>first\n#region keep\nmid\n#endregion keep\nlast</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -87842,7 +87842,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">H</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>a</td></tr>\n    <tr><td>b</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td>F</td></tr>\n  </tfoot>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -88027,7 +88027,7 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">Price</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>1</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -88165,7 +88165,7 @@
     "html": "<section id=\"A\">\n  <h2>A</h2>\n  <section id=\"B\">\n    <h6>B</h6>\n  </section>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -88283,7 +88283,7 @@
     "html": "<section id=\"One\">\n  <h1>One</h1>\n  <section id=\"GrandTop\">\n    <h2>GrandTop</h2>\n  </section>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -88418,7 +88418,7 @@
     "html": "<p>Parent <a href=\"https://parent.example\">p</a>.</p>\n<p>Child <a href=\"https://child.example\">c</a> and <a href=\"https://up.example\">up</a>.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -88699,7 +88699,7 @@
     "html": "<p>See <a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>.</p>\n<p>Child sees <a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a> and <a id=\"fnref3\" href=\"#fn3\" role=\"doc-noteref\"><sup>3</sup></a>.</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Parent n.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>Parent note.<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn3\">\n      <p>Child note.<a href=\"#fnref3\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -89013,7 +89013,7 @@
     "html": "<section id=\"Setup\">\n  <h1>Setup</h1>\n</section>\n<section id=\"Setup-2\">\n  <h1>Setup</h1>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -89126,7 +89126,7 @@
     "html": "<section id=\"tip\">\n  <h1>Parent tip</h1>\n</section>\n<section id=\"tip\">\n  <h1>Child tip</h1>\n  <p>Back to <a href=\"#tip\">Parent tip</a>.</p>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "heading",
@@ -89310,7 +89310,7 @@
     "html": "<p>{{ b.crv }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -89385,7 +89385,7 @@
     "html": "<p>A, then {{ b.crv }} below:</p>\n<p>{{ a.crv }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -89497,7 +89497,7 @@
     "html": "<p>{{ missing.crv #part @shift:1 }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -89555,7 +89555,7 @@
     "html": "<p>Text.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -89641,7 +89641,7 @@
     "html": "<table>\n  <caption>Table 1: Plans</caption>\n  <thead>\n    <tr><th scope=\"col\">Plan</th><th scope=\"col\">Seats</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Starter</td><td>1</td></tr>\n  </tbody>\n</table>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -89890,7 +89890,7 @@
     "html": "<figure>\n  <pre><code>code\n</code></pre>\n  <figcaption>Listing 1: x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> <span id=\"q\">s</span></figcaption>\n</figure>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>note<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -90137,7 +90137,7 @@
     "html": "<section id=\"Chapter\">\n  <h1>Chapter</h1>\n  <p>Body.</p>\n  <p>Parent text.</p>\n  <ul>\n    <li>One</li>\n  </ul>\n</section>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -90347,7 +90347,7 @@
     "html": "<p data-source-line=\"1\">Top.</p>\n<p data-source-line=\"1\">Hi</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "paragraph",
@@ -90455,7 +90455,7 @@
     "html": "<p>{{ a.crv }}</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",
@@ -90536,7 +90536,7 @@
     "html": "<p>B.</p>\n<p>{{ gone.crv }}</p>\n<p>B.</p>",
     "tree": {
      "type": "document",
-     "astVersion": "2.0",
+     "astVersion": "3.0",
      "children": [
       {
        "type": "include",

@@ -735,7 +735,7 @@
         "C2-T-066",
         "C2-T-067"
       ],
-      "scenario": "The snapshot and target carry the same `carve.identity` on an unchanged node",
+      "scenario": "The snapshot and target carry the same node `id` on an unchanged node",
       "expected": "the same source edit as without that id; carry the id from the snapshot on reparse and compare by C2-A-162",
       "status": "staged"
     },
@@ -1265,7 +1265,7 @@
       "draftId": "S16",
       "kind": "createSourcePatch",
       "clauses": ["C2-T-046", "C2-T-066", "C2-A-162", "C2-A-227", "C2-A-228"],
-      "scenario": "A host adds the optional carve.identity declaration and id `p-1` to unchanged paragraph `b` of the parseWithLayout tree for source `a\\n\\nb\\n`, then snapshots it; target source is `A\\n\\nb\\n` and its target tree has positions off while the readback has positions on",
+      "scenario": "A host adds the node id `p-1` to unchanged paragraph `b` of the parseWithLayout tree for source `a\\n\\nb\\n`, then snapshots it; target source is `A\\n\\nb\\n` and its target tree has positions off while the readback has positions on",
       "expected": "Ready with the exact targetTreeFingerprint including the supplied id and absent pos; after applying the edit, reparse with identity carried from the snapshot and compare equal under C2-A-162 even though the plain reparse fingerprint differs",
       "status": "staged",
       "source": "a\n\nb\n",

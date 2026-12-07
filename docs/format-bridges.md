@@ -609,7 +609,7 @@ For a supplied tree, `writeWithDiagnostics` returns the source and the losses.
 This tree has an image with no alt text and a `small_caps` node:
 
 ```json
-{"type":"document","astVersion":"2.0","children":[
+{"type":"document","astVersion":"3.0","children":[
   {"type":"paragraph","children":[{"type":"text","value":"Logo: "},{"type":"image","src":"logo.png"}]},
   {"type":"paragraph","children":[{"type":"small_caps","children":[{"type":"text","value":"Nasa"}]}]}
 ]}

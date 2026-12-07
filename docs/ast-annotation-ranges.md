@@ -92,7 +92,7 @@ A tree can also list, on a node, the ids of the ranges that touch it. This uses 
 ```json
 {
   "type": "document",
-  "astVersion": "2.0",
+  "astVersion": "3.0",
   "extensions": [{ "name": "carve.annotation", "version": "1", "required": false, "slots": [] }],
   "children": [
     {
