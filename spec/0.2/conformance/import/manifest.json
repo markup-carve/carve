@@ -938,10 +938,7 @@
           "shared-import-djot-note-below-empty-heading-js6201",
           "shared-import-djot-referenced-heading-after-empty-rs5298",
           "test-djot-0096acc87c",
-          "test-djot-053dce81be",
-          "test-djot-066a8db766",
           "test-djot-0833f71ad2",
-          "test-djot-0b78a0ed98",
           "test-djot-0bcbc25ccc",
           "test-djot-0ecc631757",
           "test-djot-0f9e17ff7b",
@@ -955,7 +952,6 @@
           "test-djot-30892e4ff6",
           "test-djot-37028bdc65",
           "test-djot-37d51a0574",
-          "test-djot-38e404e76c",
           "test-djot-3955ec55a0",
           "test-djot-3a4e992635",
           "test-djot-3a52bad6ca",
@@ -975,7 +971,6 @@
           "test-djot-511fce5ee7",
           "test-djot-52011897c9",
           "test-djot-53b17c6cde",
-          "test-djot-5542a74970",
           "test-djot-5618c3741a",
           "test-djot-5853c1c0d8",
           "test-djot-58fcce2ebb",
@@ -984,16 +979,12 @@
           "test-djot-6051412bab",
           "test-djot-6261a2b454",
           "test-djot-62a5cd7384",
-          "test-djot-62f9a5e32d",
           "test-djot-659ca58122",
           "test-djot-6843714e5b",
           "test-djot-685377247a",
           "test-djot-6ef7d710cc",
-          "test-djot-70a0d2a1f5",
           "test-djot-72fe8e46c0",
-          "test-djot-738d48bde8",
           "test-djot-7683e00828",
-          "test-djot-773e7947f1",
           "test-djot-79bd62c909",
           "test-djot-7ac30c9728",
           "test-djot-7e5534d9c9",
@@ -1012,7 +1003,6 @@
           "test-djot-a65baf01f6",
           "test-djot-a6c615d0ad",
           "test-djot-a783ce0b1c",
-          "test-djot-a884cb9a1a",
           "test-djot-ab7920ccf1",
           "test-djot-ac38356d00",
           "test-djot-b2606f0f5a",
@@ -1028,15 +1018,12 @@
           "test-djot-cd4e83c7e3",
           "test-djot-ce21fee88a",
           "test-djot-ceec227c83",
-          "test-djot-d0d7c1c489",
           "test-djot-d397ad95aa",
           "test-djot-d43a080b8c",
           "test-djot-d4bf3a477d",
           "test-djot-d553e66888",
           "test-djot-da160a5502",
           "test-djot-da42781879",
-          "test-djot-df230872dd",
-          "test-djot-e2cc443b8f",
           "test-djot-e3e8a52bac",
           "test-djot-ee1091aae6",
           "test-djot-f14d58e4ba",
@@ -1044,7 +1031,6 @@
           "test-djot-f5bb448f46",
           "test-djot-f8c38c2793",
           "test-djot-f9369718a7",
-          "test-djot-fdda8bd15a",
           "test-djot-ffd3c002e7",
           "test-djot-ffe39f48f7",
           "ticket-carve-7439",
@@ -1259,7 +1245,7 @@
           "fails": {
             "js": 0,
             "php": 3,
-            "rs": 3
+            "rs": 0
           }
         },
         {
@@ -1312,7 +1298,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 2
+            "rs": 0
           }
         },
         {
@@ -1415,7 +1401,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -1943,7 +1929,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 2
+            "rs": 1
           }
         },
         {
@@ -1985,7 +1971,7 @@
           "fails": {
             "js": 0,
             "php": 27,
-            "rs": 25
+            "rs": 24
           }
         },
         {
@@ -2202,7 +2188,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 2
+            "rs": 0
           }
         },
         {
@@ -2243,7 +2229,7 @@
           "fails": {
             "js": 0,
             "php": 29,
-            "rs": 4
+            "rs": 0
           }
         }
       ],
@@ -2469,175 +2455,64 @@
         ],
         "rs": [
           "test-gfm-00987a4e56",
-          "test-gfm-09c1719f57",
-          "test-gfm-0ac0189fa8",
-          "test-gfm-0d8604c21a",
-          "test-gfm-0e091327cc",
           "test-gfm-0f72b976b0",
-          "test-gfm-0fd95b8f9b",
-          "test-gfm-10de745c17",
-          "test-gfm-14a86f2a84",
           "test-gfm-150963ae40",
-          "test-gfm-17061a5cd8",
           "test-gfm-18fd32c0bf",
-          "test-gfm-19972943cb",
-          "test-gfm-19e02468b5",
-          "test-gfm-1b429845c8",
-          "test-gfm-1d07568965",
-          "test-gfm-1d7e11b240",
           "test-gfm-1e7fcf111f",
           "test-gfm-213a7226a1",
-          "test-gfm-227c58863b",
           "test-gfm-22d0c50fc1",
           "test-gfm-250d70dbd7",
           "test-gfm-26bf1c9a4c",
-          "test-gfm-26dffdf1a1",
-          "test-gfm-29fa40e2d3",
-          "test-gfm-2c7f00f7f5",
           "test-gfm-2db1294593",
           "test-gfm-2eafd3c165",
-          "test-gfm-2fa29f5c3a",
           "test-gfm-30ddab73b3",
-          "test-gfm-3347f34956",
-          "test-gfm-35ca1aba2c",
-          "test-gfm-368a809388",
           "test-gfm-3767a0ce12",
-          "test-gfm-3a453ea548",
           "test-gfm-3bc5e6a15c",
           "test-gfm-3d33358365",
-          "test-gfm-3d54b8b921",
-          "test-gfm-3e85e052e9",
-          "test-gfm-41d744bad5",
-          "test-gfm-422b107e5d",
-          "test-gfm-4443a417e0",
-          "test-gfm-444e35f2d1",
           "test-gfm-48429be288",
           "test-gfm-49c2571ba8",
           "test-gfm-4b576c152f",
-          "test-gfm-4ba8c5e133",
-          "test-gfm-4d54bc5e53",
           "test-gfm-4e7c1a25b7",
-          "test-gfm-51ed31265c",
-          "test-gfm-521ab924f1",
-          "test-gfm-53e8894aec",
-          "test-gfm-549558331c",
           "test-gfm-560062eff0",
-          "test-gfm-56b5f776dc",
           "test-gfm-5882aeeb6c",
-          "test-gfm-589b011aeb",
-          "test-gfm-5c217b1d02",
           "test-gfm-5c242d2782",
-          "test-gfm-5e9489375c",
-          "test-gfm-5ea5481886",
           "test-gfm-5eb73414e4",
           "test-gfm-5eebcfcfbb",
           "test-gfm-5f6aeaa085",
-          "test-gfm-5fa95df7e7",
           "test-gfm-6085ec65a6",
-          "test-gfm-60ee88a568",
-          "test-gfm-64861a70b5",
-          "test-gfm-674b07df4c",
-          "test-gfm-6bd61d2cd7",
-          "test-gfm-6c19f536a1",
-          "test-gfm-6f50da0208",
-          "test-gfm-70302815b9",
-          "test-gfm-70fcb2c33c",
           "test-gfm-71fc30738b",
-          "test-gfm-729ce6c5b1",
-          "test-gfm-74d332bf33",
-          "test-gfm-7643d29d69",
-          "test-gfm-77574f9c94",
-          "test-gfm-781c3c9a5a",
           "test-gfm-7a99b3cb74",
-          "test-gfm-831902cd36",
           "test-gfm-8388688d1e",
-          "test-gfm-84353803b1",
           "test-gfm-8506440778",
-          "test-gfm-85f154e9aa",
-          "test-gfm-86c63b094f",
-          "test-gfm-87162bd428",
-          "test-gfm-87fcf7b108",
-          "test-gfm-88ae6f861e",
-          "test-gfm-898a5ab4ca",
-          "test-gfm-8b1ca5fea3",
-          "test-gfm-8cb54f380d",
-          "test-gfm-8d903ae5a5",
-          "test-gfm-97a998b933",
-          "test-gfm-98ecaf43d0",
-          "test-gfm-9c917ea1f8",
-          "test-gfm-9dbccd3607",
           "test-gfm-9df3ead9f9",
-          "test-gfm-a1c63d622c",
           "test-gfm-a3299fa1be",
           "test-gfm-a33ffae3bf",
-          "test-gfm-a62c64fa92",
-          "test-gfm-a99f7b72f3",
           "test-gfm-ae7fd75711",
-          "test-gfm-b0c0b7eb24",
-          "test-gfm-b10dc25a45",
-          "test-gfm-b372ca2f7a",
           "test-gfm-b3b3811d5e",
-          "test-gfm-b8890bab0c",
-          "test-gfm-ba2eead5e7",
-          "test-gfm-bb7a6207c6",
           "test-gfm-be97e5eac7",
-          "test-gfm-bfac50bb0a",
-          "test-gfm-c169319010",
-          "test-gfm-c2265c125b",
           "test-gfm-c26c5ac9bc",
           "test-gfm-c2ea74687d",
-          "test-gfm-c50ffc263d",
           "test-gfm-c5325d1c32",
           "test-gfm-c79f609f0f",
-          "test-gfm-c84cf215c7",
           "test-gfm-c8b3b96188",
-          "test-gfm-c8c0d5f011",
           "test-gfm-c960172cc6",
           "test-gfm-ca056edbe9",
-          "test-gfm-cb546bd06c",
-          "test-gfm-ce950ec423",
-          "test-gfm-ce9b2f1bdf",
-          "test-gfm-cef863282d",
-          "test-gfm-d15fc20aa0",
-          "test-gfm-d1b22cfe00",
           "test-gfm-d254599206",
           "test-gfm-d2d2c96def",
-          "test-gfm-d48e0c89b5",
-          "test-gfm-d4f4b68280",
-          "test-gfm-d67da8a22b",
           "test-gfm-d7b936bd7b",
-          "test-gfm-d8cbcc669f",
-          "test-gfm-d9a76b5b48",
-          "test-gfm-da4ccfed6f",
-          "test-gfm-dbe6fab7b7",
-          "test-gfm-dc9348b9e9",
           "test-gfm-dcf3b7ad5b",
           "test-gfm-e0d66a5cc0",
-          "test-gfm-e218865790",
           "test-gfm-e3f6ae0ecd",
           "test-gfm-e40cb46451",
-          "test-gfm-e501b13696",
-          "test-gfm-e58e532385",
           "test-gfm-e97103bfa0",
           "test-gfm-ebb381e9fc",
-          "test-gfm-ed901bbc95",
           "test-gfm-edfd8d8f05",
-          "test-gfm-ee49fef8ff",
-          "test-gfm-eed6efd929",
-          "test-gfm-efeffc865e",
-          "test-gfm-f13c2fff7b",
-          "test-gfm-f1cf8bcf25",
-          "test-gfm-f1fc542d7b",
-          "test-gfm-f7058290e3",
-          "test-gfm-f817afacfd",
           "test-gfm-f84b587fc5",
           "test-gfm-f9f1ad40ca",
           "test-gfm-fa3fb96a29",
           "test-gfm-fb54b5e8c7",
           "test-gfm-fc20ac1d8b",
-          "test-gfm-ffab732e71",
           "ticket-carve-7444-taken",
-          "ticket-carve-php-6534",
           "ticket-carve-php-6585-long-label",
           "ticket-carve-rs-5346",
           "ticket-carve-rs-5348",
@@ -2734,7 +2609,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -2773,7 +2648,7 @@
           "fails": {
             "js": 0,
             "php": 13,
-            "rs": 13
+            "rs": 0
           }
         },
         {
@@ -2793,7 +2668,7 @@
           "fails": {
             "js": 0,
             "php": 6,
-            "rs": 5
+            "rs": 2
           }
         },
         {
@@ -2833,7 +2708,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 2
+            "rs": 0
           }
         },
         {
@@ -2880,7 +2755,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 7
+            "rs": 1
           }
         },
         {
@@ -3024,7 +2899,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 31
+            "rs": 1
           }
         },
         {
@@ -3081,7 +2956,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -3208,7 +3083,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 19
+            "rs": 0
           }
         },
         {
@@ -3272,7 +3147,7 @@
           "fails": {
             "js": 0,
             "php": 3,
-            "rs": 3
+            "rs": 0
           }
         },
         {
@@ -3388,7 +3263,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 2
+            "rs": 0
           }
         },
         {
@@ -3403,7 +3278,7 @@
           "fails": {
             "js": 0,
             "php": 3,
-            "rs": 3
+            "rs": 0
           }
         },
         {
@@ -3477,7 +3352,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 9
+            "rs": 0
           }
         },
         {
@@ -3526,7 +3401,7 @@
           "fails": {
             "js": 0,
             "php": 4,
-            "rs": 7
+            "rs": 1
           }
         },
         {
@@ -3637,7 +3512,7 @@
           "fails": {
             "js": 1,
             "php": 5,
-            "rs": 3
+            "rs": 2
           }
         },
         {
@@ -3675,7 +3550,7 @@
           "fails": {
             "js": 0,
             "php": 10,
-            "rs": 10
+            "rs": 0
           }
         },
         {
@@ -3774,7 +3649,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 2
+            "rs": 0
           }
         }
       ],
@@ -3850,60 +3725,23 @@
           "ticket-carve-rs-5381"
         ],
         "rs": [
-          "test-commonmark-03b013fab1",
-          "test-commonmark-085018a036",
           "test-commonmark-09626553eb",
           "test-commonmark-09b4c1ddbf",
-          "test-commonmark-0aaa115c58",
           "test-commonmark-0be0b112a8",
-          "test-commonmark-0fd5c72e27",
-          "test-commonmark-17d864c47c",
-          "test-commonmark-195b98b766",
-          "test-commonmark-225c7308f5",
           "test-commonmark-2414a60c04",
-          "test-commonmark-2458011aee",
-          "test-commonmark-2d4ec9b67f",
-          "test-commonmark-2ec887e3e2",
           "test-commonmark-34a744229f",
           "test-commonmark-3896038f78",
-          "test-commonmark-3943460f7b",
           "test-commonmark-426a5b1327",
-          "test-commonmark-44bce6b326",
           "test-commonmark-4eb43ad0fc",
-          "test-commonmark-52271e2c29",
-          "test-commonmark-5c66c6691f",
-          "test-commonmark-60241b0f37",
-          "test-commonmark-65afb932bd",
           "test-commonmark-689d67eecc",
-          "test-commonmark-71d6c903a9",
-          "test-commonmark-795ba45112",
-          "test-commonmark-7bf44e211d",
-          "test-commonmark-84d734a87f",
-          "test-commonmark-85d871dd3d",
           "test-commonmark-86b8032f3c",
-          "test-commonmark-89651c116c",
-          "test-commonmark-8e066b89f2",
-          "test-commonmark-8faf5ae06e",
-          "test-commonmark-911ca1827f",
-          "test-commonmark-a219021f6e",
-          "test-commonmark-a3af3948cd",
-          "test-commonmark-a7cb5c5fdc",
           "test-commonmark-a92eb205c7",
           "test-commonmark-ac512b72f0",
-          "test-commonmark-adc67b6c42",
           "test-commonmark-b2c68f99e0",
-          "test-commonmark-b43cd89900",
-          "test-commonmark-c268df461a",
-          "test-commonmark-cd0e27ff40",
-          "test-commonmark-d97d322554",
           "test-commonmark-e0546a296a",
           "test-commonmark-e186d2c251",
-          "test-commonmark-e65577e127",
           "test-commonmark-f1072eb0b0",
-          "test-commonmark-f468bb4b59",
-          "test-commonmark-f5b7867999",
           "test-commonmark-f8e27dca6b",
-          "test-commonmark-f9568ee570",
           "ticket-carve-rs-5340",
           "ticket-carve-rs-5377",
           "ticket-carve-rs-5381"
@@ -3953,7 +3791,7 @@
           "fails": {
             "js": 0,
             "php": 6,
-            "rs": 6
+            "rs": 1
           }
         },
         {
@@ -3970,7 +3808,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 5
+            "rs": 0
           }
         },
         {
@@ -4073,7 +3911,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 2
+            "rs": 0
           }
         },
         {
@@ -4162,7 +4000,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 21
+            "rs": 0
           }
         },
         {
@@ -4192,7 +4030,7 @@
           "fails": {
             "js": 0,
             "php": 3,
-            "rs": 3
+            "rs": 0
           }
         },
         {
@@ -4219,7 +4057,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
