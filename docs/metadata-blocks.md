@@ -4,7 +4,7 @@ description: "Frontmatter on line 1 and typed metadata blocks later in a Carve 0
 
 # Metadata blocks
 
-A metadata block holds data about the document, not content for the reader: a title, an author, tags, build settings, or settings for one chapter. Carve does not read the contents itself. It keeps them as written and passes them on to the program that builds your site (a static site generator, a build script, an editor plugin), which reads them as YAML, TOML, JSON or whatever the block names. HTML rendering writes nothing for a metadata block.
+A metadata block holds data about the document, not content for the reader: a title, an author, tags, build settings, or settings for one chapter. Carve does not read the contents itself, except the `carve` and `carve-version` keys of a block on line 1, which say which Carve version the document is written for. It keeps the rest as written and passes them on to the program that builds your site (a static site generator, a build script, an editor plugin), which reads them as YAML, TOML, JSON or whatever the block names. HTML rendering writes nothing for a metadata block.
 
 Carve 0.2 has two places for one:
 

@@ -42,7 +42,7 @@ Without `--from`, the command stops with a usage error and status 2.
 
 ## Turn on features and profiles
 
-Optional features such as diagrams, tabs or smart quotes are [extensions](./extensions). They are off until you name them. `--extensions` takes a JSON list of extension names, and `--extension-options` takes a JSON object of their settings, keyed by name:
+Optional features such as diagrams or tabs are [extensions](./extensions). They are off until you name them. Curly quotes and dashes are on by default; the `carve.smartQuotes` extension only picks the quote marks of a language. `--extensions` takes a JSON list of extension names, and `--extension-options` takes a JSON object of their settings, keyed by name:
 
 ```sh
 carve render --extensions '["carve.fencedRender.mermaid"]' page.crv > page.html

@@ -77,7 +77,7 @@ The image is always a sandboxed `<img>`, so page CSS such as `currentColor` or d
 ```
 :::
 
-For icons that follow the page's colors, serve them as image files or ask the site owner for a dedicated extension.
+An `<img>` never takes the page's colors or dark mode, whatever its source. For icons that must follow them, use separate light and dark image files, a CSS mask, or ask the site owner for a dedicated extension.
 
 ::: info Changed in 0.2
 In 0.1 the extension also had an opt-in inline mode (`allowInline` plus `{inline}`) that wrote a live `<svg>` into the page. 0.2 dropped it.
