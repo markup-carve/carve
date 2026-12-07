@@ -32,7 +32,7 @@ Untouched bytes are copied exactly, including ill-formed bytes in byte input. Te
 
 The reference engine's editor session has UTF-16 UI ranges and stable session identities. Version 2 source patch ranges use UTF-8 bytes. Hosts convert offsets explicitly when bridging the two.
 
-The 71 staged clause cases include narrow edits, separated edits, multibyte offsets, CRLF, BOM, tables, stale fingerprints, invalid boundaries and formatter refusal. Engine ports materialize and run these cases before they join the shared readiness gate.
+The 74 staged clause cases include narrow edits, separated edits, multibyte offsets, CRLF, BOM, tables, stale fingerprints, invalid boundaries and formatter refusal. Engine ports materialize and run these cases before they join the shared readiness gate.
 
 ## From 0.1
 
