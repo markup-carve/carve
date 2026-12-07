@@ -119005,7 +119005,8 @@
      }
     ]
    },
-   "diagnostics": []
+   "diagnostics": [],
+   "diagnosticsComplete": true
   },
   "from": []
  },
@@ -119085,7 +119086,8 @@
      }
     ]
    },
-   "diagnostics": []
+   "diagnostics": [],
+   "diagnosticsComplete": true
   },
   "from": []
  },
@@ -119218,7 +119220,8 @@
      }
     ]
    },
-   "diagnostics": []
+   "diagnostics": [],
+   "diagnosticsComplete": true
   },
   "from": []
  },

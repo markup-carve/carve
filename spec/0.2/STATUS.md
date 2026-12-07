@@ -1055,7 +1055,7 @@ On HTML import, a `lang` whose value is no language tag is the ordinary key `lan
 
 ## Engine gaps from the host node identity namespace of 5 December (#6806)
 
-C2-A-224 through C2-A-228 define the optional declared `carve.identity` value, unique host supplied ids, patch preservation and reparse carryover for unambiguously matched nodes in an editing session. CC-3030 through CC-3033 and CC-3042 through CC-3044 stage acceptance, duplicate and empty id refusal, an opaque future optional version, declaration shape, structural walk order, and HTML rendering that ignores the value. They are expected gaps in engines without this feature; ordinary parsing still produces no ids.
+Replaced on 7 December by the core `id` field of AST 3.0 (#7779, next section). C2-A-224 through C2-A-228 defined the optional declared `carve.identity` value, unique host supplied ids, patch preservation and reparse carryover for unambiguously matched nodes in an editing session. CC-3030 through CC-3033 and CC-3042 through CC-3044 stage acceptance, duplicate and empty id refusal, an opaque future optional version, declaration shape, structural walk order, and HTML rendering that ignores the value. They are expected gaps in engines without this feature; ordinary parsing still produces no ids.
 
 - `carve-js`, `carve-php` and `carve-rs`: implement the namespace schema and reader checks; preserve ids through patching and unambiguously matched reparses. The matching rule does not require a new core call.
 
