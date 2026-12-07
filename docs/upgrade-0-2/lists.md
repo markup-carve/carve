@@ -6,9 +6,19 @@ description: "Upgrading from 0.1: Blank lines and content columns shape lists; a
 
 # Lists and task items {#lists}
 
-0.1 shaped lists with `+` continuation lines, `{loose}`, marker columns and task boxes. In 0.2 blank lines and content columns decide the shape: only a lone column-0 `+` directly under an item or quote can attach the next block (C2-B-240 to C2-B-253), and a line past the marker column stays in the item (writer, rules of 0.1 that become obsolete). The 18 November ruling D1 lets the first marker fix the style of an ordered list ([#6074](https://github.com/markup-carve/carve/pull/6074), C2-B-042).
+::: info What changes for you
+Blank lines and indentation decide the shape of a list in 0.2. The broad 0.1 `+` continuation line and `{loose}` are gone, and the first marker of an ordered list fixes its style, so `i.` followed by `j.` is a roman list and then an alphabetic one. Task items, tabs after a marker and paragraphs in tight items also render a little differently.
+
+**What to do:** Run `carve upgrade --check`, then `--write`: it rewrites the continuation lines and loose markers. Then check the rows marked report below, such as later paragraphs of tight items and ordered lists that switch style.
+:::
+
+0.1 shaped lists with `+` continuation lines, `{loose}`, marker columns and task boxes. In 0.2 blank lines and content columns decide the shape: only a lone column-0 `+` directly under an item or quote can attach the next block, and a line past the marker column stays in the item (writer, rules of 0.1 that become obsolete). The first marker of an ordered list fixes its style.
+
+<small>Spec: C2-B-240 to C2-B-253, C2-B-042</small>
 
 **U-014** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `+` line before a block in an item
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -26,7 +36,8 @@ description: "Upgrading from 0.1: Blank lines and content columns shape lists; a
 :::
 
 **U-015** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `+` line before a paragraph in an item
-Tool: Review by hand: `- a`, a blank line, `  second`, `- b` keeps `second` in the item, but as `<p>second</p>` where 0.1 wrote it bare (C2-H-034, U-019).
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. `- a`, a blank line, `  second`, `- b` keeps `second` in the item, but as `<p>second</p>` where 0.1 wrote it bare (U-019).
 
 ::: compare no-render
 ```text
@@ -43,7 +54,11 @@ second
 ```
 :::
 
+<small>Spec: C2-H-034</small>
+
 **U-017** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `+` as the first block of an item
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -63,6 +78,8 @@ second
 
 **U-018** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Blank line inside an item makes the list loose
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 - a
@@ -80,7 +97,8 @@ second
 :::
 
 **U-019** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Later paragraph of a tight item
-Tool: Review by hand.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -101,6 +119,8 @@ Tool: Review by hand.
 
 **U-020** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `{loose}` on a list with several items
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 {loose}
@@ -115,7 +135,8 @@ Tool: Review by hand.
 :::
 
 **U-021** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Loose list with one item
-Tool: Review by hand.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -128,6 +149,8 @@ Tool: Review by hand.
 :::
 
 **U-023** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Marker indented less than the content column of the item above
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -142,7 +165,8 @@ Tool: Review by hand.
 :::
 
 **U-025** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Ordered marker of ten or more digits
-Tool: Review by hand: `{start=1234567890}` above `. x` keeps the number only as an HTML attribute, since the tree starts at 1 (C2-B-219).
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. `{start=1234567890}` above `. x` keeps the number only as an HTML attribute, since the tree starts at 1.
 
 ::: compare no-render
 ```text
@@ -154,7 +178,11 @@ Tool: Review by hand: `{start=1234567890}` above `. x` keeps the number only as 
 ```
 :::
 
+<small>Spec: C2-B-219</small>
+
 **U-026** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Comment block at column 0 between two items
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -176,6 +204,8 @@ x
 
 **U-027** <Badge type="info" text="none" /> Three blank lines between two lists
 
+**What to do:** Nothing; keep the source as it is.
+
 ::: compare no-render
 ```text
 - a
@@ -196,6 +226,8 @@ x
 
 **U-028** <Badge type="info" text="none" /> `-` and `*` items
 
+**What to do:** Nothing; keep the source as it is.
+
 ::: compare no-render
 ```text
 - one
@@ -213,6 +245,8 @@ x
 
 **U-029** <Badge type="info" text="none" /> Comment-only line between items, empty task box, `- -`
 
+**What to do:** Nothing; keep the source as it is.
+
 ::: compare no-render
 ```text
 - a
@@ -228,6 +262,8 @@ x
 :::
 
 **U-030** <Badge type="info" text="none" /> Uppercase letter marker
+
+**What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
 ```text
@@ -247,6 +283,8 @@ B.  two
 
 **U-117** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> List of task items next to a list of plain items
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 - [ ] a
@@ -263,6 +301,8 @@ B.  two
 
 **U-118** <Badge type="info" text="none" /> Uppercase marker with a dot and one space
 
+**What to do:** Nothing; keep the source as it is.
+
 ::: compare no-render
 ```text
 II. Background
@@ -273,6 +313,8 @@ II. Background
 :::
 
 **U-119** <Badge type="info" text="none" /> List marker left of every open list under item text
+
+**What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
 ```text
@@ -289,6 +331,8 @@ II. Background
 
 **U-122** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Plus continuation in a list item
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 - > +
@@ -298,8 +342,9 @@ II. Background
 ```
 :::
 
-**U-133** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-032, `- [ ] +` writes a task item with an unlabeled checkbox and no item class or generated style. For `-{#k} [x] bare` followed by `  # inside`, 0.1 uses `aria-label="bare"`.
-Tool: Review task HTML.
+**U-133** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `- [ ] +` writes a task item with an unlabeled checkbox and no item class or generated style. For `-{#k} [x] bare` followed by `  # inside`, 0.1 uses `aria-label="bare"`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review task HTML.
 
 ::: compare no-render
 ```text
@@ -312,8 +357,11 @@ Tool: Review task HTML.
 ```
 :::
 
-**U-153** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-027,C2-B-033: in 0.1, `- 	e` writes `<ul> ⏎   <li>	e</li> ⏎ </ul>`.
-Tool: The tool checks removal of the marker-padding tab against the complete HTML.
+<small>Spec: C2-H-032</small>
+
+**U-153** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `- 	e` wrote `<ul> ⏎   <li>	e</li> ⏎ </ul>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The tool checks removal of the marker-padding tab against the complete HTML.
 
 ::: compare no-render
 ```text
@@ -326,8 +374,11 @@ Tool: The tool checks removal of the marker-padding tab against the complete HTM
 ```
 :::
 
-**U-159** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-046,C2-H-032: in 0.1, `- [x] a  h` writes `<ul class="task-list"> ⏎   <li data-task-state="x"><input type="checkbox" checked disabled aria-label="a h"> a  h</li> ⏎ </ul>`.
-Tool: Review.
+<small>Spec: C2-B-027, C2-B-033</small>
+
+**U-159** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `- [x] a  h` wrote `<ul class="task-list"> ⏎   <li data-task-state="x"><input type="checkbox" checked disabled aria-label="a h"> a  h</li> ⏎ </ul>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -340,8 +391,11 @@ Tool: Review.
 ```
 :::
 
-**U-163** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-046: in 0.1, `-  [ ] q` writes `<ul class="task-list"> ⏎   <li><input type="checkbox" disabled aria-label="q"> q</li> ⏎ </ul>`.
-Tool: Review; where one space after the bullet keeps the complete 0.1 HTML, U-434 writes it.
+<small>Spec: C2-B-046, C2-H-032</small>
+
+**U-163** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `-  [ ] q` wrote `<ul class="task-list"> ⏎   <li><input type="checkbox" disabled aria-label="q"> q</li> ⏎ </ul>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Where one space after the bullet keeps the complete 0.1 HTML, U-434 writes it.
 
 ::: compare no-render
 ```text
@@ -354,8 +408,11 @@ Tool: Review; where one space after the bullet keeps the complete 0.1 HTML, U-43
 ```
 :::
 
-**U-169** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-100,C2-B-101: in 0.1, `-{k} {#h}` writes `<ul> ⏎   <li k=""></li> ⏎ </ul>`.
-Tool: Review.
+<small>Spec: C2-B-046</small>
+
+**U-169** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `-{k} {#h}` wrote `<ul> ⏎   <li k=""></li> ⏎ </ul>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -368,7 +425,11 @@ Tool: Review.
 ```
 :::
 
-**U-230** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-041 and C2-B-045, `{start=9}` before `3. x` writes `<ol start="3">` in 0.1.
+<small>Spec: C2-B-100, C2-B-101</small>
+
+**U-230** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `{start=9}` before `3. x` writes `<ol start="3">` in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -380,7 +441,11 @@ Tool: Review.
 ```
 :::
 
-**U-237** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-015 and C2-B-076, `- a` then `  * w` then `  1. v` then a four-space `- u` writes the last list beside the ordered list inside the outer item in 0.1. Text after a nested div can also stand at that outer item level.
+<small>Spec: C2-B-041, C2-B-045</small>
+
+**U-237** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `- a` then `  * w` then `  1. v` then a four-space `- u` writes the last list beside the ordered list inside the outer item in 0.1. Text after a nested div can also stand at that outer item level.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -399,8 +464,11 @@ Tool: Review.
 ```
 :::
 
+<small>Spec: C2-B-015, C2-B-076</small>
+
 **U-397** <Badge type="danger" text="report" /> `v.` followed by `vi.`: 0.1 makes one roman list; 0.2 makes an alphabetic list then a roman list.
-Tool: Report both lists for review.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -418,7 +486,8 @@ vi.  y
 :::
 
 **U-398** <Badge type="danger" text="report" /> `i.` followed by `j.`: 0.1 makes one alphabetic list; 0.2 makes a roman list then an alphabetic list.
-Tool: Report both lists for review.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -436,7 +505,8 @@ j.  y
 :::
 
 **U-403** <Badge type="danger" text="report" /> `i)` followed by `j)`: 0.1 makes one alphabetic list; 0.2 makes a roman list then an alphabetic list.
-Tool: Report both lists for review.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -454,7 +524,8 @@ j) two
 :::
 
 **U-404** <Badge type="danger" text="report" /> `v)` followed by `vi)`: 0.1 makes one roman list; 0.2 makes an alphabetic list then a roman list.
-Tool: Report both lists for review.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -471,7 +542,9 @@ vi) two
 ```
 :::
 
-**U-434** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> -   [ ] a
+**U-434** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `-   [ ] a`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -482,7 +555,9 @@ vi) two
 ```
 :::
 
-**U-436** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> - + ⏎   %% c ⏎ after
+**U-436** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `- + ⏎   %% c ⏎ after`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -497,7 +572,9 @@ after
 ```
 :::
 
-**U-438** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> 1. outer ⏎ lazy ⏎    2. sibling
+**U-438** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `1. outer ⏎ lazy ⏎    2. sibling`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -516,7 +593,8 @@ lazy
 :::
 
 **U-444** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> The first paragraph of a tight item or of a one-block description that holds only images, `- ![a](a.png)` ⏎ `  ![b](b.png)` ⏎ `- c`, or `: ![a](a.png) ![b](b.png)` below a term; or the first paragraph of a tight item that a bare block image follows, `- a` ⏎ `+` ⏎ `![x](i.png)` ⏎ `- b`, which U-014 rewrites to a blank line
-Tool: Review by hand: no 0.2 source writes the paragraph bare, so a style or script that expects the `<img>` directly in `<li>` or `<dd>` finds a `<p>` around it.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. No 0.2 source writes the paragraph bare, so a style or script that expects the `<img>` directly in `<li>` or `<dd>` finds a `<p>` around it.
 
 ::: compare no-render
 ```text

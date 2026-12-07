@@ -6,10 +6,19 @@ description: "Upgrading from 0.1: An include directive is a block of its own, wi
 
 # Includes {#includes}
 
-An include directive is a block of its own: there is no inline include, and the line below a directive starts a new block (C2-N-002, C2-B-156). Ids are not renamed across files and footnote labels resolve per file (C2-N-055, C2-N-057).
+::: info What changes for you
+An include directive is a block of its own: there is no inline include, and the line below a directive starts a new block. Ids are not renamed across files, and footnote labels resolve per file.
+
+**What to do:** Run `carve upgrade --check`, then `--write`. Most rows here are marked report: check pages that include other files, especially without a resolver.
+:::
+
+An include directive is a block of its own: there is no inline include, and the line below a directive starts a new block. Ids are not renamed across files and footnote labels resolve per file.
+
+<small>Spec: C2-N-002, C2-B-156, C2-N-055, C2-N-057</small>
 
 **U-011** <Badge type="danger" text="report" /> Include directive
-Tool: Review by hand.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -22,8 +31,9 @@ Some text
 ```
 :::
 
-**U-184** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A line below an include directive starts a block of its own under C2-B-156, also a second directive
-Tool: Review by hand: - <span v-pre>\{{</span> e }} ⏎   b keeps the 0.1 HTML only where no resolver is given.
+**U-184** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A line below an include directive starts a block of its own, also a second directive
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. - <span v-pre>\{{</span> e }} ⏎   b keeps the 0.1 HTML only where no resolver is given.
 
 ::: compare no-render
 ```text
@@ -37,8 +47,11 @@ Tool: Review by hand: - <span v-pre>\{{</span> e }} ⏎   b keeps the 0.1 HTML o
 ```
 :::
 
-**U-289** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-133 and C2-N-070, a social token inside an unexpanded include: <code v-pre>{{ a.crv @shift:1 }}</code> with no resolver, <code v-pre>{{ part.crv @unknown:foo }}</code> with one
-Tool: The directive is text, <code v-pre>&lt;p&gt;{{ a.crv @shift:1 }}&lt;/p&gt;</code>. Escaping the opening brace gives the 0.1 HTML but stops the include from being expanded where a resolver is given.
+<small>Spec: C2-B-156</small>
+
+**U-289** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A social token inside an unexpanded include: <code v-pre>{{ a.crv @shift:1 }}</code> with no resolver, <code v-pre>{{ part.crv @unknown:foo }}</code> with one
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The directive is text, <code v-pre>&lt;p&gt;{{ a.crv @shift:1 }}&lt;/p&gt;</code>. Escaping the opening brace gives the 0.1 HTML but stops the include from being expanded where a resolver is given.
 
 ::: compare no-render
 ```text
@@ -49,7 +62,11 @@ Tool: The directive is text, <code v-pre>&lt;p&gt;{{ a.crv @shift:1 }}&lt;/p&gt;
 ```
 :::
 
-**U-290** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-N-002, a directive with an invalid option inside a sentence: <code v-pre>x {{ a.crv @lines:0 }} y</code>
+<small>Spec: C2-H-133, C2-N-070</small>
+
+**U-290** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A directive with an invalid option inside a sentence: <code v-pre>x {{ a.crv @lines:0 }} y</code>
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -60,8 +77,11 @@ x {{ a.crv \@lines:0 }} y
 ```
 :::
 
-**U-291** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-133 and C2-H-171, an unexpanded include with an option glued to the path or options in another order: <code v-pre>{{ a.crv@code:js }}</code>, `@cols` before `@code`
-Tool: Written from the tree: <code v-pre>{{ a.crv @code:js }}</code>, each option after one space in the order of C2-W-058. No 0.2 source keeps the authored spelling.
+<small>Spec: C2-N-002</small>
+
+**U-291** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> An unexpanded include with an option glued to the path or options in another order: <code v-pre>{{ a.crv@code:js }}</code>, `@cols` before `@code`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Written from the tree: <code v-pre>{{ a.crv @code:js }}</code>, each option after one space in the order of C2-W-058. No 0.2 source keeps the authored spelling.
 
 ::: compare no-render
 ```text
@@ -72,8 +92,11 @@ Tool: Written from the tree: <code v-pre>{{ a.crv @code:js }}</code>, each optio
 ```
 :::
 
-**U-292** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-N-072, attributes on an unexpanded include: `{.diff}` above <code v-pre>{{ a.crv @code:js }}</code> with no resolver; `{table}` above a table include rejected for `@rows:0-2`
-Tool: An include's own attributes are never written: <code v-pre>&lt;p&gt;{{ a.crv @code:js }}&lt;/p&gt;</code>. The caption of a code include is another matter.
+<small>Spec: C2-H-133, C2-H-171</small>
+
+**U-292** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Attributes on an unexpanded include: `{.diff}` above <code v-pre>{{ a.crv @code:js }}</code> with no resolver; `{table}` above a table include rejected for `@rows:0-2`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. An include's own attributes are never written: <code v-pre>&lt;p&gt;{{ a.crv @code:js }}&lt;/p&gt;</code>. The caption of a code include is another matter.
 
 ::: compare no-render
 ```text
@@ -85,8 +108,11 @@ Tool: An include's own attributes are never written: <code v-pre>&lt;p&gt;{{ a.c
 ```
 :::
 
-**U-301** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-N-020, a line or region selection whose first line is a `---` line, <code v-pre>{{ a.crv @lines:3-7 }}</code> on an `a.crv` of `x`, a blank line, `---`, `t: 1`, `---`, a blank line and `para`, opened frontmatter in 0.1: `<p>para</p>`.
-Tool: Start the selection below the closing `---` line.
+<small>Spec: C2-N-072</small>
+
+**U-301** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A line or region selection whose first line is a `---` line, <code v-pre>{{ a.crv @lines:3-7 }}</code> on an `a.crv` of `x`, a blank line, `---`, `t: 1`, `---`, a blank line and `para`, opened frontmatter in 0.1: `<p>para</p>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Start the selection below the closing `---` line.
 
 ::: compare no-render
 ```text
@@ -100,8 +126,11 @@ t: 1
 ```
 :::
 
-**U-302** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-N-020 and C2-N-054, a line or region selection resolved its references only against the definitions it selected in 0.1: <code v-pre>{{ a.crv @region:k }}</code> on a region that holds `See [s][] and HTML.`, with `[s]: /u` and `*[HTML]: Hyper` below it, wrote `[s][]` and a plain `HTML`.
-Tool: Review references in the selected lines.
+<small>Spec: C2-N-020</small>
+
+**U-302** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A line or region selection resolved its references only against the definitions it selected in 0.1: <code v-pre>{{ a.crv @region:k }}</code> on a region that holds `See [s][] and HTML.`, with `[s]: /u` and `*[HTML]: Hyper` below it, wrote `[s][]` and a plain `HTML`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review references in the selected lines.
 
 ::: compare no-render
 ```text
@@ -112,7 +141,11 @@ Tool: Review references in the selected lines.
 ```
 :::
 
-**U-360** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-147, C2-N-073 and C2-N-074, a caption line directly below an unexpanded code include: <code v-pre>{{ a.txt @code }}</code>, `^ cap`, also in a quote or a list item
+<small>Spec: C2-N-020, C2-N-054</small>
+
+**U-360** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A caption line directly below an unexpanded code include: <code v-pre>{{ a.txt @code }}</code>, `^ cap`, also in a quote or a list item
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -126,5 +159,7 @@ Tool: Review references in the selected lines.
 \^ cap
 ```
 :::
+
+<small>Spec: C2-B-147, C2-N-073, C2-N-074</small>
 
 **Specification (external):** [upgrade guide, Paragraphs and blocks](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#paragraphs-and-blocks); [upgrade guide, Further measured rewrites](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#further-measured-rewrites); [upgrade guide, Differences to 0.1 that stay, 17 November 2026](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#differences-to-01-that-stay-17-november-2026); [upgrade guide, Remaining measured source changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#remaining-measured-source-changes); [upgrade guide, Kept and recorded](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#kept-and-recorded).

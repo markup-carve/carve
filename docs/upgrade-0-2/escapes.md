@@ -6,6 +6,12 @@ description: "Upgrading from 0.1: Text that 0.2 would read as syntax is escaped 
 
 # Escapes {#escapes}
 
+::: info What changes for you
+Some text that 0.1 printed as typed reads as syntax in 0.2, for example a line that starts with `=` or a letter marker followed by one space. The tool escapes the character that would start the new reading, so the page keeps its 0.1 output.
+
+**What to do:** Run `carve upgrade --check`, then `--write`. You only see a new backslash in the source; nothing on this page needs a decision by hand.
+:::
+
 0.2 reads some text as syntax that 0.1 printed as typed: a line that starts with `=`, a letter marker with one space, a shortcut reference with a definition. To keep the 0.1 output, the tool escapes the character that would start the new reading.
 
 ::: warning Escapes may still change
@@ -13,6 +19,8 @@ The writer escape rules get one data-driven procedure after 0.2.0 ([#6579](https
 :::
 
 **U-101** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> `=` at the start of a paragraph, an item or a quote
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -26,6 +34,8 @@ and more.
 :::
 
 **U-102** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Indented line directly under a heading
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -41,6 +51,8 @@ indented text
 
 **U-103** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Letter marker with one space
 
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
+
 ::: compare no-render
 ```text
 a. one
@@ -53,6 +65,8 @@ b\. two
 :::
 
 **U-104** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Quote fence or line block with a title
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 :::: compare no-render
 ```text
@@ -72,6 +86,8 @@ quoted
 
 **U-105** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Raw fence with a title
 
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
+
 ::: compare no-render
 ````text
 ```=html "T"
@@ -88,6 +104,8 @@ quoted
 :::
 
 **U-106** <Badge type="warning" text="escape" /> Text line indented past the mark directly under a term
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -106,6 +124,8 @@ more term text
 
 **U-107** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Second caret line indented past the caret under a caption
 
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
+
 ::: compare no-render
 ```text
 | a | b |
@@ -122,6 +142,8 @@ more term text
 
 **U-108** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Row attribute one space after the closing pipe
 
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
+
 ::: compare no-render
 ```text
 | a | b | {.r}
@@ -133,6 +155,8 @@ more term text
 :::
 
 **U-109** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Line indented short of the content column after a blank line
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -149,6 +173,8 @@ second paragraph
 
 **U-110** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Full reference whose label is a heading
 
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
+
 ::: compare no-render
 ```text
 # My Heading
@@ -163,6 +189,8 @@ See [My Heading][] and \[the text]\[My Heading].
 :::
 
 **U-111** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Reference label that wraps
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -182,6 +210,8 @@ label] here.
 
 **U-112** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Reference label that starts with a caret
 
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
+
 ::: compare no-render
 ```text
 See [x][^n].
@@ -198,6 +228,8 @@ See \[x]\[^n].
 
 **U-113** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Markup inside an unresolved reference
 
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
+
 ::: compare no-render
 ```text
 See [*b* and /i/][nope] and [`c`][].
@@ -209,6 +241,8 @@ See [\*b\* and \/i\/][nope] and [\`c\`][].
 :::
 
 **U-114** <Badge type="info" text="none" /> New spellings that 0.1 already had
+
+**What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
 ```text
@@ -225,6 +259,8 @@ See [\*b\* and \/i\/][nope] and [\`c\`][].
 
 **U-115** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Hyphen run 0.1 kept as typed, and the braced en dash
 
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
+
 ::: compare no-render
 ```text
 a{--}b and --flag
@@ -236,6 +272,8 @@ a--b and -\-flag
 
 **U-120** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Ordered marker followed by task box text
 
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
+
 ::: compare no-render
 ```text
 1. [ ] x
@@ -246,6 +284,8 @@ a--b and -\-flag
 :::
 
 **U-121** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Defined shortcut that was text
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -261,7 +301,9 @@ a--b and -\-flag
 ```
 :::
 
-**U-136** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Under C2-I-036, `{%` followed by a newline and `%}x` prints literally in 0.1.
+**U-136** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> `{%` followed by a newline and `%}x` prints literally in 0.1.
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -274,7 +316,11 @@ a--b and -\-flag
 ```
 :::
 
-**U-139** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Under C2-I-089, `x^[]` prints literally in 0.1.
+<small>Spec: C2-I-036</small>
+
+**U-139** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> `x^[]` prints literally in 0.1.
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -285,7 +331,11 @@ x^\[]
 ```
 :::
 
-**U-181** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> A tag sigil in escaped angle text still parses under C2-I-090,C2-I-092
+<small>Spec: C2-I-089</small>
+
+**U-181** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> A tag sigil in escaped angle text still parses
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -296,7 +346,11 @@ x^\[]
 ```
 :::
 
-**U-182** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Under C2-I-119 and C2-I-050, `[{*a]*}` writes literal text in 0.1.
+<small>Spec: C2-I-090, C2-I-092</small>
+
+**U-182** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> `[{*a]*}` writes literal text in 0.1.
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -307,7 +361,11 @@ x^\[]
 ```
 :::
 
-**U-183** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Under C2-B-147 and C2-B-197, an unresolved image reference with a label, `![a][nope]`, followed by `^ cap` stays paragraph text in 0.1.
+<small>Spec: C2-I-119, C2-I-050</small>
+
+**U-183** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> An unresolved image reference with a label, `![a][nope]`, followed by `^ cap` stays paragraph text in 0.1.
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -321,7 +379,11 @@ x^\[]
 ```
 :::
 
-**U-188** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> A plus-minus shorthand is recognized inside a colon pair under C2-I-117
+<small>Spec: C2-B-147, C2-B-197</small>
+
+**U-188** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> A plus-minus shorthand is recognized inside a colon pair
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -332,7 +394,11 @@ x^\[]
 ```
 :::
 
-**U-189** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> An empty footnote label followed by braces changes inline ownership under C2-I-087,C2-I-089
+<small>Spec: C2-I-117</small>
+
+**U-189** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> An empty footnote label followed by braces changes inline ownership
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -343,7 +409,11 @@ d[\^]{}
 ```
 :::
 
-**U-212** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Under C2-B-147 and C2-B-149, `> a` then an indented `^ cap` line keeps `^ cap` as quote text in 0.1.
+<small>Spec: C2-I-087, C2-I-089</small>
+
+**U-212** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> `> a` then an indented `^ cap` line keeps `^ cap` as quote text in 0.1.
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -356,7 +426,11 @@ d[\^]{}
 ```
 :::
 
-**U-225** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Under C2-B-147 and C2-B-197, `![alt](u)` followed by `^ %% hidden` keeps the caret as literal paragraph text in 0.1.
+<small>Spec: C2-B-147, C2-B-149</small>
+
+**U-225** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> `![alt](u)` followed by `^ %% hidden` keeps the caret as literal paragraph text in 0.1.
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -369,7 +443,11 @@ d[\^]{}
 ```
 :::
 
-**U-304** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Under C2-B-182, a part glued to the alignment marks of a cell prefix, `\|{>.c} a \|`, `\|{>^.c} a \|` or `\|{>vx} a \|`, was cell text in 0.1: `<td>{>.c} a</td>`.
+<small>Spec: C2-B-147, C2-B-197</small>
+
+**U-304** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> A part glued to the alignment marks of a cell prefix, `|{>.c} a |`, `|{>^.c} a |` or `|{>vx} a |`, was cell text in 0.1: `<td>{>.c} a</td>`.
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -380,7 +458,11 @@ d[\^]{}
 ```
 :::
 
-**U-305** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Under C2-B-171 and C2-B-182, glued brace blocks in a cell prefix, `\|{>}{^} a \|` or `\|{.a}{.b} a \|`, were cell text in 0.1.
+<small>Spec: C2-B-182</small>
+
+**U-305** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Glued brace blocks in a cell prefix, `|{>}{^} a |` or `|{.a}{.b} a |`, were cell text in 0.1.
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -391,7 +473,11 @@ d[\^]{}
 ```
 :::
 
-**U-430** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> a /b {+c/ d+}
+<small>Spec: C2-B-171, C2-B-182</small>
+
+**U-430** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> `a /b {+c/ d+}`
+
+**What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
 ```text

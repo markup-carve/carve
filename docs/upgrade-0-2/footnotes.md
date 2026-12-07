@@ -6,9 +6,19 @@ description: "Upgrading from 0.1: A footnote body owns only its indented continu
 
 # Footnotes {#footnotes}
 
-A footnote body owns only its indented continuation, so an unindented line after it starts a new block (C2-B-081, C2-B-087). A footnote mark inside link text is written after the link anchor (C2-H-088).
+::: info What changes for you
+A footnote body owns only its indented continuation lines; an unindented line after it starts a new block. A footnote mark inside link text is written after the link.
+
+**What to do:** Run `carve upgrade --check`, then `--write`: it indents footnote bodies where needed. Then check the rows marked report below, such as footnote marks in links and unresolved references.
+:::
+
+A footnote body owns only its indented continuation, so an unindented line after it starts a new block. A footnote mark inside link text is written after the link anchor.
+
+<small>Spec: C2-B-081, C2-B-087, C2-H-088</small>
 
 **U-042** <Badge type="info" text="none" /> Definitions that read the same
+
+**What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
 ```text
@@ -32,6 +42,8 @@ Text[^n].
 
 **U-124** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Plus continuation in a footnote body
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 a
@@ -45,8 +57,9 @@ a
 ```
 :::
 
-**U-154** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-088, a footnote reference in link text, `[see this[^1] page](/u)` with the definition `[^1]: n`, wrote its mark inside the anchor in 0.1: &lt;a href="/u"&gt;see this&lt;sup id="fnref1"&gt;1&lt;/sup&gt; page&lt;/a&gt;.
-Tool: Review.
+**U-154** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A footnote reference in link text, `[see this[^1] page](/u)` with the definition `[^1]: n`, wrote its mark inside the anchor in 0.1: &lt;a href="/u"&gt;see this&lt;sup id="fnref1"&gt;1&lt;/sup&gt; page&lt;/a&gt;.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -59,8 +72,11 @@ Tool: Review.
 ```
 :::
 
-**U-160** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-087,C2-B-082: in 0.1, `x[^f ⏎ g] ⏎ [^f g]: n` writes `<p>x[^f ⏎ g]</p>`.
-Tool: Review.
+<small>Spec: C2-H-088</small>
+
+**U-160** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `x[^f ⏎ g] ⏎ [^f g]: n` wrote `<p>x[^f ⏎ g]</p>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -74,7 +90,11 @@ g]
 ```
 :::
 
-**U-177** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A footnote definition body owns only its indented continuation under C2-B-081,C2-B-087
+<small>Spec: C2-I-087, C2-B-082</small>
+
+**U-177** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A footnote definition body owns only its indented continuation
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -95,8 +115,11 @@ s
 ```
 :::
 
-**U-207** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-088 and C2-H-139, an unresolved footnote reference with glued attribute blocks, `Text[^a]{.c}{#i}.`, writes the blocks as typed in 0.1.
-Tool: Review.
+<small>Spec: C2-B-081, C2-B-087</small>
+
+**U-207** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> An unresolved footnote reference with glued attribute blocks, `Text[^a]{.c}{#i}.`, writes the blocks as typed in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -107,7 +130,11 @@ Text[^a]{.c}{#i}.
 ```
 :::
 
-**U-213** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-081 and C2-B-083, `See [^a].` then `- [^a]: note body` writes an empty item and resolves the footnote in 0.1. A definition indented into a footnote body, `[^a]: first` then `  [^b]: second`, also defines `b` in 0.1.
+<small>Spec: C2-I-088, C2-H-139</small>
+
+**U-213** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `See [^a].` then `- [^a]: note body` writes an empty item and resolves the footnote in 0.1. A definition indented into a footnote body, `[^a]: first` then `  [^b]: second`, also defines `b` in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -124,7 +151,11 @@ See [^a].
 ```
 :::
 
-**U-218** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-082 and C2-I-036, `See[^f]` then `[^f]: {empty}` resolves an empty footnote in 0.1.
+<small>Spec: C2-B-081, C2-B-083</small>
+
+**U-218** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `See[^f]` then `[^f]: {empty}` resolves an empty footnote in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -139,7 +170,11 @@ See[^f]
 ```
 :::
 
-**U-223** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-087 and C2-B-076, `[^f]: :: t` then a two-space `:
+<small>Spec: C2-B-082, C2-I-036</small>
+
+**U-223** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `[^f]: :: t` then a two-space `:
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -159,7 +194,11 @@ See[^f]
 ```
 :::
 
-**U-229** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-076 and C2-B-081, `[^f]: - :::::` then a seven-space `:::::` writes the second div outside the item but inside the note in 0.1. A seven-space caret line after a note-hosted item is likewise outside that item.
+<small>Spec: C2-B-087, C2-B-076</small>
+
+**U-229** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `[^f]: - :::::` then a seven-space `:::::` writes the second div outside the item but inside the note in 0.1. A seven-space caret line after a note-hosted item is likewise outside that item.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 :::::: compare no-render
 ```text
@@ -181,7 +220,11 @@ See[^f]
 ```
 ::::::
 
-**U-244** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-082, C2-B-091, and C2-B-095, `{.a}` followed by `[^f]: note`, a blank line, and `Visible` writes class `a` on the visible paragraph in 0.1.
+<small>Spec: C2-B-076, C2-B-081</small>
+
+**U-244** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `{.a}` followed by `[^f]: note`, a blank line, and `Visible` writes class `a` on the visible paragraph in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -199,7 +242,11 @@ Visible
 ```
 :::
 
-**U-246** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-087, C2-I-119, and C2-B-091, `x[^n]{#i}` followed by `## {#i}` writes the unresolved footnote attribute literally and gives the heading id `i` in 0.1.
+<small>Spec: C2-B-082, C2-B-091, C2-B-095</small>
+
+**U-246** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `x[^n]{#i}` followed by `## {#i}` writes the unresolved footnote attribute literally and gives the heading id `i` in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -216,7 +263,11 @@ x[^n]\{\#i}
 ```
 :::
 
-**U-250** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-082, C2-B-108, and C2-B-110, a note definition inside an item with an open code fence writes an empty list item and a resolved note with a trailing blank code line in 0.1.
+<small>Spec: C2-I-087, C2-I-119, C2-B-091</small>
+
+**U-250** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A note definition inside an item with an open code fence writes an empty list item and a resolved note with a trailing blank code line in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -241,8 +292,11 @@ after
 ````
 :::
 
-**U-251** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-046, C2-B-082, and C2-H-032, `[^n]: - [ ]  [^f]: x` followed by `r[^n] [^f]` writes the inner note definition separately and writes the task item without 0.2 task HTML in 0.1.
-Tool: Review the changed note ownership and task HTML.
+<small>Spec: C2-B-082, C2-B-108, C2-B-110</small>
+
+**U-251** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `[^n]: - [ ]  [^f]: x` followed by `r[^n] [^f]` writes the inner note definition separately and writes the task item without 0.2 task HTML in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the changed note ownership and task HTML.
 
 ::: compare no-render
 ```text
@@ -255,7 +309,11 @@ C2-B-046, C2-B-082, and C2-H-032 give the task item ownership of the nested defi
 ```
 :::
 
-**U-253** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-082 and C2-B-109, `:::` followed by `b[^1]` and a later `[^1]: c` resolves the note after an implicitly closed div in 0.1.
+<small>Spec: C2-B-046, C2-B-082, C2-H-032</small>
+
+**U-253** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:::` followed by `b[^1]` and a later `[^1]: c` resolves the note after an implicitly closed div in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 :::: compare no-render
 ```text
@@ -273,8 +331,11 @@ b[^1]
 ```
 ::::
 
+<small>Spec: C2-B-082, C2-B-109</small>
+
 **U-388** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A footnote-shaped run inside an insertion inside an inline note: `^[{+[^[g]+}] b+}]`. 0.1 keeps `[^[g]+}] b` in the insertion; 0.2 closes the insertion at the first `+}`.
-Tool: Report from the inline footnote opener through its closing bracket.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text

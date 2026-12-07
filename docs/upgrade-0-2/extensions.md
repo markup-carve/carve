@@ -6,10 +6,19 @@ description: "Upgrading from 0.1: Extensions get explicit source forms, and tab 
 
 # Extensions and tabs {#extensions}
 
-The 18 November rulings D3 to D7 give extensions explicit source forms such as `:wiki[...]` and `:cite[...]`, and a tabs contract with `selected` and static output, in place of host extensions that read core syntax ([#6070](https://github.com/markup-carve/carve/pull/6070)). The later leaf form `::name[label]` alone on a line is a block in 0.2 (C2-B-238, C2-H-218). In 0.1 its first colon stayed text and the rest was an inline extension, so inspect existing lines before upgrading. An unclaimed leaf still keeps its label in a `<div class="ext-NAME">`. The extension mechanism is still provisional.
+::: info What changes for you
+Extensions have explicit source forms in 0.2, such as `:wiki[...]` and `:cite[...]`, instead of reading core syntax. Tab groups have a fixed contract, with `selected` and a static mode, and a group counts only when every block in it is a tab. A leaf form `::name[label]` alone on a line is a block.
 
-**U-408** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> See [Page][].
-Tool: Review by hand.
+**What to do:** Run `carve upgrade --check`, then `--write`. If your 0.1 site registered the wikilinks or `samp` extension, add `--registered-extension wikilinks` or `--registered-extension samp`. Then check the rows marked report below, such as wiki-style references, autolinks, citations and tab groups.
+:::
+
+0.2 gives extensions explicit source forms such as `:wiki[...]` and `:cite[...]`, and tab groups a contract with `selected` and static output, in place of host extensions that read core syntax. The leaf form `::name[label]` alone on a line is a block in 0.2. In 0.1 its first colon stayed text and the rest was an inline extension, so inspect existing lines before upgrading. An unclaimed leaf still keeps its label in a `<div class="ext-NAME">`. The extension mechanism is still provisional.
+
+<small>Spec: C2-B-238, C2-H-218</small>
+
+**U-408** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `See [Page][].`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -21,7 +30,8 @@ A wiki target needs the explicit `:wiki[Page]` extension form (C2-X-057). A refe
 :::
 
 **U-409** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `See [Page](#Page).`
-Tool: Review by hand.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -32,8 +42,9 @@ A heading target may be written as `</#Page>` or kept as `[Page](#Page)` (C2-X-0
 ```
 :::
 
-**U-410** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Visit https://example.test.
-Tool: Review by hand.
+**U-410** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `Visit https://example.test.`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -44,8 +55,9 @@ Use `<https://example.test>` for an autolink (C2-X-057); inspect punctuation and
 ```
 :::
 
-**U-411** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> See [cite doe, p. 4].
-Tool: Review by hand.
+**U-411** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `See [cite doe, p. 4].`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -56,7 +68,9 @@ A citation uses `:cite[doe]{locator="p. 4"}` and its definition belongs in a nam
 ```
 :::
 
-**U-412** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> :::: tabs ⏎ ::: tab [Install] ⏎ Run. ⏎ ::: ⏎ ::::
+**U-412** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:::: tabs ⏎ ::: tab [Install] ⏎ Run. ⏎ ::: ⏎ ::::`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::::: compare no-render
 ```text
@@ -75,7 +89,9 @@ Run.
 ```
 :::::
 
-**U-413** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> :::: tabs ⏎ {label=Install} ⏎ ::: tab ⏎ Run. ⏎ ::: ⏎ ::::
+**U-413** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:::: tabs ⏎ {label=Install} ⏎ ::: tab ⏎ Run. ⏎ ::: ⏎ ::::`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::::: compare no-render
 ```text
@@ -95,8 +111,9 @@ Run.
 ```
 :::::
 
-**U-414** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> :::: tabs ⏎ ::: tab ⏎ # Install ⏎ Run. ⏎ ::: ⏎ ::::
-Tool: Review by hand.
+**U-414** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `:::: tabs ⏎ ::: tab ⏎ # Install ⏎ Run. ⏎ ::: ⏎ ::::`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::::: compare no-render
 ```text
@@ -112,8 +129,9 @@ A first heading is content, not a tab label (C2-X-056). Report because changing 
 ```
 :::::
 
-**U-415** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> :::: tabs ⏎ {.install} ⏎ ::: tab ⏎ Run. ⏎ ::: ⏎ ::::
-Tool: Review by hand.
+**U-415** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `:::: tabs ⏎ {.install} ⏎ ::: tab ⏎ Run. ⏎ ::: ⏎ ::::`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::::: compare no-render
 ```text
@@ -129,7 +147,9 @@ A class alone supplies no quoted title (C2-X-056). Report to choose a title with
 ```
 :::::
 
-**U-416** <Badge type="info" text="none" /> <Badge type="warning" text="silent" /> :::: tabs ⏎ ::: tab "Install" ⏎ Run. ⏎ ::: ⏎ :::: (0.1 host setting `mode: 'aria'`)
+**U-416** <Badge type="info" text="none" /> <Badge type="warning" text="silent" /> `:::: tabs ⏎ ::: tab "Install" ⏎ Run. ⏎ ::: ⏎ ::::` (0.1 host setting `mode: 'aria'`)
+
+**What to do:** No source edit. Set `mode: 'aria'` on the tabs renderer and check scripts and styles that select the 0.1 ids or classes.
 
 ::::: compare no-render
 ```text
@@ -144,8 +164,9 @@ Run.
 ```
 :::::
 
-**U-417** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> {.custom-tabs} ⏎ :::: tabs ⏎ ::: tab "Install" ⏎ Run. ⏎ ::: ⏎ :::: (former per-instance host class)
-Tool: Review by hand.
+**U-417** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `{.custom-tabs} ⏎ :::: tabs ⏎ ::: tab "Install" ⏎ Run. ⏎ ::: ⏎ ::::` (former per-instance host class)
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::::: compare no-render
 ```text
@@ -161,7 +182,9 @@ A per-instance host class is not a standard tabs mode (C2-X-056). Report so the 
 ```
 :::::
 
-**U-418** <Badge type="info" text="none" /> :::: tabs ⏎ ::: tab "A" ⏎ a ⏎ ::: ⏎ ⏎ {selected} ⏎ ::: tab "B" ⏎ b ⏎ ::: ⏎ ::::
+**U-418** <Badge type="info" text="none" /> `:::: tabs ⏎ ::: tab "A" ⏎ a ⏎ ::: ⏎ ⏎ {selected} ⏎ ::: tab "B" ⏎ b ⏎ ::: ⏎ ::::`
+
+**What to do:** Nothing; keep the source as it is.
 
 ::::: compare no-render
 ```text
@@ -181,8 +204,9 @@ b
 ```
 :::::
 
-**U-419** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> :::: tabs ⏎ ::: tab "Install" ⏎ Run. ⏎ ::: ⏎ :::: (static mode)
-Tool: Review the host's static HTML processing.
+**U-419** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `:::: tabs ⏎ ::: tab "Install" ⏎ Run. ⏎ ::: ⏎ ::::` (static mode)
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the host's static HTML processing.
 
 ::::: compare no-render
 ```text
@@ -197,7 +221,9 @@ Run.
 ```
 :::::
 
-**U-423** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> See [[Main Page]]. (former wikilinks host extension)
+**U-423** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `See [[Main Page]].` (former wikilinks host extension)
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -208,7 +234,9 @@ See :wiki[Main Page].
 ```
 :::
 
-**U-424** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> See [[Main Page\|home]]. (former wikilinks host extension)
+**U-424** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `See [[Main Page|home]].` (former wikilinks host extension)
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -219,7 +247,9 @@ See :wiki[Main Page|home].
 ```
 :::
 
-**U-425** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Type :samp[ls -l]. (former samp host extension)
+**U-425** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `Type :samp[ls -l].` (former samp host extension)
+
+**What to do:** Only if your 0.1 site registered the `samp` extension: run `carve upgrade --write --registered-extension samp`, which rewrites it as shown. Without that flag the tool leaves the line as it is. In 0.2 the span writes `<samp>` only where the site registers `carve.semanticSpan`; without it the output is `<span samp="">`.
 
 ::: compare no-render
 ```text
@@ -230,7 +260,9 @@ Type [ls -l]{samp}.
 ```
 :::
 
-**U-427** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> {.tabs} ⏎ :::: ⏎ {.tab} ⏎ ::: [Install] ⏎ Run it. ⏎ ::: ⏎ ::::
+**U-427** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `{.tabs} ⏎ :::: ⏎ {.tab} ⏎ ::: [Install] ⏎ Run it. ⏎ ::: ⏎ ::::`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::::: compare no-render
 ```text
@@ -251,8 +283,9 @@ Run it.
 ```
 :::::
 
-**U-428** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> :::: tabs ⏎ ::: tab "A" ⏎ a ⏎ ::: ⏎ ⏎ stray ⏎ ::::
-Tool: Review by hand.
+**U-428** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `:::: tabs ⏎ ::: tab "A" ⏎ a ⏎ ::: ⏎ ⏎ stray ⏎ ::::`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::::: compare no-render
 ```text
@@ -271,6 +304,8 @@ stray
 
 **U-446** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:a_[x]`, or an extension name ending in `-` or `_`, with optional attributes
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 :a_[x]
@@ -280,7 +315,9 @@ stray
 ```
 :::
 
-**U-449** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Press :kbd[Tab]. (former semantic span host extension; also `:abbr`, `:time`, `:var`, `:cite` and `:dfn`)
+**U-449** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `Press :kbd[Tab].` (former semantic span host extension; also `:abbr`, `:time`, `:var`, `:cite` and `:dfn`)
+
+**What to do:** Only if your 0.1 site registered the semantic span extension, change the line to the span form shown. `--registered-extension` accepts only `wikilinks` and `samp`, so `carve upgrade` leaves these lines as they are; edit them by hand. In 0.2 `kbd`, `abbr` and `time` spans write their elements in core, while `var`, `cite`, `dfn` and `samp` need `carve.semanticSpan` registered.
 
 ::: compare no-render
 ```text

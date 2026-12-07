@@ -6,10 +6,19 @@ description: "Upgrading from 0.1: Raw HTML is escaped unless the host turns on r
 
 # Raw HTML and render options {#html}
 
-Raw HTML passthrough was a trusted-content default in 0.1: a host that rendered user input and forgot the flag shipped an XSS hole. In 0.2 `rawHtml` defaults to false, and raw blocks and spans are escaped unless the host opts in ([#2683](https://github.com/markup-carve/carve/issues/2683), C2-H-050, C2-H-051). Review every render option instead of reusing a 0.1 options object.
+::: info What changes for you
+Raw HTML blocks and spans are escaped in 0.2 unless the site turns on the `rawHtml` option. A 0.1 options object does not carry over as it is. This page matters most to whoever runs the site or tool that renders your files.
+
+**What to do:** Run `carve upgrade --check`; it reports raw HTML and render options. Decide with the site owner whether `rawHtml` stays off, and review every render option instead of reusing the 0.1 options.
+:::
+
+Raw HTML passthrough was a trusted-content default in 0.1: a host that rendered user input and forgot the flag shipped an XSS hole. In 0.2 `rawHtml` defaults to false, and raw blocks and spans are escaped unless the host opts in. Review every render option instead of reusing a 0.1 options object.
+
+<small>Spec: C2-H-050, C2-H-051</small>
 
 **U-076** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Raw HTML block
-Tool: Review by hand.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ````text
@@ -24,7 +33,8 @@ Tool: Review by hand.
 :::
 
 **U-077** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Raw HTML span
-Tool: Review by hand.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -37,6 +47,8 @@ a `<b>x</b>`{=html} b
 
 **U-078** <Badge type="info" text="none" /> Bare HTML tag
 
+**What to do:** Nothing; keep the source as it is.
+
 ::: compare no-render
 ```text
 a <b>bold</b> tag
@@ -47,10 +59,12 @@ a <b>bold</b> tag
 :::
 
 **U-079** <Badge type="danger" text="report" /> Render options of the host
-Tool: Review by hand.
 
-**U-248** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-176, `c` followed by U+007F and `d` writes the control character itself between `c` and `d` in 0.1 HTML.
-Tool: Review the replacement character.
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
+
+**U-248** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `c` followed by U+007F and `d` writes the control character itself between `c` and `d` in 0.1 HTML.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the replacement character.
 
 ::: compare no-render
 ```text
@@ -61,8 +75,11 @@ c⟨U+007F⟩d
 ```
 :::
 
-**U-262** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-116, an authored attribute with a reserved carrier name, as in `[t]{data-carve-raw=html}`, passed through in 0.1 when `roundtrip` was off.
-Tool: Rename the attribute.
+<small>Spec: C2-H-176</small>
+
+**U-262** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> An authored attribute with a reserved carrier name, as in `[t]{data-carve-raw=html}`, passed through in 0.1 when `roundtrip` was off.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Rename the attribute.
 
 ::: compare no-render
 ```text
@@ -73,8 +90,11 @@ Tool: Rename the attribute.
 ```
 :::
 
-**U-287** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-016, `sourceLines` on (0.1: `sourceLine`), with `\| a \| b \|`, a block image `![x](a.png)`, a line block or a footnote
-Tool: Also on `<tbody>` and `<tr>`, and not on the bare `<img>`, the stanza `<p>` or the footnote `<li>`. Update readers of `data-source-line`.
+<small>Spec: C2-H-116</small>
+
+**U-287** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `sourceLines` on (0.1: `sourceLine`), with `| a | b |`, a block image `![x](a.png)`, a line block or a footnote
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Also on `<tbody>` and `<tr>`, and not on the bare `<img>`, the stanza `<p>` or the footnote `<li>`. Update readers of `data-source-line`.
 
 ::: compare no-render
 ```text
@@ -89,8 +109,11 @@ Tool: Also on `<tbody>` and `<tr>`, and not on the bare `<img>`, the stanza `<p>
 ```
 :::
 
-**U-288** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-016, an authored `data-source-line` with `sourceLines` on: `{data-source-line="99"}` above `p`
-Tool: The generated value replaces it: `<p data-source-line="1">`. Without the option both write 99. Rename the authored key.
+<small>Spec: C2-H-016</small>
+
+**U-288** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> An authored `data-source-line` with `sourceLines` on: `{data-source-line="99"}` above `p`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The generated value replaces it: `<p data-source-line="1">`. Without the option both write 99. Rename the authored key.
 
 ::: compare no-render
 ```text
@@ -102,8 +125,11 @@ p
 ```
 :::
 
-**U-293** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-165 and C2-H-163, a construct the profile does not admit, under `minimal` or `comment` (0.1: `Profile.minimal()`, `Profile.comment()`) and `article`
-Tool: No placeholder word: a construct writes its plain text, behind the mark of its kind (`# `, `> `, `- `, `[img: ALT]`, so `[img: ]` for an empty alt), and an empty one writes nothing. Further degraded forms that differ, by input: A-18 `[](/u)` writes no text, and its paragraph renders nothing (C2-H-019); A-19 `{#note#}` gives no text, where 0.1 wrote `note`; A-22 `#tag` is text without `<span class="tag">`; A-23 a caption is one more paragraph, `<p>[img: x]</p>` and `<p>cap</p>`, where 0.1 wrote `[img: x] cap`; A-24 the lines of a line block are paragraphs, and a hard-break block joins its lines with spaces, where 0.1 wrote `<br>`; A-25 `:: x` and `: y` give `<p>x</p>` and `<p>y</p>`, where 0.1 wrote `x<br>` and `- y`; A-26 `\| a \| < \|` gives `a`, where 0.1 wrote `a \| `; A-30 a code block is one paragraph holding its line breaks, where 0.1 wrote `<br>`; A-31 under `article` an empty div and an empty quote are written, since the profile admits them, where 0.1 wrote nothing; A-32 under `article` a raw block is a paragraph of its value, where 0.1 wrote a code block with the format as its language. Review pages rendered under a profile.
+<small>Spec: C2-H-016</small>
+
+**U-293** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A construct the profile does not admit, under `minimal` or `comment` (0.1: `Profile.minimal()`, `Profile.comment()`) and `article`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. No placeholder word: a construct writes its plain text, behind the mark of its kind (`# `, `> `, `- `, `[img: ALT]`, so `[img: ]` for an empty alt), and an empty one writes nothing. Further degraded forms that differ, by input: A-18 `[](/u)` writes no text, and its paragraph renders nothing; A-19 `{#note#}` gives no text, where 0.1 wrote `note`; A-22 `#tag` is text without `<span class="tag">`; A-23 a caption is one more paragraph, `<p>[img: x]</p>` and `<p>cap</p>`, where 0.1 wrote `[img: x] cap`; A-24 the lines of a line block are paragraphs, and a hard-break block joins its lines with spaces, where 0.1 wrote `<br>`; A-25 `:: x` and `: y` give `<p>x</p>` and `<p>y</p>`, where 0.1 wrote `x<br>` and `- y`; A-26 `\| a \| < \|` gives `a`, where 0.1 wrote `a \| `; A-30 a code block is one paragraph holding its line breaks, where 0.1 wrote `<br>`; A-31 under `article` an empty div and an empty quote are written, since the profile admits them, where 0.1 wrote nothing; A-32 under `article` a raw block is a paragraph of its value, where 0.1 wrote a code block with the format as its language. Review pages rendered under a profile.
 
 :::: compare no-render
 ```text
@@ -117,8 +143,11 @@ Tool: No placeholder word: a construct writes its plain text, behind the mark of
 ```
 ::::
 
-**U-341** <Badge type="danger" text="report" /> Under C2-H-126, the 0.1 placeholders `{user}` in `mentionUrl` and `{tag}` in `tagUrl`: `social: {mentionUrl: '/u/{user}'}` with `@alice`
-Tool: `{name}` is the only placeholder; a template that holds any other is refused with `CarveOptionError`, so no link goes to a literal `{user}`. Write `{name}`.
+<small>Spec: C2-H-165, C2-H-163, C2-H-019</small>
+
+**U-341** <Badge type="danger" text="report" /> The 0.1 placeholders `{user}` in `mentionUrl` and `{tag}` in `tagUrl`: `social: {mentionUrl: '/u/{user}'}` with `@alice`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. `{name}` is the only placeholder; a template that holds any other is refused with `CarveOptionError`, so no link goes to a literal `{user}`. Write `{name}`.
 
 ::: compare no-render
 ```text
@@ -129,6 +158,10 @@ With `social: {mentionUrl: '/u/{user}'}` or `{tagUrl: '/t/{tag}'}` the render is
 ```
 :::
 
+<small>Spec: C2-H-126</small>
+
 **U-420** <Badge type="info" text="none" /> The soft break mode of the 0.1 PHP renderer, `SoftBreakMode::Newline`, `::Space` or `::Break`
+
+**What to do:** No source edit. Set `softBreak` to `newline`, `space` or `br`.
 
 **Specification (external):** [upgrade guide, HTML](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#html); [upgrade guide, Host options](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#host-options); [upgrade guide, Remaining measured source changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#remaining-measured-source-changes); [upgrade guide, Differences to 0.1 that stay, 17 November 2026](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#differences-to-01-that-stay-17-november-2026); [upgrade guide, Kept and recorded](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#kept-and-recorded).

@@ -6,9 +6,37 @@ description: "Upgrading from 0.1: A paragraph takes the next nonblank line, so a
 
 # Paragraphs and continuation {#paragraphs}
 
-In 0.1 every block kind had its own answer to whether it could interrupt a paragraph, so a wrapped line that only looked like a heading or quote marker restructured the block above it. 0.2 has one rule: an open paragraph takes the next nonblank line, and only fence lines, table rows, `***`, a caption under an image or display math, and markers that continue an open list or description list end it without a blank line ([#315](https://github.com/markup-carve/carve/issues/315), C2-B-013 to C2-B-020). Only a paragraph takes unindented lines. Every other block continues only on lines indented past its marker, except a fenced block, whose body runs to its closing fence or the end of its container (C2-B-111). A line that repeats a marker, such as `>` or a table row, is read by that marker. A blank line ends every block but a fenced one; after it, only a list item, a description or a footnote goes on, and only with blocks indented to its content (C2-B-009, C2-B-234). Most rows here need one inserted blank line.
+::: info What changes for you
+In 0.1 a heading, quote, attribute line, description list or definition directly under a line of text started a new block. In 0.2 that line joins the paragraph as plain text, so the page renders differently without any parse error.
+
+**What to do:** Run `carve upgrade --check`, then `--write`: it inserts the missing blank lines. In new text, leave a blank line before every block that follows a paragraph.
+:::
+
+In 0.1 each kind of block had its own rule for whether it could interrupt a paragraph, so a wrapped line that only looked like a marker could restructure the text above it. In 0.2 an open paragraph takes the next nonblank line as more text, whatever it starts with. Only fence lines, table rows, `***`, a caption under an image or display math, and the markers of an open list or description list end a paragraph without a blank line.
+
+For example, a quote line directly under text:
+
+::: compare no-render
+```text
+Some text
+> a quote
+```
+```crv
+Some text
+
+> a quote
+```
+:::
+
+In 0.1 the left source wrote a paragraph and a quote. In 0.2 it is one paragraph that shows `> a quote` as text; the blank line on the right gives the paragraph and the quote again.
+
+Other blocks follow the same idea. Only a paragraph takes unindented lines: every other block continues only on lines indented past its marker, except a fenced block, whose body runs to its closing fence or the end of its container. A line that repeats a marker, such as `>` or a table row, is read by that marker. A blank line ends every block but a fenced one; after it, only a list item, a description or a footnote goes on, and only with blocks indented to its content.
+
+<small>Spec: C2-B-013 to C2-B-020, C2-B-111, C2-B-009, C2-B-234</small>
 
 **U-001** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Heading directly under text
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -24,6 +52,8 @@ Some text
 
 **U-002** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Quote directly under text
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 Some text
@@ -37,6 +67,8 @@ Some text
 :::
 
 **U-003** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Attribute line directly under text
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -54,6 +86,8 @@ Next block
 
 **U-004** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Description list directly under text
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 Some text
@@ -69,6 +103,8 @@ Some text
 :::
 
 **U-005** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Definition directly under text
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -88,6 +124,8 @@ See [ref][].
 
 **U-006** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Heading or quote at column 0 directly under item text
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 - item text
@@ -102,6 +140,8 @@ See [ref][].
 
 **U-007** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> List marker without the quote mark under a list in a quote
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 > - a
@@ -115,6 +155,8 @@ See [ref][].
 :::
 
 **U-008** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> List marker directly after description text
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -132,6 +174,8 @@ See [ref][].
 
 **U-009** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Term mark directly under item text
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 - text
@@ -147,6 +191,8 @@ See [ref][].
 :::
 
 **U-010** <Badge type="tip" text="rewrite" /> Block line indented past the caret directly under a caption line
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -164,6 +210,8 @@ See [ref][].
 
 **U-012** <Badge type="info" text="none" /> List marker directly under text at the top level
 
+**What to do:** Nothing; keep the source as it is.
+
 ::: compare no-render
 ```text
 Some text
@@ -176,6 +224,8 @@ Some text
 :::
 
 **U-013** <Badge type="info" text="none" /> Table row, fence line or `***` directly under text
+
+**What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
 ````text
@@ -208,6 +258,8 @@ more
 :::
 
 **U-126** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `y` then `>`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text

@@ -37,6 +37,7 @@ Each area page opens with what 0.2 changed for one construct and why, then lists
 - The left block is the 0.1 source. The right block is the 0.2 source the tool writes, as `carve fmt` writes it in turn (`crv`). Where the tool proposes no source, the right block shows what 0.2 makes of the unchanged 0.1 source (`html`, or a description in `text`).
 - <Badge type="tip" text="rewrite" /> the tool changes the spelling. <Badge type="warning" text="escape" /> it escapes text that 0.2 would read as syntax. <Badge type="danger" text="report" /> a person has to decide. <Badge type="info" text="none" /> no source edit is needed.
 - <Badge type="warning" text="silent" /> the unchanged 0.1 source still parses in 0.2 but renders different HTML. Review these rows even when a document has no syntax error.
+- Each row first says what changed, then what to do about it. The clause ids of the specification follow in small print after the samples.
 - An invisible character in a sample, such as a tab-like control character or a no-break space, is shown as its code point, for example `⟨U+00A0⟩`. A tab is a real tab.
 
 ## Changes by area {#areas}

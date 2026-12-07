@@ -6,9 +6,19 @@ description: "Upgrading from 0.1: A %% comment runs to the end of its line; comm
 
 # Comments {#comments}
 
-In 0.1 a `%%` line comment ended at the first closer of its frame, so `[a %% b](/u)` was still a link. The 18 November ruling D2 makes a line comment take every closer on its line, and `%%` directly after the opener of a bracket or braced form is text ([#6074](https://github.com/markup-carve/carve/pull/6074), C2-I-023, C2-I-024). Where the HTML check passes, the tool rewrites such a comment as a braced `{% %}` comment.
+::: info What changes for you
+A `%%` line comment now runs to the end of its line and hides every closer on it, so `[a %% b](/u)` is no longer a link. `%%` directly after the opener of a bracket or braced form is text. Comment fences inside quotes, lists and footnotes changed as well.
+
+**What to do:** Run `carve upgrade --check`, then `--write`: where the HTML check passes, it rewrites such comments as braced `{% %}` comments. Then check the rows marked report below.
+:::
+
+In 0.1 a `%%` line comment ended at the first closer of its frame, so `[a %% b](/u)` was still a link. In 0.2 a line comment takes every closer on its line, and `%%` directly after the opener of a bracket or braced form is text. Where the HTML check passes, the tool rewrites such a comment as a braced `{% %}` comment.
+
+<small>Spec: C2-I-023, C2-I-024</small>
 
 **U-050** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `%%%` closer followed by text
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -28,7 +38,8 @@ after
 :::
 
 **U-072** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Editorial comment that starts like an id
-Tool: Review by hand.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -39,7 +50,9 @@ a*{#b} c #}
 ```
 :::
 
-**U-129** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-108, C2-B-110, and C2-B-112, `- a` then ` %%% n`, ` x`, ` %%%`, and ` tail` writes `tail` outside the list in 0.1. In a quoted sequence of three bare percent runs, 0.1 can hide the follower and leave the later line outside the quote.
+**U-129** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `- a` then ` %%% n`, ` x`, ` %%%`, and ` tail` writes `tail` outside the list in 0.1. In a quoted sequence of three bare percent runs, 0.1 can hide the follower and leave the later line outside the quote.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -55,8 +68,11 @@ y
 ```
 :::
 
-**U-155** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-034,C2-I-039: in 0.1, `a	%%` writes `<p>a	%%</p>`.
-Tool: Review.
+<small>Spec: C2-B-108, C2-B-110, C2-B-112</small>
+
+**U-155** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `a	%%` wrote `<p>a	%%</p>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -67,7 +83,11 @@ a	%%
 ```
 :::
 
-**U-216** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-036 and C2-B-147, `{%%}![alt](x.png)` writes a block image in 0.1, and `![a](/i) %% c` followed by `^ cap` writes a captioned figure.
+<small>Spec: C2-I-034, C2-I-039</small>
+
+**U-216** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `{%%}![alt](x.png)` writes a block image in 0.1, and `![a](/i) %% c` followed by `^ cap` writes a captioned figure.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -78,8 +98,11 @@ a	%%
 ```
 :::
 
-**U-224** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-109 and C2-B-111, a comment block in a container with lines after it that the container does not own: `- ::: box`, `  %%%%`, `%% j`, `  x`; `:: t`, `: d`, `%%%`, `c`, `%%%`, ` : d2`; and `[^n]: head`, a blank line, `  %%%`, `%% below`, a blank line, `  tail`.
-Tool: Review the comment block.
+<small>Spec: C2-I-036, C2-B-147</small>
+
+**U-224** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A comment block in a container with lines after it that the container does not own: `- ::: box`, `  %%%%`, `%% j`, `  x`; `:: t`, `: d`, `%%%`, `c`, `%%%`, ` : d2`; and `[^n]: head`, a blank line, `  %%%`, `%% below`, a blank line, `  tail`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the comment block.
 
 ::: compare no-render
 ```text
@@ -100,8 +123,11 @@ Tool: Review the comment block.
 ```
 :::
 
-**U-227** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-036 and C2-B-108, a line containing `%%%` inside a multiline `{% ... %}` comment remains comment text in 0.1.
-Tool: Escape the percent run inside the brace comment, `\%%%`: the list boundary is the 0.1 one, but 0.1 started the item text with a line feed, which no 0.2 source writes (C2-H-069, U-362).
+<small>Spec: C2-B-109, C2-B-111</small>
+
+**U-227** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A line containing `%%%` inside a multiline `{% ... %}` comment remains comment text in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Escape the percent run inside the brace comment, `\%%%`: the list boundary is the 0.1 one, but 0.1 started the item text with a line feed, which no 0.2 source writes (U-362).
 
 ::: compare no-render
 ```text
@@ -118,8 +144,11 @@ plain
 ```
 :::
 
-**U-243** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-036 and C2-B-108, a line containing three backticks inside a multiline `{% ... %}` comment remains comment text in 0.1.
-Tool: Escape the first backtick inside the brace comment, `` \``` ``: the list boundary is the 0.1 one, but 0.1 started the item text with a line feed, which no 0.2 source writes (C2-H-069, U-362).
+<small>Spec: C2-I-036, C2-B-108, C2-H-069</small>
+
+**U-243** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A line containing three backticks inside a multiline `{% ... %}` comment remains comment text in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Escape the first backtick inside the brace comment, `` \``` ``: the list boundary is the 0.1 one, but 0.1 started the item text with a line feed, which no 0.2 source writes (U-362).
 
 ::: compare no-render
 ````text
@@ -136,8 +165,11 @@ plain
 ````
 :::
 
-**U-362** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-025, C2-B-140 and C2-H-069, a line of braced comments indented short of the content column after a blank line, with a list marker below it: `- a`, a blank line, ` {%%}`, `  - b`
-Tool: The comment line belongs to the item (U-109) and renders nothing, so `- b` is a nested list. With the comment at column 0 the list closes, but a comment line takes its line break with it, so no source writes the leading line feed.
+<small>Spec: C2-I-036, C2-B-108, C2-H-069</small>
+
+**U-362** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A line of braced comments indented short of the content column after a blank line, with a list marker below it: `- a`, a blank line, ` {%%}`, `  - b`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The comment line belongs to the item (U-109) and renders nothing, so `- b` is a nested list. With the comment at column 0 the list closes, but a comment line takes its line break with it, so no source writes the leading line feed.
 
 ::: compare no-render
 ```text
@@ -155,8 +187,11 @@ Tool: The comment line belongs to the item (U-109) and renders nothing, so `- b`
 ```
 :::
 
-**U-364** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-026 and C2-I-090, a sigil directly behind a braced comment that follows a letter: `a{%%}#tag`
-Tool: The comment counts as nothing, so `#` follows a letter and starts no tag: `<p>a#tag</p>`. A tag glued to a letter has no 0.2 spelling.
+<small>Spec: C2-B-025, C2-B-140, C2-H-069</small>
+
+**U-364** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A sigil directly behind a braced comment that follows a letter: `a{%%}#tag`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The comment counts as nothing, so `#` follows a letter and starts no tag: `<p>a#tag</p>`. A tag glued to a letter has no 0.2 spelling.
 
 ::: compare no-render
 ```text
@@ -167,7 +202,11 @@ a{%%}#tag
 ```
 :::
 
+<small>Spec: C2-I-026, C2-I-090</small>
+
 **U-390** <Badge type="info" text="none" /> A comment marker at the start of a deletion: `{-%% b-}`.
+
+**What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
 ```text
@@ -179,7 +218,8 @@ a{%%}#tag
 :::
 
 **U-391** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A comment fence with no closer in a footnote body: `[^n]: head`, then an indented `%%%`. 0.1 hides the rest of the body, including a later indented `tail`; 0.2 ends the footnote and writes `tail` as a paragraph.
-Tool: Report from the comment fence opener through the following unhidden line.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -207,7 +247,8 @@ r[^n]
 :::
 
 **U-393** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A line comment inside a substitution, ended in 0.1 at the first raw closer of its frame: `{~a %% b~>c~} d`. 0.1 writes `{~a d`; 0.2 writes `{~a`.
-Tool: Report from the comment marker through the end of its line.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -219,7 +260,8 @@ Tool: Report from the comment marker through the end of its line.
 :::
 
 **U-394** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A comment fence opened in a quote, an unquoted `%%` line, and a quoted closer: `> %%%`, `%%`, `> %%%`, `z`. 0.1 writes one empty quote; 0.2 writes two.
-Tool: Report from the quoted opener through its matching closer.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -240,7 +282,8 @@ z
 :::
 
 **U-395** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A comment fence line inside a braced comment in a list item: `- p`, `  {% a`, `   %%%`, `   z %}`, `plain`. 0.1 hides the braced comment and keeps `plain` in the item; 0.2 writes `{% a` as text and `plain` as a paragraph after the list.
-Tool: Report from the braced comment opener through its closing mark.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -261,6 +304,8 @@ plain
 
 **U-399** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A line comment takes a link closer and tail: `[a %% b](/u) c`.
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 [a %% b](/u) c
@@ -271,6 +316,8 @@ plain
 :::
 
 **U-400** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A line comment takes an inline footnote closer: `^[a %% c] d`.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -283,6 +330,8 @@ plain
 
 **U-401** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A line comment takes a braced span closer: `{_a %% b_} y`.
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 {_a %% b_} y
@@ -293,6 +342,8 @@ plain
 :::
 
 **U-402** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A line comment takes an extension closer: `:foo[a %% c] d`.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -305,6 +356,8 @@ plain
 
 **U-405** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A line comment at the start of a bracket: `[%% c] d`. 0.1 hides the comment and writes `[] d`; 0.2 writes `%% c` as text.
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 [%% c] d
@@ -315,6 +368,8 @@ plain
 :::
 
 **U-406** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A line comment at the start of an inline footnote: `^[%% c] d`. 0.1 writes an empty note; 0.2 writes `%% c` in the note.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -327,6 +382,8 @@ plain
 
 **U-407** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A line comment at the start of extension content: `:f[%%]`. 0.1 writes an empty extension; 0.2 writes `%%` in it.
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 :f[%%]
@@ -336,8 +393,9 @@ plain
 ```
 :::
 
-**U-426** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A line comment directly after the opener of a bracket, an inline note or extension content: `[%% hidden](/u)`. 0.1 hides the comment and writes an empty link; 0.2 writes `%% hidden` as the link text (C2-I-023).
-Tool: Report from the `%%` through the closer of its frame.
+**U-426** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A line comment directly after the opener of a bracket, an inline note or extension content: `[%% hidden](/u)`. 0.1 hides the comment and writes an empty link; 0.2 writes `%% hidden` as the link text.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -348,7 +406,11 @@ Tool: Report from the `%%` through the closer of its frame.
 ```
 :::
 
+<small>Spec: C2-I-023</small>
+
 **U-432** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `/*a %% b*/ y`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -361,6 +423,8 @@ Tool: Report from the `%%` through the closer of its frame.
 :::
 
 **U-448** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `{% note %}![a](b.png)` (a block image behind a braced comment with text)
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text

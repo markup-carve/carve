@@ -6,6 +6,12 @@ description: "Upgrading from 0.1: The JavaScript, PHP and Rust calls that replac
 
 # Engine APIs
 
+::: info What changes for you
+This page is for code that calls a Carve engine. The JavaScript, PHP and Rust engines each replace their 0.1 calls with new ones, and render options change. Authors who only write `.crv` files have nothing to do here.
+
+**What to do:** Move each 0.1 call to its 0.2 replacement below, pass only 0.2 options, and compare site CSS and scripts against the 0.2 HTML.
+:::
+
 ## JavaScript API {#api}
 
 0.2 replaces the one large 0.1 package API with the functions of the `carve-js` package root, and each stage (parse, resolve, render) has its own call.

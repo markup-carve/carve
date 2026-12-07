@@ -6,9 +6,19 @@ description: "Upgrading from 0.1: Only / and * pair bare; underline, strike and 
 
 # Emphasis and inline marks {#inline}
 
-Bare `_`, `~` and `=` pairs collided with prose and identifiers such as `snake_case`, `~/config` and `x =1, y= 2`. In 0.2 only `/` and `*` pair bare; underline, strike and highlight use the braced forms `{_x_}`, `{~x~}` and `{=x=}` ([technical rationale](../technical-rationale#reduce-punctuation-collisions), C2-I-043, C2-I-046).
+::: info What changes for you
+Only `/` and `*` pair on their own in 0.2. Bare `_`, `~` and `=` pairs are text, so underline, strike and highlight need the braced forms `{_x_}`, `{~x~}` and `{=x=}`. Text like `snake_case` and `~/config` stays as you typed it.
+
+**What to do:** Run `carve upgrade --check`, then `--write`: it rewrites bare underline, strike and highlight pairs to the braced forms. Then check the rows marked report below, such as nested or unbalanced delimiters and sigils after a letter.
+:::
+
+Bare `_`, `~` and `=` pairs collided with prose and identifiers such as `snake_case`, `~/config` and `x =1, y= 2`. In 0.2 only `/` and `*` pair bare; underline, strike and highlight use the braced forms `{_x_}`, `{~x~}` and `{=x=}` ([technical rationale](../technical-rationale#reduce-punctuation-collisions)).
+
+<small>Spec: C2-I-043, C2-I-046</small>
 
 **U-065** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> In 0.1, `_underlined_` writes an underline, and `_z_/y/` writes an underline followed by literal `/y/`.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -21,6 +31,8 @@ an {_underlined_} word and snake_case and _id
 
 **U-066** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Bare strike
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 a ~struck~ word and ~/config
@@ -32,6 +44,8 @@ a {~struck~} word and ~/config
 
 **U-067** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Bare highlight
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 a =marked= word and x =1, y= 2
@@ -42,6 +56,8 @@ a {=marked=} word and x {=1, y=} 2
 :::
 
 **U-068** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Emphasis outside strong
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -55,6 +71,8 @@ a {=marked=} word and x {=1, y=} 2
 
 **U-069** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Substitution arrow
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 {~old~>new~}
@@ -65,6 +83,8 @@ a {=marked=} word and x {=1, y=} 2
 :::
 
 **U-070** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Delimiter inside a braced span that closes an outer span
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -77,7 +97,8 @@ a {=marked=} word and x {=1, y=} 2
 :::
 
 **U-073** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Sigil after a letter or number
-Tool: Review by hand.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -90,6 +111,8 @@ see config:items[0] and :smile: and x:smile:, and café#tag
 
 **U-074** <Badge type="info" text="none" /> Inline spellings that read the same
 
+**What to do:** Nothing; keep the source as it is.
+
 ::: compare no-render
 ```text
 ***bold italic*** here and **b** there
@@ -99,8 +122,9 @@ see config:items[0] and :smile: and x:smile:, and café#tag
 ```
 :::
 
-**U-143** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-047,C2-I-051: in 0.1, `/{/` writes `<p><em>{</em></p>`.
-Tool: Review.
+**U-143** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `/{/` wrote `<p><em>{</em></p>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -111,8 +135,11 @@ Tool: Review.
 ```
 :::
 
-**U-145** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-047,C2-I-048,C2-I-051: in 0.1, `/*//` writes `<p><em>*</em>/</p>`. The 0.1 reading of `/***/` nests strong and emphasis around a star.
-Tool: The tool writes `{*{/*/}*}` or `{/a /b/}` for the checked shapes. Review other pairings.
+<small>Spec: C2-I-047, C2-I-051</small>
+
+**U-145** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `/*//` wrote `<p><em>*</em>/</p>`. The 0.1 reading of `/***/` nests strong and emphasis around a star.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The tool writes `{*{/*/}*}` or `{/a /b/}` for the checked shapes. Review other pairings.
 
 ::: compare no-render
 ```text
@@ -123,8 +150,11 @@ Tool: The tool writes `{*{/*/}*}` or `{/a /b/}` for the checked shapes. Review o
 ```
 :::
 
-**U-151** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-050,C2-I-052: in 0.1, `_{_` writes `<p><u>{</u></p>`.
-Tool: Review.
+<small>Spec: C2-I-047, C2-I-048, C2-I-051</small>
+
+**U-151** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `_{_` wrote `<p><u>{</u></p>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -135,8 +165,11 @@ _{_
 ```
 :::
 
-**U-170** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-092: in 0.1, `@a-` (and the tag #x-) writes `<p><span class="mention"><strong>@a-</strong></span></p>`.
-Tool: Review.
+<small>Spec: C2-I-050, C2-I-052</small>
+
+**U-170** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `@a-` (and the tag #x-) wrote `<p><span class="mention"><strong>@a-</strong></span></p>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -147,8 +180,11 @@ Tool: Review.
 ```
 :::
 
-**U-198** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-062, `{~a~>~}` writes `&lt;del&gt;a&lt;/del&gt;&lt;ins&gt;&lt;/ins&gt;` in 0.1.
-Tool: Review the replacement.
+<small>Spec: C2-I-092</small>
+
+**U-198** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `{~a~>~}` writes `&lt;del&gt;a&lt;/del&gt;&lt;ins&gt;&lt;/ins&gt;` in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the replacement.
 
 ::: compare no-render
 ```text
@@ -159,7 +195,11 @@ C2-I-062 has no arrow replacement, and C2-W-116 gives an empty insertion or dele
 ```
 :::
 
-**U-200** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-062 and C2-I-043, `{~a~>b~}{.k} c` writes a deletion, an insertion, and literal `{.k}` in 0.1.
+<small>Spec: C2-I-062</small>
+
+**U-200** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `{~a~>b~}{.k} c` writes a deletion, an insertion, and literal `{.k}` in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -170,8 +210,11 @@ C2-I-062 has no arrow replacement, and C2-W-116 gives an empty insertion or dele
 ```
 :::
 
-**U-240** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-030, `[a]{:abcdefgh} [b]{:abcdefghi}` writes a language span for `a` and literal `[b]{:abcdefghi}` in 0.1.
-Tool: Review the new language span.
+<small>Spec: C2-I-062, C2-I-043</small>
+
+**U-240** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `[a]{:abcdefgh} [b]{:abcdefghi}` writes a language span for `a` and literal `[b]{:abcdefghi}` in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the new language span.
 
 ::: compare no-render
 ```text
@@ -182,8 +225,11 @@ C2-I-030 accepts the nine-character tag and writes lang="abcdefghi" on the secon
 ```
 :::
 
-**U-254** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-023, C2-I-043, and C2-I-047, `/{+a/{k=b+}` writes a literal slash and an insertion, while `/x /*a %% b*/{.c} y` writes nested emphasis and strong text in 0.1.
-Tool: Review delimiter and comment ownership.
+<small>Spec: C2-I-030</small>
+
+**U-254** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `/{+a/{k=b+}` writes a literal slash and an insertion, while `/x /*a %% b*/{.c} y` writes nested emphasis and strong text in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review delimiter and comment ownership.
 
 ::: compare no-render
 ```text
@@ -195,8 +241,11 @@ C2-I-023, C2-I-043, and C2-I-047 change delimiter pairing when an attribute open
 ```
 :::
 
-**U-255** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-047, two escaped HTML tags containing `http://` and `fetch("//evil/?")` pair slash delimiters around the text from `iframe` to `fetch` in 0.1.
-Tool: Review the escaped text emphasis boundary.
+<small>Spec: C2-I-023, C2-I-043, C2-I-047</small>
+
+**U-255** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Two escaped HTML tags containing `http://` and `fetch("//evil/?")` pair slash delimiters around the text from `iframe` to `fetch` in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the escaped text emphasis boundary.
 
 ::: compare no-render
 ```text
@@ -208,7 +257,11 @@ C2-I-047 pairs slash delimiters at a different boundary after raw HTML is escape
 ```
 :::
 
-**U-267** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-043, the U-065 rewrite fails for an underline whose text starts with `name=`: `{_a=b_}` is an attribute block.
+<small>Spec: C2-I-047</small>
+
+**U-267** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> The U-065 rewrite fails for an underline whose text starts with `name=`: `{_a=b_}` is an attribute block.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -219,7 +272,11 @@ an {_a\=b_} word
 ```
 :::
 
-**U-273** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-051, a bare delimiter of a kind that is already open: `/This /does not/ nest/`, `*a *b* c*`
+<small>Spec: C2-I-043</small>
+
+**U-273** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A bare delimiter of a kind that is already open: `/This /does not/ nest/`, `*a *b* c*`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -230,7 +287,11 @@ an {_a\=b_} word
 ```
 :::
 
-**U-274** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-051 and C2-I-059, a bare pair of the kind of an open braced span: `{*a *b* c*}`, `{/a /b/ c/}`
+<small>Spec: C2-I-051</small>
+
+**U-274** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A bare pair of the kind of an open braced span: `{*a *b* c*}`, `{/a /b/ c/}`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -241,7 +302,11 @@ an {_a\=b_} word
 ```
 :::
 
-**U-365** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-005, C2-I-035 and C2-I-119, a valid attribute block inside a braced span that holds the span's closer: `{-{#x-}`; the underline `{_{#x_}`
+<small>Spec: C2-I-051, C2-I-059</small>
+
+**U-365** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A valid attribute block inside a braced span that holds the span's closer: `{-{#x-}`; the underline `{_{#x_}`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -252,8 +317,11 @@ an {_a\=b_} word
 ```
 :::
 
+<small>Spec: C2-I-005, C2-I-035, C2-I-119</small>
+
 **U-374** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Nested braced boundaries: `{-{_a-}_} b-}` and `{-a-}{+{+b~}+}+}`
-Tool: C2-I-058 and C2-I-059 pair the first matching closer and remove later openers, changing the nesting and HTML. Review the nested marks.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. C2-I-058 and C2-I-059 pair the first matching closer and remove later openers, changing the nesting and HTML. Review the nested marks.
 
 ::: compare no-render
 ```text
@@ -265,7 +333,8 @@ At nested braced boundaries, C2-I-058 and C2-I-059 pair the first matching close
 :::
 
 **U-389** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A braced underline right after an equals sign: `={_a=b_}`. 0.1 writes `=<u>a=b</u>`; 0.2 writes the whole run as text.
-Tool: Report from the outer equals sign through the final closing brace.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text

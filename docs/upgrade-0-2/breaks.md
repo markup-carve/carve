@@ -6,9 +6,19 @@ description: "Upgrading from 0.1: *** is the only thematic break; hyphen runs fo
 
 # Thematic breaks and typography {#breaks}
 
-A line of hyphens could be a thematic break, a heading underline or text in 0.1. 0.2 has one break spelling, `***`, so a hyphen run is read by the dash rule alone ([technical rationale](../technical-rationale#reduce-punctuation-collisions), C2-B-159, C2-I-111). Smart quotes follow one opening rule (C2-I-104).
+::: info What changes for you
+`***` is the only thematic break in 0.2. A line of hyphens or underscores that was a break in 0.1 is read as text, and hyphen runs in text follow the dash rule. A few smart quotes open or close differently.
+
+**What to do:** Run `carve upgrade --check`, then `--write`: it rewrites the breaks to `***` and respells the affected quotes. Nothing on this page needs a decision by hand.
+:::
+
+A line of hyphens could be a thematic break, a heading underline or text in 0.1. 0.2 has one break spelling, `***`, so a hyphen run is read by the dash rule alone ([technical rationale](../technical-rationale#reduce-punctuation-collisions)). Smart quotes follow one opening rule.
+
+<small>Spec: C2-B-159, C2-I-111, C2-I-104</small>
 
 **U-044** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Hyphen or underscore run
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -37,6 +47,8 @@ next
 
 **U-045** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Spaced breaks
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 * * *
@@ -52,6 +64,8 @@ next
 
 **U-046** <Badge type="info" text="none" /> Spaced underscores, stars under an item
 
+**What to do:** Nothing; keep the source as it is.
+
 ::: compare no-render
 ```text
 _ _ _
@@ -63,6 +77,8 @@ _ _ _
 
 **U-071** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Single opening quote with no closer
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 said 'Bob and left.
@@ -72,7 +88,9 @@ said ’Bob and left.
 ```
 :::
 
-**U-190** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-035, `-"` before a hard break writes a closing smart quote, and <code>x{.k title="&#96;"} y</code> reads its backtick as code to the end in 0.1.
+**U-190** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `-"` before a hard break writes a closing smart quote, and <code>x{.k title="&#96;"} y</code> reads its backtick as code to the end in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -83,7 +101,11 @@ x{.k title=“`"} y`
 ```
 :::
 
-**U-233** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-035 and C2-I-104, `:a:"q"` then `:long-name:'q'` writes `:a:“q”` and `:long-name:‘q’` in 0.1.
+<small>Spec: C2-I-035</small>
+
+**U-233** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:a:"q"` then `:long-name:'q'` writes `:a:“q”` and `:long-name:‘q’` in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -96,7 +118,11 @@ x{.k title=“`"} y`
 ```
 :::
 
-**U-363** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-026 and C2-I-104, a single quote directly behind a braced comment that follows a space: `a {%%}'word`; also `a{%%} 'word`
+<small>Spec: C2-I-035, C2-I-104</small>
+
+**U-363** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A single quote directly behind a braced comment that follows a space: `a {%%}'word`; also `a{%%} 'word`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -107,7 +133,11 @@ a {%%}’word
 ```
 :::
 
+<small>Spec: C2-I-026, C2-I-104</small>
+
 **U-375** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An ASCII double quote right after `-` or `/` opens a curly quote in 0.1: `-"q"` gives `-“q”`; 0.2 closes it.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -126,7 +156,9 @@ a="b"
 ```
 :::
 
-**U-431** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> a ----------- b
+**U-431** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `a ----------- b`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text

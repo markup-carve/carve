@@ -113,16 +113,65 @@ function decode(text) {
 }
 
 // The measured rendering rows quote their source and 0.1 HTML without code spans: "Under C2-…, SRC writes HTML in 0.1."
-function describe(cells) {
+// Rows of the later tables quote bare source as their whole title: that source goes in a code span.
+function describe(cells, row) {
   const text = visible(cells[0].replace(/\s*\*\*SILENT\*\*\s*/g, ' ').trim())
     .split(/(<code>.*?<\/code>)/)
     .map((part, index) => index % 2 ? part : part.replace(/&#96;((?:(?!&#96;).)+?)&#96;/g, (_, code) => codeSpan(decode(code))))
     .join('')
+    .replace(/(`+)(.*?)\1/g, (span, ticks, code) => `${ticks}${code.replace(/\\\|/g, '|')}${ticks}`)
   const match = /^Under ((?:C2-[A-Z]-\d+(?:,| and |, and |, )?)+), (.+?) writes (.+?) in 0\.1\.(.*)$/.exec(text)
-  if (!match || match[2].includes('`') || match[3].includes('`') || /^(a|an|the) /.test(match[2])) return text
+  if (!match || match[2].includes('`') || match[3].includes('`') || /^(a|an|the) /.test(match[2])) return quoteSource(text, row)
   const [source, aside] = match[2].split(/ (?=\()/)
-  return `Under ${match[1]}: in 0.1, ${codeSpan(decode(source))}${aside ? ` ${aside}` : ''} writes ${codeSpan(decode(match[3]))}.${match[4]}`
+  return `Under ${match[1]}: in 0.1, ${codeSpan(decode(source))}${aside ? ` ${aside}` : ''} wrote ${codeSpan(decode(match[3]))}.${match[4]}`
 }
+
+function quoteSource(text, row) {
+  if (!row) return text
+  const [, head, aside] = /^(.*?)(?: (\((?:[^()`]|`[^`]*`)*\)))?$/.exec(text)
+  if (head.includes('`') || head.includes('<code>')) return text
+  const source = visible(row.from.replace(/\n+$/, '').replace(/\n/g, ' ⏎ '))
+  const plain = decode(head)
+  const squeeze = (value) => value.replace(/ +/g, ' ')
+  if (!plain || !squeeze(source).includes(squeeze(plain))) return text
+  return `${codeSpan(plain)}${aside ? ` ${aside}` : ''}`
+}
+
+const CLAUSE = String.raw`C2-[A-Z]-\d+`
+const CLAUSES = String.raw`${CLAUSE}(?:(?:,? and |, | to |,)${CLAUSE})*`
+const UNDER_LEAD = new RegExp(`^Under (${CLAUSES}|the inline Preliminaries)[,:] `)
+const UNDER_TAIL = new RegExp(` under (${CLAUSES})(?=[ .,;]|$)`, 'g')
+const ONLY_CLAUSES = new RegExp(`^${CLAUSES}$`)
+const PARENS = /\s*\(((?:[^()]|\([^()]*\))*)\)/g
+
+// Clause ids interrupt the reading: lift them out of the prose outside code into a list the page shows in small print.
+export function liftClauses(markdown, ids = []) {
+  const keep = (id) => { for (const one of id.split(/,? and |, |,/)) if (!ids.includes(one)) ids.push(one) }
+  const parts = markdown.split(/(<code[^>]*>.*?<\/code>|(`+)[^`]*?\2)/)
+  const out = parts.map((part, index) => {
+    if (index % 3 === 2) return ''
+    if (index % 3 === 1 || part === undefined) return part
+    let text = part
+    if (index === 0) {
+      text = text.replace(UNDER_LEAD, (_, id) => {
+        keep(id === 'the inline Preliminaries' ? 'inline Preliminaries' : id)
+        return ''
+      })
+    }
+    text = text.replace(UNDER_TAIL, (_, id) => { keep(id); return '' }).replace(/ since the ruling on #\d+/g, '')
+    text = text.replace(PARENS, (whole, inside) => {
+      const items = inside.split(/, (?![^[]*\])|; /)
+      const rest = items.filter((item) => !ONLY_CLAUSES.test(item.trim()))
+      if (rest.length === items.length) return whole
+      for (const item of items) if (ONLY_CLAUSES.test(item.trim())) keep(item.trim())
+      return rest.length ? `${whole.match(/^\s*/)[0]}(${rest.join(', ')})` : ''
+    })
+    return text
+  }).join('')
+  return { text: out.replace(/^[a-z]/, (c) => c.toUpperCase()), ids }
+}
+
+const specLine = (ids) => ids.length ? [`<small>Spec: ${ids.join(', ')}</small>`, ''] : []
 
 const sampleMarker = (kind, reason) => `<!-- carve-sample ${JSON.stringify({ [kind]: reason })} -->`
 
@@ -176,16 +225,40 @@ function specParagraph(links) {
   return [`**Specification (external):** ${[...links].map(([url, text]) => `[${text}](${url})`).join('; ')}.`, '']
 }
 
-function renderRow(row, cells, heading, reasons, errors, links) {
+const KEEP = /^(Keep it|No change|Nothing to change|No source edit)$/
+const REVIEW = /^Review(?: by hand)?(?:[.;:] *|$)/
+const sentence = (text) => text.replace(/^[a-z]/, (c) => c.toUpperCase()).replace(/([^.])$/, '$1.')
+
+// What an author does about a row, from its kind and the tool cell of its guide row.
+function action(row, cells, shown, note) {
+  if (note) return note
+  const tool = cells.length > 2 ? cells.at(-1).replace(/;? *(report|none|rewrite|escape)$/, '').trim() : ''
+  let text
+  if (row.kind === 'rewrite') text = `\`carve upgrade --write\` rewrites it${shown ? ' as shown' : ''}; nothing to do by hand.`
+  else if (row.kind === 'escape') text = '`carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.'
+  else if (row.kind === 'report') {
+    // "Report ..." cells give the range the tool marks, which tells an author nothing.
+    const detail = /^Report\b/.test(tool) ? '' : tool.replace(REVIEW, '')
+    text = `review it by hand: \`carve upgrade\` reports it and leaves the decision to you.${detail ? ` ${sentence(detail)}` : ''}`
+  } else {
+    text = !tool || KEEP.test(tool) ? 'nothing; keep the source as it is.' : `no source edit. ${sentence(tool.replace(/^No source edit; /, ''))}`
+  }
+  return text
+}
+
+function renderRow(row, cells, heading, reasons, errors, links, notes) {
   const badges = [`<Badge type="${KIND_BADGE[row.kind]}" text="${row.kind}" />`]
   if (row.silent) badges.push('<Badge type="warning" text="silent" />')
   const url = `${GUIDE_URL}#${heading.anchor}`
   if (!links.has(url)) links.set(url, `upgrade guide, ${heading.title.replace(/`/g, '')}`)
-  const out = [`**${row.id}** ${badges.join(' ')} ${vueSafe(describe(cells))}`, '']
-  if (row.kind === 'report' && cells.length > 2) out.splice(1, 0, `Tool: ${vueSafe(cells.at(-1).replace(/; report$/, ''))}.`)
+  const ids = []
+  const lead = liftClauses(describe(cells, row), ids).text
+  const shown = row.to && row.to !== row.from && !row.to.startsWith('(')
+  const todo = liftClauses(action(row, cells, shown, notes[row.id]), ids).text
+  const out = [`**${row.id}** ${badges.join(' ')} ${vueSafe(lead)}`, '', `**What to do:** ${vueSafe(todo)}`, '']
   const from = row.from.startsWith('(') ? null : row.from
   let right = null
-  if (row.to && row.to !== row.from && !row.to.startsWith('(')) right = upgradedSample(row, reasons, errors)
+  if (shown) right = upgradedSample(row, reasons, errors)
   else if (row.meaning02 && !row.meaning02.startsWith('(')) right = fenced(isHtml(row.meaning02) ? 'html' : 'text', row.meaning02)
   if (from && right) {
     // markdown-it-container closes at any colon run as long as its opener, fences included.
@@ -193,7 +266,14 @@ function renderRow(row, cells, heading, reasons, errors, links) {
     out.push(`${colons} compare no-render`, fenced('text', from), right, colons, '')
   }
   else if (from) out.push(fenced('text', from), '')
+  out.push(...specLine(ids))
   return out.join('\n')
+}
+
+// The plain summary an area page opens with: what changes for an author, then what to do.
+function forYou(entry) {
+  if (!entry.forYou || !entry.todo) return []
+  return ['::: info What changes for you', vueSafe(entry.forYou), '', `**What to do:** ${vueSafe(sentence(entry.todo))}`, ':::']
 }
 
 const frontmatter = (description) => ['---', `description: ${JSON.stringify(description)}`, '---', '', GENERATED, '']
@@ -237,7 +317,12 @@ export function build(root = repo) {
   for (const id of Object.keys(config.samples ?? {})) if (!byId.has(id)) errors.push(`${id} in samples of ${CONFIG} is not a row of the upgrade map`)
   const withdrawn = guideIds(guideText).filter((id) => !byId.has(id)).sort()
 
+  for (const id of Object.keys(config.rowNotes ?? {})) if (!byId.has(id)) errors.push(`${id} in rowNotes of ${CONFIG} is not a row of the upgrade map`)
   const areas = areaPages(config)
+  for (const page of areas) {
+    const entries = page.sections.length > 1 ? [page] : page.sections
+    for (const entry of entries) if (!entry.forYou || !entry.todo) errors.push(`page ${page.slug} needs forYou and todo in ${CONFIG}`)
+  }
   const withdrawnPage = { slug: 'withdrawn', title: 'Withdrawn rows', ...(config.pages?.withdrawn ?? {}) }
   // Old anchors of the one-page guide: a section key on its own page lands on the page, a grouped one on its heading.
   const anchors = {}
@@ -281,17 +366,22 @@ export function build(root = repo) {
     const links = new Map()
     const grouped = page.sections.length > 1
     const out = frontmatter(`Upgrading from 0.1: ${(page.summary ?? page.title).replace(/`/g, '')}`)
-    if (grouped) out.push(`# ${page.title}`, '')
+    if (grouped) out.push(`# ${page.title}`, '', ...forYou(page), '')
     for (const section of page.sections) {
       const body = []
-      body.push(`${grouped ? '##' : '#'} ${section.title} {#${section.key}}`, '', vueSafe(section.why), '')
+      const why = liftClauses(section.why)
+      body.push(`${grouped ? '##' : '#'} ${section.title} {#${section.key}}`, '')
+      if (!grouped) body.push(...forYou(section), '')
+      body.push(vueSafe(why.text), '')
+      if (section.example) body.push(section.example, '')
       if (section.note) body.push(section.note, '')
-      if (section.body) body.push(section.body, '')
+      if (section.body) body.push(liftClauses(section.body, why.ids).text, '')
+      body.push(...specLine(why.ids))
       const ids = [...(section.rows ?? [])].sort()
       for (const id of ids) {
         const guide = rows.get(id)
         if (!byId.has(id) || !guide) continue
-        body.push(renderRow(byId.get(id), guide.cells, guide.heading, config.samples ?? {}, errors, links))
+        body.push(renderRow(byId.get(id), guide.cells, guide.heading, config.samples ?? {}, errors, links, config.rowNotes ?? {}))
       }
       if (section.key === 'ast') {
         body.push('| Row | Change | 0.1 tree | 0.2 tree |', '|---|---|---|---|')
@@ -343,7 +433,8 @@ export function build(root = repo) {
   // Test fixtures copy only the inputs, so the sidebar check runs only against a checkout that has one.
   if (existsSync(join(root, SIDEBAR))) {
     const sidebar = read(SIDEBAR, root)
-    for (const page of [...areas, withdrawnPage]) {
+    // The withdrawn page is reached from the overview, not the sidebar.
+    for (const page of areas) {
       if (!sidebar.includes(`link: '/upgrade-0-2/${page.slug}'`)) errors.push(`${SIDEBAR} has no sidebar entry for /upgrade-0-2/${page.slug}`)
     }
   }

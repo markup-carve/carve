@@ -6,9 +6,19 @@ description: "Upgrading from 0.1: Line-1 frontmatter reads as before; typed meta
 
 # Metadata and frontmatter {#metadata}
 
-Line-1 frontmatter reads as in 0.1. New in 0.2.0, a typed `---yaml`, `---toml` or `---json` opener may start an opaque metadata block after line 1, following a blank line or top-level attribute lines; a bare `---` after line 1 stays text ([#6324](https://github.com/markup-carve/carve/issues/6324), C2-B-231 to C2-B-233). See [metadata blocks](../metadata-blocks).
+::: info What changes for you
+Frontmatter on line 1 reads as before. New in 0.2, a typed `---yaml`, `---toml` or `---json` opener can start a metadata block later in the document; a bare `---` after line 1 stays text.
+
+**What to do:** Nothing; frontmatter and text in your 0.1 files keep their meaning.
+:::
+
+Line-1 frontmatter reads as in 0.1. New in 0.2.0, a typed `---yaml`, `---toml` or `---json` opener may start an opaque metadata block after line 1, following a blank line or top-level attribute lines; a bare `---` after line 1 stays text. See [metadata blocks](../metadata-blocks).
+
+<small>Spec: C2-B-231 to C2-B-233</small>
 
 **U-047** <Badge type="info" text="none" /> Format names, the space before them, unclosed frontmatter
+
+**What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
 ```text
@@ -23,6 +33,8 @@ text
 :::
 
 **U-048** <Badge type="info" text="none" /> Unknown format name
+
+**What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
 ```text
