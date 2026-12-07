@@ -8,7 +8,7 @@ description: "Upgrading from 0.1: Stored trees move to AST 2.0; every tree and f
 
 An AST 1.x reader refused any higher minor version, so every schema change was a flag day. AST 2.0 gives every node a must-ignore `data` slot, one node grammar and one reference model, so a later minor stays readable ([#3598](https://github.com/markup-carve/carve/issues/3598)).
 
-Stored trees need the 2.0 schema: run `migrateTree` or `carve migrate-ast` before a strict 2.0 decoder reads them, and validate the result. Source spelling moved out of the tree into the [source layout](../ast-source-layout) sidecar. Each row below is a tree change from the tree and field migration index; a field marked dropped does not survive a tree-only migration.
+Stored trees need the current schema: run `migrateTree` or `carve migrate-ast` before a strict decoder reads them, and validate the result. Carve 0.2.1 moved the contract to AST 3.0, whose one change is node identity as the core `id` field (rows T-054 to T-057); the same call migrates a 2.x tree. Source spelling moved out of the tree into the [source layout](../ast-source-layout) sidecar. Each row below is a tree change from the tree and field migration index; a field marked dropped does not survive a tree-only migration.
 
 | Row | Change | 0.1 tree | 0.2 tree |
 |---|---|---|---|
@@ -65,5 +65,9 @@ Stored trees need the 2.0 schema: run `migrateTree` or `carve migrate-ast` befor
 | T-051 | merge | a figure that holds one image paragraph, code block, quote or math paragraph, and comments after it | that block, with the caption and the attrs of the figure in its own fields; the comments go where C2-A-082 places them; kind is dropped |
 | T-052 | move | any other figure | a figure_group with the same children, caption and attrs; kind is dropped |
 | T-053 | move | table_body.headRows | dropped; the groups hold the partition, and the count is written to a source-layout sidecar as headerRows when the caller asks for one and supplies the original source, and otherwise dropped |
+| T-054 | version | 2.x bare document or envelope | document.astVersion = "3.0" and matching envelope.astVersion; a 3.0 reader refuses major version 2 |
+| T-055 | move | data["carve.identity"].id on any node, under a version "1" declaration | the node's core id field; a data object left empty is dropped |
+| T-056 | drop | a carve.identity declaration on the root or envelope | dropped; an extensions list left empty is dropped |
+| T-057 | drop | a carve.identity value under another version | dropped and reported as migration-loss at its input path |
 
 **Specification (external):** [tree and field migration index](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#tree-and-field-migration-index).

@@ -55,7 +55,7 @@ Tree equality compares `id`. HTML rendering and Carve writing ignore them withou
 
 ## Changed in 0.2.1
 
-Carve 0.2.0 kept the id in a declared `carve.identity` data namespace, as `data["carve.identity"].id`. AST 3.0 makes it the core `id` field, and a 3.0 reader refuses both a 2.x tree and a `carve.identity` declaration. Move stored trees with `carve migrate-ast` or `migrateTree`; see the [upgrade guide](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#part-4-tree-consumers-ast-20-to-30-021).
+Carve 0.2.0 kept the id in a declared `carve.identity` data namespace, as `data["carve.identity"].id`. AST 3.0 makes it the core `id` field, and a 3.0 reader refuses both a 2.x tree and a `carve.identity` declaration. Move stored trees with `carve migrate-ast` or `migrateTree`; the upgrade guide below lists the rows.
 
 ## Editor sessions in the reference engine
 
@@ -97,4 +97,4 @@ The rules a host relies on:
 - `readNodeIdentity` and the other 0.1 identity helpers have no 0.2 counterpart.
 - A heading's generated id moved from `attrs.id` to `generatedId`, so `attrs.id` now holds only authored ids.
 
-**Specification (external):** [AST: tree and sidecars](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#tree-and-sidecars), [attributes](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#attributes), [resolution results](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#resolution-results), [standard data namespaces](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#standard-data-namespaces), [node identity](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#node-identity), [migration](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#migration), [upgrade guide: JavaScript API](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#javascript-api).
+**Specification (external):** [AST: tree and sidecars](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#tree-and-sidecars), [attributes](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#attributes), [resolution results](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#resolution-results), [standard data namespaces](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#standard-data-namespaces), [node identity](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#node-identity), [migration](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#migration), [upgrade guide: AST 2.0 to 3.0](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#part-4-tree-consumers-ast-20-to-30-021), [upgrade guide: JavaScript API](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#javascript-api).
