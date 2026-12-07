@@ -17,7 +17,6 @@
           "test-html-027800ddc6",
           "test-html-053e004a45",
           "test-html-0a8c4cdbd9",
-          "test-html-0ca7146bee",
           "test-html-0cad2bf203",
           "test-html-1552df2c8c",
           "test-html-1722ca90ea",
@@ -37,14 +36,12 @@
           "test-html-b1db8373a8",
           "test-html-b5639e41ad",
           "test-html-b588523fd0",
-          "test-html-b925aab139",
           "test-html-cd6add6fb3",
           "test-html-d12f238998",
           "test-html-e58f57c33c",
           "test-html-eb132fee18",
           "test-html-eda1b1fcda",
           "test-html-ee6556c782",
-          "test-html-f123b3178e",
           "test-html-f2964cf569",
           "test-html-f92248b601",
           "test-html-f9a0402bef",
@@ -259,7 +256,7 @@
           "tickets": [],
           "fails": {
             "js": 0,
-            "php": 3,
+            "php": 2,
             "rs": 0
           }
         },
@@ -313,7 +310,7 @@
           "tickets": [],
           "fails": {
             "js": 0,
-            "php": 2,
+            "php": 0,
             "rs": 0
           }
         },
