@@ -118042,6 +118042,339 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3299",
+  "clauses": [
+   "C2-B-213",
+   "C2-A-093"
+  ],
+  "why": "C2-B-213: Then comes the mark for that axis of the last header cell in the head that starts in the cell's column and carries a mark for that axis, then the entry of that column in `aligns` for the horizontal axis and in `valigns` for the vertical axis. C2-A-093: The mark decides the effective span, and counts without a mark describe an imported span.",
+  "summary": "an empty head row uses up the row a span covers, so the next row starts in the first column (carve#7707)",
+  "kind": "render",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "type": "table_column"
+      },
+      {
+       "type": "table_column"
+      }
+     ],
+     "children": [
+      {
+       "type": "table_head",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": true,
+           "rowspan": 2,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "H"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "table_cell",
+           "header": true,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "I"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "table_row",
+         "children": []
+        },
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": true,
+           "align": "right",
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "J"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "table_cell",
+           "header": true,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "K"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "table_body",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "x"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "y"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "html": "<table>\n  <thead>\n    <tr><th rowspan=\"2\" scope=\"col\" style=\"text-align: right;\">H</th><th scope=\"col\">I</th></tr>\n    <tr></tr>\n    <tr><th scope=\"col\" style=\"text-align: right;\">J</th><th scope=\"col\">K</th></tr>\n  </thead>\n  <tbody>\n    <tr><td style=\"text-align: right;\">x</td><td>y</td></tr>\n  </tbody>\n</table>",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3300",
+  "clauses": [
+   "C2-B-213",
+   "C2-B-174"
+  ],
+  "why": "C2-B-213: Then comes the mark for that axis of the last header cell in the head that starts in the cell's column and carries a mark for that axis, then the entry of that column in `aligns` for the horizontal axis and in `valigns` for the vertical axis. C2-B-174: For the head test (C2-B-178) a `<` with a cell to its left and a `^` below a cell of one column are part of that cell and add no cell to their row, but such a mark with the header mark counts as a header cell; any other span mark counts as the cell it is.",
+  "summary": "a row span spelled with `^` reserves no slot in a later head row (carve#7707)",
+  "kind": "render",
+  "input": "|= a |= b |\n|= ^ |= c |\n|={>} d |= e |\n| x | y |",
+  "options": {},
+  "expected": {
+   "html": "<table>\n  <thead>\n    <tr><th rowspan=\"2\" scope=\"col\" style=\"text-align: right;\">a</th><th scope=\"col\">b</th></tr>\n    <tr><th scope=\"col\">c</th></tr>\n    <tr><th scope=\"col\" style=\"text-align: right;\">d</th><th scope=\"col\">e</th></tr>\n  </thead>\n  <tbody>\n    <tr><td style=\"text-align: right;\">x</td><td>y</td></tr>\n  </tbody>\n</table>",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3301",
+  "clauses": [
+   "C2-H-057",
+   "C2-A-093"
+  ],
+  "why": "C2-H-057: A cell with a resolved alignment (C2-B-213) carries `style=\"text-align: VALUE;\"`. C2-A-093: The mark decides the effective span, and counts without a mark describe an imported span.",
+  "summary": "an empty body row uses up an imported body span, so a later cell writes its own column's alignment (carve#7707)",
+  "kind": "render",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "children": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "type": "table_column"
+      },
+      {
+       "type": "table_column"
+      }
+     ],
+     "children": [
+      {
+       "type": "table_head",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": true,
+           "align": "right",
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "H"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "table_cell",
+           "header": true,
+           "align": "center",
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "I"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "table_body",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "rowspan": 2,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "a"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "b"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "table_row",
+         "children": []
+        },
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "c"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "d"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "html": "<table>\n  <thead>\n    <tr><th scope=\"col\" style=\"text-align: right;\">H</th><th scope=\"col\" style=\"text-align: center;\">I</th></tr>\n  </thead>\n  <tbody>\n    <tr><td rowspan=\"2\" style=\"text-align: right;\">a</td><td style=\"text-align: center;\">b</td></tr>\n    <tr></tr>\n    <tr><td style=\"text-align: right;\">c</td><td style=\"text-align: center;\">d</td></tr>\n  </tbody>\n</table>",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
