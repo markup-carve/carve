@@ -1541,14 +1541,15 @@
         }
       ],
       "message_origin": "data_file",
-      "range": "the one-line candidate from `{` through its first unquoted, unescaped `}`; if a quote is unmatched, through the final `}` on that line; an inner `{` is content, not a nested opener (C2-I-032)",
-      "reports": "each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107)",
+      "range": "the one-line candidate from `{` through its first unquoted, unescaped `}`; if a quote is unmatched, through the final `}` on that line; an inner `{` is content, not a nested opener (C2-I-032), and a brace block inside the candidate is no candidate of its own, whether or not the candidate has a host",
+      "reports": "each one-line brace block directly after a formed inline host, or after a span or link candidate that stays text because the block is invalid, if the whole block fails the attribute grammar of C2-I-028 to C2-I-034 and stays text after the braced forms of C2-I-043 are tried; not a valid attribute block, a spaced brace, escaped brace, code or inline comment content, a link destination or title, or a brace with no eligible host (C2-I-036, C2-W-107); an empty block in the glued run of a span or inline extension is valid, and an empty block behind any other host is reported (C2-B-193, C2-I-040)",
       "clauses": [
         "C2-I-028",
         "C2-I-029",
         "C2-I-030",
         "C2-I-034",
         "C2-I-036",
+        "C2-I-040",
         "C2-I-043",
         "C2-W-107"
       ]

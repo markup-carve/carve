@@ -9856,7 +9856,7 @@
           {
             "f": "attribute_scan_text"
           },
-          "(?<block>\\{(?:[^}\"'\\\\\\n]|\"(?:[^\"\\\\\\n]|\\\\[^\\n])*\"|'(?:[^'\\\\\\n]|\\\\[^\\n])*'|\\\\[^\\n])*\\}|\\{(?:\\\\[^\\n]|[^}\\\\\\n])*\\})"
+          "(?<block>\\{(?:[^}\"'\\\\\\n]|\"(?:[^\"\\\\\\n]|\\\\[^\\n])*\"|'(?:[^'\\\\\\n]|\\\\[^\\n])*'|\\\\[^\\n])*(?:\\}|\"(?:[^\"}\\\\\\n]|\\\\[^\\n])*\\}(?:[^\"\\\\\\n]|\\\\[^\\n])*\\\\?$|'(?:[^'}\\\\\\n]|\\\\[^\\n])*\\}(?:[^'\\\\\\n]|\\\\[^\\n])*\\\\?$)|\\{(?:\\\\[^\\n]|[^}\\\\\\n])*\\})"
         ]
       },
       "report": [
@@ -9865,34 +9865,176 @@
             "all": [
               {
                 "not": {
-                  "attribute_line": {
-                    "slice": [
-                      {
-                        "f": "text"
-                      },
-                      {
-                        "sub": [
+                  "any": [
+                    {
+                      "attribute_line": {
+                        "slice": [
                           {
-                            "match": "block"
+                            "f": "text"
                           },
                           {
-                            "f": "start"
-                          }
-                        ]
-                      },
-                      {
-                        "sub": [
-                          {
-                            "match": "block",
-                            "at": "end"
+                            "sub": [
+                              {
+                                "match": "block"
+                              },
+                              {
+                                "f": "start"
+                              }
+                            ]
                           },
                           {
-                            "f": "start"
+                            "sub": [
+                              {
+                                "match": "block",
+                                "at": "end"
+                              },
+                              {
+                                "f": "start"
+                              }
+                            ]
                           }
                         ]
                       }
-                    ]
-                  }
+                    },
+                    {
+                      "all": [
+                        {
+                          "matches": [
+                            {
+                              "slice": [
+                                {
+                                  "f": "text"
+                                },
+                                {
+                                  "sub": [
+                                    {
+                                      "match": "block"
+                                    },
+                                    {
+                                      "f": "start"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "sub": [
+                                    {
+                                      "match": "block",
+                                      "at": "end"
+                                    },
+                                    {
+                                      "f": "start"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "^\\{ *\\}$"
+                          ]
+                        },
+                        {
+                          "not": {
+                            "in": [
+                              {
+                                "lookup": {
+                                  "over": "inline",
+                                  "types": [
+                                    "abbreviation",
+                                    "autolink",
+                                    "caption_number",
+                                    "citation_group",
+                                    "code",
+                                    "comment",
+                                    "critic_comment",
+                                    "delete",
+                                    "emphasis",
+                                    "footnote_ref",
+                                    "hard_break",
+                                    "highlight",
+                                    "image",
+                                    "inline_extension",
+                                    "inline_footnote",
+                                    "insert",
+                                    "link",
+                                    "literal_inline",
+                                    "math",
+                                    "mention",
+                                    "non_breaking_space",
+                                    "raw_inline",
+                                    "ruby",
+                                    "small_caps",
+                                    "smart_punctuation",
+                                    "snippet_use",
+                                    "span",
+                                    "strike",
+                                    "strong",
+                                    "subscript",
+                                    "superscript",
+                                    "symbol",
+                                    "tag",
+                                    "text_run",
+                                    "underline",
+                                    "xref"
+                                  ],
+                                  "key": "end",
+                                  "value": {
+                                    "match": "block"
+                                  },
+                                  "before": true,
+                                  "from": {
+                                    "add": [
+                                      {
+                                        "match": "block"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  "field": "type"
+                                }
+                              },
+                              [
+                                "abbreviation",
+                                "autolink",
+                                "caption_number",
+                                "citation_group",
+                                "code",
+                                "comment",
+                                "critic_comment",
+                                "delete",
+                                "emphasis",
+                                "footnote_ref",
+                                "hard_break",
+                                "highlight",
+                                "image",
+                                "inline_extension",
+                                "inline_footnote",
+                                "insert",
+                                "link",
+                                "literal_inline",
+                                "math",
+                                "mention",
+                                "non_breaking_space",
+                                "raw_inline",
+                                "ruby",
+                                "small_caps",
+                                "smart_punctuation",
+                                "snippet_use",
+                                "span",
+                                "strike",
+                                "strong",
+                                "subscript",
+                                "superscript",
+                                "symbol",
+                                "tag",
+                                "text_run",
+                                "underline",
+                                "xref"
+                              ]
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               {
@@ -10249,34 +10391,176 @@
             "all": [
               {
                 "not": {
-                  "attribute_line": {
-                    "slice": [
-                      {
-                        "f": "text"
-                      },
-                      {
-                        "sub": [
+                  "any": [
+                    {
+                      "attribute_line": {
+                        "slice": [
                           {
-                            "match": "block"
+                            "f": "text"
                           },
                           {
-                            "f": "start"
-                          }
-                        ]
-                      },
-                      {
-                        "sub": [
-                          {
-                            "match": "block",
-                            "at": "end"
+                            "sub": [
+                              {
+                                "match": "block"
+                              },
+                              {
+                                "f": "start"
+                              }
+                            ]
                           },
                           {
-                            "f": "start"
+                            "sub": [
+                              {
+                                "match": "block",
+                                "at": "end"
+                              },
+                              {
+                                "f": "start"
+                              }
+                            ]
                           }
                         ]
                       }
-                    ]
-                  }
+                    },
+                    {
+                      "all": [
+                        {
+                          "matches": [
+                            {
+                              "slice": [
+                                {
+                                  "f": "text"
+                                },
+                                {
+                                  "sub": [
+                                    {
+                                      "match": "block"
+                                    },
+                                    {
+                                      "f": "start"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "sub": [
+                                    {
+                                      "match": "block",
+                                      "at": "end"
+                                    },
+                                    {
+                                      "f": "start"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "^\\{ *\\}$"
+                          ]
+                        },
+                        {
+                          "not": {
+                            "in": [
+                              {
+                                "lookup": {
+                                  "over": "inline",
+                                  "types": [
+                                    "abbreviation",
+                                    "autolink",
+                                    "caption_number",
+                                    "citation_group",
+                                    "code",
+                                    "comment",
+                                    "critic_comment",
+                                    "delete",
+                                    "emphasis",
+                                    "footnote_ref",
+                                    "hard_break",
+                                    "highlight",
+                                    "image",
+                                    "inline_extension",
+                                    "inline_footnote",
+                                    "insert",
+                                    "link",
+                                    "literal_inline",
+                                    "math",
+                                    "mention",
+                                    "non_breaking_space",
+                                    "raw_inline",
+                                    "ruby",
+                                    "small_caps",
+                                    "smart_punctuation",
+                                    "snippet_use",
+                                    "span",
+                                    "strike",
+                                    "strong",
+                                    "subscript",
+                                    "superscript",
+                                    "symbol",
+                                    "tag",
+                                    "text_run",
+                                    "underline",
+                                    "xref"
+                                  ],
+                                  "key": "end",
+                                  "value": {
+                                    "match": "block"
+                                  },
+                                  "before": true,
+                                  "from": {
+                                    "add": [
+                                      {
+                                        "match": "block"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  "field": "type"
+                                }
+                              },
+                              [
+                                "abbreviation",
+                                "autolink",
+                                "caption_number",
+                                "citation_group",
+                                "code",
+                                "comment",
+                                "critic_comment",
+                                "delete",
+                                "emphasis",
+                                "footnote_ref",
+                                "hard_break",
+                                "highlight",
+                                "image",
+                                "inline_extension",
+                                "inline_footnote",
+                                "insert",
+                                "link",
+                                "literal_inline",
+                                "math",
+                                "mention",
+                                "non_breaking_space",
+                                "raw_inline",
+                                "ruby",
+                                "small_caps",
+                                "smart_punctuation",
+                                "snippet_use",
+                                "span",
+                                "strike",
+                                "strong",
+                                "subscript",
+                                "superscript",
+                                "symbol",
+                                "tag",
+                                "text_run",
+                                "underline",
+                                "xref"
+                              ]
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               {
@@ -10582,11 +10866,14 @@
         }
       ],
       "clauses": [
+        "C2-B-193",
         "C2-I-028",
         "C2-I-029",
         "C2-I-030",
+        "C2-I-032",
         "C2-I-034",
         "C2-I-036",
+        "C2-I-040",
         "C2-I-043",
         "C2-W-107"
       ],
