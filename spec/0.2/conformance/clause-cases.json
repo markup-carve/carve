@@ -118474,6 +118474,81 @@
    ]
   },
   "from": []
+ },
+ {
+  "id": "CC-3307",
+  "clauses": [
+   "C2-B-193",
+   "C2-I-028",
+   "C2-I-040",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: an empty block in the glued run of a span or inline extension is valid, and an empty block behind any other host is reported (C2-B-193, C2-I-040)",
+  "summary": "an empty block behind strong emphasis is reported (carve#7756)",
+  "kind": "lint",
+  "input": "*a*{}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 4,
+     "endLine": 1,
+     "endColumn": 6,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3308",
+  "clauses": [
+   "C2-B-193",
+   "C2-I-028",
+   "C2-I-040",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: an empty block in the glued run of a span or inline extension is valid, and an empty block behind any other host is reported (C2-B-193, C2-I-040)",
+  "summary": "an empty block behind a link is reported (carve#7756)",
+  "kind": "lint",
+  "input": "[l](u){}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 9,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3309",
+  "clauses": [
+   "C2-I-028",
+   "C2-I-040",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: an empty block in the glued run of a span or inline extension is valid, and an empty block behind any other host is reported (C2-B-193, C2-I-040)",
+  "summary": "an empty block before another block of a span stays silent (carve#7756)",
+  "kind": "lint",
+  "input": "[a]{}{#x}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
  }
  ]
 }

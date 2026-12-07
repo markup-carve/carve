@@ -69,6 +69,20 @@
       ]
     },
     {
+      "id": "attribute_line-empty-block",
+      "over": "line",
+      "record": {},
+      "expr": {
+        "attribute_line": "{ }"
+      },
+      "expected": false,
+      "clauses": [
+        "C2-B-090",
+        "C2-B-193",
+        "C2-W-141"
+      ]
+    },
+    {
       "id": "column",
       "over": "line",
       "record": {},

@@ -9865,34 +9865,99 @@
             "all": [
               {
                 "not": {
-                  "attribute_line": {
-                    "slice": [
-                      {
-                        "f": "text"
-                      },
-                      {
-                        "sub": [
+                  "any": [
+                    {
+                      "attribute_line": {
+                        "slice": [
                           {
-                            "match": "block"
+                            "f": "text"
                           },
                           {
-                            "f": "start"
-                          }
-                        ]
-                      },
-                      {
-                        "sub": [
-                          {
-                            "match": "block",
-                            "at": "end"
+                            "sub": [
+                              {
+                                "match": "block"
+                              },
+                              {
+                                "f": "start"
+                              }
+                            ]
                           },
                           {
-                            "f": "start"
+                            "sub": [
+                              {
+                                "match": "block",
+                                "at": "end"
+                              },
+                              {
+                                "f": "start"
+                              }
+                            ]
                           }
                         ]
                       }
-                    ]
-                  }
+                    },
+                    {
+                      "all": [
+                        {
+                          "matches": [
+                            {
+                              "slice": [
+                                {
+                                  "f": "text"
+                                },
+                                {
+                                  "sub": [
+                                    {
+                                      "match": "block"
+                                    },
+                                    {
+                                      "f": "start"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "sub": [
+                                    {
+                                      "match": "block",
+                                      "at": "end"
+                                    },
+                                    {
+                                      "f": "start"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "^\\{ *\\}$"
+                          ]
+                        },
+                        {
+                          "ge": [
+                            {
+                              "lookup": {
+                                "over": "inline",
+                                "types": [
+                                  "inline_extension",
+                                  "span"
+                                ],
+                                "key": true,
+                                "value": true,
+                                "before": true,
+                                "from": {
+                                  "match": "block"
+                                },
+                                "field": "end"
+                              }
+                            },
+                            {
+                              "match": "block",
+                              "at": "end"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               {
@@ -10249,34 +10314,99 @@
             "all": [
               {
                 "not": {
-                  "attribute_line": {
-                    "slice": [
-                      {
-                        "f": "text"
-                      },
-                      {
-                        "sub": [
+                  "any": [
+                    {
+                      "attribute_line": {
+                        "slice": [
                           {
-                            "match": "block"
+                            "f": "text"
                           },
                           {
-                            "f": "start"
-                          }
-                        ]
-                      },
-                      {
-                        "sub": [
-                          {
-                            "match": "block",
-                            "at": "end"
+                            "sub": [
+                              {
+                                "match": "block"
+                              },
+                              {
+                                "f": "start"
+                              }
+                            ]
                           },
                           {
-                            "f": "start"
+                            "sub": [
+                              {
+                                "match": "block",
+                                "at": "end"
+                              },
+                              {
+                                "f": "start"
+                              }
+                            ]
                           }
                         ]
                       }
-                    ]
-                  }
+                    },
+                    {
+                      "all": [
+                        {
+                          "matches": [
+                            {
+                              "slice": [
+                                {
+                                  "f": "text"
+                                },
+                                {
+                                  "sub": [
+                                    {
+                                      "match": "block"
+                                    },
+                                    {
+                                      "f": "start"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "sub": [
+                                    {
+                                      "match": "block",
+                                      "at": "end"
+                                    },
+                                    {
+                                      "f": "start"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "^\\{ *\\}$"
+                          ]
+                        },
+                        {
+                          "ge": [
+                            {
+                              "lookup": {
+                                "over": "inline",
+                                "types": [
+                                  "inline_extension",
+                                  "span"
+                                ],
+                                "key": true,
+                                "value": true,
+                                "before": true,
+                                "from": {
+                                  "match": "block"
+                                },
+                                "field": "end"
+                              }
+                            },
+                            {
+                              "match": "block",
+                              "at": "end"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               {
@@ -10582,12 +10712,14 @@
         }
       ],
       "clauses": [
+        "C2-B-193",
         "C2-I-028",
         "C2-I-029",
         "C2-I-030",
         "C2-I-032",
         "C2-I-034",
         "C2-I-036",
+        "C2-I-040",
         "C2-I-043",
         "C2-W-107"
       ],
