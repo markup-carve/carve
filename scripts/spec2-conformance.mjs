@@ -462,11 +462,11 @@ for (const [prefix, [, count]] of stagedKinds) if (stagedRestore.cases.filter(en
 
 const stagedCapabilities = readJson(join(dir, 'restore-capabilities.json'))
 const capabilityKinds = new Map([
-  ['R', ['reversible-tree-patch', 15]],
+  ['R', ['reversible-tree-patch', 16]],
   ['P', ['table-preservation', 19]],
   ['B', ['bbcode-import', 22]],
 ])
-if (stagedCapabilities.status !== 'staged' || stagedCapabilities.cases.length !== 56) fail('restore-capabilities.json: expected 56 staged cases')
+if (stagedCapabilities.status !== 'staged' || stagedCapabilities.cases.length !== 57) fail('restore-capabilities.json: expected 57 staged cases')
 for (const entry of stagedCapabilities.cases) {
   const match = /^([RPB])(\d{2})$/.exec(entry.draftId ?? '')
   if (!match || entry.kind !== capabilityKinds.get(match[1])?.[0]) fail(`restore-capabilities.json ${entry.id}: invalid operation`)
