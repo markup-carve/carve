@@ -118429,6 +118429,51 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3305",
+  "clauses": [
+   "C2-I-032",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: if a quote is unmatched, through the final `}` on that line; an inner `{` is content, not a nested opener (C2-I-032), and a brace block inside the candidate is no candidate of its own, whether or not the candidate has a host",
+  "summary": "a formed host inside an unmatched quoted candidate starts no second warning (carve#7696)",
+  "kind": "lint",
+  "input": "[x]{key=\"foo} [y]{#bad%}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "inline-attribute-as-text",
+     "line": 1,
+     "column": 4,
+     "endLine": 1,
+     "endColumn": 25,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3306",
+  "clauses": [
+   "C2-I-032",
+   "C2-I-036",
+   "C2-W-107"
+  ],
+  "why": "Catalog inline-attribute-as-text: if a quote is unmatched, through the final `}` on that line; an inner `{` is content, not a nested opener (C2-I-032), and a brace block inside the candidate is no candidate of its own, whether or not the candidate has a host",
+  "summary": "a brace with no host and an unmatched quote reads through the final brace, as an unquoted one reads through its first, so no block inside it is a candidate (carve#7696)",
+  "kind": "lint",
+  "input": "a {k=\"x} [y]{#bad%}\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "inline-attribute-as-text"
+   ]
+  },
+  "from": []
  }
  ]
 }

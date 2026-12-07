@@ -1707,7 +1707,7 @@ doc.crv:3:5: warning indented-code-block Four-space indentation does not make a 
 
 ### `inline-attribute-as-text`
 
-Severity `warning`, on by default. Reports the complete one-line brace block when it is glued to an inline host or a span candidate, including a bracket pair across a soft line break, fails the attribute grammar, and remains text after the braced inline forms are tried. A valid block, a formed braced span, and a brace after a space stay silent. When the host already has attributes, the message says that this invalid block adds none. There is no automatic fix because the intended attribute spelling is unknown.
+Severity `warning`, on by default. Reports the complete one-line brace block when it is glued to an inline host or a span candidate, including a bracket pair across a soft line break, fails the attribute grammar, and remains text after the braced inline forms are tried. A valid block, a formed braced span, and a brace after a space stay silent. A block with an unmatched quote runs to the last `}` on its line and is reported once: a brace block inside it is not checked again. When the host already has attributes, the message says that this invalid block adds none. There is no automatic fix because the intended attribute spelling is unknown.
 
 ```text
 A [span]{#café} b.
