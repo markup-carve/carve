@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-07T05:45:53.954Z",
+  "generatedAt": "2026-12-07T06:59:27.710Z",
   "engineHeads": {
-    "carve-js": "485fa76ba1567967cc114756be5f4588a2c3eec5",
-    "carve-php": "bbea6bf5403f0992c9172b66b89123b158873420",
-    "carve-rs": "0ec5575bafb059a8d64914b2fd339cb6c436cb58"
+    "carve-js": "24a7b545206e53ceedbb0164e08eda249bdcf917",
+    "carve-php": "9b7ae0f3867e4f0d3ca0d0c9cb9659aabe14b17b",
+    "carve-rs": "eeaef4675b6be815dcef6f06ee21091499e99683"
   },
   "areas": [
     "render",
@@ -73,11 +73,11 @@
         "rate": 100
       },
       "lint": {
-        "pass": 918,
-        "fail": 0,
+        "pass": 921,
+        "fail": 4,
         "unsupported": 0,
-        "total": 918,
-        "rate": 100
+        "total": 925,
+        "rate": 99.57
       },
       "tree": {
         "pass": 811,
@@ -101,11 +101,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 187,
-        "fail": 0,
+        "pass": 186,
+        "fail": 1,
         "unsupported": 0,
         "total": 187,
-        "rate": 100
+        "rate": 99.47
       },
       "upgrade": {
         "pass": 3100,
@@ -166,11 +166,11 @@
         "rate": 97.45
       },
       "lint": {
-        "pass": 918,
-        "fail": 0,
+        "pass": 921,
+        "fail": 4,
         "unsupported": 0,
-        "total": 918,
-        "rate": 100
+        "total": 925,
+        "rate": 99.57
       },
       "tree": {
         "pass": 811,
@@ -194,11 +194,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 187,
-        "fail": 0,
+        "pass": 186,
+        "fail": 1,
         "unsupported": 0,
         "total": 187,
-        "rate": 100
+        "rate": 99.47
       },
       "upgrade": null
     },
@@ -253,11 +253,11 @@
         "rate": 100
       },
       "lint": {
-        "pass": 918,
-        "fail": 0,
+        "pass": 922,
+        "fail": 3,
         "unsupported": 0,
-        "total": 918,
-        "rate": 100
+        "total": 925,
+        "rate": 99.68
       },
       "tree": {
         "pass": 811,
