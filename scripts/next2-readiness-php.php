@@ -393,7 +393,7 @@ function runCase(array $case): array
                 }
             case 'import':
                 $result = Carve2::importDocument($case['input'] ?? $case['html'], ['from' => $case['importFormat'] ?? 'html', ...$options]);
-                return ['tree' => $result->document, 'carve' => $result->source, 'diagnostics' => findings($result->diagnostics), 'suppressed' => suppressedOf($result)];
+                return ['tree' => method_exists($result, 'treeArray') ? $result->treeArray() : $result->document, 'carve' => $result->source, 'diagnostics' => findings($result->diagnostics), 'suppressed' => suppressedOf($result)];
             case 'tree':
             case 'refused-tree':
             case 'supplied-tree':

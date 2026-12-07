@@ -33,7 +33,7 @@ function fuzzRun(array $case): array
             'lint' => ['diagnostics' => array_map(static fn ($d) => $d->toArray(), Carve::lint($source))],
             'import' => (static function () use ($case): array {
                 $result = Carve::importHtml($case['html']);
-                return ['carve' => $result->source, 'tree' => $result->document];
+                return ['carve' => $result->source, 'tree' => method_exists($result, 'treeArray') ? $result->treeArray() : $result->document];
             })(),
             default => ['unsupported' => $case['kind']],
         };
