@@ -118960,6 +118960,42 @@
    "stderrCategory": null
   },
   "from": []
+ },
+  {
+  "id": "CC-3335",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-091"
+  ],
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. The leaf block directly holds the affected inline content, such as a paragraph, heading, term or table cell C2-W-091: A verified candidate keeps its placed backslashes, even when another backslash would have made one unnecessary; the writer does not prune them",
+  "summary": "a heading reports only the code span its bare text forms, so the underscore keeps no backslash (carve-rs#5558)",
+  "kind": "format",
+  "input": "intro\n\n= _[\\`a]()_ a`",
+  "options": {},
+  "expected": {
+   "carve": "intro\n\n= _[\\`a]()_ a\\`\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3336",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-091"
+  ],
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. The leaf block directly holds the affected inline content, such as a paragraph, heading, term or table cell C2-W-091: A verified candidate keeps its placed backslashes, even when another backslash would have made one unnecessary; the writer does not prune them",
+  "summary": "a header cell reports only the code span its bare text forms, so the stars drop their backslashes (carve-rs#5558)",
+  "kind": "format",
+  "input": "|= [a\\`](u)\\*\\*` a |= x |\n| y | z |",
+  "options": {},
+  "expected": {
+   "carve": "|= [a\\`](u)**\\` a |= x |\n| y | z |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
