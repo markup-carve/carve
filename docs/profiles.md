@@ -6,7 +6,9 @@ description: The four render profiles, which node types each one allows, how a r
 
 A **render profile** restricts the kinds of content a render accepts. An application can use one to allow links in comments while turning headings, images and raw HTML into plain text. Carve 0.2 has four profiles: `full`, `article`, `comment` and `minimal`. `full` is the default.
 
-A profile is a render option, not Carve syntax. The source and the parsed tree stay the same; the profile decides which nodes the HTML renderer writes in their normal form and which it writes in a degraded, plain-text form.
+A profile is a render option, not Carve syntax. The source and the parsed tree stay the same; the profile decides which parts the HTML renderer writes in their normal form and which it writes as plain text.
+
+**Who picks a profile?** The site owner or the developer who connects Carve to a site or app. As a writer you do not choose it, and you only notice it when something you wrote shows up as plain text, for example a heading that appears as `# Title` or an image that appears as `[img: chart]` in a comment box.
 
 ## Choosing a profile
 
@@ -24,14 +26,14 @@ import { render } from '@markup-carve/carve'
 const html = render(userInput, { profile: 'comment' })
 ```
 
-Any other value is refused with an option error. Profiles are fixed: 0.2 has no custom allow or deny lists, no profile objects and no link policy with domain lists in the profile. Host-limited links are the job of the `linkPolicy()` navigation extension.
+Any other value is refused with an option error. Profiles are fixed: 0.2 has no custom allow or deny lists, no profile objects and no link policy with domain lists in the profile. To limit links by scheme or domain, the JavaScript library ships the `linkPolicy(options)` helper, which turns such links into plain text. It is a library helper, not a catalog extension, so it has no `--extensions` name (see [Optional Features and Extensions](./extensions)).
 
 ## The four profiles
 
 | Profile | Intended for | Block types | Inline types | Links | Max nesting | Max input |
 |---|---|---|---|---|---|---|
 | `full` | trusted content | all | all | normal | none | none |
-| `article` | blogs and articles | all but `raw_block` | all but `raw_inline` | normal | none | none |
+| `article` | blogs and articles | all but raw HTML blocks | all but raw inline HTML | normal | none | none |
 | `comment` | user comments | allow list (below) | allow list (below) | `rel="nofollow ugc"` | 4 | 100,000 bytes |
 | `minimal` | chat and short posts | allow list (below) | allow list (below) | not allowed | 2 | 10,000 bytes |
 
@@ -41,14 +43,14 @@ Everything is allowed, with no limits. Use it for trusted content only. The [sec
 
 ### `article`
 
-All formatting, without raw content: `raw_block` and `raw_inline` are outside the profile. A raw HTML block degrades to its text even when `rawHtml` is on.
+All formatting, without raw content: raw blocks and raw inline content are outside the profile. A raw HTML block degrades to its text even when `rawHtml` is on.
 
 ### `comment`
 
 Basic formatting and links for user comments.
 
-- Block types: `paragraph`, `list`, `list_item`, `block_quote`, `code_block`.
-- Inline types: `text`, `emphasis`, `strong`, `underline`, `strike`, `delete`, `insert`, `highlight`, `superscript`, `subscript`, `code`, `literal_inline`, `link`, `autolink`, `mention`, `inline_extension`, `soft_break`, `hard_break`.
+- Blocks: paragraphs, lists and list items, block quotes, code blocks.
+- Inline: plain text, emphasis, strong, underline, strike, deleted and inserted text, highlight, superscript, subscript, inline code and literal spans, links and autolinks, mentions, inline extensions, line breaks.
 - Every link and autolink gets `rel="nofollow ugc"`.
 - At most 4 container levels; input of at most 100,000 UTF-8 bytes.
 
@@ -74,8 +76,8 @@ The new build is *faster*. See [the guide](/guide) and ![chart](chart.png).
 
 Inline formatting, paragraphs and lists for chat and micro-posts.
 
-- Block types: `paragraph`, `list`, `list_item`.
-- Inline types: `text`, `emphasis`, `strong`, `underline`, `strike`, `delete`, `insert`, `superscript`, `subscript`, `code`, `literal_inline`, `mention`, `inline_extension`, `soft_break`, `hard_break`. There is no `link`, `autolink`, `highlight` or `image`.
+- Blocks: paragraphs, lists and list items.
+- Inline: plain text, emphasis, strong, underline, strike, deleted and inserted text, superscript, subscript, inline code and literal spans, mentions, inline extensions, line breaks. There are no links, autolinks, highlights or images.
 - At most 2 container levels; input of at most 10,000 UTF-8 bytes.
 
 ::: compare
@@ -95,6 +97,21 @@ Ship it *today* with [the guide](/guide) and {=care=}.
 ```
 :::
 
+::: details Node type ids
+
+These are the type names in the parsed tree, as the specification and the JSON output use them.
+
+| Profile | Axis | Allowed types |
+|---|---|---|
+| `article` | block | all but `raw_block` |
+| `article` | inline | all but `raw_inline` |
+| `comment` | block | `paragraph`, `list`, `list_item`, `block_quote`, `code_block` |
+| `comment` | inline | `text`, `emphasis`, `strong`, `underline`, `strike`, `delete`, `insert`, `highlight`, `superscript`, `subscript`, `code`, `literal_inline`, `link`, `autolink`, `mention`, `inline_extension`, `soft_break`, `hard_break` |
+| `minimal` | block | `paragraph`, `list`, `list_item` |
+| `minimal` | inline | `text`, `emphasis`, `strong`, `underline`, `strike`, `delete`, `insert`, `superscript`, `subscript`, `code`, `literal_inline`, `mention`, `inline_extension`, `soft_break`, `hard_break` |
+
+:::
+
 The exact lists and bounds are the `profiles` rows of the URL policy data file in the specification.
 
 ## How a node is tested
@@ -110,7 +127,7 @@ No other rule excludes a type, including a type the profile lists do not know. S
 A few cases need a word:
 
 - **Captioned blocks.** An image paragraph, a code block, a quote or a math block that carries a caption is tested as its `<figure>`. No allow list names that, so under `comment` and `minimal` a captioned block degrades as a whole.
-- **Inline literals** count as code: `literal_inline` stands in every list that holds `code`.
+- **Literal spans** count as inline code: `literal_inline` stands in every list that holds `code`.
 - **Autolinks** are links for the profiles: allowed where `link` is, with the same `rel`.
 - **Mentions and tags.** A `mention` is in both allow lists. A `tag` is its own type and in neither, so a `#tag` degrades to its text under `comment` and `minimal`. A mention or tag that the `social` option turns into a link counts as a link: where `link` is outside the profile, it stays an inert span.
 - **Admonitions and divs** are separate types. `::: note` is an `admonition`, while a fence with a name that is not a built-in callout, such as `::: sidebar`, is a `div`. Neither is in the `comment` or `minimal` lists.
@@ -127,7 +144,7 @@ A construct outside the profile is not removed. It is written as its plain text,
 - A caption is written after its block as one more paragraph, with its number filled in.
 - A node that leaves no text, such as a comment, is dropped.
 
-The `strictLosses` option (`--strict-losses`) turns every render loss into an error, so a host that wants to refuse a document instead of degrading it gets no output when anything was degraded. `allowLosses` and `maxLosses` filter and cap the reported entries.
+The `strictLosses` option (`--strict-losses`) turns every render loss into an error, so a site that wants to refuse a document instead of degrading it gets no output when anything was degraded. `allowLosses` and `maxLosses` filter and cap the reported entries.
 
 ### Nesting and length bounds
 
@@ -171,7 +188,7 @@ Body.
 ```
 :::
 
-A host that diffs the HTML sees no change here. Read the render-loss report (`--report-losses <path>` on the command line, or the diagnostics of `renderWithDiagnostics`) to learn that the document carried something the profile does not accept, and use `strictLosses` to refuse it.
+A site that compares the HTML sees no change here. Read the render-loss report (`--report-losses <path>` on the command line, or the diagnostics of `renderWithDiagnostics`) to learn that the document carried something the profile does not accept, and use `strictLosses` to refuse it.
 
 ## Links under a profile
 
@@ -229,7 +246,7 @@ Included files are rendered under the same profile as the including document. Se
 
 ## Changed in 0.2
 
-- The 0.1 profile objects, the custom allow and deny lists, `disallowedAction` (`to_text`, `strip`, `error`), the `LinkPolicy` with scheme and domain lists, and `profileBaseHost` are gone from the profile. Pass one of the four profile names. A 0.1 `LinkPolicy` or `profileBaseHost` maps to the `linkPolicy()` navigation extension that carve-js ships in `@markup-carve/carve/extensions` (`baseHost`, `allowExternal: false`); the provisional extension catalog does not list it yet.
+- The 0.1 profile objects, the custom allow and deny lists, `disallowedAction` (`to_text`, `strip`, `error`), the `LinkPolicy` with scheme and domain lists, and `profileBaseHost` are gone from the profile. Pass one of the four profile names. A 0.1 `LinkPolicy` or `profileBaseHost` maps to the `linkPolicy()` helper that carve-js ships in `@markup-carve/carve/extensions` (`baseHost`, `allowExternal: false`). It is a library helper, not a catalog extension, so it has no `--extensions` name.
 - Every refused construct degrades to its plain text. For the 0.1 `error` action, use `strictLosses`. There is no `strip` action.
 - `max_length` refuses an over-long input before parsing instead of truncating.
 - `tag` is no longer counted as a `mention`, so tags degrade under `comment` and `minimal`.

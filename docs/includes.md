@@ -5,8 +5,10 @@ description: "The {{ … }} include directive in Carve 0.2: syntax, selections, 
 
 # File inclusion
 
-For the authoring workflow, start with [Include files](./include-files). This
-page explains the processor rules with examples: what a directive may hold,
+This page is a reference for integrators and tool authors. To split a
+document into files as a writer, read [Include files](./include-files); it
+covers everything you need for everyday work. This page explains the processor
+rules with examples: what a directive may hold,
 what it selects, how the included file becomes part of the document, how ids
 and definitions behave across files, what fails, and what a host has to do to
 read files safely.
@@ -33,11 +35,11 @@ interrupt a construct of the file that includes it.
 
   ::: compare
   ```crv
-  See {{ snippet.crv }} here.
+  See {{ phrase.crv }} here.
   ```
 
   ```html
-  <p>See {{ snippet.crv }} here.</p>
+  <p>See {{ phrase.crv }} here.</p>
   ```
   :::
 
@@ -60,16 +62,16 @@ interrupt a construct of the file that includes it.
   ::: compare
   ````crv
   ```
-  {{ snippet.crv }}
+  {{ phrase.crv }}
   ```
 
-  The span `{{ snippet.crv }}` is code too.
+  The span `{{ phrase.crv }}` is code too.
   ````
 
   ```html
-  <pre><code>{{ snippet.crv }}
+  <pre><code>{{ phrase.crv }}
   </code></pre>
-  <p>The span <code>{{ snippet.crv }}</code> is code too.</p>
+  <p>The span <code>{{ phrase.crv }}</code> is code too.</p>
   ```
   :::
 
@@ -532,7 +534,7 @@ its `lang` and `dir` apply to no child. Lint reports them as
 ::: compare
 ```crv
 {.note}
-{{ snippet.crv }}
+{{ phrase.crv }}
 ```
 
 ```html
@@ -752,19 +754,19 @@ dependence on position is chosen per directive.
   an empty `children` list. Both fields are resolution results, so tree
   equality skips them (`C2-N-017`).
 
-`snippet.crv` holds `a /short/ form`. The tree of a document that includes it,
+`phrase.crv` holds `a /short/ form`. The tree of a document that includes it,
 from `carve ast`, shortened to the include node and its paragraph:
 
 ```json
 {
   "type": "include",
-  "path": "snippet.crv",
-  "file": "snippet.crv",
+  "path": "phrase.crv",
+  "file": "phrase.crv",
   "pos": {"startLine": 3, "endLine": 3, "startColumn": 1, "endColumn": 18, "startOffset": 6, "endOffset": 23},
   "children": [
     {
       "type": "paragraph",
-      "pos": {"startLine": 1, "endLine": 1, "startColumn": 1, "endColumn": 15, "startOffset": 0, "endOffset": 14, "file": "snippet.crv"},
+      "pos": {"startLine": 1, "endLine": 1, "startColumn": 1, "endColumn": 15, "startOffset": 0, "endOffset": 14, "file": "phrase.crv"},
       "children": ["…"]
     }
   ]
@@ -781,10 +783,10 @@ list loose (`C2-N-022`):
 
 ::: compare
 ```crv
-- {{ snippet.crv }}
+- {{ phrase.crv }}
 - two
 
-> {{ snippet.crv }}
+> {{ phrase.crv }}
 ```
 
 ```html
@@ -805,7 +807,7 @@ keeps its own expansion (`C2-N-023`):
 
 ::: compare
 ```crv
-{{ snippet.crv }}
+{{ phrase.crv }}
 
 *[form]: a shape
 ```
@@ -830,7 +832,7 @@ Intro paragraph.
 
 {{ chapter-2.crv }}
 
-See {{ snippet.crv }} for the short form.
+See {{ phrase.crv }} for the short form.
 ```
 
 ```html
@@ -838,7 +840,7 @@ See {{ snippet.crv }} for the short form.
 <section id="Chapter-Two">
   <h1>Chapter Two</h1>
   <p>Text of the chapter.</p>
-  <p>See {{ snippet.crv }} for the short form.</p>
+  <p>See {{ phrase.crv }} for the short form.</p>
 </section>
 ```
 :::
@@ -1255,7 +1257,7 @@ missing has to refresh a preview, and a host that watches only what it read
 would stay stale at the moment the author fixes the problem.
 
 On the command line, `--report-includes <path>` writes the dependencies as
-JSON. For a document that includes `snippet.crv` and a missing `missing.crv`:
+JSON. For a document that includes `phrase.crv` and a missing `missing.crv`:
 
 ```json
 {
@@ -1263,7 +1265,7 @@ JSON. For a document that includes `snippet.crv` and a missing `missing.crv`:
     {
       "file": "<stdin>",
       "dependencies": [
-        { "path": "snippet.crv", "read": true, "file": "snippet.crv" },
+        { "path": "phrase.crv", "read": true, "file": "phrase.crv" },
         { "path": "missing.crv", "read": false }
       ]
     }
@@ -1420,4 +1422,4 @@ These 0.1 features have no 0.2 counterpart:
 The [upgrade guide](./upgrade-0-2/includes) lists how each change shows in a
 document.
 
-**Specification (external):** [Includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md), clauses C2-N-001 to C2-N-096; [Block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md), clauses C2-B-156, C2-B-201 to C2-B-206 and C2-B-217 (the directive shape and region markers); [Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md), clauses C2-T-018, C2-T-022, C2-T-047 and C2-T-048 (command-line flags, the include report and `flatten`); data files [`includes.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/includes.json), [`include-options.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/include-options.json) and [`limits.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/limits.json).
+**Specification (external):** [Includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md) (all `C2-N` clauses); [Block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md), clauses C2-B-156, C2-B-201 to C2-B-206 and C2-B-217 (the directive shape and region markers); [Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md), clauses C2-T-018, C2-T-022, C2-T-047 and C2-T-048 (command-line flags, the include report and `flatten`); data files [`includes.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/includes.json), [`include-options.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/include-options.json) and [`limits.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/limits.json).

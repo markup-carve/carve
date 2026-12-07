@@ -82,7 +82,7 @@ The first definition of a name wins. A later one stays in the tree, renders noth
 
 Without the `{#about}` line, the heading id is built from the expanded text (`About-Carve-0-2`) and changes with the snippet, so lint reports `snippet-in-heading-id`. An inline copy of a definition with attributes gets a `<span>` around it; a block use puts the attributes on its paragraph, as `.badge` shows in the first example.
 
-A use on the line right after a paragraph line is a lazy line of that paragraph, so the copy joins the paragraph instead of starting a new one:
+A use on the line right after a paragraph line continues that paragraph, so the copy joins the paragraph instead of starting a new one:
 
 ::: compare
 ```crv
@@ -140,30 +140,7 @@ A use that cannot be expanded is written as its own text, <code v-pre>{{ $name }
 | `snippet-depth` | more than 16 snippets are nested |
 | `snippet-node-budget` | the copies would add more than 100,000 nodes to the render |
 
-All four are warnings on the render channel (`carve render` prints them to stderr), not lint findings. A failed use costs nothing, so a later, smaller use may still fit the budget.
-
-## In the AST
-
-A definition is a `snippet_definition` node among the top-level children, with `name` (without the `$`), `children` (its inline value) and optional `attrs`. A use is a `snippet_use` node with `name` and `mode`, `inline` or `block`, and nothing else. The parsed tree keeps the uses; the copies exist only in the render. `npx carve ast` on a two-line document gives (positions removed):
-
-```crv
-{$ver}: 0.2.0
-
-Install {{ $ver }} today.
-```
-
-```json
-[
-  {"type": "snippet_definition", "name": "ver", "children": [{"type": "text", "value": "0.2.0"}]},
-  {"type": "paragraph", "children": [
-    {"type": "text", "value": "Install "},
-    {"type": "snippet_use", "name": "ver", "mode": "inline"},
-    {"type": "text", "value": " today."}
-  ]}
-]
-```
-
-The nodes of a copy carry no positions and no ids. A document transform sees the copies as ordinary nodes; a `snippet_use` that a transform inserts is not expanded and reports `snippet-unexpanded-transform`.
+All four are warnings that appear when you render (`carve render` prints them to the terminal's error output), not lint findings. A failed use costs nothing, so a later, smaller use may still fit the budget.
 
 ## How fmt writes it
 
@@ -209,18 +186,18 @@ A snippet is no anchor. With an id the line is no definition, the marker renders
 <!-- carve-sample {"lint":"snippet-definition-id"} -->
 ::: compare
 ```crv
-{$v #x}: a
+{$v id=x}: a
 
-Text.
+Text {{ $v }}.
 ```
 
 ```html
-<p>{$v <span class="tag"><strong>#x</strong></span>}: a</p>
-<p>Text.</p>
+<p>{$v id=x}: a</p>
+<p>Text {{ $v }}.</p>
 ```
 :::
 
-Fix: drop the id. Use a class or key-value attribute if the copy needs a hook.
+Fix: drop the id. Use a class or another key-value attribute if the copy needs a hook.
 
 ### A definition inside a list
 
@@ -331,4 +308,31 @@ Text.
 ```
 :::
 
-**Specification (external):** [Block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#definitions) defines the definition line and the block use (C2-B-236, C2-B-237), [Inline syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md) the inline use (C2-I-128), [Includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md#snippets) the expansion and its limits (C2-N-090 to C2-N-096), [AST](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md) the nodes (C2-A-220, C2-A-221), [Writer and lint](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md) the writing (C2-W-159) and the findings, and [HTML output](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md#roundtrip-carriers) the carriers.
+## For tool authors
+
+This section is for people who write programs that read Carve documents.
+
+### The parsed tree
+
+A definition is a `snippet_definition` node among the top-level children, with `name` (without the `$`), `children` (its inline value) and optional `attrs`. A use is a `snippet_use` node with `name` and `mode`, `inline` or `block`, and nothing else. The parsed tree keeps the uses; the copies exist only in the render. `npx carve ast` on a two-line document gives (positions removed):
+
+```crv
+{$ver}: 0.2.0
+
+Install {{ $ver }} today.
+```
+
+```json
+[
+  {"type": "snippet_definition", "name": "ver", "children": [{"type": "text", "value": "0.2.0"}]},
+  {"type": "paragraph", "children": [
+    {"type": "text", "value": "Install "},
+    {"type": "snippet_use", "name": "ver", "mode": "inline"},
+    {"type": "text", "value": " today."}
+  ]}
+]
+```
+
+The nodes of a copy carry no positions and no ids. A program that changes the document before it is rendered (a document transform) sees the copies as ordinary nodes; a `snippet_use` that such a program inserts is not expanded and reports `snippet-unexpanded-transform`.
+
+**Specification (external):** [Block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#definitions) defines the definition line and the block use (C2-B-236, C2-B-237), [Inline syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md) the inline use (C2-I-128), [Includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md#snippets) the expansion, its limits and its findings (the clauses of its Snippets section), [AST](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md) the nodes (C2-A-220, C2-A-221), [Writer and lint](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md) the writing (C2-W-159) and the findings, and [HTML output](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md#roundtrip-carriers) the carriers.
