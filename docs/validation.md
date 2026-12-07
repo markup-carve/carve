@@ -1025,6 +1025,7 @@ doc.crv:4:1: warning deprecated-loose-attribute The loose attribute was removed 
 
 Severity `warning`, a migration notice, off unless the document declares Carve 0.1 or `--upgrade` is given. Reports the 0.1 spelling `:abbr[...]`, `:time[...]`, `:kbd[...]`, `:samp[...]`, `:var[...]` or `:dfn[...]`, which 0.2 reads as an inline extension and renders as a span with the class `ext-NAME`. The range runs from the colon to the closing bracket. `:cite[...]` is not reported: it is the citation form.
 
+<!-- carve-sample {"lint":"shows deprecated-semantic-name-form"} -->
 ```crv
 ---
 carve: 0.1
