@@ -15,7 +15,8 @@ test('data rules and parser-state rules have distinct catalog entries', () => {
     'unclosed-braced-comment', 'unclosed-inline-emphasis']) assert.ok(stated.has(id), id)
   const hand = catalog.filter((row) => row.hand_written !== undefined).map(({ id }) => id)
   assert.deepEqual(hand, ['bidi-control-in-source', 'braced-span-opener-as-text', 'comment-in-reference-label',
-    'deprecated-continuation-marker', 'deprecated-substitution-arrow', 'non-descriptive-link-text',
+    'deprecated-continuation-marker', 'deprecated-semantic-name-form', 'deprecated-substitution-arrow',
+    'non-descriptive-link-text',
     'platform-issue-reference', 'platform-mention-token', 'plus-attach', 'plus-refused',
     'snippet-definition-id', 'snippet-in-heading-id', 'unused-snippet'])
   for (const id of hand) assert.ok(!stated.has(id), id)
