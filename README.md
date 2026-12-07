@@ -14,9 +14,10 @@ This has /italic/, *bold*, {_underline_}, {~strikethrough~}, and {=highlight=}.
 - [x] Publish the release
 - [ ] Update the package
 
-|= Package |={>} Version |
-| carve-js | 0.2 |
-^ Published packages
+|= Change |={>} Count |
+| Fixes | 12 |
+| Features | 3 |
+^ Changes in this release
 
 ::: note
 Carve also has fenced containers, footnotes, math, and attributes.

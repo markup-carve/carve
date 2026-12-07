@@ -54,9 +54,10 @@ This has /emphasis/, *strong text*, and {=highlight=}.
 - [x] Publish the release
 - [ ] Update the package
 
-|= Package |= Version |
-| carve-js | 0.2 |
-^ Published packages
+|= Change |={>} Count |
+| Fixes | 12 |
+| Features | 3 |
+^ Changes in this release
 
 ::: note
 A note box sets a tip or a warning apart from the main text.
