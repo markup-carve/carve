@@ -1,30 +1,43 @@
 {
   "intro": "Carve 0.2 is a source break. A 0.1 document can parse in 0.2 without an error and still render different HTML, so anyone who keeps 0.1 files has to act: authors run `carve upgrade` on each file, and hosts review their render options and stored trees. The tool rewrites what has one safe 0.2 spelling, checks each rewrite against the 0.1 HTML, and reports the rest for a person to review.\n\nThe largest changes:\n\n- A block marker directly under a paragraph line no longer starts a block; insert a blank line ([paragraphs](#paragraphs)).\n- `---` and `___` breaks, `~~~` fences, the broad 0.1 `+` continuation, bare `_`, `~` and `=` pairs, and GFM separator rows lose their 0.1 meanings ([breaks](#breaks), [lists](#lists), [inline marks](#inline), [tables](#tables)).\n- Raw HTML is escaped unless the host turns on `rawHtml` ([raw HTML](#html)).\n- Stored trees move to AST 3.0; Carve 0.2.0 wrote 2.0 ([AST](#ast)).",
   "howTo": "## Run the rewrite tool {#tool}\n\nStart with a copy of each 0.1 `.crv` file. Install the JavaScript engine's `carve` command with `npm install -g @markup-carve/carve`. In a working copy of a 0.1 document:\n\n```sh\ncarve upgrade --check page.crv\ncarve upgrade --json page.crv\ncarve upgrade --write page.crv\ncarve fmt --write page.crv\n```\n\n`--check` writes nothing and exits 1 when a change or human review is needed. `--json` writes a structured report. Without `--write`, upgraded source goes to standard output and the report to standard error. `--write` replaces the input after checking the old and proposed HTML. A usage error exits 2. `--force` does not bypass an HTML mismatch. Run the tool **once per 0.1 file**: it is not idempotent on already upgraded source. This `upgrade` command is specific to the JavaScript reference engine; the shared [0.2 tooling contract](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#scope) does not require it.\n\nRead the `rewrite`, `escape`, `report`, `upgrade-conflict` and `upgrade-mismatch` records. A mismatch prevents writing. Even a passing rewrite needs review: the tool's HTML comparison normalizes attribute order, whitespace between tags, and a leading line feed in list item text. Then compare representative pages rendered by both engines: headings and generated ids, list tightness and task items, table headers, footnotes, links, captions and raw HTML. The 0.2 output contract is [HTML](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md). Markdown, plain text and ANSI output come from export renderers (`carve render --to markdown`, `--to plain`, `--to ansi`); their output is engine behavior, not part of the specification (C2-T-003). Keep the JSON upgrade report with the source change for review.",
-  "legend": "Each area page opens with what 0.2 changed for one construct and why, then lists every row of the [upgrade map](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/upgrade-map.json) for that construct by its row id. The [upgrade guide](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md) holds the detail of each row and stays the normative record; each page closes with links to the guide sections that hold its rows.\n\n- The left block is the 0.1 source. The right block is the 0.2 source the tool writes, as `carve fmt` writes it in turn (`crv`). Where the tool proposes no source, the right block shows what 0.2 makes of the unchanged 0.1 source (`html`, or a description in `text`).\n- <Badge type=\"tip\" text=\"rewrite\" /> the tool changes the spelling. <Badge type=\"warning\" text=\"escape\" /> it escapes text that 0.2 would read as syntax. <Badge type=\"danger\" text=\"report\" /> a person has to decide. <Badge type=\"info\" text=\"none\" /> no source edit is needed.\n- <Badge type=\"warning\" text=\"silent\" /> the unchanged 0.1 source still parses in 0.2 but renders different HTML. Review these rows even when a document has no syntax error.\n- An invisible character in a sample, such as a tab-like control character or a no-break space, is shown as its code point, for example `⟨U+00A0⟩`. A tab is a real tab.",
+  "legend": "Each area page opens with what 0.2 changed for one construct and why, then lists every row of the [upgrade map](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/upgrade-map.json) for that construct by its row id. The [upgrade guide](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md) holds the detail of each row and stays the normative record; each page closes with links to the guide sections that hold its rows.\n\n- The left block is the 0.1 source. The right block is the 0.2 source the tool writes, as `carve fmt` writes it in turn (`crv`). Where the tool proposes no source, the right block shows what 0.2 makes of the unchanged 0.1 source (`html`, or a description in `text`).\n- <Badge type=\"tip\" text=\"rewrite\" /> the tool changes the spelling. <Badge type=\"warning\" text=\"escape\" /> it escapes text that 0.2 would read as syntax. <Badge type=\"danger\" text=\"report\" /> a person has to decide. <Badge type=\"info\" text=\"none\" /> no source edit is needed.\n- <Badge type=\"warning\" text=\"silent\" /> the unchanged 0.1 source still parses in 0.2 but renders different HTML. Review these rows even when a document has no syntax error.\n- Each row first says what changed, then what to do about it. The clause ids of the specification follow in small print after the samples.\n- An invisible character in a sample, such as a tab-like control character or a no-break space, is shown as its code point, for example `⟨U+00A0⟩`. A tab is a real tab.",
   "withdrawn": "These ids were withdrawn after their ruling, in most cases because 0.1 and 0.2 give the same HTML. Each names the section of the upgrade guide that says why; the guide is linked at the end of this page.",
   "pages": {
-    "api": { "title": "Engine APIs", "summary": "The JavaScript, PHP and Rust calls that replace the 0.1 engine APIs." },
+    "api": {
+      "title": "Engine APIs",
+      "summary": "The JavaScript, PHP and Rust calls that replace the 0.1 engine APIs.",
+      "forYou": "This page is for code that calls a Carve engine. The JavaScript, PHP and Rust engines each replace their 0.1 calls with new ones, and render options change. Authors who only write `.crv` files have nothing to do here.",
+      "todo": "move each 0.1 call to its 0.2 replacement below, pass only 0.2 options, and compare site CSS and scripts against the 0.2 HTML."
+    },
     "withdrawn": { "title": "Withdrawn rows", "summary": "Row ids withdrawn after their ruling, mostly because 0.1 and 0.2 give the same HTML." }
   },
   "sections": [
     {
       "key": "paragraphs",
       "title": "Paragraphs and continuation",
+      "forYou": "In 0.1 a heading, quote, attribute line, description list or definition directly under a line of text started a new block. In 0.2 that line joins the paragraph as plain text, so the page renders differently without any parse error.",
+      "todo": "run `carve upgrade --check`, then `--write`: it inserts the missing blank lines. In new text, leave a blank line before every block that follows a paragraph.",
       "summary": "A paragraph takes the next nonblank line, so a block marker under a paragraph line needs a blank line before it.",
-      "why": "In 0.1 every block kind had its own answer to whether it could interrupt a paragraph, so a wrapped line that only looked like a heading or quote marker restructured the block above it. 0.2 has one rule: an open paragraph takes the next nonblank line, and only fence lines, table rows, `***`, a caption under an image or display math, and markers that continue an open list or description list end it without a blank line ([#315](https://github.com/markup-carve/carve/issues/315), C2-B-013 to C2-B-020). Only a paragraph takes unindented lines. Every other block continues only on lines indented past its marker, except a fenced block, whose body runs to its closing fence or the end of its container (C2-B-111). A line that repeats a marker, such as `>` or a table row, is read by that marker. A blank line ends every block but a fenced one; after it, only a list item, a description or a footnote goes on, and only with blocks indented to its content (C2-B-009, C2-B-234). Most rows here need one inserted blank line.",
+      "why": "In 0.1 each kind of block had its own rule for whether it could interrupt a paragraph, so a wrapped line that only looked like a marker could restructure the text above it. In 0.2 an open paragraph takes the next nonblank line as more text, whatever it starts with (C2-B-013 to C2-B-020). Only fence lines, table rows, `***`, a caption under an image or display math, and the markers of an open list or description list end a paragraph without a blank line.",
+      "example": "For example, a quote line directly under text:\n\n::: compare no-render\n```text\nSome text\n> a quote\n```\n```crv\nSome text\n\n> a quote\n```\n:::\n\nIn 0.1 the left source wrote a paragraph and a quote. In 0.2 it is one paragraph that shows `> a quote` as text; the blank line on the right gives the paragraph and the quote again.",
+      "body": "Other blocks follow the same idea. Only a paragraph takes unindented lines: every other block continues only on lines indented past its marker, except a fenced block, whose body runs to its closing fence or the end of its container (C2-B-111). A line that repeats a marker, such as `>` or a table row, is read by that marker. A blank line ends every block but a fenced one; after it, only a list item, a description or a footnote goes on, and only with blocks indented to its content (C2-B-009, C2-B-234).",
       "rows": ["U-001", "U-002", "U-003", "U-004", "U-005", "U-006", "U-007", "U-008", "U-009", "U-010", "U-012", "U-013", "U-126"]
     },
     {
       "key": "headings",
       "title": "Headings",
+      "forYou": "`#` headings work as before. 0.2 also accepts `=` headings, and `carve fmt` writes them. Only rare heading lines change: a tab right after the marker, a `%%` in the heading text, a carriage return on its own as the line ending, and a heading that links to itself.",
+      "todo": "run `carve upgrade --check`, then `--write`. If one of your headings has a shape from the rows marked report below, check its output by hand.",
       "summary": "`#` headings read as before; `=` headings are new, and tabs, comments and line endings in a heading line changed.",
-      "why": "`#` headings read as in 0.1 (U-043). 0.2 also accepts `=` headings, and `carve fmt` writes them; the roadmap ties this to one heading character in prose and in `|=` header cells, with `#` left to tags ([#1092](https://github.com/markup-carve/carve/issues/1092)). The remaining rows are tabs, comments and line endings inside a heading line.",
+      "why": "`#` headings read as in 0.1 (U-043). 0.2 also accepts `=` headings, the same character that marks `|=` header cells, and `carve fmt` writes them. The remaining rows are tabs, comments and line endings inside a heading line.",
       "rows": ["U-043", "U-148", "U-174", "U-176", "U-366"]
     },
     {
       "key": "breaks",
       "title": "Thematic breaks and typography",
+      "forYou": "`***` is the only thematic break in 0.2. A line of hyphens or underscores that was a break in 0.1 is read as text, and hyphen runs in text follow the dash rule. A few smart quotes open or close differently.",
+      "todo": "run `carve upgrade --check`, then `--write`: it rewrites the breaks to `***` and respells the affected quotes. Nothing on this page needs a decision by hand.",
       "summary": "`***` is the only thematic break; hyphen runs follow the dash rule, and smart quotes follow one opening rule.",
       "why": "A line of hyphens could be a thematic break, a heading underline or text in 0.1. 0.2 has one break spelling, `***`, so a hyphen run is read by the dash rule alone ([technical rationale](./technical-rationale#reduce-punctuation-collisions), C2-B-159, C2-I-111). Smart quotes follow one opening rule (C2-I-104).",
       "rows": ["U-044", "U-045", "U-046", "U-071", "U-190", "U-233", "U-363", "U-375", "U-431"]
@@ -32,13 +45,17 @@
     {
       "key": "lists",
       "title": "Lists and task items",
+      "forYou": "Blank lines and indentation decide the shape of a list in 0.2. The broad 0.1 `+` continuation line and `{loose}` are gone, and the first marker of an ordered list fixes its style, so `i.` followed by `j.` is a roman list and then an alphabetic one. Task items, tabs after a marker and paragraphs in tight items also render a little differently.",
+      "todo": "run `carve upgrade --check`, then `--write`: it rewrites the continuation lines and loose markers. Then check the rows marked report below, such as later paragraphs of tight items and ordered lists that switch style.",
       "summary": "Blank lines and content columns shape lists; a narrow column-0 `+` form returned, while the broad 0.1 form and `{loose}` remain gone.",
-      "why": "0.1 shaped lists with `+` continuation lines, `{loose}`, marker columns and task boxes. In 0.2 blank lines and content columns decide the shape: only a lone column-0 `+` directly under an item or quote can attach the next block (C2-B-240 to C2-B-253), and a line past the marker column stays in the item (writer, [rules of 0.1 that become obsolete](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md#rules-of-01-that-become-obsolete)). The 18 November ruling D1 lets the first marker fix the style of an ordered list ([#6074](https://github.com/markup-carve/carve/pull/6074), C2-B-042).",
+      "why": "0.1 shaped lists with `+` continuation lines, `{loose}`, marker columns and task boxes. In 0.2 blank lines and content columns decide the shape: only a lone column-0 `+` directly under an item or quote can attach the next block (C2-B-240 to C2-B-253), and a line past the marker column stays in the item (writer, [rules of 0.1 that become obsolete](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md#rules-of-01-that-become-obsolete)). The first marker of an ordered list fixes its style (C2-B-042).",
       "rows": ["U-014", "U-015", "U-017", "U-018", "U-019", "U-020", "U-021", "U-023", "U-025", "U-026", "U-027", "U-028", "U-029", "U-030", "U-117", "U-118", "U-119", "U-122", "U-133", "U-153", "U-159", "U-163", "U-169", "U-230", "U-237", "U-397", "U-398", "U-403", "U-404", "U-434", "U-436", "U-438", "U-444"]
     },
     {
       "key": "descriptions",
       "title": "Description lists",
+      "forYou": "Terms and descriptions own their lines by column, like list items. After `:: term`, only a line indented past the `::` continues the term; an unindented line ends it. Most changes here are nested blocks that now land inside or outside a description.",
+      "todo": "run `carve upgrade --check`, then `--write`: it fixes the indentation in most cases. Check the rows marked report below, which cover tabs in terms, `{loose}` and footnotes or lists nested in a description.",
       "summary": "Terms and descriptions own lines by column; an unindented line after a term ends it.",
       "why": "Terms and descriptions own lines by column, like list items. A term follows the continuation rule of every block but the paragraph: after `:: term` only a line indented past the column of the `::` continues it, and an unindented line ends it (C2-B-069, C2-B-076, C2-B-234).",
       "rows": ["U-123", "U-128", "U-172", "U-179", "U-180", "U-193", "U-199", "U-210", "U-215", "U-228", "U-232", "U-236", "U-239", "U-252", "U-361", "U-378", "U-379", "U-387", "U-433", "U-435"]
@@ -46,13 +63,17 @@
     {
       "key": "tables",
       "title": "Tables and captions",
+      "forYou": "The GFM separator row is gone. Header cells start with `|=`, and alignment sits on the cell, such as `|={>}`. A caption must stand directly below its table or image, and a few tab, span and cell-prefix spellings render differently.",
+      "todo": "run `carve upgrade --check`, then `--write`: it converts separator rows to `|=` header cells. Then check the rows marked report below, mostly empty cells, tabs in cells, header and footer rows, and column widths.",
       "summary": "Header cells start with `|=` and carry their alignment; the GFM separator row is gone.",
-      "why": "The GFM separator row mixed the choice of header row with column alignment. In 0.2 every pipe row is a row of cells: header cells start with `|=`, and alignment sits on the cell as `|={<}`, `|={~}` or `|={>}` ([#5091](https://github.com/markup-carve/carve/issues/5091), C2-B-171, C2-B-182). A caption line must stand directly below its table or image (C2-B-146).",
+      "why": "The GFM separator row mixed the choice of header row with column alignment. In 0.2 every pipe row is a row of cells: header cells start with `|=`, and alignment sits on the cell as `|={<}`, `|={~}` or `|={>}` (C2-B-171, C2-B-182). A caption line must stand directly below its table or image (C2-B-146).",
       "rows": ["U-055", "U-056", "U-057", "U-058", "U-059", "U-060", "U-061", "U-062", "U-063", "U-064", "U-138", "U-140", "U-147", "U-150", "U-152", "U-162", "U-165", "U-167", "U-168", "U-194", "U-214", "U-226", "U-259", "U-269", "U-271", "U-279", "U-303", "U-369", "U-377", "U-442"]
     },
     {
       "key": "inline",
       "title": "Emphasis and inline marks",
+      "forYou": "Only `/` and `*` pair on their own in 0.2. Bare `_`, `~` and `=` pairs are text, so underline, strike and highlight need the braced forms `{_x_}`, `{~x~}` and `{=x=}`. Text like `snake_case` and `~/config` stays as you typed it.",
+      "todo": "run `carve upgrade --check`, then `--write`: it rewrites bare underline, strike and highlight pairs to the braced forms. Then check the rows marked report below, such as nested or unbalanced delimiters and sigils after a letter.",
       "summary": "Only `/` and `*` pair bare; underline, strike and highlight need the braced forms.",
       "why": "Bare `_`, `~` and `=` pairs collided with prose and identifiers such as `snake_case`, `~/config` and `x =1, y= 2`. In 0.2 only `/` and `*` pair bare; underline, strike and highlight use the braced forms `{_x_}`, `{~x~}` and `{=x=}` ([technical rationale](./technical-rationale#reduce-punctuation-collisions), C2-I-043, C2-I-046).",
       "rows": ["U-065", "U-066", "U-067", "U-068", "U-069", "U-070", "U-073", "U-074", "U-143", "U-145", "U-151", "U-170", "U-198", "U-200", "U-240", "U-254", "U-255", "U-267", "U-273", "U-274", "U-365", "U-374", "U-389"]
@@ -60,6 +81,8 @@
     {
       "key": "escapes",
       "title": "Escapes",
+      "forYou": "Some text that 0.1 printed as typed reads as syntax in 0.2, for example a line that starts with `=` or a letter marker followed by one space. The tool escapes the character that would start the new reading, so the page keeps its 0.1 output.",
+      "todo": "run `carve upgrade --check`, then `--write`. You only see a new backslash in the source; nothing on this page needs a decision by hand.",
       "summary": "Text that 0.2 would read as syntax is escaped to keep the 0.1 output.",
       "why": "0.2 reads some text as syntax that 0.1 printed as typed: a line that starts with `=`, a letter marker with one space, a shortcut reference with a definition. To keep the 0.1 output, the tool escapes the character that would start the new reading.",
       "note": "::: warning Escapes may still change\nThe writer escape rules get one data-driven procedure after 0.2.0 ([#6579](https://github.com/markup-carve/carve/issues/6579)). The escaped spellings below may change with it.\n:::",
@@ -68,6 +91,8 @@
     {
       "key": "code",
       "title": "Code, math and fences",
+      "forYou": "Backticks are the only code fence in 0.2; a `~~~` fence is text. A code or math span needs its closer: an unclosed backtick run is text, where 0.1 read it as code to the end of the paragraph. Fence titles, info strings and fence closers at another indent also changed.",
+      "todo": "run `carve upgrade --check`, then `--write`: it rewrites `~~~` fences and closes unclosed spans where it can. Then check the rows marked report below, such as tabs in code and unclosed runs that no 0.2 source can spell.",
       "summary": "A code or math span needs its closer, and backticks are the only code fence.",
       "why": "A code or math span now needs its closer: an unclosed backtick run is text where 0.1 read it as code to the end of the paragraph (C2-I-017). Backticks are the only code fence; `~~~` is text (C2-B-108).",
       "rows": ["U-037", "U-049", "U-053", "U-054", "U-116", "U-127", "U-135", "U-157", "U-204", "U-238", "U-242", "U-245", "U-249", "U-258", "U-277", "U-278", "U-300", "U-368", "U-370", "U-396", "U-439", "U-440", "U-441"]
@@ -75,6 +100,8 @@
     {
       "key": "containers",
       "title": "Quotes, divs and admonitions",
+      "forYou": "Quotes, divs and line blocks follow the same paragraph and column rules as the top level. A line belongs to the container whose column it reaches, and a div label or title is read only in its place on the opener line. Comments and fences nested inside these containers can move between them.",
+      "todo": "run `carve upgrade --check`, then `--write`. Many rows here are marked report: check nested quotes, divs and line blocks by hand after the upgrade.",
       "summary": "Quotes, divs and line blocks follow the top-level paragraph and column rules.",
       "why": "Quotes, divs and line blocks follow the same paragraph and column rules as the top level, so a column-0 `+` directly under an open quote can attach the next block (C2-B-240 to C2-B-253), while a quote-prefixed `> +` stays text, and a line belongs to the container whose column it reaches. Div labels and titles are read only in their metadata slot (C2-B-119, C2-B-121).",
       "rows": ["U-016", "U-052", "U-125", "U-130", "U-178", "U-186", "U-195", "U-209", "U-219", "U-222", "U-241", "U-247", "U-263", "U-264", "U-265", "U-276", "U-380", "U-381", "U-382", "U-383", "U-384", "U-385", "U-386", "U-437", "U-447"]
@@ -82,6 +109,8 @@
     {
       "key": "attributes",
       "title": "Attributes",
+      "forYou": "An attribute line applies only to the block on the next line. An attribute block in running text attaches only to a span, link, image, code span, math, footnote reference, symbol or closed emphasis. Attribute text that 0.1 dropped without a trace now stays visible.",
+      "todo": "run `carve upgrade --check`, then `--write`: it moves or removes attribute lines that reach no block. Check the rows marked report below if you rely on attribute order or on empty `class` and `rel` values.",
       "summary": "Attribute lines apply to the next block only, and attribute text 0.1 dropped stays visible.",
       "why": "An attribute line applies only to the block on the next line, and an attribute block in running text attaches only to a span, link, image, code span, math, footnote reference, symbol or closed emphasis (C2-B-091, C2-I-036). Attribute text that 0.1 dropped without a trace now stays visible.",
       "rows": ["U-031", "U-032", "U-033", "U-034", "U-035", "U-036", "U-137", "U-141", "U-142", "U-192", "U-197", "U-211", "U-256", "U-275", "U-282", "U-283", "U-392"]
@@ -89,13 +118,17 @@
     {
       "key": "links",
       "title": "Links, references and definitions",
+      "forYou": "Link and reference definitions stand at column 0, outside quotes and list items. When a label is defined twice, the first definition wins. Reference labels may wrap across lines, so hard-wrapped prose keeps its links.",
+      "todo": "run `carve upgrade --check`, then `--write`: it moves definitions and resolves duplicates. Then check the rows marked report below, mostly empty links, unresolved references and cross-references to headings.",
       "summary": "Definitions stand at column 0, the first duplicate wins, and reference labels may wrap.",
-      "why": "Definitions stand at column 0 outside quotes and items (C2-B-081), and a duplicate definition no longer replaces the first one. Reference labels may wrap across a line break, so hard-wrapping prose no longer turns a reference into literal brackets ([#1092](https://github.com/markup-carve/carve/issues/1092)).",
+      "why": "Definitions stand at column 0 outside quotes and items (C2-B-081), and a duplicate definition no longer replaces the first one. Reference labels may wrap across a line break, so hard-wrapping prose no longer turns a reference into literal brackets.",
       "rows": ["U-038", "U-039", "U-040", "U-041", "U-075", "U-131", "U-132", "U-134", "U-158", "U-161", "U-164", "U-166", "U-171", "U-175", "U-187", "U-206", "U-221", "U-234", "U-235", "U-280", "U-281", "U-284", "U-285", "U-286", "U-445", "U-340", "U-367", "U-371", "U-376", "U-429", "U-443"]
     },
     {
       "key": "footnotes",
       "title": "Footnotes",
+      "forYou": "A footnote body owns only its indented continuation lines; an unindented line after it starts a new block. A footnote mark inside link text is written after the link.",
+      "todo": "run `carve upgrade --check`, then `--write`: it indents footnote bodies where needed. Then check the rows marked report below, such as footnote marks in links and unresolved references.",
       "summary": "A footnote body owns only its indented continuation.",
       "why": "A footnote body owns only its indented continuation, so an unindented line after it starts a new block (C2-B-081, C2-B-087). A footnote mark inside link text is written after the link anchor (C2-H-088).",
       "rows": ["U-042", "U-124", "U-154", "U-160", "U-177", "U-207", "U-213", "U-218", "U-223", "U-229", "U-244", "U-246", "U-250", "U-251", "U-253", "U-388"]
@@ -103,20 +136,26 @@
     {
       "key": "comments",
       "title": "Comments",
+      "forYou": "A `%%` line comment now runs to the end of its line and hides every closer on it, so `[a %% b](/u)` is no longer a link. `%%` directly after the opener of a bracket or braced form is text. Comment fences inside quotes, lists and footnotes changed as well.",
+      "todo": "run `carve upgrade --check`, then `--write`: where the HTML check passes, it rewrites such comments as braced `{% %}` comments. Then check the rows marked report below.",
       "summary": "A `%%` comment runs to the end of its line; comment fences and frames changed.",
-      "why": "In 0.1 a `%%` line comment ended at the first closer of its frame, so `[a %% b](/u)` was still a link. The 18 November ruling D2 makes a line comment take every closer on its line, and `%%` directly after the opener of a bracket or braced form is text ([#6074](https://github.com/markup-carve/carve/pull/6074), C2-I-023, C2-I-024). Where the HTML check passes, the tool rewrites such a comment as a braced `{% %}` comment.",
+      "why": "In 0.1 a `%%` line comment ended at the first closer of its frame, so `[a %% b](/u)` was still a link. In 0.2 a line comment takes every closer on its line, and `%%` directly after the opener of a bracket or braced form is text (C2-I-023, C2-I-024). Where the HTML check passes, the tool rewrites such a comment as a braced `{% %}` comment.",
       "rows": ["U-050", "U-072", "U-129", "U-155", "U-216", "U-224", "U-227", "U-243", "U-362", "U-364", "U-390", "U-391", "U-393", "U-394", "U-395", "U-399", "U-400", "U-401", "U-402", "U-405", "U-406", "U-407", "U-426", "U-432", "U-448"]
     },
     {
       "key": "metadata",
       "title": "Metadata and frontmatter",
+      "forYou": "Frontmatter on line 1 reads as before. New in 0.2, a typed `---yaml`, `---toml` or `---json` opener can start a metadata block later in the document; a bare `---` after line 1 stays text.",
+      "todo": "nothing; frontmatter and text in your 0.1 files keep their meaning.",
       "summary": "Line-1 frontmatter reads as before; typed metadata blocks are new.",
-      "why": "Line-1 frontmatter reads as in 0.1. New in 0.2.0, a typed `---yaml`, `---toml` or `---json` opener may start an opaque metadata block after line 1, following a blank line or top-level attribute lines; a bare `---` after line 1 stays text ([#6324](https://github.com/markup-carve/carve/issues/6324), C2-B-231 to C2-B-233). See [metadata blocks](./metadata-blocks).",
+      "why": "Line-1 frontmatter reads as in 0.1. New in 0.2.0, a typed `---yaml`, `---toml` or `---json` opener may start an opaque metadata block after line 1, following a blank line or top-level attribute lines; a bare `---` after line 1 stays text (C2-B-231 to C2-B-233). See [metadata blocks](./metadata-blocks).",
       "rows": ["U-047", "U-048"]
     },
     {
       "key": "includes",
       "title": "Includes",
+      "forYou": "An include directive is a block of its own: there is no inline include, and the line below a directive starts a new block. Ids are not renamed across files, and footnote labels resolve per file.",
+      "todo": "run `carve upgrade --check`, then `--write`. Most rows here are marked report: check pages that include other files, especially without a resolver.",
       "summary": "An include directive is a block of its own, with no inline include.",
       "why": "An include directive is a block of its own: there is no inline include, and the line below a directive starts a new block (C2-N-002, C2-B-156). Ids are not renamed across files and footnote labels resolve per file (C2-N-055, C2-N-057).",
       "rows": ["U-011", "U-184", "U-289", "U-290", "U-291", "U-292", "U-301", "U-302", "U-360"]
@@ -124,15 +163,19 @@
     {
       "key": "html",
       "title": "Raw HTML and render options",
+      "forYou": "Raw HTML blocks and spans are escaped in 0.2 unless the site turns on the `rawHtml` option. A 0.1 options object does not carry over as it is. This page matters most to whoever runs the site or tool that renders your files.",
+      "todo": "run `carve upgrade --check`; it reports raw HTML and render options. Decide with the site owner whether `rawHtml` stays off, and review every render option instead of reusing the 0.1 options.",
       "summary": "Raw HTML is escaped unless the host turns on `rawHtml`.",
-      "why": "Raw HTML passthrough was a trusted-content default in 0.1: a host that rendered user input and forgot the flag shipped an XSS hole. In 0.2 `rawHtml` defaults to false, and raw blocks and spans are escaped unless the host opts in ([#2683](https://github.com/markup-carve/carve/issues/2683), C2-H-050, C2-H-051). Review every render option instead of reusing a 0.1 options object.",
+      "why": "Raw HTML passthrough was a trusted-content default in 0.1: a host that rendered user input and forgot the flag shipped an XSS hole. In 0.2 `rawHtml` defaults to false, and raw blocks and spans are escaped unless the host opts in (C2-H-050, C2-H-051). Review every render option instead of reusing a 0.1 options object.",
       "rows": ["U-076", "U-077", "U-078", "U-079", "U-248", "U-262", "U-287", "U-288", "U-293", "U-341", "U-420"]
     },
     {
       "key": "extensions",
       "title": "Extensions and tabs",
+      "forYou": "Extensions have explicit source forms in 0.2, such as `:wiki[...]` and `:cite[...]`, instead of reading core syntax. Tab groups have a fixed contract, with `selected` and a static mode, and a group counts only when every block in it is a tab. A leaf form `::name[label]` alone on a line is a block.",
+      "todo": "run `carve upgrade --check`, then `--write`. If your 0.1 site registered the wikilinks or `samp` extension, add `--registered-extension wikilinks` or `--registered-extension samp`. Then check the rows marked report below, such as wiki-style references, autolinks, citations and tab groups.",
       "summary": "Extensions get explicit source forms, and tab groups claim only blocks that are all tabs.",
-      "why": "The 18 November rulings D3 to D7 give extensions explicit source forms such as `:wiki[...]` and `:cite[...]`, and a tabs contract with `selected` and static output, in place of host extensions that read core syntax ([#6070](https://github.com/markup-carve/carve/pull/6070)). The later leaf form `::name[label]` alone on a line is a block in 0.2 (C2-B-238, C2-H-218). In 0.1 its first colon stayed text and the rest was an inline extension, so inspect existing lines before upgrading. An unclaimed leaf still keeps its label in a `<div class=\"ext-NAME\">`. The extension mechanism is still provisional.",
+      "why": "0.2 gives extensions explicit source forms such as `:wiki[...]` and `:cite[...]`, and tab groups a contract with `selected` and static output, in place of host extensions that read core syntax. The leaf form `::name[label]` alone on a line is a block in 0.2 (C2-B-238, C2-H-218). In 0.1 its first colon stayed text and the rest was an inline extension, so inspect existing lines before upgrading. An unclaimed leaf still keeps its label in a `<div class=\"ext-NAME\">`. The extension mechanism is still provisional.",
       "rows": ["U-408", "U-409", "U-410", "U-411", "U-412", "U-413", "U-414", "U-415", "U-416", "U-417", "U-418", "U-419", "U-423", "U-424", "U-425", "U-449", "U-427", "U-428", "U-446"]
     },
     {
@@ -162,6 +205,8 @@
     {
       "key": "cli",
       "title": "Command line and lint",
+      "forYou": "Most 0.1 flags keep their names, and each engine offers the same shared 0.2 commands. Some flags moved to new commands, and `carve lint` now fails a CI job only for a warning or an error, not for a hint.",
+      "todo": "update scripts and CI jobs with the flag table below, and pin the engine version where CI runs `carve fmt --check`.",
       "summary": "The shared 0.2 commands, the flags that moved, and the new lint exit status.",
       "why": "[Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md) specifies the 0.2 commands every engine offers: `render`, `ast`, `fmt`, `lint`, `diagnostics`, `import`, `migrate-ast`, `flatten`, `fix` and `merge`. The reference engine adds `upgrade`.",
       "note": "::: warning fmt output may change in 0.2.x\nAny 0.2.x release may write different `carve fmt` bytes for the same input while the writer escape procedure is rebuilt ([#6579](https://github.com/markup-carve/carve/issues/6579)). The output still parses to the same tree, and running `fmt` on its own output changes nothing, unless `fmt` reports a loss or refuses the input. Pin the exact engine version where CI runs `carve fmt --check`, and commit the `fmt --write` rewrite after an upgrade on its own.\n:::",
@@ -171,12 +216,18 @@
     {
       "key": "ast",
       "title": "The AST tree",
+      "forYou": "This page is for tools that store or read Carve syntax trees. Stored trees move to AST 3.0; Carve 0.2.0 wrote 2.0. Authors who only keep `.crv` files have nothing to do here.",
+      "todo": "run `migrateTree` or `carve migrate-ast` on stored trees before a strict decoder reads them, and validate the result.",
       "summary": "Stored trees move to AST 3.0 (Carve 0.2.0 wrote 2.0); every tree and field change.",
-      "why": "An AST 1.x reader refused any higher minor version, so every schema change was a flag day. AST 2.0 gives every node a must-ignore `data` slot, one node grammar and one reference model, so a later minor stays readable ([#3598](https://github.com/markup-carve/carve/issues/3598)).",
+      "why": "An AST 1.x reader refused any higher minor version, so every schema change was a flag day. AST 2.0 gives every node a must-ignore `data` slot, one node grammar and one reference model, so a later minor stays readable.",
       "body": "Stored trees need the current schema: run `migrateTree` or `carve migrate-ast` before a strict decoder reads them, and validate the result. Carve 0.2.1 moved the contract to AST 3.0, whose one change is node identity as the core `id` field (rows T-054 to T-057); the same call migrates a 2.x tree. Source spelling moved out of the tree into the [source layout](./ast-source-layout) sidecar. Each row below is a tree change from the [tree and field migration index](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#tree-and-field-migration-index); a field marked dropped does not survive a tree-only migration."
     }
   ]
 ,
+  "rowNotes": {
+    "U-425": "only if your 0.1 site registered the `samp` extension: run `carve upgrade --write --registered-extension samp`, which rewrites it as shown. Without that flag the tool leaves the line as it is. In 0.2 the span writes `<samp>` only where the site registers `carve.semanticSpan`; without it the output is `<span samp=\"\">`.",
+    "U-449": "only if your 0.1 site registered the semantic span extension, change the line to the span form shown. `carve upgrade --write --registered-extension samp` does it for you: `samp` names the whole 0.1 semantic span extension, so the same flag rewrites `:kbd[...]`, `:abbr[...]` and the others. In 0.2 `kbd`, `abbr` and `time` spans write their elements in core, while `var`, `cite`, `dfn` and `samp` need `carve.semanticSpan` registered."
+  },
   "samples": {
     "U-445": "the attribute block is intentionally literal text after both brackets are escaped at the old shared depth cap",
     "U-068": "the 0.1 source has the same finding: the sample is a fragment",

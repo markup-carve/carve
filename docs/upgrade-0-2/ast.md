@@ -6,7 +6,13 @@ description: "Upgrading from 0.1: Stored trees move to AST 3.0 (Carve 0.2.0 wrot
 
 # The AST tree {#ast}
 
-An AST 1.x reader refused any higher minor version, so every schema change was a flag day. AST 2.0 gives every node a must-ignore `data` slot, one node grammar and one reference model, so a later minor stays readable ([#3598](https://github.com/markup-carve/carve/issues/3598)).
+::: info What changes for you
+This page is for tools that store or read Carve syntax trees. Stored trees move to AST 3.0; Carve 0.2.0 wrote 2.0. Authors who only keep `.crv` files have nothing to do here.
+
+**What to do:** Run `migrateTree` or `carve migrate-ast` on stored trees before a strict decoder reads them, and validate the result.
+:::
+
+An AST 1.x reader refused any higher minor version, so every schema change was a flag day. AST 2.0 gives every node a must-ignore `data` slot, one node grammar and one reference model, so a later minor stays readable.
 
 Stored trees need the current schema: run `migrateTree` or `carve migrate-ast` before a strict decoder reads them, and validate the result. Carve 0.2.1 moved the contract to AST 3.0, whose one change is node identity as the core `id` field (rows T-054 to T-057); the same call migrates a 2.x tree. Source spelling moved out of the tree into the [source layout](../ast-source-layout) sidecar. Each row below is a tree change from the tree and field migration index; a field marked dropped does not survive a tree-only migration.
 

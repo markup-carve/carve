@@ -6,9 +6,19 @@ description: "Upgrading from 0.1: Attribute lines apply to the next block only, 
 
 # Attributes {#attributes}
 
-An attribute line applies only to the block on the next line, and an attribute block in running text attaches only to a span, link, image, code span, math, footnote reference, symbol or closed emphasis (C2-B-091, C2-I-036). Attribute text that 0.1 dropped without a trace now stays visible.
+::: info What changes for you
+An attribute line applies only to the block on the next line. An attribute block in running text attaches only to a span, link, image, code span, math, footnote reference, symbol or closed emphasis. Attribute text that 0.1 dropped without a trace now stays visible.
+
+**What to do:** Run `carve upgrade --check`, then `--write`: it moves or removes attribute lines that reach no block. Check the rows marked report below if you rely on attribute order or on empty `class` and `rel` values.
+:::
+
+An attribute line applies only to the block on the next line, and an attribute block in running text attaches only to a span, link, image, code span, math, footnote reference, symbol or closed emphasis. Attribute text that 0.1 dropped without a trace now stays visible.
+
+<small>Spec: C2-B-091, C2-I-036</small>
 
 **U-031** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Attribute line above a blank line
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -24,6 +34,8 @@ Paragraph.
 
 **U-032** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Attribute block over several lines
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 {.a
@@ -37,6 +49,8 @@ Paragraph.
 :::
 
 **U-033** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Attribute line between two items
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -56,6 +70,8 @@ Paragraph.
 
 **U-034** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Attribute line that reaches no block
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 Paragraph.
@@ -69,6 +85,8 @@ Paragraph.
 
 **U-035** <Badge type="info" text="none" /> <Badge type="warning" text="silent" /> Glued and stacked attribute blocks, empty braces
 
+**What to do:** Nothing; keep the source as it is.
+
 ::: compare no-render
 ```text
 {.a}{#b}
@@ -80,7 +98,8 @@ Paragraph.
 :::
 
 **U-036** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Order of attributes in HTML
-Tool: Review by hand.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -95,7 +114,9 @@ Paragraph.
 ```
 :::
 
-**U-137** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-090, C2-B-100, and C2-B-101, `- {k}` writes an empty item in 0.1; `- {.k}` then `tail` leaves `tail` outside that item.
+**U-137** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `- {k}` writes an empty item in 0.1; `- {.k}` then `tail` leaves `tail` outside that item.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -106,7 +127,11 @@ Paragraph.
 ```
 :::
 
-**U-141** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-090, C2-B-095, and C2-B-101, `> {k}` followed by `t` writes an empty quote and a paragraph in 0.1. The multiline `{.x` then `.y}` form under `- >` is also consumed. In a doubly quoted item, `> > - {.x` then `> >    .y}` leaves an empty item and a following paragraph in 0.1.
+<small>Spec: C2-B-090, C2-B-100, C2-B-101</small>
+
+**U-141** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `> {k}` followed by `t` writes an empty quote and a paragraph in 0.1. The multiline `{.x` then `.y}` form under `- >` is also consumed. In a doubly quoted item, `> > - {.x` then `> >    .y}` leaves an empty item and a following paragraph in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -120,7 +145,11 @@ t
 ```
 :::
 
-**U-142** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-090, C2-B-100, and C2-B-101, `:: t` then `: {empty}` then `flush` writes an empty description body and a following paragraph in 0.1.
+<small>Spec: C2-B-090, C2-B-095, C2-B-101</small>
+
+**U-142** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: t` then `: {empty}` then `flush` writes an empty description body and a following paragraph in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -133,7 +162,11 @@ t
 ```
 :::
 
-**U-192** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-A-037, `[]{:r lang}` writes an empty `lang` attribute.
+<small>Spec: C2-B-090, C2-B-100, C2-B-101</small>
+
+**U-192** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `[]{:r lang}` writes an empty `lang` attribute.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -144,7 +177,11 @@ t
 ```
 :::
 
-**U-197** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-090, C2-B-095, and C2-B-101, `- a` then `  {.k}` then `# H` consumes the attribute without attaching it.
+<small>Spec: C2-A-037</small>
+
+**U-197** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `- a` then `  {.k}` then `# H` consumes the attribute without attaching it.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -159,7 +196,11 @@ t
 ```
 :::
 
-**U-211** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-090 and C2-B-095, `{.a` then `.b}` then a blank line and `paragraph` attaches both classes to the paragraph in 0.1.
+<small>Spec: C2-B-090, C2-B-095, C2-B-101</small>
+
+**U-211** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `{.a` then `.b}` then a blank line and `paragraph` attaches both classes to the paragraph in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -174,7 +215,11 @@ paragraph
 ```
 :::
 
-**U-256** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-119 and C2-I-090, `# H {#id .cls}` and `{%~{#i}` expose a tag inside a failed brace attribute in 0.1.
+<small>Spec: C2-B-090, C2-B-095</small>
+
+**U-256** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `# H {#id .cls}` and `{%~{#i}` expose a tag inside a failed brace attribute in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -185,7 +230,11 @@ paragraph
 ```
 :::
 
-**U-275** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-035 and C2-I-036, a valid attribute block that attaches to nothing in running text: `a {#id} b`, `x {.c #id} y`; with straight quotes, `{k=""}x`; with a bracket in a value, `{title="[a"}](u)`
+<small>Spec: C2-I-119, C2-I-090</small>
+
+**U-275** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A valid attribute block that attaches to nothing in running text: `a {#id} b`, `x {.c #id} y`; with straight quotes, `{k=""}x`; with a bracket in a value, `{title="[a"}](u)`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -196,8 +245,11 @@ a \{#id} b
 ```
 :::
 
-**U-282** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-042, an empty or blank `class` value: `{class=""}` above `p`, `{class=" "}`
-Tool: An empty value adds no class, so no element carries `class=""`: `<p>p</p>`. No 0.2 source writes the empty attribute.
+<small>Spec: C2-I-035, C2-I-036</small>
+
+**U-282** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> An empty or blank `class` value: `{class=""}` above `p`, `{class=" "}`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. An empty value adds no class, so no element carries `class=""`: `<p>p</p>`. No 0.2 source writes the empty attribute.
 
 ::: compare no-render
 ```text
@@ -209,8 +261,11 @@ p
 ```
 :::
 
-**U-283** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-167, an empty `rel` on a link: `[x](/u){rel=""}`
-Tool: A link carries no `rel` when nobody gives a word: `<a href="/u">x</a>`. No 0.2 source writes the empty attribute.
+<small>Spec: C2-I-042</small>
+
+**U-283** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> An empty `rel` on a link: `[x](/u){rel=""}`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. A link carries no `rel` when nobody gives a word: `<a href="/u">x</a>`. No 0.2 source writes the empty attribute.
 
 ::: compare no-render
 ```text
@@ -221,7 +276,11 @@ Tool: A link carries no `rel` when nobody gives a word: `<a href="/u">x</a>`. No
 ```
 :::
 
+<small>Spec: C2-H-167</small>
+
 **U-392** <Badge type="info" text="none" /> <Badge type="warning" text="silent" /> An uppercase attribute name: `{CLASS=z}` on a line block. 0.1 writes `CLASS="z line-block"`; 0.2 writes `class="z line-block"`, the same HTML attribute.
+
+**What to do:** Nothing; keep the source as it is.
 
 :::: compare no-render
 ```text

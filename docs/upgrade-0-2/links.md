@@ -6,9 +6,19 @@ description: "Upgrading from 0.1: Definitions stand at column 0, the first dupli
 
 # Links, references and definitions {#links}
 
-Definitions stand at column 0 outside quotes and items (C2-B-081), and a duplicate definition no longer replaces the first one. Reference labels may wrap across a line break, so hard-wrapping prose no longer turns a reference into literal brackets ([#1092](https://github.com/markup-carve/carve/issues/1092)).
+::: info What changes for you
+Link and reference definitions stand at column 0, outside quotes and list items. When a label is defined twice, the first definition wins. Reference labels may wrap across lines, so hard-wrapped prose keeps its links.
+
+**What to do:** Run `carve upgrade --check`, then `--write`: it moves definitions and resolves duplicates. Then check the rows marked report below, mostly empty links, unresolved references and cross-references to headings.
+:::
+
+Definitions stand at column 0 outside quotes and items, and a duplicate definition no longer replaces the first one. Reference labels may wrap across a line break, so hard-wrapping prose no longer turns a reference into literal brackets.
+
+<small>Spec: C2-B-081</small>
 
 **U-038** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Definition inside a quote or an item
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -29,6 +39,8 @@ Outside [ref][].
 
 **U-039** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Indented definition at the top level
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 Text [a][].
@@ -43,6 +55,8 @@ Text [a][].
 :::
 
 **U-040** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Duplicate link definition
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -60,6 +74,8 @@ Text [a][].
 
 **U-041** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Duplicate abbreviation definition
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 *[HTML]: First
@@ -75,6 +91,8 @@ HTML here.
 :::
 
 **U-075** <Badge type="info" text="none" /> References that read the same
+
+**What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
 ```text
@@ -95,8 +113,9 @@ See [^n](/u).
 ```
 :::
 
-**U-131** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-081 and C2-B-083, `* [d]:` writes an empty list item. A nested item with a definition can also leave a following colon line outside the list.
-Tool: The tool replaces a consumed definition with `{% %}` and releases a following colon when the complete HTML check passes. Review other shapes.
+**U-131** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `* [d]:` writes an empty list item. A nested item with a definition can also leave a following colon line outside the list.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The tool replaces a consumed definition with `{% %}` and releases a following colon when the complete HTML check passes. Review other shapes.
 
 ::: compare no-render
 ```text
@@ -109,8 +128,11 @@ Tool: The tool replaces a consumed definition with `{% %}` and releases a follow
 ```
 :::
 
-**U-132** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-081 and C2-B-083, `[r]:` writes no HTML.
-Tool: Review the definition.
+<small>Spec: C2-B-081, C2-B-083</small>
+
+**U-132** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `[r]:` writes no HTML.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the definition.
 
 ::: compare no-render
 ```text
@@ -121,8 +143,11 @@ Tool: Review the definition.
 ```
 :::
 
-**U-134** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-032 and C2-B-081, `> [f]:` writes one empty block quote.
-Tool: Review the quote.
+<small>Spec: C2-B-081, C2-B-083</small>
+
+**U-134** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `> [f]:` writes one empty block quote.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the quote.
 
 ::: compare no-render
 ```text
@@ -133,8 +158,11 @@ Tool: Review the quote.
 ```
 :::
 
-**U-158** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-085, the unresolved reference `[\[][]` is written as typed, backslash included, in 0.1.
-Tool: Review the unresolved reference.
+<small>Spec: C2-B-032, C2-B-081</small>
+
+**U-158** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> The unresolved reference `[\[][]` is written as typed, backslash included, in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the unresolved reference.
 
 ::: compare no-render
 ```text
@@ -145,8 +173,11 @@ Tool: Review the unresolved reference.
 ```
 :::
 
-**U-161** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-067,C2-B-083: in 0.1, `![][a ⏎ b]` writes `<p>![][a ⏎ b]</p>`.
-Tool: Review.
+<small>Spec: C2-H-085</small>
+
+**U-161** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `![][a ⏎ b]` wrote `<p>![][a ⏎ b]</p>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -158,8 +189,11 @@ b]
 ```
 :::
 
-**U-164** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-101 and C2-H-161: in 0.1, `[](⟨U+202E⟩javascript:)` writes `<p><a href="⟨U+202E⟩javascript:"></a></p>`. An authored attribute that is no URL sink, `*x*{k="..."}` with U+202E before `javascript:x`, kept its value in 0.1 too.
-Tool: Review.
+<small>Spec: C2-I-067, C2-B-083</small>
+
+**U-164** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `[](⟨U+202E⟩javascript:)` wrote `<p><a href="⟨U+202E⟩javascript:"></a></p>`. An authored attribute that is no URL sink, `*x*{k="..."}` with U+202E before `javascript:x`, kept its value in 0.1 too.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -170,8 +204,11 @@ Tool: Review.
 ```
 :::
 
-**U-166** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-078: in 0.1, `[][@a]` writes `<p>[][@a]</p>`.
-Tool: Review.
+<small>Spec: C2-H-101, C2-H-161</small>
+
+**U-166** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `[][@a]` wrote `<p>[][@a]</p>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -182,8 +219,11 @@ Tool: Review.
 ```
 :::
 
-**U-171** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-157,C2-B-197: in 0.1, `![ ⏎ ]()` writes `<img src="" alt=" ⏎ ">`.
-Tool: Review.
+<small>Spec: C2-I-078</small>
+
+**U-171** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `![ ⏎ ]()` wrote `<img src="" alt=" ⏎ ">`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -196,8 +236,11 @@ Tool: Review.
 ```
 :::
 
-**U-175** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-067,C2-I-068: in 0.1, `[]( )` writes `<p><a href=""></a></p>`.
-Tool: Review.
+<small>Spec: C2-B-157, C2-B-197</small>
+
+**U-175** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `[]( )` wrote `<p><a href=""></a></p>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -208,7 +251,11 @@ Tool: Review.
 ```
 :::
 
-**U-187** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An at-sign bracket definition is a definition under 0.2 under C2-B-083,C2-I-091
+<small>Spec: C2-I-067, C2-I-068</small>
+
+**U-187** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An at-sign bracket definition is a definition under 0.2
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -219,8 +266,11 @@ Tool: Review.
 ```
 :::
 
-**U-206** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-095 and C2-H-096, `# *Setup*` then `See </#Setup>.` writes a link with a bold `Setup` label in 0.1.
-Tool: Review the cross-reference display.
+<small>Spec: C2-B-083, C2-I-091</small>
+
+**U-206** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `# *Setup*` then `See </#Setup>.` writes a link with a bold `Setup` label in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the cross-reference display.
 
 ::: compare no-render
 ```text
@@ -233,8 +283,11 @@ C2-H-095 and C2-H-096 render a resolved cross-reference with the heading plain t
 ```
 :::
 
-**U-221** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-069, a link with a quoted title crossing a line break writes a link whose HTML title contains that line break in 0.1.
-Tool: Review the title; joining it onto one line gives a link whose title holds a space instead of the line break.
+<small>Spec: C2-H-095, C2-H-096</small>
+
+**U-221** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A link with a quoted title crossing a line break writes a link whose HTML title contains that line break in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the title; joining it onto one line gives a link whose title holds a space instead of the line break.
 
 ::: compare no-render
 ```text
@@ -246,7 +299,11 @@ The tail holds a line break and is no tail (C2-I-069), so the source is paragrap
 ```
 :::
 
-**U-234** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-079 and C2-I-085, `[\\^][]` writes a literal backslash and caret in 0.1.
+<small>Spec: C2-I-069</small>
+
+**U-234** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `[\\^][]` writes a literal backslash and caret in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -258,8 +315,11 @@ The tail holds a line break and is no tail (C2-I-069), so the source is paragrap
 ```
 :::
 
-**U-235** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-081 and C2-B-083, `* * [d]: u` then a two-space `:` writes an empty nested item and a colon outside it in 0.1.
-Tool: Write an empty comment in the nested item and a blank line before the colon: the structure is the 0.1 one, but the colon is `<p>:</p>` where 0.1 wrote it bare (C2-H-034, U-019).
+<small>Spec: C2-I-079, C2-I-085</small>
+
+**U-235** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `* * [d]: u` then a two-space `:` writes an empty nested item and a colon outside it in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Write an empty comment in the nested item and a blank line before the colon: the structure is the 0.1 one, but the colon is `<p>:</p>` where 0.1 wrote it bare (U-019).
 
 ::: compare no-render
 ```text
@@ -273,7 +333,11 @@ Tool: Write an empty comment in the nested item and a blank line before the colo
 ```
 :::
 
-**U-280** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-079 and C2-I-084, a tab inside a reference label, `[t][a`, a tab, `b]`, with the definition `[a b]: /u`; a tab inside a heading, `# A`, a tab, `B`, with the reference `[A B][]`
+<small>Spec: C2-B-081, C2-B-083, C2-H-034</small>
+
+**U-280** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A tab inside a reference label, `[t][a`, a tab, `b]`, with the definition `[a b]: /u`; a tab inside a heading, `# A`, a tab, `B`, with the reference `[A B][]`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -289,7 +353,11 @@ Tool: Write an empty comment in the nested item and a blank line before the colo
 ```
 :::
 
-**U-281** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-084, a reference whose only target is a heading inside a quote: `> # Quoted`, a blank line, `[Quoted][]`
+<small>Spec: C2-I-079, C2-I-084</small>
+
+**U-281** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A reference whose only target is a heading inside a quote: `> # Quoted`, a blank line, `[Quoted][]`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -304,7 +372,11 @@ Tool: Write an empty comment in the nested item and a blank line before the colo
 ```
 :::
 
-**U-284** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-067, a no-break space inside a link destination: `[t](u`, U+202F, `v)`; U+00A0 the same
+<small>Spec: C2-I-084</small>
+
+**U-284** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A no-break space inside a link destination: `[t](u`, U+202F, `v)`; U+00A0 the same
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -315,7 +387,11 @@ Tool: Write an empty comment in the nested item and a blank line before the colo
 ```
 :::
 
-**U-285** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-083 and C2-I-067, a narrow no-break space before the destination of a link definition: `[a]: `, U+202F, `/u`, then `[a][]`
+<small>Spec: C2-I-067</small>
+
+**U-285** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A narrow no-break space before the destination of a link definition: `[a]: `, U+202F, `/u`, then `[a][]`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -331,7 +407,11 @@ Tool: Write an empty comment in the nested item and a blank line before the colo
 ```
 :::
 
-**U-286** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-118, an attributed bracket span around 200 more opening brackets: 201 `[`, `x`, 201 `]`, `{.a}`
+<small>Spec: C2-B-083, C2-I-067</small>
+
+**U-286** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An attributed bracket span around 200 more opening brackets: 201 `[`, `x`, 201 `]`, `{.a}`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -342,7 +422,11 @@ Tool: Write an empty comment in the nested item and a blank line before the colo
 ```
 :::
 
-**U-340** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-079, a footnote label of spaces: `[^ ]: x`, a blank line, `a[^ ]`; a link label of spaces, `[t][ ]` with `[ ]: /u`; three spaces or a tab the same
+<small>Spec: C2-I-118</small>
+
+**U-340** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A footnote label of spaces: `[^ ]: x`, a blank line, `a[^ ]`; a link label of spaces, `[t][ ]` with `[ ]: /u`; three spaces or a tab the same
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -357,7 +441,11 @@ a[^blank]
 ```
 :::
 
-**U-367** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-H-096, a cross-reference to a figure whose caption label is a tag: `{#t}`, `![a](u)`, `^ #y#`, then `</#t>`
+<small>Spec: C2-I-079</small>
+
+**U-367** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A cross-reference to a figure whose caption label is a tag: `{#t}`, `![a](u)`, `^ #y#`, then `</#t>`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -376,8 +464,11 @@ a[^blank]
 ```
 :::
 
-**U-371** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-085 and C2-H-139, attribute blocks glued to an unresolved reference: `[x][no]{.c}{#i}`
-Tool: Merged and written as one block in the fixed order, `<p>[x][no]{#i .c}</p>`, so the HTML is a function of the tree; candidate 7 had restored the typed form from a sidecar fact, which is gone. Review.
+<small>Spec: C2-H-096</small>
+
+**U-371** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Attribute blocks glued to an unresolved reference: `[x][no]{.c}{#i}`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Merged and written as one block in the fixed order, `<p>[x][no]{#i .c}</p>`, so the HTML is a function of the tree; candidate 7 had restored the typed form from a sidecar fact, which is gone. Review.
 
 ::: compare no-render
 ```text
@@ -388,7 +479,11 @@ Tool: Merged and written as one block in the fixed order, `<p>[x][no]{#i .c}</p>
 ```
 :::
 
+<small>Spec: C2-I-085, C2-H-139</small>
+
 **U-376** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Every space after the colon of an abbreviation definition is separator in 0.1: `*[HTML]:  Hyper Text` gives the title `Hyper Text`; 0.2 keeps the second space in the title.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -403,7 +498,9 @@ HTML
 ```
 :::
 
-**U-429** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> # Intro ⏎ ⏎ See </#intro>. (`carve upgrade --migrate`)
+**U-429** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `# Intro ⏎ ⏎ See </#intro>.` (`carve upgrade --migrate`)
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -420,6 +517,8 @@ See </#Intro>.
 
 **U-443** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An indented line below an abbreviation definition, `*[A]: B`, then `  x`
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 *[A]: B
@@ -432,7 +531,9 @@ x
 ```
 :::
 
-**U-445** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-118, 200 nested attributed bracket spans, with the innermost `[x]{.a}` beyond the 0.1 shared depth cap
+**U-445** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> 200 nested attributed bracket spans, with the innermost `[x]{.a}` beyond the 0.1 shared depth cap
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -443,5 +544,7 @@ x
 [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\[x\]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}
 ```
 :::
+
+<small>Spec: C2-I-118</small>
 
 **Specification (external):** [upgrade guide, Definitions](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#definitions); [upgrade guide, References and footnotes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#references-and-footnotes); [upgrade guide, Measured rendering changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#measured-rendering-changes); [upgrade guide, Other measured rendering changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#other-measured-rendering-changes); [upgrade guide, Further measured rewrites](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#further-measured-rewrites); [upgrade guide, Remaining measured source changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#remaining-measured-source-changes); [upgrade guide, Differences to 0.1 that stay, 17 November 2026](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#differences-to-01-that-stay-17-november-2026); [upgrade guide, Kept and recorded](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#kept-and-recorded); [upgrade guide, Rulings of 17 November 2026, 13:55](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#rulings-of-17-november-2026-1355); [upgrade guide, Replay gap rulings](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#replay-gap-rulings); [upgrade guide, Extension rulings of 19 November](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#extension-rulings-of-19-november); [upgrade guide, Rulings of 24 November 2026](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#rulings-of-24-november-2026).

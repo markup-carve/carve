@@ -6,9 +6,19 @@ description: "Upgrading from 0.1: Terms and descriptions own lines by column; an
 
 # Description lists {#descriptions}
 
-Terms and descriptions own lines by column, like list items. A term follows the continuation rule of every block but the paragraph: after `:: term` only a line indented past the column of the `::` continues it, and an unindented line ends it (C2-B-069, C2-B-076, C2-B-234).
+::: info What changes for you
+Terms and descriptions own their lines by column, like list items. After `:: term`, only a line indented past the `::` continues the term; an unindented line ends it. Most changes here are nested blocks that now land inside or outside a description.
 
-**U-123** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-059 and C2-B-076, `:: term` then `:  intro` then `+` then `  more` writes `more` outside the description in 0.1.
+**What to do:** Run `carve upgrade --check`, then `--write`: it fixes the indentation in most cases. Check the rows marked report below, which cover tabs in terms, `{loose}` and footnotes or lists nested in a description.
+:::
+
+Terms and descriptions own lines by column, like list items. A term follows the continuation rule of every block but the paragraph: after `:: term` only a line indented past the column of the `::` continues it, and an unindented line ends it.
+
+<small>Spec: C2-B-069, C2-B-076, C2-B-234</small>
+
+**U-123** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: term` then `:  intro` then `+` then `  more` writes `more` outside the description in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -21,7 +31,11 @@ Terms and descriptions own lines by column, like list items. A term follows the 
 ```
 :::
 
+<small>Spec: C2-B-059, C2-B-076</small>
+
 **U-128** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> ` :: t` then `: x`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -34,8 +48,9 @@ Terms and descriptions own lines by column, like list items. A term follows the 
 ```
 :::
 
-**U-172** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-066,C2-H-040: in 0.1, `{loose} ⏎ :: T` writes `<dl> ⏎   <dt>T</dt> ⏎ </dl>`.
-Tool: Review.
+**U-172** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `{loose} ⏎ :: T` wrote `<dl> ⏎   <dt>T</dt> ⏎ </dl>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -49,7 +64,11 @@ Tool: Review.
 ```
 :::
 
-**U-179** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A fence after a description mark ends at the description boundary under C2-B-072,C2-B-078,C2-B-109
+<small>Spec: C2-B-066, C2-H-040</small>
+
+**U-179** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A fence after a description mark ends at the description boundary
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -66,7 +85,11 @@ y
 ````
 :::
 
-**U-180** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An indented description mark below a term is term text under C2-B-067,C2-B-069
+<small>Spec: C2-B-072, C2-B-078, C2-B-109</small>
+
+**U-180** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An indented description mark below a term is term text
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -79,8 +102,11 @@ y
 ```
 :::
 
-**U-193** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-067 and C2-B-069, `:: ` followed by a tab and `x` writes the tab in the term.
-Tool: Review the term.
+<small>Spec: C2-B-067, C2-B-069</small>
+
+**U-193** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `:: ` followed by a tab and `x` writes the tab in the term.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the term.
 
 ::: compare no-render
 ```text
@@ -91,7 +117,11 @@ C2-B-069 starts the term at its content column, so the marker tab is dropped and
 ```
 :::
 
-**U-199** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-076 and C2-B-078, `:: t` then `:  d` then `   {.k}` then `tail` consumes the attribute and leaves `tail` outside the description in 0.1. After `:  %% c`, an indented `flush` also stands outside.
+<small>Spec: C2-B-067, C2-B-069</small>
+
+**U-199** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: t` then `:  d` then `   {.k}` then `tail` consumes the attribute and leaves `tail` outside the description in 0.1. After `:  %% c`, an indented `flush` also stands outside.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -108,7 +138,11 @@ tail
 ```
 :::
 
-**U-210** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-069, C2-B-076, and C2-B-081, `:: term` then `:  [r]: /u` leaves an empty description body and defines `r` for a later link in 0.1. A definition indented below a term, `:: t` then `  [r]: /u`, also defines `r` in 0.1.
+<small>Spec: C2-B-076, C2-B-078</small>
+
+**U-210** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: term` then `:  [r]: /u` leaves an empty description body and defines `r` for a later link in 0.1. A definition indented below a term, `:: t` then `  [r]: /u`, also defines `r` in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -127,7 +161,11 @@ see [t][r]
 ```
 :::
 
-**U-215** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-108, C2-B-110, and C2-B-112, `:: t` then `%%%` then `a` then `%%%` then `: body` writes one description list whose body is `body` in 0.1.
+<small>Spec: C2-B-069, C2-B-076, C2-B-081</small>
+
+**U-215** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: t` then `%%%` then `a` then `%%%` then `: body` writes one description list whose body is `body` in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -143,7 +181,11 @@ a
 ```
 :::
 
-**U-228** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-069 and C2-B-076, `:: term` then `: - a` then a blank line and a three-space `> c` writes the quote as a sibling of the list inside the description body in 0.1.
+<small>Spec: C2-B-108, C2-B-110, C2-B-112</small>
+
+**U-228** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: term` then `: - a` then a blank line and a three-space `> c` writes the quote as a sibling of the list inside the description body in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -160,7 +202,11 @@ a
 ```
 :::
 
-**U-232** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-069 and C2-B-076, `:: t` then `: para` then a one-space `
+<small>Spec: C2-B-069, C2-B-076</small>
+
+**U-232** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: t` then `: para` then a one-space `
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -176,7 +222,11 @@ a
 ```
 :::
 
-**U-236** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-067, C2-B-069, and C2-B-076, `:: t` then ` :: u` then `: d` then ` : e` writes two terms and two descriptions in 0.1. A quote after a note-hosted description can likewise stand beside the description.
+<small>Spec: C2-B-069, C2-B-076</small>
+
+**U-236** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: t` then ` :: u` then `: d` then ` : e` writes two terms and two descriptions in 0.1. A quote after a note-hosted description can likewise stand beside the description.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -193,7 +243,11 @@ a
 ```
 :::
 
-**U-239** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-072 and C2-B-078, `:: t`, `: a`, a tab-indented code fence, and a one-space code fence write two code blocks in 0.1.
+<small>Spec: C2-B-067, C2-B-069, C2-B-076</small>
+
+**U-239** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: t`, `: a`, a tab-indented code fence, and a one-space code fence write two code blocks in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -214,8 +268,11 @@ a
 ````
 :::
 
-**U-252** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-046, C2-B-067, and C2-H-032, `- [x]   - :: term` followed by indented description lines writes the description at the older list boundary and writes the task item without 0.2 task HTML in 0.1.
-Tool: Review the changed description and task HTML.
+<small>Spec: C2-B-072, C2-B-078</small>
+
+**U-252** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `- [x]   - :: term` followed by indented description lines writes the description at the older list boundary and writes the task item without 0.2 task HTML in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the changed description and task HTML.
 
 ::: compare no-render
 ```text
@@ -229,7 +286,11 @@ C2-B-046, C2-B-067, and C2-H-032 change ownership of the nested description and 
 ```
 :::
 
-**U-361** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-025, C2-B-026 and C2-B-108, a comment block at column 0 inside a description list or a list: `:: t`, `: d`, `%%%`, `%%%`, `: d2`; `- a`, `%%%`, `%%%`, `  b`
+<small>Spec: C2-B-046, C2-B-067, C2-H-032</small>
+
+**U-361** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A comment block at column 0 inside a description list or a list: `:: t`, `: d`, `%%%`, `%%%`, `: d2`; `- a`, `%%%`, `%%%`, `  b`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -249,8 +310,11 @@ C2-B-046, C2-B-067, and C2-H-032 change ownership of the nested description and 
 ```
 :::
 
+<small>Spec: C2-B-025, C2-B-026, C2-B-108</small>
+
 **U-378** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A footnote definition inside a definition description, then an indented and an unindented line: `:: t`, `:  [^f]: note`, `     cont`, `tail`. 0.1 writes an empty description; 0.2 keeps the three lines as description text.
-Tool: Report from the nested definition opener through the following unprefixed line.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -269,8 +333,9 @@ tail</dd>
 ```
 :::
 
-**U-379** <Badge type="danger" text="report" /> A comment line under a definition term: `:: c`, `%% note`, `more`. 0.1 ends the list at the comment and `more` is a paragraph; 0.2 skips the comment-only line (C2-B-137), and `more`, which is not indented past the term mark, is a paragraph, as in 0.1 (C2-B-234).
-Tool: Report from the comment line through the following retained line.
+**U-379** <Badge type="danger" text="report" /> A comment line under a definition term: `:: c`, `%% note`, `more`. 0.1 ends the list at the comment and `more` is a paragraph; 0.2 skips the comment-only line, and `more`, which is not indented past the term mark, is a paragraph, as in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -286,8 +351,11 @@ more
 ```
 :::
 
+<small>Spec: C2-B-137, C2-B-234</small>
+
 **U-387** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A list indented one column past a definition description in a list item: `- :: t`, `  : para`, `   - li`. 0.1 puts the list in the item after the definition list; 0.2 puts it in the description.
-Tool: Report from the description marker through the shifted list line.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -312,7 +380,9 @@ Tool: Report from the description marker through the shifted list line.
 ```
 :::
 
-**U-433** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> :: t ⏎  %% c ⏎    more
+**U-433** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: t ⏎  %% c ⏎    more`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -329,7 +399,9 @@ more
 ```
 :::
 
-**U-435** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> [^n]: a ⏎ ⏎    :: t ⏎    :  d ⏎     > q
+**U-435** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `[^n]: a ⏎ ⏎    :: t ⏎    :  d ⏎     > q`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text

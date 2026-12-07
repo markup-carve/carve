@@ -6,9 +6,19 @@ description: "Upgrading from 0.1: Quotes, divs and line blocks follow the top-le
 
 # Quotes, divs and admonitions {#containers}
 
-Quotes, divs and line blocks follow the same paragraph and column rules as the top level, so a column-0 `+` directly under an open quote can attach the next block (C2-B-240 to C2-B-253), while a quote-prefixed `> +` stays text, and a line belongs to the container whose column it reaches. Div labels and titles are read only in their metadata slot (C2-B-119, C2-B-121).
+::: info What changes for you
+Quotes, divs and line blocks follow the same paragraph and column rules as the top level. A line belongs to the container whose column it reaches, and a div label or title is read only in its place on the opener line. Comments and fences nested inside these containers can move between them.
+
+**What to do:** Run `carve upgrade --check`, then `--write`. Many rows here are marked report: check nested quotes, divs and line blocks by hand after the upgrade.
+:::
+
+Quotes, divs and line blocks follow the same paragraph and column rules as the top level, so a column-0 `+` directly under an open quote can attach the next block, while a quote-prefixed `> +` stays text, and a line belongs to the container whose column it reaches. Div labels and titles are read only in their metadata slot.
+
+<small>Spec: C2-B-240 to C2-B-253, C2-B-119, C2-B-121</small>
 
 **U-016** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `+` line in a quote
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -24,6 +34,8 @@ Quotes, divs and line blocks follow the same paragraph and column rules as the t
 :::
 
 **U-052** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `%%` line inside a line block
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 :::: compare no-render
 ```text
@@ -42,7 +54,9 @@ two
 ```
 ::::
 
-**U-125** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-032, C2-B-059, and C2-I-015, a quote `+` can attach the next line or leave a code-span paragraph before it in 0.1.
+**U-125** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A quote `+` can attach the next line or leave a code-span paragraph before it in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -54,8 +68,11 @@ two
 ```
 :::
 
-**U-130** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-123 and C2-B-130, `::: \|` followed by a tab and `x` writes four `&amp;nbsp;` before `x`, and 0.2 writes the same since the ruling on #6762 (C2-H-043). An unclosed code fence inside a quoted line block also keeps the following lazy line as code in 0.1.
-Tool: The tool checks removal of trailing no-break spaces in plain line-block lines under C2-H-043. Other ownership differences need review.
+<small>Spec: C2-B-032, C2-B-059, C2-I-015</small>
+
+**U-130** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `::: |` followed by a tab and `x` writes four `&amp;nbsp;` before `x`, and 0.2 writes the same. An unclosed code fence inside a quoted line block also keeps the following lazy line as code in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The tool checks removal of trailing no-break spaces in plain line-block lines. Other ownership differences need review.
 
 :::: compare no-render
 ```text
@@ -69,7 +86,11 @@ Tool: The tool checks removal of trailing no-break spaces in plain line-block li
 ```
 ::::
 
-**U-178** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A div label or title is recognized only in its metadata slot under C2-B-119,C2-B-121
+<small>Spec: C2-B-123, C2-B-130, C2-H-043</small>
+
+**U-178** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A div label or title is recognized only in its metadata slot
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 :::: compare no-render
 ```text
@@ -82,7 +103,11 @@ Tool: The tool checks removal of trailing no-break spaces in plain line-block li
 ```
 ::::
 
-**U-186** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An empty div label needs a space after the colon fence under C2-B-119
+<small>Spec: C2-B-119, C2-B-121</small>
+
+**U-186** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An empty div label needs a space after the colon fence
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 :::: compare no-render
 ```text
@@ -95,8 +120,11 @@ Tool: The tool checks removal of trailing no-break spaces in plain line-block li
 ```
 ::::
 
-**U-195** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-119 and C2-B-121, `:::[`x`]` writes a div label containing a code span.
-Tool: Review the div label.
+<small>Spec: C2-B-119</small>
+
+**U-195** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `:::[`x`]` writes a div label containing a code span.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the div label.
 
 :::: compare no-render
 ```text
@@ -109,8 +137,11 @@ C2-B-119 and C2-B-121 read the label in the metadata slot without the 0.1 inline
 ```
 ::::
 
-**U-209** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-059, `> quoted` then `+` then `- item` then `> more` writes `more` as a paragraph beside the quoted list in 0.1.
-Tool: For this source the tool writes a quoted blank line for the `+`, gives the item the quote mark (U-016) and puts a quoted blank line before `> more` (U-437): `> quoted`, `>`, `> - item`, `>`, `> more`. Review the container boundary where no entry rescues the shape.
+<small>Spec: C2-B-119, C2-B-121</small>
+
+**U-209** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `> quoted` then `+` then `- item` then `> more` writes `more` as a paragraph beside the quoted list in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. For this source the tool writes a quoted blank line for the `+`, gives the item the quote mark (U-016) and puts a quoted blank line before `> more` (U-437): `> quoted`, `>`, `> - item`, `>`, `> more`. Review the container boundary where no entry rescues the shape.
 
 ::: compare no-render
 ```text
@@ -128,8 +159,11 @@ Tool: For this source the tool writes a quoted blank line for the `+`, gives the
 ```
 :::
 
-**U-219** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-109, `:::` followed by `::::` opens a nested div in 0.1, including when both lines have a quote prefix.
-Tool: For this source the tool shortens the runs toward the inside, `::::` then `:::` (U-049), which keeps the 0.1 nesting. Review the div structure where it does not.
+<small>Spec: C2-B-059</small>
+
+**U-219** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `:::` followed by `::::` opens a nested div in 0.1, including when both lines have a quote prefix.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. For this source the tool shortens the runs toward the inside, `::::` then `:::` (U-049), which keeps the 0.1 nesting. Review the div structure where it does not.
 
 ::::: compare no-render
 ```text
@@ -145,7 +179,11 @@ Tool: For this source the tool shortens the runs toward the inside, `::::` then 
 ```
 :::::
 
-**U-222** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-014, C2-B-025 and C2-B-076, `- one` then an indented `::: note` leaves the div outside the item in 0.1. A single-space line after a closed div in a description can likewise stand outside the description.
+<small>Spec: C2-B-109</small>
+
+**U-222** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `- one` then an indented `::: note` leaves the div outside the item in 0.1. A single-space line after a closed div in a description can likewise stand outside the description.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 :::: compare no-render
 ```text
@@ -163,8 +201,11 @@ b
 ```
 ::::
 
-**U-241** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-A-068, `::: \\` then `[a` then `b][missing]` writes an unresolved reference fallback with a line feed in 0.1.
-Tool: Review the fallback in the hardbreak div.
+<small>Spec: C2-B-014, C2-B-025, C2-B-076</small>
+
+**U-241** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `::: \\` then `[a` then `b][missing]` writes an unresolved reference fallback with a line feed in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the fallback in the hardbreak div.
 
 :::: compare no-render
 ```text
@@ -178,7 +219,11 @@ C2-A-068 writes the line ending inside the unresolved reference fallback as a ha
 ```
 ::::
 
-**U-247** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-025 and C2-B-026, an ordered item followed by an indented table row inside an admonition writes the table outside the item in 0.1.
+<small>Spec: C2-A-068</small>
+
+**U-247** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An ordered item followed by an indented table row inside an admonition writes the table outside the item in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::::: compare no-render
 ````text
@@ -207,8 +252,11 @@ after *b*
 ````
 :::::
 
-**U-263** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-A-068, a quote inside `::: \` kept its soft line breaks in 0.1, as did an item, a description, an admonition and a caption inside it, and a div with the class `hardbreaks`.
-Tool: Review nested blocks; no preserving 0.2 spelling exists.
+<small>Spec: C2-B-025, C2-B-026</small>
+
+**U-263** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A quote inside `::: \` kept its soft line breaks in 0.1, as did an item, a description, an admonition and a caption inside it, and a div with the class `hardbreaks`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review nested blocks; no preserving 0.2 spelling exists.
 
 :::: compare no-render
 ```text
@@ -225,8 +273,11 @@ b</p></blockquote>
 ```
 ::::
 
-**U-264** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under the inline Preliminaries, a strong span across two lines of a line block, `*Roses are red` then `Violets are blue*`, was one `<strong>` around the `<br>` in 0.1.
-Tool: Close and reopen the span on each line, `*Roses are red*` then `*Violets are blue*`, which gives one `<strong>` per line.
+<small>Spec: C2-A-068</small>
+
+**U-264** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A strong span across two lines of a line block, `*Roses are red` then `Violets are blue*`, was one `<strong>` around the `<br>` in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Close and reopen the span on each line, `*Roses are red*` then `*Violets are blue*`, which gives one `<strong>` per line.
 
 :::: compare no-render
 ```text
@@ -243,7 +294,11 @@ Violets are blue*
 ```
 ::::
 
-**U-265** <Badge type="info" text="none" /> Under C2-H-043, a run of spaces inside a line of a line block, `Roses  are red`, is written as `&amp;nbsp;`, one per space, in 0.1.
+<small>Spec: inline Preliminaries</small>
+
+**U-265** <Badge type="info" text="none" /> A run of spaces inside a line of a line block, `Roses  are red`, is written as `&amp;nbsp;`, one per space, in 0.1.
+
+**What to do:** Nothing; keep the source as it is.
 
 :::: compare no-render
 ```text
@@ -258,7 +313,11 @@ Roses  are red
 ```
 ::::
 
-**U-276** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-119 and C2-B-122, a tab between the title and the label of a colon fence: `::: note "Title"`, a tab, `[First]`
+<small>Spec: C2-H-043</small>
+
+**U-276** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A tab between the title and the label of a colon fence: `::: note "Title"`, a tab, `[First]`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 :::: compare no-render
 ```text
@@ -273,8 +332,11 @@ x
 ```
 ::::
 
+<small>Spec: C2-B-119, C2-B-122</small>
+
 **U-380** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A comment in a div label: `::: note [%% hidden]`. 0.1 hides it and writes an empty label; 0.2 writes `%% hidden` as the label.
-Tool: Report from the bracketed label on the div opener.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 :::: compare no-render
 ```text
@@ -291,7 +353,8 @@ body
 ::::
 
 **U-381** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Inline markup in a div label: `::: note [/i/]`. 0.1 writes `<em>i</em>`; 0.2 writes the label as plain text.
-Tool: Report from the bracketed label on the div opener.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 :::: compare no-render
 ```text
@@ -308,7 +371,8 @@ body
 ::::
 
 **U-382** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A comment line in a div that opens on a list item: `- ::: inner`, ` %% c`, ` text`. 0.1 ends the div and the list at the comment and `text` is a paragraph after the list; 0.2 keeps `text` in the div.
-Tool: Report from the comment line through the next retained line.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -328,7 +392,8 @@ Tool: Report from the comment line through the next retained line.
 :::
 
 **U-383** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A comment fence in a nested list inside a div in a quote, followed by a fence indented less than the inner item: 0.1 puts the code block in the div after the inner list; 0.2 puts it in the inner item.
-Tool: Report from the comment fence through the shifted code opener.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ````text
@@ -363,7 +428,8 @@ Tool: Report from the comment fence through the shifted code opener.
 :::
 
 **U-384** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A comment line in a div nested in a div in a quote: 0.1 ends the inner div at the comment and the next line joins the outer div; 0.2 keeps it in the inner div.
-Tool: Report from the comment-only line through the next retained line.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -394,7 +460,8 @@ tail</p>
 :::
 
 **U-385** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A comment line in a nested list inside a div in a double quote, followed by a fence indented less than the inner item: 0.1 puts the code block in the div after the inner list; 0.2 puts it in the inner item.
-Tool: Report from the comment line through the shifted code opener.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ````text
@@ -429,7 +496,8 @@ Tool: Report from the comment line through the shifted code opener.
 :::
 
 **U-386** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A line block that closes inside a nested item, followed by a fence indented less than that item: 0.1 puts the code block in the outer div; 0.2 puts it in the item.
-Tool: Report from the line-block closer through the shifted code opener.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 :::: compare no-render
 ````text
@@ -467,7 +535,9 @@ Tool: Report from the line-block closer through the shifted code opener.
 ```
 ::::
 
-**U-437** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> > a ⏎ + ⏎ - b ⏎ > c
+**U-437** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `> a ⏎ + ⏎ - b ⏎ > c`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -486,7 +556,8 @@ Tool: Report from the line-block closer through the shifted code opener.
 :::
 
 **U-447** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A glued div opener on a line inside a 0.1 multiline code span, such as `` a `x `` then `:::note` then `` y` ``
-Tool: Keep the source and report the opener line: an escape or leading space there would become literal code text.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Keep the source and report the opener line: an escape or leading space there would become literal code text.
 
 :::: compare no-render
 ```text

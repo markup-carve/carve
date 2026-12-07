@@ -6,9 +6,19 @@ description: "Upgrading from 0.1: Header cells start with |= and carry their ali
 
 # Tables and captions {#tables}
 
-The GFM separator row mixed the choice of header row with column alignment. In 0.2 every pipe row is a row of cells: header cells start with `|=`, and alignment sits on the cell as `|={<}`, `|={~}` or `|={>}` ([#5091](https://github.com/markup-carve/carve/issues/5091), C2-B-171, C2-B-182). A caption line must stand directly below its table or image (C2-B-146).
+::: info What changes for you
+The GFM separator row is gone. Header cells start with `|=`, and alignment sits on the cell, such as `|={>}`. A caption must stand directly below its table or image, and a few tab, span and cell-prefix spellings render differently.
+
+**What to do:** Run `carve upgrade --check`, then `--write`: it converts separator rows to `|=` header cells. Then check the rows marked report below, mostly empty cells, tabs in cells, header and footer rows, and column widths.
+:::
+
+The GFM separator row mixed the choice of header row with column alignment. In 0.2 every pipe row is a row of cells: header cells start with `|=`, and alignment sits on the cell as `|={<}`, `|={~}` or `|={>}`. A caption line must stand directly below its table or image.
+
+<small>Spec: C2-B-171, C2-B-182, C2-B-146</small>
 
 **U-055** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> GFM separator row
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -24,6 +34,8 @@ The GFM separator row mixed the choice of header row with column alignment. In 0
 
 **U-056** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Glued alignment marks
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 |=< a |=> b |=~ c |
@@ -37,6 +49,8 @@ The GFM separator row mixed the choice of header row with column alignment. In 0
 
 **U-057** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Escaped last pipe
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 | a | b \|
@@ -47,6 +61,8 @@ The GFM separator row mixed the choice of header row with column alignment. In 0
 :::
 
 **U-058** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `header-rows` on a pipe table
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -61,7 +77,8 @@ The GFM separator row mixed the choice of header row with column alignment. In 0
 :::
 
 **U-059** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `footer-rows` on a table with only a header row
-Tool: Review by hand.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -78,7 +95,8 @@ Tool: Review by hand.
 :::
 
 **U-060** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Row span into the head
-Tool: Review by hand.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -100,7 +118,8 @@ Tool: Review by hand.
 :::
 
 **U-061** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Delimited table with bad quoting
-Tool: Review by hand.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ````text
@@ -122,6 +141,8 @@ c,d</th></tr>
 
 **U-062** <Badge type="info" text="none" /> Table forms that read the same
 
+**What to do:** Nothing; keep the source as it is.
+
 ::: compare no-render
 ```text
 | a | b
@@ -134,6 +155,8 @@ c,d</th></tr>
 :::
 
 **U-063** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Caption after a blank line
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -148,6 +171,8 @@ c,d</th></tr>
 :::
 
 **U-064** <Badge type="info" text="none" /> Captions that read the same
+
+**What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
 ````text
@@ -165,7 +190,9 @@ let x = 1
 ```
 :::
 
-**U-138** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-147 and C2-B-149, `>` followed by `^ p` writes an empty quote and a paragraph in 0.1.
+**U-138** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `>` followed by `^ p` writes an empty quote and a paragraph in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -179,8 +206,11 @@ let x = 1
 ```
 :::
 
-**U-140** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-171, a tab between two table pipes is cell text in 0.1.
-Tool: Review the cell.
+<small>Spec: C2-B-147, C2-B-149</small>
+
+**U-140** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A tab between two table pipes is cell text in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the cell.
 
 ::: compare no-render
 ```text
@@ -195,8 +225,11 @@ Tool: Review the cell.
 ```
 :::
 
-**U-147** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-175,C2-B-184: in 0.1, `|| ⏎ +||` writes `<table> ⏎   <tbody> ⏎     <tr><td></td></tr> ⏎   </tbody> ⏎ </table>`.
-Tool: Review.
+<small>Spec: C2-B-171</small>
+
+**U-147** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `|| ⏎ +||` wrote `<table> ⏎   <tbody> ⏎     <tr><td></td></tr> ⏎   </tbody> ⏎ </table>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -212,8 +245,11 @@ Tool: Review.
 ```
 :::
 
-**U-150** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-180,C2-B-185: in 0.1, `{widths=5} ⏎ |||` writes `<table> ⏎   <colgroup> ⏎     <col style="width: 5%;"> ⏎   </colgroup> ⏎   <tbody> ⏎     <tr><td></td><td></td></tr> ⏎   </tbody> ⏎ </table>`.
-Tool: Review.
+<small>Spec: C2-B-175, C2-B-184</small>
+
+**U-150** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `{widths=5} ⏎ |||` wrote `<table> ⏎   <colgroup> ⏎     <col style="width: 5%;"> ⏎   </colgroup> ⏎   <tbody> ⏎     <tr><td></td><td></td></tr> ⏎   </tbody> ⏎ </table>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -233,8 +269,11 @@ Tool: Review.
 ```
 :::
 
-**U-152** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-169,C2-B-172: in 0.1, `||	<|` writes `<table> ⏎   <tbody> ⏎     <tr><td></td><td>	&lt;</td></tr> ⏎   </tbody> ⏎ </table>`.
-Tool: Review.
+<small>Spec: C2-B-180, C2-B-185</small>
+
+**U-152** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `||	<|` wrote `<table> ⏎   <tbody> ⏎     <tr><td></td><td>	&lt;</td></tr> ⏎   </tbody> ⏎ </table>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -249,7 +288,11 @@ Tool: Review.
 ```
 :::
 
-**U-162** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-171,C2-B-180: in 0.1, `|?v |` writes `<table> ⏎   <tbody> ⏎     <tr><td style="vertical-align: bottom;"></td></tr> ⏎   </tbody> ⏎ </table>`.
+<small>Spec: C2-B-169, C2-B-172</small>
+
+**U-162** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> In 0.1, `|?v |` wrote `<table> ⏎   <tbody> ⏎     <tr><td style="vertical-align: bottom;"></td></tr> ⏎   </tbody> ⏎ </table>`.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -260,8 +303,11 @@ Tool: Review.
 ```
 :::
 
-**U-165** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-171,C2-B-167: in 0.1, `|{#x}|` writes `<table> ⏎   <tbody> ⏎     <tr><td>{<span class="tag"><strong>#x</strong></span>}</td></tr> ⏎   </tbody> ⏎ </table>`.
-Tool: Review.
+<small>Spec: C2-B-171, C2-B-180</small>
+
+**U-165** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `|{#x}|` wrote `<table> ⏎   <tbody> ⏎     <tr><td>{<span class="tag"><strong>#x</strong></span>}</td></tr> ⏎   </tbody> ⏎ </table>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -276,8 +322,11 @@ Tool: Review.
 ```
 :::
 
-**U-167** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-182,C2-B-185: in 0.1, `|=| ⏎ |:-|` writes `<table> ⏎   <thead> ⏎     <tr><th scope="col" style="text-align: left;">=</th></tr> ⏎   </thead> ⏎ </table>`.
-Tool: Review.
+<small>Spec: C2-B-171, C2-B-167</small>
+
+**U-167** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `|=| ⏎ |:-|` wrote `<table> ⏎   <thead> ⏎     <tr><th scope="col" style="text-align: left;">=</th></tr> ⏎   </thead> ⏎ </table>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -296,8 +345,11 @@ Tool: Review.
 ```
 :::
 
-**U-168** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-179,C2-B-182: in 0.1, `|=||` writes `<table> ⏎   <tbody> ⏎     <tr><td>=</td><td></td></tr> ⏎   </tbody> ⏎ </table>`.
-Tool: Review.
+<small>Spec: C2-B-182, C2-B-185</small>
+
+**U-168** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `|=||` wrote `<table> ⏎   <tbody> ⏎     <tr><td>=</td><td></td></tr> ⏎   </tbody> ⏎ </table>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -312,8 +364,11 @@ Tool: Review.
 ```
 :::
 
-**U-194** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-171, a table cell beginning with a tab and `---` writes the tab and a smart dash.
-Tool: Review the cell.
+<small>Spec: C2-B-179, C2-B-182</small>
+
+**U-194** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A table cell beginning with a tab and `---` writes the tab and a smart dash.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the cell.
 
 ::: compare no-render
 ```text
@@ -324,7 +379,11 @@ C2-B-171 trims the cell tab, so its HTML text changes.
 ```
 :::
 
-**U-214** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-169, \| a &#96;b \| c d \| keeps the middle pipe inside one code cell in 0.1.
+<small>Spec: C2-B-171</small>
+
+**U-214** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> \| a &#96;b \| c d \| keeps the middle pipe inside one code cell in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -335,7 +394,11 @@ C2-B-171 trims the cell tab, so its HTML text changes.
 ```
 :::
 
-**U-226** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-147 and C2-B-198, `$$` followed by an unclosed backtick span and then `^ p` writes a math figure with caption `p` in 0.1.
+<small>Spec: C2-B-169</small>
+
+**U-226** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `$$` followed by an unclosed backtick span and then `^ p` writes a math figure with caption `p` in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -348,7 +411,11 @@ $$`x`
 ```
 :::
 
-**U-259** <Badge type="tip" text="rewrite" /> Under C2-B-173 and C2-B-174, a span mark that cannot join, `\|= ^\|`, is an empty cell in 0.1.
+<small>Spec: C2-B-147, C2-B-198</small>
+
+**U-259** <Badge type="tip" text="rewrite" /> A span mark that cannot join, `|= ^|`, is an empty cell in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -359,7 +426,11 @@ $$`x`
 ```
 :::
 
-**U-269** <Badge type="tip" text="rewrite" /> Under C2-B-174, an alignment block on a span mark that joins, `\|= A \|={>^} < \|` above `\| a \| b \|`, set the default of the column the mark covers in 0.1: `b` was right and top.
+<small>Spec: C2-B-173, C2-B-174</small>
+
+**U-269** <Badge type="tip" text="rewrite" /> An alignment block on a span mark that joins, `|= A |={>^} < |` above `| a | b |`, set the default of the column the mark covers in 0.1: `b` was right and top.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -372,8 +443,11 @@ $$`x`
 ```
 :::
 
-**U-271** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-230, a header row inside a body, `{body-rows=1 body-header-rows=1}` above `\| a \|` and `\| b \|`, wrote `<th scope="col">a</th>` in 0.1; and with `body-rows` a pipe table had no head unless `header-rows` gave one.
-Tool: Review the scope; write a head with header marks in place of `header-rows` (U-058).
+<small>Spec: C2-B-174</small>
+
+**U-271** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A header row inside a body, `{body-rows=1 body-header-rows=1}` above `| a |` and `| b |`, wrote `<th scope="col">a</th>` in 0.1; and with `body-rows` a pipe table had no head unless `header-rows` gave one.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the scope; write a head with header marks in place of `header-rows` (U-058).
 
 ::: compare no-render
 ```text
@@ -391,8 +465,11 @@ Tool: Review the scope; write a head with header marks in place of `header-rows`
 ```
 :::
 
-**U-279** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-146 and C2-I-002, the indent of a continuation line of a caption, `\|x\|`, `^ a`, `  - b`; and a tab behind the space of the caption mark, `^ `, a tab, `second`
-Tool: The caption text starts at its first character that is not a space or a tab, on each line: `- b`, `second`. Escaped spaces give no-break spaces and a tab has no escape, so no spelling keeps the 0.1 text.
+<small>Spec: C2-B-230</small>
+
+**U-279** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> The indent of a continuation line of a caption, `|x|`, `^ a`, `  - b`; and a tab behind the space of the caption mark, `^ `, a tab, `second`
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The caption text starts at its first character that is not a space or a tab, on each line: `- b`, `second`. Escaped spaces give no-break spaces and a tab has no escape, so no spelling keeps the 0.1 text.
 
 ::: compare no-render
 ```text
@@ -411,8 +488,11 @@ Tool: The caption text starts at its first character that is not a space or a ta
 ```
 :::
 
-**U-303** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-171, a tab directly after the header mark, `\|=` and a tab before `a\|`, was a data cell whose text started with `=` and the tab in 0.1.
-Tool: Review the cell.
+<small>Spec: C2-B-146, C2-I-002</small>
+
+**U-303** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A tab directly after the header mark, `|=` and a tab before `a|`, was a data cell whose text started with `=` and the tab in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the cell.
 
 ::: compare no-render
 ```text
@@ -431,7 +511,11 @@ Tool: Review the cell.
 ```
 :::
 
-**U-369** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-174, a row span mark behind an attribute block in the cell prefix: `\| a \|` above `\|{.x} ^ \|`
+<small>Spec: C2-B-171</small>
+
+**U-369** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A row span mark behind an attribute block in the cell prefix: `| a |` above `|{.x} ^ |`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -444,7 +528,11 @@ Tool: Review the cell.
 ```
 :::
 
+<small>Spec: C2-B-174</small>
+
 **U-377** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A table attribute `aligns="right,,center"` aligns each column in 0.1; 0.2 has no `aligns` attribute.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -460,6 +548,8 @@ Tool: Review the cell.
 :::
 
 **U-442** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A caption with an unindented second line, `^ cap one`, then `continued`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text

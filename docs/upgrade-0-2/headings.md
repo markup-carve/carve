@@ -6,9 +6,17 @@ description: "Upgrading from 0.1: # headings read as before; = headings are new,
 
 # Headings {#headings}
 
-`#` headings read as in 0.1 (U-043). 0.2 also accepts `=` headings, and `carve fmt` writes them; the roadmap ties this to one heading character in prose and in `|=` header cells, with `#` left to tags ([#1092](https://github.com/markup-carve/carve/issues/1092)). The remaining rows are tabs, comments and line endings inside a heading line.
+::: info What changes for you
+`#` headings work as before. 0.2 also accepts `=` headings, and `carve fmt` writes them. Only rare heading lines change: a tab right after the marker, a `%%` in the heading text, a carriage return on its own as the line ending, and a heading that links to itself.
+
+**What to do:** Run `carve upgrade --check`, then `--write`. If one of your headings has a shape from the rows marked report below, check its output by hand.
+:::
+
+`#` headings read as in 0.1 (U-043). 0.2 also accepts `=` headings, the same character that marks `|=` header cells, and `carve fmt` writes them. The remaining rows are tabs, comments and line endings inside a heading line.
 
 **U-043** <Badge type="info" text="none" /> `#` headings, closing hashes, brace text, seven markers
+
+**What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
 ```text
@@ -25,8 +33,9 @@ description: "Upgrading from 0.1: # headings read as before; = headings are new,
 ```
 :::
 
-**U-148** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-I-081,C2-I-084: in 0.1, `# 	%%h` writes `<section id="h"> ⏎   <h1>	%%h</h1> ⏎ </section>`.
-Tool: Review.
+**U-148** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `# 	%%h` wrote `<section id="h"> ⏎   <h1>	%%h</h1> ⏎ </section>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -39,8 +48,11 @@ Tool: Review.
 ```
 :::
 
-**U-174** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-027,C2-B-014: in 0.1, `# 	x` writes `<section id="x"> ⏎   <h1>	x</h1> ⏎ </section>`.
-Tool: Review.
+<small>Spec: C2-I-081, C2-I-084</small>
+
+**U-174** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `# 	x` wrote `<section id="x"> ⏎   <h1>	x</h1> ⏎ </section>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -53,8 +65,11 @@ Tool: Review.
 ```
 :::
 
-**U-176** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-001,C2-I-084: in 0.1, `# T ␍ b` writes `<section id="T"> ⏎   <h1>T</h1> ⏎   <p>b</p> ⏎ </section>`.
-Tool: Review.
+<small>Spec: C2-B-027, C2-B-014</small>
+
+**U-176** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `# T ␍ b` wrote `<section id="T"> ⏎   <h1>T</h1> ⏎   <p>b</p> ⏎ </section>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -67,7 +82,11 @@ Tool: Review.
 ```
 :::
 
-**U-366** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-H-096 and C2-H-143, a heading that holds a cross-reference to itself: `# A </#A>`
+<small>Spec: C2-B-001, C2-I-084</small>
+
+**U-366** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A heading that holds a cross-reference to itself: `# A </#A>`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -78,5 +97,7 @@ Tool: Review.
 = A [A A ](#A)
 ```
 :::
+
+<small>Spec: C2-H-096, C2-H-143</small>
 
 **Specification (external):** [upgrade guide, Headings](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#headings); [upgrade guide, Other measured rendering changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#other-measured-rendering-changes); [upgrade guide, Kept and recorded](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#kept-and-recorded).

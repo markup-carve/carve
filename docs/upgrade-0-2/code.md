@@ -6,9 +6,19 @@ description: "Upgrading from 0.1: A code or math span needs its closer, and back
 
 # Code, math and fences {#code}
 
-A code or math span now needs its closer: an unclosed backtick run is text where 0.1 read it as code to the end of the paragraph (C2-I-017). Backticks are the only code fence; `~~~` is text (C2-B-108).
+::: info What changes for you
+Backticks are the only code fence in 0.2; a `~~~` fence is text. A code or math span needs its closer: an unclosed backtick run is text, where 0.1 read it as code to the end of the paragraph. Fence titles, info strings and fence closers at another indent also changed.
+
+**What to do:** Run `carve upgrade --check`, then `--write`: it rewrites `~~~` fences and closes unclosed spans where it can. Then check the rows marked report below, such as tabs in code and unclosed runs that no 0.2 source can spell.
+:::
+
+A code or math span now needs its closer: an unclosed backtick run is text where 0.1 read it as code to the end of the paragraph. Backticks are the only code fence; `~~~` is text.
+
+<small>Spec: C2-I-017, C2-B-108</small>
 
 **U-037** <Badge type="tip" text="rewrite" /> Brace suffix after a fence language
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -24,6 +34,8 @@ a
 :::
 
 **U-049** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Fence closer at another indent
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -42,7 +54,8 @@ after
 :::
 
 **U-053** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Tab in code under a container
-Tool: Review by hand: four spaces for the tab keep the 0.1 code text, but 0.1 made the one-item list loose, `<li><p>item</p>`, and a one-item list is tight in 0.2 (C2-B-062).
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Four spaces for the tab keep the 0.1 code text, but 0.1 made the one-item list loose, `<li><p>item</p>`, and a one-item list is tight in 0.2.
 
 ::: compare no-render
 ````text
@@ -63,7 +76,11 @@ Tool: Review by hand: four spaces for the tab keep the 0.1 code text, but 0.1 ma
 ````
 :::
 
+<small>Spec: C2-B-062</small>
+
 **U-054** <Badge type="info" text="none" /> Fence and div spellings that read the same
+
+**What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
 ````text
@@ -80,6 +97,8 @@ code
 
 **U-116** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Tilde fence
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 ~~~js
@@ -95,6 +114,8 @@ x
 
 **U-127** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `- ````, a blank line, then `+`
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ````text
 - ```
@@ -108,7 +129,9 @@ x
 ````
 :::
 
-**U-135** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-113, an unclosed ` ``` ` fence with one trailing blank line writes one code line; `- q` then an indented fence and a blank line before `tail` keeps that blank code line in 0.1.
+**U-135** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An unclosed ` ``` ` fence with one trailing blank line writes one code line; `- q` then an indented fence and a blank line before `tail` keeps that blank code line in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -122,8 +145,11 @@ x
 ````
 :::
 
-**U-157** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-108,C2-B-110,C2-B-122: in 0.1, ```` ```s ""u ```` writes `<pre><code class="language-s"></code></pre>`.
-Tool: Review.
+<small>Spec: C2-B-113</small>
+
+**U-157** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, ```` ```s ""u ```` wrote `<pre><code class="language-s"></code></pre>`.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ````text
@@ -134,7 +160,11 @@ Tool: Review.
 ```
 :::
 
-**U-204** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-059 and C2-B-113, `:: t` then `:  d` then `+` then an open code fence with `a`, a blank line, and `b` keeps only `a` and the blank line inside the description fence in 0.1.
+<small>Spec: C2-B-108, C2-B-110, C2-B-122</small>
+
+**U-204** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: t` then `:  d` then `+` then an open code fence with `a`, a blank line, and `b` keeps only `a` and the blank line inside the description fence in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -163,8 +193,11 @@ b
 ````
 :::
 
-**U-238** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-057 and C2-B-111, <code>- &#96;&#96;&#96;</code>, `  x`, a blank line, `+`, and `tail` write one list item whose code holds the blank line and whose text is `tail` in 0.1.
-Tool: Write a matching fence closer and indent `tail` under the item: the structure is the 0.1 one, but `tail` is `<p>tail</p>` where 0.1 wrote it bare (C2-H-034, U-019).
+<small>Spec: C2-B-059, C2-B-113</small>
+
+**U-238** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> <code>- &#96;&#96;&#96;</code>, `  x`, a blank line, `+`, and `tail` write one list item whose code holds the blank line and whose text is `tail` in 0.1.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Write a matching fence closer and indent `tail` under the item: the structure is the 0.1 one, but `tail` is `<p>tail</p>` where 0.1 wrote it bare (U-019).
 
 ::: compare no-render
 ````text
@@ -184,7 +217,11 @@ tail
 ````
 :::
 
-**U-242** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-108 and C2-B-110, a three-backtick fence containing an indented three-backtick line can keep that line as code content in 0.1.
+<small>Spec: C2-B-057, C2-B-111, C2-H-034</small>
+
+**U-242** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A three-backtick fence containing an indented three-backtick line can keep that line as code content in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -208,7 +245,11 @@ wa
 `````
 :::
 
-**U-245** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-108 and C2-B-110, a quoted ordered item can open a code fence whose blank line is written as a bare `>` before the next quoted paragraph. In 0.1, that line remains a blank code line.
+<small>Spec: C2-B-108, C2-B-110</small>
+
+**U-245** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A quoted ordered item can open a code fence whose blank line is written as a bare `>` before the next quoted paragraph. In 0.1, that line remains a blank code line.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -231,8 +272,11 @@ wa
 ````
 :::
 
-**U-249** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-H-009 and C2-H-013, inline math with `{CLASS=c}` writes the attribute name `CLASS` in 0.1 HTML.
-Tool: Review the canonical attribute name.
+<small>Spec: C2-B-108, C2-B-110</small>
+
+**U-249** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Inline math with `{CLASS=c}` writes the attribute name `CLASS` in 0.1 HTML.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the canonical attribute name.
 
 ::: compare no-render
 ```text
@@ -243,7 +287,11 @@ C2-H-009 and C2-H-013 write the structural class attribute with its canonical lo
 ```
 :::
 
-**U-258** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-I-017, a backtick run with no closing run of its length, <code>a &#96;b c</code>, is code to the end of the content in 0.1.
+<small>Spec: C2-H-009, C2-H-013</small>
+
+**U-258** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A backtick run with no closing run of its length, <code>a &#96;b c</code>, is code to the end of the content in 0.1.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -254,7 +302,11 @@ a `b c`
 ```
 :::
 
-**U-277** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-117, C2-B-120 and C2-B-122, a code fence title before a tab or before a further word: ```` ```js "T" ````, a tab, `[L]`; ```` ```js "T" junk ````
+<small>Spec: C2-I-017</small>
+
+**U-277** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A code fence title before a tab or before a further word: ```` ```js "T" ````, a tab, `[L]`; ```` ```js "T" junk ````
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -269,7 +321,11 @@ x
 ````
 :::
 
-**U-278** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-108 and C2-B-122, a backtick fence run followed by a tab, by two spaces, by a brace block or by a language with a character outside the language word: ```` ```<TAB>js ````, ```` ```  x ````, ```` ``` {.c} ````, ```` ```j$s ````; and a colon fence run followed by a brace block, `::: {.c}`
+<small>Spec: C2-B-117, C2-B-120, C2-B-122</small>
+
+**U-278** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A backtick fence run followed by a tab, by two spaces, by a brace block or by a language with a character outside the language word: ```` ```<TAB>js ````, ```` ```  x ````, ```` ``` {.c} ````, ```` ```j$s ````; and a colon fence run followed by a brace block, `::: {.c}`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -286,7 +342,11 @@ x`
 ````
 :::
 
-**U-300** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-138, a comment-only line inside a code span, a math span or an editorial comment that closes on a later line, <code>&#96;a</code>, `%% b` and <code>c&#96;</code>, was dropped in 0.1, and the span formed: <code>&lt;code&gt;a ⏎ c&lt;/code&gt;</code>.
+<small>Spec: C2-B-108, C2-B-122</small>
+
+**U-300** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A comment-only line inside a code span, a math span or an editorial comment that closes on a later line, <code>&#96;a</code>, `%% b` and <code>c&#96;</code>, was dropped in 0.1, and the span formed: <code>&lt;code&gt;a ⏎ c&lt;/code&gt;</code>.
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
@@ -301,7 +361,11 @@ c`
 ```
 :::
 
-**U-368** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Under C2-B-118, a backtick in the info string of a backtick fence: ```` ```js ` ```` above ```` ``` ````
+<small>Spec: C2-B-138</small>
+
+**U-368** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A backtick in the info string of a backtick fence: ```` ```js ` ```` above ```` ``` ````
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ````text
@@ -314,8 +378,11 @@ c`
 ````
 :::
 
-**U-370** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Under C2-B-222, an unclosed code fence whose last line has no line feed at the end of input: ```` ``` ````, `code` and no line feed; also in a quote or a list item
-Tool: A line feed after the last line: `<pre><code>code` and a line feed `</code></pre>`. A code value always ends with a line feed, so no source keeps the 0.1 HTML.
+<small>Spec: C2-B-118</small>
+
+**U-370** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> An unclosed code fence whose last line has no line feed at the end of input: ```` ``` ````, `code` and no line feed; also in a quote or a list item
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. A line feed after the last line: `<pre><code>code` and a line feed `</code></pre>`. A code value always ends with a line feed, so no source keeps the 0.1 HTML.
 
 ::: compare no-render
 ````text
@@ -328,8 +395,11 @@ code
 ```
 :::
 
-**U-396** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> An empty unclosed math run at the end of inline content: <code>a $&#96;</code> or <code>$$&#96;&#96;</code>. 0.1 writes an empty math span; 0.2 writes the run as text (C2-I-017).
-Tool: Report at the parsed math range.
+<small>Spec: C2-B-222</small>
+
+**U-396** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> An empty unclosed math run at the end of inline content: <code>a $&#96;</code> or <code>$$&#96;&#96;</code>. 0.1 writes an empty math span; 0.2 writes the run as text.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -340,8 +410,11 @@ a $`
 ```
 :::
 
+<small>Spec: C2-I-017</small>
+
 **U-439** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> An unclosed run whose 0.1 output no 0.2 source spells: an empty code value at the end of inline content, <code>a &#96;</code>; a code, literal-text or math value that starts with a space and a backtick or ends with a backtick and a space, <code>a &#96;&#96; &#96;b</code>; an empty literal-text run that U-440 cannot remove, <code>a !&#96;&#96;</code>.
-Tool: Report at the parsed range of the run.
+
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
 ```text
@@ -354,6 +427,8 @@ a `
 
 **U-440** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An empty unclosed literal-text run at the end of inline content, <code>x!&#96;&#96;</code>
 
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
 ::: compare no-render
 ```text
 x!``
@@ -364,6 +439,8 @@ x
 :::
 
 **U-441** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A code span padded on both sides, <code>a &#96; x &#96; b</code>
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
 ```text
