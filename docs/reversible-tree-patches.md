@@ -1,10 +1,10 @@
 ---
-description: Create and replay an offline undo patch over complete Carve 2.0 trees.
+description: Create and replay an offline undo patch over complete AST 3.0 trees.
 ---
 
 # Reversible tree patches
 
-This contract is staged while the engine ports and pins are completed. Current releases may not offer these calls yet.
+carve-js, carve-php and carve-rs ship these calls on their main branches; the released carve-js 0.2.0 does not. The shared conformance cases are still staged.
 
 `createReversibleTreePatch(before, after)` returns a version 2 patch with `forward` and `inverse` RFC 6902 lists and SHA-256 fingerprints of both complete encoded trees. The inverse is stored in the patch, so an editor can undo after it has discarded the original tree. The lists may differ between engines; their replayed trees are the contract.
 

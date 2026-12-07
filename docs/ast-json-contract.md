@@ -9,7 +9,7 @@ This page is the interchange contract for parser, binding, converter, and editor
 > [!TIP]
 > Most application developers need only the shape in one document, the rules under it, and the sections on producing and validating trees. The node families further down are for parser, binding, and editor developers.
 
-A parser represents a Carve document as an **abstract syntax tree (AST)**: a tree of objects for headings, paragraphs, links, and other content. This page describes its JSON form, so one implementation can write a tree and another can read it. The machine-readable form is the JSON Schema `ast-schema.json`; the specification chapter and the schema define the same contract, version 2.0. The 0.1 contract (AST 1.x) does not describe a 2.0 tree.
+A parser represents a Carve document as an **abstract syntax tree (AST)**: a tree of objects for headings, paragraphs, links, and other content. This page describes its JSON form, so one implementation can write a tree and another can read it. The machine-readable form is the JSON Schema `ast-schema.json`; the specification chapter and the schema define the same contract, version 3.0 (Carve 0.2.0 writes 2.0). The 0.1 contract (AST 1.x) does not describe a 3.0 tree.
 
 ## Why it exists
 
@@ -84,7 +84,7 @@ The rules that carry most of the weight follow.
 
 **Field names are spec surface.** `href`, `src`, `value`, `level`, `children`, and every other name come from the contract. An implementation whose internal tree differs maps it on output. It does not export its internal shape, does not invent a synonym, and does not publish a field the contract does not name. Nodes are closed: a reader refuses any field the schema does not name.
 
-**Node types.** There are 75 node types, all `snake_case`, from `abbreviation` to `xref`. A tree with any other core `type` is refused. Container-only types such as `list_item`, `table_row`, `table_cell`, `cell_paragraph`, `caption`, `citation`, `ruby_pair`, `line`, and `table_column` are refused outside their container.
+**Node types.** Node types are all `snake_case`, from `abbreviation` to `xref`. A tree with any other core `type` is refused. Container-only types such as `list_item`, `table_row`, `table_cell`, `cell_paragraph`, `caption`, `citation`, `ruby_pair`, `line`, and `table_column` are refused outside their container.
 
 **Meaning stays, spelling moves out.** A list carries a `marker` object: `{"kind": "bullet", "char": "-"}` or `"*"`, or for an ordered list `kind: "ordered"` with `style` (`1`, `a`, `A`, `i`, `I`), `delimiter` (`.` or `)`), and `start` when it is not 1. The bullet character is meaning, because `-` and `*` lists are two lists. Whether an ordered list used written numbers or bare dots is spelling and is in the sidecar. A `thematic_break` has no fields, since 0.2 has one spelling. A heading's marker, a fence's character and length, and the width of a table separator are not recorded anywhere.
 
@@ -203,7 +203,7 @@ An image is in one of three states: it has alt text in `alt`; its alt text is un
 
 ## Captions
 
-A caption is a `caption` node with block `children` and an optional inline `short`. In 0.2 a caption attaches to an image, a table, a code block, a quote, a math block, or a figure group, and each carries it in its own `caption` slot. The parser makes no wrapper node: the 0.1 `figure` type is gone, and a 2.0 reader refuses it.
+A caption is a `caption` node with block `children` and an optional inline `short`. In 0.2 a caption attaches to an image, a table, a code block, a quote, a math block, or a figure group, and each carries it in its own `caption` slot. The parser makes no wrapper node: the 0.1 `figure` type is gone, and a 3.0 reader refuses it.
 
 `short` replaces the 0.1 `shortCaption`. It is a structured label for a list of figures, not a second visible caption. Carve source has no spelling for it, a parser never derives it from the full caption, HTML ignores it, and the Carve writer drops it and reports `field-unspellable` for `/caption/short`.
 
@@ -384,7 +384,7 @@ A tree from outside is a boundary. Where the contract says a reader refuses, it 
 A reader refuses:
 
 - a root without `type`, `children`, or `astVersion`, or whose `type` is not `document`;
-- a higher major version (`/astVersion: major version 3 is not read by this engine`), and an AST 1.x tree;
+- another major version (`/astVersion: major version 4 is not read by this engine`), including a 2.x or 1.x tree;
 - an envelope whose `astVersion` differs from its document's;
 - a field the schema does not name, at any node (`/children/0/bogus: not a field of paragraph`), and an unknown node type;
 - a node in a place its type may not stand, such as a `table_row` among the document's children;
@@ -393,7 +393,7 @@ A reader refuses:
 - input nested deeper than its bound. A reader accepts every tree its own parser can produce at the limits of 200 block levels and 200 inline levels per inline content, counted per file, and derives its bound from those limits by the worst cost per level of its own encoding;
 - a `srcByteLength` that disagrees with the source, when the reader has the source.
 
-Some things are not refusals. A reader with no source keeps `srcByteLength` as supplied. A reader accepts every minor version of major 2 it can read under the additions a minor version may make; 0.1 refused a higher minor. `keyValues` is never searched for nodes, so `{type=widget}` is an ordinary attribute.
+Some things are not refusals. A reader with no source keeps `srcByteLength` as supplied. A reader accepts every minor version of major 3 it can read under the additions a minor version may make; 0.1 refused a higher minor. `keyValues` is never searched for nodes, so `{type=widget}` is an ordinary attribute.
 
 ## Extensions, data and the envelope
 
@@ -539,14 +539,14 @@ An interchange-only shape is a node, field, or wrapper that only a format bridge
 | an `image` with neither `alt` nor `decorative` | writes empty brackets and reports `image-alt-unknown` | writes no `alt` |
 | an `image` with neither `src` nor `key` | writes an empty destination and reports `image-src-unknown` | writes `src=""` |
 | `xref.display` | reports the field | uses the default core text, or the selected form with `xrefDisplay: true` |
-
-`xref.display` is supplied by a tree or an extension, since Carve source has no spelling for it. The render option `xrefDisplay: true` selects `number`, `title` or `full` from a resolved caption or figure panel, and keeps `page` for paged bridges. With the option off, an ordinary render still writes the heading title or the caption label and number. A heading has no core number, so its `number` and `full` forms keep the heading title. C2-H-096 defines the exact text.
 | blocks in `table_cell.children` | reports the loss | renders the blocks in the cell |
 | `small_caps` | writes the children | a `span` with class `smallcaps` |
 | `section` | writes the children | a `section` element |
 | `ruby` | writes each base with its annotation in parentheses | a `ruby` element |
 | an extension node with an unknown name | writes the fallback | renders the fallback |
 | `math.numberPrefix` on a display equation | reports the field | writes the number after the math, as `Equation 1` |
+
+`xref.display` is supplied by a tree or an extension, since Carve source has no spelling for it. The render option `xrefDisplay: true` selects `number`, `title` or `full` from a resolved caption or figure panel, and keeps `page` for paged bridges. With the option off, an ordinary render still writes the heading title or the caption label and number. A heading has no core number, so its `number` and `full` forms keep the heading title. C2-H-096 defines the exact text.
 
 For example, a supplied `ruby` with one pair, base `漢` and annotation `kan`, renders `<ruby>漢<rp>(</rp><rt>kan</rt><rp>)</rp></ruby>` and writes `漢(kan)` with `structure-unspellable` at the node's path. The reported losses come back from `writeWithDiagnostics`; `write` throws `CarveWriteError` instead.
 

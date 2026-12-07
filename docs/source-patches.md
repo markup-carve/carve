@@ -8,7 +8,7 @@ A tree edit often needs a small source edit. Carve 0.2 specifies `createSourcePa
 
 ## Create a patch from a tree edit
 
-`createSourcePatch(snapshot, targetTree)` takes a `SourceSnapshot` containing the source, tree and layout from one `parseWithLayout` run. The layout and tree must belong to those exact bytes. A host may add node `id` values to the parsed tree before making the snapshot, without changing its layout or any other tree field. The target is a valid 2.0 tree.
+`createSourcePatch(snapshot, targetTree)` takes a `SourceSnapshot` containing the source, tree and layout from one `parseWithLayout` run. The layout and tree must belong to those exact bytes. A host may add node `id` values to the parsed tree before making the snapshot, without changing its layout or any other tree field. The target is a valid AST 3.0 tree.
 
 The result is `Ready` with a patch, or `Unresolved` with ordered diagnostics and no applicable patch. A ready patch is returned only after its complete edited source parses back as the target under the snapshot's parse and extension context. Readback carries host identity from the snapshot under C2-A-227 and compares the trees under C2-A-162; that equality skips source geometry. A writer loss such as `field-unspellable` or `structure-unspellable` refuses the patch atomically.
 
@@ -32,7 +32,7 @@ Untouched bytes are copied exactly, including ill-formed bytes in byte input. Te
 
 The reference engine's editor session has UTF-16 UI ranges and stable session identities. Version 2 source patch ranges use UTF-8 bytes. Hosts convert offsets explicitly when bridging the two.
 
-The 74 staged clause cases include narrow edits, separated edits, multibyte offsets, CRLF, BOM, tables, stale fingerprints, invalid boundaries and formatter refusal. Engine ports materialize and run these cases before they join the shared readiness gate.
+The staged clause cases include narrow edits, separated edits, multibyte offsets, CRLF, BOM, tables, stale fingerprints, invalid boundaries and formatter refusal. Engine ports materialize and run these cases before they join the shared readiness gate.
 
 ## From 0.1
 

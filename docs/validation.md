@@ -141,11 +141,8 @@ doc.crv: fixed markdown-strikethrough-double-tilde 1, markdown-strong-double-sta
 x {~y~} and a *b* c
 ```
 
-Eleven rules have a fix: `deprecated-bare-highlight`,
-`deprecated-bare-strike`, `djot-emphasis-underscore`,
-`djot-intraword-underscore`, `djot-plus-bullet`, `djot-subscript-tilde`,
-`djot-superscript-caret`, `heading-closing-hashes`,
-`markdown-strikethrough-double-tilde`, `markdown-strong-double-star` and
+The library exports the rules that have a fix as `fixableRules`; they include
+`markdown-strong-double-star`, `djot-plus-bullet`, `heading-closing-hashes` and
 `thematic-break-spelling`. A rule whose message offers two readings, such as
 `deprecated-bare-underline` (underline or emphasis?), has no fix, because only
 the author knows which was meant. Under `--fix` every rule keeps the state it
@@ -191,9 +188,10 @@ render's `extensions` too: a rule about an extension's syntax only knows the
 extensions it is given. With `includes` (a resolver, as for a parse), included
 files are linted as well, and each finding of one carries its `file`.
 
-`fix(source, options)` returns the source with every fix applied, as
-`carve lint --fix` writes it, and `fixEdits(source, diagnostic)` returns the
-edits for one finding, for an editor quick fix.
+`fix(source, options)` returns `{ output, applied }`: the source with every fix
+applied, as `carve lint --fix` writes it, and a `Map` of fix counts by rule.
+`fixEdits(source, diagnostic)` returns the edits for one finding, for an editor
+quick fix.
 
 Rendering and writing report their own losses, which lint does not see. The
 JavaScript API offers `parseWithDiagnostics`, `renderWithDiagnostics`,
@@ -582,7 +580,7 @@ Severity `warning`, on by default. Reports a block opener that stands past the c
 
 ```txt
 $ carve lint doc.crv
-doc.crv:1:3: warning block-opener-overindented This quote is indented 2 columns past the content column of document, and it still opens a quote, measured from its own line. Remove the indentation to make the structure explicit, or escape the opener to keep the line as text.
+doc.crv:1:3: warning block-opener-overindented This quote is indented 2 columns past the content column of the document, and it still opens a quote, measured from its own line. Remove the indentation to make the structure explicit, or escape the opener to keep the line as text.
 ```
 
 ### `block-opener-without-blank-line`

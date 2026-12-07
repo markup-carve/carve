@@ -1,10 +1,10 @@
 ---
-description: Three-way merge of Carve 2.0 trees and the carve merge command.
+description: Three-way merge of AST 3.0 trees and the carve merge command.
 ---
 
 # Three-way tree merge
 
-`mergeTree(base, ours, theirs)` combines two edits of one valid 2.0 tree. It returns a typed result. A merge result contains a complete valid tree; a conflict result contains ordered structural conflicts and no partial tree. The inputs are unchanged.
+`mergeTree(base, ours, theirs)` combines two edits of one valid AST 3.0 tree. It returns a typed result. A merge result contains a complete valid tree; a conflict result contains ordered structural conflicts and no partial tree. The inputs are unchanged.
 
 This is separate from `diffTree` and `applyPatch`: JSON Patch transports a change from one tree to another, while three-way merge compares both revisions with their common base. Tree equality follows C2-A-161. A soft break in the tree is a change; a source spelling absent from the tree is not.
 

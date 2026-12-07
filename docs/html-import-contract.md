@@ -54,29 +54,23 @@ The `lang` survives in the tree but not in the source: Carve source has no spell
 
 `importDocument(html, { from: 'html' })` returns three things from one import:
 
-- `document`: the Carve 0.2 tree. It passes the schema and the reader's checks.
+- `tree`: the Carve 0.2 tree. It passes the schema and the reader's checks.
 - `source`: the canonical Carve source the writer wrote from that tree.
 - `diagnostics`: one list of entries from the importer and from the writer.
 
 The tree and the source say the same thing, except where the writer reports `field-unspellable` or `structure-unspellable`. Such a row names, by JSON path, the part of the tree the source could not hold. The importer reports what it changed; the writer reports what it cannot spell. A host that keeps the source should treat a writer row as a loss of that source, even though the tree still has the fact.
 
-An attribute value holding a line feed is a typical case. The tree keeps the value as it stands, and the source writes a space instead:
+Ruby is a typical case. The tree keeps each base paired with its annotation, and the source writes them as `base(annotation)` text:
 
 ```html
-<div class="h" data-copy="a
-b"><pre><code>x</code></pre></div>
+<p><ruby>漢<rt>kan</rt></ruby></p>
 ```
 
-````crv
-{data-copy="a b"}
-::: h
+```crv
+漢(kan)
 ```
-x
-```
-:::
-````
 
-Reported: `field-unspellable`.
+Reported: `structure-unspellable`.
 
 What a host does with this:
 
@@ -88,7 +82,7 @@ Changed in 0.2: 0.1 had two calls, `htmlToAst` and `htmlToCarve`, and a stated i
 
 ## Two kinds of input: Carve HTML and other HTML
 
-A render of Carve with the `roundtrip` option writes reserved `data-carve-*` attributes, called carriers, on the elements whose Carve meaning HTML cannot show: a generated heading id, a reference link, an autolink, a list's tightness, a footnote label, and about twenty more. The importer reads a carrier where it stands and never keeps it as an attribute. An element without a carrier is read by the ordinary mapping, so one input can mix both, element by element.
+A render of Carve with the `roundtrip` option writes reserved `data-carve-*` attributes, called carriers, on the elements whose Carve meaning HTML cannot show: a generated heading id, a reference link, an autolink, a list's tightness, a footnote label, and others. The importer reads a carrier where it stands and never keeps it as an attribute. An element without a carrier is read by the ordinary mapping, so one input can mix both, element by element.
 
 This is a heading with a generated id, a reference link and an autolink, rendered with `roundtrip`:
 
@@ -149,7 +143,7 @@ The renderer's other conventions need no carrier and apply to every input: the `
 
 ## API and command line
 
-The library call is `importDocument(input, options)` from `@markup-carve/carve`. It is also exported from `@markup-carve/carve/import`, but that entry does not take `allowLosses` or `maxLosses`. The options of the core entry:
+The library call is `importDocument(input, options)` from `@markup-carve/carve`. It is also exported from `@markup-carve/carve/import`, with the same options. The options of the core entry:
 
 | Option | Default | Effect |
 | --- | --- | --- |
@@ -207,7 +201,7 @@ Changed in 0.2: the 0.1 command was `carve migrate --from html` with `--mode`, `
 
 Every entry in the record has a `code`, a `severity`, a `channel`, a `message`, and a position. The importer's entries are in the `render-loss` channel, the same channel as the writer's.
 
-The importer has seven codes:
+The importer reports these codes:
 
 | Code | Severity | What it reports |
 | --- | --- | --- |
@@ -283,7 +277,7 @@ two
 lead *x*
 ```
 
-Reported: `import-whitespace-normalized` on `<p>`, `import-whitespace-normalized` on `#text`, `import-whitespace-normalized` on `#text`.
+Reported: `import-whitespace-normalized` on `#text`, `import-whitespace-normalized` on `#text`, `import-whitespace-normalized` on `#text`.
 
 ```html
 <p>a   b&nbsp;&nbsp;c</p>
@@ -492,7 +486,7 @@ The first `<input type="checkbox">` that is a child of an `<li>` is the task box
 - [ ] two boxes
 ```
 
-Reported: `import-attribute-dropped` on `<li>`, `import-element-dropped` on `<input>`, `import-whitespace-normalized` on `<input>`.
+Reported: `import-attribute-dropped` on `<li>`, `import-element-dropped` on `<input>`, `import-whitespace-normalized` on `#text`.
 
 An ordered list takes task items too, as the `d) [x] done` item above shows.
 
@@ -543,35 +537,35 @@ Reported: nothing.
 
 Two adjacent `<dl>` elements stay two lists. Three blank lines end a description list, and the writer puts them between the two.
 
-An empty `<dd>` and a `<dd>` before the first `<dt>` are kept in the tree as they stand. Carve source has no spelling for either, so the writer reports `structure-unspellable` and writes the nearest source:
+An empty `<dd>` stays an empty description. The writer marks it with an empty line comment, `%%`, which reads back as the same tree:
 
 ```html
 <dl><dt>term</dt><dd></dd></dl>
 ```
 
-```text
+```crv
 :: term
-:
+: %%
 ```
 
-Reported: `structure-unspellable`, `structure-unspellable`. This nearest source is not a `carve fmt` fixed point, so it is shown as plain text.
+Reported: nothing.
+
+A `<dd>` before the first `<dt>` has no term. The importer moves it out of the list as plain blocks and reports the repair:
 
 ```html
 <dl><dd>a</dd><dt>t</dt><dd>d</dd></dl>
 ```
 
-<!-- carve-sample {"lint":"importer output shown verbatim; the finding is part of the example"} -->
 ```crv
-: a
+a
+
 :: t
 : d
 ```
 
-Reported: `structure-unspellable`.
+Reported: `import-structure-repaired` on `<dd>`.
 
-A host that keeps the source should treat these rows as real losses: the nearest source does not read back to the same list. Fill or remove empty descriptions before the import when the source is the artifact.
-
-Changed in 0.2: 0.1 wrote an empty `<dd>` as `: {empty}` and moved a leading `<dd>` out of the list as plain blocks. 0.2 keeps both in the tree and leaves the spelling problem to the writer's report.
+Changed in 0.2: 0.1 wrote an empty `<dd>` as `: {empty}`. 0.2 writes an empty line comment.
 
 ## Code blocks
 
@@ -711,19 +705,19 @@ Changed in 0.2: 0.1 read cell CSS case-insensitively with free whitespace and re
 
 ### Spans, columns and captions
 
-`colspan` and `rowspan` above 1 give spans, written with the `<` and `^` placeholders. A `rowspan` of 0 gives no span and is reported. A row span that reaches past its group is clamped and reported.
+`colspan` and `rowspan` above 1 give spans, written with the `<` and `^` placeholders. A `rowspan` of 0 spans to the last row of its HTML row group. A row span that reaches past its group is clamped and reported.
 
 ```html
-<table><tr><td colspan="2">wide</td></tr><tr><td rowspan="0">a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table>
+<table><tr><td colspan="2">wide</td></tr><tr><td rowspan="0">a</td><td>b</td></tr><tr><td>c</td></tr></table>
 ```
 
 ```crv
 | wide | < |
 | a | b |
-| c | d |
+| ^ | c |
 ```
 
-Reported: `import-structure-repaired` on `<td>`.
+Reported: nothing.
 
 The first `<colgroup>` gives column widths from a `<col>` style `width: N%`, with N above 0 and at most 100. A `<col>` style that holds anything else, or no valid width, is reported. The first `<caption>` is the table's caption; each further one is dropped and reported:
 
@@ -770,14 +764,14 @@ Without the option, this table loses its code block into one line:
 </table>
 ```
 
-```text
+```crv
 |= Step |= Detail |
-|= 1 | Install.  |
+|= 1 | Install. npm i |
 | \^ | < |
 ^ Steps
 ```
 
-Reported: `structure-unspellable`. This nearest source is not a `carve fmt` fixed point, so it is shown as plain text.
+Reported: `structure-unspellable`.
 
 With it:
 
@@ -1032,7 +1026,7 @@ That rule also applies to a custom element that wraps whole blocks. Its headings
 ```
 
 ```crv
-[[Title]{}[Body]{}]{}
+[[Title]{} [Body]{}]{}
 ```
 
 Reported: `import-element-mapped` on `<react-app>`, `import-element-mapped` on `<h1>`, `import-element-mapped` on `<p>`.
@@ -1383,7 +1377,7 @@ ab
 Video:
 ```
 
-Reported: `import-element-dropped` on `#comment`, `import-element-dropped` on `#comment`, `import-element-dropped` on `<script>`, `import-element-dropped` on `<iframe>`, `import-whitespace-normalized` on `<iframe>`.
+Reported: `import-element-dropped` on `#comment`, `import-element-dropped` on `#comment`, `import-element-dropped` on `<script>`, `import-element-dropped` on `<iframe>`, `import-whitespace-normalized` on `#text`.
 
 With `rawHtml` on (`--raw-html`), a comment becomes a raw node in HTML format: a raw span inside a run of inline content, a raw block among blocks. A raw element becomes the same, holding its outer HTML. Nothing is reported, because each node holds its element whole. A reserved `data-carve-*` name is removed before the element is serialized; event handlers inside raw HTML are not.
 
@@ -1557,7 +1551,7 @@ Data[[[1]]{.MsoFootnoteReference}](#_ftn1 ""){name=_ftnref1} centre.
 ::::
 ```
 
-Reported: `import-whitespace-normalized` on `<div>`, `import-whitespace-normalized` on `#text`.
+Reported: `import-whitespace-normalized` on `#text`, `import-whitespace-normalized` on `<br>`, `import-attribute-dropped` on `<br>`.
 
 With `adapter: 'word'`:
 
@@ -1577,7 +1571,7 @@ Data[^1] centre.
 [^1]: NCAS British Atmospheric Data Centre
 ```
 
-Reported: `import-whitespace-normalized` on `#text`.
+Reported: nothing.
 
 Changed in 0.2: 0.1 accepted the same adapter names and normalized editor markup in its `semantic` mode. 0.2 defines one pass, the note pass, and runs it for `word` and `google-docs` only.
 

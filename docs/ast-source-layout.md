@@ -21,7 +21,7 @@ Quoted *text*.
 2. Second
 ```
 
-`parseWithLayout(source)` returns `document`, `layout`, `diagnostics`, and `suppressedDiagnostics`. The `layout` is:
+`parseWithLayout(source)` returns `tree`, `layout`, `diagnostics`, and `suppressedDiagnostics`. The `layout` is:
 
 ```json
 {
@@ -44,7 +44,7 @@ Quoted *text*.
 
 The entries are the engine's output with each entry on one line. `fenced: true` says the quote was a fence, and `bare: false` says the list used written numbers. Neither fact is in the tree.
 
-The writer shows what a host does with it. `write(document)` with no sidecar writes the canonical defaults:
+The writer shows what a host does with it. `write(tree)` with no sidecar writes the canonical defaults:
 
 ```crv
 > Quoted *text*.
@@ -53,7 +53,7 @@ The writer shows what a host does with it. `write(document)` with no sidecar wri
 . Second
 ```
 
-`write(document, { layout })` keeps both choices and returns the original source:
+`write(tree, { layout })` keeps both choices and returns the original source:
 
 ```crv
 ::: >
@@ -129,7 +129,7 @@ Two exceptions are always present in a parse: `blankLinesBefore` and `blankLines
 
 ## What the writer does with it
 
-The writer reads nine facts: `bare`, `fenced`, `hardBreakOpener`, `wraps`, `continuationLines`, `sourceFormat`, `headerRows`, `rawRef`, and `optionSpelling`. It also reads `source` and the byte ranges for one fallback: where a leaf block written from the tree does not read back as the same tree, it copies that block's authored source. Where 0.2 has two equal forms, it keeps the form the sidecar records. Where 0.2 has one canonical form, it writes that form whatever the sidecar says.
+The writer reads these facts: `bare`, `fenced`, `hardBreakOpener`, `wraps`, `continuationLines`, `sourceFormat`, `headerRows`, `rawRef`, and `optionSpelling`. It also reads `source` and the byte ranges for one fallback: where a leaf block written from the tree does not read back as the same tree, it copies that block's authored source. Where 0.2 has two equal forms, it keeps the form the sidecar records. Where 0.2 has one canonical form, it writes that form whatever the sidecar says.
 
 | Spelling | Default with no fact | With a fact |
 | --- | --- | --- |
