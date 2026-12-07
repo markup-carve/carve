@@ -24,6 +24,7 @@ Shared, unique `carve.identity.id` values match nodes across moves. Without thos
 | Both sides insert different nodes in one gap | Ours, then theirs |
 | One side deletes a node the other edits or moves | `delete-edit` |
 | Both sides choose different values for one field | `both-changed` |
+| One side moves a node away from the gap the other side inserted into | `concurrent-sequence-edit` at the insertion gap |
 | Moves or duplicate matching cannot be reconciled | `concurrent-sequence-edit` |
 | One host id is reused with incompatible type or parent | `identity-collision` |
 | Independent changes make a jointly invalid tree | `result-invalid` at the reader's first failing path |

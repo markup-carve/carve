@@ -253,6 +253,66 @@
       "status": "staged"
     },
     {
+      "id": "CC-3315",
+      "draftId": "M16",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=`A\\n\\nB\\n\\nC\\n`, O=`C\\n\\nA\\n\\nB\\n`, T=`A\\n\\nB\\n\\nX\\n\\nC\\n`: ours moves the right anchor of the insertion gap away",
+      "expected": "Conflicted, `concurrent-sequence-edit` at the insertion gap `/children/2`, no tree",
+      "status": "staged",
+      "input": {
+        "base": "A\n\nB\n\nC\n",
+        "ours": "C\n\nA\n\nB\n",
+        "theirs": "A\n\nB\n\nX\n\nC\n"
+      },
+      "expectedConflict": {
+        "reason": "concurrent-sequence-edit",
+        "path": "/children/2"
+      }
+    },
+    {
+      "id": "CC-3316",
+      "draftId": "M17",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "CC-3315 with the sides swapped: O=`A\\n\\nB\\n\\nX\\n\\nC\\n`, T=`C\\n\\nA\\n\\nB\\n`",
+      "expected": "Conflicted, `concurrent-sequence-edit` at the insertion gap `/children/2`, no tree",
+      "status": "staged",
+      "input": {
+        "base": "A\n\nB\n\nC\n",
+        "ours": "A\n\nB\n\nX\n\nC\n",
+        "theirs": "C\n\nA\n\nB\n"
+      },
+      "expectedConflict": {
+        "reason": "concurrent-sequence-edit",
+        "path": "/children/2"
+      }
+    },
+    {
+      "id": "CC-3317",
+      "draftId": "M18",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=`A\\n\\nB\\n\\nC\\n\\nD\\n`, O=`D\\n\\nA\\n\\nB\\n\\nC\\n`, T=`A\\n\\nB\\n\\nX\\n\\nC\\n\\nD\\n`: the move keeps both anchors `B` and `C` adjacent",
+      "expected": "Merged, children `D`, `A`, `B`, `X`, `C` in that order",
+      "status": "staged",
+      "input": {
+        "base": "A\n\nB\n\nC\n\nD\n",
+        "ours": "D\n\nA\n\nB\n\nC\n",
+        "theirs": "A\n\nB\n\nX\n\nC\n\nD\n"
+      },
+      "expectedSource": "D\n\nA\n\nB\n\nX\n\nC\n"
+    },
+    {
       "id": "CC-3139",
       "draftId": "C01",
       "kind": "carve merge",
