@@ -167,7 +167,7 @@ The nodes of a copy carry no positions and no ids. A document transform sees the
 
 ## How fmt writes it
 
-`carve fmt` never expands a use. It writes a definition on one line as `{$`, the name, the attributes as one attribute block's parts, `}: ` and the value, so `{$rel}{.badge}: …` becomes `{$rel .badge}: …`. Definitions are separated by blank lines like other blocks. A use is written as <code v-pre>{{ $name }}</code>, alone on its line for a block use. Text that looks like a use but is not one gets its first brace escaped, so <code v-pre>{{$v}}</code> becomes <code v-pre>\{{$v}}</code>.
+`carve fmt` never expands a use. It writes a definition on one line as `{$`, the name, the attributes as one attribute block's parts, `}: ` and the value, so `{$rel}{.badge}: …` becomes `{$rel .badge}: …`. Definitions are separated by blank lines like other blocks. A use is written as <code v-pre>{{ $name }}</code>, alone on its line for a block use.
 
 ## Lint
 

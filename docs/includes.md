@@ -872,7 +872,7 @@ profile, expanded or not, and is written as its directive text (`C2-N-077`).
 Expansion merges every file into one tree, and ids and definitions follow the
 rules of a single document over that tree. Nothing is renamed: Carve 0.1
 renamed a repeated id or footnote label to `-2` with a Warning, and 0.2 dropped
-that rename (see the [upgrade guide](./upgrade-0-2#includes)).
+that rename (see the [upgrade guide](./upgrade-0-2/includes)).
 
 ### Authored ids are never renamed
 
@@ -1417,7 +1417,7 @@ These 0.1 features have no 0.2 counterpart:
   length)`. The fixed size cap and the depth limit replace both
   (`C2-N-065`, `C2-N-067`).
 
-The [upgrade guide](./upgrade-0-2#includes) lists how each change shows in a
+The [upgrade guide](./upgrade-0-2/includes) lists how each change shows in a
 document.
 
 **Specification (external):** [Includes](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md), clauses C2-N-001 to C2-N-096; [Block syntax](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md), clauses C2-B-156, C2-B-201 to C2-B-206 and C2-B-217 (the directive shape and region markers); [Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md), clauses C2-T-018, C2-T-022, C2-T-047 and C2-T-048 (command-line flags, the include report and `flatten`); data files [`includes.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/includes.json), [`include-options.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/include-options.json) and [`limits.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/limits.json).

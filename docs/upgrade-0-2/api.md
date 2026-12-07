@@ -12,7 +12,7 @@ description: "Upgrading from 0.1: The JavaScript, PHP and Rust calls that replac
 
 Move `carveToHtml` callers to `render`, and consumers of old report objects to `renderWithDiagnostics`. `parse` returns a resolved 2.0 tree, and `parseWithDiagnostics` also returns findings; no separate public `resolve` call exists. `render` accepts source or a 2.0 tree for HTML. Pass only 0.2 options. Compare site CSS and scripts against the 0.2 section, list and table HTML.
 
-The full replacement table is in JavaScript API; HTML and selector changes are in HTML and page selectors, and Markdown import in Markdown import is GFM import.
+The upgrade guide of the specification, linked at the end of this page, has the full replacement table in its section JavaScript API; the HTML and selector changes are in its section HTML and page selectors, and Markdown import in its section Markdown import is GFM import.
 
 ## PHP API {#api-php}
 

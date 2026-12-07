@@ -10,7 +10,7 @@ Carve 0.2 adds snippets, `=` headings, multi-line headings, terms and definition
 
 0.1 had too many surprises. 0.2 fixes their causes:
 
-- **Paragraphs stay paragraphs.** In 0.1, a wrapped line that started with `-` or `#` could turn into a list or a heading. In 0.2, a list, quote or heading after paragraph text needs a blank line before it.
+- **Paragraphs stay paragraphs.** In 0.1, a wrapped line that started with `#` or `>` could turn into a heading or a quote. In 0.2, a heading, quote or list after paragraph text needs a blank line before it.
 - **Fewer ways to write the same thing.** `---` and `___` breaks, `~~~` fences are gone; only a narrow column-0 `+` attachment returned (C2-B-240 to C2-B-253).
 - **A cleaned-up specification.** The specification was rewritten from scratch, shorter and clearer.
 - **Safer by default.** Raw HTML is off unless you turn it on.
@@ -200,7 +200,7 @@ Extension names are stricter than in 0.1. A name never ends in `-` or `_`, so `:
 
 ### One spelling per construct
 
-0.2 drops several 0.1 spellings that meant the same thing as another one or surprised authors. A list or quote directly under a paragraph line needs a blank line before it, `~~~` fences and GFM separator rows are gone, and the broad 0.1 `+` continuation became a narrow column-0 form (C2-B-240 to C2-B-253), and only `/` and `*` pair as bare emphasis delimiters. These are the changes `carve upgrade` rewrites; [Upgrading from 0.1](./upgrade-0-2) lists each one with the old and the new source.
+0.2 drops several 0.1 spellings that meant the same thing as another one or surprised authors. A heading or quote directly under a paragraph line needs a blank line before it, `~~~` fences and GFM separator rows are gone, and the broad 0.1 `+` continuation became a narrow column-0 form (C2-B-240 to C2-B-253), and only `/` and `*` pair as bare emphasis delimiters. These are the changes `carve upgrade` rewrites; [Upgrading from 0.1](./upgrade-0-2) lists each one with the old and the new source.
 
 ## For hosts
 
@@ -245,7 +245,8 @@ The 0.2 specification defines the library calls and the `carve` program that eve
 | `carve flatten` | expands includes and writes one self-contained Carve document |
 | `carve diagnostics` | prints the parse diagnostics |
 | `carve fix` | applies the lint fixes |
-| `carve migrate-ast` | converts a stored 1.x tree to AST 2.0 |
+| `carve merge` | merges two edited copies of a document with their common base and reports conflicts |
+| `carve migrate-ast` | converts a stored 1.x or 2.x tree to AST 3.0 (Carve 0.2.0: 1.x to 2.0) |
 
 The JavaScript engine also ships `carve upgrade`, which rewrites a 0.1 document and checks each rewrite against the 0.1 HTML. See the [Command line](./command-line) page for commands and flags.
 
@@ -255,9 +256,9 @@ For JavaScript integrations, the [Cheat Sheet](./cheatsheet) names the Prettier 
 
 Lint has 27 new rules that are on by default, such as `block-opener-without-blank-line` and `unattached-caption`. Another 16 migration notices report text that 0.1 read differently. They run with `carve lint --upgrade`, or when the frontmatter says `carve: 0.1`. See [Validation](./validation).
 
-### AST 2.0
+### AST 3.0
 
-Trees move to AST 2.0. Lists and tables use `children` like every other container, and source spelling and positions live in a separate layout sidecar (`parseWithLayout`) instead of in tree fields. A 2.0 reader refuses another major version, and `carve migrate-ast` converts stored 1.x trees. See [AST JSON](./ast-json) and the [AST section of the upgrade guide](./upgrade-0-2/ast).
+Carve 0.2.0 moved trees to AST 2.0, and Carve 0.2.1 moves them to AST 3.0, whose one change is node identity as the core `id` field. Lists and tables use `children` like every other container, and source spelling and positions live in a separate layout sidecar (`parseWithLayout`) instead of in tree fields. A 3.0 reader refuses another major version, and `carve migrate-ast` converts stored 1.x and 2.x trees. See [AST JSON](./ast-json) and the [AST section of the upgrade guide](./upgrade-0-2/ast).
 
 ## A rewritten specification
 

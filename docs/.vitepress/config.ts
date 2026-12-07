@@ -299,7 +299,7 @@ export default defineConfig({
                 { text: 'Extensions and tabs', link: '/upgrade-0-2/extensions' },
                 { text: 'Engine APIs', link: '/upgrade-0-2/api' },
                 { text: 'Command line and lint', link: '/upgrade-0-2/cli' },
-                { text: 'The AST 2.0 tree', link: '/upgrade-0-2/ast' },
+                { text: 'The AST tree', link: '/upgrade-0-2/ast' },
                 { text: 'Withdrawn rows', link: '/upgrade-0-2/withdrawn' },
               ],
             },

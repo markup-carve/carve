@@ -53,7 +53,7 @@ The table covers the constructs you use most often. Rows marked *same* work as i
 | Headings | `# H1` to `###### H6` | `= H1` to `====== H6` | *changed*: `#` headings still work, but `=` is the canonical marker and `carve fmt` writes it. A trailing `{#id}` is **not** an attribute (see below) |
 | Links | `[text](url)` | same | |
 | Reference links | `[text][ref]` and `[ref]: url` | same | |
-| Shortcut reference links | `[ref]` and `[ref]: url` | same | A shortcut never resolves to a heading: link a heading with `[Heading][]`. The importer writes an inline link |
+| Shortcut reference links | `[ref]` and `[ref]: url` | same | A shortcut never resolves to a heading: link a heading with `[Heading][]`. |
 | Images | `![alt](src)` | same | |
 | Inline code | `` `code` `` | same | |
 | Fenced code | three backticks and a language | same | Write the language directly after the fence. Tilde fences are text |

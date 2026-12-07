@@ -88,7 +88,7 @@ Only the sanitizer's own result receives the exception that lets a `data:` URL t
 
 ## Fallback
 
-A body that is not a single well-formed SVG element, or one the sanitizer cannot make safe, becomes the plain code block. It is never blank and never written as raw HTML. The render reports `extension-renderer-failed` and `extension-fallback-rendered`, so a host can find the block.
+A body that is not a single well-formed SVG element, or one the sanitizer cannot make safe, becomes the plain code block. It is never blank and never written as raw HTML. The render reports `extension-renderer-failed`, so a host can find the block.
 
 <!-- carve-example {"extensions":["imgFence"]} -->
 ::: compare no-render

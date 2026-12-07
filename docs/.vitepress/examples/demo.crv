@@ -8,7 +8,7 @@ tags: [demo, reference]
 
 %% This file demonstrates Carve 0.2. Comments do not render.
 
-A document with the core constructs in one place. Edit a line to see the preview and the four output views change.
+A document with the core constructs in one place. Edit a line to see the preview and the output tabs change.
 
 == Headings and attributes
 
@@ -25,7 +25,7 @@ A heading may also use `#` markers in place of `=`; the Format button rewrites t
 == Inline formatting
 
 Use /emphasis/, *strong text*, {_underline_}, {~strike~}, and {=highlight=}.
-Use `inline code`, H{,2,}O and x{^2^}. An escaped * is literal.
+Use `inline code`, H{,2,}O and x{^2^}. An escaped \*star* stays literal.
 
 An [inline link](https://example.com), an <https://example.com> autolink, and a reference [link][site] all work.
 A cross-reference points to </#section>.
