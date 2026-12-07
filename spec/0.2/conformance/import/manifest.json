@@ -751,7 +751,6 @@
           "ticket-carve-7475",
           "ticket-carve-7573",
           "ticket-carve-7602",
-          "ticket-carve-js-6205",
           "ticket-carve-rs-5414"
         ],
         "php": [
@@ -2070,7 +2069,7 @@
             "markup-carve/carve-rs#5331"
           ],
           "fails": {
-            "js": 1,
+            "js": 0,
             "php": 6,
             "rs": 8
           }
