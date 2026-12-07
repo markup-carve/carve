@@ -295,6 +295,84 @@
           }
         ]
       }
+    },
+    {
+      "name": "metadata slots of every text node in a multi-node run",
+      "locale": "en",
+      "input": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "\"a",
+                "metadata": {
+                  "title": [
+                    {
+                      "type": "text",
+                      "value": "\"t\"..."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "text",
+                "value": "b\"",
+                "metadata": {
+                  "bibliography": {
+                    "containerTitle": [
+                      {
+                        "type": "text",
+                        "value": "x--y"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "type": "document",
+        "astVersion": "2.0",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "“a",
+                "metadata": {
+                  "title": [
+                    {
+                      "type": "text",
+                      "value": "“t”…"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "text",
+                "value": "b”",
+                "metadata": {
+                  "bibliography": {
+                    "containerTitle": [
+                      {
+                        "type": "text",
+                        "value": "x–y"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
