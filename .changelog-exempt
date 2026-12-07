@@ -219,3 +219,4 @@ b01bd0df6: 0.1.14 - reached main without a pull request; the attribute line betw
 7736: 0.2.1 - engine expected-failure lists in the shared import fixture manifest only; no case or clause changed.
 7744: 0.2.1 - import fixture README wording only; no case or clause changed.
 7747: 0.2.1 - engine expected-failure lists in the shared import fixture manifest only; no case or clause changed.
+7751: 0.2.1 - engine expected-failure lists in the shared import fixture manifest and the fixture check script; no case or clause changed.
