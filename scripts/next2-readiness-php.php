@@ -136,39 +136,93 @@ function optionsOf(array $case): array
 
 /**
  * conformance/schema.json `host.documentTransforms`: insert after a pointer, set a heading level or a text value.
- * The steps edit the native view in place, so the marks the engine keeps on it (authored snippet nodes) survive.
- * The callbacks declare the engine node: the typed carve-php facade (carve-php#6658) hands readonly nodes to the rest.
+ * Where the engine types document transforms (`ViewTransform`, carve-php#6658 stage X2) the steps rebuild the readonly
+ * view by path copies, so every node they do not touch stays the object the engine handed out and keeps its marks
+ * (authored snippet nodes). An older engine gets callbacks that edit its native view in place.
  */
 function hostTransforms(array $host): array
 {
-    return array_map(static function (array $entry): DocumentTransform {
-        return new DocumentTransform($entry['name'], static function (Node $view) use ($entry): Node {
-            $steps = explode('/', substr($entry['after'], 1));
-            $index = (int)array_pop($steps);
-            $list = &nativeList($view, $steps);
-            if (isset($entry['setLevel'])) {
-                $list[$index]->f['level'] = $entry['setLevel'];
-            } elseif (isset($entry['setValue'])) {
-                $list[$index]->f['value'] = $entry['setValue'];
-            } else {
-                // The insert is read inside a copy of the whole view, so its context and the declarations hold.
-                $tree = (new TreeEncoder())->encode($view, null);
-                $at = &$tree;
-                foreach ($steps as $step) {
-                    $at = &$at[$step];
-                }
-                array_splice($at, $index + 1, 0, [$entry['insert']]);
-                unset($at);
-                $read = TreeReader::read(json_encode($tree, JSON_THROW_ON_ERROR));
-                $readList = &nativeList($read, $steps);
-                array_splice($list, $index + 1, 0, [$readList[$index + 1]]);
-                unset($readList);
-            }
-            unset($list);
+    $readonly = interface_exists('MarkupCarve\\Carve\\Extension\\ViewTransform');
 
-            return $view;
-        });
+    return array_map(static function (array $entry) use ($readonly): DocumentTransform {
+        return new DocumentTransform($entry['name'], $readonly ? readonlyHostTransform($entry) : nativeHostTransform($entry));
     }, $host['documentTransforms'] ?? []);
+}
+
+function readonlyHostTransform(array $entry): Closure
+{
+    return static function (object $view) use ($entry): object {
+        $steps = explode('/', substr($entry['after'], 1));
+        $index = (int)array_pop($steps);
+        $field = array_pop($steps);
+        if ($field !== 'children') {
+            throw new UnexpectedValueException('a host transform edits a children list');
+        }
+
+        return readonlyAt($view, $steps, static function (object $parent) use ($entry, $index): object {
+            $children = $parent->children;
+            if (isset($entry['setLevel'])) {
+                $children[$index] = $children[$index]->withLevel($entry['setLevel']);
+            } elseif (isset($entry['setValue'])) {
+                $children[$index] = $children[$index]->withValue($entry['setValue']);
+            } else {
+                $insert = $entry['insert'];
+                unset($insert['slots']);
+                array_splice($children, $index + 1, 0, [MarkupCarve\Carve\Json\TypedTree::fromEncoded($insert)]);
+            }
+
+            return $parent->withChildren($children);
+        });
+    };
+}
+
+/**
+ * The readonly node the pointer steps name, edited by `$edit`, with every node above it copied.
+ */
+function readonlyAt(object $node, array $steps, Closure $edit): object
+{
+    if ($steps === []) {
+        return $edit($node);
+    }
+    $field = array_shift($steps);
+    $at = (int)array_shift($steps);
+    if ($field !== 'children') {
+        throw new UnexpectedValueException('a host transform edits a children list');
+    }
+    $children = $node->children;
+    $children[$at] = readonlyAt($children[$at], $steps, $edit);
+
+    return $node->withChildren($children);
+}
+
+function nativeHostTransform(array $entry): Closure
+{
+    return static function (Node $view) use ($entry): Node {
+        $steps = explode('/', substr($entry['after'], 1));
+        $index = (int)array_pop($steps);
+        $list = &nativeList($view, $steps);
+        if (isset($entry['setLevel'])) {
+            $list[$index]->f['level'] = $entry['setLevel'];
+        } elseif (isset($entry['setValue'])) {
+            $list[$index]->f['value'] = $entry['setValue'];
+        } else {
+            // The insert is read inside a copy of the whole view, so its context and the declarations hold.
+            $tree = (new TreeEncoder())->encode($view, null);
+            $at = &$tree;
+            foreach ($steps as $step) {
+                $at = &$at[$step];
+            }
+            array_splice($at, $index + 1, 0, [$entry['insert']]);
+            unset($at);
+            $read = TreeReader::read(json_encode($tree, JSON_THROW_ON_ERROR));
+            $readList = &nativeList($read, $steps);
+            array_splice($list, $index + 1, 0, [$readList[$index + 1]]);
+            unset($readList);
+        }
+        unset($list);
+
+        return $view;
+    };
 }
 
 /**
