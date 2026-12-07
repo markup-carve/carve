@@ -826,7 +826,8 @@ async function highlightCode(): Promise<void> {
     if (!loaded.includes(lang)) continue // unknown language: leave the plain block
     try {
       const isLanguageDiff = isDiffPre(pre)
-      const out = hl.codeToHtml(code.textContent ?? '', {
+      // Drop the closing newline as VitePress does, or Shiki renders an empty last line.
+      const out = hl.codeToHtml((code.textContent ?? '').replace(/\n$/, ''), {
         lang,
         themes: { light: 'github-light', dark: 'github-dark' },
         transformers: [
