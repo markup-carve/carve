@@ -29,7 +29,7 @@ Each construct links to its page of the [upgrade pages](https://markup-carve.git
 - [PHP API](https://markup-carve.github.io/carve/0.2/upgrade-0-2/api#api-php): no source rows; see the section for the host changes.
 - [Rust API](https://markup-carve.github.io/carve/0.2/upgrade-0-2/api#api-rust): no source rows; see the section for the host changes.
 - [Command line and lint](https://markup-carve.github.io/carve/0.2/upgrade-0-2/cli): 4 rows: [Rulings of 17 November 2026, 13:55](#rulings-of-17-november-2026-1355) (2), [Host options](#host-options) (2).
-- [The AST 2.0 tree](https://markup-carve.github.io/carve/0.2/upgrade-0-2/ast): no source rows; see the section for the tree rows.
+- [The AST tree](https://markup-carve.github.io/carve/0.2/upgrade-0-2/ast): no source rows; see the section for the tree rows.
 
 <!-- construct-index:end -->
 

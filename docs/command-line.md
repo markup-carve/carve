@@ -11,14 +11,15 @@ The `carve` command reads standard input when you omit a file or pass `-`. For e
 | Command | Result |
 |---|---|
 | `render` | HTML, or an engine's Markdown, plain-text or ANSI export with `--to` |
-| `ast` | AST 2.0 JSON; `--positions` includes source ranges (on by default), `--no-positions` omits them and `--envelope` adds storage metadata |
+| `ast` | AST 3.0 JSON; `--positions` includes source ranges (on by default), `--no-positions` omits them and `--envelope` adds storage metadata |
 | `fmt` | Canonical Carve source; `--check` compares without writing and `--write` replaces files |
 | `lint` | Authoring and migration findings; `--json` writes a report and `--fix` applies available fixes |
 | `diagnostics` | Parse findings without the lint rules |
 | `import` | Carve source from HTML or staged BBCode; the reference engine also imports Markdown, GFM and Djot |
 | `flatten` | Carve source with file includes expanded |
 | `fix` | The same lint fixes as `lint --fix` |
-| `migrate-ast` | A stored AST 1.x tree rewritten as AST 2.0 |
+| `merge` | Two edited copies of a document merged with their common base: `carve merge BASE OURS THEIRS`; a conflict exits with status 1 |
+| `migrate-ast` | A stored AST 1.x or 2.x tree rewritten as AST 3.0 |
 
 The JavaScript reference engine also supplies `upgrade` for 0.1 source and `diff` for tree patches. See [Upgrading from 0.1](./upgrade-0-2#tool) for the rewrite workflow, [HTML import](./html-import) for importer options, and [Validation](./validation) for lint rules and diagnostics.
 

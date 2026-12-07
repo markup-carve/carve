@@ -13,7 +13,7 @@ The largest changes:
 - A block marker directly under a paragraph line no longer starts a block; insert a blank line ([paragraphs](./upgrade-0-2/paragraphs)).
 - `---` and `___` breaks, `~~~` fences, the broad 0.1 `+` continuation, bare `_`, `~` and `=` pairs, and GFM separator rows lose their 0.1 meanings ([breaks](./upgrade-0-2/breaks), [lists](./upgrade-0-2/lists), [inline marks](./upgrade-0-2/inline), [tables](./upgrade-0-2/tables)).
 - Raw HTML is escaped unless the host turns on `rawHtml` ([raw HTML](./upgrade-0-2/html)).
-- Stored trees move to AST 2.0 ([AST](./upgrade-0-2/ast)).
+- Stored trees move to AST 3.0; Carve 0.2.0 wrote 2.0 ([AST](./upgrade-0-2/ast)).
 
 ## Run the rewrite tool {#tool}
 
@@ -63,7 +63,7 @@ Each area page opens with what 0.2 changed for one construct and why, then lists
 | [Extensions and tabs](./upgrade-0-2/extensions) | Extensions get explicit source forms, and tab groups claim only blocks that are all tabs. |
 | [Engine APIs](./upgrade-0-2/api) | The JavaScript, PHP and Rust calls that replace the 0.1 engine APIs. |
 | [Command line and lint](./upgrade-0-2/cli) | The shared 0.2 commands, the flags that moved, and the new lint exit status. |
-| [The AST 2.0 tree](./upgrade-0-2/ast) | Stored trees move to AST 2.0; every tree and field change. |
+| [The AST tree](./upgrade-0-2/ast) | Stored trees move to AST 3.0 (Carve 0.2.0 wrote 2.0); every tree and field change. |
 | [Withdrawn rows](./upgrade-0-2/withdrawn) | Row ids withdrawn after their ruling, mostly because 0.1 and 0.2 give the same HTML. |
 
 **Specification (external):** [0.2 tooling contract](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#scope); [HTML](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md); [upgrade map](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/upgrade-map.json); [upgrade guide](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md).

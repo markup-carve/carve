@@ -6,7 +6,7 @@ description: "Upgrading from 0.1: Row ids withdrawn after their ruling, mostly b
 
 # Withdrawn rows {#withdrawn}
 
-These ids were withdrawn after their ruling, in most cases because 0.1 and 0.2 give the same HTML. Each links to the paragraph of the guide that says why.
+These ids were withdrawn after their ruling, in most cases because 0.1 and 0.2 give the same HTML. Each names the section of the upgrade guide that says why; the guide is linked at the end of this page.
 
 - U-024: Remaining measured source changes
 - U-144: Remaining measured source changes
