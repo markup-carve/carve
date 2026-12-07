@@ -2354,37 +2354,23 @@
           "ticket-carve-rs-5348"
         ],
         "rs": [
-          "test-gfm-00987a4e56",
           "test-gfm-0f72b976b0",
           "test-gfm-150963ae40",
-          "test-gfm-18fd32c0bf",
           "test-gfm-1e7fcf111f",
           "test-gfm-213a7226a1",
-          "test-gfm-22d0c50fc1",
           "test-gfm-250d70dbd7",
           "test-gfm-26bf1c9a4c",
           "test-gfm-2db1294593",
-          "test-gfm-2eafd3c165",
           "test-gfm-30ddab73b3",
-          "test-gfm-3767a0ce12",
           "test-gfm-3bc5e6a15c",
-          "test-gfm-3d33358365",
           "test-gfm-48429be288",
-          "test-gfm-49c2571ba8",
-          "test-gfm-4b576c152f",
-          "test-gfm-4e7c1a25b7",
           "test-gfm-560062eff0",
           "test-gfm-5882aeeb6c",
-          "test-gfm-5c242d2782",
           "test-gfm-5eb73414e4",
           "test-gfm-5eebcfcfbb",
           "test-gfm-5f6aeaa085",
           "test-gfm-6085ec65a6",
           "test-gfm-71fc30738b",
-          "test-gfm-7a99b3cb74",
-          "test-gfm-8388688d1e",
-          "test-gfm-8506440778",
-          "test-gfm-9df3ead9f9",
           "test-gfm-a3299fa1be",
           "test-gfm-a33ffae3bf",
           "test-gfm-ae7fd75711",
@@ -2393,7 +2379,6 @@
           "test-gfm-c26c5ac9bc",
           "test-gfm-c2ea74687d",
           "test-gfm-c5325d1c32",
-          "test-gfm-c79f609f0f",
           "test-gfm-c8b3b96188",
           "test-gfm-c960172cc6",
           "test-gfm-ca056edbe9",
@@ -2403,14 +2388,11 @@
           "test-gfm-dcf3b7ad5b",
           "test-gfm-e0d66a5cc0",
           "test-gfm-e3f6ae0ecd",
-          "test-gfm-e40cb46451",
-          "test-gfm-e97103bfa0",
           "test-gfm-ebb381e9fc",
           "test-gfm-edfd8d8f05",
           "test-gfm-f84b587fc5",
           "test-gfm-f9f1ad40ca",
           "test-gfm-fa3fb96a29",
-          "test-gfm-fc20ac1d8b",
           "ticket-carve-7444-taken",
           "ticket-carve-php-6585-long-label",
           "ticket-carve-rs-5346",
@@ -2567,7 +2549,7 @@
           "fails": {
             "js": 0,
             "php": 6,
-            "rs": 2
+            "rs": 1
           }
         },
         {
@@ -2635,7 +2617,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 2
+            "rs": 0
           }
         },
         {
@@ -2798,7 +2780,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -2842,7 +2824,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -2997,7 +2979,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 3
+            "rs": 0
           }
         },
         {
@@ -3012,7 +2994,7 @@
           "fails": {
             "js": 0,
             "php": 3,
-            "rs": 3
+            "rs": 0
           }
         },
         {
@@ -3031,7 +3013,7 @@
           "fails": {
             "js": 0,
             "php": 7,
-            "rs": 7
+            "rs": 0
           }
         },
         {
@@ -3624,23 +3606,14 @@
           "ticket-carve-rs-5381"
         ],
         "rs": [
-          "test-commonmark-09626553eb",
-          "test-commonmark-09b4c1ddbf",
-          "test-commonmark-0be0b112a8",
           "test-commonmark-2414a60c04",
-          "test-commonmark-34a744229f",
           "test-commonmark-3896038f78",
           "test-commonmark-426a5b1327",
           "test-commonmark-4eb43ad0fc",
-          "test-commonmark-689d67eecc",
           "test-commonmark-86b8032f3c",
-          "test-commonmark-a92eb205c7",
           "test-commonmark-ac512b72f0",
-          "test-commonmark-b2c68f99e0",
           "test-commonmark-e0546a296a",
-          "test-commonmark-e186d2c251",
           "test-commonmark-f1072eb0b0",
-          "test-commonmark-f8e27dca6b",
           "ticket-carve-rs-5340",
           "ticket-carve-rs-5377",
           "ticket-carve-rs-5381"
@@ -3690,7 +3663,7 @@
           "fails": {
             "js": 0,
             "php": 6,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -3752,7 +3725,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -3767,7 +3740,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 3
+            "rs": 1
           }
         },
         {
@@ -3796,7 +3769,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -3825,7 +3798,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -3914,7 +3887,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 3
+            "rs": 0
           }
         },
         {
