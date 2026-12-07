@@ -115,8 +115,8 @@ function optionsOf(array $case): array
     // The harness function of conformance/README.md ("Options").
     if (is_array($options['codeBlockRenderer'] ?? null)) {
         $spec = $options['codeBlockRenderer'];
-        $options['codeBlockRenderer'] = static function (Node $node, string $default) use ($spec): mixed {
-            $syntax = $node->f['syntax'] ?? null;
+        $options['codeBlockRenderer'] = static function (object $node, string $default) use ($spec): mixed {
+            $syntax = $node instanceof Node ? ($node->f['syntax'] ?? null) : $node->syntax;
             $result = $spec['result'] ?? null;
             if ((array_key_exists('syntax', $spec) && $syntax !== $spec['syntax']) || $result === null) {
                 return null;
