@@ -43,8 +43,8 @@ specification; where a page uses an older 0.1 name, it says so.
 - **Block**: a part of a document that owns lines, such as a paragraph, list,
   table or div.
 - **Inline**: content inside a block, such as text, a link or emphasis.
-- **Abstract syntax tree (AST)**: the typed 3.0 document tree a parser returns
-  after parsing and resolution. Application developers use it to inspect or
+- **Abstract syntax tree (AST)**: the typed document tree a parser returns
+  after parsing and resolution, version 3.0 (Carve 0.2.0 writes 2.0). Application developers use it to inspect or
   change a document before rendering it, or to exchange it with another tool as
   JSON. Authors do not need to understand it to write Carve. See
   [the AST JSON page](./ast-json).

@@ -246,7 +246,7 @@ The 0.2 specification defines the library calls and the `carve` program that eve
 | `carve diagnostics` | prints the parse diagnostics |
 | `carve fix` | applies the lint fixes |
 | `carve merge` | merges two edited copies of a document with their common base and reports conflicts |
-| `carve migrate-ast` | converts a stored 1.x or 2.x tree to AST 3.0 |
+| `carve migrate-ast` | converts a stored 1.x or 2.x tree to AST 3.0 (Carve 0.2.0: 1.x to 2.0) |
 
 The JavaScript engine also ships `carve upgrade`, which rewrites a 0.1 document and checks each rewrite against the 0.1 HTML. See the [Command line](./command-line) page for commands and flags.
 
@@ -258,7 +258,7 @@ Lint has 27 new rules that are on by default, such as `block-opener-without-blan
 
 ### AST 3.0
 
-Carve 0.2.0 moved trees to AST 2.0, and 0.2.1 to AST 3.0, whose one change is node identity as the core `id` field. Lists and tables use `children` like every other container, and source spelling and positions live in a separate layout sidecar (`parseWithLayout`) instead of in tree fields. A 3.0 reader refuses another major version, and `carve migrate-ast` converts stored 1.x and 2.x trees. See [AST JSON](./ast-json) and the [AST section of the upgrade guide](./upgrade-0-2/ast).
+Carve 0.2.0 moved trees to AST 2.0, and Carve 0.2.1 moves them to AST 3.0, whose one change is node identity as the core `id` field. Lists and tables use `children` like every other container, and source spelling and positions live in a separate layout sidecar (`parseWithLayout`) instead of in tree fields. A 3.0 reader refuses another major version, and `carve migrate-ast` converts stored 1.x and 2.x trees. See [AST JSON](./ast-json) and the [AST section of the upgrade guide](./upgrade-0-2/ast).
 
 ## A rewritten specification
 
