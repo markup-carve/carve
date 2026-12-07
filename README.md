@@ -14,7 +14,7 @@ This has /italic/, *bold*, {_underline_}, {~strikethrough~}, and {=highlight=}.
 - [x] Publish the release
 - [ ] Update the package
 
-|= Package |= Version |
+|= Package |={>} Version |
 | carve-js | 0.2 |
 ^ Published packages
 
