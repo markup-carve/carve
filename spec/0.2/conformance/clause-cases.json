@@ -119311,6 +119311,61 @@
    "accepted": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3337",
+  "clauses": [
+   "C2-A-173",
+   "C2-N-092",
+   "C2-N-093"
+  ],
+  "why": "C2-A-173: The position is an optional range in UTF-8 bytes and an optional RFC 6901 path into the tree C2-N-092: A copy has no positions and no authored ids C2-N-093: A finding at a use inside a copy has the range of the authored use the copy came from.",
+  "summary": "a render loss on a node of a snippet copy points at the node of the definition it came from",
+  "kind": "render",
+  "input": "{$v}{c}: []{data-carve-raw=l}\n{{ $v }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p c=\"\"><span></span></p>",
+   "diagnostics": [
+    {
+     "code": "carrier-attribute-dropped",
+     "path": "/children/0/children/0",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 29,
+     "channel": "render-loss",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3338",
+  "clauses": [
+   "C2-A-173",
+   "C2-N-091"
+  ],
+  "why": "C2-A-173: The position is an optional range in UTF-8 bytes and an optional RFC 6901 path into the tree C2-N-091: The authored tree, the source record and the tree the Carve writer reads keep the uses.",
+  "summary": "a render loss on an authored node after a copy of several nodes keeps its index in the tree",
+  "kind": "render",
+  "input": "{$v}: *a* `b` c\n\nx {{ $v }} [y](javascript:c)\n",
+  "options": {},
+  "expected": {
+   "html": "<p>x <strong>a</strong> <code>b</code> c <a href=\"\">y</a></p>",
+   "diagnostics": [
+    {
+     "code": "destination-denied",
+     "path": "/children/1/children/3/href",
+     "line": 3,
+     "column": 16,
+     "channel": "render-loss",
+     "severity": "error"
+    }
+   ]
+  },
+  "from": []
  }
 ]
 }
