@@ -115,8 +115,8 @@ function optionsOf(array $case): array
     // The harness function of conformance/README.md ("Options").
     if (is_array($options['codeBlockRenderer'] ?? null)) {
         $spec = $options['codeBlockRenderer'];
-        $options['codeBlockRenderer'] = static function (Node $node, string $default) use ($spec): mixed {
-            $syntax = $node->f['syntax'] ?? null;
+        $options['codeBlockRenderer'] = static function (object $node, string $default) use ($spec): mixed {
+            $syntax = codeBlockSyntax($node);
             $result = $spec['result'] ?? null;
             if ((array_key_exists('syntax', $spec) && $syntax !== $spec['syntax']) || $result === null) {
                 return null;
@@ -132,6 +132,17 @@ function optionsOf(array $case): array
         };
     }
     return $options;
+}
+
+/**
+ * The syntax of the code block a `codeBlockRenderer` receives: the engine node, or the readonly
+ * `CodeBlock` once the engine hands callbacks readonly nodes only (carve-php#6658, decision D3).
+ */
+function codeBlockSyntax(object $node): ?string
+{
+    $syntax = $node instanceof Node ? ($node->f['syntax'] ?? null) : $node->syntax;
+
+    return is_string($syntax) ? $syntax : null;
 }
 
 /**
