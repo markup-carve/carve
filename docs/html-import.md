@@ -23,7 +23,7 @@ carve render page.crv > page-output.html
 
 For a large migration, keep each report with its source document, so a later review can tell an accepted conversion from a loss nobody noticed.
 
-From JavaScript, call `importDocument(html, { from: 'html' })` from `@markup-carve/carve`. It returns `document` (the tree), `source` (the Carve source) and `diagnostics` (the report) from one import. If your workflow changes the tree, write it back with the canonical writer instead of assembling Carve source by hand.
+From JavaScript, call `importDocument(html, { from: 'html' })` from `@markup-carve/carve`. It returns `tree`, `source` (the Carve source) and `diagnostics` (the report) from one import. If your workflow changes the tree, write it back with the canonical writer instead of assembling Carve source by hand.
 
 ## What the importer reads
 
@@ -106,7 +106,7 @@ Data[^1] centre.
 [^1]: NCAS British Atmospheric Data Centre
 ```
 
-Reported: `import-whitespace-normalized` on `#text`.
+Reported: nothing.
 
 Without the adapter, the same input keeps its notes as links and containers.
 
@@ -134,7 +134,7 @@ The codes you will see most:
 
 An exact import emits no entry for that content.
 
-On the command line, entries go to standard error with a line and column, and `--report-losses` writes them as JSON. When the writer reports `structure-unspellable` or `field-unspellable`, `carve import` writes no source for that file and fails it with the category `writer-refused`. A `lang` or `dir` of the whole page is reported and does not fail the file. The library call still returns the nearest source with the report, and the tree in `document` keeps the fact.
+On the command line, entries go to standard error with a line and column, and `--report-losses` writes them as JSON. When the writer reports `structure-unspellable` or `field-unspellable`, `carve import` writes no source for that file and fails it with the category `writer-refused`. A `lang` or `dir` of the whole page is reported and does not fail the file. The library call still returns the nearest source with the report, and the returned `tree` keeps the fact.
 
 ## Expected degradation
 
@@ -145,7 +145,7 @@ These outcomes are normal, and most of them appear in the report:
 - `<header>`, `<nav>`, `<details>` and similar elements become plain containers.
 - A table cell holding several blocks is joined into one line, unless you use the list-table option.
 - MathML without a TeX annotation or `alttext` becomes its text, which can read wrong: a fraction of 1 over 2 reads `12`.
-- Ruby keeps its pairing in the tree, but the source writes `base(annotation)`.
+- Ruby keeps its pairing in the tree, but Carve source cannot spell it. The writer reports `structure-unspellable`, so `carve import` refuses the file with `writer-refused`; the library returns `base(annotation)` source with that report.
 - A code block's language is read only from a `language-X` class on `<code>`.
 - A `style` attribute is kept as written, except the exact alignment spellings a Carve render writes.
 
@@ -172,7 +172,7 @@ Decide which codes you accept, pass them with `--allow-loss`, and run the bulk i
 
 The command is `carve import --from html`; the 0.1 `carve migrate --from html` is gone. The 0.1 modes `safe`, `semantic` and `roundtrip` are gone too: the importer reads every input the same way, raw content is controlled by `rawHtml`, and Carve HTML is recognized by its `data-carve-*` attributes. The diagnostic codes now start with `import-`, and `info` became `hint`. HTML comments are no longer imported as Carve comments; they are dropped, or kept as raw HTML with `--raw-html`.
 
-The specified import paths are HTML and BBCode. BBCode import through `--from bbcode` (C2-T-076 to C2-T-079) is a staged contract pending engine ports and pins. The reference JavaScript engine offers Markdown, GFM and Djot importers outside the 0.2 import contract. To move one of those formats through the specified path, convert it to HTML first and import that HTML. See [Upgrading from 0.1](/upgrade-0-2) for the rest of the changes.
+The specified import paths are HTML and BBCode. carve-js, carve-php and carve-rs ship BBCode import through `--from bbcode` (C2-T-076 to C2-T-079); its shared conformance cases are still staged. The reference JavaScript engine offers Markdown, GFM and Djot importers outside the 0.2 import contract. To move one of those formats through the specified path, convert it to HTML first and import that HTML. See [Upgrading from 0.1](/upgrade-0-2) for the rest of the changes.
 
 ## Technical reference
 

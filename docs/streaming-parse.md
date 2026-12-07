@@ -1,6 +1,6 @@
 # Append-only streaming parse
 
-The optional `createStreamingSession` library call is a separate API for a host receiving a document in chunks. Its contract is C2-T-056 through C2-T-060 in `spec/0.2/tooling.md`. JavaScript will provide the reference implementation, followed by Rust. PHP has no implementation commitment. This page specifies the staged API; no engine is marked as supporting it yet.
+The optional `createStreamingSession` library call is a separate API for a host receiving a document in chunks. Its contract is C2-T-056 through C2-T-060 in `spec/0.2/tooling.md`. carve-js ships `createStreamingSession` and carve-rs ships `StreamingSession`. PHP has no implementation commitment. The shared conformance manifest still marks both engines as staged.
 
 A session starts with an empty source and fixed parse, resolution and render options. `append(chunk)` takes text or raw bytes and returns `{tree, html, changed}`. `snapshot()` reads the current state; `finish()` reads and closes it. Every snapshot is equal to a fresh `parse` and `render` of all appended bytes. An unfinished UTF-8 character, unclosed fence, or incomplete final line is parsed exactly as it would be in a complete call at that moment. Snapshot values remain valid after later appends.
 

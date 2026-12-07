@@ -136,7 +136,7 @@ throws, and the reader still gets the source:
 ```text
 <pre><code class="language-dot">digraph { a -&gt; 
 </code></pre>
-[ 'extension-renderer-failed', 'extension-fallback-rendered' ]
+[ 'extension-renderer-failed' ]
 ```
 
 The command never comes from the document: the build function runs a fixed

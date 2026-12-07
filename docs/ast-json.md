@@ -6,7 +6,7 @@ description: The versioned semantic tree of Carve 0.2 and the records that accom
 
 A parser represents a Carve document as an **abstract syntax tree (AST)**: a tree of objects for headings, paragraphs, links, and other content. Use this JSON when an editor, linter, converter, or service needs document structure, references, or source positions rather than rendered HTML.
 
-Carve 0.2.1 publishes AST contract 3.0. Most applications need only the common shape on this page. Parser, binding, and editor authors can read the [complete AST contract](/ast-json-contract).
+Carve 0.2.1 publishes AST contract 3.0 (Carve 0.2.0 writes 2.0). Most applications need only the common shape on this page. Parser, binding, and editor authors can read the [complete AST contract](/ast-json-contract).
 
 ## Start with a small document
 
@@ -207,7 +207,7 @@ A path into the tree moves when a sibling is inserted before it, so anything tha
 - the [source-layout sidecar](/ast-source-layout), which keeps author spelling and byte ranges, and
 - [annotation ranges](/ast-annotation-ranges), which mark text spans that do not nest inside the inline tree.
 
-[Node identity](/ast-node-identity) uses an optional declared data namespace in 0.2, while [provenance](/ast-provenance) has no 0.2 sidecar; their pages explain the current forms.
+[Node identity](/ast-node-identity) is the optional core `id` field in AST 3.0, while [provenance](/ast-provenance) has no 0.2 sidecar; their pages explain the current forms.
 
 ## Older trees
 
@@ -215,7 +215,7 @@ A 3.0 reader refuses AST 1.x and 2.x trees. Convert them with `migrateTree` or `
 
 ## Schema and complete contract
 
-The 0.2 tree schema is published at `https://markup-carve.github.io/carve/spec/0.2/data/ast-schema.json`, beside the layout schema at `spec/0.2/data/layout-schema.json`. The 0.1 schema stays at `https://markup-carve.github.io/carve/ast-schema.json`, with the other 0.1 schemas at the site root, so tools that validate 0.1 trees keep working. Those files describe AST 1.x, not 2.0.
+The 0.2 tree schema is published at `https://markup-carve.github.io/carve/spec/0.2/data/ast-schema.json`, beside the layout schema at `spec/0.2/data/layout-schema.json`. The 0.1 schema stays at `https://markup-carve.github.io/carve/ast-schema.json`, with the other 0.1 schemas at the site root, so tools that validate 0.1 trees keep working. Those files describe AST 1.x, not 3.0.
 
 The [complete AST contract](/ast-json-contract) covers every rule an implementation needs: the envelope and versions, each node family, positions, equality, reader refusals, shapes Carve source cannot spell, and migration.
 

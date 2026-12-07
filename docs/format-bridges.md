@@ -6,10 +6,10 @@ description: Convert Carve to and from other formats through the AST and the HTM
 
 Carve 0.2 converts documents along a small number of specified paths and a few
 engine paths beside them. The specified paths are HTML output, HTML import, the
-2.0 AST in JSON, and the canonical Carve writer. Every engine also exports
+3.0 AST in JSON, and the canonical Carve writer. Every engine also exports
 Markdown, plain text and ANSI terminal text, and all three engines
 import BBCode, while the reference JavaScript engine also imports Markdown, GFM and Djot. Those paths work. BBCode import has the shared mapping and loss contract of C2-T-076 to C2-T-079; the other foreign importers and the export text have engine-specific behavior outside the specification. Bridges to other document models, such as Pandoc
-and ProseMirror editors, are separate projects that read and write the 2.0 tree.
+and ProseMirror editors, are separate projects that read and write the 3.0 tree.
 
 ## Choose a path
 
@@ -18,14 +18,14 @@ and ProseMirror editors, are separate projects that read and write the 2.0 tree.
 | HTML for display | `carve render`, or `render` in the library | The HTML and the render-loss entries |
 | Carve from HTML | `carve import --from html`, or `importDocument(html, { from: 'html' })` | The tree, the written source, and the importer and writer losses |
 | Carve from Markdown, GFM or Djot | `carve import --from gfm` (or `markdown`, `djot`) in the reference engine | The written source and the losses; these importers are outside the specification |
-| Carve from BBCode | `carve import --from bbcode` or `importDocument(input, { from: 'bbcode' })` in every engine | The 2.0 tree, source and losses; see [BBCode import](/bbcode-import) |
+| Carve from BBCode | `carve import --from bbcode` or `importDocument(input, { from: 'bbcode' })` in every engine | The 3.0 tree, source and losses; see [BBCode import](/bbcode-import) |
 | Markdown, plain text or ANSI | `carve render --to markdown` (or `plain`, `ansi`), or `toMarkdown`, `toPlainText`, `toAnsi` from `@markup-carve/carve/export` | The output and the export losses; the exports are engine behavior |
-| Structure for another tool | The 2.0 AST: `carve ast --envelope`, or `parse` and `encodeEnvelope` | The version, the extension declarations, fallbacks, and what the reading side validates |
-| DOCX, LaTeX, Typst, EPUB or another Pandoc format | A Pandoc bridge over the 2.0 AST, such as [pandoc-carve](https://github.com/markup-carve/pandoc-carve) | The bridge's own loss report |
+| Structure for another tool | The 3.0 AST: `carve ast --envelope`, or `parse` and `encodeEnvelope` | The version, the extension declarations, fallbacks, and what the reading side validates |
+| DOCX, LaTeX, Typst, EPUB or another Pandoc format | A Pandoc bridge over the 3.0 AST, such as [pandoc-carve](https://github.com/markup-carve/pandoc-carve) | The bridge's own loss report |
 | A ProseMirror or Tiptap editor | The Tiptap kit of [carve-grammars](https://github.com/markup-carve/carve-grammars), `@markup-carve/carve-grammars/tiptap` | Attributes the save did not read, and writer refusals |
-| Another target | Your own writer over the 2.0 AST | The node types and fields your writer does not handle |
+| Another target | Your own writer over the 3.0 AST | The node types and fields your writer does not handle |
 
-The [ecosystem page](./ecosystem) lists the bridges. AST 2.0 is a new contract,
+The [ecosystem page](./ecosystem) lists the bridges. AST 3.0 (Carve 0.2.0 writes 2.0) is a new contract,
 so a bridge written for 0.1 needs a port before it reads 0.2 trees; check each
 bridge's own release notes for its 0.2 status. For HTML input, the
 [Import HTML](./html-import) page has the workflow and the options.
@@ -186,7 +186,7 @@ Every other loss is reported while the source is written. An input the importer
 cannot read at all, such as one nested deeper than a reader accepts, ends the
 run with status 2 and the category `import-input-invalid`. In the library the
 same settings are the options `strictLosses`, `allowLosses` and `maxLosses`;
-`importDocument` returns `document`, `source` and `diagnostics`.
+`importDocument` returns `tree`, `source` and `diagnostics`.
 
 The 0.1 migration report, with its four fidelity levels (`preserved`,
 `normalized`, `degraded`, `dropped`), its confidence values and its
@@ -276,12 +276,9 @@ the alert as an ordinary quote whose `[!NOTE]` line `carve lint` then reports as
 Because the importer reads the HTML that micromark writes, some spellings
 change on the way:
 
-- A link or image destination is written percent-encoded, as the HTML holds it:
-  `[a](/ü.png)` imports as `[a](/%C3%BC.png)`, and `[a](/x[y])` as
-  `[a](/x%5By%5D)`. A GFM bare URL becomes an explicit link whose text keeps the
-  readable form: `https://e.com/ü` imports as
-  `[https://e.com/ü](https://e.com/%C3%BC)`. In 0.1 the importer kept the
-  destination characters as written.
+- A link or image destination keeps its characters as written: `[a](/ü.png)`
+  and `[a](/x[y])` import unchanged. A GFM bare URL becomes an explicit link:
+  `https://e.com/ü` imports as `[https://e.com/ü](https://e.com/ü)`.
 - With `--from gfm`, a block that holds only an HTML comment becomes a Carve
   comment. `--from markdown` keeps it as a raw HTML fence (` ```=html `), and
   both keep every other HTML block that way, whatever `rawHtml` says. Rendering
@@ -316,8 +313,11 @@ available for Markdown, GFM and Djot.
 
 Markdown has no front matter. Jekyll, Hugo and similar generators consume a
 leading `---` block before the Markdown reader sees it. The reference importer
-takes a leading block between two `---` lines as YAML front matter, without
-looking at what the block holds:
+takes a leading block between two `---` lines as YAML front matter only when its
+first line that is not blank or a `#` comment starts like a YAML mapping key,
+such as `title: x`. A typed opener `---yaml`, `---toml` or `---json` closed by
+`---` is front matter too, and so is a `+++` block. Any other leading `---`
+block is read as Markdown:
 
 ```md
 ---
@@ -330,25 +330,21 @@ Baz
 
 imports as:
 
-<!-- carve-sample {"lint":"the written source opens frontmatter on line 1, which lint reports"} -->
 ```crv
----
-Foo
----
+***
+
+== Foo
 
 == Bar
 
 Baz
 ```
 
-Under CommonMark that input is a thematic break, a heading `Foo`, and so on, so
-`Foo` has moved into metadata that no output shows, and no entry reports it.
-`carve lint` does flag the result with `frontmatter-shaped-thematic-break`.
-A typed opener such as `---yaml` is not front matter in a Markdown input:
-CommonMark reads it as text, and in this position as part of a heading. Check the first block of a converted file when the input may
-start with a thematic break. In 0.1 the importer tested whether the block was
-shaped like a mapping and reported every conversion as
-`frontmatter-synthesized`; the 0.2 reference importer does neither.
+That is the CommonMark reading: a thematic break and two setext headings. With
+`Foo: 1` as its first line, the same block becomes front matter instead. Check
+the first block of a converted file when the input may start with a thematic
+break. As in 0.1, the importer tests the shape of the block; unlike 0.1, it
+reports no `frontmatter-synthesized` entry.
 
 ### Converting a directory
 
@@ -402,7 +398,7 @@ fragments; `#install-steps` stays as written.
 
 ## BBCode import
 
-The staged contract requires every engine to read forum BBCode with `--from bbcode` under C2-T-076 to C2-T-079 and to refuse inputs over 262,144 UTF-8 bytes with `ImportInputError`. Current engine ports and pins may not yet meet these rules. See [BBCode import](/bbcode-import) for the shared mapping and loss rules.
+The contract requires every engine to read forum BBCode with `--from bbcode` under C2-T-076 to C2-T-079 and to refuse inputs over 262,144 UTF-8 bytes with `ImportInputError`. carve-js, carve-php and carve-rs ship it; the shared conformance cases are still staged. See [BBCode import](/bbcode-import) for the shared mapping and loss rules.
 
 ### Quote attribution
 
@@ -479,10 +475,9 @@ Where these rules come from:
 - No forum format decides how the caption spaces its parts, so the gaps that
   removed fields leave behind are not kept.
 
-In 0.1 every dropped part was reported as `bbcode-quote-field-dropped`. The staged
-0.2 contract requires a loss entry for unsupported quote fields (C2-T-077).
-The current reference importer still drops those fields without an entry;
-callers needing the diagnostic must wait for that engine port.
+In 0.1 every dropped part was reported as `bbcode-quote-field-dropped`. In 0.2
+each unsupported quote field is reported as `import-attribute-dropped`
+(C2-T-077): `[quote="bob" foo=bar post_id=12]` reports the dropped `foo`.
 
 ## Markdown, plain text and ANSI export
 
@@ -569,7 +564,6 @@ every fact that did not come back:
 remove /children/0/children/1/key
 remove /children/0/children/1/namespace
 remove /children/0/children/1/refForm
-add /children/0/children/1/tooltip "Guide"
 replace /children/0/children/3 {"children":[{"type":"text","value":"https://example.com"}],"href":"https://example.com","type":"link"}
 remove /children/1
 replace /srcByteLength 80
@@ -583,12 +577,12 @@ applies one.
 
 ## Bridge details
 
-A bridge reads and writes the 2.0 tree. The [AST JSON page](./ast-json)
+A bridge reads and writes the 3.0 tree. The [AST JSON page](./ast-json)
 describes the tree, and the [AST contract page](./ast-json-contract) the rules a
 reader and a writer follow. Four parts of the contract matter most to a bridge:
 
 - **Validate what you read.** `decodeTree` reads JSON text and `validateTree`
-  checks a value; both refuse a tree that is not contract 2.0 with
+  checks a value; both refuse a tree that is not contract 3.x with
   `CarveTreeError` and the path of the problem. A bridge that writes trees should
   run its output through one of them in its tests.
 - **Foreign constructs.** A construct with a core equivalent maps to core nodes.
@@ -716,7 +710,7 @@ same information in a different shape, so a bridge has to choose a reading. Two
 bridges choosing separately is how vocabularies drift, so a Pandoc bridge should
 use these:
 
-| Construct | Carve 2.0 tree | Pandoc | Reading |
+| Construct | Carve 3.0 tree | Pandoc | Reading |
 |---|---|---|---|
 | Description lists | A flat run of `definition_term` and `definition_description` nodes | `[([Inline], [[Block]])]`, grouped | A run of terms opens a group; the descriptions after it belong to that group |
 | Citation mode | `mode` on each `citation` item | `CitationMode`, per citation | The item's `mode` maps one to one; no `mode` means `normal` |

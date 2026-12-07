@@ -1,6 +1,6 @@
 # Typography for editor trees (staged)
 
-This API is staged until the engines implement C2-T-061. The current docs site engine does not export it yet.
+carve-js, carve-php and carve-rs ship this call (Rust: `smart_typography_tree`). Its shared conformance cases for C2-T-061 are still staged.
 
 `smartTypographyTree` applies smart quotes, dashes and ellipses to prose already held in a document tree. Call it when an editor supplies text directly rather than Carve source. It returns a new tree; the input stays unchanged.
 
