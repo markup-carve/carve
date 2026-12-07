@@ -42,7 +42,7 @@ features:
 description: Carve syntax, specification, engines, and tools.
 ---
 
-Carve is a lightweight markup language for documents: you write plain text with a few marks, and Carve turns it into HTML. It reads like Markdown, with fewer surprises, and tables, captions, and cross-references are built in.
+Carve is a lightweight markup language for documents: you write plain text with a few marks, and Carve turns it into HTML.
 
 ## Write a document
 
