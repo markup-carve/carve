@@ -277,6 +277,139 @@
       "expected": "`replay-refused` with its patch or result path and no returned tree."
     },
     {
+      "id": "CC-3298",
+      "draftId": "R16",
+      "kind": "reversible-tree-patch",
+      "clauses": [
+        "C2-T-073"
+      ],
+      "scenario": "Paragraph `a` moves from identity-bound quote `q0` into quote `q1`, then the quotes swap places; expect one `moved` record for the paragraph, because its parent changed although the parent path did not (carve#7712).",
+      "status": "staged",
+      "input": {
+        "before": {
+          "type": "document",
+          "astVersion": "2.0",
+          "extensions": [
+            {
+              "name": "carve.identity",
+              "version": "1",
+              "required": false,
+              "slots": []
+            }
+          ],
+          "children": [
+            {
+              "type": "block_quote",
+              "data": {
+                "carve.identity": {
+                  "id": "q0"
+                }
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "block_quote",
+              "data": {
+                "carve.identity": {
+                  "id": "q1"
+                }
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "b"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "after": {
+          "type": "document",
+          "astVersion": "2.0",
+          "extensions": [
+            {
+              "name": "carve.identity",
+              "version": "1",
+              "required": false,
+              "slots": []
+            }
+          ],
+          "children": [
+            {
+              "type": "block_quote",
+              "data": {
+                "carve.identity": {
+                  "id": "q1"
+                }
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "b"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "a"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "block_quote",
+              "data": {
+                "carve.identity": {
+                  "id": "q0"
+                }
+              },
+              "children": []
+            }
+          ]
+        }
+      },
+      "expected": {
+        "summary": [
+          {
+            "kind": "moved",
+            "path": "/children/0/children/1",
+            "beforePath": "/children/0/children/0",
+            "afterPath": "/children/0/children/1",
+            "nodeType": "paragraph"
+          },
+          {
+            "kind": "moved",
+            "path": "/children/1",
+            "beforePath": "/children/0",
+            "afterPath": "/children/1",
+            "nodeType": "block_quote"
+          }
+        ]
+      }
+    },
+    {
       "id": "CC-3210",
       "draftId": "P01",
       "kind": "table-preservation",
