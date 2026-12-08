@@ -2247,9 +2247,9 @@
           "test-gfm-fe488193ec",
           "ticket-carve-7444",
           "ticket-carve-7444-taken",
-          "ticket-carve-7548",
+          "ticket-carve-7822",
+          "ticket-carve-7822-run-ends-item",
           "ticket-carve-js-6147",
-          "ticket-carve-js-6395",
           "ticket-carve-php-6524",
           "ticket-carve-php-6534",
           "ticket-carve-php-6585-long-label",
@@ -2262,7 +2262,6 @@
           "test-gfm-1e7fcf111f",
           "test-gfm-213a7226a1",
           "test-gfm-250d70dbd7",
-          "test-gfm-26bf1c9a4c",
           "test-gfm-2db1294593",
           "test-gfm-30ddab73b3",
           "test-gfm-3bc5e6a15c",
@@ -2461,11 +2460,13 @@
           "cases": [
             "test-gfm-26bf1c9a4c"
           ],
-          "tickets": [],
+          "tickets": [
+            "markup-carve/carve-js#6397"
+          ],
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -2824,6 +2825,8 @@
           "summary": "GFM list spacing around footnote definitions and comments, and comment runs that open an item",
           "cases": [
             "ticket-carve-7548",
+            "ticket-carve-7822",
+            "ticket-carve-7822-run-ends-item",
             "ticket-carve-js-6164",
             "ticket-carve-js-6395",
             "ticket-carve-rs-5375",
@@ -2831,6 +2834,7 @@
           ],
           "tickets": [
             "markup-carve/carve#7548",
+            "markup-carve/carve#7822",
             "markup-carve/carve-js#6164",
             "markup-carve/carve-js#6395",
             "markup-carve/carve-rs#5375"
