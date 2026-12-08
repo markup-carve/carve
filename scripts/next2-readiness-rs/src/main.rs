@@ -314,7 +314,7 @@ fn run_boundary(c: &Value, kind: &str) -> Result<Value, Value> {
             w.layout = Some(serde_json::from_value(c["layout"].clone()).map_err(|e| {
                 json!({"accepted":false,"error":"CarveLayoutError","message":e.to_string()})
             })?);
-            let tree = carve::api::decode_tree(&c["tree"].to_string()).map_err(refused)?;
+            let tree = decode_tree(&c["tree"].to_string()).map_err(refused)?;
             let r = host.write_with_diagnostics(&tree, &w).map_err(refused)?;
             json!({"carve": r.output, "diagnostics": r.diagnostics})
         }
@@ -514,22 +514,14 @@ fn run(c: &Value) -> Value {
             Err(error) => error,
         },
         "tree" | "refused-tree" | "supplied-tree" => {
-            // The public decoder lifts envelope declarations onto the root (C2-A-013).
+            // The public decoder lifts envelope declarations onto the root (C2-A-013). The boundary's
+            // decodeTree answers with the encoded tree, or with the fields of the error's row (C2-T-080).
             let source = c["json"].as_str().map(str::to_owned).unwrap_or_else(|| c["tree"].to_string());
-            let mut options = carve::api::TreeReadOptions::default();
-            options.annotations = c.get("annotations");
-            let read = carve::api::decode_tree_with(&source, options);
-            match read {
-                Ok(tree) => match decode(&carve::api::encode_tree(&tree)) {
-                    Ok(tree) => json!({"accepted":true,"tree":tree}),
-                    Err(error) => error,
-                },
-                // The boundary's decodeTree carries the fields of the error's row (C2-T-080).
-                Err(error) => {
-                    let mut request = json!({"call":"decodeTree","json":source});
-                    if let Some(annotations) = c.get("annotations") { request["annotations"] = annotations.clone(); }
-                    invoke(request).err().unwrap_or_else(|| json!({"accepted":false,"error":error.spec_name(),"path":error.path()}))
-                }
+            let mut request = json!({"call":"decodeTree","json":source});
+            if let Some(annotations) = c.get("annotations") { request["annotations"] = annotations.clone(); }
+            match invoke(request) {
+                Ok(answer) => json!({"accepted":true,"tree":answer["tree"]}),
+                Err(error) => error,
             }
         }
         "equivalent" => {
@@ -675,4 +667,29 @@ mod tests {
         assert_eq!(error["error"], "HarnessError");
         assert!(error["message"].as_str().unwrap().starts_with("engine answer is not readable JSON"), "{error}");
     }
+}
+
+/// `decode_tree` takes the JSON text alone on carve-rs main and a trailing `&TreeReadOptions`
+/// after carve-rs#5631; the gate builds both, so the call is made to fit either signature.
+fn decode_tree(json: &str) -> Result<carve::api::Tree, carve::api::Error> {
+    type Decoded = Result<carve::api::Tree, carve::api::Error>;
+    struct Bare;
+    struct WithOptions;
+    trait Decode<M> {
+        fn decode(&self, json: &str) -> Decoded;
+    }
+    impl<F: Fn(&str) -> Decoded> Decode<Bare> for F {
+        fn decode(&self, json: &str) -> Decoded {
+            self(json)
+        }
+    }
+    impl<F: for<'o> Fn(&str, &carve::api::TreeReadOptions<'o>) -> Decoded> Decode<WithOptions> for F {
+        fn decode(&self, json: &str) -> Decoded {
+            self(json, &carve::api::TreeReadOptions::default())
+        }
+    }
+    fn run<M>(call: impl Decode<M>, json: &str) -> Decoded {
+        call.decode(json)
+    }
+    run(carve::api::decode_tree, json)
 }
