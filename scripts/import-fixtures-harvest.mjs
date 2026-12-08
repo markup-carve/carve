@@ -34,6 +34,12 @@ function configure() {
     },
   }).values
   checkout = Object.fromEntries(ENGINES.map(engine => [engine, resolve(args[engine])]))
+  // carve-js runs in place and carve-rs and carve-php clone HEAD, so local edits would mix two revisions.
+  for (const engine of ENGINES) {
+    if (git(checkout[engine], 'status', '--porcelain', '--untracked-files=no') !== '') {
+      throw new Error(`harvest: ${checkout[engine]} has local changes; commit or stash them first`)
+    }
+  }
   work = resolve(args.work)
   mkdirSync(work, { recursive: true })
 }
