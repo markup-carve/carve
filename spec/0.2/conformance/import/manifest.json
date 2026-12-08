@@ -849,7 +849,6 @@
           "test-djot-ca2af13eff",
           "test-djot-caa03b11de",
           "test-djot-cbad06d5c5",
-          "test-djot-ccb449cfc8",
           "test-djot-ccd7f64fd1",
           "test-djot-ceec227c83",
           "test-djot-cf095fd273",
@@ -1367,7 +1366,7 @@
           "tickets": [],
           "fails": {
             "js": 0,
-            "php": 1,
+            "php": 0,
             "rs": 0
           }
         },
