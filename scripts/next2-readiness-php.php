@@ -42,6 +42,8 @@ if (!class_exists(Carve2::class)) {
         }
     });
 }
+// The typed carve-php facade, beside the engine-tree calls `Carve2` names on carve-php 0.2.1.
+const TYPED_CARVE = 'MarkupCarve\\Carve\\Carve';
 // A parameter type does not autoload, so the alias the callbacks below declare must exist before they run.
 class_exists(Node::class);
 
@@ -452,21 +454,36 @@ function runCase(array $case): array
                 $tree = Carve2::applyPatch(positionlessTree($source), $case['patch'], $fingerprint);
                 return ['tree' => json_decode(Carve2::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
             case 'source-patch':
-                // applySourcePatch (C2-T-068); an engine commit without it reports the kind unsupported.
+                // applySourcePatch (C2-T-068); an engine commit without it reports the kind unsupported. The typed
+                // carve-php facade (carve-php#6885) offers it on `Carve`, not on the engine-tree `Engine`.
                 $patchClass = 'MarkupCarve\\Carve\\SourcePatch\\SourcePatch';
-                if (!method_exists(Carve2::class, 'applySourcePatch') || !class_exists($patchClass)) {
+                $api = method_exists(Carve2::class, 'applySourcePatch') ? Carve2::class : TYPED_CARVE;
+                if (!method_exists($api, 'applySourcePatch') || !method_exists($patchClass, 'fromArray')) {
                     return ['unsupported' => 'applySourcePatch is not offered'];
                 }
-                return ['carve' => Carve2::applySourcePatch($source, $patchClass::fromArray($case['sourcePatch']))];
+                return ['carve' => $api::applySourcePatch($source, $patchClass::fromArray($case['sourcePatch']))];
             case 'reversible-patch':
                 // applyReversibleTreePatch (C2-T-071).
                 $patchClass = 'MarkupCarve\\Carve\\ReversiblePatch\\ReversibleTreePatch';
-                if (!method_exists(Carve2::class, 'applyReversibleTreePatch') || !class_exists($patchClass)) {
+                if (!method_exists($patchClass, 'fromJson')) {
                     return ['unsupported' => 'applyReversibleTreePatch is not offered'];
                 }
-                $patch = $patchClass::fromJson(json_encode($case['reversiblePatch'], JSON_THROW_ON_ERROR));
-                $tree = Carve2::applyReversibleTreePatch(positionlessTree($source), $patch, $case['direction']);
-                return ['tree' => json_decode(Carve2::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
+                if (method_exists(Carve2::class, 'applyReversibleTreePatch')) {
+                    $patch = $patchClass::fromJson($case['reversiblePatchJson']);
+                    $tree = Carve2::applyReversibleTreePatch(positionlessTree($source), $patch, $case['direction']);
+                    return ['tree' => json_decode(Carve2::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
+                }
+                // The typed facade takes a typed tree and a `PatchDirection`; `parse()` refuses an unknown direction.
+                $directionClass = 'MarkupCarve\\Carve\\ReversiblePatch\\PatchDirection';
+                if (!method_exists(TYPED_CARVE, 'applyReversibleTreePatch') || !method_exists($directionClass, 'parse')) {
+                    return ['unsupported' => 'applyReversibleTreePatch is not offered'];
+                }
+                $typed = TYPED_CARVE;
+                $direction = $directionClass::parse($case['direction']);
+                $patch = $patchClass::fromJson($case['reversiblePatchJson']);
+                $tree = $typed::decodeTree(Carve2::encodeTree(positionlessTree($source)));
+                $tree = $typed::applyReversibleTreePatch($tree, $patch, $direction);
+                return ['tree' => json_decode($typed::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
             case 'export':
                 // The Markdown, plain-text and ANSI exports (C2-T-003, C2-H-209).
                 $exporters = [
@@ -512,7 +529,15 @@ function runCase(array $case): array
     }
 }
 
-$cases = json_decode(stream_get_contents(STDIN), true, 4096, JSON_THROW_ON_ERROR);
+$input = stream_get_contents(STDIN);
+$cases = json_decode($input, true, 4096, JSON_THROW_ON_ERROR);
+// A reversible patch is read as JSON text, where an array decode would turn `{}` into a list.
+foreach ($cases as $i => $case) {
+    if (($case['kind'] ?? null) === 'reversible-patch') {
+        $objects ??= json_decode($input, false, 4096, JSON_THROW_ON_ERROR);
+        $cases[$i]['reversiblePatchJson'] = json_encode($objects[$i]->reversiblePatch, JSON_THROW_ON_ERROR);
+    }
+}
 $out = array_map('runCase', $cases);
 echo json_encode($out, JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR | JSON_UNESCAPED_SLASHES), "\n";
 
