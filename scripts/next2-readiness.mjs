@@ -291,9 +291,12 @@ const namedBundles = {
   'carve.fencedRender.puml': standard.plantuml, 'carve.fencedRender.vega-lite': standard.vegaLite, 'carve.fencedRender.chart': standard.chart,
   'carve.externalLinks': standard.externalLinks, 'carve.headingNumbers': standard.headingNumbers,
   'carve.cite': standard.citations,
-  'carve.toc': () => ({ extensions: [standard.tableOfContents()], renderers: { 'carve.toc': standard.tocRenderers['carve.toc'] } }),
-  'carve.tocPlacement': () => ({ extensions: [standard.tocPlacement()],
-    renderers: { 'carve.tocPlacement': standard.tocRenderers['carve.tocPlacement'] } }),
+  // carve-js 0.2.1 (#7839) returns a bundle from every factory; 0.2.0 returned the definition alone.
+  'carve.toc': () => asBundle(standard.tableOfContents(), { 'carve.toc': standard.tocRenderers['carve.toc'] }),
+  'carve.tocPlacement': () => asBundle(standard.tocPlacement(), { 'carve.tocPlacement': standard.tocRenderers['carve.tocPlacement'] }),
+}
+function asBundle(made, renderers) {
+  return made.extensions ? made : { extensions: [made], renderers }
 }
 function namedBundleOptions(options) {
   const transforms = []
@@ -328,12 +331,14 @@ function catalogOptions(options) {
     if (listed.has(name)) continue
     listed.add(name)
     const choice = choices[name]
-    if (renderers[name] === choice) delete renderers[name]
+    // A fixed `{ output }` renderer stays the case's choice; jsOptions turns it into a renderer.
+    if (renderers[name] === choice && choice?.output === undefined) delete renderers[name]
     const hostOptions = choice?.standard ?? {}
     const made = cliCatalog.registration([name], new Map([[name, hostOptions]]), true)
     for (const definition of made.extensions) if (!seen.has(definition.name)) { seen.add(definition.name); extensions.push(definition) }
     if (choice === 'standard' || choice?.standard) Object.assign(renderers, made.renderers)
-    transforms.push(...made.transforms)
+    // carve-js 0.2.1 (#7839) carries transforms on the definitions and gives no transforms list.
+    transforms.push(...(made.transforms ?? []))
   }
   return { ...options, extensions, renderers, transforms }
 }
@@ -348,7 +353,7 @@ function jsOptions(c) {
     options.extensions = [...names].map(name => typeof name === 'string' ? standardDefinitions.get(name) ?? name : name)
   }
   if (options.renderers) options.renderers = Object.fromEntries(Object.entries(options.renderers).map(([name, choice]) => [
-    name, name === 'carve.tabs' ? js.standardTabsRenderer
+    name, choice?.output !== undefined ? fixedRenderer(c, name, choice) : name === 'carve.tabs' ? js.standardTabsRenderer
       ? js.standardTabsRenderer(choice === 'standard' ? {} : choice.standard)
       : choice === 'standard' ? js.tabsRenderer : choice :
       choice === 'standard' ? standardRenderers[name] ?? choice : optionRenderer(name, choice),
@@ -362,6 +367,20 @@ function jsOptions(c) {
     }
   }
   return options
+}
+// conformance/README.md: `{ output, trustedRaw }` is a fixed renderer for both channels at the version of the node it renders.
+function fixedRenderer(c, name, { output, trustedRaw }) {
+  const render = () => structuredClone(output)
+  return { version: nodeVersion(c.tree, name) ?? '1', render, buildTime: render, ...(trustedRaw === true ? { trustedRaw } : {}) }
+}
+function nodeVersion(value, name) {
+  if (typeof value !== 'object' || value === null) return undefined
+  if (!Array.isArray(value) && value.name === name && typeof value.type === 'string' && typeof value.version === 'string') return value.version
+  for (const item of Object.values(value)) {
+    const found = nodeVersion(item, name)
+    if (found !== undefined) return found
+  }
+  return undefined
 }
 // conformance/schema.json `host.documentTransforms`: insert after a pointer, set a heading level or a value.
 function hostTransforms(host) {
