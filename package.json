@@ -28,7 +28,8 @@
     "lint:mermaid": "mermaid-lint --quiet",
     "lint:parity": "node scripts/lint-parity.mjs",
     "test": "node scripts/run-tests.mjs",
-    "import:fixtures:check": "node scripts/import-fixtures-check.mjs"
+    "import:fixtures:check": "node scripts/import-fixtures-check.mjs",
+    "import:fixtures:harvest": "node scripts/import-fixtures-harvest.mjs"
   },
   "devDependencies": {
     "@markup-carve/carve": "github:markup-carve/carve-js#17690a46b92d51aad2924561e0f43157abd3bcf9",
