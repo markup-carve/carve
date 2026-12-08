@@ -125821,6 +125821,336 @@
    "stdout": ""
   },
   "from": []
+ },
+  {
+  "id": "CC-3438",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Keep every escape the bulk candidate already placed, and add the C2-W-125 repairs and the braced forms (C2-W-069, C2-W-070) that the failed verify or the failed reported-openers-only fallback parse asks for. Verify that complete candidate; keep it if it reads back as the tree.",
+  "summary": "two lines that each hold a strong around `a </#x*}> b`: the kind rescue takes the row-five backslash the fallback parse asks for on the second line, so both lines read back (carve#7876)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "a </#x*}> b"
+        }
+       ]
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "a </#x*}> b"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "extensions": [
+    {
+     "name": "carve.source",
+     "version": "1",
+     "required": false,
+     "slots": []
+    },
+    {
+     "name": "carve.style",
+     "version": "1",
+     "required": false,
+     "slots": []
+    }
+   ],
+   "data": {
+    "carve.source": {
+     "format": "html",
+     "locator": {
+      "part": "input"
+     },
+     "importer": {
+      "name": "carve-import",
+      "version": "0.0.0"
+     }
+    }
+   }
+  },
+  "options": {},
+  "expected": {
+   "carve": "{*a \\</\\#x\\*}> b*}\n{*a \\</\\#x\\*}> b*}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3439",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125",
+   "C2-W-069"
+  ],
+  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold.",
+  "summary": "an emphasis around a strong around `</#h>a`: the kind rescue takes the braced strong, its failed parse closes the emphasis at the slash of `</`, and the next round escapes that slash (carve#7876)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "emphasis",
+       "children": [
+        {
+         "type": "strong",
+         "children": [
+          {
+           "type": "text",
+           "value": "</#h>a"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": " b"
+      }
+     ]
+    }
+   ],
+   "extensions": [
+    {
+     "name": "carve.source",
+     "version": "1",
+     "required": false,
+     "slots": []
+    },
+    {
+     "name": "carve.style",
+     "version": "1",
+     "required": false,
+     "slots": []
+    }
+   ],
+   "data": {
+    "carve.source": {
+     "format": "html",
+     "locator": {
+      "part": "input"
+     },
+     "importer": {
+      "name": "carve-import",
+      "version": "0.0.0"
+     }
+    }
+   }
+  },
+  "options": {},
+  "expected": {
+   "carve": "/{*\\<\\/\\#h>a*}/ b\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3440",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold.",
+  "summary": "a bare brace glued before a tag keeps the tag from forming; a repeated round takes the row-one backslash on the brace (carve#7876)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "span",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ],
+       "attrs": {
+        "keyValues": [
+         [
+          "kbd",
+          ""
+         ]
+        ]
+       }
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "Ctrl"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "+C]{"
+      },
+      {
+       "type": "tag",
+       "name": "copy"
+      },
+      {
+       "type": "text",
+       "value": " .shortcut kbd data-key=“copy” onclick=“alert(1)}"
+      }
+     ]
+    }
+   ],
+   "extensions": [
+    {
+     "name": "carve.source",
+     "version": "1",
+     "required": false,
+     "slots": []
+    },
+    {
+     "name": "carve.style",
+     "version": "1",
+     "required": false,
+     "slots": []
+    }
+   ],
+   "data": {
+    "carve.source": {
+     "format": "html",
+     "locator": {
+      "part": "input"
+     },
+     "importer": {
+      "name": "carve-import",
+      "version": "0.0.0"
+     }
+    }
+   }
+  },
+  "options": {},
+  "expected": {
+   "carve": "[x]{kbd}\n\\[*Ctrl*+C]\\{#copy .shortcut kbd data-key=“copy” onclick=“alert(1)}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3441",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold.",
+  "summary": "a bare brace inside an emphasis reads on past its closer; a repeated round escapes the last brace inside the construct (row one) (carve#7876)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "emphasis",
+       "children": [
+        {
+         "type": "text",
+         "value": "_a_{t=“"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "”{.c} b*{t=c/}"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "emphasis",
+       "children": [
+        {
+         "type": "text",
+         "value": "_a_{t=“"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "”{.c} b*{t=c/}"
+      }
+     ]
+    }
+   ],
+   "extensions": [
+    {
+     "name": "carve.source",
+     "version": "1",
+     "required": false,
+     "slots": []
+    },
+    {
+     "name": "carve.style",
+     "version": "1",
+     "required": false,
+     "slots": []
+    }
+   ],
+   "data": {
+    "carve.source": {
+     "format": "html",
+     "locator": {
+      "part": "input"
+     },
+     "importer": {
+      "name": "carve-import",
+      "version": "0.0.0"
+     }
+    }
+   }
+  },
+  "options": {},
+  "expected": {
+   "carve": "{/\\_a_\\{t=“/}”{.c} b*{t=c/}\n{/\\_a_\\{t=“/}”{.c} b*{t=c/}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
