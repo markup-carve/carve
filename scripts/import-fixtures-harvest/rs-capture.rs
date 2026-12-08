@@ -1,5 +1,20 @@
 
 // Appended to src/api/import.rs of the harvest clone: one JSON line per importDocument call.
+thread_local! {
+    static HARVEST_DEPTH: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// Only the outermost import call of a thread is a test call; `import_document` calls `import_from`.
+fn harvest_enter() -> bool {
+    HARVEST_DEPTH.with(|depth| {
+        depth.set(depth.get() + 1);
+        depth.get() == 1
+    })
+}
+
+fn harvest_leave() {
+    HARVEST_DEPTH.with(|depth| depth.set(depth.get() - 1));
+}
 fn harvest_record(
     input: &str,
     opts: &ImportOptions,

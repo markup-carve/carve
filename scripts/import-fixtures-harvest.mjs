@@ -30,6 +30,7 @@ function configure() {
       capture: { type: 'string' },
       prepare: { type: 'boolean', default: false },
       check: { type: 'boolean', default: false },
+      'allow-failures': { type: 'boolean', default: false },
     },
   }).values
   checkout = Object.fromEntries(ENGINES.map(engine => [engine, resolve(args[engine])]))
@@ -43,6 +44,14 @@ const run = (command, argv, options = {}) => {
   const result = spawnSync(command, argv, { encoding: 'utf8', maxBuffer: 1 << 30, ...options })
   if (result.error) throw result.error
   return result
+}
+/** A failing suite leaves a partial call log, which would read as tests that no longer make their calls. */
+function captured(label, result) {
+  log(`${label}: exit ${result.status}`)
+  if (result.status === 0) return
+  const tail = (result.stdout + result.stderr).split('\n').filter(line => /FAIL|✗|×|^Tests:|^error|panicked/.test(line)).slice(0, 20)
+  log(tail.join('\n'))
+  if (!args['allow-failures']) throw new Error(`harvest: ${label} failed; fix the suite or pass --allow-failures`)
 }
 const git = (cwd, ...argv) => execFileSync('git', argv, { cwd, encoding: 'utf8' }).trim()
 
@@ -88,7 +97,8 @@ const grepFiles = (base, sub, pattern, suffix) => {
 
 function captureJs(target) {
   const js = checkout.js
-  const env = { ...process.env, HARVEST_LOG: target, HARVEST_JS_ROOT: js, HARVEST_JS_INDEX: join(js, 'import/src/index.ts') }
+  const env = { ...process.env, HARVEST_LOG: target, HARVEST_JS_ROOT: js, HARVEST_JS_INDEX: join(js, 'import/src/index.ts'),
+    HARVEST_JS_PUBLIC: join(js, 'public/import.ts') }
   const suites = [
     { config: 'vitest.config.ts', base: js, files: grepFiles(js, 'test', /importDocument|public\/import|import\/src/, '.test.ts') },
     { config: 'import/vitest.config.ts', base: join(js, 'import'), files: [] },
@@ -111,8 +121,7 @@ function captureJs(target) {
     const filters = suite.files.map(file => relative(suite.base, join(js, file)))
     const exclude = (suite.exclude ?? []).flatMap(file => ['--exclude', file])
     const result = run('npx', ['vitest', 'run', '--config', config, '--maxWorkers=4', ...exclude, ...filters], { cwd: suite.base, env: { ...env, ...suite.env } })
-    log(`carve-js ${suite.config}${suite.env ? ' (test:boundary)' : ''}: exit ${result.status}`)
-    if (result.status !== 0) log(result.stdout.split('\n').filter(line => /FAIL|✗|×/.test(line)).slice(0, 20).join('\n'))
+    captured(`carve-js ${suite.config}${suite.env ? ' (test:boundary)' : ''}`, result)
   }
 }
 
@@ -122,10 +131,14 @@ function capturePhp(target) {
   const signature = 'public static function importDocument(string $input, array $options = []): ImportResult\n    {\n'
   patch(clone, 'src/Carve.php', 'harvestImportDocument', text => text.replace(signature,
     'public static function importDocument(string $input, array $options = []): ImportResult\n    {\n'
-    // Tests that import in a child process load only the autoloader, so the hook may be missing.
-    + '        $record = function_exists(\'carve_harvest_record\') ? \'carve_harvest_record\' : static fn () => null;\n'
+    // Tests that import in a child process load only the autoloader, so the hook may be missing; a nested call
+    // (the GFM hub importing its HTML) is not a test call, so only the outermost one is recorded.
+    + '        static $depth = 0;\n'
+    + '        $record = $depth === 0 && function_exists(\'carve_harvest_record\') ? \'carve_harvest_record\' : static fn () => null;\n'
+    + '        $depth++;\n'
     + '        try {\n            $result = self::harvestImportDocument($input, $options);\n'
-    + '        } catch (\\Throwable $error) {\n            $record($input, $options, $error instanceof OptionError);\n\n            throw $error;\n        }\n'
+    + '        } catch (\\Throwable $error) {\n            $record($input, $options, $error instanceof OptionError);\n\n            throw $error;\n'
+    + '        } finally {\n            $depth--;\n        }\n'
     + '        $record($input, $options, false);\n\n        return $result;\n    }\n\n'
     + `    private static function harvestImportDocument(string $input, array $options = []): ImportResult\n    {\n`))
   const files = grepFiles(clone, 'tests', /importDocument/, 'Test.php')
@@ -134,8 +147,7 @@ function capturePhp(target) {
     + `<testsuites><testsuite name="harvest">\n${files.map(file => `<file>${file}</file>`).join('\n')}\n</testsuite></testsuites>\n</phpunit>\n`)
   const result = run('php', ['-d', 'memory_limit=1G', 'vendor/bin/phpunit', '-c', config, '--no-progress'],
     { cwd: clone, env: { ...process.env, HARVEST_LOG: target, HARVEST_PHP_ROOT: clone } })
-  log(`carve-php: ${files.length} test files, exit ${result.status}`)
-  if (result.status !== 0) log(result.stdout.split('\n').filter(line => /^(Tests:|FAILURES|ERRORS)/.test(line)).join('\n'))
+  captured(`carve-php (${files.length} test files)`, result)
 }
 
 /** Wraps a method of src/api/import.rs: the original body moves to harvest_<name>, the wrapper records the call. */
@@ -144,8 +156,10 @@ function wrapRust(text, name, params, args, record) {
     ? `    pub fn ${name}(&self, ${params.join(', ')}) -> Result<Imported, Error> {\n`
     : `    pub fn ${name}(\n        &self,\n${params.map(p => `        ${p},\n`).join('')}    ) -> Result<Imported, Error> {\n`
   if (!text.includes(signature)) return text
-  return text.replace(signature, `${signature}        let result = self.harvest_${name}(${args});\n`
-    + `        harvest_record(${record}, &result);\n        result\n    }\n\n${signature.replace(`pub fn ${name}`, `fn harvest_${name}`)}`)
+  return text.replace(signature, `${signature}        let outer = harvest_enter();\n`
+    + `        let result = self.harvest_${name}(${args});\n        harvest_leave();\n`
+    + `        if outer {\n            harvest_record(${record}, &result);\n        }\n        result\n    }\n\n`
+    + signature.replace(`pub fn ${name}`, `fn harvest_${name}`))
 }
 
 function rustClone() {
@@ -178,7 +192,7 @@ function captureRs(target) {
   }).map(name => name.replace(/\.rs$/, '')).sort()
   const result = run('cargo', ['test', '-q', ...targets.flatMap(name => ['--test', name]), '--', '--test-threads=4'],
     { cwd: clone, env: { ...cargoEnv(), HARVEST_LOG: target } })
-  log(`carve-rs: ${targets.length} test targets, exit ${result.status}`)
+  captured(`carve-rs (${targets.length} test targets)`, result)
 }
 
 const capture = { js: captureJs, php: capturePhp, rs: captureRs }
@@ -207,8 +221,9 @@ function loadCalls() {
       writeFileSync(target, '')
       capture[engine](target)
     }
-    for (const line of readFileSync(target, 'utf8').split('\n')) {
-      if (!line) continue
+    const lines = readFileSync(target, 'utf8').split('\n').filter(Boolean)
+    if (lines.length === 0) throw new Error(`harvest: no import calls captured from carve-${engine}`)
+    for (const line of lines) {
       const call = JSON.parse(line)
       const file = call.test ? testFile(call) : null
       if (file && !runners.has(`${engine}\0${file}`)) runners.set(`${engine}\0${file}`, runsSharedFixtures(engine, file))
