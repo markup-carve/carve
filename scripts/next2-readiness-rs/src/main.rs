@@ -273,7 +273,11 @@ fn run_boundary(c: &Value, kind: &str) -> Result<Value, Value> {
                 host.enable_standard(ext, false).map_err(refused)?;
                 w.extensions.push(ext.to_owned());
             }
-            w.layout = Some(c["layout"].clone());
+            // Deserializing reads the layout as a JSON value (carve-rs main) or as the checked
+            // `SourceLayout` of carve-rs#5624, so the gate builds against both.
+            w.layout = Some(serde_json::from_value(c["layout"].clone()).map_err(|e| {
+                json!({"accepted":false,"error":"CarveLayoutError","message":e.to_string()})
+            })?);
             let tree = carve::api::decode_tree(&c["tree"].to_string()).map_err(refused)?;
             let r = host.write_with_diagnostics(&tree, &w).map_err(refused)?;
             json!({"carve": r.output, "diagnostics": r.diagnostics})
@@ -394,7 +398,7 @@ fn run(c: &Value) -> Value {
             Err(error) => json!({"accepted":false,"error":error.spec_name(),"path":error.path()}),
         },
         "layout-fixture" => {
-            if let Err(error) = carve::api::validate_layout(&c["layout"]) {
+            if let Err(error) = validate_layout(&c["layout"]) {
                 return json!({"accepted":false,"error":error.spec_name(),"path":error.path()});
             }
             let parsed = if let Some(hex) = c["input"].as_str() {
@@ -621,4 +625,29 @@ mod tests {
         assert_eq!(error["error"], "HarnessError");
         assert!(error["message"].as_str().unwrap().starts_with("engine answer is not readable JSON"), "{error}");
     }
+}
+
+/// `validate_layout` takes `&Value` on carve-rs main and `Value` after carve-rs#5624; the gate
+/// builds both, so the argument is made to fit whichever signature the engine has.
+fn validate_layout(layout: &Value) -> Result<(), carve::api::Error> {
+    trait LayoutArg<'a> {
+        fn from_json(value: &'a Value) -> Self;
+    }
+    impl<'a> LayoutArg<'a> for &'a Value {
+        fn from_json(value: &'a Value) -> Self {
+            value
+        }
+    }
+    impl<'a> LayoutArg<'a> for Value {
+        fn from_json(value: &'a Value) -> Self {
+            value.clone()
+        }
+    }
+    fn check<'a, A: LayoutArg<'a>, R>(
+        validate: fn(A) -> Result<R, carve::api::Error>,
+        layout: &'a Value,
+    ) -> Result<(), carve::api::Error> {
+        validate(A::from_json(layout)).map(|_| ())
+    }
+    check(carve::api::validate_layout, layout)
 }
