@@ -68,7 +68,10 @@ function optionsOf(array $case): array
         $renderer = $options['renderers']['carve.tabs'] ?? null;
         $standard = $renderer === 'standard' || is_array($renderer) && isset($renderer['standard']);
         $mode = is_array($renderer) ? ($renderer['standard']['mode'] ?? 'css') : 'css';
-        $options['extensions'] = Tabs::extensions($standard, $mode);
+        // carve-php 0.2.1 (carve-php#6886) replaced Tabs::extensions() with Tabs::bundle(?TabsMode).
+        $options['extensions'] = method_exists(Tabs::class, 'bundle')
+            ? Tabs::bundle($standard ? Extension\TabsMode::from($mode) : null)->definitions()
+            : Tabs::extensions($standard, $mode);
         unset($options['renderers']);
     }
     // Standard extensions outside data/extensions.json, by the name an engine selects them with (see the JS runner).
@@ -101,6 +104,12 @@ function optionsOf(array $case): array
         // Its renderer is the `renderers` entry (C2-X-052), so `standard` goes through to the engine.
         if (!method_exists($made, 'definitions')) {
             $extensions[] = $made;
+            continue;
+        }
+        // carve-php 0.2.1 (carve-php#6886) returns those as a one-definition bundle with no renderer.
+        $rendered = array_filter($made->definitions(), static fn (object $d): bool => $d->renderer !== null || $d->buildTimeRenderer !== null);
+        if ($rendered === [] && $made->transforms() === []) {
+            array_push($extensions, ...$made->definitions());
             continue;
         }
         $withRenderers = ($options['renderers'][$extension] ?? null) === 'standard';
