@@ -1720,9 +1720,11 @@
             "ticket-carve-php-6606-escaped-apostrophe",
             "ticket-carve-php-6606-quote-emphasis",
             "ticket-carve-rs-5390",
-            "ticket-carve-rs-5414"
+            "ticket-carve-rs-5414",
+            "ticket-carve-7868"
           ],
           "tickets": [
+            "markup-carve/carve#7868",
             "markup-carve/carve-js#6177",
             "markup-carve/carve-php#5986",
             "markup-carve/carve-php#6585",
