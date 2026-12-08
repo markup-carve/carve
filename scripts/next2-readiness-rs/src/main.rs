@@ -166,6 +166,15 @@ fn call(c: &Value, name: &str, options: Value) -> Result<Value, Value> {
     invoke(req)
 }
 
+/// A refusal of a call made through the library, with the `path` and `reason` a layout case compares (C2-T-080).
+fn layout_refusal(e: &carve::api::Error) -> Value {
+    let mut out = json!({"accepted":false,"error":e.spec_name(),"message":e.to_string(),"path":e.path()});
+    if let carve::api::Error::Layout { reason, .. } = e {
+        out["reason"] = json!(reason.to_string());
+    }
+    out
+}
+
 fn invoke(req: Value) -> Result<Value, Value> {
     invoke_text(&req.to_string())
 }
@@ -293,7 +302,7 @@ fn run_boundary(c: &Value, kind: &str) -> Result<Value, Value> {
         }
         "write" if c.get("layout").is_some() => {
             // The boundary has no layout field (C2-W-001), so this case writes through the library.
-            let refused = |e: carve::api::Error| json!({"accepted":false,"error":e.spec_name(),"message":e.to_string()});
+            let refused = |e: carve::api::Error| layout_refusal(&e);
             let mut host = carve::api::Carve::default();
             let mut w = carve::api::WriteOptions::default();
             for ext in opts["extensions"].as_array().into_iter().flatten().filter_map(Value::as_str) {
@@ -438,7 +447,7 @@ fn run(c: &Value) -> Value {
             } else {
                 carve::api::parse_with_layout(c["layout"]["source"].as_str().unwrap_or(""), &o)
             };
-            let refused = |error: carve::api::Error| json!({"accepted":false,"error":error.spec_name(),"path":error.path()});
+            let refused = |error: carve::api::Error| layout_refusal(&error);
             let result = match parsed { Ok(result) => result, Err(error) => return refused(error) };
             let mut w = carve::api::WriteOptions::default();
             // As in the write branch: the layout is a JSON value on carve-rs main and the checked `SourceLayout` of carve-rs#5624.
