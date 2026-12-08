@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { check, sample, loadCorpus, markdown, accept, allowDifferences, pruneAllow } from '../scripts/sweep-corpus.mjs'
+import { check, sample, loadCorpus, markdown, accept, allowDifferences, pruneAllow, fullReplayFiles } from '../scripts/sweep-corpus.mjs'
 
 const cases = Array.from({ length: 50 }, (_, i) => ({ id: `format/case-${i}` }))
 
@@ -84,4 +84,16 @@ test('prune drops only the allow entries of the engine whose cases match again',
   const result = pruneAllow({ allow, failures, engine: 'php', corpus: cases })
   assert.deepEqual(result.allow, { php: { 'format/case-1': 'carve-php#1' }, rs: { 'format/case-2': 'carve-rs#3' } })
   assert.deepEqual(result.stale.map(r => r.id), ['format/case-2'])
+})
+
+test('writer, escape data and conformance changes need the full replay; other changes keep the sample', () => {
+  assert.deepEqual(fullReplayFiles('carve', ['spec/0.2/writer.md', 'spec/0.2/data/escape-contexts.json', 'spec/0.2/conformance/clause-cases.json', 'tests/sweep-corpus/allow.json', 'docs/conformance.md', 'spec/0.2/html.md', 'spec/0.2/data/limits.json']),
+    ['spec/0.2/writer.md', 'spec/0.2/data/escape-contexts.json', 'spec/0.2/conformance/clause-cases.json', 'tests/sweep-corpus/allow.json'])
+  assert.deepEqual(fullReplayFiles('js', ['src/write-blocks.ts', 'src/format.ts', 'spec', 'data/escape-contexts.json', 'src/html.ts', 'src/formatting.ts', 'data/limits.json']),
+    ['src/write-blocks.ts', 'src/format.ts', 'spec', 'data/escape-contexts.json'])
+  assert.deepEqual(fullReplayFiles('php', ['src/Writer/Blocks.php', 'spec/conformance/writer-escape-tables.json', 'src/Html/Escape.php', 'tests/WriterTest.php']),
+    ['src/Writer/Blocks.php', 'spec/conformance/writer-escape-tables.json'])
+  assert.deepEqual(fullReplayFiles('rs', ['src/write.rs', 'src/write/blocks.rs', 'spec-data/writer-repairs.json', 'src/writer_extra.rs', 'src/html/mod.rs']),
+    ['src/write.rs', 'src/write/blocks.rs', 'spec-data/writer-repairs.json'])
+  assert.throws(() => fullReplayFiles('go', []), /--repo must be/)
 })

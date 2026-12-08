@@ -252,10 +252,22 @@ import (GFM, Markdown, Djot, HTML and ProseMirror HTML) and export (Markdown,
 plain text, ANSI) cases from the 2026-12-01 discovery sweeps, with the carve-js
 output as the expected result. A case was kept when the three engines agreed on
 it, or when one engine differed under a ticket the sweep named; that difference
-is listed with its ticket in `tests/sweep-corpus/allow.json`. Pull requests and
-main pushes replay a fixed sample of 2,000 cases, the nightly run and a manual run
-on main replay all of them, and a case that matched when frozen and differs now
-fails the check. The report lists allowed differences that match again, so the
+is listed with its ticket in `tests/sweep-corpus/allow.json`. Engine pull
+requests that touch the writer or its spec data (escape contexts, writer repairs,
+writer escape tables, the carve-js spec pin) replay all of them; other pull
+requests and main pushes replay a fixed sample of 2,000 cases, and the nightly run
+and a manual run on main replay all of them. A case that matched when frozen and
+differs now fails the check.
+
+A carve pull request that changes writer clauses (`writer.md`), escape data or
+conformance expectations (`spec/0.2/conformance/`, `tests/sweep-corpus/`, the
+replay scripts) runs the required **Sweep corpus full replay** check: the whole
+corpus against each engine's main, one job per engine. Other carve pull requests
+pass the check at once. `node scripts/sweep-corpus.mjs scope` decides which pull
+requests need the full replay, from the paths they change; its path list is
+`fullReplayPaths` in `scripts/sweep-corpus.mjs`. A pull request that moves
+canonical output updates the corpus rows (`accept`, `allow`) in the same pull
+request. The report lists allowed differences that match again, so the
 allow list shrinks as fixes land: `sweep-corpus.mjs prune --engine=<engine>`
 drops them, given the reports of a full replay of that engine.
 `scripts/sweep-corpus.mjs` documents how the corpus was built.

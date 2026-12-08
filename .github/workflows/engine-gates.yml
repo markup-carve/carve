@@ -1,10 +1,10 @@
 name: Engine conformance gates
 
 # Called by carve-js, carve-php and carve-rs (`uses: markup-carve/carve/.github/workflows/engine-gates.yml@main`).
-# Pull requests: the conformance ratchet (readiness replay of the PR against the engine's main, per area) and a fixed
-# sample of the frozen sweep corpus. Main pushes and the schedule: store the main replay the ratchet compares with,
-# and replay the sweep corpus (in full on the schedule and on a manual run on main). See docs/conformance.md,
-# "Engine CI gates".
+# Pull requests: the conformance ratchet (readiness replay of the PR against the engine's main, per area) and the
+# frozen sweep corpus, in full when the PR touches the writer or its spec data (sweep-corpus.mjs scope), else a fixed
+# sample. Main pushes and the schedule: store the main replay the ratchet compares with, and replay the sweep corpus
+# (in full on the schedule and on a manual run on main). See docs/conformance.md, "Engine CI gates".
 
 on:
   workflow_call:
@@ -126,12 +126,22 @@ jobs:
         id: ratchet
         continue-on-error: true
         run: node carve/scripts/conformance-ratchet.mjs --base="$GATES/ratchet-base.json" --head="$GATES/head.json" --engine="$ENGINE" --markdown="$GATES/ratchet.md" --json="$GATES/ratchet.json"
+      # The full corpus on the schedule, a manual run on main, and pull requests that touch the writer or its spec data.
+      - name: Choose the sweep corpus size
+        id: size
+        env:
+          FULL: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') }}
+        run: |
+          size=sample
+          if test "$FULL" = true; then size=all
+          elif test "$IS_PR" = true; then size=$(node carve/scripts/sweep-corpus.mjs scope --repo="$ENGINE" --base="$BASE_SHA" --dir="$ENGINE_DIR")
+          fi
+          echo "sweep corpus: $size"
+          echo "size=$size" >> "$GITHUB_OUTPUT"
       - name: Sweep corpus
         id: sweep
         continue-on-error: true
-        env:
-          SAMPLE: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) && 'all' || 'sample' }}
-        run: carve/scripts/engine-gates.sh sweep "$SAMPLE"
+        run: carve/scripts/engine-gates.sh sweep "${{ steps.size.outputs.size }}"
       - name: Store the main replay for pull requests
         if: env.IS_PR != 'true'
         run: |
