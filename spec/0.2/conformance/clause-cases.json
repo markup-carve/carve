@@ -124564,6 +124564,44 @@
    }
   },
   "from": []
+ },
+ {
+  "id": "CC-3410",
+  "clauses": [
+   "C2-T-008",
+   "C2-T-081"
+  ],
+  "why": "C2-T-008: `-h` is `--help` and `-V` is `--version`, on every command.",
+  "summary": "-V writes the version line and exits with status 0",
+  "kind": "cli",
+  "args": [
+   "-V"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stderrCategory": null
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3411",
+  "clauses": [
+   "C2-T-008"
+  ],
+  "why": "C2-T-008: `-h` is `--help` and `-V` is `--version`, on every command.",
+  "summary": "-h on lint writes the usage and exits with status 0",
+  "kind": "cli",
+  "args": [
+   "lint",
+   "-h"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stderrCategory": null
+  },
+  "from": []
  }
 ]
 }

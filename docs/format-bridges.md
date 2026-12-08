@@ -120,11 +120,14 @@ still has to learn that the node did not.
 
 That means an interface, not a log line that an operator might read. In 0.2 the
 engines report into one diagnostics record that sits beside the tree. Each entry
-has a `code`, a `severity`, a `channel` (`parse`, `render-loss` or `lint`) and a
+has a `code`, a `severity`, a `channel` (`parse`, `render-loss`, `lint` or
+`import-assessment`) and a
 `message`, plus a `path` into the tree where the entry is about a node and a
 `range` in UTF-8 bytes where it has a position in the input. Importer and writer
 losses use the `render-loss` channel. An importer entry also names the HTML node
-it came from in `foreignType`. An application that stores documents can refuse
+it came from in `foreignType`. An importer may also add `import-assessment`
+entries, usually of severity `info`, that say how it read a construct; they
+are no loss. An application that stores documents can refuse
 to save one whose record holds a loss.
 
 A bridge that keeps the exact source of a construct it could not model is still

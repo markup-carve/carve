@@ -91,9 +91,11 @@ name, it says so.
   output is HTML; every engine also exports Markdown, plain text and ANSI
   terminal text.
 - **Diagnostic**: one structured finding in the record beside the tree. Each has
-  a code, a severity (`hint`, `warning` or `error`) and a channel: `parse` for
-  what the parser noticed, `render-loss` for what an output or the writer could
-  not keep, and `lint` for style and migration advice.
+  a code, a severity (`hint`, `warning`, `error`, or `info` on an importer
+  assessment) and a channel: `parse` for what the parser noticed, `render-loss`
+  for what an output or the writer could not keep, `lint` for style and
+  migration advice, and `import-assessment` for how an importer read a
+  construct, which is no loss.
 - **Output warning**: a diagnostic, usually in the render-loss channel, that
   reports content an output format, the importer or the writer could not
   represent; the record gives its code and severity. API reference pages call

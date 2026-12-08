@@ -1,13 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Carve 0.2 command line and library",
-  "description": "The commands, flags, failure categories, library calls and diagnostic entry fields of tooling.md (C2-T-004). Every list is sorted by name, by code point.",
+  "description": "The commands, flags, engine flags, failure categories, library calls and diagnostic entry fields of tooling.md (C2-T-004). Every list is sorted by name, by code point.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "$schema",
     "commands",
     "flags",
+    "engine_flags",
     "categories",
     "library",
     "entry_fields"
@@ -162,7 +163,7 @@
           },
           "short": {
             "type": "string",
-            "pattern": "^-[a-z]$",
+            "pattern": "^-[a-zA-Z]$",
             "description": "A one-letter spelling of the same flag."
           },
           "clauses": {
@@ -177,6 +178,95 @@
           }
         }
       }
+    },
+    "engine_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "commands",
+          "kind",
+          "engines",
+          "clauses"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "The flag without its leading `--`. No row of `flags` has this name (C2-T-003)."
+          },
+          "commands": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "ast",
+                "diagnostics",
+                "fix",
+                "flatten",
+                "fmt",
+                "import",
+                "lint",
+                "merge",
+                "migrate-ast",
+                "render",
+                "upgrade"
+              ]
+            },
+            "description": "The specified commands on which an engine offers the flag, sorted."
+          },
+          "kind": {
+            "enum": [
+              "switch",
+              "enum",
+              "path",
+              "string"
+            ],
+            "description": "As for a row of `flags`."
+          },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            },
+            "description": "The values of an `enum` flag."
+          },
+          "short": {
+            "type": "string",
+            "pattern": "^-[a-zA-Z]$",
+            "description": "A one-letter spelling of the same flag."
+          },
+          "engines": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "carve-js",
+                "carve-php",
+                "carve-rs"
+              ]
+            },
+            "description": "The engines that offer the flag, sorted. Every other engine refuses it with the category `usage` (C2-T-008)."
+          },
+          "clauses": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^C2-[ABHILMNTWX]-[0-9]{3}$"
+            },
+            "description": "The clause ids of the 0.2 documents that the row encodes. The row is normative together with these clauses."
+          }
+        }
+      },
+      "description": "The further flags that engines offer on the commands of this specification (C2-T-003), sorted by name."
     },
     "categories": {
       "type": "array",

@@ -17,11 +17,13 @@ Every finding is one entry in one record. An entry has:
 
 - a **code**, such as `broken-crossref`. A code is listed once in the shared
   catalog and is never renamed or reused, so tools can key on it;
-- a **severity**: `hint`, `warning` or `error`;
+- a **severity**: `hint`, `warning` or `error`, and `info` on an importer
+  assessment;
 - a **channel**: `parse` for what the parser met while reading the source
   (an unclosed fence, an include that failed), `lint` for what a lint rule
   found in a document that parsed, and `render-loss` for what a render or a
-  write could not express in its target;
+  write could not express in its target, and `import-assessment` for how an
+  importer read a construct of its input, which is no loss;
 - a **message** for people;
 - a **position**: a byte range in the source, a JSON Pointer path into the
   tree, or both. A command line shows the range as `line:column`.

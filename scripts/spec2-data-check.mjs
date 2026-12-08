@@ -622,6 +622,7 @@ for (const part of tooling.split(/^### /m).slice(1)) {
   const heading = part.split('\n')[0].trim()
   const body = part.split(/^## /m)[0]
   if (heading === 'Every command') for (const command of specified) flagSection(command, body)
+  else if (heading === 'Engine flags') continue
   else {
     const command = /^`carve ([a-z-]+)`$/.exec(heading)?.[1]
     if (!command || !commandNames.has(command)) { fail(`tooling.md: the section "${heading}" names no command of cli.json`); continue }
@@ -668,6 +669,24 @@ for (const cell of flagCells) {
   if (option !== row.option) fail(`${where}: the meaning names the option ${option ?? 'none'}, cli.json ${row.option ?? 'none'}`)
   if (row.short !== undefined && !cell.meaning.includes(tick + row.short + tick)) fail(`${where}: the meaning does not name the short form ${row.short}`)
 }
+// The engine flags of C2-T-003 against their table: no catalog name, the commands, the engines, the value and the short form.
+const engineFlagRows = toolingTable(tooling, '| Engine flag |')
+sameSet(new Set(engineFlagRows.map(row => unquote(row[0]).replace(/^--/, ''))), new Set((cli.engine_flags ?? []).map(row => row.name)), 'tooling.md engine flags')
+const codeList = cell => [...cell.matchAll(/`([a-z-]+)`/g)].map(match => match[1]).join(',')
+for (const row of cli.engine_flags ?? []) {
+  const where = `cli.json engine_flags ${row.name}`
+  if ((cli.flags ?? []).some(entry => entry.name === row.name)) fail(`${where}: the name is a flag of cli.json (C2-T-003)`)
+  for (const command of row.commands) if (!specified.includes(command)) fail(`${where}: ${command} is no specified command`)
+  if ((row.kind === 'enum') !== (row.values !== undefined)) fail(`${where}: values belong to an enum flag and only to one`)
+  const cells = engineFlagRows.find(cells => unquote(cells[0]) === `--${row.name}`)
+  if (!cells) continue
+  if (cells[1] !== valueCell(row)) fail(`${where}: the value is "${cells[1]}" in tooling.md, cli.json gives "${valueCell(row)}"`)
+  if (codeList(cells[2]) !== row.commands.join(',')) fail(`${where}: tooling.md lists the commands ${cells[2]}`)
+  if (codeList(cells[3]) !== row.engines.join(',')) fail(`${where}: tooling.md lists the engines ${cells[3]}`)
+  if (row.short !== undefined && !cells[4].includes(tick + row.short + tick)) fail(`${where}: the meaning does not name the short form ${row.short}`)
+}
+const engineNames = (cli.engine_flags ?? []).map(row => row.name)
+if (engineNames.join() !== [...engineNames].sort().join()) fail('cli.json engine_flags: not sorted by name')
 const categoryRows = toolingTable(tooling, '| Status | Category |')
 sameSet(new Set(categoryRows.map(row => unquote(row[1]))), new Set((cli.categories ?? []).map(row => row.name)), 'tooling.md categories')
 for (const row of categoryRows) {

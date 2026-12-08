@@ -10,6 +10,9 @@ const spec = join(root, 'spec/0.2')
 const dir = join(spec, 'conformance/import')
 const read = path => JSON.parse(readFileSync(path, 'utf8'))
 const fail = message => { throw new Error(`import fixtures: ${message}`) }
+// A JSON value as text with object members in name order, so a reordered object reads as the same value.
+const canonical = value => JSON.stringify(value, (key, member) => member && typeof member === 'object' && !Array.isArray(member)
+  ? Object.fromEntries(Object.keys(member).sort().map(name => [name, member[name]])) : member)
 const schema = read(join(dir, 'schema.json'))
 const validate = new Ajv2020({ strict: true }).compile(schema)
 const validateTree = new Ajv2020({ strict: true }).compile(read(join(spec, 'data/ast-schema.json')))
@@ -172,9 +175,13 @@ function previousManifest() {
   try {
     const previous = JSON.parse(gitShow(base, path))
     previous.caseIds = new Set()
+    previous.expected = new Map()
     for (const group of Object.values(previous.formats)) for (const file of group.files) {
       try {
-        for (const entry of JSON.parse(gitShow(base, `spec/0.2/conformance/import/${file}`)).cases) previous.caseIds.add(entry.id)
+        for (const entry of JSON.parse(gitShow(base, `spec/0.2/conformance/import/${file}`)).cases) {
+          previous.caseIds.add(entry.id)
+          previous.expected.set(entry.id, canonical(entry.expected))
+        }
       } catch { /* a file added later holds no earlier case */ }
     }
     return previous
@@ -186,7 +193,7 @@ function previousManifest() {
     return null
   }
 }
-function assertRatchet(previous, current) {
+function assertRatchet(previous, current, expected) {
   if (!previous) return
   for (const [format, old] of Object.entries(previous.formats)) {
     const next = current.formats[format]
@@ -194,8 +201,10 @@ function assertRatchet(previous, current) {
     if (old.verifiedBaseline?.rs && !next.verifiedBaseline?.rs) fail(`${format}/rs: removed verified baseline marker`)
     for (const engine of ['js', 'php', 'rs']) {
       const existing = new Set(old.expectedFails[engine])
-      // A case new in this change brings its own baseline; an existing case never gains an entry.
-      const added = next.expectedFails[engine].filter(id => !existing.has(id) && previous.caseIds.has(id))
+      // A case new in this change brings its own baseline, and so does a case whose expected result it replaces;
+      // an unchanged case never gains an entry.
+      const added = next.expectedFails[engine].filter(id => !existing.has(id) && previous.caseIds.has(id)
+        && previous.expected.get(id) === expected.get(id))
       // A format's first measured Rust run may replace its provisional baseline once.
       const firstVerifiedRsRun = engine === 'rs' && format === 'bbcode' && !old.verifiedBaseline?.rs && next.verifiedBaseline?.rs
       if (added.length && !firstVerifiedRsRun) fail(`${format}/${engine}: expected-fail ratchet added ${added.join(', ')}`)
@@ -208,6 +217,7 @@ export function checkImportFixtures() {
   const coveredRows = new Set()
   const coveredExamples = new Set()
   const sweepOrigins = new Set()
+  const expected = new Map()
   for (const [format, group] of Object.entries(manifest.formats)) {
     const formatIds = new Set()
     let sweepCount = 0
@@ -219,6 +229,7 @@ export function checkImportFixtures() {
       for (const entry of file.cases) {
         assertCase(entry, format, group, ids, coveredRows, coveredExamples)
         formatIds.add(entry.id)
+        expected.set(entry.id, canonical(entry.expected))
         if (entry.origin.sweep) {
           sweepCount++
           if (sweepOrigins.has(entry.origin.sweep)) fail(`${entry.id}: duplicate sweep input`)
@@ -239,7 +250,7 @@ export function checkImportFixtures() {
   assertClauseCaseFixtures(ids)
   for (const example of examples) if (!coveredExamples.has(example)) fail(`missing HTML example ${example}`)
   assertLocalTests(ids)
-  assertRatchet(previousManifest(), manifest)
+  assertRatchet(previousManifest(), manifest, expected)
   return {
     cases: ids.size,
     rows: coveredRows.size,

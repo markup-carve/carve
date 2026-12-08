@@ -10,7 +10,7 @@ This document defines what every engine offers a caller: the library calls and t
 
 **C2-T-002** The program is `carve`.
 
-**C2-T-003** Outside this specification are the Markdown, GFM and Djot importers of the reference engine (`--from markdown`, `gfm` and `djot`), its `upgrade` command, which is part of the JavaScript engine only and is described in `UPGRADING.md` ("Running the rewrite tool"), its `diff` command, which the calls of C2-T-043 to C2-T-046 serve on the command line, the directory import of its `import` command (C2-M-100), and its scanner and event helpers. BBCode import is shared under C2-T-076 to C2-T-079. Every engine also offers Markdown, plain-text and ANSI export renderers through its library API and `carve render --to markdown`, `--to plain` and `--to ansi`. Their output, options and export-only loss codes are engine behavior outside this specification, except the option `headingShift`, which the Markdown export reads and the plain-text and ANSI exports refuse (C2-H-209), and the narrow table preservation assessment of C2-T-074 to C2-T-075; those codes are outside `data/lint-rules.json` (C2-W-106). An engine may offer further commands, flags, flag values and calls; none of them takes a name of `data/cli.json` with another meaning. The Rust engine keeps its 0.1 flag `--quote-locale LOCALE` on `render`, which registers `carve.smartQuotes` with that `locale` (C2-X-075).
+**C2-T-003** Outside this specification are the Markdown, GFM and Djot importers of the reference engine (`--from markdown`, `gfm` and `djot`), its `upgrade` command, which is part of the JavaScript engine only and is described in `UPGRADING.md` ("Running the rewrite tool"), its `diff` command, which the calls of C2-T-043 to C2-T-046 serve on the command line, the directory import of its `import` command (C2-M-100), and its scanner and event helpers. BBCode import is shared under C2-T-076 to C2-T-079. Every engine also offers Markdown, plain-text and ANSI export renderers through its library API and `carve render --to markdown`, `--to plain` and `--to ansi`. Their output, options and export-only loss codes are engine behavior outside this specification, except the option `headingShift`, which the Markdown export reads and the plain-text and ANSI exports refuse (C2-H-209), and the narrow table preservation assessment of C2-T-074 to C2-T-075; those codes are outside `data/lint-rules.json` (C2-W-106). An engine may offer further commands, flag values and calls; none of them takes a name of `data/cli.json` with another meaning. The further flags an engine offers on the commands of this specification are the rows of `engine_flags` in `data/cli.json` that name it, listed under "Engine flags" below; an engine offers no other flag there. The Rust engine keeps its 0.1 flag `--quote-locale LOCALE` on `render`, which registers `carve.smartQuotes` with that `locale` (C2-X-075).
 
 **C2-T-004** `data/cli.json` holds the commands, flags, failure categories, calls and entry fields of this document. A row is normative together with the clauses it cites; where a row and its clause disagree, the clause wins.
 
@@ -115,7 +115,7 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 
 **C2-T-076** Every engine accepts `from: "bbcode"` in `importDocument` and `--from bbcode` in `carve import`. The common result is `{tree, source, diagnostics, suppressedDiagnostics?}` as for HTML import; `tree` is a valid 3.0 tree and `source` comes from the 0.2 writer. No separate source-only `bbcode_to_carve` call is required, including in Rust. `rawHtml`, `adapter` and `listTable` are HTML-only options and are refused for BBCode. The mapping in `data/bbcode-import.json` is shared. Markdown, GFM and Djot import remain outside the specification. CLI loss handling is C2-T-034.
 
-**C2-T-077** The BBCode reader recognizes case-insensitive ASCII tag names and the forms in `data/bbcode-import.json`. Most tags require matching closers; `hr` is void and `[*]` delimits list items. `b`, `i`, `u`, `s`, `sup` and `sub` make core inline counterparts; `url` and `email` make links, and `img` makes an image whose alt remains unknown when none was supplied. `code`, `c`, `icode` and `noparse` protect their contents from nested tag parsing. `quote`, `list`, `*`, `table`, `tr`, `th`, `td` and `hr` make corresponding core nodes. `spoiler` makes a div with class `spoiler`; `youtube` makes a link to the encoded video URL; `center`, `left` and `right` make aligned divs; `strike` makes a deletion. `color`, `size` and `font` retain visible children and report discarded style. An unknown tag retains visible text and reports `import-element-mapped`; it is never silently treated as Carve syntax. A stray closer or unclosed known opener other than the void `hr` or list-item `[*]` stays literal visible text, including brackets, without consuming later siblings. Unsupported quote fields are reported. The writer produces canonical 0.2 escaping and native table headers.
+**C2-T-077** The BBCode reader recognizes case-insensitive ASCII tag names and the forms in `data/bbcode-import.json`. Most tags require matching closers; `hr` is void and `[*]` delimits list items. `b`, `i`, `u`, `s`, `sup` and `sub` make core inline counterparts; `url` and `email` make links, and `img` makes an image whose alt remains unknown when none was supplied. `code`, `c`, `icode` and `noparse` protect their contents from nested tag parsing. `quote`, `list`, `*`, `table`, `tr`, `th`, `td` and `hr` make corresponding core nodes. `spoiler` makes a div with class `spoiler`; `youtube` makes a link to the encoded video URL; `center`, `left` and `right` make aligned divs; `strike` makes a deletion. `color`, `size` and `font` retain visible children and report discarded style. An unknown tag retains visible text and reports `import-element-mapped`; it is never silently treated as Carve syntax. A block tag (`code`, `quote`, `list`, `table`, `hr`, `center`, `left`, `right` or `spoiler`) inside an inline tag (`b`, `i`, `u`, `s`, `strike`, `sup`, `sub`, `url`, `email`, `color`, `size` or `font`) is flattened: its visible text, with the tags inside it read as usual, joins the inline content without a separator, so `[b][list][*]a[*]b[/list][/b]` gives `*ab*`. The importer reports one `import-element-mapped` for it, ranged over its opening tag, and `strictLosses` refuses the input unless `allowLosses` names the code; a block tag inside a flattened one reports nothing more. A block tag inside a list item or a table cell is no such case. A stray closer or unclosed known opener other than the void `hr` or list-item `[*]` stays literal visible text, including brackets, without consuming later siblings. Unsupported quote fields are reported. The writer produces canonical 0.2 escaping and native table headers.
 
 **C2-T-078** BBCode input is bounded to 262,144 UTF-8 bytes before parsing, with 262,145 refused as `ImportInputError`, no partial tree or source, and no raised limit. CR and CRLF become LF; U+0000 becomes U+FFFD under foreign-input normalization. Existing tree-depth and writer work limits apply. Malformed byte input uses `ImportInputError`. The importer reports changed or dropped facts in the common record; `strictLosses`, `allowLosses` and `maxLosses` apply before source is returned. Protected tag contents remain literal BBCode marks. Link and image destinations follow existing import and render URL policies; BBCode grants no special trust.
 
@@ -153,7 +153,9 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 | `fix` | Carve source | what `lint --fix` writes | C2-T-049 |
 | `upgrade` | 0.1 source | outside this specification (C2-T-003) | |
 
-**C2-T-008** A flag is `--name value` or `--name=value`. A switch is `--name` and takes no value; `--no-name` turns it off. `--` ends the flags, and every argument after it is a file. A flag that the table of its command does not list is refused with the category `usage`, unless the engine offers it as a further flag (C2-T-003).
+**C2-T-008** A flag is `--name value` or `--name=value`. A switch is `--name` and takes no value; `--no-name` turns it off. `--` ends the flags, and every argument after it is a file. A flag that the table of its command does not list is refused with the category `usage`, unless the engine offers it as a further flag (C2-T-003). `-h` is `--help` and `-V` is `--version`, on every command.
+
+**C2-T-081** `--version` writes one line: the name of the engine, a space and the version of the engine, then a line feed, so `carve-rs 0.2.1`. The names are `carve-js`, `carve-php` and `carve-rs`, the names of the engines' packages, whichever name the program is installed under; the version is the version of that package. A script that only needs the version takes the text after the first space.
 
 **C2-T-009** A flag given twice takes its last value, except `--allow-loss`, which collects every value. `--ignore` collects every value too.
 
@@ -189,14 +191,14 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 
 | Field | Value | Present | Clauses |
 |---|---|---|---|
-| `code` | a code of `data/lint-rules.json` | always | C2-W-106 |
-| `severity` | `hint`, `warning` or `error` | always | C2-W-105 |
-| `channel` | `parse`, `render-loss` or `lint` | always | C2-W-104 |
+| `code` | a code of `data/lint-rules.json`, or an engine code in the `import-assessment` channel | always | C2-W-106 |
+| `severity` | `hint`, `warning`, `error` or `info` | always | C2-W-105 |
+| `channel` | `parse`, `render-loss`, `lint` or `import-assessment` | always | C2-W-104 |
 | `message` | text | always | C2-A-173 |
 | `path` | an RFC 6901 pointer into the tree | where the entry is about a node | C2-A-173, C2-W-157 |
 | `range` | an object of `startOffset` and `endOffset`, in UTF-8 bytes | where the entry has a position in source | C2-A-173 |
 | `file` | the id of the included file the range is counted in | where that is not the top-level document | C2-N-063 |
-| `foreignType` | the name of the HTML node | on an entry of the importer that has one | C2-M-081 |
+| `foreignType` | the name of the HTML node, or the construct of an `import-assessment` entry | on an entry of an importer that has one | C2-M-081, C2-W-104 |
 | `includedBy` | the include chain: a list of objects of `file`, absent for the top-level document, and `range`, one per include node from the top-level document inward to the one that read `file` | on an entry that has `file` | C2-N-063, C2-N-087 |
 | `line` | the LINE of C2-T-019 | on the command line, with `range` | C2-T-019 |
 | `column` | the COLUMN of C2-T-019 | on the command line, with `range` | C2-T-019 |
@@ -217,8 +219,8 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 
 | Flag | Value | Meaning |
 |---|---|---|
-| `--help` | switch | writes the usage of the command on standard output and exits with status 0 |
-| `--version` | switch | writes the version of the engine and a line feed on standard output and exits with status 0 |
+| `--help` | switch | writes the usage of the command on standard output and exits with status 0; `-h` is the same |
+| `--version` | switch | writes the version line of C2-T-081 on standard output and exits with status 0; `-V` is the same |
 
 ### `carve render`
 
@@ -378,6 +380,23 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 
 **C2-T-036** `migrate-ast` writes the migrated tree, as an envelope when the input was one (C2-A-012), and writes each entry of the migration record as a line on standard error (C2-A-180). It ends with status 0, and with status 2 and the category `ast-json-invalid` for an input it cannot read as a tree.
 
+### Engine flags
+
+These flags are outside this specification (C2-T-003): an engine that offers one gives it the meaning below, and an engine that does not refuses it with the category `usage` (C2-T-008). The flags of the commands outside this specification, `upgrade` and `diff`, are not listed.
+
+| Engine flag | Value | Commands | Engines | Meaning |
+|---|---|---|---|---|
+| `--abbreviations` | switch | `import` | `carve-php` | reads Markdown abbreviation definitions on `--from markdown` and `gfm` |
+| `--color` | switch | `render` | `carve-js`, `carve-php`, `carve-rs` | colors the output of `--to ansi`; `--no-color` writes it plain |
+| `--directory` | path | `import` | `carve-js`, `carve-php`, `carve-rs` | imports a Markdown directory into the directory of `--output` (C2-M-100) |
+| `--highlight` | switch | `import` | `carve-js`, `carve-php` | reads `==text==` as a highlight on `--from markdown` and `gfm` |
+| `--math` | switch | `import` | `carve-js`, `carve-php`, `carve-rs` | reads dollar math on `--from markdown` and `gfm` |
+| `--quote-locale` | string | `render` | `carve-rs` | registers `carve.smartQuotes` with that `locale` (C2-X-075) |
+| `--strip-authored-style` | switch | `render` | `carve-php` | omits authored `style` attributes from the HTML |
+| `--superscript` | switch | `import` | `carve-js` | reads `^text^` as a superscript on `--from markdown` and `gfm` |
+| `--to` | `html`, `markdown`, `plain`, `ansi` | `render` | `carve-js`, `carve-php`, `carve-rs` | the output: HTML, or the Markdown, plain-text or ANSI export |
+| `--xhtml` | switch | `render` | `carve-php` | writes void elements in XHTML form; `-x` is the same |
+
 ## Exit codes
 
 **C2-T-037** A run ends with status 0 when every file did what was asked and nothing it gates on was found.
@@ -413,11 +432,11 @@ The 0.1 commands, flags and reports that this document does not carry over are l
 | --- | ---: |
 | Scope | 4 |
 | Library | 31 |
-| Commands | 5 |
+| Commands | 6 |
 | Input and output | 9 |
 | Diagnostics and reports | 7 |
 | Command flags | 20 |
 | Exit codes | 4 |
-| **Total** | **80** |
+| **Total** | **81** |
 
-This document holds 80 clauses, none of them an exception. Ids run to C2-T-080.
+This document holds 81 clauses, none of them an exception. Ids run to C2-T-081.
