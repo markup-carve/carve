@@ -902,7 +902,6 @@
           "test-djot-53b17c6cde",
           "test-djot-59c2a4e6bb",
           "test-djot-6051412bab",
-          "test-djot-7f75056827",
           "test-djot-a38e6e53f5",
           "test-djot-c657e33c3c",
           "test-djot-ccdc08f776",
@@ -1830,7 +1829,7 @@
           "fails": {
             "js": 0,
             "php": 3,
-            "rs": 2
+            "rs": 1
           }
         },
         {
@@ -2257,7 +2256,6 @@
           "ticket-carve-rs-5348"
         ],
         "rs": [
-          "test-gfm-0f72b976b0",
           "test-gfm-150963ae40",
           "test-gfm-1e7fcf111f",
           "test-gfm-213a7226a1",
@@ -2268,12 +2266,8 @@
           "test-gfm-48429be288",
           "test-gfm-560062eff0",
           "test-gfm-5882aeeb6c",
-          "test-gfm-5eb73414e4",
           "test-gfm-5eebcfcfbb",
-          "test-gfm-5f6aeaa085",
           "test-gfm-6085ec65a6",
-          "test-gfm-71fc30738b",
-          "test-gfm-a3299fa1be",
           "test-gfm-a33ffae3bf",
           "test-gfm-ae7fd75711",
           "test-gfm-b3b3811d5e",
@@ -2288,8 +2282,6 @@
           "test-gfm-d2d2c96def",
           "test-gfm-d7b936bd7b",
           "test-gfm-dcf3b7ad5b",
-          "test-gfm-e0d66a5cc0",
-          "test-gfm-e3f6ae0ecd",
           "test-gfm-ebb381e9fc",
           "test-gfm-edfd8d8f05",
           "test-gfm-f84b587fc5",
@@ -2626,7 +2618,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 4
+            "rs": 0
           }
         },
         {
@@ -2979,7 +2971,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 4
+            "rs": 1
           }
         },
         {
@@ -3486,13 +3478,9 @@
           "ticket-carve-rs-5381"
         ],
         "rs": [
-          "test-commonmark-2414a60c04",
           "test-commonmark-3896038f78",
           "test-commonmark-426a5b1327",
-          "test-commonmark-4eb43ad0fc",
-          "test-commonmark-86b8032f3c",
           "test-commonmark-ac512b72f0",
-          "test-commonmark-e0546a296a",
           "test-commonmark-f1072eb0b0",
           "ticket-carve-rs-5340",
           "ticket-carve-rs-5377",
@@ -3636,7 +3624,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 4
+            "rs": 0
           }
         },
         {
