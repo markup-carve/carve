@@ -248,10 +248,13 @@ function &nativeList($root, array $steps): array
     return $ref;
 }
 
+/**
+ * The JSON shape of each entry: `jsonSerialize()` from carve-php 0.2.1 (carve-php#6884), `toArray()` before.
+ */
 function findings(array $items): array
 {
     return array_map(static function ($d): array {
-        return $d->toArray();
+        return $d instanceof JsonSerializable ? $d->jsonSerialize() : $d->toArray();
     }, $items);
 }
 

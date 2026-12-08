@@ -39,14 +39,14 @@ function fuzzRun(array $case): array
             'parse' => (static function () use ($source): array {
                 $result = Carve::parseWithDiagnostics($source);
                 return ['tree' => (new TreeEncoder())->encode($result->tree, $source),
-                    'diagnostics' => array_map(static fn ($d) => $d->toArray(), $result->diagnostics)];
+                    'diagnostics' => array_map(static fn ($d) => $d instanceof JsonSerializable ? $d->jsonSerialize() : $d->toArray(), $result->diagnostics)];
             })(),
             'render' => ['html' => Carve::renderWithDiagnostics($source)->html],
             'format' => (static function () use ($source): array {
                 $result = Carve::formatWithDiagnostics($source);
-                return ['carve' => $result->source, 'diagnostics' => array_map(static fn ($d) => $d->toArray(), $result->diagnostics)];
+                return ['carve' => $result->source, 'diagnostics' => array_map(static fn ($d) => $d instanceof JsonSerializable ? $d->jsonSerialize() : $d->toArray(), $result->diagnostics)];
             })(),
-            'lint' => ['diagnostics' => array_map(static fn ($d) => $d->toArray(), Carve::lint($source))],
+            'lint' => ['diagnostics' => array_map(static fn ($d) => $d instanceof JsonSerializable ? $d->jsonSerialize() : $d->toArray(), Carve::lint($source))],
             'import' => (static function () use ($case): array {
                 $result = Carve::importHtml($case['html']);
                 return ['carve' => $result->source, 'tree' => importTree($result)];
