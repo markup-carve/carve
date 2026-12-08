@@ -638,14 +638,7 @@
         "bbcode/tests.json"
       ],
       "expectedFails": {
-        "js": [
-          "ticket-carve-7705-image-size",
-          "ticket-carve-7705-list-start",
-          "ticket-carve-7705-spoiler-title",
-          "ticket-carve-7706-list",
-          "ticket-carve-7706-row",
-          "ticket-carve-7706-table"
-        ],
+        "js": [],
         "php": [],
         "rs": [
           "ticket-carve-7706-list",
@@ -745,12 +738,7 @@
         "djot/sweep.json"
       ],
       "expectedFails": {
-        "js": [
-          "ticket-carve-7475",
-          "ticket-carve-7573",
-          "ticket-carve-7602",
-          "ticket-carve-rs-5414"
-        ],
+        "js": [],
         "php": [
           "shared-cc-2760",
           "shared-cc-3117",
@@ -1804,7 +1792,7 @@
             "markup-carve/carve-rs#5414"
           ],
           "fails": {
-            "js": 1,
+            "js": 0,
             "php": 3,
             "rs": 0
           }
@@ -1823,7 +1811,7 @@
             "markup-carve/carve-php#6504"
           ],
           "fails": {
-            "js": 2,
+            "js": 0,
             "php": 2,
             "rs": 1
           }
@@ -1982,7 +1970,7 @@
             "markup-carve/carve-php#6600"
           ],
           "fails": {
-            "js": 1,
+            "js": 0,
             "php": 2,
             "rs": 1
           }
@@ -2230,14 +2218,7 @@
         "gfm/sweep.json"
       ],
       "expectedFails": {
-        "js": [
-          "ticket-carve-7548",
-          "ticket-carve-js-6094",
-          "ticket-carve-js-6094-lazy-table",
-          "ticket-carve-js-6131",
-          "ticket-carve-js-6147",
-          "ticket-carve-js-6164"
-        ],
+        "js": [],
         "php": [
           "test-gfm-0011984741",
           "test-gfm-00987a4e56",
@@ -2999,7 +2980,7 @@
             "markup-carve/carve-rs#5375"
           ],
           "fails": {
-            "js": 2,
+            "js": 0,
             "php": 1,
             "rs": 2
           }
@@ -3459,7 +3440,7 @@
             "markup-carve/carve-rs#5388"
           ],
           "fails": {
-            "js": 1,
+            "js": 0,
             "php": 5,
             "rs": 2
           }
@@ -3563,7 +3544,7 @@
             "markup-carve/carve-rs#5348"
           ],
           "fails": {
-            "js": 3,
+            "js": 0,
             "php": 3,
             "rs": 3
           }
@@ -3630,9 +3611,7 @@
         "commonmark/sweep.json"
       ],
       "expectedFails": {
-        "js": [
-          "ticket-carve-rs-5381"
-        ],
+        "js": [],
         "php": [
           "test-commonmark-085018a036",
           "test-commonmark-09e13c05f1",
@@ -3765,7 +3744,7 @@
             "markup-carve/carve-rs#5381"
           ],
           "fails": {
-            "js": 1,
+            "js": 0,
             "php": 1,
             "rs": 3
           }
