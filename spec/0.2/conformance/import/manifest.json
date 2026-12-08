@@ -2398,6 +2398,7 @@
           "ticket-carve-7444-taken",
           "ticket-carve-7548",
           "ticket-carve-js-6147",
+          "ticket-carve-js-6395",
           "ticket-carve-php-6524",
           "ticket-carve-php-6534",
           "ticket-carve-php-6585-long-label",
@@ -2969,21 +2970,23 @@
         },
         {
           "id": "gfm-list-spacing",
-          "summary": "GFM list spacing around footnote definitions and comments",
+          "summary": "GFM list spacing around footnote definitions and comments, and comment runs that open an item",
           "cases": [
             "ticket-carve-7548",
             "ticket-carve-js-6164",
+            "ticket-carve-js-6395",
             "ticket-carve-rs-5375",
             "ticket-carve-rs-5375-empty-note"
           ],
           "tickets": [
             "markup-carve/carve#7548",
             "markup-carve/carve-js#6164",
+            "markup-carve/carve-js#6395",
             "markup-carve/carve-rs#5375"
           ],
           "fails": {
             "js": 0,
-            "php": 1,
+            "php": 2,
             "rs": 2
           }
         },
