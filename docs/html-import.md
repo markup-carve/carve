@@ -134,7 +134,7 @@ The codes you will see most:
 
 An exact import emits no entry for that content.
 
-On the command line, entries go to standard error with a line and column, and `--report-losses` writes them as JSON. When the writer reports `structure-unspellable` or `field-unspellable`, `carve import` writes no source for that file and fails it with the category `writer-refused`. A `lang` or `dir` of the whole page is reported and does not fail the file. The library call still returns the nearest source with the report, and the returned `tree` keeps the fact.
+On the command line, entries go to standard error with a line and column, and `--report-losses` writes them as JSON. When the writer reports `structure-unspellable` or `field-unspellable`, `carve import` still writes the nearest source and exits 0; `--strict-losses` fails the file instead. The library call returns the same source with the report, and the returned `tree` keeps the fact.
 
 ## Expected degradation
 
@@ -145,7 +145,7 @@ These outcomes are normal, and most of them appear in the report:
 - `<header>`, `<nav>`, `<details>` and similar elements become plain containers.
 - A table cell holding several blocks is joined into one line, unless you use the list-table option.
 - MathML without a TeX annotation or `alttext` becomes its text, which can read wrong: a fraction of 1 over 2 reads `12`.
-- Ruby keeps its pairing in the tree, but Carve source cannot spell it. The writer reports `structure-unspellable`, so `carve import` refuses the file with `writer-refused`; the library returns `base(annotation)` source with that report.
+- Ruby keeps its pairing in the tree, but Carve source cannot spell it. The writer reports `structure-unspellable` and writes `base(annotation)` source, on the command line and in the library.
 - A code block's language is read only from a `language-X` class on `<code>`.
 - A `style` attribute is kept as written, except the exact alignment spellings a Carve render writes.
 

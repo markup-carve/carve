@@ -655,6 +655,7 @@
       "option": "strictLosses",
       "clauses": [
         "C2-T-026",
+        "C2-T-034",
         "C2-H-130",
         "C2-M-082"
       ]
@@ -870,8 +871,10 @@
         "CarveWriteError"
       ],
       "clauses": [
+        "C2-W-133",
         "C2-W-134",
         "C2-T-030",
+        "C2-T-034",
         "C2-T-065"
       ]
     }

@@ -91052,8 +91052,8 @@
    "C2-M-037",
    "C2-T-034"
   ],
-  "why": "C2-M-037: In such a table each `<th>` with no `scope` in the leading rows of the first `table_body` whose cells are all `<th>` and that stay in it takes the `scope` `col`, the column header HTML makes it; no source spells a `scope`, so the writer reports it (C2-W-011). C2-T-034: Without it, a writer loss of C2-W-134 fails the file with the category `writer-refused`.",
-  "summary": "carve import refuses a leading th row whose unscoped cell takes scope col",
+  "why": "C2-M-037: In such a table each `<th>` with no `scope` in the leading rows of the first `table_body` whose cells are all `<th>` and that stay in it takes the `scope` `col`, the column header HTML makes it; no source spells a `scope`, so the writer reports it (C2-W-011). C2-T-034: Nor does any other `field-unspellable` or `structure-unspellable` entry: the source is the nearest form of C2-W-117, and the file ends with status 0.",
+  "summary": "carve import writes a leading th row whose unscoped cell takes scope col and reports the scope (carve#7524)",
   "kind": "cli",
   "files": {
    "t.html": {
@@ -91068,8 +91068,16 @@
   ],
   "options": {},
   "expected": {
-   "status": 1,
-   "stderrCategory": "writer-refused"
+   "status": 0,
+   "stdout": "{body-rows=1 body-header-rows=1}\n| A | B |\n| 1 | 2 |\n",
+   "stderrCategory": null,
+   "stderrDiagnostics": [
+    {
+     "code": "field-unspellable",
+     "file": "t.html",
+     "severity": "warning"
+    }
+   ]
   },
   "from": []
  },
@@ -103191,9 +103199,10 @@
   {
    "id": "CC-2670",
    "clauses": [
-    "C2-T-003"
+    "C2-T-003",
+    "C2-T-034"
    ],
-   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine C2-T-034: Nor does any other `field-unspellable` or `structure-unspellable` entry: the source is the nearest form of C2-W-117, and the file ends with status 0.",
    "summary": "Djot-unresolved link reports loss of its link element",
    "kind": "cli",
    "args": [
@@ -103205,9 +103214,9 @@
    "stdin": "# a\u0000\n\n[a�][]",
    "options": {},
    "expected": {
-    "status": 1,
-    "stdout": "",
-    "stderrCategory": "writer-refused",
+    "status": 0,
+    "stdout": "= a�\n\n\\[a�]\\[]\n",
+    "stderrCategory": null,
     "stderrDiagnostics": [
      {
       "code": "structure-unspellable",
@@ -103221,9 +103230,10 @@
   {
    "id": "CC-2671",
    "clauses": [
-    "C2-T-003"
+    "C2-T-003",
+    "C2-T-034"
    ],
-   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine",
+   "why": "C2-T-003: Outside this specification are the Markdown, GFM and Djot importers of the reference engine C2-T-034: Nor does any other `field-unspellable` or `structure-unspellable` entry: the source is the nearest form of C2-W-117, and the file ends with status 0.",
    "summary": "Djot-unresolved image reports loss of its image element",
    "kind": "cli",
    "args": [
@@ -103235,9 +103245,9 @@
    "stdin": "# a\u0000\n\n![a�][]",
    "options": {},
    "expected": {
-    "status": 1,
-    "stdout": "",
-    "stderrCategory": "writer-refused",
+    "status": 0,
+    "stdout": "= a�\n\n![a�][]\n",
+    "stderrCategory": null,
     "stderrDiagnostics": [
      {
       "code": "structure-unspellable",
@@ -111739,8 +111749,8 @@
     "C2-T-034",
     "C2-M-037"
    ],
-   "why": "C2-T-034: Without it, a writer loss of C2-W-134 fails the file with the category `writer-refused`.",
-   "summary": "another writer loss still refuses a page with a lang (carve#7545)",
+   "why": "C2-T-034: Nor does any other `field-unspellable` or `structure-unspellable` entry: the source is the nearest form of C2-W-117, and the file ends with status 0.",
+   "summary": "another writer loss on a page with a lang is written and reported too (carve#7545, carve#7524)",
    "kind": "cli",
    "args": [
     "import",
@@ -111751,9 +111761,9 @@
    "stdin": "<html lang=\"en\"><body><table><tr><th>A</th><th scope=\"row\">B</th></tr><tr><td>1</td><td>2</td></tr></table></body></html>\n",
    "options": {},
    "expected": {
-    "status": 1,
-    "stdout": "",
-    "stderrCategory": "writer-refused",
+    "status": 0,
+    "stdout": "{body-rows=1 body-header-rows=1}\n| A | B |\n| 1 | 2 |\n",
+    "stderrCategory": null,
     "stderrDiagnostics": [
      {
       "code": "field-unspellable",
@@ -119382,6 +119392,35 @@
    "carve": "x\n\\:::\n{.c}\n",
    "diagnostics": [],
    "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3340",
+  "clauses": [
+   "C2-M-037",
+   "C2-T-034"
+  ],
+  "why": "C2-T-034: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source. C2-M-037: no source spells a `scope`, so the writer reports it (C2-W-011).",
+  "summary": "carve import --strict-losses still fails the file whose unscoped th takes scope col (carve#7524)",
+  "kind": "cli",
+  "files": {
+   "t.html": {
+    "text": "<table><tr><th>A</th><th scope=\"row\">B</th></tr><tr><td>1</td><td>2</td></tr></table>\n"
+   }
+  },
+  "args": [
+   "import",
+   "--strict-losses",
+   "--from",
+   "html",
+   "t.html"
+  ],
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "",
+   "stderrCategory": "render-loss"
   },
   "from": []
  }
