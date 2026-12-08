@@ -432,6 +432,22 @@ function runCase(array $case): array
                     ? ['fingerprint' => Carve2::treeFingerprint(positionlessTree($case['fingerprintOf']))] : [];
                 $tree = Carve2::applyPatch(positionlessTree($source), $case['patch'], $fingerprint);
                 return ['tree' => json_decode(Carve2::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
+            case 'source-patch':
+                // applySourcePatch (C2-T-068); an engine commit without it reports the kind unsupported.
+                $patchClass = 'MarkupCarve\\Carve\\SourcePatch\\SourcePatch';
+                if (!method_exists(Carve2::class, 'applySourcePatch') || !class_exists($patchClass)) {
+                    return ['unsupported' => 'applySourcePatch is not offered'];
+                }
+                return ['carve' => Carve2::applySourcePatch($source, $patchClass::fromArray($case['sourcePatch']))];
+            case 'reversible-patch':
+                // applyReversibleTreePatch (C2-T-071).
+                $patchClass = 'MarkupCarve\\Carve\\ReversiblePatch\\ReversibleTreePatch';
+                if (!method_exists(Carve2::class, 'applyReversibleTreePatch') || !class_exists($patchClass)) {
+                    return ['unsupported' => 'applyReversibleTreePatch is not offered'];
+                }
+                $patch = $patchClass::fromJson(json_encode($case['reversiblePatch'], JSON_THROW_ON_ERROR));
+                $tree = Carve2::applyReversibleTreePatch(positionlessTree($source), $patch, $case['direction']);
+                return ['tree' => json_decode(Carve2::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
             case 'export':
                 // The Markdown, plain-text and ANSI exports (C2-T-003, C2-H-209).
                 $exporters = [
