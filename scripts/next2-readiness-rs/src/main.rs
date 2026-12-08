@@ -315,7 +315,8 @@ fn run_boundary(c: &Value, kind: &str) -> Result<Value, Value> {
                 json!({"accepted":false,"error":"CarveLayoutError","message":e.to_string()})
             })?);
             let tree = decode_tree(&c["tree"].to_string()).map_err(refused)?;
-            let r = host.write_with_diagnostics(&tree, &w).map_err(refused)?;
+            // `Written` on carve-rs main, `WriteResult { source }` after carve-rs#5636; both convert.
+            let r: carve::api::Written = host.write_with_diagnostics(&tree, &w).map_err(refused)?.into();
             json!({"carve": r.output, "diagnostics": r.diagnostics})
         }
         "write" => {
