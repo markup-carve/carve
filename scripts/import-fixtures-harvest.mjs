@@ -201,7 +201,8 @@ const capture = { js: captureJs, php: capturePhp, rs: captureRs }
 function testFile(call) {
   if (call.engine !== 'rs') return call.file
   const match = /^(.+)-[0-9a-f]{16}$/.exec(call.file ?? '')
-  if (!match) return null
+  // The thread name is the test path; a thread a test names itself ("shared import fixtures") is not a test.
+  if (!match || !/^[A-Za-z_][\w:]*$/.test(call.test)) return null
   return call.test.includes('::') ? `tests/${match[1]}/${call.test.split('::')[0]}` : `tests/${match[1]}`
 }
 
@@ -260,7 +261,7 @@ function candidates(calls) {
     if (!call.file || !call.test) continue
     const key = `${call.engine}\0${call.file}\0${call.test}`
     if (!inputsPerTest.has(key)) inputsPerTest.set(key, new Set())
-    inputsPerTest.get(key).add(`${call.from}\0${call.input}`)
+    inputsPerTest.get(key).add(`${call.from}\0${call.input}\0${optionKey(call.options)}`)
   }
   const pinned = new Map()
   for (const [format, group] of Object.entries(manifest.formats)) {
@@ -274,7 +275,7 @@ function candidates(calls) {
     const format = formatOf.get(call.from)
     if (!format) { count('format outside the manifest'); continue }
     if (!call.file || !call.test) { count('call outside a test'); continue }
-    if (inputsPerTest.get(`${call.engine}\0${call.file}\0${call.test}`).size > MAX_INPUTS_PER_TEST) { count(`test with more than ${MAX_INPUTS_PER_TEST} inputs`); continue }
+    if (inputsPerTest.get(`${call.engine}\0${call.file}\0${call.test}`).size > MAX_INPUTS_PER_TEST) { count(`test with more than ${MAX_INPUTS_PER_TEST} distinct calls`); continue }
     if (Buffer.byteLength(call.input) > MAX_INPUT_BYTES) { count(`input over ${MAX_INPUT_BYTES} bytes`); continue }
     if (call.optionError) { count('OptionError'); continue }
     const allowed = new Set([...specOptions, ...(manifest.formats[format].options ?? [])])
