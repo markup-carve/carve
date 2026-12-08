@@ -428,9 +428,7 @@ fn run(c: &Value) -> Value {
             Err(error) => json!({"accepted":false,"error":error.spec_name(),"path":error.path()}),
         },
         "layout-fixture" => {
-            if let Err(error) = validate_layout(&c["layout"]) {
-                return json!({"accepted":false,"error":error.spec_name(),"path":error.path()});
-            }
+            // The writer is the call that reads a supplied sidecar (C2-W-001); it gets the tree of the sidecar's source.
             let parsed = if let Some(hex) = c["input"].as_str() {
                 let hex = hex.replace(' ', "");
                 let bytes: Vec<u8> = (0..hex.len() / 2)
@@ -440,9 +438,17 @@ fn run(c: &Value) -> Value {
             } else {
                 carve::api::parse_with_layout(c["layout"]["source"].as_str().unwrap_or(""), &o)
             };
-            match parsed {
-                Ok(result) => json!({"accepted":true,"layout":result.layout}),
-                Err(error) => json!({"accepted":false,"error":error.spec_name(),"path":error.path()}),
+            let refused = |error: carve::api::Error| json!({"accepted":false,"error":error.spec_name(),"path":error.path()});
+            let result = match parsed { Ok(result) => result, Err(error) => return refused(error) };
+            let mut w = carve::api::WriteOptions::default();
+            // As in the write branch: the layout is a JSON value on carve-rs main and the checked `SourceLayout` of carve-rs#5624.
+            w.layout = match serde_json::from_value(c["layout"].clone()) {
+                Ok(layout) => Some(layout),
+                Err(error) => return json!({"accepted":false,"error":"CarveLayoutError","message":error.to_string()}),
+            };
+            match carve::api::Carve::default().write_with_diagnostics(&result.tree, &w) {
+                Ok(_) => json!({"accepted":true,"layout":result.layout}),
+                Err(error) => refused(error),
             }
         }
         "render" | "include" | "parse" => {
@@ -660,29 +666,4 @@ mod tests {
         assert_eq!(error["error"], "HarnessError");
         assert!(error["message"].as_str().unwrap().starts_with("engine answer is not readable JSON"), "{error}");
     }
-}
-
-/// `validate_layout` takes `&Value` on carve-rs main and `Value` after carve-rs#5624; the gate
-/// builds both, so the argument is made to fit whichever signature the engine has.
-fn validate_layout(layout: &Value) -> Result<(), carve::api::Error> {
-    trait LayoutArg<'a> {
-        fn from_json(value: &'a Value) -> Self;
-    }
-    impl<'a> LayoutArg<'a> for &'a Value {
-        fn from_json(value: &'a Value) -> Self {
-            value
-        }
-    }
-    impl<'a> LayoutArg<'a> for Value {
-        fn from_json(value: &'a Value) -> Self {
-            value.clone()
-        }
-    }
-    fn check<'a, A: LayoutArg<'a>, R>(
-        validate: fn(A) -> Result<R, carve::api::Error>,
-        layout: &'a Value,
-    ) -> Result<(), carve::api::Error> {
-        validate(A::from_json(layout)).map(|_| ())
-    }
-    check(carve::api::validate_layout, layout)
 }

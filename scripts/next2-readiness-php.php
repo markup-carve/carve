@@ -413,14 +413,16 @@ function runCase(array $case): array
                 $result = Carve2::parseWithLayout($source, $options);
                 return ['tree' => (new TreeEncoder())->encode($result->tree, $source), 'layout' => $result->layout, 'diagnostics' => findings($result->diagnostics)];
             case 'layout-fixture':
+                // The writer is the call that reads a supplied sidecar (C2-W-001); it gets the tree of the sidecar's source.
+                $layoutSource = isset($case['input'])
+                    ? hex2bin(str_replace(' ', '', $case['input'])) : (string) ($case['layout']['source'] ?? '');
+                $parsed = Carve2::parseWithLayout($layoutSource, $options);
                 try {
-                    Carve2::validateLayout(json_encode($case['layout'], JSON_THROW_ON_ERROR));
-                    $layoutSource = isset($case['input'])
-                        ? hex2bin(str_replace(' ', '', $case['input'])) : ($case['layout']['source'] ?? '');
-                    return ['accepted' => true, 'layout' => Carve2::parseWithLayout($layoutSource, $options)->layout];
+                    Carve2::writeWithDiagnostics($parsed->tree, $case['layout'], $options);
                 } catch (Throwable $error) {
                     return ['accepted' => false, 'error' => $error::class];
                 }
+                return ['accepted' => true, 'layout' => $parsed->layout];
             case 'import':
                 $result = Carve2::importDocument($case['input'] ?? $case['html'], ['from' => $case['importFormat'] ?? 'html', ...$options]);
                 return ['tree' => importTree($result), 'carve' => $result->source, 'diagnostics' => findings($result->diagnostics), 'suppressed' => suppressedOf($result)];

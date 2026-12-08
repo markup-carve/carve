@@ -418,7 +418,7 @@ These flags are outside this specification (C2-T-003): an engine that offers one
 | 2 | `usage` | `CarveOptionError` | an unknown flag, a bad or missing value, a refused combination, `--write` on standard input, an include root that cannot be read |
 | 2 | `input-unreadable` | | a file that is missing or unreadable, a tree in JSON that is not UTF-8 |
 | 2 | `input-invalid` | `CarveInputError` | a source longer than the `max_length` of its profile (C2-H-163) |
-| 2 | `ast-json-invalid` | `CarveTreeError`, `CarveLayoutError`, `CarvePatchError`, `CarveMergeError`, `CarveSourcePatchError`, `CarveReversiblePatchError` | a tree or sidecar the reader refuses (C2-A-188, C2-L-058), a patch `applyPatch` refuses (C2-T-045), an inconsistent merge state (C2-T-063), an invalid source patch (C2-T-068), or a reversible patch refusal (C2-T-072) |
+| 2 | `ast-json-invalid` | `CarveTreeError`, `CarveLayoutError`, `CarvePatchError`, `CarveMergeError`, `CarveSourcePatchError`, `CarveReversiblePatchError` | a tree or sidecar the reader refuses (C2-A-188, C2-L-058), a sidecar given to `write` included (C2-W-001), a patch `applyPatch` refuses (C2-T-045), an inconsistent merge state (C2-T-063), an invalid source patch (C2-T-068), or a reversible patch refusal (C2-T-072) |
 | 2 | `import-input-invalid` | `ImportInputError`, `ImportLimitError` | an HTML or BBCode input the importer refuses (C2-M-006, C2-T-078) |
 | 2 | `output-unwritable` | | a file of `--write`, `--output` or a report that cannot be written |
 

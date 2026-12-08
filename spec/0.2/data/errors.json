@@ -33,13 +33,14 @@
       "clauses": [
         "C2-L-058",
         "C2-T-040",
-        "C2-T-066"
+        "C2-T-066",
+        "C2-W-001"
       ],
       "fields": [
         {
           "name": "path",
           "type": "pointer",
-          "meaning": "The field of the sidecar the refusal names; empty for the whole record.",
+          "meaning": "The field of the sidecar the refusal names, of two entries or two wraps out of order the later one; empty for the whole record.",
           "clauses": [
             "C2-L-058"
           ]

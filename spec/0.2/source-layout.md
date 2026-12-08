@@ -20,7 +20,7 @@ Two documents that differ only in sidecar content are the same document (C2-A-00
 
 **C2-L-005** A sidecar does not survive a write: the written source is a new input with a layout of its own.
 
-**C2-L-006** The tree wins. A writer ignores a sidecar fact that contradicts the tree, such as a `sourceFormat` on a table that a delimited table cannot hold.
+**C2-L-006** The tree wins. A writer ignores a sidecar fact that contradicts the tree, such as a `sourceFormat` on a table that a delimited table cannot hold. A record a reader refuses is no such fact: the writer refuses it (C2-W-001).
 
 ## Shape
 
@@ -39,7 +39,7 @@ The draft had `version: 1`. The version changes because the closed schema gains 
 
 **C2-L-008** A reader refuses a sidecar version it does not implement.
 
-**C2-L-058** A reader also refuses a record that breaks C2-L-011, C2-L-012, C2-L-020, C2-L-027 or C2-L-056, judging a fact only on an entry whose node type defines it. The first-fragment wrap of C2-L-048 meets C2-L-020. A writer ignores an entry whose path names no node of the tree, and a fact that is not defined for the type of the node its entry names (C2-L-006).
+**C2-L-058** A reader also refuses a record that breaks C2-L-011, C2-L-012, C2-L-020, C2-L-027 or C2-L-056, judging a fact only on an entry whose node type defines it. The first-fragment wrap of C2-L-048 meets C2-L-020. The calls that read a sidecar are `write` and `writeWithDiagnostics` (C2-W-001), and they judge a fact by the type of the node of the tree they are given; an entry whose path names no node of that tree is judged only by C2-L-011, C2-L-012 and the schema. The `path` of the `CarveLayoutError` names the field that breaks the check, and of two entries or two wraps out of order the later one. A writer ignores an entry whose path names no node of the tree, and a fact that is not defined for the type of the node its entry names (C2-L-006).
 
 **C2-L-009** A node entry has `path`, `startByte` and `endByte`, and may have any of the facts below. It has no other fields.
 

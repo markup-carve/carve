@@ -51,7 +51,7 @@ const cases = [
   ...treeFiles.flatMap(file => read(`trees/${file}`).trees.map(c => ({ ...c, area: 'trees', kind: 'tree-fixture', input: c.source, expected: { tree: c.tree, accepted: true } }))),
   ...read('trees/nodes.json').trees.map(c => ({ ...c, area: 'trees', kind: 'supplied-tree', expected: { accepted: true } })),
   ...read('trees/refused.json').trees.map(c => ({ ...c, area: 'trees', kind: 'refused-tree', expected: { accepted: false } })),
-  ...read('trees/layouts.json').layouts.map(c => ({ ...c, area: 'trees', kind: 'layout-fixture', expected: c.refused ? { accepted: false } : { layout: c.layout, accepted: true } })),
+  ...read('trees/layouts.json').layouts.map(c => ({ ...c, area: 'trees', kind: 'layout-fixture', call: 'writeWithDiagnostics', expected: c.refused ? { accepted: false } : { layout: c.layout, accepted: true } })),
   ...JSON.parse(readFileSync(resolve(root, 'scripts/next2-readiness-7244.json'), 'utf8')).cases
     .map(c => ({ ...c, area: 'clauses' })),
   ...JSON.parse(readFileSync(resolve(root, 'scripts/next2-readiness-7246.json'), 'utf8')).cases
@@ -418,12 +418,12 @@ function jsRunCase(c) {
       return { accepted: true, tree }
     }
     if (kind === 'layout-fixture') {
-      try {
-        js.validateLayout(c.layout)
-        const source = c.input ? Buffer.from(c.input.replaceAll(' ', ''), 'hex') : c.layout.source
-        return { accepted: true, layout: js.parseWithLayout(source).layout }
-      }
+      // The writer is the call that reads a supplied sidecar (C2-W-001); it gets the tree of the sidecar's source.
+      const source = c.input ? Buffer.from(c.input.replaceAll(' ', ''), 'hex') : c.layout.source
+      const parsed = js.parseWithLayout(source)
+      try { js.writeWithDiagnostics(parsed.tree, { layout: c.layout }) }
       catch (e) { return { accepted: false, error: e.name, path: e.path } }
+      return { accepted: true, layout: parsed.layout }
     }
     if (kind === 'cli') return { unsupported: 'CLI replay is measured separately from the library runner' }
     if (kind === 'export') {
