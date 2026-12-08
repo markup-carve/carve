@@ -331,7 +331,8 @@ function catalogOptions(options) {
     if (listed.has(name)) continue
     listed.add(name)
     const choice = choices[name]
-    if (renderers[name] === choice) delete renderers[name]
+    // A fixed `{ output }` renderer stays the case's choice; jsOptions turns it into a renderer.
+    if (renderers[name] === choice && choice?.output === undefined) delete renderers[name]
     const hostOptions = choice?.standard ?? {}
     const made = cliCatalog.registration([name], new Map([[name, hostOptions]]), true)
     for (const definition of made.extensions) if (!seen.has(definition.name)) { seen.add(definition.name); extensions.push(definition) }
