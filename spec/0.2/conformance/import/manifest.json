@@ -945,7 +945,6 @@
           "ticket-carve-7815-46a26e0355",
           "ticket-carve-7815-50b4547290",
           "ticket-carve-7815-b2606f0f5a",
-          "ticket-carve-7816",
           "ticket-carve-7827",
           "ticket-carve-php-6504",
           "ticket-carve-php-6606-note-heading"
@@ -1049,6 +1048,8 @@
             "ticket-carve-7507-sibling",
             "ticket-carve-7508",
             "ticket-carve-7816",
+            "ticket-carve-7836",
+            "ticket-carve-7836-space",
             "ticket-carve-php-6502",
             "ticket-carve-php-6503",
             "ticket-carve-php-6507",
@@ -1061,6 +1062,7 @@
             "markup-carve/carve#7507",
             "markup-carve/carve#7508",
             "markup-carve/carve#7816",
+            "markup-carve/carve#7836",
             "markup-carve/carve-php#6502",
             "markup-carve/carve-php#6503",
             "markup-carve/carve-php#6507",
@@ -1070,7 +1072,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 2
+            "rs": 1
           }
         },
         {
