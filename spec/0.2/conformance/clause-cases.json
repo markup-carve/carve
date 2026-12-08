@@ -126151,6 +126151,40 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3442",
+  "clauses": [
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: The kind rescue comes last, so a form that reads back through its authored source keeps those bytes: it runs for a group that still does not read back after the authored-block fallback, or at once where no authored source is available, as for a supplied tree without a sidecar and every import.",
+  "summary": "a table cell whose escape candidates fail readback keeps its authored source; the kind rescue would escape every backtick (carve#7879)",
+  "kind": "format",
+  "input": "| ``a[\\`a]()a` |",
+  "options": {},
+  "expected": {
+   "carve": "| ``a[\\`a]()a` |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3443",
+  "clauses": [
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: The kind rescue comes last, so a form that reads back through its authored source keeps those bytes: it runs for a group that still does not read back after the authored-block fallback, or at once where no authored source is available, as for a supplied tree without a sidecar and every import.",
+  "summary": "a footnote body whose escape candidates fail readback keeps its authored source; the kind rescue would escape every backtick (carve#7879)",
+  "kind": "format",
+  "input": "[^n]\n\n[^n]: ``a[\\`a]()a`",
+  "options": {},
+  "expected": {
+   "carve": "[^n]\n\n[^n]: ``a[\\`a]()a`\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
