@@ -448,6 +448,9 @@ test('a qr fence renders as a figure', () => {
 
 ## The security boundary
 
+> [!WARNING]
+> This tutorial uses the 0.2.0 renderer contract. From 0.2.1 a renderer returns structured output that the host escapes and filters instead of an HTML string (#7839); the upgrade guide, part 6, shows the same renderer in both forms.
+
 An extension renderer is trusted host code. The host writes its HTML string unchanged, so the extension owns the safety of that output:
 
 - The QR extension only emits `<figure>` and the encoder's `<svg>`. It never puts author text into an attribute or a `<script>` without escaping. Author values flow into payload data, not into markup.

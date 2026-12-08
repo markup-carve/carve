@@ -260,7 +260,10 @@ A renderer is registered by qualified name and version and receives the extensio
 | `labels`, `profile`, `mode`, `urlPolicy`, `sourceLines`, `blockDepth` | the render settings |
 | `captioned` | whether the host writes the output inside the `<figure>` of a captioned fence |
 
-A renderer returns an HTML string, and the host writes it unchanged. That makes every renderer trusted host code: the URL policy and the profile apply only through the helpers, never to the returned string. A renderer that returns `<b onclick="x">` has it written as returned, even under the `comment` profile. A host that renders untrusted documents registers only renderers it trusts and builds every dynamic part with the helpers.
+> [!WARNING]
+> Carve 0.2.1 changes this contract (#7839): a renderer returns structured output (elements, text, fragments, `content` nodes from `blocks` and `inlines`, and `raw` HTML only from a renderer registered with `trustedRaw`), which the host checks, escapes and filters. The escape helpers go away and `attributes` returns a list of pairs. See the specification, C2-X-033 to C2-X-087, and the upgrade guide, part 6. This section describes 0.2.0 until the engines ship 0.2.1.
+
+In 0.2.0 a renderer returns an HTML string, and the host writes it unchanged. That makes every renderer trusted host code: the URL policy and the profile apply only through the helpers, never to the returned string. A renderer that returns `<b onclick="x">` has it written as returned, even under the `comment` profile. A host that renders untrusted documents registers only renderers it trusts and builds every dynamic part with the helpers.
 
 Failures stay inside the engine:
 

@@ -1959,6 +1959,42 @@ In 0.2.0, `carve import` failed a file with status 1 and the category `writer-re
 
 A pipeline that relied on exit 1 to catch a lossy import passes `--strict-losses`, with `--allow-loss CODE` for the codes it accepts.
 
+## Part 6. Extension renderers: from 0.2.0 to 0.2.1
+
+In 0.2.0 an extension renderer returned an HTML string that the host wrote unchanged. From 0.2.1 (#7839) it returns structured output that the host checks and serializes (C2-X-034, C2-X-083 to C2-X-086), and the extension mechanism is frozen. Only hosts and extension authors that register their own renderers change. A document, a tree and the HTML of the standard renderers stay the same.
+
+| 0.2.0 | 0.2.1 |
+| --- | --- |
+| the renderer returns a string | it returns one output node: `element`, `text`, `fragment`, `content` or `raw` (C2-X-083) |
+| `host.blocks(nodes, depth)` and `host.inlines(nodes)` return HTML | they return a `content` node; put it among the children of an element |
+| `host.escapeText`, `host.escapeAttribute`, `host.attribute` | removed: the host escapes every `text` value and attribute value |
+| `host.attributes(node, options)` returns a string with leading spaces | it returns a list of `[name, value]` pairs to put in `attributes` |
+| the renderer applied `idPrefix` to its own ids | the host maps every `id`, id reference and `name` (C2-X-085); write them unprefixed |
+| HTML from a build tool, written as it is | a `raw` node, from a renderer registered with `trustedRaw` (C2-X-086) |
+| a non-string result writes the fallback | output that fails the check writes the fallback, with `extension-renderer-failed` (C2-X-050) |
+
+A 0.2.0 renderer:
+
+```js
+render: (node, host) =>
+  `<span class="badge"${host.attributes(node)}>${host.inlines(node.children)}</span>`
+```
+
+The same renderer in 0.2.1:
+
+```js
+render: (node, host) => ({
+  type: 'element',
+  name: 'span',
+  attributes: [['class', 'badge'], ...host.attributes(node)],
+  children: [host.inlines(node.children)],
+})
+```
+
+The host now refuses output it cannot check: a `script`, `style`, `iframe` or other element of the list of C2-X-084, an attribute name that is no HTML name, and two attributes with one name. It drops event handler attributes and tests `href`, `src` and the other URL attributes against the URL policy, as it does for core output. A renderer that wraps HTML from a tool it trusts, such as a diagram or math build function, puts that HTML in a `raw` node and is registered with `trustedRaw`. Keep the `raw` part small: an element around it still gets the filters and the `idPrefix` mapping.
+
+The Markdown, plain-text and ANSI exports never call a renderer; they write the fallback, as in 0.2.0 (C2-X-087).
+
 ## Tooling not yet shipped
 
 - Finish the loss and include reports, the include diagnostics cap and the categories of [tooling](tooling.md) that `carve` lacks. The `lint` command is shipped.

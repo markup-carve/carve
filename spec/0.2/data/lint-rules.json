@@ -897,7 +897,7 @@
       "severity": "warning",
       "channel": "render-loss",
       "status": "new",
-      "reports": "a host renderer threw or returned a value that was not a string (C2-X-050)",
+      "reports": "a host renderer threw or returned output that failed the check of C2-X-084 (C2-X-050)",
       "clauses": ["C2-X-050"]
     },
     {

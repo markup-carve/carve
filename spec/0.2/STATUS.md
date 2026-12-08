@@ -77,14 +77,14 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `syntax-blocks.md` | C2-B | 232 | 684 | 85 | 8 | 297 |
 | `syntax-inline.md` | C2-I | 111 | 339 | 66 | 15 | 133 |
 | `ast.md` | C2-A | 212 | 659 | 75 | 3 | 0 |
-| `html.md` | C2-H | 217 | 945 | 60 | 6 | 87 |
+| `html.md` | C2-H | 217 | 948 | 60 | 6 | 87 |
 | `writer.md` | C2-W | 154 | 794 | 72 | 6 | 47 |
 | `source-layout.md` | C2-L | 54 | 151 | 8 | 0 | 0 |
 | `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
-| `extensions.md` | C2-X | 82 | 328 | 23 | 0 | 0 |
+| `extensions.md` | C2-X | 87 | 371 | 24 | 0 | 0 |
 | `import-html.md` | C2-M | 103 | 392 | 27 | 1 | 69 |
 | `tooling.md` | C2-T | 79 | 501 | 35 | 0 | 0 |
-| **Total** | | **1,341** | **5,126** | **476** | **41** | **674** |
+| **Total** | | **1,346** | **5,172** | **477** | **41** | **674** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -127,6 +127,7 @@ Measured at 08:44 UTC with `npm --prefix scripts run readiness:next2 -- --write-
 - The layout sidecar: `source-layout.md` with `data/layout-schema.json`.
 - Includes: `includes.md`.
 - HTML import: `import-html.md`.
+- The extension mechanism, as of 0.2.1: `extensions.md` (registration, matchers, transforms, the node fields and slots, resolution, the render host and the structured renderer output of C2-X-033 to C2-X-087, and the source record). The standard extension catalog stays open: a 0.2.x release may add an extension or a host option to it.
 - Tooling, library calls and command line behavior: `tooling.md` with `data/cli.json`; C2-T-063 to C2-T-069 restore typed tree merge and version 2 source patches. The 71 new cases in `conformance/merge-source-patch.json` are staged until the engine ports adopt them.
 
 ## What is not frozen
@@ -135,7 +136,7 @@ Lint message wording may change in a 0.2.x release when its id, severity and mea
 
 A 0.2.x release may change the canonical form `carve fmt` writes, when the new output reads back to the same tree and the change is listed in `UPGRADING.md`. A 0.2.x release may add lint ids, each off by default or at warning severity, and never changes the meaning of an existing id.
 
-The extension mechanism and the standard extensions: `extensions.md` as a whole. The mechanism is part of the candidate and is provisional: its interfaces (registration, matchers, transforms, the node fields and slots, resolution, renderers and the source record) may change in a 0.2.x release together with the extension catalog. The reason is the interface points still open for that work: O12 (a renderer returns an HTML string the host cannot inspect for C2-X-034, the slot walk order of C2-X-020, and the reader of annotation ids), and two rulings of 17 November that the catalog may revisit, the element that carries the attributes of a fallback (O15, C2-X-035) and the fallback written unresolved after a renderer throws (O17, C2-X-050). A change to the mechanism is recorded in `UPGRADING.md` with the release that makes it. Today the catalog is one extension, tabs (C2-X-039 to C2-X-048).
+The standard extension catalog: a 0.2.x release may add a standard extension or a host option to one, each recorded in `UPGRADING.md`. The extension mechanism is frozen as of 0.2.1 ("What is frozen"); the ruling of 8 December on #7839 replaced the trusted HTML string of C2-X-034 with structured renderer output before the freeze, which settles O12.
 
 ## Engine gaps from the 18 November rulings
 
@@ -186,7 +187,7 @@ What stays unverified: the 328 unverified examples (written by hand from the cla
 
 - **O9.** The layout sidecar has no gate of its own beyond `trees/layouts.json`. A candidate: for every corpus document, writing the tree with its sidecar gives the formatter's output, and writing it without gives a source that parses to an equal tree.
 - **O10.** Annotation ranges (C2-A-204) are anchored for an unchanged tree only; how their paths follow an edit is not part of 0.2.0.
-- **O12.** For the extension catalog work: a renderer returns an HTML string the host cannot inspect for the escaping and URL policy of C2-X-034; the slots of a supplied node of another extension are walked in the key order of its `slots` object, which can differ from the order of its declaration (C2-X-020); and the annotation ids of C2-A-203 need a reader that is given the range sidecar with the tree.
+- **O12 resolved.** The renderer output is structured and checked by the host (C2-X-034, C2-X-083 to C2-X-086, ruling of 8 December on #7839). The slots of a supplied node are walked in declaration order (C2-X-020), and the annotation ids are checked when the range sidecar is supplied (C2-A-203, C2-T-005, CC-1447 to CC-1449).
 - **O22.** Points the restore round of candidate 6 left for a ruling, each restored as narrowly as the ruling required: header rows inside a body take `scope="row"` (U-271, against T-053 and C2-A-092), and a pipe table with `body-rows` keeps its 0.2 head (C2-B-178, U-058); inside a code span a backslash and a trailing space stay (the ruling of 16 November, C2-I-002); and the writer half of F33 (C2-W-098) now writes a row attribute value with a pipe in quotes, which the maintainer should confirm.
 - **O24.** The editor adapters of the importer are the import option `adapter` (C2-M-102 to C2-M-110, rows `adapters` of `data/import-html.json`, ruling of 20 November on #6235): `word` and `google-docs` run the note pass, the other values change nothing, as in 0.1. `allowAbsolute` (C2-N-012) has no clause case: the corpus resolver serves names, not paths.
 - **O25 resolved.** The 19 November rulings classify a caret line by shape before its host test (C2-B-146), write authored tabs wrapper attributes and give code groups their own id scheme (C2-X-047, C2-X-048), render every entry of a claimed references directive (C2-X-058), carry the three export targets with engine-defined output and loss codes (C2-T-003, C2-W-106), and merge renderer-generated style through the host helper (C2-X-033). See #6121 to #6125.
@@ -1095,3 +1096,10 @@ The same ruling adds `kinds` to `data/node-slots.json` (C2-A-026): the content k
 
 - `carve-js` first: `carve import` writes the source and exits 0 on a `field-unspellable` or `structure-unspellable` loss, and fails only on `writer-refused`. Add a test that the writer, the escape rounds of C2-W-088 and the importers visit every `inlines` and `blocks` slot of `kinds`.
 - `carve-php` and `carve-rs`: the same CLI change and the same coverage test.
+
+## Engine gaps from the structured renderer output ruling of 8 December (#7839)
+
+The maintainer ruling on #7839 (option B) replaces the HTML string an extension renderer returned with structured output: `element`, `text`, `fragment`, `content` and `raw` nodes (C2-X-083) that the host checks (C2-X-084) and serializes with escaping, the attribute and URL filters, the character replacement and the `idPrefix` mapping (C2-X-085). A `raw` node is written only for a renderer registered with `trustedRaw` (C2-X-086). The render host has one member list in every engine (C2-X-033), and the extension mechanism is frozen as of 0.2.1. Clause cases CC-3341 to CC-3357 use the fixed renderer spelling of `conformance/README.md` ("Options"). The standard renderers keep their HTML byte for byte, so no EXT case changes.
+
+- `carve-js` first (carve-js#6405): the output types, the check and serializer at the renderer call site, the render host member list, the standard renderers ported to output nodes, and the readiness driver for the fixed renderer spelling.
+- `carve-php` (carve-php#6886) and `carve-rs` (carve-rs#5625, carve-rs#5626): port after JavaScript, with the bindings that wrap a host renderer (carve-wasm, carve-py, carve-rb) and the readiness drivers.
