@@ -104,5 +104,8 @@ jobs:
       - name: File issues
         env:
           GH_TOKEN: ${{ github.token }}
-          DRY_RUN: ${{ (github.event_name == 'schedule' || inputs.file-issues) && '' || '--dry-run' }}
-        run: node scripts/fuzz-file-issues.mjs --report=/tmp/fuzz-nightly.json --repo="$GITHUB_REPOSITORY" $DRY_RUN
+          # `cond && '' || x` always gives x: an empty string is falsy in an expression.
+          FILE_ISSUES: ${{ github.event_name == 'schedule' || inputs.file-issues }}
+        run: |
+          node scripts/fuzz-file-issues.mjs --report=/tmp/fuzz-nightly.json --repo="$GITHUB_REPOSITORY" \
+            $([ "$FILE_ISSUES" = true ] || echo --dry-run)
