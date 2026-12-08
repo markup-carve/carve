@@ -1026,6 +1026,22 @@
           }
         },
         {
+          "id": "djot-blank-code-line",
+          "summary": "Djot whitespace-only code lines in a container keep their spaces past the fence column",
+          "cases": [
+            "ticket-carve-7835",
+            "ticket-carve-7835-quote"
+          ],
+          "tickets": [
+            "markup-carve/carve#7835"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 0
+          }
+        },
+        {
           "id": "djot-block-attributes",
           "summary": "Cases harvested from import/test/djot-block-attributes-7402.test.ts",
           "cases": [
