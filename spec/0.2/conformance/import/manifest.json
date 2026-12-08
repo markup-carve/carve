@@ -815,7 +815,6 @@
           "ticket-carve-7473",
           "ticket-carve-7475",
           "ticket-carve-7507-sibling",
-          "ticket-carve-7508",
           "ticket-carve-7573",
           "ticket-carve-7827",
           "ticket-carve-js-6190",
@@ -853,6 +852,7 @@
           "ticket-carve-7815-46a26e0355",
           "ticket-carve-7815-50b4547290",
           "ticket-carve-7815-b2606f0f5a",
+          "ticket-carve-7816",
           "ticket-carve-7827",
           "ticket-carve-php-6504",
           "ticket-carve-php-6606-note-heading"
@@ -955,25 +955,29 @@
             "ticket-carve-7507",
             "ticket-carve-7507-sibling",
             "ticket-carve-7508",
+            "ticket-carve-7816",
             "ticket-carve-php-6502",
             "ticket-carve-php-6503",
             "ticket-carve-php-6507",
             "ticket-carve-php-6507-single",
+            "ticket-carve-php-6866",
             "ticket-carve-rs-5330"
           ],
           "tickets": [
             "markup-carve/carve#7439",
             "markup-carve/carve#7507",
             "markup-carve/carve#7508",
+            "markup-carve/carve#7816",
             "markup-carve/carve-php#6502",
             "markup-carve/carve-php#6503",
             "markup-carve/carve-php#6507",
+            "markup-carve/carve-php#6866",
             "markup-carve/carve-rs#5330"
           ],
           "fails": {
             "js": 0,
-            "php": 3,
-            "rs": 1
+            "php": 2,
+            "rs": 2
           }
         },
         {
@@ -2078,7 +2082,6 @@
           "test-gfm-1b4c0ac375",
           "test-gfm-1d59c845a5",
           "test-gfm-2430d44a78",
-          "test-gfm-26bf1c9a4c",
           "test-gfm-2a2aa43676",
           "test-gfm-2bda6f1674",
           "test-gfm-2dee5d13c5",
@@ -2168,8 +2171,6 @@
           "test-gfm-fe488193ec",
           "ticket-carve-7444",
           "ticket-carve-7444-taken",
-          "ticket-carve-7822",
-          "ticket-carve-7822-run-ends-item",
           "ticket-carve-js-6147",
           "ticket-carve-php-6524",
           "ticket-carve-php-6534",
@@ -2379,7 +2380,7 @@
           ],
           "fails": {
             "js": 0,
-            "php": 1,
+            "php": 0,
             "rs": 0
           }
         },
@@ -2755,7 +2756,7 @@
           ],
           "fails": {
             "js": 0,
-            "php": 2,
+            "php": 0,
             "rs": 2
           }
         },
