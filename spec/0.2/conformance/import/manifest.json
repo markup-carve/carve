@@ -910,7 +910,6 @@
           "ticket-carve-php-6529",
           "ticket-carve-php-6585-raw-format",
           "ticket-carve-php-6585-term-group",
-          "ticket-carve-php-6589-twice",
           "ticket-carve-php-6594-empty-id",
           "ticket-carve-php-6594-image",
           "ticket-carve-php-6600",
@@ -983,7 +982,7 @@
           ],
           "fails": {
             "js": 0,
-            "php": 6,
+            "php": 5,
             "rs": 0
           }
         },
