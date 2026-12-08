@@ -179,7 +179,7 @@
         "clauses": { "$ref": "#/$defs/clauses" },
         "why": { "type": "string", "description": "The deciding sentence, quoted from the first clause it names: CLAUSE-ID, a colon, a space, the sentence; ' ... ' joins two pieces." },
         "summary": { "type": "string" },
-        "kind": { "enum": ["render", "view", "parse", "lint", "format", "tree", "migrate", "layout", "write", "import", "cli", "position", "diff", "patch", "fingerprint", "export"], "description": "The call the case runs; absent is a render whose expected html and children are both stated. See README.md." },
+        "kind": { "enum": ["render", "view", "parse", "lint", "format", "tree", "migrate", "layout", "write", "import", "cli", "position", "diff", "patch", "fingerprint", "export", "source-patch", "reversible-patch"], "description": "The call the case runs; absent is a render whose expected html and children are both stated. See README.md." },
         "input": { "type": "string" },
         "inputBytes": { "type": "string", "pattern": "^[0-9A-F]{2}( [0-9A-F]{2})*$", "description": "The input as bytes in hex, for a source that is not a string." },
         "files": { "type": "object", "additionalProperties": { "$ref": "#/$defs/file" }, "description": "The files a resolver serves, each under its name, which is also its id." },
@@ -195,6 +195,9 @@
         "inputAfter": { "type": "string", "description": "The second source of a diff case; both are parsed with positions off (C2-T-043)." },
         "patch": { "type": "array", "description": "The JSON Patch a patch case gives applyPatch (C2-T-044)." },
         "fingerprintOf": { "type": "string", "description": "A source whose tree, parsed with positions off, gives the fingerprint a patch case passes to applyPatch (C2-T-045)." },
+        "sourcePatch": { "type": "object", "description": "The version 2 source patch a source-patch case gives applySourcePatch with its input (C2-T-068), as JSON; its fields need not be valid." },
+        "reversiblePatch": { "type": "object", "description": "The reversible tree patch a reversible-patch case gives applyReversibleTreePatch with the tree of its input, parsed with positions off (C2-T-071), as JSON; its fields need not be valid." },
+        "direction": { "type": "string", "description": "The direction a reversible-patch case passes; any string, so a case can refuse one (C2-T-071)." },
         "of": { "enum": ["source", "tree"], "description": "What a fingerprint case hashes: the source with sourceFingerprint, the default, or its tree parsed with positions off with treeFingerprint (C2-T-046)." },
         "options": { "$ref": "#/$defs/options" },
         "host": { "type": "object", "description": "Conformance harness registrations, not a Carve option.", "properties": { "documentTransforms": { "type": "array", "items": { "type": "object", "required": ["name", "after"], "oneOf": [{ "properties": { "insert": { "type": "object" } }, "required": ["insert"] }, { "properties": { "setLevel": { "type": "integer", "minimum": 1 } }, "required": ["setLevel"] }, { "properties": { "setValue": { "type": "string" } }, "required": ["setValue"] }], "properties": { "name": { "type": "string" }, "after": { "type": "string" }, "insert": { "type": "object" }, "setLevel": { "type": "integer", "minimum": 1 }, "setValue": { "type": "string" } }, "additionalProperties": false } }, "limits": { "type": "object", "description": "Lowered limits a harness sets for one case in place of the rows of data/limits.json; not a Carve option.", "properties": { "snippetDepth": { "type": "integer", "minimum": 1 }, "snippetNodes": { "type": "integer", "minimum": 0 }, "derivedTextBytes": { "type": "integer", "minimum": 0 } }, "additionalProperties": false } }, "additionalProperties": false },
@@ -231,8 +234,14 @@
               "description": "The call refuses: the typed error of C2-T-040 and the RFC 6901 pointer of what it names, into the tree, the sidecar or the options the call was given.",
               "required": ["error"],
               "properties": {
-                "error": { "enum": ["CarveTreeError", "CarveLayoutError", "CarveOptionError", "CarveInputError", "CarveWriteError", "CarveRenderError", "ImportInputError", "ImportLimitError", "CarvePatchError"] },
-                "path": { "type": "string" }
+                "error": { "enum": ["CarveTreeError", "CarveLayoutError", "CarveOptionError", "CarveInputError", "CarveWriteError", "CarveRenderError", "ImportInputError", "ImportLimitError", "CarvePatchError", "CarveSourcePatchError", "CarveReversiblePatchError"] },
+                "path": { "type": "string" },
+                "reason": { "type": "string", "description": "The reason code of data/errors.json the error carries (C2-T-080)." },
+                "option": { "type": "string", "description": "The option field of the error, as data/options.json or tooling.md names it (C2-T-080)." },
+                "profile": { "type": "string", "description": "The profile field of a CarveInputError (C2-T-080)." },
+                "limit": { "type": "integer", "minimum": 0, "description": "The limit field of a CarveInputError or an ImportLimitError (C2-T-080)." },
+                "from": { "type": "string", "description": "The from field of an import error (C2-T-080)." },
+                "codes": { "type": "array", "items": { "type": "string" }, "description": "The codes of the diagnostics field of a CarveRenderError or CarveWriteError, in order, and no other (C2-T-080)." }
               },
               "additionalProperties": false
             }
@@ -255,6 +264,8 @@
         { "if": { "required": ["kind"], "properties": { "kind": { "enum": ["position"] } } }, "then": { "required": ["offset"], "properties": { "offset": true }, "oneOf": [{ "required": ["input"], "properties": { "input": true } }, { "required": ["inputBytes"], "properties": { "inputBytes": true } }] } },
         { "if": { "required": ["kind"], "properties": { "kind": { "enum": ["diff"] } } }, "then": { "required": ["input", "inputAfter"], "properties": { "input": true, "inputAfter": true, "expected": { "type": "object", "required": ["applies"], "properties": { "applies": true } } } } },
         { "if": { "required": ["kind"], "properties": { "kind": { "enum": ["patch"] } } }, "then": { "required": ["input", "patch"], "properties": { "input": true, "patch": true } } },
+        { "if": { "required": ["kind"], "properties": { "kind": { "enum": ["source-patch"] } } }, "then": { "required": ["input", "sourcePatch"], "properties": { "input": true, "sourcePatch": true } } },
+        { "if": { "required": ["kind"], "properties": { "kind": { "enum": ["reversible-patch"] } } }, "then": { "required": ["input", "reversiblePatch", "direction"], "properties": { "input": true, "reversiblePatch": true, "direction": true } } },
         { "if": { "required": ["kind"], "properties": { "kind": { "enum": ["export"] } } }, "then": { "required": ["input", "to"], "properties": { "input": true, "to": true } } },
         { "if": { "required": ["kind"], "properties": { "kind": { "enum": ["fingerprint"] } } }, "then": { "properties": { "expected": { "type": "object", "required": ["fingerprint"], "properties": { "fingerprint": true } } }, "oneOf": [{ "required": ["input"], "properties": { "input": true } }, { "required": ["inputBytes"], "properties": { "inputBytes": true } }, { "required": ["json"], "properties": { "json": true } }] } }
       ],

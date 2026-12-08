@@ -39,6 +39,7 @@ const FILES = {
   'close-facts': { facts: ['name', 'name'] },
   containers: { containers: ['name', 'name'] },
   'div-names': { names: ['name', 'name'], sigils: ['name', 'sigil'] },
+  errors: { errors: ['name', 'name'] },
   'escape-contexts': { contexts: ['name', 'name'], no_escape: ['name', 'name'], no_spelling: ['name', 'name'], opener_kinds: ['name', 'name'] },
   'writer-repairs': { repairs: ['name', 'rank'] },
   extensions: { extensions: ['name', 'name'] },
@@ -675,6 +676,22 @@ for (const row of categoryRows) {
   if (String(kept.status) !== row[0]) fail(`tooling.md categories: ${kept.name} has status ${row[0]}, cli.json says ${kept.status}`)
   const errors = [...row[2].matchAll(/`([A-Za-z]+)`/g)].map(match => match[1]).sort()
   if (errors.join(',') !== [...kept.errors].sort().join(',')) fail(`tooling.md categories: ${kept.name} names other errors than cli.json`)
+}
+// errors.json against C2-T-006 and the categories of cli.json (C2-T-080): one row per named error, its category the one
+// that names it, a reason list exactly where a reason field is, and fields and codes in name order.
+const errorRows = data.errors?.errors ?? []
+const namedErrors = (tooling.match(/\*\*C2-T-006\*\* The public typed errors are ([^.]+)\./)?.[1] ?? '').match(/`[A-Za-z]+`/g)?.map(unquote) ?? []
+sameSet(new Set(namedErrors), new Set(errorRows.map(row => row.name)), 'errors.json against C2-T-006')
+for (const row of errorRows) {
+  const where = `errors.json ${row.name}`
+  const category = (cli.categories ?? []).find(entry => entry.name === row.category)
+  if (!category?.errors.includes(row.name)) fail(`${where}: the category ${row.category} of cli.json does not name it`)
+  const hasReason = row.fields.some(field => field.type === 'reason')
+  if (hasReason !== (row.reasons !== undefined)) fail(`${where}: reasons must be listed exactly when a field has the type reason`)
+  for (const [list, key] of [['fields', 'name'], ['reasons', 'code']]) {
+    const names = (row[list] ?? []).map(entry => entry[key])
+    if (names.join() !== [...names].sort().join() || new Set(names).size !== names.length) fail(`${where}: ${list} are not unique and sorted by ${key}`)
+  }
 }
 sameSet(new Set(toolingTable(tooling, '| Call |').map(row => unquote(row[0]))), new Set((cli.library ?? []).map(row => row.name)), 'tooling.md library')
 const fieldRows = toolingTable(tooling, '| Field |')

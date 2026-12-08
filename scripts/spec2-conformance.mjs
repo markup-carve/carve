@@ -253,11 +253,27 @@ const REFUSALS = {
   import: ['ImportInputError', 'ImportLimitError', 'CarveRenderError', 'CarveOptionError'],
   position: ['CarveOptionError'],
   patch: ['CarvePatchError'],
+  'source-patch': ['CarveSourcePatchError'],
+  'reversible-patch': ['CarveReversiblePatchError', 'CarveTreeError', 'CarveOptionError'],
   diff: [],
   fingerprint: [],
   export: ['CarveOptionError'],
 }
 const CATEGORY_ERRORS = new Set(readJson(join(spec, 'data/cli.json')).categories.flatMap(row => row.errors))
+// The refusal fields beside `error` and `path` and the field of data/errors.json each one states (C2-T-080).
+const ERROR_ROWS = new Map(readJson(join(spec, 'data/errors.json')).errors.map(row => [row.name, row]))
+const REFUSAL_FIELDS = { reason: 'reason', option: 'option', profile: 'profile', limit: 'limit', from: 'from', codes: 'diagnostics' }
+function errorFieldProblems(refusal) {
+  const row = ERROR_ROWS.get(refusal.error)
+  if (!row) return [`refuses with ${refusal.error}, which data/errors.json has no row for`]
+  const problems = []
+  for (const [key, field] of Object.entries(REFUSAL_FIELDS)) {
+    if (refusal[key] !== undefined && !row.fields.some(entry => entry.name === field)) problems.push(`expects ${key}, but ${refusal.error} has no field ${field}`)
+  }
+  if (refusal.path !== undefined && !row.fields.some(entry => entry.name === 'path')) problems.push(`expects a path, but ${refusal.error} has no field path`)
+  if (refusal.reason !== undefined && !row.reasons?.some(entry => entry.code === refusal.reason)) problems.push(`expects the reason ${refusal.reason}, which is no code of ${refusal.error}`)
+  return problems
+}
 function refusalProblems(entry) {
   const problems = []
   const kind = entry.kind ?? 'render'
@@ -265,6 +281,7 @@ function refusalProblems(entry) {
   if (refusal) {
     if (!CATEGORY_ERRORS.has(refusal.error)) problems.push(`refuses with ${refusal.error}, which no category of data/cli.json names`)
     if (REFUSALS[kind] && !REFUSALS[kind].includes(refusal.error)) problems.push(`a ${kind} call does not refuse with ${refusal.error}`)
+    problems.push(...errorFieldProblems(refusal))
     for (const field of Object.keys(entry.expected)) if (!['refusal', 'diagnostics', 'diagnosticsComplete', 'diagnosticsOrdered', 'notReported'].includes(field)) problems.push(`expects ${field} beside a refusal`)
   }
   if (entry.tree && kind !== 'migrate') {
@@ -362,9 +379,10 @@ function positionProblems(entry) {
   return problems
 }
 
-// diff, patch and fingerprint cases (C2-T-043 to C2-T-046) state only their own fields and read no option.
-const TREE_CALL_FIELDS = { diff: ['applies', 'patch'], patch: ['children', 'refusal'], fingerprint: ['fingerprint'] }
-const TREE_CALL_INPUTS = { diff: ['inputAfter'], patch: ['patch', 'fingerprintOf'], fingerprint: ['of'] }
+// diff, patch, fingerprint, source-patch and reversible-patch cases (C2-T-043 to C2-T-046, C2-T-068, C2-T-071) state
+// only their own fields and read no option.
+const TREE_CALL_FIELDS = { diff: ['applies', 'patch'], patch: ['children', 'refusal'], fingerprint: ['fingerprint'], 'source-patch': ['refusal'], 'reversible-patch': ['refusal'] }
+const TREE_CALL_INPUTS = { diff: ['inputAfter'], patch: ['patch', 'fingerprintOf'], fingerprint: ['of'], 'source-patch': ['sourcePatch'], 'reversible-patch': ['reversiblePatch', 'direction'] }
 function treeCallProblems(entry) {
   const problems = []
   for (const [kind, inputs] of Object.entries(TREE_CALL_INPUTS)) for (const field of inputs) if (entry[field] !== undefined && entry.kind !== kind) problems.push(`gives ${field} to a call that is no ${kind}`)
@@ -374,6 +392,7 @@ function treeCallProblems(entry) {
   if (Object.keys(entry.options).length) problems.push(`sets options, which a ${entry.kind} case does not read`)
   for (const field of Object.keys(entry.expected)) if (!own.includes(field)) problems.push(`expects ${field} from a ${entry.kind} case`)
   if (entry.kind === 'patch' && !entry.expected.children === !entry.expected.refusal) problems.push('expects exactly one of children and refusal')
+  if ((entry.kind === 'source-patch' || entry.kind === 'reversible-patch') && !entry.expected.refusal) problems.push(`expects no refusal from a ${entry.kind} case, which states only refusals`)
   if (entry.kind === 'diff' && entry.expected.patch !== undefined && entry.expected.patch.length !== 0) problems.push('pins a patch other than the empty one, which C2-T-043 does not fix')
   return problems
 }

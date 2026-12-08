@@ -88,10 +88,14 @@ Two branches that both append cases usually claim the same next ids. When a reba
 | `patch` | `input`, parsed with positions off, `patch`, and `fingerprintOf`, a source whose tree gives the `fingerprint` | `applyPatch` | `children`, `refusal` |
 | `fingerprint` | `input` or `inputBytes`; `of: "tree"` hashes its tree parsed with positions off; or `json`, JSON text whose tree from `decodeTree` it hashes | `sourceFingerprint`, or `treeFingerprint` | `fingerprint` |
 | `export` | `input`, and `to`: `markdown`, `plain` or `ansi` | the export of `to` (C2-T-003) on the tree of `parse(input)` | `output`, the exported text; diagnostics, `refusal` |
+| `source-patch` | `input`, and `sourcePatch`, the version 2 source patch as JSON | `applySourcePatch` (C2-T-068) | `refusal` |
+| `reversible-patch` | `input`, parsed with positions off, `reversiblePatch`, the patch as JSON, and `direction` | `applyReversibleTreePatch` (C2-T-071) | `refusal` |
 
 `inputBytes` is the input as bytes in hex, for a source that is not well-formed UTF-8 (C2-B-218). `files` holds the files a resolver serves, as for an include example; a case with `files` is parsed with that resolver and one without `files` with none (see "Options"). A file entry with `{"error":"outside_root"}` or `{"error":"unreadable"}` makes the resolver return that cause for the path, so include failure cases do not depend on filesystem permissions or the runner's directory.
 
 `expected.children` and `expected.tree` are compared field by field, unlike the tree equality of C2-A-162: the resolution fields of `data/ast-results.json` count too, so a case pins a field such as `abbreviation.expansion` by stating it and pins its absence by leaving it out. Only `pos` and `segments` are skipped where the expected value holds no `pos`, `srcByteLength` where it states none, and the `children` and `file` of an `include`.
+
+`expected.refusal` names the typed error of C2-T-006 and, where the case pins them, its fields from `data/errors.json` (C2-T-080): `path` is compared as a prefix, and exactly when it is empty; `reason`, `option`, `profile`, `limit` and `from` exactly; `codes` against the codes of the error's `diagnostics`, in order and complete. A field the case leaves out is not compared.
 
 ### Diagnostics
 

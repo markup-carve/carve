@@ -412,7 +412,7 @@ function runCase(array $case): array
                 } catch (Throwable $error) {
                     // PHP names the refused option in the message (`option offset: ...`), not in a path field.
                     $path = preg_match('/^option (\w+):/', $error->getMessage(), $m) ? '/' . $m[1] : null;
-                    return ['accepted' => false, 'error' => $error::class, 'message' => $error->getMessage(), 'path' => $path];
+                    return ['accepted' => false, 'error' => $error::class, 'message' => $error->getMessage(), 'path' => $path, ...errorFields($error)];
                 }
             case 'fingerprint':
                 if (isset($case['json'])) {
@@ -468,6 +468,7 @@ function runCase(array $case): array
             'message' => $error->getMessage(),
             'path' => $path,
             'diagnostics' => isset($error->diagnostics) ? findings($error->diagnostics) : [],
+            ...errorFields($error),
         ];
     } finally {
         if (property_exists(SnippetExpander::class, 'testLimits')) {
@@ -479,3 +480,22 @@ function runCase(array $case): array
 $cases = json_decode(stream_get_contents(STDIN), true, 4096, JSON_THROW_ON_ERROR);
 $out = array_map('runCase', $cases);
 echo json_encode($out, JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR | JSON_UNESCAPED_SLASHES), "\n";
+
+/**
+ * The fields of data/errors.json beside path and diagnostics (C2-T-080), as the error carries them.
+ *
+ * @return array<string, mixed>
+ */
+function errorFields(Throwable $error): array
+{
+    $fields = [];
+    foreach (['reason', 'option', 'profile', 'limit', 'from'] as $name) {
+        if (!property_exists($error, $name) || !isset($error->{$name})) {
+            continue;
+        }
+        $value = $error->{$name};
+        $fields[$name] = $value instanceof BackedEnum ? $value->value : $value;
+    }
+
+    return $fields;
+}
