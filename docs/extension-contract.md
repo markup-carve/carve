@@ -241,29 +241,39 @@ The engine copies the claimed node's attributes onto the extension node, so a tr
 
 After each document transform the host checks the result: an inserted or replaced node may not reuse an authored id that an earlier node already has, a directive may be claimed only once (the first registered transform owns it), and inserted extension nodes need their declaration, valid slots and a core fallback. A transform that fails these checks leaves its input view intact and reports a diagnostic naming the extension. Generated ids, heading ids included, are then allocated again over the final view, and references resolve against those final ids.
 
-In `carve-js` a definition carries its document transform as `documentTransform`. A standard bundle whose transform depends on directive claims returns it in a separate `transforms` list, which goes to `renderWithDocumentTransforms` (the `citations` and `index` bundles do this). Spreading such a bundle into plain `render` throws, because `render` has no `transforms` option. Passing only its `extensions` and `renderers` registers the claims but never runs the transform: the citations then render as their key text and the `::: references` div renders its entries as a plain description list.
+In `carve-js` a definition carries its document transform as `documentTransform: { transform, appliesTo? }`, and a failure is reported under the extension's name. Every standard bundle carries its transforms on its definitions, so the bundle itself is valid render options: `render(source, citations())` claims the directive and resolves the citations. `renderWithDocumentTransforms` runs further named transforms that belong to no extension.
 
 **What replaced the 0.1 `beforeRender` context.** In 0.1 a `beforeRender` hook got a read-only context with the render options and the effective mode. A 0.2 document transform gets the view and nothing else. It cannot read `labels`, the URL policy or the mode, and so it cannot weaken them. An extension that needs a setting takes it as its own option, as `index({ backrefLabel })` does, and anything that depends on the mode belongs in the renderer, which receives the mode.
 
 ### 2.3 Renderers
 
-A renderer is registered by qualified name and version and receives the extension node and a host object. The `carve-js` host object (`ExtensionRenderHost`) offers:
+A renderer is registered by qualified name and version and receives the extension node and a host object. It returns one output node, which the host checks and writes (C2-X-083 to C2-X-086):
+
+| Output node | Fields | Written as |
+| --- | --- | --- |
+| `element` | `name`; `attributes`, a list of `[name, value]` pairs whose value is a string or `true`; `children` | `<name`, each attribute, `>`, the children and `</name>` |
+| `text` | `value` | the value, escaped |
+| `fragment` | `children` | the children in order |
+| `content` | `nodes`, `block`, `depth` | the core HTML of tree nodes, as `blocks` or `inlines` gives them |
+| `raw` | `html` | the string unchanged, only from a renderer registered with `trustedRaw: true` |
+
+The `carve-js` host object (`ExtensionRenderHost`) offers:
 
 | Member | Use |
 | --- | --- |
-| `blocks(nodes, depth?)` | render block children as the core writes them at that depth |
-| `inlines(nodes)` | render inline children |
+| `blocks(nodes, depth?)` | a `content` node: block children as the core writes them at that depth |
+| `inlines(nodes)` | a `content` node: inline children |
 | `plainText(nodes)` | the plain text of nodes, for an accessible name |
-| `escapeText(value)`, `escapeAttribute(value)` | escape a string for text or an attribute value |
-| `attributes(node, { block?, bare?, style? })` | the node's authored attributes in core order, each with a leading space; `block: true` adds `data-source-line` when that option is on |
+| `attributes(node, { block?, bare?, style? })` | the node's authored attributes in core order, as `[name, value]` pairs; `block: true` adds `data-source-line` when that option is on |
 | `nextId(prefix)` | a generated id that collides with no other id in the document |
 | `labels`, `profile`, `mode`, `urlPolicy`, `sourceLines`, `blockDepth` | the render settings |
 | `captioned` | whether the host writes the output inside the `<figure>` of a captioned fence |
 
-> [!WARNING]
-> Carve 0.2.1 changes this contract (#7839): a renderer returns structured output (elements, text, fragments, `content` nodes from `blocks` and `inlines`, and `raw` HTML only from a renderer registered with `trustedRaw`), which the host checks, escapes and filters. The escape helpers go away and `attributes` returns a list of pairs. See the specification, C2-X-033 to C2-X-087, and the upgrade guide, part 6. This section describes 0.2.0 until the engines ship 0.2.1.
+`@markup-carve/carve/extensions` exports the constructors `element(name, attributes, children)`, `text(value)`, `fragment(children)` and `raw(html)`; plain objects of the same shape work too.
 
-In 0.2.0 a renderer returns an HTML string, and the host writes it unchanged. That makes every renderer trusted host code: the URL policy and the profile apply only through the helpers, never to the returned string. A renderer that returns `<b onclick="x">` has it written as returned, even under the `comment` profile. A host that renders untrusted documents registers only renderers it trusts and builds every dynamic part with the helpers.
+The host escapes every text and attribute value, drops event handler attributes, tests `href`, `src` and the other URL attributes against the URL policy, filters `style`, and maps `idPrefix` onto every `id`, id reference and `name`, so a renderer writes them unprefixed. It refuses output it cannot check: an element of the C2-X-084 list (`script`, `style`, `iframe`, `object` and others), a name that is no HTML name, two attributes of one name, children on a void element, or nesting deeper than 256. A renderer is still host code that runs in the engine's process, so a host that renders untrusted documents registers no `trustedRaw` renderer it does not trust. The host adds no whitespace: a block renderer that writes several lines indents each later line by two spaces per `blockDepth` in its `text` nodes, and the host indents the first.
+
+Carve 0.2.0 engines took an HTML string from a renderer and wrote it unchanged; the upgrade guide, part 6, maps the old renderer to the new one.
 
 Failures stay inside the engine:
 
@@ -271,7 +281,7 @@ Failures stay inside the engine:
 | --- | --- | --- |
 | a transform throws | the claimed core node | `extension-transform-failed` |
 | the engine cannot prepare the source record | the claimed core node | `extension-transform-failed` |
-| a renderer throws or returns no string | the fallback, unresolved | `extension-renderer-failed` and `extension-fallback-rendered` |
+| a renderer throws or returns output that fails the check | the fallback, unresolved | `extension-renderer-failed` and `extension-fallback-rendered` |
 | no renderer matches the name and version in the selected mode | the fallback | `extension-fallback-rendered` |
 | a transform returns a node that does not validate | the claimed core node | `extension-fallback-rendered`, with the message `Invalid transform of NAME; the core source node was retained` |
 
@@ -287,8 +297,7 @@ In the `carve-js` library a host passes definitions in `extensions` and renderer
 import { render } from '@markup-carve/carve'
 import { details, withExtensions, wikilinks } from '@markup-carve/carve/extensions'
 
-const bundle = withExtensions(details(), wikilinks())
-render(source, { extensions: bundle.extensions, renderers: bundle.renderers })
+render(source, withExtensions(details(), wikilinks()))
 ```
 
 `withExtensions` merges bundles without checking them. `render` refuses the merged list when two definitions share a name (`duplicate name carve.details`) or claim the same node (`duplicate claim div:details`).
@@ -307,6 +316,7 @@ This host extension claims `::: aside` and renders an `<aside>`. It keeps the qu
 
 ```js
 import { render, renderWithDiagnostics } from '@markup-carve/carve'
+import { element } from '@markup-carve/carve/extensions'
 
 const aside = {
   name: 'org.example.aside',
@@ -333,8 +343,8 @@ const aside = {
 const asideRenderer = {
   version: '1',
   render(node, host) {
-    const title = node.slots.title ? `<header>${host.inlines(node.slots.title)}</header>` : ''
-    return `<aside${host.attributes(node, { block: true })}>${title}${host.blocks(node.slots.body)}</aside>`
+    const title = node.slots.title ? [element('header', [], [host.inlines(node.slots.title)])] : []
+    return element('aside', host.attributes(node, { block: true }), [...title, host.blocks(node.slots.body)])
   },
 }
 
@@ -537,7 +547,7 @@ Each extension renderer has two channels. In `carve-js` they are the `render` an
 - In `interactive` mode, `render` handles the node.
 - In `static` mode, only `buildTime` handles it. A renderer with `render` alone does not count, and the node renders its fallback with `extension-fallback-rendered`.
 
-This replaces the 0.1 resolution order, where a missing `renderStatic` fell back to the interactive renderer and then to a caption floor. In 0.2 there is no step in between: build-time renderer or fallback. A build-time renderer returns self-contained HTML and receives the same host helpers.
+This replaces the 0.1 resolution order, where a missing `renderStatic` fell back to the interactive renderer and then to a caption floor. In 0.2 there is no step in between: build-time renderer or fallback. A build-time renderer returns self-contained structured output and receives the same host object.
 
 What the standard extensions write in static mode (`--mode static`):
 
@@ -652,7 +662,7 @@ A profile decides per node type. An extension node outside the profile renders i
 <p>Hidden text.</p>
 ```
 
-Every profile restriction and every URL policy check also applies inside slots and the fallback. They do not apply to the string a renderer returns, which is why a renderer has to build its output with the host helpers (section 2.3).
+Every profile restriction and every URL policy check also applies inside slots and the fallback. They apply to a renderer's output too: the host filters its attributes and tests its URLs before it writes them (section 2.3). Only the `raw` node of a `trustedRaw` renderer escapes them.
 
 ### Edge cases a host hits
 
@@ -673,7 +683,7 @@ With `--extensions '["carve.details","carve.wiki"]'`:
 </details>
 ```
 
-**A bundle with `transforms` needs `renderWithDocumentTransforms`.** Plain `render` with the `extensions` and `renderers` of the `citations` or `index` bundle registers the claims but runs no document transform, so citations render as their key text and the directive as a plain div, with no diagnostic that says why. Spreading the whole bundle into `render` throws `CarveOptionError` for the unknown `transforms` option.
+**Register the whole bundle.** The document transform of the `citations`, `glossary` and `index` bundles sits on one of their definitions. Registering only some definitions of a bundle registers the claims but may run no document transform, so citations render as their key text and the directive as a plain div. Pass the bundle itself, or `withExtensions` of several, to `render`.
 
 **Static mode needs `buildTime`.** A renderer with only `render` writes the fallback in static mode (section 2.5). Test both modes for every extension you ship.
 
@@ -776,13 +786,12 @@ With `--extensions '["carve.cite"]' --extension-options '{"carve.cite":{"mode":"
 0.1 had a separate Bibliography extension (its section 6). In 0.2 it is the `bibliography` option of the citations bundle. The extension reads no file: the host loads its CSL-JSON, merges several files if it has them, and passes one array. A key resolves against the document's entries first, then the pool, so a document can override an external entry.
 
 ```js
-import { renderWithDocumentTransforms } from '@markup-carve/carve'
+import { render } from '@markup-carve/carve'
 import { citations } from '@markup-carve/carve/extensions'
 
 const pool = [{ id: 'smith2020', author: [{ family: 'Smith', given: 'John' }], issued: { 'date-parts': [[2020]] }, title: 'A Study' }]
-const cite = citations({ bibliography: pool })
 const source = 'Shown in :cite[smith2020] and again :cite[smith2020].\n\n::: references\n:::\n'
-renderWithDocumentTransforms(source, cite.transforms, { extensions: cite.extensions, renderers: cite.renderers }).html
+render(source, citations({ bibliography: pool }))
 ```
 
 ```html
@@ -1559,7 +1568,7 @@ With `--extensions '["carve.autolink","carve.externalLinks"]'`:
 
 ### TabNormalize
 
-`carve.tabNormalize` replaces each tab character in a code block or code span with spaces, two by default (`tabNormalize(width)` in the library, for example `tabNormalize(4)`).
+`carve.tabNormalize` replaces each tab character in a code block or code span with spaces, two by default (`tabNormalize({ width })` in the library, for example `tabNormalize({ width: 4 })`).
 
 ### SmartQuotes
 

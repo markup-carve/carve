@@ -67,10 +67,10 @@ On the command line, pass the names as a JSON list. `--extension-options` sets t
 npx carve render --extensions '["carve.tabs","carve.tab"]' --extension-options '{"carve.tabs":{"mode":"aria"}}' doc.crv
 ```
 
-In JavaScript, each factory returns a bundle `{ extensions, renderers }`, and some add `transforms`. `withExtensions` merges bundles. Two extensions that claim the same form cannot be registered together: the render fails with `duplicate claim`. A bundle with `transforms` goes through `renderWithDocumentTransforms`; `render` refuses a `transforms` option. Navigation and link factories return a single definition that goes into the `extensions` list:
+In JavaScript, each factory returns a bundle `{ extensions, renderers }`, navigation and link factories too; a document transform rides on a definition, so a bundle is itself valid render options. `withExtensions` merges bundles. Two extensions that claim the same form cannot be registered together: the render fails with `duplicate claim`.
 
 ```js
-import { renderWithDocumentTransforms } from '@markup-carve/carve'
+import { render } from '@markup-carve/carve'
 import { citations, details, externalLinks, spoiler, withExtensions } from '@markup-carve/carve/extensions'
 
 const source = `The answer :cite[doe]{locator="p. 4"} is :spoiler[42]. See [the paper](https://example.com).
@@ -85,13 +85,8 @@ We asked a computer.
 :::
 `
 
-// Bundles merge into one; a navigation extension is a single definition.
-const { transforms, extensions, renderers } = withExtensions(citations(), details(), spoiler())
-const output = renderWithDocumentTransforms(source, transforms, {
-  extensions: [...extensions, externalLinks()],
-  renderers,
-})
-console.log(output.html)
+// Bundles merge into one set of render options.
+console.log(render(source, withExtensions(citations(), details(), spoiler(), externalLinks())))
 ```
 
 The program prints:
