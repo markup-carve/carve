@@ -126333,6 +126333,44 @@
    "diagnosticsOrdered": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3446",
+  "clauses": [
+   "C2-W-022",
+   "C2-A-074",
+   "C2-W-059"
+  ],
+  "why": "C2-W-022: No space or tab is written at the end of a line outside verbatim content or a delimited table body (C2-W-066), and the output ends with one line ending. C2-A-074: `value` of a braced comment is its text without the one space after `{%` and the one space before `%}`, when there are such spaces",
+  "summary": "a braced comment whose value starts with a line break takes no space after its opener (carve#7902)",
+  "kind": "format",
+  "input": "a {%\nb%}",
+  "options": {},
+  "expected": {
+   "carve": "a {%\nb %}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3447",
+  "clauses": [
+   "C2-W-022",
+   "C2-A-074",
+   "C2-W-059"
+  ],
+  "why": "C2-W-022: No space or tab is written at the end of a line outside verbatim content or a delimited table body (C2-W-066), and the output ends with one line ending. C2-A-074: `value` of a braced comment is its text without the one space after `{%` and the one space before `%}`, when there are such spaces",
+  "summary": "in a quote, a braced comment whose value starts with a line break takes no space after its opener (carve#7902)",
+  "kind": "format",
+  "input": "> a {%\n>%}",
+  "options": {},
+  "expected": {
+   "carve": "> a {%\n> > %}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
