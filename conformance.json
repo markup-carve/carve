@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T00:00:55.604Z",
+  "generatedAt": "2026-12-08T00:35:32.965Z",
   "engineHeads": {
-    "carve-js": "a5040824abcdc7500e47a4bf8e90df64afafd827",
-    "carve-php": "6a85a53f411348cd9e8e88ebcb19ef7e0b521408",
+    "carve-js": "4525355df8f5def043af30355085a36a7b2af234",
+    "carve-php": "9ad22577a7a76e3a37311202ebbd68a8027ade1e",
     "carve-rs": "782f636b167efd98711ddcf1a422528c31f989a6"
   },
   "areas": [
