@@ -876,6 +876,7 @@
           "ticket-carve-7507-sibling",
           "ticket-carve-7508",
           "ticket-carve-7573",
+          "ticket-carve-7827",
           "ticket-carve-js-6190",
           "ticket-carve-js-6356-0ce3f4ccf0",
           "ticket-carve-js-6356-19e754b42e",
@@ -911,6 +912,7 @@
           "ticket-carve-7815-46a26e0355",
           "ticket-carve-7815-50b4547290",
           "ticket-carve-7815-b2606f0f5a",
+          "ticket-carve-7827",
           "ticket-carve-php-6504",
           "ticket-carve-php-6606-note-heading"
         ]
@@ -1862,18 +1864,20 @@
           "summary": "Djot note references: attributes on the call, calls inside image alt text, duplicate labels",
           "cases": [
             "ticket-carve-7573",
+            "ticket-carve-7827",
             "ticket-carve-php-6498",
             "ticket-carve-php-6600"
           ],
           "tickets": [
             "markup-carve/carve#7573",
+            "markup-carve/carve#7827",
             "markup-carve/carve-php#6498",
             "markup-carve/carve-php#6600"
           ],
           "fails": {
             "js": 0,
-            "php": 1,
-            "rs": 0
+            "php": 2,
+            "rs": 1
           }
         },
         {
