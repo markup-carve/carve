@@ -76,15 +76,15 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 |---|---|---|---|---|---|---|
 | `syntax-blocks.md` | C2-B | 232 | 684 | 85 | 8 | 297 |
 | `syntax-inline.md` | C2-I | 111 | 339 | 66 | 15 | 133 |
-| `ast.md` | C2-A | 212 | 656 | 75 | 3 | 0 |
+| `ast.md` | C2-A | 212 | 659 | 75 | 3 | 0 |
 | `html.md` | C2-H | 217 | 945 | 60 | 6 | 87 |
 | `writer.md` | C2-W | 154 | 794 | 72 | 6 | 47 |
 | `source-layout.md` | C2-L | 54 | 151 | 8 | 0 | 0 |
 | `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
 | `extensions.md` | C2-X | 82 | 328 | 23 | 0 | 0 |
 | `import-html.md` | C2-M | 103 | 392 | 27 | 1 | 69 |
-| `tooling.md` | C2-T | 79 | 497 | 35 | 0 | 0 |
-| **Total** | | **1,341** | **5,119** | **476** | **41** | **674** |
+| `tooling.md` | C2-T | 79 | 501 | 35 | 0 | 0 |
+| **Total** | | **1,341** | **5,126** | **476** | **41** | **674** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1086,3 +1086,12 @@ The maintainer ruling on #7441 adds the carrier `data-carve-ref-attrs` (C2-H-224
 
 - `carve-js` first: the rule, its fix and U-449 in `carve upgrade`.
 - `carve-php` and `carve-rs`: the rule and its fix after JavaScript.
+
+## Engine gaps from the import refusal ruling of 3 December (#7524)
+
+The maintainer ruling on #7524 (option A, for `carve import` only) ends the refusal of a lossy import. Without `--strict-losses`, `carve import` writes the nearest source of the writer (C2-W-117), writes `field-unspellable` and `structure-unspellable` on standard error and exits 0 (C2-T-034). Only a `writer-refused` loss, a block group the writer stopped (C2-W-133), still fails the file with `writer-refused`. `--strict-losses` fails a lossy file with `render-loss` as before. The library is unchanged: `importDocument` already returned the nearest source with its report. Clause cases CC-2251, CC-2957 and the Djot cases CC-2670 and CC-2671 now expect the source and status 0; CC-3340 pins the strict refusal.
+
+The same ruling adds `kinds` to `data/node-slots.json` (C2-A-026): the content kind of every slot, so `caption.short` is `inlines` and `caption.children` and `table_cell.children` are `blocks`.
+
+- `carve-js` first: `carve import` writes the source and exits 0 on a `field-unspellable` or `structure-unspellable` loss, and fails only on `writer-refused`. Add a test that the writer, the escape rounds of C2-W-088 and the importers visit every `inlines` and `blocks` slot of `kinds`.
+- `carve-php` and `carve-rs`: the same CLI change and the same coverage test.

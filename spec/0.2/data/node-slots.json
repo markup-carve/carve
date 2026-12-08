@@ -1,5 +1,5 @@
 {
-  "description": "C2-A-024 to C2-A-026 and C2-A-212. Child slots in structural walk order, generated from ast-schema.json and extensions.json.",
+  "description": "C2-A-024 to C2-A-026 and C2-A-212. Child slots in structural walk order, generated from ast-schema.json and extensions.json. kinds gives the content kind of each slot: inlines, blocks, node or nodes of the listed types, extension (the declared kind of C2-X-020) or metadata (the recursive metadataValue walk).",
   "nodes": {
     "abbreviation": [
       "metadata.title",
@@ -524,6 +524,1335 @@
       "metadata.bibliography.title",
       "metadata.bibliography.containerTitle"
     ]
+  },
+  "kinds": {
+    "abbreviation": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "abbreviation_def": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "admonition": {
+      "children": {
+        "kind": "blocks"
+      },
+      "title": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "autolink": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "block_extension": {
+      "children": {
+        "kind": "blocks"
+      },
+      "slots.*": {
+        "kind": "extension"
+      },
+      "fallback": {
+        "kind": "blocks"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "block_quote": {
+      "children": {
+        "kind": "blocks"
+      },
+      "caption": {
+        "kind": "node",
+        "types": [
+          "caption"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "caption": {
+      "children": {
+        "kind": "blocks"
+      },
+      "short": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "caption_number": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "cell_paragraph": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "citation": {
+      "prefix": {
+        "kind": "inlines"
+      },
+      "locator.children": {
+        "kind": "inlines"
+      },
+      "suffix": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "citation_definition": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "citation_group": {
+      "children": {
+        "kind": "nodes",
+        "types": [
+          "citation"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "code": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "code_block": {
+      "title": {
+        "kind": "inlines"
+      },
+      "caption": {
+        "kind": "node",
+        "types": [
+          "caption"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "comment": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "critic_comment": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "definition_description": {
+      "children": {
+        "kind": "blocks"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "definition_list": {
+      "children": {
+        "kind": "nodes",
+        "types": [
+          "definition_term",
+          "definition_description",
+          "comment"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "definition_term": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "delete": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "directive": {
+      "children": {
+        "kind": "blocks"
+      },
+      "title": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "div": {
+      "children": {
+        "kind": "blocks"
+      },
+      "title": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "document": {
+      "children": {
+        "kind": "blocks"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      },
+      "metadata.headers.*.children": {
+        "kind": "metadata"
+      },
+      "metadata.footers.*.children": {
+        "kind": "metadata"
+      },
+      "metadata.abstract": {
+        "kind": "metadata"
+      },
+      "metadata.fields.*": {
+        "kind": "metadata"
+      }
+    },
+    "emphasis": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "figure_group": {
+      "children": {
+        "kind": "blocks"
+      },
+      "caption": {
+        "kind": "node",
+        "types": [
+          "caption"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "footnote": {
+      "children": {
+        "kind": "blocks"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "footnote_ref": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "frontmatter": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "hard_break": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "heading": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "highlight": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "image": {
+      "longDescription": {
+        "kind": "blocks"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "include": {
+      "children": {
+        "kind": "blocks"
+      },
+      "caption": {
+        "kind": "node",
+        "types": [
+          "caption"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "inline_extension": {
+      "children": {
+        "kind": "inlines"
+      },
+      "slots.*": {
+        "kind": "extension"
+      },
+      "fallback": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "inline_footnote": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "insert": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "leaf_extension": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "line": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "line_block": {
+      "children": {
+        "kind": "nodes",
+        "types": [
+          "line",
+          "comment"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "link": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "link_reference_definition": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "list": {
+      "children": {
+        "kind": "nodes",
+        "types": [
+          "list_item"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "list_item": {
+      "children": {
+        "kind": "blocks"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "literal_inline": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "math": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "mention": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "non_breaking_space": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "paragraph": {
+      "children": {
+        "kind": "inlines"
+      },
+      "caption": {
+        "kind": "node",
+        "types": [
+          "caption"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "raw_block": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "raw_inline": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "ruby": {
+      "pairs": {
+        "kind": "nodes",
+        "types": [
+          "ruby_pair"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "ruby_pair": {
+      "base": {
+        "kind": "inlines"
+      },
+      "annotation": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "section": {
+      "children": {
+        "kind": "blocks"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "small_caps": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "smart_punctuation": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "snippet_definition": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "snippet_use": {},
+    "soft_break": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "span": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "strike": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "strong": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "subscript": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "superscript": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "symbol": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "table": {
+      "children": {
+        "kind": "nodes",
+        "types": [
+          "table_head",
+          "table_body",
+          "table_foot",
+          "comment"
+        ]
+      },
+      "caption": {
+        "kind": "node",
+        "types": [
+          "caption"
+        ]
+      },
+      "columns": {
+        "kind": "nodes",
+        "types": [
+          "table_column"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "table_body": {
+      "children": {
+        "kind": "nodes",
+        "types": [
+          "table_row",
+          "comment"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "table_cell": {
+      "children": {
+        "kind": "blocks"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "table_column": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "table_foot": {
+      "children": {
+        "kind": "nodes",
+        "types": [
+          "table_row",
+          "comment"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "table_head": {
+      "children": {
+        "kind": "nodes",
+        "types": [
+          "table_row",
+          "comment"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "table_row": {
+      "children": {
+        "kind": "nodes",
+        "types": [
+          "table_cell"
+        ]
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "tag": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "text": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "thematic_break": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "underline": {
+      "children": {
+        "kind": "inlines"
+      },
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    },
+    "xref": {
+      "metadata.title": {
+        "kind": "metadata"
+      },
+      "metadata.subtitle": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.title": {
+        "kind": "metadata"
+      },
+      "metadata.bibliography.containerTitle": {
+        "kind": "metadata"
+      }
+    }
   },
   "recursive": {
     "metadataValue": {
