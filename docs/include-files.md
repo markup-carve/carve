@@ -59,6 +59,10 @@ standard input has no folder, so its includes expand only when you name a root
 with `--include-root`. `fmt` never expands: it keeps each include line as
 written.
 
+`--include-root` must name an existing folder. An empty value, a file or a
+missing path stops the command with status 2 before it reads anything, even
+for a document without includes.
+
 ## Select part of a file
 
 You can include one section by its id, a range of lines, or a named region:

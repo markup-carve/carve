@@ -125692,6 +125692,135 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3433",
+  "clauses": [
+   "C2-T-018"
+  ],
+  "why": "C2-T-018: A value of `--include-root` that is empty or names no existing directory is refused with the category `usage` before any document is read, whether or not the document has an include.",
+  "summary": "an empty include root is refused with usage on a document without includes",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "a\n"
+   }
+  },
+  "args": [
+   "ast",
+   "--include-root=",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 2,
+   "stderrCategory": "usage",
+   "stdout": ""
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3434",
+  "clauses": [
+   "C2-T-018"
+  ],
+  "why": "C2-T-018: A value of `--include-root` that is empty or names no existing directory is refused with the category `usage` before any document is read, whether or not the document has an include.",
+  "summary": "an include root that names a file is refused with usage on a document without includes",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "a\n"
+   }
+  },
+  "args": [
+   "ast",
+   "--include-root",
+   "a.crv",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 2,
+   "stderrCategory": "usage",
+   "stdout": ""
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3435",
+  "clauses": [
+   "C2-T-018"
+  ],
+  "why": "C2-T-018: A value of `--include-root` that is empty or names no existing directory is refused with the category `usage` before any document is read, whether or not the document has an include.",
+  "summary": "an include root that does not exist is refused with usage on a document without includes",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "a\n"
+   }
+  },
+  "args": [
+   "render",
+   "--include-root",
+   "nodir",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 2,
+   "stderrCategory": "usage",
+   "stdout": ""
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3436",
+  "clauses": [
+   "C2-T-018"
+  ],
+  "why": "C2-T-018: A value of `--include-root` that is empty or names no existing directory is refused with the category `usage` before any document is read, whether or not the document has an include.",
+  "summary": "an include root that names a file is refused with usage before standard input is read",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "a\n"
+   }
+  },
+  "args": [
+   "lint",
+   "--include-root",
+   "a.crv"
+  ],
+  "stdin": "b\n",
+  "options": {},
+  "expected": {
+   "status": 2,
+   "stderrCategory": "usage",
+   "stdout": ""
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3437",
+  "clauses": [
+   "C2-T-018",
+   "C2-T-040"
+  ],
+  "why": "C2-T-018: A value of `--include-root` that is empty or names no existing directory is refused with the category `usage` before any document is read, whether or not the document has an include.",
+  "summary": "an empty include root is refused with usage before a missing entry file is read",
+  "kind": "cli",
+  "args": [
+   "render",
+   "--include-root=",
+   "missing.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 2,
+   "stderrCategory": "usage",
+   "stdout": ""
+  },
+  "from": []
  }
 ]
 }
