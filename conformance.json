@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T13:07:59.727Z",
+  "generatedAt": "2026-12-08T13:26:21.300Z",
   "engineHeads": {
     "carve-js": "299e37db4cc80ccae296952bc03b559e7f358603",
     "carve-php": "ff1f81b7021e01d592b8d5795caba9e719ad9fac",
-    "carve-rs": "5b7c0187f8528e3497f29b7187017ede9708371b"
+    "carve-rs": "3a6d8d38dfc2df34b02053718d7ae829b6ad7331"
   },
   "areas": [
     "render",
@@ -52,11 +52,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 147,
-        "fail": 0,
+        "pass": 149,
+        "fail": 15,
         "unsupported": 0,
-        "total": 147,
-        "rate": 100
+        "total": 164,
+        "rate": 90.85
       },
       "parse": {
         "pass": 264,
@@ -80,11 +80,11 @@
         "rate": 100
       },
       "tree": {
-        "pass": 855,
-        "fail": 0,
+        "pass": 840,
+        "fail": 15,
         "unsupported": 0,
         "total": 855,
-        "rate": 100
+        "rate": 98.25
       },
       "examples": {
         "pass": 861,
@@ -145,11 +145,11 @@
         "rate": 96.33
       },
       "write": {
-        "pass": 138,
-        "fail": 9,
+        "pass": 140,
+        "fail": 24,
         "unsupported": 0,
-        "total": 147,
-        "rate": 93.88
+        "total": 164,
+        "rate": 85.37
       },
       "parse": {
         "pass": 263,
@@ -173,11 +173,11 @@
         "rate": 99.25
       },
       "tree": {
-        "pass": 141,
-        "fail": 699,
+        "pass": 126,
+        "fail": 714,
         "unsupported": 15,
         "total": 855,
-        "rate": 16.49
+        "rate": 14.74
       },
       "examples": {
         "pass": 254,
@@ -233,10 +233,10 @@
       },
       "write": {
         "pass": 147,
-        "fail": 0,
+        "fail": 17,
         "unsupported": 0,
-        "total": 147,
-        "rate": 100
+        "total": 164,
+        "rate": 89.63
       },
       "parse": {
         "pass": 263,
