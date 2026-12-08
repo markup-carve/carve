@@ -173,6 +173,9 @@ function compare(c, actual) {
     }
     // An empty pointer names the whole input (C2-T-045), so it is compared exactly.
     if (expected.refusal.path === '' ? actual.path !== '' : expected.refusal.path && !actual.path?.startsWith(expected.refusal.path)) fields.push('refusalPath')
+    // The fields of data/errors.json a case states (C2-T-080); `codes` are the codes of the error's diagnostics.
+    for (const key of ['reason', 'option', 'profile', 'limit', 'from']) if (expected.refusal[key] !== undefined && actual?.[key] !== expected.refusal[key]) fields.push(`refusal:${key}`)
+    if (expected.refusal.codes !== undefined && !same((actual?.diagnostics ?? []).map(entry => entry.code), expected.refusal.codes)) fields.push('refusal:codes')
     return { status: fields.length ? 'fail' : 'pass', fields }
   }
   if (c.kind === 'cli') {
@@ -260,6 +263,9 @@ const standard = useJs ? await import(pathToFileURL(resolve(jsDir, 'public/exten
 const importer = await load(resolve(jsDir, 'public/formats.ts')) ?? await load(resolve(jsDir, 'import/src/index.ts'))
 // diffTree, applyPatch and the fingerprints (C2-T-043 to C2-T-046) are not exported from src/index.ts.
 const treePatch = await load(resolve(jsDir, 'src/tree-patch.ts'))
+// applySourcePatch (C2-T-068) and applyReversibleTreePatch (C2-T-071).
+const sourcePatch = await load(resolve(jsDir, 'src/source-patch.ts'))
+const reversiblePatch = await load(resolve(jsDir, 'src/reversible-tree-patch.ts'))
 // The Markdown, plain-text and ANSI exports (C2-T-003, C2-H-209).
 const exporter = await load(resolve(jsDir, 'src/export/index.ts'))
 const bundles = [standard.mermaid, standard.imgFence, standard.mathBlock, standard.codeGroup, standard.details,
@@ -385,7 +391,7 @@ function jsRunCase(c) {
   const input = sourceOf(c)
   const kind = c.kind
   let options
-  try { options = jsOptions(c) } catch (e) { return { accepted: false, error: e.name, message: e.message } }
+  try { options = jsOptions(c) } catch (e) { return { accepted: false, error: e.name, message: e.message, path: e.path, ...errorFields(e) } }
   try {
     if (kind === 'equivalent') return { applies: same(withoutSourcePositions(js.parse(input, parseOptions(options))), withoutSourcePositions(js.parse(c.equivalentInput, parseOptions(options)))) }
     if (kind === 'refused-tree' || kind === 'supplied-tree' || kind === 'tree') {
@@ -425,6 +431,14 @@ function jsRunCase(c) {
       const fingerprint = c.fingerprintOf === undefined ? undefined : treePatch.treeFingerprint(tree(c.fingerprintOf))
       return { tree: treePatch.applyPatch(tree(input), c.patch, { fingerprint }) }
     }
+    if (kind === 'source-patch') {
+      if (typeof sourcePatch?.applySourcePatch !== 'function') return { unsupported: 'applySourcePatch is not offered' }
+      return { carve: sourcePatch.applySourcePatch(input, c.sourcePatch) }
+    }
+    if (kind === 'reversible-patch') {
+      if (typeof reversiblePatch?.applyReversibleTreePatch !== 'function') return { unsupported: 'applyReversibleTreePatch is not offered' }
+      return { tree: reversiblePatch.applyReversibleTreePatch(js.parse(input, { positions: false }), c.reversiblePatch, c.direction) }
+    }
     if (kind === 'tree-fixture') return { tree: js.parse(input, parseOptions(options)), accepted: true }
     if (kind === 'write') {
       const writeOptions = { ...options, ...(c.layout ? { layout: c.layout } : {}) }
@@ -453,7 +467,13 @@ function jsRunCase(c) {
       return { html: r.html, diagnostics, suppressed: r.suppressedDiagnostics, ...(c.tree ? {} : { tree: js.parse(input, parseOptions(options)) }) }
     }
     return { unsupported: `unknown kind ${kind}` }
-  } catch (e) { return { accepted: false, error: e.name, message: e.message, path: e.path, diagnostics: e.diagnostics } }
+  } catch (e) { return { accepted: false, error: e.name, message: e.message, path: e.path, diagnostics: e.diagnostics, ...errorFields(e) } }
+}
+// The fields of data/errors.json beside path and diagnostics (C2-T-080), as the error carries them.
+function errorFields(e) {
+  const fields = {}
+  for (const key of ['reason', 'option', 'profile', 'limit', 'from']) if (e?.[key] !== undefined) fields[key] = e[key]
+  return fields
 }
 async function cliRun(c, engine) {
   const dir = mkdtempSync(join(tmpdir(), `carve-next2-${engine}-`))

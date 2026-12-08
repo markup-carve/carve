@@ -16,7 +16,7 @@ export const engines = { js: 'carve-js', php: 'carve-php', rs: 'carve-rs' }
 const clauseAreas = {
   render: 'render', view: 'render', import: 'import', export: 'export', format: 'format', write: 'write', cli: 'cli', lint: 'lint',
   parse: 'parse', layout: 'parse', position: 'parse', equivalent: 'parse',
-  tree: 'tree', diff: 'tree', patch: 'tree', fingerprint: 'tree', migrate: 'tree',
+  tree: 'tree', diff: 'tree', patch: 'tree', fingerprint: 'tree', migrate: 'tree', 'source-patch': 'tree', 'reversible-patch': 'tree',
 }
 
 export function areaOf(key) {

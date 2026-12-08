@@ -61,6 +61,8 @@ A caller reads the `document` of a `prepareLint` handle as the root tree resolve
 
 **C2-T-006** The public typed errors are `CarveInputError`, `CarveLayoutError`, `CarveMergeError`, `CarveOptionError`, `CarvePatchError`, `CarvePreservationError`, `CarveRenderError`, `CarveReversiblePatchError`, `CarveSourcePatchError`, `CarveTreeError`, `CarveWriteError`, `ImportInputError` and `ImportLimitError`. A call refuses with the typed error of its row in the table of C2-T-040, and with no other error; the command line turns that error into the category of the row. `CarveMergeError` reports an internally inconsistent `mergeTree` state, not a structural conflict result. `CarveSourcePatchError` reports an invalid or stale version 2 source patch. `CarveReversiblePatchError` reports a malformed, stale or failed reversible tree patch (C2-T-070 to C2-T-072); `CarvePreservationError` reports strict table degradation (C2-T-074). BBCode input refusals use `ImportInputError` or `ImportLimitError` (C2-T-078).
 
+**C2-T-080** `data/errors.json` holds the fields of each error of C2-T-006 and the reason codes of each error that has a `reason`. An error carries the fields of its row beside its message, spelled as C2-T-001 spells a result field; an engine may add members, but none with the name of a field of the row. The message is engine text. A `reason` is one code of its row: an engine adds no code of its own and keeps its prose in the message, and a port may spell the codes as an enumeration whose string values are the codes. A `path` is an RFC 6901 pointer, empty where it names the whole value. `option` holds the name that `data/options.json` or this document gives the option or argument, whatever spelling the caller used. `limit` is a nonnegative integer. `diagnostics` holds the diagnostic entries (C2-A-173) that caused the refusal, in the order of the record. Where one input fails several checks, the `reason` and the `path` name the same failure. A later contract version may add a code to a row, so a host that meets a code it does not know handles the error by its type.
+
 **C2-T-043** `diffTree` takes two trees and returns a JSON Patch (RFC 6902): a list of operations that, applied in order by `applyPatch` to the first tree, give a tree whose JSON value is that of the second. Every `path` and `from` is an RFC 6901 pointer into the JSON value of `encodeTree` of the tree the operation applies to, the form of the `path` of a diagnostic (C2-A-173). Two trees whose JSON values are equal give the empty list. The operations an engine chooses and their order are not fixed, so two engines may give two patches for one pair of trees; a host compares the trees a patch gives, not patches.
 
 **C2-T-044** `applyPatch` applies the operations of RFC 6902 (`add`, `remove`, `replace`, `move`, `copy`, `test`) in order to the JSON value of `encodeTree` of the tree and decodes the result as `decodeTree` does (C2-A-188), with the standard extensions of `extensions` registered. It returns the decoded tree and leaves the given tree unchanged. An ordinary JSON Patch returned by `diffTree` has no inverse in its payload; `createReversibleTreePatch` (C2-T-070) supplies a separate inverse list and endpoint fingerprints. JSON Patch has no three-way merge form in this contract. `mergeTree` (C2-T-063) is the three-way operation over trees and does not merge patch operation lists.
@@ -410,12 +412,12 @@ The 0.1 commands, flags and reports that this document does not carry over are l
 | Section | Clauses |
 | --- | ---: |
 | Scope | 4 |
-| Library | 30 |
+| Library | 31 |
 | Commands | 5 |
 | Input and output | 9 |
 | Diagnostics and reports | 7 |
 | Command flags | 20 |
 | Exit codes | 4 |
-| **Total** | **79** |
+| **Total** | **80** |
 
-This document holds 79 clauses, none of them an exception. Ids run to C2-T-079.
+This document holds 80 clauses, none of them an exception. Ids run to C2-T-080.

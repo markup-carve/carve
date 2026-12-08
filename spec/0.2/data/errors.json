@@ -1,0 +1,713 @@
+{
+  "$schema": "schemas/errors.schema.json",
+  "errors": [
+    {
+      "name": "CarveInputError",
+      "category": "input-invalid",
+      "clauses": [
+        "C2-H-163",
+        "C2-T-040"
+      ],
+      "fields": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "meaning": "The `max_length` of the profile, in UTF-8 bytes.",
+          "clauses": [
+            "C2-H-163"
+          ]
+        },
+        {
+          "name": "profile",
+          "type": "profile",
+          "meaning": "The profile whose `max_length` the source exceeds, a `name` of `profiles` in `url-policy.json`.",
+          "clauses": [
+            "C2-H-163"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CarveLayoutError",
+      "category": "ast-json-invalid",
+      "clauses": [
+        "C2-L-058",
+        "C2-T-040",
+        "C2-T-066"
+      ],
+      "fields": [
+        {
+          "name": "path",
+          "type": "pointer",
+          "meaning": "The field of the sidecar the refusal names; empty for the whole record.",
+          "clauses": [
+            "C2-L-058"
+          ]
+        },
+        {
+          "name": "reason",
+          "type": "reason",
+          "meaning": "One code of `reasons`; the prose stays in the message.",
+          "clauses": [
+            "C2-L-058"
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "code": "entry-order",
+          "meaning": "Entries out of document order, or two entries with one path.",
+          "clauses": [
+            "C2-L-011"
+          ]
+        },
+        {
+          "code": "invalid-encoding",
+          "meaning": "`source` is no base64 under `\"base64\"`, or `\"base64\"` holds well-formed UTF-8.",
+          "clauses": [
+            "C2-L-056"
+          ]
+        },
+        {
+          "code": "invalid-range",
+          "meaning": "A range whose start lies behind its end or past the source, or a wrap offset past its cell.",
+          "clauses": [
+            "C2-L-012",
+            "C2-L-020"
+          ]
+        },
+        {
+          "code": "invalid-record",
+          "meaning": "A value of the wrong shape: no object, a missing or unknown field, a wrong type or value.",
+          "clauses": [
+            "C2-L-007"
+          ]
+        },
+        {
+          "code": "invalid-wraps",
+          "meaning": "`wraps` out of order.",
+          "clauses": [
+            "C2-L-020"
+          ]
+        },
+        {
+          "code": "tree-mismatch",
+          "meaning": "A sidecar that does not describe the source and tree it is given with.",
+          "clauses": [
+            "C2-T-066"
+          ]
+        },
+        {
+          "code": "unpaired-raw",
+          "meaning": "`openerRaw` without `closerRaw` or the other way round, or an empty `openerRaw`.",
+          "clauses": [
+            "C2-L-027"
+          ]
+        },
+        {
+          "code": "unsupported-version",
+          "meaning": "A `version` other than the one of this contract.",
+          "clauses": [
+            "C2-L-007"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CarveMergeError",
+      "category": "ast-json-invalid",
+      "clauses": [
+        "C2-T-006",
+        "C2-T-063"
+      ],
+      "fields": [
+        {
+          "name": "reason",
+          "type": "reason",
+          "meaning": "One code of `reasons`; the prose stays in the message.",
+          "clauses": [
+            "C2-T-063"
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "code": "inconsistent-state",
+          "meaning": "An internally inconsistent merge state; never a structural conflict, which is a `Conflicted` result.",
+          "clauses": [
+            "C2-T-063"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CarveOptionError",
+      "category": "usage",
+      "clauses": [
+        "C2-H-137",
+        "C2-T-005",
+        "C2-T-040"
+      ],
+      "fields": [
+        {
+          "name": "option",
+          "type": "option_name",
+          "meaning": "The refused option as `options.json` spells it, or the refused argument as `tooling.md` names it (`offset`, `direction`, `target`, `maxDiagnostics`).",
+          "clauses": [
+            "C2-H-137"
+          ]
+        },
+        {
+          "name": "path",
+          "type": "pointer",
+          "meaning": "`/` and the escaped option name, with the pointer into its value below it for a nested value.",
+          "clauses": [
+            "C2-T-006"
+          ]
+        },
+        {
+          "name": "reason",
+          "type": "reason",
+          "meaning": "One code of `reasons`; the prose stays in the message.",
+          "clauses": [
+            "C2-H-137",
+            "C2-T-005"
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "code": "invalid-value",
+          "meaning": "A value outside the shape or the values of the option or argument.",
+          "clauses": [
+            "C2-H-137",
+            "C2-T-041",
+            "C2-T-071",
+            "C2-T-074"
+          ]
+        },
+        {
+          "code": "unknown-option",
+          "meaning": "A name that no row of `options.json` has.",
+          "clauses": [
+            "C2-H-137"
+          ]
+        },
+        {
+          "code": "unread-option",
+          "meaning": "An option of the catalog that no stage of the call reads.",
+          "clauses": [
+            "C2-T-005",
+            "C2-T-076"
+          ]
+        },
+        {
+          "code": "unsupported-option",
+          "meaning": "An option of the catalog that the engine does not offer.",
+          "clauses": [
+            "C2-H-137"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CarvePatchError",
+      "category": "ast-json-invalid",
+      "clauses": [
+        "C2-T-045"
+      ],
+      "fields": [
+        {
+          "name": "path",
+          "type": "pointer",
+          "meaning": "Empty for a stale tree, into the patch for a bad operation, into the result for an invalid result.",
+          "clauses": [
+            "C2-T-045"
+          ]
+        },
+        {
+          "name": "reason",
+          "type": "reason",
+          "meaning": "One code of `reasons`; the prose stays in the message.",
+          "clauses": [
+            "C2-T-045"
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "code": "invalid-operation",
+          "meaning": "An operation outside RFC 6902 or of the wrong shape: an unknown `op`, a missing `value`, a `path` or `from` that is no pointer, a move into its own child.",
+          "clauses": [
+            "C2-T-045"
+          ]
+        },
+        {
+          "code": "invalid-patch",
+          "meaning": "A patch that is no list of operations.",
+          "clauses": [
+            "C2-T-045"
+          ]
+        },
+        {
+          "code": "missing-member",
+          "meaning": "A `path` or `from` that names no member.",
+          "clauses": [
+            "C2-T-045"
+          ]
+        },
+        {
+          "code": "result-invalid",
+          "meaning": "A result that is no tree of the contract; `path` points into the result.",
+          "clauses": [
+            "C2-T-045"
+          ]
+        },
+        {
+          "code": "stale-tree",
+          "meaning": "A `fingerprint` that is not the `treeFingerprint` of the tree.",
+          "clauses": [
+            "C2-T-045"
+          ]
+        },
+        {
+          "code": "test-failed",
+          "meaning": "A `test` operation that fails.",
+          "clauses": [
+            "C2-T-045"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CarvePreservationError",
+      "category": "render-loss",
+      "clauses": [
+        "C2-T-074"
+      ],
+      "fields": [
+        {
+          "name": "report",
+          "type": "table_preservation_report",
+          "meaning": "The bounded table preservation report.",
+          "clauses": [
+            "C2-T-074"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CarveRenderError",
+      "category": "render-loss",
+      "clauses": [
+        "C2-H-130",
+        "C2-M-082"
+      ],
+      "fields": [
+        {
+          "name": "diagnostics",
+          "type": "diagnostics",
+          "meaning": "The loss entries that refused the render, in the order of the record.",
+          "clauses": [
+            "C2-H-130"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CarveReversiblePatchError",
+      "category": "ast-json-invalid",
+      "clauses": [
+        "C2-T-070",
+        "C2-T-072"
+      ],
+      "fields": [
+        {
+          "name": "path",
+          "type": "pointer",
+          "meaning": "As C2-T-072 states it for each reason.",
+          "clauses": [
+            "C2-T-072"
+          ]
+        },
+        {
+          "name": "reason",
+          "type": "reason",
+          "meaning": "One code of `reasons`; the prose stays in the message.",
+          "clauses": [
+            "C2-T-072"
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "code": "invalid-patch",
+          "meaning": "A malformed field of the patch.",
+          "clauses": [
+            "C2-T-071",
+            "C2-T-072"
+          ]
+        },
+        {
+          "code": "replay-refused",
+          "meaning": "An operation that `applyPatch` refuses during the replay.",
+          "clauses": [
+            "C2-T-072"
+          ]
+        },
+        {
+          "code": "result-fingerprint-mismatch",
+          "meaning": "A result whose fingerprint is not the stored endpoint.",
+          "clauses": [
+            "C2-T-072"
+          ]
+        },
+        {
+          "code": "stale-input",
+          "meaning": "An input whose fingerprint is not the stored start endpoint.",
+          "clauses": [
+            "C2-T-072"
+          ]
+        },
+        {
+          "code": "unsupported-version",
+          "meaning": "A `version` other than 2.",
+          "clauses": [
+            "C2-T-072"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CarveSourcePatchError",
+      "category": "ast-json-invalid",
+      "clauses": [
+        "C2-T-068"
+      ],
+      "fields": [
+        {
+          "name": "path",
+          "type": "pointer",
+          "meaning": "Into the patch, at the field that fails; empty for a stale source.",
+          "clauses": [
+            "C2-T-068"
+          ]
+        },
+        {
+          "name": "reason",
+          "type": "reason",
+          "meaning": "One code of `reasons`; the prose stays in the message.",
+          "clauses": [
+            "C2-T-068"
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "code": "ambiguous-insertion",
+          "meaning": "A second insertion at the offset of another.",
+          "clauses": [
+            "C2-T-068"
+          ]
+        },
+        {
+          "code": "invalid-fingerprint",
+          "meaning": "A fingerprint that is no `sha256:` and 64 lower-case hex digits.",
+          "clauses": [
+            "C2-T-068"
+          ]
+        },
+        {
+          "code": "invalid-patch",
+          "meaning": "A value of the wrong shape: no object, an unknown field, a `sourceBytes` that is no count, an `edits` that is no list, a replacement that is no text.",
+          "clauses": [
+            "C2-T-068"
+          ]
+        },
+        {
+          "code": "invalid-utf8-boundary",
+          "meaning": "An edit boundary inside a code point or a decoded replacement unit.",
+          "clauses": [
+            "C2-T-068",
+            "C2-B-218"
+          ]
+        },
+        {
+          "code": "out-of-bounds",
+          "meaning": "A start or end that is no count, an end before its start, or an end past the source.",
+          "clauses": [
+            "C2-T-068"
+          ]
+        },
+        {
+          "code": "out-of-order-or-overlap",
+          "meaning": "An edit that starts before the previous one ends.",
+          "clauses": [
+            "C2-T-068"
+          ]
+        },
+        {
+          "code": "stale-source",
+          "meaning": "A source whose byte count or fingerprint differs from the patch.",
+          "clauses": [
+            "C2-T-068"
+          ]
+        },
+        {
+          "code": "unsupported-version",
+          "meaning": "A `version` other than 2.",
+          "clauses": [
+            "C2-T-068"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CarveTreeError",
+      "category": "ast-json-invalid",
+      "clauses": [
+        "C2-A-167",
+        "C2-A-188"
+      ],
+      "fields": [
+        {
+          "name": "path",
+          "type": "pointer",
+          "meaning": "The node or field the reader refuses, into the tree, the envelope or the annotation-range sidecar.",
+          "clauses": [
+            "C2-A-167"
+          ]
+        },
+        {
+          "name": "reason",
+          "type": "reason",
+          "meaning": "One code of `reasons`; the prose stays in the message.",
+          "clauses": [
+            "C2-A-188"
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "code": "invalid-annotations",
+          "meaning": "An annotation-range sidecar that fails its checks against the tree.",
+          "clauses": [
+            "C2-A-203",
+            "C2-A-207",
+            "C2-A-214"
+          ]
+        },
+        {
+          "code": "invalid-envelope",
+          "meaning": "An envelope with a field it does not have, or whose versions differ.",
+          "clauses": [
+            "C2-A-012",
+            "C2-A-013"
+          ]
+        },
+        {
+          "code": "invalid-extension",
+          "meaning": "An extension declaration or node that breaks its rules: a repeated name, no declaration, another version, a bad fallback.",
+          "clauses": [
+            "C2-A-017",
+            "C2-A-122",
+            "C2-A-123",
+            "C2-X-018",
+            "C2-X-022"
+          ]
+        },
+        {
+          "code": "invalid-value",
+          "meaning": "Any other failure of the schema: a missing field, a value of the wrong type or outside its values.",
+          "clauses": [
+            "C2-A-170"
+          ]
+        },
+        {
+          "code": "json-number",
+          "meaning": "A number that does not keep its value as binary64.",
+          "clauses": [
+            "C2-A-219"
+          ]
+        },
+        {
+          "code": "json-syntax",
+          "meaning": "JSON text that is no JSON.",
+          "clauses": [
+            "C2-A-167"
+          ]
+        },
+        {
+          "code": "misplaced-node",
+          "meaning": "A known node type in a slot that does not hold it.",
+          "clauses": [
+            "C2-A-026",
+            "C2-A-170"
+          ]
+        },
+        {
+          "code": "not-a-tree",
+          "meaning": "A root that is no `document`, or lacks `type`, `children` or `astVersion`.",
+          "clauses": [
+            "C2-A-168",
+            "C2-L-003"
+          ]
+        },
+        {
+          "code": "reader-check",
+          "meaning": "A reader check that the schema does not express and no other code names.",
+          "clauses": [
+            "C2-A-188"
+          ]
+        },
+        {
+          "code": "too-deep",
+          "meaning": "A tree nested deeper than the parser can produce.",
+          "clauses": [
+            "C2-A-171"
+          ]
+        },
+        {
+          "code": "unknown-field",
+          "meaning": "A field that the schema does not name on its node type.",
+          "clauses": [
+            "C2-A-018",
+            "C2-A-028"
+          ]
+        },
+        {
+          "code": "unknown-node-type",
+          "meaning": "An unknown core node type.",
+          "clauses": [
+            "C2-A-018"
+          ]
+        },
+        {
+          "code": "unknown-required-extension",
+          "meaning": "A required extension the reader does not know.",
+          "clauses": [
+            "C2-A-018"
+          ]
+        },
+        {
+          "code": "unsupported-version",
+          "meaning": "A major version other than the reader's own, or an `astVersion` of the wrong form.",
+          "clauses": [
+            "C2-A-014",
+            "C2-A-018"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CarveWriteError",
+      "category": "writer-refused",
+      "clauses": [
+        "C2-W-133",
+        "C2-W-134",
+        "C2-T-034"
+      ],
+      "fields": [
+        {
+          "name": "diagnostics",
+          "type": "diagnostics",
+          "meaning": "The writer losses that refused the source, in the order of the record.",
+          "clauses": [
+            "C2-W-134"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ImportInputError",
+      "category": "import-input-invalid",
+      "clauses": [
+        "C2-M-006",
+        "C2-T-078"
+      ],
+      "fields": [
+        {
+          "name": "from",
+          "type": "import_format",
+          "meaning": "The `from` value of the import: `html`, `bbcode`, or an importer outside this specification (C2-T-003).",
+          "clauses": [
+            "C2-T-076"
+          ]
+        },
+        {
+          "name": "reason",
+          "type": "reason",
+          "meaning": "One code of `reasons`; the prose stays in the message.",
+          "clauses": [
+            "C2-M-006",
+            "C2-T-078"
+          ]
+        }
+      ],
+      "reasons": [
+        {
+          "code": "input-too-long",
+          "meaning": "An input longer than the bound of its format.",
+          "clauses": [
+            "C2-T-078"
+          ]
+        },
+        {
+          "code": "invalid-encoding",
+          "meaning": "Byte input that is not well-formed where the format refuses it.",
+          "clauses": [
+            "C2-T-078"
+          ]
+        },
+        {
+          "code": "invalid-input",
+          "meaning": "An input that is no text or bytes, or that an importer outside this specification refuses.",
+          "clauses": [
+            "C2-T-003",
+            "C2-T-005"
+          ]
+        },
+        {
+          "code": "too-deep",
+          "meaning": "An input that would give a tree deeper than a reader accepts.",
+          "clauses": [
+            "C2-M-006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ImportLimitError",
+      "category": "import-input-invalid",
+      "clauses": [
+        "C2-M-114"
+      ],
+      "fields": [
+        {
+          "name": "from",
+          "type": "import_format",
+          "meaning": "The `from` value of the import.",
+          "clauses": [
+            "C2-M-114"
+          ]
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "meaning": "The budget the caller gave.",
+          "clauses": [
+            "C2-M-114"
+          ]
+        },
+        {
+          "name": "option",
+          "type": "option_name",
+          "meaning": "The option that holds the exhausted budget: `maxNodes`.",
+          "clauses": [
+            "C2-M-114"
+          ]
+        }
+      ]
+    }
+  ]
+}

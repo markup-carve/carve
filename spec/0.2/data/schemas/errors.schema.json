@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Carve 0.2 typed errors",
+  "description": "The fields and reason codes of the 13 public typed errors of C2-T-006 (C2-T-080). Sorted by name; fields by name, reasons by code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "errors"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "schemas/errors.schema.json"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "category",
+          "fields",
+          "clauses"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^(Carve|Import)[A-Za-z]+Error$",
+            "description": "The error as C2-T-006 names it. A port spells it by the convention of its language (C2-T-001)."
+          },
+          "category": {
+            "type": "string",
+            "description": "The failure category of C2-T-040 the command line turns the error into, a `name` of `categories` in cli.json."
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "type",
+                "meaning",
+                "clauses"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[a-z][A-Za-z]*$",
+                  "description": "The field name; a port spells it by the convention of its language (C2-T-001)."
+                },
+                "type": {
+                  "enum": [
+                    "diagnostics",
+                    "import_format",
+                    "integer",
+                    "option_name",
+                    "pointer",
+                    "profile",
+                    "reason",
+                    "table_preservation_report"
+                  ],
+                  "description": "diagnostics: a list of diagnostic entries (C2-A-173); import_format: a `from` value of importDocument; integer: a nonnegative integer; option_name: an option or argument name, spelled as the documents spell it; pointer: an RFC 6901 pointer, empty for the whole value; profile: a profile name of url-policy.json; reason: one code of the row's `reasons`; table_preservation_report: the report of C2-T-074."
+                },
+                "meaning": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "clauses": {
+                  "$ref": "#/$defs/clauses"
+                }
+              }
+            }
+          },
+          "reasons": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The closed set of codes of the `reason` field. Present exactly when the row has a `reason` field.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "meaning",
+                "clauses"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+                  "description": "The code, in kebab case. A port may spell it as an enumeration member whose string value is the code."
+                },
+                "meaning": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "clauses": {
+                  "$ref": "#/$defs/clauses"
+                }
+              }
+            }
+          },
+          "clauses": {
+            "$ref": "#/$defs/clauses"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "clauses": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(Exception )?C2-[ABHILMNTWX]-[0-9]{3}$"
+      }
+    }
+  }
+}

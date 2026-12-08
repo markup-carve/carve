@@ -412,7 +412,7 @@ function runCase(array $case): array
                 } catch (Throwable $error) {
                     // PHP names the refused option in the message (`option offset: ...`), not in a path field.
                     $path = preg_match('/^option (\w+):/', $error->getMessage(), $m) ? '/' . $m[1] : null;
-                    return ['accepted' => false, 'error' => $error::class, 'message' => $error->getMessage(), 'path' => $path];
+                    return ['accepted' => false, 'error' => $error::class, 'message' => $error->getMessage(), 'path' => $path, ...errorFields($error)];
                 }
             case 'fingerprint':
                 if (isset($case['json'])) {
@@ -431,6 +431,22 @@ function runCase(array $case): array
                 $fingerprint = isset($case['fingerprintOf'])
                     ? ['fingerprint' => Carve2::treeFingerprint(positionlessTree($case['fingerprintOf']))] : [];
                 $tree = Carve2::applyPatch(positionlessTree($source), $case['patch'], $fingerprint);
+                return ['tree' => json_decode(Carve2::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
+            case 'source-patch':
+                // applySourcePatch (C2-T-068); an engine commit without it reports the kind unsupported.
+                $patchClass = 'MarkupCarve\\Carve\\SourcePatch\\SourcePatch';
+                if (!method_exists(Carve2::class, 'applySourcePatch') || !class_exists($patchClass)) {
+                    return ['unsupported' => 'applySourcePatch is not offered'];
+                }
+                return ['carve' => Carve2::applySourcePatch($source, $patchClass::fromArray($case['sourcePatch']))];
+            case 'reversible-patch':
+                // applyReversibleTreePatch (C2-T-071).
+                $patchClass = 'MarkupCarve\\Carve\\ReversiblePatch\\ReversibleTreePatch';
+                if (!method_exists(Carve2::class, 'applyReversibleTreePatch') || !class_exists($patchClass)) {
+                    return ['unsupported' => 'applyReversibleTreePatch is not offered'];
+                }
+                $patch = $patchClass::fromJson(json_encode($case['reversiblePatch'], JSON_THROW_ON_ERROR));
+                $tree = Carve2::applyReversibleTreePatch(positionlessTree($source), $patch, $case['direction']);
                 return ['tree' => json_decode(Carve2::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
             case 'export':
                 // The Markdown, plain-text and ANSI exports (C2-T-003, C2-H-209).
@@ -468,6 +484,7 @@ function runCase(array $case): array
             'message' => $error->getMessage(),
             'path' => $path,
             'diagnostics' => isset($error->diagnostics) ? findings($error->diagnostics) : [],
+            ...errorFields($error),
         ];
     } finally {
         if (property_exists(SnippetExpander::class, 'testLimits')) {
@@ -479,3 +496,22 @@ function runCase(array $case): array
 $cases = json_decode(stream_get_contents(STDIN), true, 4096, JSON_THROW_ON_ERROR);
 $out = array_map('runCase', $cases);
 echo json_encode($out, JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR | JSON_UNESCAPED_SLASHES), "\n";
+
+/**
+ * The fields of data/errors.json beside path and diagnostics (C2-T-080), as the error carries them.
+ *
+ * @return array<string, mixed>
+ */
+function errorFields(Throwable $error): array
+{
+    $fields = [];
+    foreach (['reason', 'option', 'profile', 'limit', 'from'] as $name) {
+        if (!property_exists($error, $name) || !isset($error->{$name})) {
+            continue;
+        }
+        $value = $error->{$name};
+        $fields[$name] = $value instanceof BackedEnum ? $value->value : $value;
+    }
+
+    return $fields;
+}
