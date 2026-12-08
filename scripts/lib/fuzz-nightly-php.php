@@ -5,7 +5,6 @@
 declare(strict_types=1);
 
 use MarkupCarve\Carve\Carve;
-use MarkupCarve\Carve\Json\TreeEncoder;
 
 $engine = getenv('CARVE_PHP_DIR');
 if (!$engine || !is_file($engine . '/vendor/autoload.php')) {
@@ -15,19 +14,12 @@ if (!$engine || !is_file($engine . '/vendor/autoload.php')) {
 require $engine . '/vendor/autoload.php';
 
 /**
- * The imported tree as decoded JSON: `treeArray()` or the `document` field of earlier engines, else the typed tree of
- * carve-php 0.2.1 (carve-php#6887), encoded.
+ * Tree JSON through `Carve::encodeTree`, which takes the `Node` of carve-php main and the typed `Document` of the
+ * typed API (carve-php#6658).
  */
-function importTree(object $result): array
+function treeOf(object $tree): array
 {
-    if (method_exists($result, 'treeArray')) {
-        return $result->treeArray();
-    }
-    if (property_exists($result, 'document')) {
-        return $result->document;
-    }
-
-    return json_decode(\MarkupCarve\Carve\Carve::encodeTree($result->tree), true, 100000, JSON_THROW_ON_ERROR);
+    return json_decode(Carve::encodeTree($tree), true, 100000, JSON_THROW_ON_ERROR);
 }
 
 function fuzzRun(array $case): array
@@ -38,7 +30,7 @@ function fuzzRun(array $case): array
         $out = match ($case['kind']) {
             'parse' => (static function () use ($source): array {
                 $result = Carve::parseWithDiagnostics($source);
-                return ['tree' => (new TreeEncoder())->encode($result->tree, $source),
+                return ['tree' => treeOf($result->tree),
                     'diagnostics' => array_map(static fn ($d) => $d instanceof JsonSerializable ? $d->jsonSerialize() : $d->toArray(), $result->diagnostics)];
             })(),
             'render' => ['html' => Carve::renderWithDiagnostics($source)->html],
@@ -48,8 +40,8 @@ function fuzzRun(array $case): array
             })(),
             'lint' => ['diagnostics' => array_map(static fn ($d) => $d instanceof JsonSerializable ? $d->jsonSerialize() : $d->toArray(), Carve::lint($source))],
             'import' => (static function () use ($case): array {
-                $result = Carve::importHtml($case['html']);
-                return ['carve' => $result->source, 'tree' => importTree($result)];
+                $result = Carve::importDocument($case['html']);
+                return ['carve' => $result->source, 'tree' => treeOf($result->tree)];
             })(),
             default => ['unsupported' => $case['kind']],
         };
