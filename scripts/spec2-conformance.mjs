@@ -178,7 +178,7 @@ const OPTION_VALUE = {
   labels: (value) => Object.keys(value).every(key => Object.hasOwn(optionRows.get('labels').default, key)),
   platforms: (value) => value.every(name => optionRows.get('platforms').values.includes(name)),
   // `{ output }` is the fixed renderer of conformance/README.md ("Options"), for any qualified name (C2-X-083).
-  renderers: (value) => Object.entries(value).every(([name, renderer]) => renderer?.output !== undefined ? name.includes('.') :
+  renderers: (value) => Object.entries(value).every(([name, renderer]) => renderer?.output !== undefined ? /^[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z][A-Za-z0-9_-]*)+$/.test(name) :
     extensionNames.has(name) &&
     (renderer === 'standard' || Object.entries(renderer.standard).every(([key, setting]) => rendererAccepts(rendererOptions.get(name)?.[key], setting)))),
   rules: (value) => Object.keys(value).every(code => codes.has(code)),
