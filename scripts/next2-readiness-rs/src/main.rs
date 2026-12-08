@@ -5,24 +5,6 @@ use std::sync::Arc;
 use std::collections::BTreeMap;
 use std::cell::RefCell;
 
-/// The readiness replay runs both its pinned engine and a candidate engine.
-/// Their callback node representations differ across the approved API break.
-trait CodeSyntax {
-    fn code_syntax(&self) -> Option<&str>;
-}
-
-impl CodeSyntax for Value {
-    fn code_syntax(&self) -> Option<&str> {
-        self.get("syntax").and_then(Value::as_str)
-    }
-}
-
-impl CodeSyntax for carve::ast::CodeBlock<'_> {
-    fn code_syntax(&self) -> Option<&str> {
-        self.syntax
-    }
-}
-
 thread_local! {
     /// The include resolver of the current case's `files`, for the boundary calls.
     static INCLUDES: RefCell<Option<carve::include::Includes>> = const { RefCell::new(None) };
@@ -68,9 +50,6 @@ fn options(v: &Value, files: Option<&Value>) -> carve::Options {
     if let Some(s) = v["softBreak"].as_str().and_then(carve::options::SoftBreak::from_name) {
         o.soft_break = s;
     }
-    if let Some(codes) = v["allowLosses"].as_array() {
-        o.allow_losses = codes.iter().filter_map(Value::as_str).map(str::to_owned).collect();
-    }
     if let Some(n) = v["maxLosses"].as_u64() { o.max_losses = n as usize; }
     if let Some(n) = v["headingShift"].as_u64() { o.heading_shift = n as u8; }
     if let Some(social) = v["social"].as_object() {
@@ -89,30 +68,6 @@ fn options(v: &Value, files: Option<&Value>) -> carve::Options {
     }
     if let Some(labels) = v["labels"].as_object() {
         o.labels = labels.iter().filter_map(|(k, v)| v.as_str().map(|s| (k.clone(), s.to_owned()))).collect();
-    }
-    if let Some(spec) = v["codeBlockRenderer"].as_object() {
-        let syntax = spec.get("syntax").and_then(Value::as_str).map(str::to_owned);
-        let result = spec.get("result").and_then(Value::as_str).map(str::to_owned);
-        o.code_block_renderer = Some(carve::options::CodeBlockRenderer::new(move |node, default_html| {
-            if syntax.as_deref().is_some_and(|s| node.code_syntax() != Some(s)) { return None; }
-            result.as_ref().map(|template| {
-                let mut rest = template.as_str();
-                let mut html = String::with_capacity(rest.len() + default_html.len());
-                while let Some(at) = rest.find('{') {
-                    html.push_str(&rest[..at]);
-                    let tail = &rest[at..];
-                    let (token, value) = if tail.starts_with("{default}") {
-                        ("{default}", default_html)
-                    } else if tail.starts_with("{syntax}") {
-                        ("{syntax}", node.code_syntax().unwrap_or(""))
-                    } else { ("{", "{") };
-                    html.push_str(value);
-                    rest = &tail[token.len()..];
-                }
-                html.push_str(rest);
-                html
-            })
-        }));
     }
     if let Some(files) = files {
         let mut map = BTreeMap::new();
@@ -403,9 +358,13 @@ fn run(c: &Value) -> Value {
             } else { refused }
         });
     }
-    if boundary && c.get("files").is_some() && (c.get("host").is_some() || kind == "view"
+    // carve-rs#5633 types these options and changes the code-block callback's signature; through the
+    // boundary they take the JSON form on every engine the gate builds.
+    let typed_option = ["codeBlockRenderer", "allowLosses", "rules", "platforms"]
+        .iter().any(|name| c["options"].get(name).is_some());
+    if boundary && c.get("files").is_some() && (c.get("host").is_some() || kind == "view" || typed_option
         || (kind == "render" && c["options"].get("extensions").is_some())) {
-        // Host transforms and render views run only through the boundary, so the case's files go in as its resolver.
+        // Host transforms, render views and typed options run only through the boundary, so the case's files go in as its resolver.
         let mut case = c.clone();
         if let Some(options) = case["options"].as_object_mut() { options.remove("includes"); }
         INCLUDES.with(|slot| *slot.borrow_mut() = options(&c["options"], c.get("files")).includes);
@@ -417,11 +376,6 @@ fn run(c: &Value) -> Value {
         return if matches!(kind, "diff" | "patch" | "fingerprint") {
             patch_case(c, kind).unwrap_or_else(|refused| refused)
         } else { run_boundary(c, kind).unwrap_or_else(|refused| refused) };
-    }
-    if c.get("files").is_some() && c["options"].get("codeBlockRenderer").is_some() {
-        let validation = invoke(json!({"call":"render","source":"",
-            "options":{"codeBlockRenderer":c["options"]["codeBlockRenderer"]}}));
-        if let Err(refused) = validation { return refused; }
     }
     if let Some(shift) = c["options"].get("headingShift").filter(|_| c.get("files").is_some()) {
         // options() reads the value unchecked, so the boundary refuses it first where the call does.
@@ -498,12 +452,6 @@ fn run(c: &Value) -> Value {
             opts.heading_ids = o.heading_ids;
             opts.extensions = c["options"]["extensions"].as_array().into_iter().flatten()
                 .filter_map(Value::as_str).map(str::to_owned).collect();
-            if let Some(rules) = c["options"]["rules"].as_object() {
-                opts.rules = rules.iter().filter_map(|(k,v)| v.as_str().map(|s|(k.clone(),s.to_string()))).collect();
-            }
-            if let Some(platforms) = c["options"]["platforms"].as_array() {
-                opts.platforms = platforms.iter().filter_map(|p|p.as_str().map(str::to_owned)).collect();
-            }
             let mut result = json!({"diagnostics":diagnostics(carve::lint::lint(input, &opts))});
             if c["area"] == "examples" {
                 result["tree"] = match decode(&carve::tree_json(input, &o)) { Ok(tree) => tree, Err(error) => return error };
