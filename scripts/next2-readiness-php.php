@@ -255,6 +255,22 @@ function findings(array $items): array
     }, $items);
 }
 
+/**
+ * The imported tree as decoded JSON: `treeArray()` or the `document` field of earlier engines, else the typed tree of
+ * carve-php 0.2.1 (carve-php#6887), encoded.
+ */
+function importTree(object $result): array
+{
+    if (method_exists($result, 'treeArray')) {
+        return $result->treeArray();
+    }
+    if (property_exists($result, 'document')) {
+        return $result->document;
+    }
+
+    return json_decode(\MarkupCarve\Carve\Carve::encodeTree($result->tree), true, 100000, JSON_THROW_ON_ERROR);
+}
+
 function suppressedOf(object $result): ?int
 {
     return property_exists($result, 'suppressedDiagnostics') ? $result->suppressedDiagnostics : null;
@@ -393,7 +409,7 @@ function runCase(array $case): array
                 }
             case 'import':
                 $result = Carve2::importDocument($case['input'] ?? $case['html'], ['from' => $case['importFormat'] ?? 'html', ...$options]);
-                return ['tree' => method_exists($result, 'treeArray') ? $result->treeArray() : $result->document, 'carve' => $result->source, 'diagnostics' => findings($result->diagnostics), 'suppressed' => suppressedOf($result)];
+                return ['tree' => importTree($result), 'carve' => $result->source, 'diagnostics' => findings($result->diagnostics), 'suppressed' => suppressedOf($result)];
             case 'tree':
             case 'refused-tree':
             case 'supplied-tree':
