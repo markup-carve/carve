@@ -464,32 +464,36 @@ function runCase(array $case): array
                 return ['tree' => json_decode(Carve2::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
             case 'source-patch':
                 // applySourcePatch (C2-T-068); an engine commit without it reports the kind unsupported. The typed
-                // carve-php facade (carve-php#6885) offers it on `Carve`, not on the engine-tree `Engine`.
-                $patchClass = 'MarkupCarve\\Carve\\SourcePatch\\SourcePatch';
+                // carve-php facade (carve-php#6885) offers it on `Carve`, not on the engine-tree `Engine`, and
+                // `SourcePatchReader` decodes the patch. A carve-php commit before the error table (C2-T-080) has no
+                // reason codes to compare, so it reports the kind unsupported.
+                $readerClass = 'MarkupCarve\\Carve\\SourcePatch\\SourcePatchReader';
                 $api = method_exists(Carve2::class, 'applySourcePatch') ? Carve2::class : TYPED_CARVE;
-                if (!method_exists($api, 'applySourcePatch') || !method_exists($patchClass, 'fromArray')) {
+                if (!method_exists($api, 'applySourcePatch') || !method_exists($readerClass, 'read')
+                    || !enum_exists('MarkupCarve\\Carve\\SourcePatch\\SourcePatchErrorReason')) {
                     return ['unsupported' => 'applySourcePatch is not offered'];
                 }
-                return ['carve' => $api::applySourcePatch($source, $patchClass::fromArray($case['sourcePatch']))];
+                return ['carve' => $api::applySourcePatch($source, (new $readerClass())->read($case['sourcePatch']))];
             case 'reversible-patch':
-                // applyReversibleTreePatch (C2-T-071).
-                $patchClass = 'MarkupCarve\\Carve\\ReversiblePatch\\ReversibleTreePatch';
-                if (!method_exists($patchClass, 'fromJson')) {
+                // applyReversibleTreePatch (C2-T-071); `ReversibleTreePatchReader` decodes the patch.
+                $readerClass = 'MarkupCarve\\Carve\\ReversiblePatch\\ReversibleTreePatchReader';
+                if (!method_exists($readerClass, 'fromJson')) {
                     return ['unsupported' => 'applyReversibleTreePatch is not offered'];
                 }
+                $reader = new $readerClass();
                 if (method_exists(Carve2::class, 'applyReversibleTreePatch')) {
-                    $patch = $patchClass::fromJson($case['reversiblePatchJson']);
+                    $patch = $reader->fromJson($case['reversiblePatchJson']);
                     $tree = Carve2::applyReversibleTreePatch(positionlessTree($source), $patch, $case['direction']);
                     return ['tree' => json_decode(Carve2::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
                 }
-                // The typed facade takes a typed tree and a `PatchDirection`; `parse()` refuses an unknown direction.
-                $directionClass = 'MarkupCarve\\Carve\\ReversiblePatch\\PatchDirection';
-                if (!method_exists(TYPED_CARVE, 'applyReversibleTreePatch') || !method_exists($directionClass, 'parse')) {
+                // The typed facade takes a typed tree and a `PatchDirection`; the reader's `direction()` refuses an
+                // unknown direction.
+                if (!method_exists(TYPED_CARVE, 'applyReversibleTreePatch') || !method_exists($readerClass, 'direction')) {
                     return ['unsupported' => 'applyReversibleTreePatch is not offered'];
                 }
                 $typed = TYPED_CARVE;
-                $direction = $directionClass::parse($case['direction']);
-                $patch = $patchClass::fromJson($case['reversiblePatchJson']);
+                $direction = $reader->direction($case['direction']);
+                $patch = $reader->fromJson($case['reversiblePatchJson']);
                 $tree = $typed::decodeTree(Carve2::encodeTree(positionlessTree($source)));
                 $tree = $typed::applyReversibleTreePatch($tree, $patch, $direction);
                 return ['tree' => json_decode($typed::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
