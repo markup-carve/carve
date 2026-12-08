@@ -84,6 +84,7 @@ function spawnEngine(engine, cases, timeoutMs) {
 }
 
 const crashes = []
+const contracts = {}
 // Records per case, or per-case failure records found by bisecting a failed batch.
 function runEngine(engine, cases) {
   if (!cases.length) return []
@@ -134,6 +135,12 @@ const lineOf = (source, offset) => {
   const prefix = Buffer.from(source, 'utf8').subarray(0, offset).toString('utf8')
   return prefix.split(/\r\n|\r|\n/).length
 }
+// The root astVersion is the engine's tree contract (C2-A-014), the same for every input: it is compared once per
+// run (`contracts`), so one engine still on an older contract does not split every tree.
+const treeKey = tree => {
+  const { astVersion, ...rest } = tree ?? {}
+  return { contract: astVersion, key: JSON.stringify(sortKeys(rest)) }
+}
 const findingKeys = (source, diagnostics) => (diagnostics ?? [])
   .map(d => `${d.code}@${d.line ?? (d.range ? lineOf(source, d.range.startOffset) : '?')}`).sort()
 const LOSS = new Set(['structure-unspellable', 'field-unspellable', 'writer-refused'])
@@ -152,7 +159,11 @@ function viewOf(engine, input, [parse, render, format, lint]) {
     return pick(rec)
   }
   const view = {
-    tree: value(parse, r => JSON.stringify(sortKeys(r.tree))),
+    tree: value(parse, r => {
+      const { contract, key } = treeKey(r.tree)
+      contracts[engine] ??= contract
+      return key
+    }),
     parsediag: value(parse, r => (r.diagnostics ?? []).map(d => d.code).sort().join(' ')),
     html: value(render, r => r.html),
     fmt: value(format, r => r.carve),
@@ -340,6 +351,8 @@ if (flag('timing')) timingRows = timing()
 const baseline = runInputs(pool.slice(0, 60).map(doc => doc.source))
 const agreeing = baseline.filter(v => CROSS.every(t => !crossPattern(v, t).includes('|'))).length
 console.log(`fuzz-nightly: ${agreeing} of ${baseline.length} unmutated seed inputs agree on every target`)
+const contractLine = ENGINES.map(e => `${e} ${contracts[e] ?? '?'}`).join(', ')
+if (new Set(ENGINES.map(e => contracts[e])).size > 1) console.log(`fuzz-nightly: the engines write different tree contracts (astVersion: ${contractLine}); trees are compared without it`)
 if (agreeing < baseline.length * 0.3) fail(`only ${agreeing} of ${baseline.length} seed inputs agree; the harness is suspect`)
 
 const record = (target, pattern, input, extra = {}) => {
@@ -430,7 +443,7 @@ for (const c of crashes) {
 }
 const report = {
   schema: 2, seed, budgetMinutes: budgetMs / 60_000, elapsedSeconds: Math.round((Date.now() - started) / 1000),
-  engines, enginesLine, stats, groups: [...groups.values()].sort((a, b) => b.hits - a.hits),
+  engines, enginesLine, contracts, stats, groups: [...groups.values()].sort((a, b) => b.hits - a.hits),
   crashes: [...crashGroups.values()], timing: timingRows,
   ...(timingRows ? { timingSizes: option('timing-sizes', '2000,8000,32000,128000') } : {}),
 }
