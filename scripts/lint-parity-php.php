@@ -25,7 +25,11 @@ foreach ($cases as $case) {
             if (empty($case['allChannels']) && $d->channel !== 'lint') {
                 continue;
             }
-            $list[] = ['code' => $d->code, 'start' => $d->startOffset, 'end' => $d->endOffset, 'message' => $d->message];
+            // carve-php 0.2.1 (carve-php#6884) holds the range as `?ByteRange $range`; earlier engines use -1 for none.
+            $range = property_exists($d, 'range') ? $d->range : null;
+            $start = property_exists($d, 'range') ? ($range->startOffset ?? -1) : $d->startOffset;
+            $end = property_exists($d, 'range') ? ($range->endOffset ?? -1) : $d->endOffset;
+            $list[] = ['code' => $d->code, 'start' => $start, 'end' => $end, 'message' => $d->message];
         }
         $out[] = $list;
     } catch (Throwable $e) {
