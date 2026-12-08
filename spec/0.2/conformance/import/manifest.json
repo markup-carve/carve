@@ -789,7 +789,6 @@
           "test-djot-38e404e76c",
           "test-djot-397a92a116",
           "test-djot-3a4ebd3ab7",
-          "test-djot-3a52bad6ca",
           "test-djot-3b046e2f0f",
           "test-djot-3b6b9140bd",
           "test-djot-3d10409c09",
@@ -802,7 +801,6 @@
           "test-djot-453449dea0",
           "test-djot-45817fa0f7",
           "test-djot-458f185a60",
-          "test-djot-46a26e0355",
           "test-djot-49cbfa75d5",
           "test-djot-4a1228fc07",
           "test-djot-4a5abe96c0",
@@ -813,7 +811,6 @@
           "test-djot-4e0730152f",
           "test-djot-4ed631c5fa",
           "test-djot-4f86f11c94",
-          "test-djot-50b4547290",
           "test-djot-517a558c9c",
           "test-djot-52011897c9",
           "test-djot-5244fa8b8c",
@@ -891,7 +888,6 @@
           "test-djot-ad84c369a0",
           "test-djot-aeb1b0ce6e",
           "test-djot-b15c7e8cbd",
-          "test-djot-b2606f0f5a",
           "test-djot-b3ad718f8a",
           "test-djot-b81bdfabfa",
           "test-djot-b8f45bd699",
@@ -1011,6 +1007,10 @@
           "ticket-carve-7439",
           "ticket-carve-7508",
           "ticket-carve-7573",
+          "ticket-carve-7815-3a52bad6ca",
+          "ticket-carve-7815-46a26e0355",
+          "ticket-carve-7815-50b4547290",
+          "ticket-carve-7815-b2606f0f5a",
           "ticket-carve-js-6205",
           "ticket-carve-php-6504",
           "ticket-carve-php-6606-note-heading"
@@ -1844,18 +1844,20 @@
         },
         {
           "id": "djot-nested-start-list",
-          "summary": "Cases harvested from tests/Import/DjotNestedStartList7506Test.php",
+          "summary": "Djot items that open with a list after a blank line keep the list tight (djot.js 0.3.2)",
           "cases": [
-            "test-djot-3a52bad6ca",
-            "test-djot-46a26e0355",
-            "test-djot-50b4547290",
-            "test-djot-b2606f0f5a"
+            "ticket-carve-7815-3a52bad6ca",
+            "ticket-carve-7815-46a26e0355",
+            "ticket-carve-7815-50b4547290",
+            "ticket-carve-7815-b2606f0f5a"
           ],
-          "tickets": [],
+          "tickets": [
+            "markup-carve/carve#7815"
+          ],
           "fails": {
             "js": 0,
-            "php": 4,
-            "rs": 0
+            "php": 0,
+            "rs": 4
           }
         },
         {
