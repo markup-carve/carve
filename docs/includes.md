@@ -1151,6 +1151,12 @@ the glossary, and <code v-pre>{{ ../../etc/passwd }}</code> gives
   working directory of the process, which may be `/` or a home folder. The
   command line turns `--include-root .` into an absolute path before handing it
   on, which is allowed: the root has to be absolute, not written that way.
+- **The root is checked first.** An empty `--include-root`, or one that names
+  a file or a path that does not exist, is refused with `usage` (status 2)
+  before any document is read, even when the document has no include
+  (`C2-T-018`). Before 0.2.1 the JavaScript and PHP engines accepted an empty
+  value, and the JavaScript engine also accepted a file, as long as no include
+  needed the root.
 - **String input has no default.** A library call that converts a string has
   no document path, so it gets no root and no resolver unless the host gives
   one. An application never gains file access by accident.

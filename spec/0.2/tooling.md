@@ -181,7 +181,7 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 
 **C2-T-017** A failure of status 2 stops the run at its file; what earlier files wrote stays written. Otherwise the status of a run is the highest status of its files.
 
-**C2-T-018** `render`, `ast`, `lint` and `diagnostics` expand includes as C2-N-004 and C2-N-085 state, through the resolver of C2-N-012. `--no-includes` turns expansion off and `--include-root` names the root. `fmt`, `import` and `migrate-ast` expand nothing (C2-N-005), and neither does a command that reads a tree with `--from-ast`.
+**C2-T-018** `render`, `ast`, `lint` and `diagnostics` expand includes as C2-N-004 and C2-N-085 state, through the resolver of C2-N-012. `--no-includes` turns expansion off and `--include-root` names the root. A value of `--include-root` that is empty or names no existing directory is refused with the category `usage` before any document is read, whether or not the document has an include. `fmt`, `import` and `migrate-ast` expand nothing (C2-N-005), and neither does a command that reads a tree with `--from-ast`.
 
 ## Diagnostics and reports
 
@@ -415,7 +415,7 @@ These flags are outside this specification (C2-T-003): an engine that offers one
 | 1 | `import-tree-invalid` | | the importer returns a tree the reader refuses (C2-T-035) |
 | 1 | `include-unresolved` | | an include that `flatten` did not expand (C2-T-048) |
 | 1 | `flatten-changed` | | a flattened source that renders differently from the expanded tree (C2-T-048) |
-| 2 | `usage` | `CarveOptionError` | an unknown flag, a bad or missing value, a refused combination, `--write` on standard input, an include root that cannot be read |
+| 2 | `usage` | `CarveOptionError` | an unknown flag, a bad or missing value, a refused combination, `--write` on standard input, an include root that is empty, names no directory or cannot be read (C2-T-018) |
 | 2 | `input-unreadable` | | a file that is missing or unreadable, a tree in JSON that is not UTF-8 |
 | 2 | `input-invalid` | `CarveInputError` | a source longer than the `max_length` of its profile (C2-H-163) |
 | 2 | `ast-json-invalid` | `CarveTreeError`, `CarveLayoutError`, `CarvePatchError`, `CarveMergeError`, `CarveSourcePatchError`, `CarveReversiblePatchError` | a tree or sidecar the reader refuses (C2-A-188, C2-L-058), a sidecar given to `write` included (C2-W-001), a patch `applyPatch` refuses (C2-T-045), an inconsistent merge state (C2-T-063), an invalid source patch (C2-T-068), or a reversible patch refusal (C2-T-072) |

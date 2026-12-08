@@ -94,7 +94,7 @@ The Rust engine also keeps a shortcut for this, `render --quote-locale LOCALE`. 
 
 ## Files, reports and status
 
-`render`, `ast`, `lint` and `diagnostics` expand includes when a resolver and root are available. `--no-includes` turns expansion off; `--include-root PATH` supplies the root. On `render`, `ast` and `diagnostics`, `--report-includes PATH` records the files read. `--report-losses PATH` writes render or import losses, and `--strict` makes reported findings fail a `render` or `lint` run.
+`render`, `ast`, `lint` and `diagnostics` expand includes when a resolver and root are available. `--no-includes` turns expansion off; `--include-root PATH` supplies the root. The root must name an existing directory: an empty value, a file or a missing path is refused with status 2 (`usage`) before any document is read, even when the document has no include. Before 0.2.1 the JavaScript and PHP engines accepted some of these values; a script that passed one now fails up front. On `render`, `ast` and `diagnostics`, `--report-includes PATH` records the files read. `--report-losses PATH` writes render or import losses, and `--strict` makes reported findings fail a `render` or `lint` run.
 
 Status 0 means the command succeeded, 1 means a document failed a check or reported a required finding, and 2 means usage or input prevented the command from proceeding. A `lint` hint alone leaves status 0; `lint --strict` makes hints fail too. `fmt --check` returns 1 when output would change. For automation, check the status and use the JSON report rather than matching message text.
 
