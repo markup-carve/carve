@@ -12,7 +12,10 @@
         "html/tests.json"
       ],
       "expectedFails": {
-        "js": [],
+        "js": [
+          "ticket-carve-7872",
+          "ticket-carve-7872-words"
+        ],
         "php": [
           "test-html-027800ddc6",
           "test-html-053e004a45",
@@ -51,7 +54,10 @@
           "ticket-carve-7683",
           "ticket-carve-php-6396"
         ],
-        "rs": []
+        "rs": [
+          "ticket-carve-7872",
+          "ticket-carve-7872-words"
+        ]
       },
       "causes": [
         {
@@ -623,6 +629,22 @@
             "js": 0,
             "php": 0,
             "rs": 0
+          }
+        },
+        {
+          "id": "html-writer-kind-rescue",
+          "summary": "HTML import of text whose Stage B fallback pairs openers it left bare: the kind rescue of C2-W-088 writes it without loss",
+          "cases": [
+            "ticket-carve-7872",
+            "ticket-carve-7872-words"
+          ],
+          "tickets": [
+            "markup-carve/carve#7872"
+          ],
+          "fails": {
+            "js": 2,
+            "php": 0,
+            "rs": 2
           }
         }
       ],

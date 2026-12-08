@@ -1437,6 +1437,70 @@
       "origin": {
         "ticket": "markup-carve/carve#7563"
       }
+    },
+    {
+      "id": "ticket-carve-7872",
+      "format": "html",
+      "input": "<p>&lt;/#a&gt; &lt;/#b&gt; &lt;/#c&gt;</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "3.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "</#a> </#b> </#c>"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "\\<\\/\\#a> \\<\\/\\#b> \\<\\/\\#c>\n",
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-W-088"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7872"
+      }
+    },
+    {
+      "id": "ticket-carve-7872-words",
+      "format": "html",
+      "input": "<p>x &lt;/#a&gt; y &lt;/#b&gt; z &lt;/#c&gt;</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "3.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "x </#a> y </#b> z </#c>"
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "x \\<\\/\\#a> y \\<\\/\\#b> z \\<\\/\\#c>\n",
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-W-088"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7872"
+      }
     }
   ]
 }

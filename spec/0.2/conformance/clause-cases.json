@@ -125567,6 +125567,131 @@
    "carve": "a\n"
   },
   "from": []
+ },
+ {
+  "id": "CC-3429",
+  "clauses": [
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: If readback still fails, build one kind rescue candidate: take the bulk candidate and escape, in addition, every potential opener of every kind that the bare, the failed verify or the failed reported-openers-only fallback parse reported, in each leaf block where it was reported. ... Verify that complete candidate once; keep it if it reads back as the tree.",
+  "summary": "three `</#x>` texts: the fallback pairs the last two slashes, and the kind rescue escapes every slash and sigil, so the source-less tree reads back (carve#7872)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "</#a> </#b> </#c>"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "\\<\\/\\#a> \\<\\/\\#b> \\<\\/\\#c>\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3430",
+  "clauses": [
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: If readback still fails, build one kind rescue candidate: take the bulk candidate and escape, in addition, every potential opener of every kind that the bare, the failed verify or the failed reported-openers-only fallback parse reported, in each leaf block where it was reported. ... Verify that complete candidate once; keep it if it reads back as the tree.",
+  "summary": "three `</#x>` texts between words take the kind rescue too (carve#7872)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "x </#a> y </#b> z </#c>"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "x \\<\\/\\#a> y \\<\\/\\#b> z \\<\\/\\#c>\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3431",
+  "clauses": [
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: If readback still fails, build one kind rescue candidate: take the bulk candidate and escape, in addition, every potential opener of every kind that the bare, the failed verify or the failed reported-openers-only fallback parse reported, in each leaf block where it was reported. ... Verify that complete candidate once; keep it if it reads back as the tree.",
+  "summary": "three `</#x>` texts in a heading take the kind rescue in the heading (carve#7872)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "heading",
+     "level": 2,
+     "children": [
+      {
+       "type": "text",
+       "value": "</#a> </#b> </#c>"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "== \\<\\/\\#a> \\<\\/\\#b> \\<\\/\\#c>\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3432",
+  "clauses": [
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: Parse this complete fallback candidate once. Keep it if it reads back. ... It runs only where every earlier candidate fails, so a form that reads back without it keeps its bytes.",
+  "summary": "two `</#x>` texts read back after the reported-openers-only fallback, so the kind rescue does not run and the fallback bytes stay (carve#7872)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "</#a> </#b>"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "\\<\\/\\#a> \\</\\#b>\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
