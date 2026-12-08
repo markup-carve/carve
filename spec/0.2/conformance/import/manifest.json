@@ -641,9 +641,6 @@
         "js": [],
         "php": [],
         "rs": [
-          "ticket-carve-7706-list",
-          "ticket-carve-7706-row",
-          "ticket-carve-7706-table",
           "test-bbcode-0466127fc5",
           "test-bbcode-06a8dce743",
           "test-bbcode-0763f4006d",
@@ -661,7 +658,6 @@
           "test-bbcode-28f6bb0662",
           "test-bbcode-2940257d89",
           "test-bbcode-2d389a4957",
-          "test-bbcode-3709d76a62",
           "test-bbcode-37467fb770",
           "test-bbcode-3876dc4b76",
           "test-bbcode-3adcd0078c",
@@ -680,7 +676,6 @@
           "test-bbcode-7a74fdba7a",
           "test-bbcode-80bc58cbe9",
           "test-bbcode-856cdbea2b",
-          "test-bbcode-8957fda7c1",
           "test-bbcode-92383c6739",
           "test-bbcode-93df832fb4",
           "test-bbcode-94333a8ff7",
@@ -689,7 +684,6 @@
           "test-bbcode-9a4eabb917",
           "test-bbcode-9b1fe81157",
           "test-bbcode-a10bdaac72",
-          "test-bbcode-a87780cbd8",
           "test-bbcode-a8ec007688",
           "test-bbcode-ad97b70dc2",
           "test-bbcode-b2c40ed402",
@@ -713,7 +707,6 @@
           "test-bbcode-ee7cdcbc94",
           "test-bbcode-f63e32b55d",
           "test-bbcode-f7dd4d6878",
-          "test-bbcode-f998312986",
           "test-bbcode-fa1ca777d6",
           "test-bbcode-fed47e5b1a"
         ]
@@ -954,7 +947,6 @@
           "test-djot-f9369718a7",
           "test-djot-ffd3c002e7",
           "ticket-carve-7508",
-          "ticket-carve-7573",
           "ticket-carve-7815-3a52bad6ca",
           "ticket-carve-7815-46a26e0355",
           "ticket-carve-7815-50b4547290",
@@ -1921,7 +1913,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 1
+            "rs": 0
           }
         },
         {
