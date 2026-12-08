@@ -510,9 +510,7 @@ async function cliRun(c, engine) {
   const [file, ...prefix] = commands[engine]
   if (!existsSync(file) && file !== 'php') return { unsupported: `${engine} 0.2 CLI is not built` }
   const invoke = input => spawnAsync(file, [...prefix, ...(c.args ?? [])], { cwd: dir, input, timeout: 15_000 })
-  let run = await invoke(c.stdin ?? '')
-  // A refusing command can exit before Node finishes writing input it will never read.
-  if (run.error?.code === 'EPIPE') run = await invoke('')
+  const run = await invoke(c.stdin ?? '')
   if (run.error) return { error: String(run.error) }
   const diagnostics = stream => stream.split('\n').flatMap(line => {
     const match = /^(.+):(\d+):(\d+): (error|warning|hint) ([\w/-]+) /.exec(line)
@@ -547,10 +545,12 @@ function spawnAsync(file, argv, { cwd, input, timeout }) {
     }
     child.stdout.on('data', collect(out))
     child.stderr.on('data', collect(err))
-    child.stdin.on('error', e => { error ??= e })
+    // A command can exit before reading input it never needed; its status and output still stand.
+    child.stdin.on('error', e => { if (e.code !== 'EPIPE') error ??= e })
     child.on('error', e => { error ??= e })
     child.on('close', status => { clearTimeout(timer); done({ status, stdout: Buffer.concat(out).toString('utf8'), stderr: Buffer.concat(err).toString('utf8'), error }) })
-    child.stdin.end(input)
+    if (input) child.stdin.end(input)
+    else child.stdin.end()
   })
 }
 function batch(command, cmdArgs, env) {
