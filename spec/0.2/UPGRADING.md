@@ -1947,6 +1947,18 @@ After:
 
 Code that read `node.data?.["carve.identity"]?.id` reads `node.id`. A host that writes ids drops its `carve.identity` declaration. The rules on uniqueness, patches, editing sessions, merges and source patches are unchanged; they name the field now.
 
+## Part 5. Command line: `carve import` from 0.2.0 to 0.2.1
+
+In 0.2.0, `carve import` failed a file with status 1 and the category `writer-refused` when the writer reported `field-unspellable` or `structure-unspellable`, other than for the `lang` or `dir` of the document. From 0.2.1 (#7524) it writes the nearest source the writer can spell, writes every loss on standard error and exits 0 (C2-T-034). The library calls are unchanged: `importDocument` already returned that source with its report.
+
+| You run | 0.2.0 | 0.2.1 |
+| --- | --- | --- |
+| `carve import --from html t.html` on a table whose unscoped `<th>` takes the scope `col` | status 1, `writer-refused`, no source | the table source, `field-unspellable` on standard error, status 0 |
+| the same with `--strict-losses` | status 1, `render-loss`, no source | unchanged |
+| an import where the writer stops a block group (C2-W-133) | status 1, `writer-refused`, no source | unchanged |
+
+A pipeline that relied on exit 1 to catch a lossy import passes `--strict-losses`, with `--allow-loss CODE` for the codes it accepts.
+
 ## Tooling not yet shipped
 
 - Finish the loss and include reports, the include diagnostics cap and the categories of [tooling](tooling.md) that `carve` lacks. The `lint` command is shipped.

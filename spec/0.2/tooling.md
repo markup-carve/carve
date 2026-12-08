@@ -360,7 +360,7 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 
 **C2-T-033** `import` without `--from` is refused with the category `usage`. The value `html` reads the input as C2-M-001 states; `bbcode` reads it under C2-T-076 to C2-T-079. The reference engine also takes `markdown`, `gfm` and `djot` (C2-T-003).
 
-**C2-T-034** `import` applies C2-T-025 to C2-T-029 to the entries of the importer (C2-M-080) and of the writer: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source. Without it, a writer loss of C2-W-134 fails the file with the category `writer-refused`. Every other loss is written on standard error while the file writes its source, so `image-alt-unknown`, an image whose alt text is unknown (C2-W-011), never fails a file alone. Nor does `image-src-unknown`, an image with no `src` (C2-W-011). Nor does the `field-unspellable` entry of the `lang` or `dir` of the document node (C2-M-004), although it is a writer loss of C2-W-134.
+**C2-T-034** `import` applies C2-T-025 to C2-T-029 to the entries of the importer (C2-M-080) and of the writer: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source. Without it, only a `writer-refused` loss, a block group the writer stopped (C2-W-133), fails the file with the category `writer-refused` and writes no source. Every other loss is written on standard error while the file writes its source, so `image-alt-unknown`, an image whose alt text is unknown (C2-W-011), never fails a file alone. Nor does `image-src-unknown`, an image with no `src` (C2-W-011). Nor does the `field-unspellable` entry of the `lang` or `dir` of the document node (C2-M-004), although it is a writer loss of C2-W-134. Nor does any other `field-unspellable` or `structure-unspellable` entry: the source is the nearest form of C2-W-117, and the file ends with status 0. A pipeline that must fail on such a loss passes `--strict-losses`.
 
 **C2-T-035** An HTML input the importer refuses ends the run with status 2 and the category `import-input-invalid` (C2-M-006). A BBCode input the importer refuses takes the same status and category (C2-T-078). A tree of the importer that fails the reader checks (C2-A-188) is a defect of the importer, and the file ends with status 1 and the category `import-tree-invalid`.
 
@@ -389,7 +389,7 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 | Status | Category | Error | When |
 |---|---|---|---|
 | 1 | `render-loss` | `CarveRenderError`, `CarvePreservationError` | a loss under `--strict-losses` (C2-H-130, C2-M-082) or strict table preservation (C2-T-074) |
-| 1 | `writer-refused` | `CarveWriteError` | a writer loss of C2-W-134 in `fmt`, or in `import` as C2-T-034 states |
+| 1 | `writer-refused` | `CarveWriteError` | a writer loss of C2-W-134 in `fmt`, or a `writer-refused` loss of C2-W-133 in `import` (C2-T-034) |
 | 1 | `merge-conflict` | | a structural conflict result from `carve merge`, not a thrown `CarveMergeError` (C2-T-065) |
 | 1 | `import-tree-invalid` | | the importer returns a tree the reader refuses (C2-T-035) |
 | 1 | `include-unresolved` | | an include that `flatten` did not expand (C2-T-048) |

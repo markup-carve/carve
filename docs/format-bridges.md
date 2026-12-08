@@ -179,10 +179,12 @@ fields. Three flags turn the report into a gate:
 - `--max-render-losses N` caps how many entries are kept; the rest are counted
   in `suppressed`.
 
-Without `--strict-losses`, a writer loss still fails the file, with the
-category `writer-refused`, because the written source would not hold the tree.
-The `lang` or `dir` of a whole HTML page is the exception: it is only reported.
-Every other loss is reported while the source is written. An input the importer
+Without `--strict-losses`, every loss is reported while the source is written,
+and the file exits 0. Where the writer cannot spell a field or a node, it writes
+the nearest form and reports `field-unspellable` or `structure-unspellable`.
+Only a block group the writer gave up on fails the file, with the category
+`writer-refused` and no source. A script that relied on exit 1 for a lossy
+import passes `--strict-losses`. An input the importer
 cannot read at all, such as one nested deeper than a reader accepts, ends the
 run with status 2 and the category `import-input-invalid`. In the library the
 same settings are the options `strictLosses`, `allowLosses` and `maxLosses`;

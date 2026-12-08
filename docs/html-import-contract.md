@@ -76,7 +76,7 @@ What a host does with this:
 
 - To keep the facts the source cannot hold, store the tree as AST JSON beside the source, or instead of it. See [AST JSON](/ast-json).
 - To refuse such a page, check for the two writer codes, or run with `strictLosses`, which turns every loss into an error.
-- The command line does not write a source that `field-unspellable` or `structure-unspellable` makes lossy. Without `--strict-losses`, `carve import` fails that file with the category `writer-refused` and status 1, and writes the rows on standard error. The row for the `lang` or `dir` of the document (`/lang` or `/dir`) does not fail the file. The library call still returns the nearest source with its report.
+- The command line writes the nearest source too. Without `--strict-losses`, `carve import` writes the source, writes the `field-unspellable` and `structure-unspellable` rows on standard error and exits 0. A pipeline that must fail on such a row passes `--strict-losses`. Changed in 0.2.1: 0.2.0 failed the file with `writer-refused`, except for the `lang` or `dir` of the document.
 
 Changed in 0.2: 0.1 had two calls, `htmlToAst` and `htmlToCarve`, and a stated invariant that parsing the second gave the first. 0.2 returns both from one call, and the writer rows are the stated exceptions.
 
@@ -188,7 +188,7 @@ Exit statuses a script should handle:
 | --- | --- | --- |
 | 0 | none | the source was written; loss rows, if any, went to standard error |
 | 1 | `render-loss` | a loss under `--strict-losses`; no source is written |
-| 1 | `writer-refused` | the writer reported `field-unspellable` or `structure-unspellable` without `--strict-losses`, other than for the `lang` or `dir` of the document |
+| 1 | `writer-refused` | the writer gave up on a block group (`writer-refused` in the report); no source is written |
 | 1 | `import-tree-invalid` | the importer built a tree the reader refuses; this is an engine defect |
 | 2 | `import-input-invalid` | the input nests deeper than a reader accepts |
 | 2 | `usage` | a missing `--from`, an unknown adapter, or another bad flag |
