@@ -125828,7 +125828,7 @@
    "C2-W-088",
    "C2-W-125"
   ],
-  "why": "C2-W-088: Keep every escape the bulk candidate already placed, and add the C2-W-125 repairs and the braced forms (C2-W-069, C2-W-070) that the failed verify or the failed reported-openers-only fallback parse asks for. Verify that complete candidate; keep it if it reads back as the tree.",
+  "why": "C2-W-088: Keep every escape the bulk candidate already placed, and add the C2-W-125 repairs and the braced forms (C2-W-069, C2-W-070) that the failed verify or the failed reported-openers-only fallback parse asks for. Verify that complete candidate once; keep it if it reads back as the tree.",
   "summary": "two lines that each hold a strong around `a </#x*}> b`: the kind rescue takes the row-five backslash the fallback parse asks for on the second line, so both lines read back (carve#7876)",
   "kind": "write",
   "tree": {
@@ -125904,7 +125904,7 @@
    "C2-W-125",
    "C2-W-069"
   ],
-  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold.",
+  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold; the remaining loss then stands.",
   "summary": "an emphasis around a strong around `</#h>a`: the kind rescue takes the braced strong, its failed parse closes the emphasis at the slash of `</`, and the next round escapes that slash (carve#7876)",
   "kind": "write",
   "tree": {
@@ -125976,7 +125976,7 @@
    "C2-W-088",
    "C2-W-125"
   ],
-  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold.",
+  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold; the remaining loss then stands.",
   "summary": "a bare brace glued before a tag keeps the tag from forming; a repeated round takes the row-one backslash on the brace (carve#7876)",
   "kind": "write",
   "tree": {
@@ -126075,7 +126075,7 @@
    "C2-W-088",
    "C2-W-125"
   ],
-  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold.",
+  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold; the remaining loss then stands.",
   "summary": "a bare brace inside an emphasis reads on past its closer; a repeated round escapes the last brace inside the construct (row one) (carve#7876)",
   "kind": "write",
   "tree": {

@@ -73,8 +73,6 @@
           "ticket-carve-7876-strong-closer",
           "ticket-carve-7876-emphasis-strong",
           "ticket-carve-7876-emphasis-strong-lines",
-          "ticket-carve-7876-tag-brace",
-          "ticket-carve-7876-tag-brace-lines",
           "ticket-carve-7876-content-brace",
           "ticket-carve-7876-strong-slash",
           "ticket-carve-7876-brace-strong"
@@ -687,7 +685,7 @@
           "fails": {
             "js": 8,
             "php": 5,
-            "rs": 8
+            "rs": 6
           }
         }
       ],
