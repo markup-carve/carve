@@ -184,6 +184,10 @@ fn invoke_text(req: &str) -> Result<Value, Value> {
             if let Some(diagnostics) = out["error"]["diagnostics"].as_array() {
                 refused["diagnostics"] = Value::Array(diagnostics.clone());
             }
+            // The fields of the error's row of data/errors.json (C2-T-080), where the engine writes them.
+            for key in ["reason", "option", "profile", "limit", "from"] {
+                if let Some(value) = out["error"].get(key) { refused[key] = value.clone(); }
+            }
             Err(refused)
         },
     }
@@ -204,6 +208,29 @@ fn tree_from(source: &str) -> Result<Value, Value> {
     let mut tree = call(&json!({"input":source}), "parse", json!({}))?["tree"].clone();
     strip_positions(&mut tree);
     Ok(tree)
+}
+
+/// A call the engine head does not offer is refused at `/call`; the case is then unsupported, not failed.
+fn offered(result: Result<Value, Value>, call: &str) -> Result<Value, Value> {
+    match result {
+        Err(refused) if refused["error"] == "CarveOptionError" && refused["path"] == "/call" =>
+            Ok(json!({"unsupported":format!("{call} is not offered")})),
+        other => other,
+    }
+}
+
+/// applySourcePatch (C2-T-068) and applyReversibleTreePatch (C2-T-071), through the JSON boundary
+/// so the harness also builds against engine heads without the library calls.
+fn edit_patch_case(c: &Value, kind: &str) -> Result<Value, Value> {
+    let source = c["input"].as_str().or_else(|| c["source"].as_str()).unwrap_or("");
+    if kind == "source-patch" {
+        let r = offered(invoke(json!({"call":"applySourcePatch","source":source,"patch":c["sourcePatch"]})), "applySourcePatch")?;
+        return Ok(if r.get("unsupported").is_some() { r } else { json!({"carve": r["source"]}) });
+    }
+    let request = json!({"call":"applyReversibleTreePatch","tree":tree_from(source)?,
+        "patch":c["reversiblePatch"],"direction":c["direction"]});
+    let r = offered(invoke(request), "applyReversibleTreePatch")?;
+    Ok(if r.get("unsupported").is_some() { r } else { json!({"tree": r["tree"]}) })
 }
 
 fn patch_case(c: &Value, kind: &str) -> Result<Value, Value> {
@@ -344,6 +371,9 @@ fn run(c: &Value) -> Value {
             | "softBreak" | "allowLosses" | "maxLosses" | "social" | "urlPolicy"
             | "symbols" | "labels" | "includes" | "extensions" | "renderers"
             | "codeBlockRenderer")));
+    if matches!(kind, "source-patch" | "reversible-patch") {
+        return edit_patch_case(c, kind).unwrap_or_else(|refused| refused);
+    }
     let boundary = matches!(kind, "format" | "write" | "write-example" | "import" | "migrate" | "position" | "diff" | "patch" | "fingerprint" | "layout" | "view")
         || (matches!(kind, "render" | "parse" | "lint") && (c["options"].get("extensions").is_some()
             || c["options"].get("codeBlockRenderer").is_some()
@@ -479,7 +509,12 @@ fn run(c: &Value) -> Value {
                     Ok(tree) => json!({"accepted":true,"tree":tree}),
                     Err(error) => error,
                 },
-                Err(error) => json!({"accepted":false,"error":error.spec_name(),"path":error.path()}),
+                // The boundary's decodeTree carries the fields of the error's row (C2-T-080).
+                Err(error) => {
+                    let mut request = json!({"call":"decodeTree","json":source});
+                    if let Some(annotations) = c.get("annotations") { request["annotations"] = annotations.clone(); }
+                    invoke(request).err().unwrap_or_else(|| json!({"accepted":false,"error":error.spec_name(),"path":error.path()}))
+                }
             }
         }
         "equivalent" => {
