@@ -2198,13 +2198,11 @@
           "test-gfm-c26c5ac9bc",
           "test-gfm-c2ea74687d",
           "test-gfm-c5325d1c32",
-          "test-gfm-c8b3b96188",
           "test-gfm-c960172cc6",
           "test-gfm-ca056edbe9",
           "test-gfm-d254599206",
           "test-gfm-d2d2c96def",
           "test-gfm-d7b936bd7b",
-          "test-gfm-dcf3b7ad5b",
           "test-gfm-ebb381e9fc",
           "test-gfm-edfd8d8f05",
           "test-gfm-f84b587fc5",
@@ -3282,7 +3280,7 @@
           "fails": {
             "js": 0,
             "php": 15,
-            "rs": 8
+            "rs": 6
           }
         },
         {
