@@ -1541,6 +1541,8 @@ Reported: `comment-splits-table-row`, severity hint, on line 2, offsets 6 to 10.
 
 **C2-W-143** For lint, a line is blank for the rules inside its containers when it holds only spaces and tabs after the prefixes of those containers (C2-B-027). Every rule that tests for a blank line tests this. A line `>` inside a quote is blank for the rules inside the quote, although the parse does not read it as a blank line that ends the quote (C2-B-009, C2-B-032). A mark that is no container prefix is not blank: `>>` at column 1 is text (C2-B-031). The term *blank line* keeps its meaning for the parse.
 
+**C2-W-164** A lint call lists the entries of its record in source order, so every engine gives them in one sequence. Each entry has a key: the start of the range of each include node of its `includedBy` chain, from the input inward (C2-N-063), then the start of its own range in its file. Keys compare start by start, as byte offsets; where one key is the beginning of another, the shorter comes first, so the entries of an include node come before the entries of the file it reads. Entries with the same key are ordered by code, in code-point order, then by the end of their range, the earlier first. An entry without a range comes after those with one, and entries alike in all of this keep the order of the run. So for `::: note Title`, `body`, `:::`, a blank line, `{#x}` and `{{ missing.txt }}`, `fence-title-syntax` at 1:10 comes first, then `include-attributes-unused` and `include-not-found`, both at 5:1.
+
 ### Rules stated as data
 
 **C2-W-139** A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it. The data row and the catalog row say the same. Where they give different results for an input, the catalog row and the clauses it cites decide (C2-W-106, C2-W-107), and the data row is a defect. A row the file does not list keeps its engine code, and where its catalog row has `hand_written`, that field names the fact the rule needs that the line model does not give.
@@ -1662,8 +1664,8 @@ Totals over the 82 clauses: 28 ported, 8 simplified, 6 removed, 40 out of scope.
 | The sidecar | 6 | 0 | 0 | 1 |
 | Escaping | 17 | 0 | 1 | 1 |
 | `carve fmt` | 3 | 0 | 3 | 2 |
-| Diagnostics and lint | 25 | 0 | 0 | 3 |
+| Diagnostics and lint | 26 | 0 | 0 | 3 |
 | Plus attachment | 3 | 0 | 0 | 0 |
-| **Total** | **154** | **6** | **6** | **41** |
+| **Total** | **155** | **6** | **6** | **41** |
 
-The document has 154 clauses, 6 of them marked with the word "Exception", and 47 examples, 6 generated and 41 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.
+The document has 155 clauses, 6 of them marked with the word "Exception", and 47 examples, 6 generated and 41 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.
