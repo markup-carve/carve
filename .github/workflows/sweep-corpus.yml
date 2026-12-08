@@ -1,0 +1,96 @@
+name: Sweep corpus
+
+# A pull request that changes writer clauses, escape data or conformance expectations (sweep-corpus.mjs scope) replays
+# the whole frozen sweep corpus against each engine's main. Other pull requests pass at once, so the check can be
+# required. See docs/conformance.md, "Engine CI gates".
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Sweep corpus full replay (${{ matrix.engine }})
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [js, php, rs]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ENGINE: ${{ matrix.engine }}
+      ENGINE_DIR: ${{ github.workspace }}/engines/carve-${{ matrix.engine }}
+      CARVE_JS_DIR: ${{ github.workspace }}/engines/carve-js
+      CARVE_PHP_DIR: ${{ github.workspace }}/engines/carve-php
+      CARVE_RS_DIR: ${{ github.workspace }}/engines/carve-rs
+      CARGO_BUILD_JOBS: 4
+      CARGO_TARGET_DIR: ${{ github.workspace }}/.cargo-sweep-target
+      CARVE_RS_BIN: ${{ github.workspace }}/.cargo-sweep-target/debug/carve
+      CARVE_RS_READINESS_BIN: ${{ github.workspace }}/.cargo-sweep-target/debug/carve-next2-readiness
+      GATES: ${{ github.workspace }}/_gates
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # The merge commit and its first parent, the base the pull request is diffed against.
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Does this pull request need the full replay
+        id: scope
+        run: |
+          size=all
+          if test "${{ github.event_name }}" = pull_request; then size=$(node scripts/sweep-corpus.mjs scope --repo=carve --base=HEAD^1); fi
+          echo "sweep corpus: $size"
+          echo "full=$(test "$size" = all && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          mkdir -p "$GATES"
+      - uses: actions/checkout@v6
+        if: steps.scope.outputs.full == 'true'
+        with:
+          repository: markup-carve/carve-${{ matrix.engine }}
+          ref: main
+          path: engines/carve-${{ matrix.engine }}
+          submodules: ${{ matrix.engine == 'js' && 'recursive' || 'false' }}
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        if: steps.scope.outputs.full == 'true' && matrix.engine == 'php'
+        with:
+          php-version: '8.4'
+          ini-values: memory_limit=2G
+      - uses: actions/cache@v4
+        if: steps.scope.outputs.full == 'true' && matrix.engine == 'js'
+        with:
+          path: ~/.npm
+          key: sweep-corpus-npm-${{ hashFiles('engines/carve-js/package-lock.json') }}
+          restore-keys: sweep-corpus-npm-
+      - uses: actions/cache@v4
+        if: steps.scope.outputs.full == 'true' && matrix.engine == 'rs'
+        with:
+          path: .cargo-sweep-target
+          key: sweep-corpus-cargo-${{ hashFiles('scripts/next2-readiness-rs/Cargo.lock', 'engines/carve-rs/Cargo.lock') }}-${{ github.sha }}
+          restore-keys: sweep-corpus-cargo-${{ hashFiles('scripts/next2-readiness-rs/Cargo.lock', 'engines/carve-rs/Cargo.lock') }}-
+      - name: Build the engine
+        if: steps.scope.outputs.full == 'true'
+        run: scripts/engine-gates.sh build
+      - name: Replay the full sweep corpus
+        if: steps.scope.outputs.full == 'true'
+        run: scripts/engine-gates.sh sweep all
+      - name: Job summary
+        if: always() && steps.scope.outputs.full == 'true'
+        run: |
+          echo "carve-${ENGINE} main: $(git -C "$ENGINE_DIR" rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          if test -f "$GATES/sweep.md"; then cat "$GATES/sweep.md" >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.scope.outputs.full == 'true'
+        with:
+          name: sweep-corpus-${{ matrix.engine }}
+          path: _gates/
+          if-no-files-found: warn

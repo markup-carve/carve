@@ -18,10 +18,14 @@
 //                                                 every unallowed difference in the report goes on the allow list
 //   prune  --report=<file>[,<file>...] --engine=e
 //                                                 drop the allow entries of cases the full replay of e now matches
+//   scope  --repo=carve|js|php|rs --base=<ref> [--dir=<checkout>]
+//                                                 print `all` when the changes since <ref> touch the writer, its
+//                                                 escape data or the conformance expectations, else `sample`
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { resolve, dirname, basename } from 'node:path'
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -33,6 +37,36 @@ export const engines = ['js', 'php', 'rs']
 export const defaultSample = 2000
 // Larger sources are left to the bench and the readiness corpus; they would dominate the per-PR replay.
 const maxInputBytes = 32 * 1024
+
+// Each engine keeps its copy of the writer spec data under its own prefixes.
+const engineSpecData = (conformance, data, trees) => [
+  new RegExp(`^${conformance}writer-escape-`),
+  new RegExp(`^${data}(schemas/)?(escape-contexts|writer-repairs)\\.`),
+  new RegExp(`^${trees}examples-writer\\.json$`)
+]
+// Pull requests that change these paths replay the whole corpus, not the sample (docs/conformance.md).
+export const fullReplayPaths = {
+  carve: [
+    /^spec\/0\.2\/writer\.md$/,
+    /^spec\/0\.2\/data\/(escape-contexts|writer-repairs)\.json$/,
+    /^spec\/0\.2\/data\/schemas\/(escape-contexts|writer-repairs)\./,
+    /^spec\/0\.2\/trees\/examples-writer\.json$/,
+    /^spec\/0\.2\/conformance\//,
+    /^tests\/sweep-corpus\//,
+    /^scripts\/(sweep-corpus\.mjs|engine-gates\.sh|generate-writer-escape-tables\.mjs|next2-readiness[^/]*)$/,
+    /^scripts\/next2-readiness-rs\//,
+    /^\.github\/workflows\/(sweep-corpus|engine-gates)\.yml$/
+  ],
+  // carve-js pins the spec as a submodule; its data/ copies are generated from it.
+  js: [/^src\/(write[-.]|format\.ts$)/, /^scripts\/generate-writer-tables\.ts$/, /^spec$/, ...engineSpecData('data/conformance/', 'data/', 'data/trees/')],
+  php: [/^src\/Writer\//, /^src\/Output\/CarveWriter\.php$/, /^src\/Generated\/WriterTables\.php$/, /^scripts\/(WriterTableGenerator|writer-gates)\.php$/, ...engineSpecData('spec/conformance/', 'spec/data/', 'spec/trees/')],
+  rs: [/^src\/write(\/|\.rs$)/, /^src\/api\/(writer|writing)\.rs$/, /^src\/canonical_speller\.rs$/, ...engineSpecData('spec-conformance/', 'spec-data/', 'spec-trees/')]
+}
+export function fullReplayFiles(repo, files) {
+  const paths = fullReplayPaths[repo]
+  if (!paths) throw new Error(`sweep-corpus: --repo must be ${Object.keys(fullReplayPaths).join(', ')}, got ${repo}`)
+  return files.filter(file => paths.some(re => re.test(file)))
+}
 
 const jsonl = path => readFileSync(path, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line))
 const byId = rows => new Map(rows.map(row => [row.id, row]))
@@ -233,6 +267,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       for (let i = 0; i < parts; i++) writeFileSync(resolve(`${option('out')}-${i}.json`), JSON.stringify(picked.slice(i * size, (i + 1) * size)))
     } else writeFileSync(resolve(option('out')), JSON.stringify(picked))
     console.log(`sweep-corpus: ${picked.length} cases written to ${option('out')}${parts ? ` in ${parts} parts` : ''}`)
+  } else if (command === 'scope') {
+    const base = option('base')
+    if (!base) throw new Error('sweep-corpus: scope needs --base=<ref>')
+    const files = execFileSync('git', ['-C', resolve(option('dir') ?? '.'), 'diff', '--name-only', base, 'HEAD'], { encoding: 'utf8' }).split('\n').filter(Boolean)
+    const hits = fullReplayFiles(option('repo'), files)
+    for (const file of hits.slice(0, 20)) console.error(`sweep-corpus: ${file} needs the full replay`)
+    console.log(hits.length ? 'all' : 'sample')
   } else if (command === 'check') {
     const engine = option('engine')
     const cases = sample(loadCorpus(), n)
