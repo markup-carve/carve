@@ -1322,7 +1322,8 @@
       "always": false,
       "library": true,
       "clauses": [
-        "C2-M-081"
+        "C2-M-081",
+        "C2-W-104"
       ]
     },
     {

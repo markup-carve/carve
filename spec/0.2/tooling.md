@@ -191,14 +191,14 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 
 | Field | Value | Present | Clauses |
 |---|---|---|---|
-| `code` | a code of `data/lint-rules.json` | always | C2-W-106 |
-| `severity` | `hint`, `warning` or `error` | always | C2-W-105 |
-| `channel` | `parse`, `render-loss` or `lint` | always | C2-W-104 |
+| `code` | a code of `data/lint-rules.json`, or an engine code in the `import-assessment` channel | always | C2-W-106 |
+| `severity` | `hint`, `warning`, `error` or `info` | always | C2-W-105 |
+| `channel` | `parse`, `render-loss`, `lint` or `import-assessment` | always | C2-W-104 |
 | `message` | text | always | C2-A-173 |
 | `path` | an RFC 6901 pointer into the tree | where the entry is about a node | C2-A-173, C2-W-157 |
 | `range` | an object of `startOffset` and `endOffset`, in UTF-8 bytes | where the entry has a position in source | C2-A-173 |
 | `file` | the id of the included file the range is counted in | where that is not the top-level document | C2-N-063 |
-| `foreignType` | the name of the HTML node | on an entry of the importer that has one | C2-M-081 |
+| `foreignType` | the name of the HTML node, or the construct of an `import-assessment` entry | on an entry of an importer that has one | C2-M-081, C2-W-104 |
 | `includedBy` | the include chain: a list of objects of `file`, absent for the top-level document, and `range`, one per include node from the top-level document inward to the one that read `file` | on an entry that has `file` | C2-N-063, C2-N-087 |
 | `line` | the LINE of C2-T-019 | on the command line, with `range` | C2-T-019 |
 | `column` | the COLUMN of C2-T-019 | on the command line, with `range` | C2-T-019 |
