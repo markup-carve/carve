@@ -667,7 +667,6 @@
         "rs": [
           "test-bbcode-0c9e55b7f4",
           "test-bbcode-1cddcb5f2d",
-          "test-bbcode-2d389a4957",
           "test-bbcode-6b8d9fae5b",
           "test-bbcode-92383c6739",
           "test-bbcode-ad97b70dc2",
@@ -680,7 +679,6 @@
           "ticket-carve-7833-list-in-strong",
           "ticket-carve-7833-nested-blocks",
           "ticket-carve-7833-quote-in-emphasis",
-          "ticket-carve-7833-strict",
           "ticket-carve-7833-strict-allowed",
           "ticket-carve-7833-style-host",
           "ticket-carve-7833-two-inline-hosts"
