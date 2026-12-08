@@ -63,7 +63,7 @@ The `qr` extension is not part of the standard catalog. It is off unless a host 
 
 Carve 0.2 keeps its syntax fixed. An extension cannot add a delimiter or line shape. Instead it claims one of four existing core forms after the core parser has finished: an inline `:name[content]`, a one-line leaf `::name[label]`, a named div (`::: name`), or a fenced code block by its language. The QR extension needs no new parser at all: core already parses a fenced code block and records its language.
 
-An extension has two parts. The definition claims core nodes and transforms each into an extension node; the renderer turns that node into HTML. This excerpt shows the fields of the JavaScript types that this page uses:
+An extension has two parts. The definition claims core nodes and transforms each into an extension node; the renderer turns that node into structured output, which the host checks and writes as HTML. This excerpt shows the fields of the JavaScript types that this page uses:
 
 ```ts
 interface ExtensionDefinition {
@@ -78,9 +78,14 @@ interface ExtensionDefinition {
 
 interface ExtensionRenderer {
   version: string
-  render?: (node, host: ExtensionRenderHost) => string     // interactive mode
-  buildTime?: (node, host: ExtensionRenderHost) => string  // static mode
+  render?: (node, host: ExtensionRenderHost) => OutputNode     // interactive mode
+  buildTime?: (node, host: ExtensionRenderHost) => OutputNode  // static mode
+  trustedRaw?: boolean                                         // allows `raw` output nodes
 }
+
+// One output node: element(name, attributes, children), text(value), fragment(children),
+// host.blocks(nodes) or host.inlines(nodes) for child content, raw(html) from a trustedRaw renderer.
+type OutputNode = ElementOutput | TextOutput | FragmentOutput | ContentOutput | RawOutput
 ```
 
 The `claim` a transform receives depends on the claimed form. Every claim has:
@@ -93,7 +98,7 @@ The `claim` a transform receives depends on the claimed form. Every claim has:
 
 A fence claim adds `value`, the code text, and an optional `title` and `label`. A div claim adds `body`, its blocks, with the same optional `title` and `label`. An inline or leaf claim adds `children`, its inline content.
 
-A host passes the definitions as the `extensions` render option and the renderers as `renderers`, a map keyed by qualified name. The standard extension factories in `@markup-carve/carve/extensions` use the same shape: most return `{ extensions, renderers }`, which you can spread straight into the render options. The exceptions are `citations()` and `index()`: they also return `transforms`, which plain `render` refuses as an unknown option, so pass their `transforms` to `renderWithDocumentTransforms` instead ([extension contract](./extension-contract)). Other engines that implement the 0.2 extension interface follow the same claim, transform and render steps under their own function names.
+A host passes the definitions as the `extensions` render option and the renderers as `renderers`, a map keyed by qualified name. The standard extension factories in `@markup-carve/carve/extensions` use the same shape: each returns `{ extensions, renderers }`, which is itself valid render options; a document transform, as `citations()` and `index()` have, rides on a definition ([extension contract](./extension-contract)). Other engines that implement the 0.2 extension interface follow the same claim, transform and render steps under their own function names.
 
 ## Step 1: the payload conventions
 
@@ -184,6 +189,7 @@ export function buildQrPayload(type, body) {
 Try it with a few bodies (`payload-demo.mjs`):
 
 ```js
+import { element, raw } from '@markup-carve/carve/extensions'
 import { buildQrPayload } from './qr-payload.mjs'
 
 console.log(buildQrPayload('url', 'https://example.com\n'))
@@ -214,6 +220,7 @@ Keep the encoder a one-function seam, `encode(payload) -> string`, passed in by 
 A fence matcher claims a code block by its language, one language per definition. The extension therefore registers one definition for `qr` and one for each `qr-<type>`, and each gets its own qualified name, as the standard `carve.imgFence.img` and `carve.imgFence.image` do. Save it as `qr-extension.mjs`:
 
 ```js
+import { element, raw } from '@markup-carve/carve/extensions'
 import { buildQrPayload } from './qr-payload.mjs'
 
 const TYPES = ['url', 'text', 'tel', 'geo', 'sms', 'email', 'wifi', 'mecard', 'vcard']
@@ -243,9 +250,10 @@ function transform(claim) {
 export function qr({ encode }) {
   const figure = (node, host) => {
     const attrs = { ...node.attrs, classes: ['qr', ...(node.attrs?.classes ?? [])] }
-    return `<figure${host.attributes({ ...node, attrs }, { block: true })}>${encode(node.props.payload)}</figure>`
+    return element('figure', host.attributes({ ...node, attrs }, { block: true }), [raw(encode(node.props.payload))])
   }
-  const renderer = { version: '1', render: figure, buildTime: figure }
+  // trustedRaw: the host writes the encoder's SVG as it is; it vouches for the encoder.
+  const renderer = { version: '1', trustedRaw: true, render: figure, buildTime: figure }
   const languages = Object.keys(LANGUAGES)
   return {
     extensions: languages.map((language) => ({
@@ -267,7 +275,7 @@ Some points of the contract show up here:
 - The transform receives a claim with the fence language (`claim.name`), the code text (`claim.value`), the attributes and the core node. It returns one block extension node for one claimed block, and it reads nothing outside that node.
 - `fallback` is mandatory. It is core content of the same role, here the code block itself, which a reader without the extension renders instead. The attributes move to the extension node, so the fallback does not repeat them.
 - `source` is the claim's source record. It lets the Carve writer spell the node again as the original `qr` fence.
-- The renderer returns an HTML string that the host inserts unchanged. `host.attributes` writes the authored id, classes and pairs in the core order.
+- The renderer returns structured output: a `figure` element whose attributes come from `host.attributes` (the authored id, classes and pairs in the core order, as `[name, value]` pairs) and whose child is the encoder's SVG as a `raw` node. The host escapes and filters the element and writes the `raw` node unchanged, which only a renderer registered with `trustedRaw` may return.
 
 A document mixes QR blocks with other code (`doc.crv`):
 
@@ -448,15 +456,15 @@ test('a qr fence renders as a figure', () => {
 
 ## The security boundary
 
-> [!WARNING]
-> This tutorial uses the 0.2.0 renderer contract. From 0.2.1 a renderer returns structured output that the host escapes and filters instead of an HTML string (#7839); the upgrade guide, part 6, shows the same renderer in both forms.
+> [!NOTE]
+> This tutorial uses the renderer contract of Carve 0.2.1. A 0.2.0 engine took an HTML string from the renderer; the upgrade guide, part 6, shows the same renderer in both forms.
 
-An extension renderer is trusted host code. The host writes its HTML string unchanged, so the extension owns the safety of that output:
+An extension renderer is host code, but the host checks what it returns (C2-X-084) and writes it itself (C2-X-085): it escapes every text and attribute value, drops event handler attributes, tests `href`, `src` and the other URL attributes against the URL policy, filters `style`, and refuses `script`, `iframe` and the other elements it cannot check. A renderer whose output fails the check writes the fallback. Only a `raw` node escapes all of that, and only from a renderer registered with `trustedRaw`:
 
-- The QR extension only emits `<figure>` and the encoder's `<svg>`. It never puts author text into an attribute or a `<script>` without escaping. Author values flow into payload data, not into markup.
-- Use the host helpers for anything authored: `host.escapeText`, `host.escapeAttribute`, `host.attributes`, and `host.inlines` or `host.blocks` for child content. Profile restrictions and the URL policy apply inside slots and the fallback.
+- The QR extension emits a `<figure>` element and the encoder's `<svg>` as one `raw` node. Author values flow into payload data, not into markup, so the `raw` part holds nothing the author wrote unescaped.
+- Build everything else as `element` and `text` nodes and use `host.inlines` or `host.blocks` for child content. Profile restrictions and the URL policy apply inside slots, the fallback and the output elements.
 - If you sanitize the converted HTML downstream (recommended for untrusted input), allow the tags your extensions produce. The `json` content mode of `fencedRender`, used by the `chart` and `vega-lite` presets, emits a `<script type="application/json">`; QR needs none of that.
-- A host that renders untrusted documents registers only renderers it trusts.
+- A host that renders untrusted documents registers no `trustedRaw` renderer it does not trust.
 
 The escaping in Step 2 is about QR correctness, not HTML safety. Keep both. See [Security](./security) for the document-level model.
 
@@ -466,6 +474,7 @@ The QR extension claims a block. An inline extension claims `:name[content]` and
 
 ```js
 import { render } from '@markup-carve/carve'
+import { element } from '@markup-carve/carve/extensions'
 
 const badge = {
   name: 'org.example.badge',
@@ -489,10 +498,10 @@ const badge = {
 const badgeRenderer = {
   version: '1',
   render(node, host) {
-    return `<span class="badge">${host.inlines(node.children)}</span>`
+    return element('span', [['class', 'badge']], [host.inlines(node.children)])
   },
   buildTime(node, host) {
-    return `<span class="badge badge-static">${host.inlines(node.children)}</span>`
+    return element('span', [['class', 'badge badge-static']], [host.inlines(node.children)])
   },
 }
 
@@ -512,7 +521,7 @@ The program prints:
 <p><span class="badge badge-static">Ready</span></p>
 ```
 
-The fallback is plain inline content, so a reader without the extension still shows `Ready`. The renderer uses `host.inlines` to escape and render the children; never concatenate untrusted source into raw HTML. Without the extension, core renders `:badge[Ready]` as a generic span that keeps the name as a class:
+The fallback is plain inline content, so a reader without the extension still shows `Ready`. The renderer uses `host.inlines` to render the children with every core check; the host escapes the element around them. Without the extension, core renders `:badge[Ready]` as a generic span that keeps the name as a class:
 
 ::: compare
 ```crv
@@ -612,7 +621,7 @@ export function mapImageUrl(m, key) {
 
 ### Mode C: live embed (interactive, client)
 
-When the reader needs to pan and zoom, emit a provider iframe instead. OpenStreetMap needs no key. This is the interactive `render` channel; register a Mode A or Mode B `buildTime` next to it so static output still shows a map.
+When the reader needs to pan and zoom, emit a provider iframe instead. OpenStreetMap needs no key. The host refuses an `iframe` element in structured output (C2-X-084), so this channel writes the iframe as a `raw` node from a renderer registered with `trustedRaw`. This is the interactive `render` channel; register a Mode A or Mode B `buildTime` next to it so static output still shows a map.
 
 ```js
 // Mode C: an interactive OpenStreetMap embed, drawn by the reader's browser.
@@ -625,10 +634,12 @@ export function mapEmbedUrl(m) {
 ### Wiring: the same claim as QR
 
 ```js
+import { element, raw, text } from '@markup-carve/carve/extensions'
+
 function figure(node, host) {
   const m = node.props
-  const caption = m.caption ? `<figcaption>${host.escapeText(m.caption)}</figcaption>` : ''
-  return `<figure${host.attributes(node, { block: true })}>${renderMapSvg(m)}${caption}</figure>`
+  const caption = m.caption ? [element('figcaption', [], [text(m.caption)])] : []
+  return element('figure', host.attributes(node, { block: true }), [raw(renderMapSvg(m)), ...caption])
 }
 
 export function map() {
@@ -649,7 +660,8 @@ export function map() {
           fallback: [fallback], source: claim.source, ...(claim.attrs ? { attrs: claim.attrs } : {}) }
       },
     }],
-    renderers: { [name]: { version: '1', render: figure, buildTime: figure } },
+    // trustedRaw: renderMapSvg writes only checked numbers and palette constants.
+    renderers: { [name]: { version: '1', trustedRaw: true, render: figure, buildTime: figure } },
   }
 }
 ```
