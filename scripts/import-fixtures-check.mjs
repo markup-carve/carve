@@ -10,6 +10,9 @@ const spec = join(root, 'spec/0.2')
 const dir = join(spec, 'conformance/import')
 const read = path => JSON.parse(readFileSync(path, 'utf8'))
 const fail = message => { throw new Error(`import fixtures: ${message}`) }
+// A JSON value as text with object members in name order, so a reordered object reads as the same value.
+const canonical = value => JSON.stringify(value, (key, member) => member && typeof member === 'object' && !Array.isArray(member)
+  ? Object.fromEntries(Object.keys(member).sort().map(name => [name, member[name]])) : member)
 const schema = read(join(dir, 'schema.json'))
 const validate = new Ajv2020({ strict: true }).compile(schema)
 const validateTree = new Ajv2020({ strict: true }).compile(read(join(spec, 'data/ast-schema.json')))
@@ -177,7 +180,7 @@ function previousManifest() {
       try {
         for (const entry of JSON.parse(gitShow(base, `spec/0.2/conformance/import/${file}`)).cases) {
           previous.caseIds.add(entry.id)
-          previous.expected.set(entry.id, JSON.stringify(entry.expected))
+          previous.expected.set(entry.id, canonical(entry.expected))
         }
       } catch { /* a file added later holds no earlier case */ }
     }
@@ -226,7 +229,7 @@ export function checkImportFixtures() {
       for (const entry of file.cases) {
         assertCase(entry, format, group, ids, coveredRows, coveredExamples)
         formatIds.add(entry.id)
-        expected.set(entry.id, JSON.stringify(entry.expected))
+        expected.set(entry.id, canonical(entry.expected))
         if (entry.origin.sweep) {
           sweepCount++
           if (sweepOrigins.has(entry.origin.sweep)) fail(`${entry.id}: duplicate sweep input`)
