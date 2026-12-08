@@ -14,7 +14,15 @@
       "expectedFails": {
         "js": [
           "ticket-carve-7872",
-          "ticket-carve-7872-words"
+          "ticket-carve-7872-words",
+          "ticket-carve-7876-strong-closer",
+          "ticket-carve-7876-emphasis-strong",
+          "ticket-carve-7876-emphasis-strong-lines",
+          "ticket-carve-7876-tag-brace",
+          "ticket-carve-7876-tag-brace-lines",
+          "ticket-carve-7876-content-brace",
+          "ticket-carve-7876-strong-slash",
+          "ticket-carve-7876-brace-strong"
         ],
         "php": [
           "test-html-027800ddc6",
@@ -52,11 +60,22 @@
           "ticket-carve-7257",
           "ticket-carve-7681",
           "ticket-carve-7683",
+          "ticket-carve-7876-emphasis-strong",
+          "ticket-carve-7876-emphasis-strong-lines",
+          "ticket-carve-7876-content-brace",
+          "ticket-carve-7876-strong-slash",
+          "ticket-carve-7876-brace-strong",
           "ticket-carve-php-6396"
         ],
         "rs": [
           "ticket-carve-7872",
-          "ticket-carve-7872-words"
+          "ticket-carve-7872-words",
+          "ticket-carve-7876-strong-closer",
+          "ticket-carve-7876-emphasis-strong",
+          "ticket-carve-7876-emphasis-strong-lines",
+          "ticket-carve-7876-content-brace",
+          "ticket-carve-7876-strong-slash",
+          "ticket-carve-7876-brace-strong"
         ]
       },
       "causes": [
@@ -645,6 +664,28 @@
             "js": 2,
             "php": 0,
             "rs": 2
+          }
+        },
+        {
+          "id": "html-writer-repair-loop",
+          "summary": "HTML import whose kind rescue still loses a node: C2-W-088 adds the C2-W-125 repairs and braced forms the failed parses ask for and repeats until the text reads back",
+          "cases": [
+            "ticket-carve-7876-strong-closer",
+            "ticket-carve-7876-emphasis-strong",
+            "ticket-carve-7876-emphasis-strong-lines",
+            "ticket-carve-7876-tag-brace",
+            "ticket-carve-7876-tag-brace-lines",
+            "ticket-carve-7876-content-brace",
+            "ticket-carve-7876-strong-slash",
+            "ticket-carve-7876-brace-strong"
+          ],
+          "tickets": [
+            "markup-carve/carve#7876"
+          ],
+          "fails": {
+            "js": 8,
+            "php": 5,
+            "rs": 6
           }
         }
       ],
