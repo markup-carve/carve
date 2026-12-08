@@ -85,7 +85,7 @@ Each node entry has `path`, `startByte`, and `endByte`, plus any facts measured 
 - `startByte` and `endByte` are a start-inclusive, end-exclusive range of the original input bytes. For a node that has `pos`, they equal `pos.startOffset` and `pos.endOffset`. A byte-order mark and every CR count as they stand.
 - Entries stand in document order, a node before the nodes inside it, comparing each path index as a number (`/children/2` before `/children/10`). No two entries share a path.
 
-`validateLayout` checks a record and throws `CarveLayoutError` with the `path` of the field it refuses, including any version other than 2.
+`write` and `writeWithDiagnostics` check a supplied record before they write and throw `CarveLayoutError` with the `path` of the field it refuses and a `reason`, including any version other than 2. They judge a fact by the type of the node its entry names in the tree they are given, and ignore an entry whose path names no node.
 
 ## Facts moved out of the tree
 

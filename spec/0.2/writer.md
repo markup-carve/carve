@@ -13,7 +13,7 @@ Conventions:
 
 ## The writer and its two gates
 
-**C2-W-001** The writer takes a tree and, optionally, the sidecar that was returned with that tree (C2-L-004). It returns Carve source. `carve fmt` parses its input with the sidecar and writes the result.
+**C2-W-001** The writer takes a tree and, optionally, the sidecar that was returned with that tree (C2-L-004). It returns Carve source. `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. A sidecar that does not fit the tree is no such record: the writer uses what holds and ignores the rest (C2-L-006, C2-L-058). `carve fmt` parses its input with the sidecar and writes the result.
 
 **C2-W-002** For every document `x` that the writer does not refuse (C2-W-016, C2-W-133), `parse(fmt(x)) == parse(x)` under the tree equality of the AST document (C2-A-161, C2-A-162). For a supplied tree `t`, `parse(write(t)) == t` holds when the writer reports no loss (C2-W-011), where spaces and tabs at the end of a line of text count as absent on both sides (C2-W-151). The source form of an extension that a writer without the extension writes is an exception (C2-X-023). A span count that no mark cell gives is another: the tree that reads back holds the mark cells the writer adds for it (C2-W-145). This is a gate on every pull request.
 

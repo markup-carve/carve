@@ -1103,3 +1103,10 @@ The maintainer ruling on #7839 (option B) replaces the HTML string an extension 
 
 - `carve-js` first (carve-js#6405): the output types, the check and serializer at the renderer call site, the render host member list, the standard renderers ported to output nodes, and the readiness driver for the fixed renderer spelling.
 - `carve-php` (carve-php#6886) and `carve-rs` (carve-rs#5625, carve-rs#5626): port after JavaScript, with the bindings that wrap a host renderer (carve-wasm, carve-py, carve-rb) and the readiness drivers.
+
+## Engine gaps from the writer layout check ruling of 8 December (#7849)
+
+The maintainer ruling on #7849 (option A) makes `write` and `writeWithDiagnostics` the calls that read a supplied sidecar (C2-W-001): a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` with the `path` and `reason` of `data/errors.json`, and nothing is written. A fact is judged by the type of the node its entry names in the given tree; an entry that names no node gets only the schema, order and range checks, and is then ignored (C2-L-058). C2-T-005 lists no `validateLayout`, so the engine-only validators leave the public API. The readiness runners replay the layout fixtures through `writeWithDiagnostics` of the tree of their source. Clause cases CC-3412 to CC-3426 refuse each malformed layout fixture on `write`; CC-3427 and CC-3428 pin the facts the writer ignores. Measured on `carve-js` `main` `436205df`: `write` refuses none of CC-3412 to CC-3426, and its `validateLayout` with the tree gives the pinned reason and path for all fifteen but also refuses CC-3427 and CC-3428.
+
+- `carve-js` first: run the layout reader inside `write` and `writeWithDiagnostics`, judge C2-L-020 and C2-L-027 only on entries whose node type defines the fact, and remove `validateLayout` from the public exports.
+- `carve-php` and `carve-rs`: the same check in the writer with the reason codes of `data/errors.json`, and remove `Carve::validateLayout` and `validate_layout` from the public API.

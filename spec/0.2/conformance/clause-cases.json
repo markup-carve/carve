@@ -124602,6 +124602,971 @@
    "stderrCategory": null
   },
   "from": []
+ },
+ {
+  "id": "CC-3412",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-056"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-056: Under `\"base64\"`, `source` holds those bytes in the base64 alphabet of RFC 4648, section 4, with padding,",
+  "summary": "a write call refuses a base64 sidecar whose source is no base64",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "aÿb"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "base64",
+   "source": "aÿb",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": []
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/source",
+    "reason": "invalid-encoding"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3413",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-007"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-007: The sidecar is an object with six required fields and no others:",
+  "summary": "a write call refuses a sidecar with an encoding other than utf-8 and base64",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "ab"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "latin1",
+   "source": "ab",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": []
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/encoding",
+    "reason": "invalid-record"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3414",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-057",
+   "C2-L-058"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-057: `headerRows` on the entry of a delimited table is the effective count of a valid `header-rows` attribute the source gave (C2-B-209, C2-B-221), 0 included. C2-L-058: an entry whose path names no node of that tree is judged only by C2-L-011, C2-L-012 and the schema.",
+  "summary": "a write call refuses a negative headerRows even on an entry that names no node",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startByte": 0,
+     "endByte": 0,
+     "headerRows": -1
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/nodes/0/headerRows",
+    "reason": "invalid-record"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3415",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-011",
+   "C2-L-058"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-011: No two entries have the same path. C2-L-058: The `path` of the `CarveLayoutError` names the field that breaks the check, and of two entries or two wraps out of order the later one.",
+  "summary": "a write call refuses two entries with one path and names the later one",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "> a\n",
+   "lineEndings": "lf",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startByte": 0,
+     "endByte": 3,
+     "fenced": true
+    },
+    {
+     "path": "/children/0",
+     "startByte": 0,
+     "endByte": 3,
+     "fenced": false
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/nodes/1/path",
+    "reason": "entry-order"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3416",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-027"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-027: `openerRaw` and `closerRaw` come as a pair.",
+  "summary": "a write call refuses an openerRaw without closerRaw on a code block",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "code_block",
+     "value": "x\n"
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "```\nx\n```\n",
+   "lineEndings": "lf",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startByte": 0,
+     "endByte": 9,
+     "openerRaw": "```"
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/nodes/0",
+    "reason": "unpaired-raw"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3417",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-056"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-056: `encoding` is `\"base64\"` exactly when the input was given as bytes that are not well-formed UTF-8 (C2-B-218), and `\"utf-8\"` for every other input.",
+  "summary": "a write call refuses a base64 sidecar whose bytes are well-formed UTF-8",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "base64",
+   "source": "YQ==",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startByte": 0,
+     "endByte": 1
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/encoding",
+    "reason": "invalid-encoding"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3418",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-008"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-008: A reader refuses a sidecar version it does not implement.",
+  "summary": "a write call refuses a sidecar version it does not implement",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 3,
+   "encoding": "utf-8",
+   "source": "a",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": []
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/version",
+    "reason": "unsupported-version"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3419",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-007"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-007: The sidecar is an object with six required fields and no others:",
+  "summary": "a write call refuses an unknown top-level field of the sidecar",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "a",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": [],
+   "extra": true
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/extra",
+    "reason": "invalid-record"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3420",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-009"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-009: It has no other fields.",
+  "summary": "a write call refuses an unknown field of a node entry",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "a",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startByte": 0,
+     "endByte": 1,
+     "extra": 1
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/nodes/0/extra",
+    "reason": "invalid-record"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3421",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-010"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-010: `path` is an RFC 6901 JSON Pointer into the tree.",
+  "summary": "a write call refuses an entry path that is no JSON Pointer",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "a",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "children/0",
+     "startByte": 0,
+     "endByte": 1
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/nodes/0/path",
+    "reason": "invalid-record"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3422",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-012"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-012: A range never exceeds the byte length of the input.",
+  "summary": "a write call refuses a range past the end of the source",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "a",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startByte": 0,
+     "endByte": 2
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/nodes/0/endByte",
+    "reason": "invalid-range"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3423",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-020",
+   "C2-L-058"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-020: `wraps` on a cell entry is a list of objects, sorted by `line`, then `row`, then `col`. C2-L-058: The `path` of the `CarveLayoutError` names the field that breaks the check, and of two entries or two wraps out of order the later one.",
+  "summary": "a write call refuses the wraps of a cell out of line order and names the later wrap",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "type": "table_column"
+      }
+     ],
+     "children": [
+      {
+       "type": "table_body",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "a b c"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "| a |\n+ b |\n+ c |\n",
+   "lineEndings": "lf",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0/children/0/children/0/children/0",
+     "startByte": 1,
+     "endByte": 16,
+     "wraps": [
+      {
+       "line": 2,
+       "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+       "offset": 4
+      },
+      {
+       "line": 1,
+       "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+       "offset": 2
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/nodes/0/wraps/1/line",
+    "reason": "invalid-wraps"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3424",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-028"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-028: No fact records a leading or a trailing pipe, since a row always starts and ends with a pipe (C2-B-166).",
+  "summary": "a write call refuses a leadingPipe fact, which no entry has",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "a",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startByte": 0,
+     "endByte": 1,
+     "leadingPipe": true
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/nodes/0/leadingPipe",
+    "reason": "invalid-record"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3425",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-055"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-055: An include entry may carry `optionSpelling`, a closed object keyed by the option names of `data/include-options.json`;",
+  "summary": "a write call refuses an optionSpelling key that is no include option",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "a",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startByte": 0,
+     "endByte": 1,
+     "optionSpelling": {
+      "unknown": "x"
+     }
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/nodes/0/optionSpelling/unknown",
+    "reason": "invalid-record"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3426",
+  "clauses": [
+   "C2-W-001",
+   "C2-L-020",
+   "C2-L-058"
+  ],
+  "why": "C2-W-001: `write` and `writeWithDiagnostics` read a supplied sidecar as a reader does before they write: a record that `data/layout-schema.json`, C2-L-008 or C2-L-058 refuses throws `CarveLayoutError` (C2-T-040), and nothing is written. C2-L-020: `wraps` on a cell entry is a list of objects, sorted by `line`, then `row`, then `col`. C2-L-058: The `path` of the `CarveLayoutError` names the field that breaks the check, and of two entries or two wraps out of order the later one.",
+  "summary": "a write call refuses two wraps of one row out of col order and names the later wrap",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "type": "table_column"
+      },
+      {
+       "type": "table_column"
+      }
+     ],
+     "children": [
+      {
+       "type": "table_body",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "a b c"
+              }
+             ]
+            }
+           ],
+           "colspan": 2
+          },
+          {
+           "type": "table_cell",
+           "header": false,
+           "span": "colspan",
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "| a | < |\n+ b | c |\n",
+   "lineEndings": "lf",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0/children/0/children/0/children/0",
+     "startByte": 1,
+     "endByte": 18,
+     "wraps": [
+      {
+       "line": 1,
+       "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+       "offset": 4,
+       "col": 1
+      },
+      {
+       "line": 1,
+       "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+       "offset": 2,
+       "col": 0
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "refusal": {
+    "error": "CarveLayoutError",
+    "path": "/nodes/0/wraps/1/col",
+    "reason": "invalid-wraps"
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3427",
+  "clauses": [
+   "C2-L-058"
+  ],
+  "why": "C2-L-058: A reader also refuses a record that breaks C2-L-011, C2-L-012, C2-L-020, C2-L-027 or C2-L-056, judging a fact only on an entry whose node type defines it. ... A writer ignores an entry whose path names no node of the tree, and a fact that is not defined for the type of the node its entry names (C2-L-006).",
+  "summary": "a write call ignores unsorted wraps on a paragraph entry, since a paragraph defines no wraps",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "a",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startByte": 0,
+     "endByte": 1,
+     "wraps": [
+      {
+       "line": 2,
+       "path": "/children/0",
+       "offset": 0
+      },
+      {
+       "line": 1,
+       "path": "/children/0",
+       "offset": 0
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "a\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3428",
+  "clauses": [
+   "C2-L-058"
+  ],
+  "why": "C2-L-058: an entry whose path names no node of that tree is judged only by C2-L-011, C2-L-012 and the schema. ... A writer ignores an entry whose path names no node of the tree,",
+  "summary": "a write call ignores an unpaired openerRaw on an entry that names no node",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "a",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startByte": 0,
+     "endByte": 1
+    },
+    {
+     "path": "/children/3",
+     "startByte": 0,
+     "endByte": 1,
+     "openerRaw": "```"
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "a\n"
+  },
+  "from": []
  }
 ]
 }
