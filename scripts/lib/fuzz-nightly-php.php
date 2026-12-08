@@ -14,6 +14,22 @@ if (!$engine || !is_file($engine . '/vendor/autoload.php')) {
 }
 require $engine . '/vendor/autoload.php';
 
+/**
+ * The imported tree as decoded JSON: `treeArray()` or the `document` field of earlier engines, else the typed tree of
+ * carve-php 0.2.1 (carve-php#6887), encoded.
+ */
+function importTree(object $result): array
+{
+    if (method_exists($result, 'treeArray')) {
+        return $result->treeArray();
+    }
+    if (property_exists($result, 'document')) {
+        return $result->document;
+    }
+
+    return json_decode(\MarkupCarve\Carve\Carve::encodeTree($result->tree), true, 100000, JSON_THROW_ON_ERROR);
+}
+
 function fuzzRun(array $case): array
 {
     $started = hrtime(true);
@@ -33,7 +49,7 @@ function fuzzRun(array $case): array
             'lint' => ['diagnostics' => array_map(static fn ($d) => $d->toArray(), Carve::lint($source))],
             'import' => (static function () use ($case): array {
                 $result = Carve::importHtml($case['html']);
-                return ['carve' => $result->source, 'tree' => method_exists($result, 'treeArray') ? $result->treeArray() : $result->document];
+                return ['carve' => $result->source, 'tree' => importTree($result)];
             })(),
             default => ['unsupported' => $case['kind']],
         };
