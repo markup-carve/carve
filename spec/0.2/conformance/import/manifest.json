@@ -1039,6 +1039,21 @@
           }
         },
         {
+          "id": "djot-fence-in-item-paragraph",
+          "summary": "A Djot fence line that goes on in a list item paragraph is paragraph text",
+          "cases": [
+            "ticket-carve-rs-5673"
+          ],
+          "tickets": [
+            "markup-carve/carve-rs#5673"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 0
+          }
+        },
+        {
           "id": "djot-block-attributes",
           "summary": "Cases harvested from import/test/djot-block-attributes-7402.test.ts",
           "cases": [
