@@ -2318,11 +2318,9 @@
           "test-gfm-a33ffae3bf",
           "test-gfm-ae7fd75711",
           "test-gfm-b3b3811d5e",
-          "test-gfm-be97e5eac7",
           "test-gfm-c26c5ac9bc",
           "test-gfm-c2ea74687d",
           "test-gfm-c5325d1c32",
-          "test-gfm-c960172cc6",
           "test-gfm-ca056edbe9",
           "test-gfm-d254599206",
           "test-gfm-d2d2c96def",
@@ -2678,7 +2676,7 @@
           "fails": {
             "js": 0,
             "php": 3,
-            "rs": 2
+            "rs": 0
           }
         },
         {
