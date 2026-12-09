@@ -227,6 +227,51 @@
       "after": "b\n\na\n\na\n",
       "options": {},
       "expected": {"html": "<ins class=\"carve-diff\">\n  <p>b</p>\n</ins>\n<p>a</p>\n<ins class=\"carve-diff\">\n  <p>a</p>\n</ins>"}
+    },
+    {
+      "id": "DR-026",
+      "summary": "a new first paragraph of a list item holding blocks is tight text on the item line, marked inline",
+      "clauses": ["C2-H-219"],
+      "before": "- ```\n  x\n  ```\n",
+      "after": "- new\n\n  ```\n  x\n  ```\n",
+      "options": {},
+      "expected": {"html": "<ul>\n  <li><ins class=\"carve-diff\">new</ins>\n    <pre><code>x\n</code></pre>\n  </li>\n</ul>"}
+    },
+    {
+      "id": "DR-027",
+      "summary": "a new tight lead stays on the item line when the old lead block is deleted in the same step",
+      "clauses": ["C2-H-219"],
+      "before": "- ```\n  old\n  ```\n\n  tail\n",
+      "after": "- new\n\n  tail\n",
+      "options": {},
+      "expected": {"html": "<ul>\n  <li><ins class=\"carve-diff\">new</ins>\n    <del class=\"carve-diff\">\n      <pre><code>old\n</code></pre>\n    </del>\n    <p>tail</p>\n  </li>\n</ul>"}
+    },
+    {
+      "id": "DR-028",
+      "summary": "a task item whose first block is code keeps its checkbox on the item line",
+      "clauses": ["C2-H-219"],
+      "before": "- [ ] ```\n      old\n      ```\n\n      - a\n",
+      "after": "- [ ] ```\n      old\n      ```\n",
+      "options": {},
+      "expected": {"html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"Task\"> \n    <pre><code>old\n</code></pre>\n    <del class=\"carve-diff\">\n      <ul>\n        <li>a</li>\n      </ul>\n    </del>\n  </li>\n</ul>"}
+    },
+    {
+      "id": "DR-029",
+      "summary": "a heading added inside a list item renders without a section wrapper",
+      "clauses": ["C2-H-219"],
+      "before": "- a\n",
+      "after": "- a\n\n  # h\n",
+      "options": {},
+      "expected": {"html": "<ul>\n  <li>a\n    <ins class=\"carve-diff\">\n      <h1 id=\"h\">h</h1>\n    </ins>\n  </li>\n</ul>"}
+    },
+    {
+      "id": "DR-030",
+      "summary": "a task item lead that gains attributes keeps its paragraph element with the text change marked inside",
+      "clauses": ["C2-H-219"],
+      "before": "- [ ] old\n",
+      "after": "- [ ] {.c}\n      new\n",
+      "options": {},
+      "expected": {"html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"new\"> <p class=\"c\"><del class=\"carve-diff\">old</del><ins class=\"carve-diff\">new</ins></p></li>\n</ul>"}
     }
   ]
 }
