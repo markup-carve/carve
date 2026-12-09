@@ -9,8 +9,10 @@ test.after(() => highlighter.dispose())
 function tokenAt(source, needle, theme) {
   const at = source.indexOf(needle)
   assert.ok(at >= 0, needle)
+  // As in docs/.vitepress/config.ts: a cold first line can pass Shiki's 500 ms
+  // limit, and a timed-out scope pass crashes includeExplanation.
   const lines = highlighter.codeToTokensBase(source, {
-    lang: 'carve', theme, includeExplanation: 'scopeName',
+    lang: 'carve', theme, includeExplanation: 'scopeName', tokenizeTimeLimit: 0,
   })
   for (const token of lines.flat()) {
     if (at < token.offset || at >= token.offset + token.content.length) continue
@@ -76,7 +78,7 @@ for (const theme of ['github-dark', 'github-light']) {
   test(`${theme}: wrapped link and image reference labels keep their color`, () => {
     for (const source of ['See [text][two\nlines] now', 'See ![alt][two\nlines] now']) {
       const lines = highlighter.codeToTokensBase(source, {
-        lang: 'carve', theme, includeExplanation: 'scopeName',
+        lang: 'carve', theme, includeExplanation: 'scopeName', tokenizeTimeLimit: 0,
       })
       const label = ['two', 'lines'].map((part, line) => {
         const token = lines[line].find(token => token.content === part)
