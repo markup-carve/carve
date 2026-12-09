@@ -126974,6 +126974,90 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3487",
+  "clauses": [
+   "C2-B-242",
+   "C2-B-245",
+   "C2-B-248"
+  ],
+  "why": "C2-B-242: Test a standalone plus against the open stack at the start of its line, after an opaque body, an open line block and a table continuation row have had their turn (C2-B-123, C2-B-131, C2-B-175), before line ownership closes a container (C2-B-025, C2-B-026).",
+  "summary": "a column-0 plus under an item with an open fence reads as a blank body line and keeps the next line in the fence (carve#7873)",
+  "kind": "render",
+  "input": "- ```\n  x\n+\ny\n",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>\n    <pre><code>x\n\ny\n</code></pre>\n  </li>\n</ul>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3488",
+  "clauses": [
+   "C2-B-242",
+   "C2-B-245",
+   "C2-B-248"
+  ],
+  "why": "C2-B-242: Test a standalone plus against the open stack at the start of its line, after an opaque body, an open line block and a table continuation row have had their turn (C2-B-123, C2-B-131, C2-B-175), before line ownership closes a container (C2-B-025, C2-B-026).",
+  "summary": "the formatter writes a column-0 plus inside an open fence of an item as a blank body line (carve#7873)",
+  "kind": "format",
+  "input": "- ```\n  x\n+\ny\n",
+  "options": {},
+  "expected": {
+   "carve": "- ```\n  x\n\n  y\n  ```\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3489",
+  "clauses": [
+   "C2-B-242",
+   "C2-B-245",
+   "C2-B-248"
+  ],
+  "why": "C2-B-242: Test a standalone plus against the open stack at the start of its line, after an opaque body, an open line block and a table continuation row have had their turn (C2-B-123, C2-B-131, C2-B-175), before line ownership closes a container (C2-B-025, C2-B-026).",
+  "summary": "a column-0 plus under a quote with an open fence keeps the fence open in the quote (carve#7873)",
+  "kind": "render",
+  "input": "> ```\n> x\n+\ny\n",
+  "options": {},
+  "expected": {
+   "html": "<blockquote>\n  <pre><code>x\n\ny\n</code></pre>\n</blockquote>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3490",
+  "clauses": [
+   "C2-B-242",
+   "C2-B-245",
+   "C2-B-248"
+  ],
+  "why": "C2-B-242: Test a standalone plus against the open stack at the start of its line, after an opaque body, an open line block and a table continuation row have had their turn (C2-B-123, C2-B-131, C2-B-175), before line ownership closes a container (C2-B-025, C2-B-026).",
+  "summary": "a column-0 plus under an item with an open comment block keeps the next line in the comment (carve#7873)",
+  "kind": "format",
+  "input": "- %%%\n  x\n+\ny\n",
+  "options": {},
+  "expected": {
+   "carve": "- %%%\n  x\n\n  y\n  %%%\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3491",
+  "clauses": [
+   "C2-B-242",
+   "C2-B-024"
+  ],
+  "why": "C2-B-024: An open stanza of a line block takes lazy lines as an open paragraph does, as in 0.1, except a heading, a quote, an attribute line and a definition, which end the stanza",
+  "summary": "an open stanza takes a column-0 plus as a lazy line before the plus is tested (carve#7873)",
+  "kind": "render",
+  "input": "- ::: |\n  a\n+\nb\n",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>\n    <div class=\"line-block\">\n      <p>a<br>\n+<br>\nb</p>\n    </div>\n  </li>\n</ul>"
+  },
+  "from": []
  }
 ]
 }
