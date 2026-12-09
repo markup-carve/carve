@@ -125904,8 +125904,8 @@
    "C2-W-125",
    "C2-W-069"
   ],
-  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold; the remaining loss then stands.",
-  "summary": "an emphasis around a strong around `</#h>a`: the kind rescue takes the braced strong, its failed parse closes the emphasis at the slash of `</`, and the next round escapes that slash (carve#7876)",
+  "why": "C2-W-088: Every row places here what it places in a round of the kind rescue; no placement waits for a later round.",
+  "summary": "an emphasis around a strong around `</#h>a`: the bare parse closes the emphasis at the slash of `</`, row five escapes that slash in the bulk candidate, and the strong keeps its bare form (carve#7876, carve#7900)",
   "kind": "write",
   "tree": {
    "type": "document",
@@ -125964,7 +125964,7 @@
   },
   "options": {},
   "expected": {
-   "carve": "/{*\\<\\/\\#h>a*}/ b\n",
+   "carve": "/*\\<\\/\\#h>a*/ b\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },
@@ -126075,8 +126075,8 @@
    "C2-W-088",
    "C2-W-125"
   ],
-  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold; the remaining loss then stands.",
-  "summary": "a bare brace inside an emphasis reads on past its closer; a repeated round escapes the last brace inside the construct (row one) (carve#7876)",
+  "why": "C2-W-088: Every row places here what it places in a round of the kind rescue; no placement waits for a later round.",
+  "summary": "a bare brace inside an emphasis reads on past its closer; the bulk candidate escapes the last brace inside the construct (row one), and the emphasis keeps its bare form (carve#7876, carve#7900)",
   "kind": "write",
   "tree": {
    "type": "document",
@@ -126146,7 +126146,7 @@
   },
   "options": {},
   "expected": {
-   "carve": "{/\\_a_\\{t=“/}”{.c} b*{t=c/}\n{/\\_a_\\{t=“/}”{.c} b*{t=c/}\n",
+   "carve": "/\\_a_\\{t=“/”{.c} b*{t=c/}\n/\\_a_\\{t=“/”{.c} b*{t=c/}\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },

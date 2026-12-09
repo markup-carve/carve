@@ -1640,7 +1640,7 @@
           }
         },
         "losses": [],
-        "carve": "/{*\\<\\/\\#h>a*}/ b\n",
+        "carve": "/*\\<\\/\\#h>a*/ b\n",
         "lossesComplete": true
       },
       "clauses": [
@@ -1723,7 +1723,7 @@
           }
         },
         "losses": [],
-        "carve": "/{*mult\\<\\/\\#h>i\nline*}/\nline*/\n",
+        "carve": "/*mult\\<\\/\\#h>i\nline*/\nline*/\n",
         "lossesComplete": true
       },
       "clauses": [
@@ -2014,7 +2014,7 @@
           }
         },
         "losses": [],
-        "carve": "{/\\_a_\\{t=“/}”{.c} b*{t=c/}\n{/\\_a_\\{t=“/}”{.c} b*{t=c/}\n",
+        "carve": "/\\_a_\\{t=“/”{.c} b*{t=c/}\n/\\_a_\\{t=“/”{.c} b*{t=c/}\n",
         "lossesComplete": true
       },
       "clauses": [
@@ -2098,7 +2098,7 @@
           }
         },
         "losses": [],
-        "carve": "{*a*\\/*} b*/\n{*a*\\/*} b*/\n",
+        "carve": "{*a*/*} b*/\n{*a*/*} b*/\n",
         "lossesComplete": true
       },
       "clauses": [
@@ -2199,7 +2199,7 @@
           }
         },
         "losses": [],
-        "carve": "\\{{*a*\\/*} b*/+\n{\\{\\*a*/*} b*\\/+\n",
+        "carve": "\\{{*a*/*} b*/+\n{{*a*/*} b*/+\n",
         "lossesComplete": true
       },
       "clauses": [

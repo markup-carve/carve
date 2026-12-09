@@ -68,12 +68,7 @@
         "rs": [
           "ticket-carve-7872",
           "ticket-carve-7872-words",
-          "ticket-carve-7876-strong-closer",
-          "ticket-carve-7876-emphasis-strong",
-          "ticket-carve-7876-emphasis-strong-lines",
-          "ticket-carve-7876-content-brace",
-          "ticket-carve-7876-strong-slash",
-          "ticket-carve-7876-brace-strong"
+          "ticket-carve-7876-strong-closer"
         ]
       },
       "causes": [
@@ -678,12 +673,13 @@
             "ticket-carve-7876-brace-strong"
           ],
           "tickets": [
-            "markup-carve/carve#7876"
+            "markup-carve/carve#7876",
+            "markup-carve/carve#7900"
           ],
           "fails": {
             "js": 8,
             "php": 5,
-            "rs": 6
+            "rs": 1
           }
         }
       ],
