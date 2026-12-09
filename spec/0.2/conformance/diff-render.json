@@ -137,6 +137,15 @@
       "after": "# H\n\nnew\n\n```\nx\n  y\n```\n",
       "options": {},
       "expected": {"html": "<section id=\"H\">\n  <h1>H</h1>\n  <p><del class=\"carve-diff\">old</del><ins class=\"carve-diff\">new</ins></p>\n  <pre><code>x\n  y\n</code></pre>\n</section>"}
+    },
+    {
+      "id": "DR-016",
+      "summary": "a dollar sign in a changed table cell is text",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": "|= Price |\n| $5 |\n",
+      "after": "|= Price |\n| $6 and $1 |\n",
+      "options": {},
+      "expected": {"html": "<table>\n  <thead>\n    <tr><th scope=\"col\">Price</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>$<del class=\"carve-diff\">5</del><ins class=\"carve-diff\">6 and $1</ins></td></tr>\n  </tbody>\n</table>"}
     }
   ]
 }
