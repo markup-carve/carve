@@ -818,6 +818,788 @@
       "origin": {
         "ticket": "markup-carve/carve#7833"
       }
+    },
+    {
+      "id": "ticket-carve-7853-quote-in-cell",
+      "format": "bbcode",
+      "input": "[table][tr][td][quote]x[/quote][/td][/tr][/table]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "3.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "block_quote",
+                              "children": [
+                                {
+                                  "type": "paragraph",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "x"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ],
+          "extensions": [
+            {
+              "name": "carve.source",
+              "version": "1",
+              "required": false,
+              "slots": []
+            },
+            {
+              "name": "carve.style",
+              "version": "1",
+              "required": false,
+              "slots": []
+            }
+          ],
+          "data": {
+            "carve.source": {
+              "format": "html",
+              "locator": {
+                "part": "input"
+              },
+              "importer": {
+                "name": "carve-import",
+                "version": "0.0.0"
+              }
+            }
+          }
+        },
+        "carve": "| x |\n",
+        "losses": [
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0"
+          },
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0/children/0/children/0"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077",
+        "C2-T-078"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7853"
+      }
+    },
+    {
+      "id": "ticket-carve-7853-list-in-cell",
+      "format": "bbcode",
+      "input": "[table][tr][td][list][*]a[*]b[/list][/td][/tr][/table]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "3.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "list",
+                              "children": [
+                                {
+                                  "type": "list_item",
+                                  "children": [
+                                    {
+                                      "type": "paragraph",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "value": "a"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "list_item",
+                                  "children": [
+                                    {
+                                      "type": "paragraph",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "value": "b"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "marker": {
+                                "kind": "bullet",
+                                "char": "-"
+                              },
+                              "spacing": "tight"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ],
+          "extensions": [
+            {
+              "name": "carve.source",
+              "version": "1",
+              "required": false,
+              "slots": []
+            },
+            {
+              "name": "carve.style",
+              "version": "1",
+              "required": false,
+              "slots": []
+            }
+          ],
+          "data": {
+            "carve.source": {
+              "format": "html",
+              "locator": {
+                "part": "input"
+              },
+              "importer": {
+                "name": "carve-import",
+                "version": "0.0.0"
+              }
+            }
+          }
+        },
+        "carve": "| a b |\n",
+        "losses": [
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0"
+          },
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0/children/0/children/0"
+          },
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0"
+          },
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0/children/0/children/1"
+          },
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0/children/0/children/1/children/0"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077",
+        "C2-T-078"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7853"
+      }
+    },
+    {
+      "id": "ticket-carve-7853-text-around-block",
+      "format": "bbcode",
+      "input": "[table][tr][td]a[list][*]b[/list]c[/td][/tr][/table]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "3.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "a"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "list",
+                              "children": [
+                                {
+                                  "type": "list_item",
+                                  "children": [
+                                    {
+                                      "type": "paragraph",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "value": "b"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "marker": {
+                                "kind": "bullet",
+                                "char": "-"
+                              },
+                              "spacing": "tight"
+                            },
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "c"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ],
+          "extensions": [
+            {
+              "name": "carve.source",
+              "version": "1",
+              "required": false,
+              "slots": []
+            },
+            {
+              "name": "carve.style",
+              "version": "1",
+              "required": false,
+              "slots": []
+            }
+          ],
+          "data": {
+            "carve.source": {
+              "format": "html",
+              "locator": {
+                "part": "input"
+              },
+              "importer": {
+                "name": "carve-import",
+                "version": "0.0.0"
+              }
+            }
+          }
+        },
+        "carve": "| a b c |\n",
+        "losses": [
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0"
+          },
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0/children/1/children/0"
+          },
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0/children/1/children/0/children/0"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077",
+        "C2-T-078"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7853"
+      }
+    },
+    {
+      "id": "ticket-carve-7853-code-in-header-cell",
+      "format": "bbcode",
+      "input": "[table][tr][th][code]x[/code][/th][/tr][/table]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "3.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_head",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": true,
+                          "children": [
+                            {
+                              "type": "code_block",
+                              "value": "x\n"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ],
+          "extensions": [
+            {
+              "name": "carve.source",
+              "version": "1",
+              "required": false,
+              "slots": []
+            },
+            {
+              "name": "carve.style",
+              "version": "1",
+              "required": false,
+              "slots": []
+            }
+          ],
+          "data": {
+            "carve.source": {
+              "format": "html",
+              "locator": {
+                "part": "input"
+              },
+              "importer": {
+                "name": "carve-import",
+                "version": "0.0.0"
+              }
+            }
+          }
+        },
+        "carve": "|= x |\n",
+        "losses": [
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077",
+        "C2-T-078"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7853"
+      }
+    },
+    {
+      "id": "ticket-carve-7853-hr-in-cell",
+      "format": "bbcode",
+      "input": "[table][tr][td]a[hr]b[/td][td]c[/td][/tr][/table]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "3.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "a"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "thematic_break"
+                            },
+                            {
+                              "type": "paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "b"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "value": "c"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                },
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ],
+          "extensions": [
+            {
+              "name": "carve.source",
+              "version": "1",
+              "required": false,
+              "slots": []
+            },
+            {
+              "name": "carve.style",
+              "version": "1",
+              "required": false,
+              "slots": []
+            }
+          ],
+          "data": {
+            "carve.source": {
+              "format": "html",
+              "locator": {
+                "part": "input"
+              },
+              "importer": {
+                "name": "carve-import",
+                "version": "0.0.0"
+              }
+            }
+          }
+        },
+        "carve": "| a b | c |\n",
+        "losses": [
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077",
+        "C2-T-078"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7853"
+      }
+    },
+    {
+      "id": "ticket-carve-7853-strict",
+      "format": "bbcode",
+      "input": "[table][tr][td][quote]x[/quote][/td][/tr][/table]",
+      "options": {
+        "strictLosses": true
+      },
+      "expected": {
+        "refusal": "render-loss",
+        "losses": [
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0"
+          },
+          {
+            "code": "structure-unspellable",
+            "path": "/children/0/children/0/children/0/children/0/children/0/children/0"
+          }
+        ],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077",
+        "C2-T-078"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7853"
+      }
+    },
+    {
+      "id": "ticket-carve-7853-strict-allowed",
+      "format": "bbcode",
+      "input": "[table][tr][td][code]x[/code][/td][/tr][/table]",
+      "options": {
+        "strictLosses": true,
+        "allowLosses": [
+          "structure-unspellable"
+        ]
+      },
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "3.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "code_block",
+                              "value": "x\n"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ],
+          "extensions": [
+            {
+              "name": "carve.source",
+              "version": "1",
+              "required": false,
+              "slots": []
+            },
+            {
+              "name": "carve.style",
+              "version": "1",
+              "required": false,
+              "slots": []
+            }
+          ],
+          "data": {
+            "carve.source": {
+              "format": "html",
+              "locator": {
+                "part": "input"
+              },
+              "importer": {
+                "name": "carve-import",
+                "version": "0.0.0"
+              }
+            }
+          }
+        },
+        "carve": "| x |\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077",
+        "C2-T-078"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7853"
+      }
+    },
+    {
+      "id": "ticket-carve-7853-inline-cell-control",
+      "format": "bbcode",
+      "input": "[table][tr][td][b]x[/b] [c]y[/c][/td][/tr][/table]",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "3.0",
+          "children": [
+            {
+              "type": "table",
+              "children": [
+                {
+                  "type": "table_body",
+                  "children": [
+                    {
+                      "type": "table_row",
+                      "children": [
+                        {
+                          "type": "table_cell",
+                          "header": false,
+                          "children": [
+                            {
+                              "type": "cell_paragraph",
+                              "children": [
+                                {
+                                  "type": "strong",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "x"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "value": " "
+                                },
+                                {
+                                  "type": "code",
+                                  "value": "y"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "columns": [
+                {
+                  "type": "table_column"
+                }
+              ]
+            }
+          ],
+          "extensions": [
+            {
+              "name": "carve.source",
+              "version": "1",
+              "required": false,
+              "slots": []
+            },
+            {
+              "name": "carve.style",
+              "version": "1",
+              "required": false,
+              "slots": []
+            }
+          ],
+          "data": {
+            "carve.source": {
+              "format": "html",
+              "locator": {
+                "part": "input"
+              },
+              "importer": {
+                "name": "carve-import",
+                "version": "0.0.0"
+              }
+            }
+          }
+        },
+        "carve": "| *x* `y` |\n",
+        "losses": [],
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-T-077",
+        "C2-T-078"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#7853"
+      }
     }
   ]
 }
