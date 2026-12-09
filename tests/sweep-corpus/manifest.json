@@ -113,6 +113,10 @@
     {
       "ticket": "carve-js#6430",
       "cases": 4
+    },
+    {
+      "ticket": "carve#7973",
+      "cases": 8
     }
   ],
   "added": [
