@@ -68,7 +68,9 @@
         "rs": [
           "ticket-carve-7872",
           "ticket-carve-7872-words",
-          "ticket-carve-7876-strong-closer"
+          "ticket-carve-7876-strong-closer",
+          "ticket-carve-7876-strong-slash",
+          "ticket-carve-7876-brace-strong"
         ]
       },
       "causes": [
@@ -679,7 +681,7 @@
           "fails": {
             "js": 8,
             "php": 5,
-            "rs": 1
+            "rs": 3
           }
         }
       ],
