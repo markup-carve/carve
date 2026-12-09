@@ -317,6 +317,60 @@
       "after": ":: t\n: d\n: e\n\n  ```\n  x\n  ```\n",
       "options": {},
       "expected": {"html": "<dl>\n  <dt>t</dt>\n  <dd>d</dd>\n  <dd>\n    <ins class=\"carve-diff\">\n      <p>e</p>\n    </ins>\n    <ins class=\"carve-diff\">\n      <pre><code>x\n</code></pre>\n    </ins>\n  </dd>\n</dl>"}
+    },
+    {
+      "id": "DR-036",
+      "summary": "a raw input at the start of an ordinary list item is item text, not a task checkbox",
+      "clauses": ["C2-H-221"],
+      "before": "- `<input>`{=html} old\n",
+      "after": "- `<input>`{=html} new\n",
+      "options": {"rawHtml": true},
+      "expected": {"html": "<ul>\n  <li><input> <del class=\"carve-diff\">old</del><ins class=\"carve-diff\">new</ins></li>\n</ul>"}
+    },
+    {
+      "id": "DR-037",
+      "summary": "a substituted variable in the after tree diffs as its rendered text",
+      "clauses": ["C2-H-219", "C2-H-221"],
+      "before": "a\n",
+      "after": "{$v}: X\n\n{{ $v }}\n",
+      "options": {},
+      "expected": {"html": "<p><del class=\"carve-diff\">a</del><ins class=\"carve-diff\">X</ins></p>"}
+    },
+    {
+      "id": "DR-038",
+      "summary": "a paired list item that only gains a nested list keeps its text and marks the inserted list",
+      "clauses": ["C2-H-220"],
+      "before": "- a\n- b\n",
+      "after": "- a\n  - b\n",
+      "options": {},
+      "expected": {"html": "<ul>\n  <li>a\n    <ins class=\"carve-diff\">\n      <ul>\n        <li>b</li>\n      </ul>\n    </ins>\n  </li>\n  <li><del class=\"carve-diff\">b</del></li>\n</ul>"}
+    },
+    {
+      "id": "DR-039",
+      "summary": "a changed reference definition keeps the paragraphs that use it paired",
+      "clauses": ["C2-H-220", "C2-A-161"],
+      "before": "[a]: /url\n\nSee [a].\n",
+      "after": "[a]: /u\n\nPara\n\nSee [a].\n",
+      "options": {},
+      "expected": {"html": "<ins class=\"carve-diff\">\n  <p>Para</p>\n</ins>\n<p>See <del class=\"carve-diff\"><a href=\"/url\">a</a></del><ins class=\"carve-diff\"><a href=\"/u\">a</a></ins>.</p>"}
+    },
+    {
+      "id": "DR-040",
+      "summary": "a head group only the old table has stays before the body",
+      "clauses": ["C2-H-219", "C2-H-220"],
+      "before": "{header-rows=1 footer-rows=1}\n| a |\n| b |\n| c |\n",
+      "after": "{footer-rows=2 body-rows}\n|= F |\n| x |\n",
+      "options": {},
+      "expected": {"html": "<table>\n  <thead>\n    <tr><td><del class=\"carve-diff\">a</del></td></tr>\n  </thead>\n  <tbody>\n    <tr><td><del class=\"carve-diff\">b</del></td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td><del class=\"carve-diff\">c</del></td><th scope=\"row\"><ins class=\"carve-diff\">F</ins></th></tr>\n    <tr><td><ins class=\"carve-diff\">x</ins></td></tr>\n  </tfoot>\n</table>"}
+    },
+    {
+      "id": "DR-041",
+      "summary": "a marked heading keeps its soft-break line unindented",
+      "clauses": ["C2-H-219", "C2-H-009"],
+      "before": "a\n",
+      "after": "# a\n  b\n",
+      "options": {},
+      "expected": {"html": "<del class=\"carve-diff\">\n  <p>a</p>\n</del>\n<section id=\"a-b\">\n  <ins class=\"carve-diff\">\n    <h1>a\nb</h1>\n  </ins>\n</section>"}
     }
   ]
 }
