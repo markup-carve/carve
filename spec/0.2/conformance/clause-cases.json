@@ -128174,6 +128174,60 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3524",
+  "clauses": [
+   "C2-H-201",
+   "C2-H-165"
+  ],
+  "why": "C2-H-201: A resolved cross-reference that a profile degrades (C2-H-165), on its own or inside a degraded node, draws on it in the same way, where its text is written: past the budget its degraded text is its key, as plain text. C2-H-165: a resolved `xref` as the text it writes in its link (C2-H-096)",
+  "summary": "under comment a degraded cross-reference past the budget writes its key and reports the budget once (carve#7990)",
+  "kind": "render",
+  "input": "{#h}\n= ABC\n\n</#h> </#h>\n",
+  "options": {
+   "profile": "comment"
+  },
+  "host": {
+   "limits": {
+    "derivedTextBytes": 3
+   }
+  },
+  "expected": {
+   "html": "<p># ABC</p>\n<p>ABC h</p>",
+   "diagnostics": [
+    {
+     "code": "profile-construct-degraded",
+     "line": 1,
+     "column": 1,
+     "channel": "render-loss",
+     "severity": "warning"
+    },
+    {
+     "code": "profile-construct-degraded",
+     "line": 4,
+     "column": 1,
+     "channel": "render-loss",
+     "severity": "warning"
+    },
+    {
+     "code": "derived-text-budget",
+     "line": 4,
+     "column": 7,
+     "channel": "render-loss",
+     "severity": "warning"
+    },
+    {
+     "code": "profile-construct-degraded",
+     "line": 4,
+     "column": 7,
+     "channel": "render-loss",
+     "severity": "warning"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
