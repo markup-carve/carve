@@ -941,7 +941,8 @@
           "ticket-carve-php-6606-note-heading",
           "ticket-carve-php-6606-percent-id",
           "ticket-carve-php-6606-symbol-heading",
-          "ticket-carve-rs-5390"
+          "ticket-carve-rs-5390",
+          "ticket-carve-rs-5695-description"
         ],
         "rs": [
           "test-djot-37d51a0574",
@@ -949,10 +950,8 @@
           "test-djot-53b17c6cde",
           "test-djot-59c2a4e6bb",
           "test-djot-6051412bab",
-          "test-djot-a38e6e53f5",
           "test-djot-c657e33c3c",
           "test-djot-ccdc08f776",
-          "test-djot-ffd3c002e7",
           "ticket-carve-7508",
           "ticket-carve-7815-3a52bad6ca",
           "ticket-carve-7815-46a26e0355",
@@ -1241,7 +1240,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 3
+            "rs": 1
           }
         },
         {
@@ -2161,6 +2160,22 @@
           "fails": {
             "js": 0,
             "php": 27,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-task-first-line-column",
+          "summary": "Djot task items: a block opened on the marker line keeps later lines only right of its marker column",
+          "cases": [
+            "ticket-carve-rs-5695",
+            "ticket-carve-rs-5695-description"
+          ],
+          "tickets": [
+            "markup-carve/carve-rs#5695"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 1,
             "rs": 0
           }
         }
