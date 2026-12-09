@@ -107,6 +107,7 @@
           "additionalProperties": false
         },
         "messageWhen": { "type": "string", "description": "Exact when condition of the selected catalog message variant." },
+        "includedFrom": { "type": ["string", "null"], "description": "A diagnostic line of a cli case: the SITES of its ` (included from SITES)` suffix (C2-T-019), or null for a line without one." },
         "includedBy": {
           "type": "array",
           "description": "The include chain of the entry (C2-T-020), from the top-level document inward: per include node, the file it stands in, absent for the input, and the line and column of the start of its range.",

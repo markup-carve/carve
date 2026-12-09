@@ -512,11 +512,13 @@ async function cliRun(c, engine) {
   const invoke = input => spawnAsync(file, [...prefix, ...(c.args ?? [])], { cwd: dir, input, timeout: 15_000 })
   const run = await invoke(c.stdin ?? '')
   if (run.error) return { error: String(run.error) }
+  // C2-T-019: an entry with `includedBy` ends its line with ` (included from SITES)`.
+  const includedFrom = line => / \(included from (.+)\)$/.exec(line)?.[1] ?? null
   const diagnostics = stream => stream.split('\n').flatMap(line => {
     const match = /^(.+):(\d+):(\d+): (error|warning|hint) ([\w/-]+) /.exec(line)
-    if (match) return [{ file: match[1], line: Number(match[2]), column: Number(match[3]), severity: match[4], code: match[5] }]
+    if (match) return [{ file: match[1], line: Number(match[2]), column: Number(match[3]), severity: match[4], code: match[5], includedFrom: includedFrom(line) }]
     const unplaced = /^(.+): (error|warning|hint) ([\w/-]+) /.exec(line)
-    return unplaced ? [{ file: unplaced[1], severity: unplaced[2], code: unplaced[3] }] : []
+    return unplaced ? [{ file: unplaced[1], severity: unplaced[2], code: unplaced[3], includedFrom: includedFrom(line) }] : []
   })
   const filesAfter = {}
   for (const name of Object.keys(c.expected?.filesAfter ?? {})) {
