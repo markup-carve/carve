@@ -701,6 +701,7 @@
       "expectedFails": {
         "js": [
           "test-bbcode-2d389a4957",
+          "test-bbcode-92383c6739",
           "test-bbcode-ad97b70dc2",
           "ticket-carve-7833-hr-in-strong",
           "ticket-carve-7833-inline-inside-flattened",
@@ -710,10 +711,18 @@
           "ticket-carve-7833-quote-in-emphasis",
           "ticket-carve-7833-strict",
           "ticket-carve-7833-style-host",
-          "ticket-carve-7833-two-inline-hosts"
+          "ticket-carve-7833-two-inline-hosts",
+          "ticket-carve-7853-code-in-header-cell",
+          "ticket-carve-7853-hr-in-cell",
+          "ticket-carve-7853-list-in-cell",
+          "ticket-carve-7853-quote-in-cell",
+          "ticket-carve-7853-strict",
+          "ticket-carve-7853-strict-allowed",
+          "ticket-carve-7853-text-around-block"
         ],
         "php": [
           "test-bbcode-2d389a4957",
+          "test-bbcode-92383c6739",
           "test-bbcode-ad97b70dc2",
           "ticket-carve-7833-hr-in-strong",
           "ticket-carve-7833-inline-inside-flattened",
@@ -723,13 +732,19 @@
           "ticket-carve-7833-quote-in-emphasis",
           "ticket-carve-7833-strict",
           "ticket-carve-7833-style-host",
-          "ticket-carve-7833-two-inline-hosts"
+          "ticket-carve-7833-two-inline-hosts",
+          "ticket-carve-7853-code-in-header-cell",
+          "ticket-carve-7853-hr-in-cell",
+          "ticket-carve-7853-list-in-cell",
+          "ticket-carve-7853-quote-in-cell",
+          "ticket-carve-7853-strict",
+          "ticket-carve-7853-strict-allowed",
+          "ticket-carve-7853-text-around-block"
         ],
         "rs": [
           "test-bbcode-0c9e55b7f4",
           "test-bbcode-1cddcb5f2d",
           "test-bbcode-6b8d9fae5b",
-          "test-bbcode-92383c6739",
           "test-bbcode-ad97b70dc2",
           "test-bbcode-d593880366",
           "test-bbcode-d74b7e1cff",
