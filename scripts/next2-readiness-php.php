@@ -303,16 +303,103 @@ function lintOptions(array $options): array
 function positionlessTree(string $source): \MarkupCarve\Carve\Node
 {
     $tree = json_decode(Carve2::encodeTree(Carve2::parse($source)), true, 4096, JSON_THROW_ON_ERROR);
-    $withoutPositions = static function (array $node) use (&$withoutPositions): array {
-        unset($node['pos']);
-        foreach ($node as $key => $value) {
-            if (is_array($value)) {
-                $node[$key] = $withoutPositions($value);
-            }
+
+    return Carve2::decodeTree(json_encode(withoutPositions($tree), JSON_THROW_ON_ERROR));
+}
+
+function withoutPositions(array $node): array
+{
+    unset($node['pos']);
+    foreach ($node as $key => $value) {
+        if (is_array($value)) {
+            $node[$key] = withoutPositions($value);
         }
-        return $node;
+    }
+
+    return $node;
+}
+
+/**
+ * Whether the typed carve-php facade (carve-php#6658) offers the tree patch calls on its readonly `Document`.
+ */
+function typedTreePatch(): bool
+{
+    static $typed = null;
+    if ($typed === null) {
+        $typed = false;
+        if (method_exists(TYPED_CARVE, 'applyPatch') && class_exists('MarkupCarve\\Carve\\Json\\PatchOperationReader')) {
+            $type = (new ReflectionMethod(TYPED_CARVE, 'applyPatch'))->getParameters()[0]->getType();
+            $typed = $type instanceof ReflectionNamedType && $type->getName() === 'MarkupCarve\\Carve\\Ast\\Generated\\Document';
+        }
+    }
+
+    return $typed;
+}
+
+/**
+ * Fingerprint, diff and patch cases (C2-T-043 to C2-T-046) on the typed facade: readonly trees, and the patch read
+ * from its JSON text with `PatchOperationReader`.
+ */
+function typedTreeCase(string $kind, string $source, array $case): array
+{
+    $typed = TYPED_CARVE;
+    $tree = static function (string $source) use ($typed): object {
+        $json = json_decode($typed::encodeTree($typed::parse($source)), true, 4096, JSON_THROW_ON_ERROR);
+
+        return $typed::decodeTree(json_encode(withoutPositions($json), JSON_THROW_ON_ERROR));
     };
-    return Carve2::decodeTree(json_encode($withoutPositions($tree), JSON_THROW_ON_ERROR));
+    switch ($kind) {
+        case 'fingerprint':
+            if (isset($case['json'])) {
+                return ['fingerprint' => $typed::treeFingerprint($typed::decodeTree($case['json']))];
+            }
+
+            return ['fingerprint' => ($case['of'] ?? null) === 'tree'
+                ? $typed::treeFingerprint($tree($source))
+                : $typed::sourceFingerprint($source)];
+        case 'diff':
+            $before = $tree($source);
+            $after = $tree($case['inputAfter']);
+            $patch = $typed::diffTree($before, $after);
+
+            return ['patch' => $patch, 'applies' => $typed::encodeTree($typed::applyPatch($before, $patch)) === $typed::encodeTree($after)];
+        default:
+            $fingerprint = isset($case['fingerprintOf']) ? $typed::treeFingerprint($tree($case['fingerprintOf'])) : null;
+            $reader = 'MarkupCarve\\Carve\\Json\\PatchOperationReader';
+            $operations = (new $reader())->fromJson($case['patchJson'] ?? json_encode($case['patch'], JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR));
+            $result = $typed::applyPatch($tree($source), $operations, $fingerprint);
+
+            return ['tree' => json_decode($typed::encodeTree($result), true, 4096, JSON_THROW_ON_ERROR)];
+    }
+}
+
+/**
+ * The same cases on an engine without the typed facade, through the engine tree calls `Carve2` names.
+ */
+function engineTreeCase(string $kind, string $source, array $case): array
+{
+    switch ($kind) {
+        case 'fingerprint':
+            if (isset($case['json'])) {
+                return ['fingerprint' => Carve2::treeFingerprint(Carve2::decodeTree($case['json']))];
+            }
+
+            return ['fingerprint' => ($case['of'] ?? null) === 'tree'
+                ? Carve2::treeFingerprint(positionlessTree($source))
+                : Carve2::sourceFingerprint($source)];
+        case 'diff':
+            $before = positionlessTree($source);
+            $after = positionlessTree($case['inputAfter']);
+            $patch = Carve2::diffTree($before, $after);
+
+            return ['patch' => $patch, 'applies' => Carve2::encodeTree(Carve2::applyPatch($before, $patch)) === Carve2::encodeTree($after)];
+        default:
+            $fingerprint = isset($case['fingerprintOf'])
+                ? ['fingerprint' => Carve2::treeFingerprint(positionlessTree($case['fingerprintOf']))] : [];
+            $tree = Carve2::applyPatch(positionlessTree($source), $case['patch'], $fingerprint);
+
+            return ['tree' => json_decode(Carve2::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
+    }
 }
 
 function runCase(array $case): array
@@ -447,23 +534,9 @@ function runCase(array $case): array
                     return ['accepted' => false, 'error' => $error::class, 'message' => $error->getMessage(), 'path' => $path, ...errorFields($error)];
                 }
             case 'fingerprint':
-                if (isset($case['json'])) {
-                    return ['fingerprint' => Carve2::treeFingerprint(Carve2::decodeTree($case['json']))];
-                }
-
-                return ['fingerprint' => ($case['of'] ?? null) === 'tree'
-                    ? Carve2::treeFingerprint(positionlessTree($source))
-                    : Carve2::sourceFingerprint($source)];
             case 'diff':
-                $before = positionlessTree($source);
-                $after = positionlessTree($case['inputAfter']);
-                $patch = Carve2::diffTree($before, $after);
-                return ['patch' => $patch, 'applies' => Carve2::encodeTree(Carve2::applyPatch($before, $patch)) === Carve2::encodeTree($after)];
             case 'patch':
-                $fingerprint = isset($case['fingerprintOf'])
-                    ? ['fingerprint' => Carve2::treeFingerprint(positionlessTree($case['fingerprintOf']))] : [];
-                $tree = Carve2::applyPatch(positionlessTree($source), $case['patch'], $fingerprint);
-                return ['tree' => json_decode(Carve2::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
+                return typedTreePatch() ? typedTreeCase($kind, $source, $case) : engineTreeCase($kind, $source, $case);
             case 'source-patch':
                 // applySourcePatch (C2-T-068); an engine commit without it reports the kind unsupported. The typed
                 // carve-php facade (carve-php#6885) offers it on `Carve`, not on the engine-tree `Engine`, and
@@ -551,6 +624,9 @@ foreach ($cases as $i => $case) {
     if (($case['kind'] ?? null) === 'reversible-patch') {
         $objects ??= json_decode($input, false, 4096, JSON_THROW_ON_ERROR);
         $cases[$i]['reversiblePatchJson'] = json_encode($objects[$i]->reversiblePatch, JSON_THROW_ON_ERROR);
+    } elseif (($case['kind'] ?? null) === 'patch' && isset($case['patch'])) {
+        $objects ??= json_decode($input, false, 4096, JSON_THROW_ON_ERROR);
+        $cases[$i]['patchJson'] = json_encode($objects[$i]->patch, JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR);
     }
 }
 $out = array_map('runCase', $cases);
