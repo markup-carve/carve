@@ -128067,6 +128067,113 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3518",
+  "clauses": [
+   "C2-W-125"
+  ],
+  "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash ... of several braces it is the one glued before the construct, or else the last one inside the construct before its own attribute block, or else the nearest before it. ... For each missing node or overlapping stretch, use the first applicable case in this order; case six wins only when cases one through five do not apply.",
+  "summary": "two tags in one text brace are one stretch: row one escapes the brace, not the closer (carve#7960)",
+  "kind": "format",
+  "input": "\\{#id #b}\n",
+  "options": {},
+  "expected": {
+   "carve": "\\{#id #b}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3519",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: A block opener at the start of a line has a line kind: its first character ... A block opener behind another block's marker on the same line and a C2-W-125 backslash take their own escape and give no kind. For every kind reported in a leaf block, escape every potential opener of that kind in that block",
+  "summary": "a brace line the paragraph claims reports its own brace kind below a tag brace line (carve#7961)",
+  "kind": "format",
+  "input": "\\{#i}\n\\{.d}\nx\n",
+  "options": {},
+  "expected": {
+   "carve": "\\{#i}\n\\{.d}\nx\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3520",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: A block opener at the start of a line has a line kind: its first character ... A block opener behind another block's marker on the same line and a C2-W-125 backslash take their own escape and give no kind. For every kind reported in a leaf block, escape every potential opener of that kind in that block",
+  "summary": "a brace line the div claims reports its own brace kind below a tag brace line (carve#7961)",
+  "kind": "format",
+  "input": "\\{#i}\n\\{.d}\n\\:::\n",
+  "options": {},
+  "expected": {
+   "carve": "\\{#i}\n\\{.d}\n\\:::\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3521",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: This comparison, like the verify comparison, covers the whole group: behind a difference it goes on from the next line of the leaf block where the parse and the tree start the same node again. ... For every kind reported in a leaf block, escape every potential opener of that kind in that block",
+  "summary": "the comparison goes on behind a mention lengthened by a name character and reports the colon fence (carve#7962)",
+  "kind": "format",
+  "input": ":\nx @a\\_\n\\:::\n",
+  "options": {},
+  "expected": {
+   "carve": "\\:\nx @a\\_\n\\:::\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3522",
+  "clauses": [
+   "C2-W-125",
+   "C2-W-088"
+  ],
+  "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash ... of several braces it is the one glued before the construct, or else the last one inside the construct before its own attribute block, or else the nearest before it. ... For each missing node or overlapping stretch, use the first applicable case in this order; case six wins only when cases one through five do not apply.",
+  "summary": "a tag line taken as an attribute line takes row one on its brace; the mention line below reads back bare (carve#7961)",
+  "kind": "format",
+  "input": "\\{#i}\n\\{@m #n}\nx\n",
+  "options": {},
+  "expected": {
+   "carve": "\\{#i}\n{@m #n}\nx\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3523",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: This comparison, like the verify comparison, covers the whole group: behind a difference it goes on from the next line of the leaf block where the parse and the tree start the same node again. ... For every kind reported in a leaf block, escape every potential opener of that kind in that block",
+  "summary": "the comparison goes on behind a tag lengthened by a name character and reports the colon fence (carve#7962)",
+  "kind": "format",
+  "input": ":\n#a\\_ y\n\\:::\n",
+  "options": {},
+  "expected": {
+   "carve": "\\:\n#a\\_ y\n\\:::\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
