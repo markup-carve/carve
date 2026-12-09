@@ -110,6 +110,15 @@
       "after": "Use `new`.\n",
       "options": {},
       "expected": {"html": "<p>Use <del class=\"carve-diff\"><code>old</code></del><ins class=\"carve-diff\"><code>new</code></ins>.</p>"}
+    },
+    {
+      "id": "DR-013",
+      "summary": "a note whose references the profile degrades writes no endnotes section",
+      "clauses": ["C2-H-219"],
+      "before": "{$a}: x\n\n{{ $a }}\n",
+      "after": "{$s}: [^n]\n\n{{ $s }} and {{ $s }}.\n\n[^n]: Note\n",
+      "options": {"profile": "comment"},
+      "expected": {"html": "<p><ins class=\"carve-diff\">[^n]</ins><del class=\"carve-diff\">x</del><ins class=\"carve-diff\"> and </ins><ins class=\"carve-diff\">[^n]</ins><ins class=\"carve-diff\">.</ins></p>"}
     }
   ]
 }
