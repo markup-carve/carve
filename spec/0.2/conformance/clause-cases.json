@@ -127687,6 +127687,92 @@
    "stderrCategory": null
   },
   "from": []
+ },
+  {
+  "id": "CC-3500",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: In the same candidate, apply the nine ordered C2-W-125 repair rows once to tree nodes the bare parse missed or ended early, and to nodes that the proposed bulk escapes would change.",
+  "summary": "a supplied tree whose superscript text holds `{^^}`: the bulk escape of that `{^` frees the `^}` it paired with, so row five escapes the caret of that closer in the bulk candidate, which reads back; the `^}` after the superscript stays bare (carve-js#6436, carve#7900)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "{^"
+          },
+          {
+           "type": "superscript",
+           "children": [
+            {
+             "type": "text",
+             "value": "^{^^}^"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "value": "^}"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "extensions": [
+    {
+     "name": "carve.source",
+     "version": "1",
+     "required": false,
+     "slots": []
+    },
+    {
+     "name": "carve.style",
+     "version": "1",
+     "required": false,
+     "slots": []
+    }
+   ],
+   "data": {
+    "carve.source": {
+     "format": "html",
+     "locator": {
+      "part": "input"
+     },
+     "importer": {
+      "name": "carve-import",
+      "version": "0.0.0"
+     }
+    }
+   }
+  },
+  "options": {},
+  "expected": {
+   "carve": "- \\{^{^^\\{^\\^}^^}^}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
