@@ -127058,6 +127058,498 @@
    "html": "<ul>\n  <li>\n    <div class=\"line-block\">\n      <p>a<br>\n+<br>\nb</p>\n    </div>\n  </li>\n</ul>"
   },
   "from": []
+ },
+  {
+  "id": "CC-3495",
+  "clauses": [
+   "C2-I-118",
+   "C2-I-051",
+   "C2-I-007"
+  ],
+  "why": "C2-I-118: The limit counts openers only: a delimiter that can close is tested as a closer first (C2-I-051), also while 200 entries are open, and closes as it would below the limit, inside its bracket (C2-I-007); only a delimiter that closes nothing and can open is an opener the limit makes text.",
+  "summary": "a star read while 200 entries are open that closes nothing in its bracket does not open (carve#7892)",
+  "input": "[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*[[*x\n",
+  "options": {},
+  "expected": {
+   "html": "<p>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[<strong>[[</strong>[[*[[*[[*x</p>",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[["
+      },
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[[*[[*[[*x"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3496",
+  "clauses": [
+   "C2-I-118",
+   "C2-I-051",
+   "C2-I-007"
+  ],
+  "why": "C2-I-118: The limit counts openers only: a delimiter that can close is tested as a closer first (C2-I-051), also while 200 entries are open, and closes as it would below the limit, inside its bracket (C2-I-007); only a delimiter that closes nothing and can open is an opener the limit makes text.",
+  "summary": "a star read at the cap closes across a later bracket that forms nothing (carve#7892)",
+  "input": "*x[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[*[{]\n",
+  "options": {},
+  "expected": {
+   "html": "<p><strong>x[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[</strong>[{]</p>",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "strong",
+       "children": [
+        {
+         "type": "text",
+         "value": "x[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[["
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": "[{]"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
  }
 ]
 }
