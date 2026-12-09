@@ -146,6 +146,33 @@
       "after": "|= Price |\n| $6 and $1 |\n",
       "options": {},
       "expected": {"html": "<table>\n  <thead>\n    <tr><th scope=\"col\">Price</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>$<del class=\"carve-diff\">5</del><ins class=\"carve-diff\">6 and $1</ins></td></tr>\n  </tbody>\n</table>"}
+    },
+    {
+      "id": "DR-017",
+      "summary": "a changed list item keeps the content of the code block it holds",
+      "clauses": ["C2-H-219", "C2-H-221"],
+      "before": "- old\n\n  ```\n  x\n    y\n  ```\n",
+      "after": "- new\n\n  ```\n  x\n    y\n  ```\n",
+      "options": {},
+      "expected": {"html": "<ul>\n  <li><del class=\"carve-diff\">old</del><ins class=\"carve-diff\">new</ins>\n    <pre><code>x\n  y\n</code></pre>\n  </li>\n</ul>"}
+    },
+    {
+      "id": "DR-018",
+      "summary": "a description list the profile degrades is compared as its paragraphs",
+      "clauses": ["C2-H-219", "C2-H-165"],
+      "before": ":: t\n: d\n",
+      "after": ":: t\n: e\n",
+      "options": {"profile": "comment"},
+      "expected": {"html": "<p>t</p>\n<p><del class=\"carve-diff\">d</del><ins class=\"carve-diff\">e</ins></p>"}
+    },
+    {
+      "id": "DR-019",
+      "summary": "a description that holds blocks is compared block by block",
+      "clauses": ["C2-H-219", "C2-H-220"],
+      "before": ":: t\n: d\n\n  ```\n  x\n    y\n  ```\n",
+      "after": ":: t\n: d\n\n  ```\n  x\n    y\n  z\n  ```\n",
+      "options": {},
+      "expected": {"html": "<dl>\n  <dt>t</dt>\n  <dd>\n    <p>d</p>\n    <del class=\"carve-diff\">\n      <pre><code>x\n  y\n</code></pre>\n    </del>\n    <ins class=\"carve-diff\">\n      <pre><code>x\n  y\nz\n</code></pre>\n    </ins>\n  </dd>\n</dl>"}
     }
   ]
 }
