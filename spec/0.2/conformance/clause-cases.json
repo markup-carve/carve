@@ -126712,6 +126712,48 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3475",
+  "clauses": [
+   "C2-W-106",
+   "C2-I-088"
+  ],
+  "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-I-088: A footnote reference with no definition renders its brackets, the caret and its label as literal text (C2-I-085).",
+  "summary": "a footnote reference in a used snippet definition with no definition is reported (carve-rs#5680)",
+  "kind": "lint",
+  "input": "{$s}: [^n]\n\n{{ $s }}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "unresolved-footnote",
+     "line": 1,
+     "column": 7,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3476",
+  "clauses": [
+   "C2-W-106",
+   "C2-I-088"
+  ],
+  "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-I-088: A footnote reference with no definition renders its brackets, the caret and its label as literal text (C2-I-085).",
+  "summary": "a footnote reference in a used snippet definition with a definition is not reported (carve-rs#5680)",
+  "kind": "lint",
+  "input": "{$s}: [^n]\n\n{{ $s }}\n\n[^n]: Note\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "unresolved-footnote"
+   ]
+  },
+  "from": []
  }
 ]
 }
