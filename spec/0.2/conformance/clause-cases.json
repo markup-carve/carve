@@ -127961,6 +127961,59 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3512",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: In the same candidate, apply the nine ordered C2-W-125 repair rows once to tree nodes the bare parse missed or ended early C2-W-125: Six: where a text character directly behind a node would lengthen that node, it gets the backslash ... a tag `#a` followed by the text `-é` is written `#a\\-é`.",
+  "summary": "a row-six escape behind a tag stays beside a colon line kind on another line (carve-js#6456)",
+  "kind": "format",
+  "input": ":\nx #a\\-é\n\\:::\n",
+  "options": {},
+  "expected": {
+   "carve": "\\:\nx #a\\-é\n\\:::\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3513",
+  "clauses": [
+   "C2-W-125"
+  ],
+  "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash ... of several braces it is the one glued before the construct ... case six wins only when cases one through five do not apply.",
+  "summary": "a brace glued before a tag on a later paragraph line takes row one, not a closer escape (carve#7959)",
+  "kind": "format",
+  "input": "x\n\\{#id}\n",
+  "options": {},
+  "expected": {
+   "carve": "x\n\\{#id}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3514",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: In the same candidate, apply the nine ordered C2-W-125 repair rows once to tree nodes the bare parse missed or ended early C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash ... of several braces it is the one glued before the construct ... If distinct repairs affect distinct stretches, place all their backslashes in the same candidate.",
+  "summary": "a brace glued before a tag below a bare colon line keeps row one beside the colon line kind (carve#7959)",
+  "kind": "format",
+  "input": ":\n\\{#id}\n\\:::\n",
+  "options": {},
+  "expected": {
+   "carve": "\\:\n\\{#id}\n\\:::\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
