@@ -272,6 +272,51 @@
       "after": "- [ ] {.c}\n      new\n",
       "options": {},
       "expected": {"html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"new\"> <p class=\"c\"><del class=\"carve-diff\">old</del><ins class=\"carve-diff\">new</ins></p></li>\n</ul>"}
+    },
+    {
+      "id": "DR-031",
+      "summary": "a whole inserted task item holding blocks marks its checkbox and tight lead inline on the item line and its other block in a block marker",
+      "clauses": ["C2-H-220"],
+      "before": "- a\n",
+      "after": "- a\n- [ ] new\n\n  ```\n  x\n  ```\n",
+      "options": {},
+      "expected": {"html": "<ul class=\"task-list\">\n  <li>a</li>\n  <li class=\"task\" style=\"list-style: none\"><ins class=\"carve-diff\"><input type=\"checkbox\" disabled aria-label=\"new\"> new</ins>\n    <ins class=\"carve-diff\">\n      <pre><code>x\n</code></pre>\n    </ins>\n  </li>\n</ul>"}
+    },
+    {
+      "id": "DR-032",
+      "summary": "a whole deleted list item holding blocks marks its tight lead inline and its other block in a block marker, with the closing tag on its own line",
+      "clauses": ["C2-H-220"],
+      "before": "- a\n- old\n\n  - b\n",
+      "after": "- a\n",
+      "options": {},
+      "expected": {"html": "<ul>\n  <li>a</li>\n  <li><del class=\"carve-diff\">old</del>\n    <del class=\"carve-diff\">\n      <ul>\n        <li>b</li>\n      </ul>\n    </del>\n  </li>\n</ul>"}
+    },
+    {
+      "id": "DR-033",
+      "summary": "a whole deleted list item that holds only a code block keeps the closing tag on its own line",
+      "clauses": ["C2-H-220"],
+      "before": "- a\n- ```\n  x\n  ```\n",
+      "after": "- a\n",
+      "options": {},
+      "expected": {"html": "<ul>\n  <li>a</li>\n  <li>\n    <del class=\"carve-diff\">\n      <pre><code>x\n</code></pre>\n    </del>\n  </li>\n</ul>"}
+    },
+    {
+      "id": "DR-034",
+      "summary": "a whole inserted task item whose first block is code marks the checkbox alone on the item line",
+      "clauses": ["C2-H-220"],
+      "before": "- a\n",
+      "after": "- a\n- [ ] ```\n      x\n      ```\n",
+      "options": {},
+      "expected": {"html": "<ul class=\"task-list\">\n  <li>a</li>\n  <li class=\"task\" style=\"list-style: none\"><ins class=\"carve-diff\"><input type=\"checkbox\" disabled aria-label=\"Task\"> </ins>\n    <ins class=\"carve-diff\">\n      <pre><code>x\n</code></pre>\n    </ins>\n  </li>\n</ul>"}
+    },
+    {
+      "id": "DR-035",
+      "summary": "a whole inserted description holding blocks marks each block in its own block marker",
+      "clauses": ["C2-H-220"],
+      "before": ":: t\n: d\n",
+      "after": ":: t\n: d\n: e\n\n  ```\n  x\n  ```\n",
+      "options": {},
+      "expected": {"html": "<dl>\n  <dt>t</dt>\n  <dd>d</dd>\n  <dd>\n    <ins class=\"carve-diff\">\n      <p>e</p>\n    </ins>\n    <ins class=\"carve-diff\">\n      <pre><code>x\n</code></pre>\n    </ins>\n  </dd>\n</dl>"}
     }
   ]
 }
