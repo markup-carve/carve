@@ -127630,6 +127630,63 @@
    "html": "<ul>\n  <li>a\n    <ol type=\"i\">\n      <li>b</li>\n    </ol>\n  </li>\n</ul>\n<ol type=\"a\">\n  <li>c</li>\n</ol>"
   },
   "from": []
+ },
+  {
+  "id": "CC-3499",
+  "clauses": [
+   "C2-T-019",
+   "C2-T-020"
+  ],
+  "why": "C2-T-019: An entry with `includedBy` (C2-T-020) ends its line with ` (included from SITES)` after MESSAGE. SITES names each include node of the chain, from the top-level document inward, as `FILE:LINE:COLUMN` at the start of its range, where FILE is the `file` of the site and the input for the top-level document; the sites are joined by ` > `.",
+  "summary": "a lint line of an included file ends with its include sites, outermost first, and a line of the input has no suffix (carve#7929)",
+  "kind": "cli",
+  "files": {
+   "main.crv": {
+    "text": "Top [z][gone].\n\n{{ parts/b.crv }}\n"
+   },
+   "parts/b.crv": {
+    "text": "See [x][missing].\n\n{{ c.crv }}\n"
+   },
+   "parts/c.crv": {
+    "text": "Go [y](#nope).\n"
+   }
+  },
+  "args": [
+   "lint",
+   "main.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdoutDiagnostics": [
+    {
+     "code": "unresolved-reference-link",
+     "file": "main.crv",
+     "line": 1,
+     "column": 5,
+     "severity": "warning",
+     "includedFrom": null
+    },
+    {
+     "code": "unresolved-reference-link",
+     "file": "parts/b.crv",
+     "line": 1,
+     "column": 5,
+     "severity": "warning",
+     "includedFrom": "main.crv:3:1"
+    },
+    {
+     "code": "broken-fragment-link",
+     "file": "parts/c.crv",
+     "line": 1,
+     "column": 4,
+     "severity": "warning",
+     "includedFrom": "main.crv:3:1 > parts/b.crv:3:1"
+    }
+   ],
+   "stderrCategory": null
+  },
+  "from": []
  }
 ]
 }
