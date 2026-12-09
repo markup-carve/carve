@@ -1,9 +1,13 @@
 {
   "js": {
     "format/pack/combined-01.json/combined-01937804ff13": "carve#6579",
+    "format/pack/notes-01.json/notes-d4f0f51c042a": "carve-js#6430",
+    "format/pack/notes-02.json/notes-e6ad8f27f75d": "carve-js#6430",
     "format/pack/plus-01.json/plus-ada6c790fc8f": "carve#7899",
     "format/pack/plus-01.json/plus-ffcd137ca45b": "carve#7899",
-    "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html": "carve#6579"
+    "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html": "carve#6579",
+    "import/pack/notes-01.json/notes-d4f0f51c042a/rendered-html": "carve-js#6430",
+    "import/pack/notes-02.json/notes-e6ad8f27f75d/rendered-html": "carve-js#6430"
   },
   "php": {
     "export-ansi/pack/ownership-01.json/ownership-a831ed8b24c7": "carve#7679",
@@ -239,8 +243,6 @@
     "format/pack/combined-01.json/combined-ec5fc9ee433a": "carve#7900",
     "format/pack/combined-01.json/combined-ec7e5d0d0889": "carve#7900",
     "format/pack/combined-01.json/combined-ef9c6d1bc262": "carve#7900",
-    "format/pack/notes-01.json/notes-d4f0f51c042a": "carve-rs#5658",
-    "format/pack/notes-02.json/notes-e6ad8f27f75d": "carve-rs#5658",
     "format/pack/plus-01.json/plus-00a91cb0842a": "carve#6579",
     "format/pack/plus-01.json/plus-0bde26a751a6": "carve#6579",
     "format/pack/plus-01.json/plus-0c48f4730b55": "carve#6579",
@@ -346,9 +348,7 @@
     "import/pack/inline-01.json/inline-e386e785fc83/rendered-html": "carve#7872",
     "import/pack/inline-01.json/inline-e53059cd3dd5/rendered-html": "carve#7872",
     "import/pack/inline-01.json/inline-ea86811628dd/rendered-html": "carve#7872",
-    "import/pack/notes-01.json/notes-d4f0f51c042a/rendered-html": "carve-rs#5658",
     "import/pack/notes-01.json/notes-de4964fa464a/rendered-html": "carve#7872",
-    "import/pack/notes-02.json/notes-e6ad8f27f75d/rendered-html": "carve-rs#5658",
     "import/pack/roundtrip-01.json/roundtrip-1a3503051d97/rendered-html": "carve#7872",
     "import/pack/roundtrip-01.json/roundtrip-613fdc1d1a03/rendered-html": "carve#7872"
   }
