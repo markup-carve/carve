@@ -920,11 +920,12 @@
           "ticket-carve-php-6606-note-heading",
           "ticket-carve-php-6606-percent-id",
           "ticket-carve-php-6606-symbol-heading",
-          "ticket-carve-rs-5390"
+          "ticket-carve-rs-5390",
+          "ticket-carve-rs-5700",
+          "ticket-carve-rs-5700-marker-at-fence"
         ],
         "rs": [
           "test-djot-37d51a0574",
-          "test-djot-4d97484306",
           "test-djot-53b17c6cde",
           "test-djot-59c2a4e6bb",
           "test-djot-6051412bab",
@@ -1029,6 +1030,23 @@
           "fails": {
             "js": 0,
             "php": 0,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-code-fence-column",
+          "summary": "A Djot code line starts at its fence's column on the source line, also behind a shifted quote marker",
+          "cases": [
+            "ticket-carve-rs-5700",
+            "ticket-carve-rs-5700-marker-at-fence"
+          ],
+          "tickets": [
+            "markup-carve/carve-php#6992",
+            "markup-carve/carve-rs#5700"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 2,
             "rs": 0
           }
         },
@@ -2071,7 +2089,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
