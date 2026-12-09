@@ -125904,8 +125904,8 @@
    "C2-W-125",
    "C2-W-069"
   ],
-  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold; the remaining loss then stands.",
-  "summary": "an emphasis around a strong around `</#h>a`: the kind rescue takes the braced strong, its failed parse closes the emphasis at the slash of `</`, and the next round escapes that slash (carve#7876)",
+  "why": "C2-W-088: Every row places here what it places in a round of the kind rescue; no placement waits for a later round.",
+  "summary": "an emphasis around a strong around `</#h>a`: the bare parse closes the emphasis at the slash of `</`, row five escapes that slash in the bulk candidate, and the strong keeps its bare form (carve#7876, carve#7900)",
   "kind": "write",
   "tree": {
    "type": "document",
@@ -125964,7 +125964,7 @@
   },
   "options": {},
   "expected": {
-   "carve": "/{*\\<\\/\\#h>a*}/ b\n",
+   "carve": "/*\\<\\/\\#h>a*/ b\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },
@@ -126075,8 +126075,8 @@
    "C2-W-088",
    "C2-W-125"
   ],
-  "why": "C2-W-088: Otherwise compare its failed parse with the tree, add the C2-W-125 repairs and braced forms that this parse asks for, keep every escape and form already placed, and verify the complete candidate again. Repeat until the candidate reads back or a failed parse asks for no backslash or form that the candidate does not already hold; the remaining loss then stands.",
-  "summary": "a bare brace inside an emphasis reads on past its closer; a repeated round escapes the last brace inside the construct (row one) (carve#7876)",
+  "why": "C2-W-088: Every row places here what it places in a round of the kind rescue; no placement waits for a later round.",
+  "summary": "a bare brace inside an emphasis reads on past its closer; the bulk candidate escapes the last brace inside the construct (row one), and the emphasis keeps its bare form (carve#7876, carve#7900)",
   "kind": "write",
   "tree": {
    "type": "document",
@@ -126146,7 +126146,7 @@
   },
   "options": {},
   "expected": {
-   "carve": "{/\\_a_\\{t=“/}”{.c} b*{t=c/}\n{/\\_a_\\{t=“/}”{.c} b*{t=c/}\n",
+   "carve": "/\\_a_\\{t=“/”{.c} b*{t=c/}\n/\\_a_\\{t=“/”{.c} b*{t=c/}\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },
@@ -126804,6 +126804,172 @@
   "options": {},
   "expected": {
    "carve": "> /{=\\`{//`{%\n> >%}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3477",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+  "summary": "a highlight in a quoted line block whose line ends in a lazy comment-only line: the bare parse opens an inline footnote across the highlight closer, which the comparison reports as kind `[` behind the caret, though the comment is written on its own line (carve-js#6427)",
+  "kind": "format",
+  "input": "> ::: |\n> {=^[=}\\]\n%%\n",
+  "options": {},
+  "expected": {
+   "carve": "> ::: |\n> {=^\\[=}]\n%%\n> :::\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3478",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: A kind keeps the mark the reporting parse gives it: a brace that parse holds as a braced comment reports `{%`, not every brace.",
+  "summary": "a line-block line with a braced comment opener `{%` and a `{*` inside it: the kind rescue escapes every `{%` and no other brace, so the `{*` stays bare and no strong pairs (carve-js#6427)",
+  "kind": "format",
+  "input": "::: |\n``}\\`*`\\{%{*%}\n",
+  "options": {},
+  "expected": {
+   "carve": "::: |\n\\`\\`}\\`*\\`\\{%{*%}\n:::\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3479",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Each repeated round also escapes each opener its failed parse reports, which can be a character the earlier escapes exposed, such as the next backtick of a run whose first backtick took the backslash, and every potential opener of the kind of that opener, in each leaf block where that parse reports it.",
+  "summary": "a line-block line led by a run of three backticks: each failed parse of the kind rescue reports the next backtick of the run, and each repeated round escapes it, until the run reads as text (carve-js#6427)",
+  "kind": "format",
+  "input": "::: |\n```}\\`a``a`\n",
+  "options": {},
+  "expected": {
+   "carve": "::: |\n\\`\\`\\`}\\`a\\`\\`a\\`\n:::\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3480",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Each repeated round also escapes each opener its failed parse reports, which can be a character the earlier escapes exposed, such as the next backtick of a run whose first backtick took the backslash, and every potential opener of the kind of that opener, in each leaf block where that parse reports it.",
+  "summary": "a line block whose first line holds an emphasis around `{/]`: the repeated round escapes the star that the failed parse pairs with the second line (carve-js#6427)",
+  "kind": "format",
+  "input": "::: |\n/{\\/]/}\\*/*\n\\`|\\`}`\\**`}*\"\"*\n",
+  "options": {},
+  "expected": {
+   "carve": "::: |\n{/\\{/]/}\\}\\*/*\n\\`|\\`}`\\**`}*\"\"*\n:::\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3481",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Each repeated round also escapes each opener its failed parse reports, which can be a character the earlier escapes exposed, such as the next backtick of a run whose first backtick took the backslash, and every potential opener of the kind of that opener, in each leaf block where that parse reports it.",
+  "summary": "the line block of CC-3480 with an autolink `<a:b>` in place of the quotes (carve-js#6427)",
+  "kind": "format",
+  "input": "::: |\n/{\\/]/}\\*/*\n\\`|\\`}`\\**`}*\"<a:b>*\n",
+  "options": {},
+  "expected": {
+   "carve": "::: |\n{/\\{/]/}\\}\\*/*\n\\`|\\`}`\\**`}*\"<a:b>*\n:::\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3482",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Each repeated round also escapes each opener its failed parse reports, which can be a character the earlier escapes exposed, such as the next backtick of a run whose first backtick took the backslash, and every potential opener of the kind of that opener, in each leaf block where that parse reports it.",
+  "summary": "the line block of CC-3480 with an editorial comment `{#:#}` and a bracket (carve-js#6427)",
+  "kind": "format",
+  "input": "::: |\n/{\\/]/}\\/[/\n\\`{\\`}`\\**`}*\"{#:#}*\n",
+  "options": {},
+  "expected": {
+   "carve": "::: |\n{/\\{\\/]/}\\}\\/[/\n\\`{\\`}`\\**`}*\"{#:#}*\n:::\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3483",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Each repeated round also escapes each opener its failed parse reports, which can be a character the earlier escapes exposed, such as the next backtick of a run whose first backtick took the backslash, and every potential opener of the kind of that opener, in each leaf block where that parse reports it.",
+  "summary": "a line-block line with a strong around `[{`, a backtick and an autolink: the repeated round escapes the opener its failed parse reports newly (carve-js#6427)",
+  "kind": "format",
+  "input": "::: |\n*[{*`\\*<a:b>*[\n",
+  "options": {},
+  "expected": {
+   "carve": "::: |\n{*\\[\\{\\*`\\*<a:b>*}\\[\n:::\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3484",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+  "summary": "thirty-six nested quotes around a braced emphasis whose delete holds an emphasis that is braced because it stands inside another emphasis: the comparison maps that nested braced form and reports the bare slash pair (carve-js#6427)",
+  "kind": "format",
+  "input": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > {/{-\\/*/{--*{/`\n> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >`/}{%\n}%}-}/}\n",
+  "options": {},
+  "expected": {
+   "carve": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > {/{-\\/*\\/\\{--*{/`\n> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >`/}{%\n> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > } %}-}/}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3485",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+  "summary": "thirty-six nested quotes around a braced emphasis with code, a braced comment and a lazy line (carve-js#6427)",
+  "kind": "format",
+  "input": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > /{-\\``a`{/{#\n\\#}/}``a`{-`{`\n> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >`-}/\n",
+  "options": {},
+  "expected": {
+   "carve": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > {/{-\\``a`{/{#\n> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > \\#}/}\\`\\`a`{-`{`\n> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >`-}/}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3486",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+  "summary": "the nested quotes of CC-3484 without the braced comment: the bare `/*/` reports kind `/` (carve-js#6427)",
+  "kind": "format",
+  "input": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > {/{-\\/*/{--*{/`\n> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >`/}-}/}\n",
+  "options": {},
+  "expected": {
+   "carve": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > {/{-\\/*\\/\\{--*{/`\n> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >`/}-}/}\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },
