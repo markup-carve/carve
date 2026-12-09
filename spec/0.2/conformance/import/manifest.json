@@ -2300,16 +2300,12 @@
         "rs": [
           "test-gfm-150963ae40",
           "test-gfm-1e7fcf111f",
-          "test-gfm-213a7226a1",
-          "test-gfm-250d70dbd7",
           "test-gfm-2db1294593",
           "test-gfm-30ddab73b3",
           "test-gfm-3bc5e6a15c",
           "test-gfm-48429be288",
-          "test-gfm-560062eff0",
           "test-gfm-5882aeeb6c",
           "test-gfm-5eebcfcfbb",
-          "test-gfm-6085ec65a6",
           "test-gfm-a33ffae3bf",
           "test-gfm-ae7fd75711",
           "test-gfm-b3b3811d5e",
@@ -2481,7 +2477,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -2537,7 +2533,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -2640,7 +2636,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -3221,7 +3217,7 @@
           "fails": {
             "js": 0,
             "php": 4,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -3519,11 +3515,7 @@
         ],
         "rs": [
           "test-commonmark-3896038f78",
-          "test-commonmark-426a5b1327",
-          "test-commonmark-ac512b72f0",
           "test-commonmark-f1072eb0b0",
-          "ticket-carve-rs-5340",
-          "ticket-carve-rs-5377",
           "ticket-carve-rs-5381"
         ]
       },
@@ -3607,7 +3599,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 3
+            "rs": 1
           }
         },
         {
@@ -3648,7 +3640,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -3734,7 +3726,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 1
+            "rs": 0
           }
         },
         {

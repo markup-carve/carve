@@ -173,6 +173,24 @@
       "after": ":: t\n: d\n\n  ```\n  x\n    y\n  z\n  ```\n",
       "options": {},
       "expected": {"html": "<dl>\n  <dt>t</dt>\n  <dd>\n    <p>d</p>\n    <del class=\"carve-diff\">\n      <pre><code>x\n  y\n</code></pre>\n    </del>\n    <ins class=\"carve-diff\">\n      <pre><code>x\n  y\nz\n</code></pre>\n    </ins>\n  </dd>\n</dl>"}
+    },
+    {
+      "id": "DR-020",
+      "summary": "a changed snippet definition renders nothing and writes no line",
+      "clauses": ["C2-H-220"],
+      "before": "{$a}: x\n\n{{ $a }}\n",
+      "after": "{$a}: y\n\n{{ $a }}\n",
+      "options": {},
+      "expected": {"html": "<p><del class=\"carve-diff\">x</del><ins class=\"carve-diff\">y</ins></p>"}
+    },
+    {
+      "id": "DR-021",
+      "summary": "two changed snippet definitions before a heading write no lines",
+      "clauses": ["C2-H-220"],
+      "before": "{$a}: x\n{$b}: p\n\n# {{ $a }} {{ $b }}\n",
+      "after": "{$a}: y\n{$b}: q\n\n# {{ $a }} {{ $b }}\n",
+      "options": {},
+      "expected": {"html": "<section id=\"y-q\">\n  <h1><del class=\"carve-diff\">x</del><ins class=\"carve-diff\">y</ins> <del class=\"carve-diff\">p</del><ins class=\"carve-diff\">q</ins></h1>\n</section>"}
     }
   ]
 }
