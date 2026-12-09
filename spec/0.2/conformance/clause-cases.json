@@ -126617,6 +126617,101 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3470",
+  "clauses": [
+   "C2-W-067",
+   "C2-I-102",
+   "C2-W-003"
+  ],
+  "why": "C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020). C2-I-102: A backslash at the end of a line is a hard break, also where the space behind it that C2-I-002 keeps ends the line. So is a backslash at the end of the content, which includes the end of a table cell. C2-W-003: For every document `x`, `fmt(fmt(x)) == fmt(x)`, byte for byte.",
+  "summary": "a continuation fragment ending in a hard break keeps its rows and is formatted once (carve#7898)",
+  "kind": "format",
+  "input": "|= a |\n+ | ba|= a |\n+ | ba\\  \\  |\n",
+  "options": {},
+  "expected": {
+   "carve": "|= a |= |= |\n+ | ba | = a |\n+ | ba\\  \\  | |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3471",
+  "clauses": [
+   "C2-W-067",
+   "C2-I-102",
+   "C2-W-003"
+  ],
+  "why": "C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020). C2-I-102: A backslash at the end of a line is a hard break, also where the space behind it that C2-I-002 keeps ends the line. So is a backslash at the end of the content, which includes the end of a table cell. C2-W-003: For every document `x`, `fmt(fmt(x)) == fmt(x)`, byte for byte.",
+  "summary": "a cell whose only fragment ends in a hard break stays on its continuation row (carve#7898)",
+  "kind": "format",
+  "input": "|= a |\n+ | ba\\  |\n",
+  "options": {},
+  "expected": {
+   "carve": "|= a |= |\n+ | ba\\  |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3472",
+  "clauses": [
+   "C2-W-067",
+   "C2-I-102",
+   "C2-W-003"
+  ],
+  "why": "C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020). C2-I-102: A backslash at the end of a line is a hard break, also where the space behind it that C2-I-002 keeps ends the line. So is a backslash at the end of the content, which includes the end of a table cell. C2-W-003: For every document `x`, `fmt(fmt(x)) == fmt(x)`, byte for byte.",
+  "summary": "a hard break that ends the last of two fragments adds no continuation row (carve#7898)",
+  "kind": "format",
+  "input": "| a | |\n+ | c |\n+ | d\\ |\n",
+  "options": {},
+  "expected": {
+   "carve": "| a | |\n+ | c |\n+ | d\\  |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3473",
+  "clauses": [
+   "C2-W-067",
+   "C2-I-102",
+   "C2-W-003"
+  ],
+  "why": "C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020). C2-I-102: A backslash at the end of a line is a hard break, also where the space behind it that C2-I-002 keeps ends the line. So is a backslash at the end of the content, which includes the end of a table cell. C2-W-003: For every document `x`, `fmt(fmt(x)) == fmt(x)`, byte for byte.",
+  "summary": "a hard break before another fragment of its cell adds no continuation row (carve#7898)",
+  "kind": "format",
+  "input": "| a | b |\n+ | c\\ |\n+ | d |\n",
+  "options": {},
+  "expected": {
+   "carve": "| a | b |\n+ | c\\ |\n+ | d |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3474",
+  "clauses": [
+   "C2-W-067",
+   "C2-I-102",
+   "C2-W-003"
+  ],
+  "why": "C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020). C2-I-102: A backslash at the end of a line is a hard break, also where the space behind it that C2-I-002 keeps ends the line. So is a backslash at the end of the content, which includes the end of a table cell. C2-W-003: For every document `x`, `fmt(fmt(x)) == fmt(x)`, byte for byte.",
+  "summary": "in a quote, a fragment ending in a hard break keeps its row (carve#7898)",
+  "kind": "format",
+  "input": "> | a | b |\n> +  z\\  \\  |\n> + ba |\n",
+  "options": {},
+  "expected": {
+   "carve": "> | a | b |\n> + z\\  \\ | |\n> + ba | |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
