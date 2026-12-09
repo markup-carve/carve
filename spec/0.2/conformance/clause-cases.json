@@ -127773,6 +127773,23 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3501",
+  "clauses": [
+   "C2-I-118",
+   "C2-I-089",
+   "C2-I-007"
+  ],
+  "why": "C2-I-118: Every opening bracket, `^[`, extension bracket and delimiter opener that was pushed and is not yet closed or removed counts one, whether or not it later forms a construct.",
+  "summary": "a note that turns out unclosed hands back no depth room: the star of the 101st ^[* unit is text",
+  "kind": "render",
+  "input": "^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*x*",
+  "options": {},
+  "expected": {
+   "html": "<p>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[*x*</p>"
+  },
+  "from": []
  }
 ]
 }
