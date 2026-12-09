@@ -127961,6 +127961,112 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3512",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: In the same candidate, apply the nine ordered C2-W-125 repair rows once to tree nodes the bare parse missed or ended early C2-W-125: Six: where a text character directly behind a node would lengthen that node, it gets the backslash ... a tag `#a` followed by the text `-é` is written `#a\\-é`.",
+  "summary": "a row-six escape behind a tag stays beside a colon line kind on another line (carve-js#6456)",
+  "kind": "format",
+  "input": ":\nx #a\\-é\n\\:::\n",
+  "options": {},
+  "expected": {
+   "carve": "\\:\nx #a\\-é\n\\:::\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3513",
+  "clauses": [
+   "C2-W-125"
+  ],
+  "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash ... of several braces it is the one glued before the construct ... case six wins only when cases one through five do not apply.",
+  "summary": "a brace glued before a tag on a later paragraph line takes row one, not a closer escape (carve#7959)",
+  "kind": "format",
+  "input": "x\n\\{#id}\n",
+  "options": {},
+  "expected": {
+   "carve": "x\n\\{#id}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3514",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: In the same candidate, apply the nine ordered C2-W-125 repair rows once to tree nodes the bare parse missed or ended early C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash ... of several braces it is the one glued before the construct ... If distinct repairs affect distinct stretches, place all their backslashes in the same candidate.",
+  "summary": "a brace glued before a tag below a bare colon line keeps row one beside the colon line kind (carve#7959)",
+  "kind": "format",
+  "input": ":\n\\{#id}\n\\:::\n",
+  "options": {},
+  "expected": {
+   "carve": "\\:\n\\{#id}\n\\:::\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3515",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: This comparison, like the verify comparison, covers the whole group: behind a difference it goes on from the next line of the leaf block where the parse and the tree start the same node again. ... For every kind reported in a leaf block, escape every potential opener of that kind in that block ... for a line kind, the start of each line with that first character or delimiter ... In the same candidate, apply the nine ordered C2-W-125 repair rows once to tree nodes the bare parse missed or ended early",
+  "summary": "a later heading line keeps its bulk escape beside a row-six tag below the line that opened the heading (carve-js#6458)",
+  "kind": "format",
+  "input": "\\# h\nx #a\\-é\n\\# h\n",
+  "options": {},
+  "expected": {
+   "carve": "\\# h\nx #a\\-é\n\\# h\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3516",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: This comparison, like the verify comparison, covers the whole group: behind a difference it goes on from the next line of the leaf block where the parse and the tree start the same node again. ... For every kind reported in a leaf block, escape every potential opener of that kind in that block ... for a line kind, the start of each line with that first character or delimiter ... In the same candidate, apply the nine ordered C2-W-125 repair rows once to tree nodes the bare parse missed or ended early",
+  "summary": "a div line on a later paragraph line reports its colon kind and the comparison goes on below it (carve-js#6458)",
+  "kind": "format",
+  "input": "x @a\\-b\n\\::: n\nx @a\\-b\n\\: d\n",
+  "options": {},
+  "expected": {
+   "carve": "x @a\\-b\n\\::: n\nx @a\\-b\n\\: d\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3517",
+  "clauses": [
+   "C2-W-125"
+  ],
+  "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash ... of several braces it is the one glued before the construct ... case six wins only when cases one through five do not apply.",
+  "summary": "a brace glued before a tag takes row one when a tag stands on a later line of the paragraph (carve-js#6458)",
+  "kind": "format",
+  "input": "x \\{#a} z\n\\# h #b\\-c\n",
+  "options": {},
+  "expected": {
+   "carve": "x \\{#a} z\n# h #b\\-c\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }

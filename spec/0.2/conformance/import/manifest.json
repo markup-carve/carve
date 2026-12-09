@@ -724,13 +724,8 @@
           "ticket-carve-7833-two-inline-hosts"
         ],
         "rs": [
-          "test-bbcode-0c9e55b7f4",
-          "test-bbcode-1cddcb5f2d",
-          "test-bbcode-6b8d9fae5b",
           "test-bbcode-ad97b70dc2",
           "test-bbcode-d593880366",
-          "test-bbcode-d74b7e1cff",
-          "test-bbcode-d7c7102d6e",
           "ticket-carve-7833-hr-in-strong",
           "ticket-carve-7833-inline-inside-flattened",
           "ticket-carve-7833-link-host",
@@ -925,11 +920,12 @@
           "ticket-carve-php-6606-note-heading",
           "ticket-carve-php-6606-percent-id",
           "ticket-carve-php-6606-symbol-heading",
-          "ticket-carve-rs-5390"
+          "ticket-carve-rs-5390",
+          "ticket-carve-rs-5700",
+          "ticket-carve-rs-5700-marker-at-fence"
         ],
         "rs": [
           "test-djot-37d51a0574",
-          "test-djot-4d97484306",
           "test-djot-53b17c6cde",
           "test-djot-59c2a4e6bb",
           "test-djot-6051412bab",
@@ -1034,6 +1030,23 @@
           "fails": {
             "js": 0,
             "php": 0,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-code-fence-column",
+          "summary": "A Djot code line starts at its fence's column on the source line, also behind a shifted quote marker",
+          "cases": [
+            "ticket-carve-rs-5700",
+            "ticket-carve-rs-5700-marker-at-fence"
+          ],
+          "tickets": [
+            "markup-carve/carve-php#6992",
+            "markup-carve/carve-rs#5700"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 2,
             "rs": 0
           }
         },
@@ -2076,7 +2089,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -2305,16 +2318,12 @@
         "rs": [
           "test-gfm-150963ae40",
           "test-gfm-1e7fcf111f",
-          "test-gfm-213a7226a1",
-          "test-gfm-250d70dbd7",
           "test-gfm-2db1294593",
           "test-gfm-30ddab73b3",
           "test-gfm-3bc5e6a15c",
           "test-gfm-48429be288",
-          "test-gfm-560062eff0",
           "test-gfm-5882aeeb6c",
           "test-gfm-5eebcfcfbb",
-          "test-gfm-6085ec65a6",
           "test-gfm-a33ffae3bf",
           "test-gfm-ae7fd75711",
           "test-gfm-b3b3811d5e",
@@ -2486,7 +2495,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -2542,7 +2551,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -2645,7 +2654,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -3226,7 +3235,7 @@
           "fails": {
             "js": 0,
             "php": 4,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -3524,11 +3533,7 @@
         ],
         "rs": [
           "test-commonmark-3896038f78",
-          "test-commonmark-426a5b1327",
-          "test-commonmark-ac512b72f0",
           "test-commonmark-f1072eb0b0",
-          "ticket-carve-rs-5340",
-          "ticket-carve-rs-5377",
           "ticket-carve-rs-5381"
         ]
       },
@@ -3612,7 +3617,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 3
+            "rs": 1
           }
         },
         {
@@ -3653,7 +3658,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -3739,7 +3744,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 1
+            "rs": 0
           }
         },
         {
