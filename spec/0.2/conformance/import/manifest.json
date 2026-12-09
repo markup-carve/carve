@@ -934,7 +934,6 @@
           "test-djot-59c2a4e6bb",
           "test-djot-6051412bab",
           "test-djot-a38e6e53f5",
-          "test-djot-c657e33c3c",
           "test-djot-ccdc08f776",
           "test-djot-ffd3c002e7",
           "ticket-carve-7508",
@@ -1797,7 +1796,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
