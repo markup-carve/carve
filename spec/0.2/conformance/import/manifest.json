@@ -724,12 +724,8 @@
           "ticket-carve-7833-two-inline-hosts"
         ],
         "rs": [
-          "test-bbcode-0c9e55b7f4",
-          "test-bbcode-1cddcb5f2d",
-          "test-bbcode-6b8d9fae5b",
           "test-bbcode-ad97b70dc2",
           "test-bbcode-d593880366",
-          "test-bbcode-d74b7e1cff",
           "ticket-carve-7833-hr-in-strong",
           "ticket-carve-7833-inline-inside-flattened",
           "ticket-carve-7833-link-host",
