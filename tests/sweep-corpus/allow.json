@@ -3,15 +3,7 @@
     "format/pack/combined-01.json/combined-01937804ff13": "carve#6579",
     "format/pack/plus-01.json/plus-ada6c790fc8f": "carve#7899",
     "format/pack/plus-01.json/plus-ffcd137ca45b": "carve#7899",
-    "import/pack/guards-01.json/guards-4fcbc937248d/rendered-html": "carve#7973",
-    "import/pack/guards-01.json/guards-d95f6be0d58e/rendered-html": "carve#7973",
-    "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html": "carve#6579",
-    "import/pack/inline-01.json/inline-d2cbef780314/rendered-html": "carve#7973",
-    "import/pack/inline-01.json/inline-e6745c45c974/rendered-html": "carve#7973",
-    "import/pack/notes-01.json/notes-27a05026d956/rendered-html": "carve#7973",
-    "import/pack/notes-01.json/notes-3d448f794d9f/rendered-html": "carve#7973",
-    "import/pack/notes-01.json/notes-e4e9ceea65c7/rendered-html": "carve#7973",
-    "import/pack/ownership-01.json/ownership-d5ddf82b5e42/rendered-html": "carve#7973"
+    "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html": "carve#6579"
   },
   "php": {
     "export-ansi/pack/ownership-01.json/ownership-a831ed8b24c7": "carve#7679",
