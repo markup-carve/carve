@@ -127826,6 +127826,141 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3507",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash",
+  "summary": "a brace before a tag below an escaped colon fence keeps its escape (carve#7935)",
+  "kind": "format",
+  "input": "x\n\\:::\n\\{#id}\n",
+  "options": {},
+  "expected": {
+   "carve": "x\n\\:::\n\\{#id}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3508",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-091"
+  ],
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-091: A verified candidate keeps its placed backslashes, even when another backslash would have made one unnecessary; the writer does not prune them.",
+  "summary": "a brace line below an escaped colon fence keeps its escape when the next line claims it (carve#7935)",
+  "kind": "format",
+  "input": "x\n\\:::\n\\{.c}\nv\n",
+  "options": {},
+  "expected": {
+   "carve": "x\n\\:::\n\\{.c}\nv\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3505",
+  "clauses": [
+   "C2-I-089"
+  ],
+  "why": "C2-I-089: Unclosed, the two characters are text. A note that would close only because a caret pair inside it opens is text, and that caret pair is an ordinary bracket.",
+  "summary": "a note that closes behind an unclosed ^[ forms, its inner caret pair an ordinary bracket",
+  "kind": "render",
+  "input": "^[^[^[][[]][^[]]",
+  "options": {},
+  "expected": {
+   "html": "<p>^[<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>[^[]]</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>^[][[]<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3506",
+  "clauses": [
+   "C2-I-089"
+  ],
+  "why": "C2-I-089: Unclosed, the two characters are text. A note that would close only because a caret pair inside it opens is text, and that caret pair is an ordinary bracket.",
+  "summary": "a later ^[ behind ^[ openers that never close opens a note that closes",
+  "kind": "render",
+  "input": "^[^[[^[[]]^[]",
+  "options": {},
+  "expected": {
+   "html": "<p>^[^[[^[[]]<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3504",
+  "clauses": [
+   "C2-I-118",
+   "C2-I-089"
+  ],
+  "why": "C2-I-118: Every opening bracket, `^[`, extension bracket and delimiter opener that was pushed and is not yet closed or removed counts one, whether or not it later forms a construct.",
+  "summary": "a note that closes past the depth cap forms: after 101 ^[* units, x*]] closes notes 100 and 99, and note 99 is the footnote",
+  "kind": "render",
+  "input": "^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*x*]]",
+  "options": {},
+  "expected": {
+   "html": "<p>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p><strong>^[</strong>^[*x*]<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3509",
+  "clauses": [
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
+  "summary": "both brace lines above a list take the brace line kind the bare parse reports (carve#7936 shape D)",
+  "kind": "format",
+  "input": "x\n\\| a |\n\\{.c}\n\\{.d}\n- w\n",
+  "options": {},
+  "expected": {
+   "carve": "x\n\\| a |\n\\{.c}\n\\{.d}\n\\- w\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3510",
+  "clauses": [
+   "C2-I-035",
+   "C2-W-088"
+  ],
+  "why": "C2-I-035: One that attaches to nothing is printed as written: nothing inside it is transformed, smart quotes included. C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
+  "summary": "an attribute line below a braced span below an escaped fence pair stays bare (carve#7936 shape E)",
+  "kind": "format",
+  "input": "\\::: c\n\\:::\n\\{-a-}\n\\{.e}\n",
+  "options": {},
+  "expected": {
+   "carve": "\\::: c\n\\:::\n\\{-a-}\n{.e}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3511",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-146"
+  ],
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+  "summary": "a braced highlight below an escaped fence pair keeps the equals escape of the bare pair rule (carve#7936 shape C)",
+  "kind": "format",
+  "input": "\\::: c\n\\:::\n\\{=x=}\n",
+  "options": {},
+  "expected": {
+   "carve": "\\::: c\n\\:::\n\\{\\=x=}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }

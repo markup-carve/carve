@@ -87,7 +87,7 @@ test('the Playground highlights CSV directly and inside Carve fences', async () 
 
     const source = '{table}\n```csv\nPlan,Seats\nTeam,"a, b"\n```\n'
     const carve = highlighter.codeToTokens(source, {
-      lang: 'carve', theme: 'github-light', includeExplanation: true,
+      lang: 'carve', theme: 'github-light', includeExplanation: true, tokenizeTimeLimit: 0,
     }).tokens
     assert.ok(hasScope(carve, ',', 'keyword.operator.separator.csv'))
   } finally {
