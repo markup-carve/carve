@@ -127943,6 +127943,24 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3511",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-146"
+  ],
+  "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+  "summary": "a braced highlight below an escaped fence pair keeps the equals escape of the bare pair rule (carve#7936 shape C)",
+  "kind": "format",
+  "input": "\\::: c\n\\:::\n\\{=x=}\n",
+  "options": {},
+  "expected": {
+   "carve": "\\::: c\n\\:::\n\\{\\=x=}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
