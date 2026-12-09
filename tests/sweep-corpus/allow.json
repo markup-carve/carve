@@ -1,13 +1,9 @@
 {
   "js": {
     "format/pack/combined-01.json/combined-01937804ff13": "carve#6579",
-    "format/pack/notes-01.json/notes-d4f0f51c042a": "carve-js#6430",
-    "format/pack/notes-02.json/notes-e6ad8f27f75d": "carve-js#6430",
     "format/pack/plus-01.json/plus-ada6c790fc8f": "carve#7899",
     "format/pack/plus-01.json/plus-ffcd137ca45b": "carve#7899",
-    "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html": "carve#6579",
-    "import/pack/notes-01.json/notes-d4f0f51c042a/rendered-html": "carve-js#6430",
-    "import/pack/notes-02.json/notes-e6ad8f27f75d/rendered-html": "carve-js#6430"
+    "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html": "carve#6579"
   },
   "php": {
     "export-ansi/pack/ownership-01.json/ownership-a831ed8b24c7": "carve#7679",
