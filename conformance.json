@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-09T09:32:00.577Z",
+  "generatedAt": "2026-12-09T10:15:32.553Z",
   "engineHeads": {
-    "carve-js": "de8f78e5e72f4ea0d09744f7d5dcb78e0a503c9d",
+    "carve-js": "2fbe6bb5cd2b2eaeb8b9b1695dfd86084798cad9",
     "carve-php": "4a480ac50e101a083ddedf56bc52d5edc5b2c9a4",
     "carve-rs": "1d5daedcaeae882ac00b32ce6286dcc2d8ea748f"
   },
@@ -24,10 +24,10 @@
   "engines": {
     "carve-js": {
       "render": {
-        "pass": 933,
+        "pass": 934,
         "fail": 0,
         "unsupported": 0,
-        "total": 933,
+        "total": 934,
         "rate": 100
       },
       "import": {
@@ -117,11 +117,11 @@
     },
     "carve-php": {
       "render": {
-        "pass": 831,
+        "pass": 832,
         "fail": 80,
         "unsupported": 22,
-        "total": 933,
-        "rate": 89.07
+        "total": 934,
+        "rate": 89.08
       },
       "import": {
         "pass": 384,
@@ -204,10 +204,10 @@
     },
     "carve-rs": {
       "render": {
-        "pass": 916,
+        "pass": 917,
         "fail": 0,
         "unsupported": 17,
-        "total": 933,
+        "total": 934,
         "rate": 98.18
       },
       "import": {
