@@ -27,9 +27,9 @@
     "split": 9
   },
   "allowed": {
-    "js": 45,
+    "js": 4,
     "php": 231,
-    "rs": 147
+    "rs": 143
   },
   "pending": {
     "js": [
@@ -105,6 +105,10 @@
     {
       "ticket": "carve#7921",
       "cases": 4
+    },
+    {
+      "ticket": "carve#7900",
+      "cases": 39
     }
   ],
   "added": [
