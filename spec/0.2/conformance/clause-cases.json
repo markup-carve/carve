@@ -126584,6 +126584,39 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-3452",
+  "clauses": [
+   "C2-W-159",
+   "C2-W-088"
+  ],
+  "why": "C2-W-159: `}: ` and its children as the inline content of that line ... A line break in its children is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`. C2-W-088: Text written from the tree rather than verbatim reference text (C2-W-075) takes one ordered escape procedure",
+  "summary": "a bracket in a snippet definition's text is escaped and written without a loss (carve#7847)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "a [d]{e}"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{$v}: a \\[d]{e}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
