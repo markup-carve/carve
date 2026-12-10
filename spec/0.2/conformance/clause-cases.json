@@ -128333,6 +128333,63 @@
    "html": "<p><strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a><em>[^]<strong>^[</strong></em>[]</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[[[^1]<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
   },
   "from": []
+ },
+ {
+  "id": "CC-3534",
+  "clauses": [
+   "C2-M-114",
+   "C2-T-080"
+  ],
+  "why": "C2-M-114: An import with an element deeper than `maxDepth` is refused in the same way. The error names the option and the caller's value (C2-T-080).",
+  "summary": "a caller depth budget refuses an element one level too deep and names maxDepth and its value (carve#8001)",
+  "kind": "import",
+  "html": "<blockquote><p>x</p></blockquote>",
+  "options": {
+   "maxDepth": 1
+  },
+  "expected": {
+   "refusal": {
+    "error": "ImportLimitError",
+    "from": "html",
+    "option": "maxDepth",
+    "limit": 1
+   }
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3535",
+  "clauses": [
+   "C2-M-114"
+  ],
+  "why": "C2-M-114: The caller may also set `maxDepth`, a nonnegative count of element levels: an element of the body's top level stands at level 1 and an element inside another one level deeper; `<html>`, `<head>` and `<body>` take no level, and text and comments have none.",
+  "summary": "a caller depth budget equal to the deepest element level imports the input (carve#8001)",
+  "kind": "import",
+  "html": "<blockquote><p>x</p></blockquote>",
+  "options": {
+   "maxDepth": 2
+  },
+  "expected": {
+   "carve": "> x\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3536",
+  "clauses": [
+   "C2-M-114"
+  ],
+  "why": "C2-M-114: The caller may also set `maxDepth`, a nonnegative count of element levels: an element of the body's top level stands at level 1 and an element inside another one level deeper; `<html>`, `<head>` and `<body>` take no level, and text and comments have none.",
+  "summary": "html, head and body take no level under a caller depth budget (carve#8001)",
+  "kind": "import",
+  "html": "<!doctype html><html><head><title>t</title></head><body><p>x</p></body></html>",
+  "options": {
+   "maxDepth": 1
+  },
+  "expected": {
+   "carve": "x\n"
+  },
+  "from": []
  }
 ]
 }

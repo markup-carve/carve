@@ -116,6 +116,14 @@
       "clauses": ["C2-H-137", "C2-M-112"]
     },
     {
+      "name": "maxDepth",
+      "kind": "import",
+      "read_by": "import",
+      "type": "count",
+      "default": null,
+      "clauses": ["C2-H-137", "C2-M-114"]
+    },
+    {
       "name": "maxLosses",
       "kind": "render",
       "read_by": ["import", "render"],

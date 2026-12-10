@@ -1329,7 +1329,7 @@ Porting the carve-js 0.1.17 test suite to 0.2 turned up these changes in what th
 | Empty inline `<code>` | `<p>x<code></code></p>` writes an empty code span or reports `structure-unspellable` | `x`: the empty span is dropped, and `import-structure-repaired` reports it only when an attribute is lost | C2-M-069, C2-W-116. |
 | Empty or whitespace-only block | `<h1></h1>` and `<p> </p>` report `element-dropped` at `/h1[1]` or `/p[1]`; an id on an empty heading moves to the next paragraph | Dropped with no report; a whitespace-only block reports `import-whitespace-normalized` with a `range`, and an empty block with attributes reports `import-structure-repaired` | C2-M-069, C2-M-017, C2-M-080. |
 | `data-task-state` on a task item | `<li data-task-state="x"><input type="checkbox"> a</li>` writes an open task that keeps the attribute; an unknown value such as `%` stays too | `- [x] a`: a valid state wins over the box. An unknown value is dropped with `import-attribute-dropped` | C2-M-032. |
-| Caller depth limit | `htmlToAst(html, { maxDepth: 2 })` refuses deeper input | `maxDepth` is an unknown option and throws `CarveOptionError`; the depth limit is the fixed engine limit | Use `maxNodes` to bound the input (C2-M-114, C2-A-171). |
+| Caller depth limit | `htmlToAst(html, { maxDepth: 2 })` refuses deeper input | `importDocument(html, { from: 'html', maxDepth: 2 })` refuses deeper input with `ImportLimitError` | Keep the option; the error names `maxDepth` and the numeric budget (C2-M-114, Part 7). |
 | MathML with no TeX source | `<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>` is dropped with `element-dropped`; an image beside a formula is read as its fallback and dropped | The text `12` with `import-element-mapped`; the image beside a formula is imported too | Preprocess the HTML to keep the 0.1 result (C2-M-049, C2-M-050). |
 | `id` or `class` on a consumed caption | `<table><caption id="tc" class="k">c</caption>...</table>` reports `attribute-dropped` | `field-unspellable` at `/children/0/caption/attrs`; the tree keeps the attributes. A figure image with no `alt` also reports `image-alt-unknown` | Read `document` for the caption attributes (C2-M-080, C2-W-117). |
 | Loss rows of unsupported elements | `<p><center onclick="x">hi</center></p>` reports `element-unwrapped` then `attribute-dropped`; an empty unsupported element reports `element-dropped` and `attribute-dropped`; messages such as `Dropped event-handler attribute onclick on <p>` and an XPath `path` | Content kept from an element gives no unwrap row, or one `import-element-mapped` after the attribute row; an empty element gives one `import-element-dropped`; messages such as `Attribute onclick dropped: an event handler` and a `range` | Match on `code` and `range`, not on the message, the row order or an XPath (C2-M-057, C2-M-080, C2-M-081). |
@@ -1994,6 +1994,17 @@ render: (node, host) => ({
 The host now refuses output it cannot check: a `script`, `style`, `iframe` or other element of the list of C2-X-084, an attribute name that is no HTML name, and two attributes with one name. It drops event handler attributes and tests `href`, `src` and the other URL attributes against the URL policy, as it does for core output. A renderer that wraps HTML from a tool it trusts, such as a diagram or math build function, puts that HTML in a `raw` node and is registered with `trustedRaw`. Keep the `raw` part small: an element around it still gets the filters and the `idPrefix` mapping.
 
 The Markdown, plain-text and ANSI exports never call a renderer; they write the fallback, as in 0.2.0 (C2-X-087).
+
+## Part 7. HTML import limits: from 0.2.0 to 0.2.1
+
+In 0.2.0 an `ImportLimitError` carried `limit` as the text `nodes` or `depth` and had no `option` field. From 0.2.1 (#8001) it follows C2-T-080 in every engine: `option` names the exhausted budget, `maxNodes` or `maxDepth`, and `limit` is the number the caller gave (C2-M-114). `maxDepth` stays an HTML import option in every engine.
+
+| You call | 0.2.0 error | 0.2.1 error |
+| --- | --- | --- |
+| `importDocument('<blockquote><p>x</p></blockquote>', { from: 'html', maxDepth: 1 })` | `limit: 'depth'` | `option: 'maxDepth'`, `limit: 1` |
+| `importDocument('<p>x</p>', { from: 'html', maxNodes: 1 })` | `limit: 'nodes'` | `option: 'maxNodes'`, `limit: 1` |
+
+Code that tested `error.limit === 'depth'` tests `error.option === 'maxDepth'`.
 
 ## Tooling not yet shipped
 
