@@ -84,9 +84,9 @@ There are no import modes in 0.2. Every input is read by the same mapping, and a
 | `allowLosses` | `--allow-loss CODE` | a loss code is acceptable for your migration, such as `import-whitespace-normalized` |
 | `labels` | none | the HTML was rendered with a custom label map; pass the same map so generated names are recognized |
 | `maxNodes` | none | your host needs a cap on parsed HTML nodes and table slots covered by spans; pass a nonnegative count to the library call. An input over the cap is refused before a tree is returned |
-| `maxDepth` | none | the JavaScript reference engine may use a lower element-nesting cap for an import; the engine's fixed cap remains in force |
+| `maxDepth` | none | your host needs a lower cap on element nesting; pass a nonnegative count, an element of the body's top level standing at level 1. A deeper element refuses the input before a tree is returned. The fixed depth limit stays in force |
 
-`maxNodes` and `maxDepth` are library options, not command line flags. For example, `importDocument('<p>one <b>two</b></p>', { from: 'html', maxNodes: 3 })` throws `ImportLimitError`; with `maxNodes: 4` it imports `one *two*`. The engine's fixed depth limit also applies to every import.
+`maxNodes` and `maxDepth` are library options, not command line flags. For example, `importDocument('<p>one <b>two</b></p>', { from: 'html', maxNodes: 3 })` throws `ImportLimitError` with `option: 'maxNodes'` and `limit: 3`; with `maxNodes: 4` it imports `one *two*`. The engine's fixed depth limit also applies to every import.
 
 This Word export turns into a footnote with `--adapter word`:
 

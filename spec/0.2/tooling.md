@@ -33,7 +33,7 @@ This document defines what every engine offers a caller: the library calls and t
 | `writeWithDiagnostics` | as `write` | Carve source and the record | C2-W-134 |
 | `lint` | Carve source and lint options, or a handle from `prepareLint` | the record | C2-W-103, C2-W-109, C2-W-156, C2-N-085, C2-T-042 |
 | `prepareLint` | Carve source, `rules`, `platforms`, `upgrade`, `includes`, `extensions`, `headingIds` | a handle with the resolved root tree and retained lint parse facts | C2-T-005, C2-W-103 |
-| `importDocument` | HTML or BBCode text or bytes, `from: "html"` or `"bbcode"`, `strictLosses`, `allowLosses`, `maxLosses`; HTML also reads `rawHtml`, `labels`, `adapter`, `listTable`, `maxNodes` | the tree, its Carve source and the record | C2-M-001, C2-M-066, C2-M-082, C2-M-100, C2-M-102, C2-M-112, C2-M-114, C2-T-076 to C2-T-079 |
+| `importDocument` | HTML or BBCode text or bytes, `from: "html"` or `"bbcode"`, `strictLosses`, `allowLosses`, `maxLosses`; HTML also reads `rawHtml`, `labels`, `adapter`, `listTable`, `maxNodes`, `maxDepth` | the tree, its Carve source and the record | C2-M-001, C2-M-066, C2-M-082, C2-M-100, C2-M-102, C2-M-112, C2-M-114, C2-T-076 to C2-T-079 |
 | `includeDependencies` | a tree | its dependencies | C2-N-083 |
 | `encodeTree` | a tree | its JSON text | C2-A-012, C2-A-217, C2-A-219 |
 | `encodeEnvelope` | a tree | the JSON text of its envelope | C2-A-012 |

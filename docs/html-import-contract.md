@@ -156,7 +156,7 @@ The library call is `importDocument(input, options)` from `@markup-carve/carve`.
 | `allowLosses` | `[]` | Loss codes the host accepts. An allowed entry is left out of the record and never makes an import fail. |
 | `maxLosses` | `100` | The number of loss entries kept. The rest are counted in `suppressedDiagnostics`. |
 | `maxNodes` | no caller cap | A nonnegative cap on parsed HTML nodes and extra table slots covered by spans. Exceeding it throws `ImportLimitError` before a tree is returned. |
-| `maxDepth` (reference engine) | the engine cap | Lowers the element-nesting cap for a call. It cannot raise the engine's fixed limit. |
+| `maxDepth` | no caller cap | A nonnegative cap on element nesting, an element of the body's top level standing at level 1; `<html>`, `<head>` and `<body>` take no level. Exceeding it throws `ImportLimitError` before a tree is returned. It cannot raise the fixed depth limit. |
 
 An unknown option or value, such as an `adapter` outside the list, throws `CarveOptionError` before the import starts. An input whose tree would nest deeper than a reader accepts throws `ImportInputError`; no partial tree is returned.
 
@@ -180,7 +180,7 @@ carve import --from html --strict-losses --allow-loss import-whitespace-normaliz
 | `--report-losses PATH` | writes the record as a JSON report |
 | `--output PATH`, `-o PATH` | writes the source to a file |
 
-`labels`, `maxNodes` and the reference engine's `maxDepth` have no flags; use the library call when the HTML was rendered with a custom label map or when the caller needs an input budget.
+`labels`, `maxNodes` and `maxDepth` have no flags; use the library call when the HTML was rendered with a custom label map or when the caller needs an input budget.
 
 Exit statuses a script should handle:
 
