@@ -2,16 +2,30 @@
 
 declare(strict_types=1);
 
+/** The preview and final typed APIs publish the same option types in different namespaces. */
+function finalTypedOptions(): bool
+{
+    $options = \MarkupCarve\Carve\Options::class;
+    return class_exists($options) && (new ReflectionClass($options))->isReadOnly();
+}
+
+/** @return class-string */
+function typedOptionClass(string $name): string
+{
+    return 'MarkupCarve\\Carve\\' . (finalTypedOptions() ? 'Option\\' : 'Generated\\Option\\') . $name;
+}
+
 /** Preserve parse-option refusals before the typed export path constructs its options. */
 function validateExportParseValues(array $options): void
 {
+    $headingIds = typedOptionClass('HeadingIds');
     if (array_key_exists('extensions', $options)
         && (!is_array($options['extensions']) || !array_is_list($options['extensions']))) {
         throw new \MarkupCarve\Carve\CarveOptionError('extensions', 'not a list');
     }
     if (array_key_exists('headingIds', $options)
         && (!is_string($options['headingIds'])
-            || \MarkupCarve\Carve\Generated\Option\HeadingIds::tryFrom($options['headingIds']) === null)) {
+            || $headingIds::tryFrom($options['headingIds']) === null)) {
         throw new \MarkupCarve\Carve\CarveOptionError('headingIds', 'bad value');
     }
     if (array_key_exists('includes', $options) && $options['includes'] !== null
@@ -38,6 +52,7 @@ function validateExportIncludeFields(array $includes): void
 /** Preserve array export option refusals before constructing the public typed values. */
 function validateExportValues(array $options): void
 {
+    $renderProfile = typedOptionClass('RenderProfile');
     foreach (['smartTypography', 'strictLosses', 'roundtrip'] as $name) {
         if (array_key_exists($name, $options) && !is_bool($options[$name])) {
             throw new \MarkupCarve\Carve\CarveOptionError($name, 'not a boolean');
@@ -49,7 +64,7 @@ function validateExportValues(array $options): void
         }
     }
     if (array_key_exists('profile', $options) && (!is_string($options['profile'])
-        || \MarkupCarve\Carve\Generated\Option\RenderProfile::tryFrom($options['profile']) === null)) {
+        || $renderProfile::tryFrom($options['profile']) === null)) {
         throw new \MarkupCarve\Carve\CarveOptionError('profile', 'bad value');
     }
     validateExportUrlPolicy($options);
