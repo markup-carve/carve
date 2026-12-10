@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T18:12:21.617Z",
+  "generatedAt": "2026-12-10T20:09:01.260Z",
   "engineHeads": {
-    "carve-js": "1a6b8bb58e44729d4d5655f7032641908efd57ed",
-    "carve-php": "33ce79a12ee08e8bfda488236fc1e01fcd9d952a",
-    "carve-rs": "a66e3eecdcc71a9e2bf142ecf05e7f4c732dfdde"
+    "carve-js": "e635ae01dd0d93314d2d2931b2bbe296367e5c0f",
+    "carve-php": "6c96fa445b689e3ba9716854ea8eb8b5629ff47c",
+    "carve-rs": "7a756c9f89960de56c7c4c9a0a9e574b7ccfec20"
   },
   "areas": [
     "render",
@@ -59,11 +59,11 @@
         "rate": 92.06
       },
       "parse": {
-        "pass": 266,
-        "fail": 0,
+        "pass": 222,
+        "fail": 44,
         "unsupported": 0,
         "total": 266,
-        "rate": 100
+        "rate": 83.46
       },
       "cli": {
         "pass": 246,
@@ -73,25 +73,25 @@
         "rate": 100
       },
       "lint": {
-        "pass": 940,
-        "fail": 0,
+        "pass": 937,
+        "fail": 3,
         "unsupported": 0,
         "total": 940,
-        "rate": 100
+        "rate": 99.68
       },
       "tree": {
-        "pass": 840,
-        "fail": 15,
+        "pass": 830,
+        "fail": 25,
         "unsupported": 0,
         "total": 855,
-        "rate": 98.25
+        "rate": 97.08
       },
       "examples": {
-        "pass": 861,
-        "fail": 0,
+        "pass": 860,
+        "fail": 1,
         "unsupported": 0,
         "total": 861,
-        "rate": 100
+        "rate": 99.88
       },
       "extensions": {
         "pass": 162,
@@ -101,11 +101,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 188,
-        "fail": 0,
+        "pass": 186,
+        "fail": 2,
         "unsupported": 0,
         "total": 188,
-        "rate": 100
+        "rate": 98.94
       },
       "upgrade": {
         "pass": 3100,
@@ -145,18 +145,18 @@
         "rate": 98.15
       },
       "write": {
-        "pass": 184,
-        "fail": 5,
+        "pass": 165,
+        "fail": 24,
         "unsupported": 0,
         "total": 189,
-        "rate": 97.35
+        "rate": 87.3
       },
       "parse": {
-        "pass": 266,
-        "fail": 0,
+        "pass": 222,
+        "fail": 44,
         "unsupported": 0,
         "total": 266,
-        "rate": 100
+        "rate": 83.46
       },
       "cli": {
         "pass": 246,
@@ -166,25 +166,25 @@
         "rate": 100
       },
       "lint": {
-        "pass": 940,
-        "fail": 0,
+        "pass": 937,
+        "fail": 3,
         "unsupported": 0,
         "total": 940,
-        "rate": 100
+        "rate": 99.68
       },
       "tree": {
-        "pass": 855,
-        "fail": 0,
+        "pass": 842,
+        "fail": 13,
         "unsupported": 0,
         "total": 855,
-        "rate": 100
+        "rate": 98.48
       },
       "examples": {
-        "pass": 859,
-        "fail": 2,
+        "pass": 858,
+        "fail": 3,
         "unsupported": 0,
         "total": 861,
-        "rate": 99.77
+        "rate": 99.65
       },
       "extensions": {
         "pass": 162,
@@ -194,11 +194,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 188,
-        "fail": 0,
+        "pass": 186,
+        "fail": 2,
         "unsupported": 0,
         "total": 188,
-        "rate": 100
+        "rate": 98.94
       },
       "upgrade": null
     },
@@ -232,18 +232,18 @@
         "rate": 100
       },
       "write": {
-        "pass": 189,
-        "fail": 0,
+        "pass": 168,
+        "fail": 21,
         "unsupported": 0,
         "total": 189,
-        "rate": 100
+        "rate": 88.89
       },
       "parse": {
-        "pass": 266,
-        "fail": 0,
+        "pass": 225,
+        "fail": 41,
         "unsupported": 0,
         "total": 266,
-        "rate": 100
+        "rate": 84.59
       },
       "cli": {
         "pass": 246,
@@ -260,11 +260,11 @@
         "rate": 100
       },
       "tree": {
-        "pass": 855,
-        "fail": 0,
+        "pass": 842,
+        "fail": 13,
         "unsupported": 0,
         "total": 855,
-        "rate": 100
+        "rate": 98.48
       },
       "examples": {
         "pass": 861,
