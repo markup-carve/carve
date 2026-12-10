@@ -1140,3 +1140,10 @@ The maintainer ruling on #8009 (option 1) moves the content of the inline spoile
 - `carve-js`: the matcher leaves `children` empty and the definition refuses non-empty `children`; the renderer writes the fallback (CC-3542 to CC-3546).
 - `carve-php` (`typed-api`): the matcher and renderer port (CC-3542 to CC-3546).
 - `carve-rs`: the matcher and renderer port (CC-3542 to CC-3546).
+
+## Engine gaps from the closer chain ruling of 10 December (#8014)
+
+The ruling on #8014 makes a repeated round of the C2-W-088 kind rescue escape a whole chain of braced closers `m}` in one text node at once, up to the first `{m` opener of that mark in it, so the rounds do not grow with the closers (C2-W-010, C2-W-088). Clause cases CC-3547 to CC-3549 pin it. Measured on the engine `main` heads of 10 December, `carve-js` `e72fdafb` and `carve-rs` `f8db1523`: both write CC-3547 and CC-3548 already, one round per closer.
+
+- `carve-js`: escapes the last caret of the item in CC-3549 (`\{\^` for `\{^`), an escape of an intermediate round.
+- `carve-rs`: the same (CC-3549).
