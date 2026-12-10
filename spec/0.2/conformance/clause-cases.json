@@ -129493,6 +129493,98 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3556",
+  "clauses": [
+   "C2-W-125",
+   "C2-W-010"
+  ],
+  "why": "C2-W-010: Its work on one text grows at most linearly with the length of the text.",
+  "summary": "a superscript holding a superscript of `^}` and then a literal backslash before `{^` three times in one text node: every `{^` takes a backslash after the doubled backslash, and the rounds that escape them do not grow with the repetitions (markup-carve/carve-js#6499)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "superscript",
+       "children": [
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "^}"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "\\{^\\{^\\{^"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{^{^\\^}^}\\\\\\{^\\\\\\{^\\\\\\{^^}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3557",
+  "clauses": [
+   "C2-W-125",
+   "C2-W-010"
+  ],
+  "why": "C2-W-010: Its work on one text grows at most linearly with the length of the text.",
+  "summary": "the same text with a literal backslash before `{^` written 128 times: the bytes follow the same pattern, in a number of rounds that does not grow with the repetitions (markup-carve/carve-js#6499)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "superscript",
+       "children": [
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "^}"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^\\{^"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{^{^\\^}^}\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^^}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
