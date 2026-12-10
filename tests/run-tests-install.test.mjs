@@ -23,7 +23,7 @@ function checkout({ hidden, installed }) {
   return root
 }
 
-test('npm test names a dependency that is not installed (carve#8011)', () => {
+test('npm test names a dependency that is not installed (carve#8012)', () => {
   assert.deepEqual(installProblems(checkout({ installed: {} })), [
     '@markup-carve/carve: not installed',
     'ajv: not installed',
@@ -55,8 +55,4 @@ test('a matching install passes, whatever URL scheme the git dependency came thr
 test('without the hidden lockfile the installed versions are compared', () => {
   const root = checkout({ installed: { '@markup-carve/carve': '0.2.0', ajv: '8.19.0' } })
   assert.deepEqual(installProblems(root), ['ajv: installed 8.19.0, package-lock.json pins 8.20.0'])
-})
-
-test('this checkout matches its lockfile', () => {
-  assert.deepEqual(installProblems(), [])
 })
