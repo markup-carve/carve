@@ -131,12 +131,10 @@ function captureJs(target) {
   }
 }
 
-function capturePhp(target) {
-  const clone = scratchClone('php')
-  if (!existsSync(join(clone, 'vendor/autoload.php'))) run('composer', ['install', '-q', '--no-interaction'], { cwd: clone, stdio: 'inherit' })
+// The record hook of carve-php 0.2.0, whose importDocument took an options array.
+function harvestArrayImport(text) {
   const signature = 'public static function importDocument(string $input, array $options = []): ImportResult\n    {\n'
-  patch(clone, 'src/Carve.php', 'harvestImportDocument', text => text.replace(signature,
-    'public static function importDocument(string $input, array $options = []): ImportResult\n    {\n'
+  return text.replace(signature, signature
     // Tests that import in a child process load only the autoloader, so the hook may be missing; a nested call
     // (the GFM hub importing its HTML) is not a test call, so only the outermost one is recorded.
     + '        static $depth = 0;\n'
@@ -146,7 +144,33 @@ function capturePhp(target) {
     + '        } catch (\\Throwable $error) {\n            $record($input, $options, $error instanceof OptionError);\n\n            throw $error;\n'
     + '        } finally {\n            $depth--;\n        }\n'
     + '        $record($input, $options, false);\n\n        return $result;\n    }\n\n'
-    + `    private static function harvestImportDocument(string $input, array $options = []): ImportResult\n    {\n`))
+    + '    private static function harvestImportDocument(string $input, array $options = []): ImportResult\n    {\n')
+}
+
+const TYPED_IMPORT = 'public static function importDocument(string $input, ?TypedOptions $options = null, ?PhpImport $host = null): ImportResult\n    {\n'
+
+// The typed API (carve-php#7195): the hook records the options the test selected, plus the PhpImport switches, in
+// the array form the fixtures keep.
+function harvestTypedImport(text) {
+  return text.replace(TYPED_IMPORT, TYPED_IMPORT
+    + '        static $depth = 0;\n'
+    + '        $record = $depth === 0 && function_exists(\'carve_harvest_record\') ? \'carve_harvest_record\' : static fn () => null;\n'
+    + '        $depth++;\n'
+    + '        try {\n            $result = self::harvestImportDocument($input, $options, $host);\n'
+    + '        } catch (\\Throwable $error) {\n'
+    + '            $record($input, self::harvestOptions($options, $host), $error instanceof CarveOptionError);\n\n            throw $error;\n'
+    + '        } finally {\n            $depth--;\n        }\n'
+    + '        $record($input, self::harvestOptions($options, $host), false);\n\n        return $result;\n    }\n\n'
+    + '    private static function harvestOptions(?TypedOptions $options, ?PhpImport $host): array\n    {\n'
+    + '        return (new \\MarkupCarve\\Carve\\Generated\\OptionsConverter($options))->toSelectedArray()\n'
+    + '            + ($host === null ? [] : (new \\MarkupCarve\\Carve\\Generated\\OptionArrays())->phpImport($host));\n    }\n\n'
+    + TYPED_IMPORT.replace('public static function importDocument', 'private static function harvestImportDocument'))
+}
+
+function capturePhp(target) {
+  const clone = scratchClone('php')
+  if (!existsSync(join(clone, 'vendor/autoload.php'))) run('composer', ['install', '-q', '--no-interaction'], { cwd: clone, stdio: 'inherit' })
+  patch(clone, 'src/Carve.php', 'harvestImportDocument', text => text.includes(TYPED_IMPORT) ? harvestTypedImport(text) : harvestArrayImport(text))
   const files = grepFiles(clone, 'tests', /importDocument/, 'Test.php')
   const config = join(clone, 'phpunit.harvest.xml')
   writeFileSync(config, `<?xml version="1.0"?>\n<phpunit bootstrap=${JSON.stringify(join(hooks, 'php-capture.php'))} cacheResult="false">\n`
