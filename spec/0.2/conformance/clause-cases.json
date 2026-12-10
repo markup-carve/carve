@@ -136561,6 +136561,50 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3569",
+  "clauses": [
+   "C2-W-159",
+   "C2-W-117"
+  ],
+  "why": "C2-W-159: A snippet definition is written at column 0 at its place among the children of the document, on one line: C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+  "summary": "a snippet text language is lost as a field, while the definition and text survive",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "x",
+     "children": [
+      {
+       "type": "text",
+       "value": "Hello",
+       "lang": "de"
+      }
+     ]
+    },
+    {
+     "type": "snippet_use",
+     "name": "x",
+     "mode": "block"
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{$x}: Hello{:de}\n\n{{ $x }}\n",
+   "diagnostics": [
+    {
+     "code": "field-unspellable",
+     "path": "/children/0/children/0/value"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
