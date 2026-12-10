@@ -300,6 +300,46 @@ function lintOptions(array $options): array
     return array_intersect_key($options, array_flip(['includes', 'extensions', 'rules', 'platforms', 'headingIds']));
 }
 
+/** Convert the conformance case's JSON option values to the public typed option values. */
+function typedExportOptions(array $options): \MarkupCarve\Carve\Generated\Options
+{
+    unset($options['documentTransforms'], $options['positions'], $options['useColors']);
+    foreach ([
+        'adapter' => \MarkupCarve\Carve\Generated\Option\Adapter::class,
+        'headingIds' => \MarkupCarve\Carve\Generated\Option\HeadingIds::class,
+        'mode' => \MarkupCarve\Carve\Generated\Option\RenderMode::class,
+        'profile' => \MarkupCarve\Carve\Generated\Option\RenderProfile::class,
+        'softBreak' => \MarkupCarve\Carve\Generated\Option\SoftBreak::class,
+    ] as $key => $type) {
+        if (isset($options[$key]) && is_string($options[$key])) {
+            $options[$key] = $type::from($options[$key]);
+        }
+    }
+    if (isset($options['urlPolicy']) && is_array($options['urlPolicy'])) {
+        $options['urlPolicy'] = new \MarkupCarve\Carve\Generated\Option\UrlPolicy(...$options['urlPolicy']);
+    }
+    if (isset($options['social']) && is_array($options['social'])) {
+        if (array_key_exists('context', $options['social'])) {
+            $options['social']['context'] = new \MarkupCarve\Carve\Ast\Value\JsonValue(json_encode($options['social']['context'], JSON_THROW_ON_ERROR));
+        }
+        $options['social'] = new \MarkupCarve\Carve\Generated\Option\Social(...$options['social']);
+    }
+    if (isset($options['includes']) && is_array($options['includes'])) {
+        $config = $options['includes'];
+        $resolver = $config['resolver'];
+        $config['resolver'] = static function (\MarkupCarve\Carve\Include\IncludeRequest $request) use ($resolver): \MarkupCarve\Carve\Include\IncludeResponse {
+            $answer = $resolver(['path' => $request->path, 'budget' => $request->budget, 'from' => $request->from, 'section' => $request->section]);
+            return new \MarkupCarve\Carve\Include\IncludeResponse(
+                $answer['text'] ?? null,
+                $answer['id'] ?? null,
+                isset($answer['error']) ? \MarkupCarve\Carve\Include\IncludeFailure::from($answer['error']) : null,
+            );
+        };
+        $options['includes'] = new \MarkupCarve\Carve\Generated\Option\Includes(...$config);
+    }
+    return new \MarkupCarve\Carve\Generated\Options(...$options);
+}
+
 /**
  * The public exporters changed from engine trees and array options in 0.2.0 to readonly trees and typed options.
  * Keep both released APIs in the readiness worker without calling the internal Exports implementation.
@@ -320,15 +360,13 @@ function exportCase(string $source, array $case, array $options): array
     $typedOptions = 'MarkupCarve\\Carve\\Generated\\Options';
     if (class_exists($typedOptions)) {
         $api = TYPED_CARVE;
-        $tree = $api::parse($source, new $typedOptions(...parseOptions($options)));
-        unset($options['documentTransforms']);
+        $tree = $api::parse($source, typedExportOptions(parseOptions($options)));
         $colors = array_key_exists('useColors', $options) ? $options['useColors'] : true;
-        unset($options['useColors']);
         if ($target === 'ansi' && !is_bool($colors)) {
             throw new \MarkupCarve\Carve\CarveOptionError('useColors', 'not a boolean');
         }
         $exporter = $target === 'ansi' ? new $exporterClass($colors) : new $exporterClass();
-        $result = $exporter->export($tree, new $typedOptions(...$options));
+        $result = $exporter->export($tree, typedExportOptions($options));
     } else {
         $tree = Carve2::parse($source, parseOptions($options));
         $result = (new $exporterClass())->export($tree, $options);
