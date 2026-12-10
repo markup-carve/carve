@@ -1147,3 +1147,11 @@ The ruling on #8014 makes a repeated round of the C2-W-088 kind rescue escape a 
 
 - `carve-js`: escapes the last caret of the item in CC-3549 (`\{\^` for `\{^`), an escape of an intermediate round.
 - `carve-rs`: the same (CC-3549).
+
+## Engine gaps from the typed label contract of 10 December (#8042)
+
+C2-H-125 permits a host label for each extension key, and C2-X-064 gives the block spoiler its own `carve.spoilerBlock` name. EXT-162 sets different inline and block labels and expects the block label as the summary. At the pinned readiness heads:
+
+- `carve-js` writes the default `Spoiler` summary; carve-js#6515 supplies the block label.
+- `carve-php` writes the default `Spoiler` summary.
+- `carve-rs` refuses the qualified inline label with `CarveOptionError`.

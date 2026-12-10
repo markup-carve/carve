@@ -3392,6 +3392,21 @@
       "input": ":abbr[a] :time[b] :kbd[c] :samp[d] :var[e] :dfn[f] [g]{samp}\n",
       "options": {"extensions": ["carve.semanticSpan"]},
       "expected": {"html": "<p><span class=\"ext-abbr\">a</span> <span class=\"ext-time\">b</span> <span class=\"ext-kbd\">c</span> <span class=\"ext-samp\">d</span> <span class=\"ext-var\">e</span> <span class=\"ext-dfn\">f</span> <samp>g</samp></p>"}
+    },
+    {
+      "id": "EXT-162",
+      "extension": "carve.spoilerBlock",
+      "summary": "the block spoiler label is distinct from the inline spoiler label (carve#8042)",
+      "clauses": ["C2-H-125", "C2-X-064"],
+      "expectedFrom": "ruling: markup-carve/carve#8042",
+      "kind": "render",
+      "input": "::: spoiler\nHidden.\n:::\n",
+      "options": {
+        "extensions": ["carve.spoiler", "carve.spoilerBlock"],
+        "renderers": {"carve.spoiler": "standard", "carve.spoilerBlock": "standard"},
+        "labels": {"carve.spoiler": "Inline", "carve.spoilerBlock": "Block"}
+      },
+      "expected": {"html": "<details class=\"spoiler\">\n  <summary>Block</summary>\n  <p>Hidden.</p>\n</details>"}
     }
   ]
 }
