@@ -18,6 +18,7 @@ Releases before 0.1.6 are archived in
 
 ### Fixes
 
+- C2-X-074 names the hex forms `carve.colorSwatch` accepts: 3, 4, 6 or 8 digits in either case, with alpha in the 4- and 8-digit forms; CC-3558 pins them.
 - Djot image references to a heading use its native id in shared import fixtures (#7758).
 - A CRLF Djot attribute line reports no removed soft break in the shared import fixtures (#7759).
 - Table cases pin head marks and cell columns after a row span crosses an empty row (#7760).

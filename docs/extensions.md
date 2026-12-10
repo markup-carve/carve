@@ -471,7 +471,7 @@ npx carve render --extensions '["carve.cite"]' cite.crv
 </div>
 ```
 
-`:color[value]` shows a swatch next to a CSS color. A value that is not a color writes the fallback text:
+`:color[value]` shows a swatch next to a CSS color: a hex value with 3, 4, 6 or 8 digits (the 4- and 8-digit forms carry alpha), `rgb()`, `rgba()`, `hsl()`, `hsla()` or a color name. A value that is not a color writes the fallback text:
 
 ::: compare
 ```crv

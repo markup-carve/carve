@@ -129585,6 +129585,28 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3558",
+  "clauses": [
+   "C2-X-074"
+  ],
+  "why": "C2-X-074: A hex color is `#` followed by three, four, six or eight ASCII hexadecimal digits in either case, as in CSS: the fourth digit of the short form and the last two digits of the long form are the alpha channel. So `#F008` and `#ff000080` are colors, and `#ff00f` writes the fallback.",
+  "summary": "a hex color takes three, four, six or eight digits in either case; five digits write the fallback",
+  "kind": "render",
+  "input": "a :color[#F008] b :color[#ff000080] c :color[#ff00f]\n",
+  "options": {
+   "extensions": [
+    "carve.colorSwatch"
+   ],
+   "renderers": {
+    "carve.colorSwatch": "standard"
+   }
+  },
+  "expected": {
+   "html": "<p>a <span class=\"swatch\"><span class=\"swatch-chip\" style=\"background-color:#F008\"></span> #F008</span> b <span class=\"swatch\"><span class=\"swatch-chip\" style=\"background-color:#ff000080\"></span> #ff000080</span> c <span class=\"tag\"><strong>#ff00f</strong></span></p>"
+  },
+  "from": []
  }
 ]
 }
