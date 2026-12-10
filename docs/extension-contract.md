@@ -1533,7 +1533,7 @@ Only this sanitizer's own result gets the `data:` exception of the URL policy; a
 
 ### ColorSwatch
 
-`carve.colorSwatch` claims `:color[value]`. A hex color, `rgb()`, `rgba()`, `hsl()`, `hsla()` or a CSS color name renders as a chip and the value. Any other value is claimed too and writes its fallback, the value as text.
+`carve.colorSwatch` claims `:color[value]`. A hex color, `rgb()`, `rgba()`, `hsl()`, `hsla()` or a CSS color name renders as a chip and the value. A hex color has 3, 4, 6 or 8 digits, so `#F008` and `#ff000080` carry an alpha channel as in CSS. Any other value is claimed too and writes its fallback, the value as text.
 
 ```crv
 Brand :color[#ff6600] and :color[nope].
