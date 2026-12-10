@@ -129013,7 +129013,7 @@
    "C2-W-088",
    "C2-W-010"
   ],
-  "why": "C2-W-088: Inside one text node the same holds for a chain of closers: where the failed parse ends a node of the tree early at a braced closer `m}` that stands in a text node, the round escapes that closer and every later unescaped `m}` of the same mark in that text node, up to the first `{m` of that mark in it that opens a node in the failed parse, since each of them ends the same node early once the one before it is escaped.",
+  "why": "C2-W-088: The same holds for a chain of closers: where the failed parse ends a node of the tree early at a braced closer `m}` that stands in a text node, the round escapes that closer and every later unescaped `m}` of the same mark in that text node and in each later text node that is a child of the node that closed early, up to the first `{m` of that mark in those text nodes that opens a node in the failed parse, since each of them ends the same node early once the one before it is escaped.",
   "summary": "a superscript holding a superscript of `^}` and then six `^}` in one text node (Djot import): one repeated round of the kind rescue escapes every later `^}` of the text node at once (carve#8014)",
   "kind": "write",
   "tree": {
@@ -129085,7 +129085,7 @@
    "C2-W-088",
    "C2-W-010"
   ],
-  "why": "C2-W-088: Inside one text node the same holds for a chain of closers: where the failed parse ends a node of the tree early at a braced closer `m}` that stands in a text node, the round escapes that closer and every later unescaped `m}` of the same mark in that text node, up to the first `{m` of that mark in it that opens a node in the failed parse, since each of them ends the same node early once the one before it is escaped.",
+  "why": "C2-W-088: The same holds for a chain of closers: where the failed parse ends a node of the tree early at a braced closer `m}` that stands in a text node, the round escapes that closer and every later unescaped `m}` of the same mark in that text node and in each later text node that is a child of the node that closed early, up to the first `{m` of that mark in those text nodes that opens a node in the failed parse, since each of them ends the same node early once the one before it is escaped.",
   "summary": "the same chain with 256 `^}` in the text node: the bytes follow the same pattern and the rounds do not grow with the closers (carve#8014)",
   "kind": "write",
   "tree": {
@@ -129157,7 +129157,7 @@
    "C2-W-088",
    "C2-W-010"
   ],
-  "why": "C2-W-088: Inside one text node the same holds for a chain of closers: where the failed parse ends a node of the tree early at a braced closer `m}` that stands in a text node, the round escapes that closer and every later unescaped `m}` of the same mark in that text node, up to the first `{m` of that mark in it that opens a node in the failed parse, since each of them ends the same node early once the one before it is escaped.",
+  "why": "C2-W-088: The same holds for a chain of closers: where the failed parse ends a node of the tree early at a braced closer `m}` that stands in a text node, the round escapes that closer and every later unescaped `m}` of the same mark in that text node and in each later text node that is a child of the node that closed early, up to the first `{m` of that mark in those text nodes that opens a node in the failed parse, since each of them ends the same node early once the one before it is escaped.",
   "summary": "a list item whose superscript text holds a chain of `^}` up to a `{^`: the chain is escaped in one round, and the final `{^` of the item keeps its caret bare (carve#8014)",
   "kind": "write",
   "tree": {
@@ -129639,6 +129639,6924 @@
   "options": {},
   "expected": {
    "carve": "x\n\\::: c\n\\:::\n\\{#id}\n1\\. v\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3561",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-010"
+  ],
+  "why": "C2-W-088: The same holds for a chain of closers: where the failed parse ends a node of the tree early at a braced closer `m}` that stands in a text node, the round escapes that closer and every later unescaped `m}` of the same mark in that text node and in each later text node that is a child of the node that closed early, up to the first `{m` of that mark in those text nodes that opens a node in the failed parse, since each of them ends the same node early once the one before it is escaped.",
+  "summary": "a superscript holding a superscript of `^}`, the text `^}`, and then a superscript of `x` and the text `^}` three times: the chain runs on through every later text child of the superscript that closed early, past the nested superscripts between them (carve#8031)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "superscript",
+       "children": [
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "^}"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{^{^\\^}^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}^}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3562",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-010"
+  ],
+  "why": "C2-W-088: The same holds for a chain of closers: where the failed parse ends a node of the tree early at a braced closer `m}` that stands in a text node, the round escapes that closer and every later unescaped `m}` of the same mark in that text node and in each later text node that is a child of the node that closed early, up to the first `{m` of that mark in those text nodes that opens a node in the failed parse, since each of them ends the same node early once the one before it is escaped.",
+  "summary": "a superscript holding a superscript of `^}`, the text `^}`, and then a superscript of `x` and the text `^}` 256 times: one repeated round escapes the `^}` of every later text child, so the rounds do not grow with the number of texts (carve#8031)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "superscript",
+       "children": [
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "^}"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{^{^\\^}^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}{^x^}\\^}^}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3563",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-010"
+  ],
+  "why": "C2-W-088: Other inline nodes between those text nodes do not end the chain, and a closer inside one of them, including a nested node of the same mark, belongs to that node and is not part of the chain.",
+  "summary": "a superscript holding a superscript of `^}`, the text `^}`, and then an emphasis of `x` and the text `y^}` three times: an emphasis between the text children does not end the chain (carve#8031)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "superscript",
+       "children": [
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "^}"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{^{^\\^}^}\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}^}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3564",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-010"
+  ],
+  "why": "C2-W-088: Other inline nodes between those text nodes do not end the chain, and a closer inside one of them, including a nested node of the same mark, belongs to that node and is not part of the chain.",
+  "summary": "a superscript holding a superscript of `^}`, the text `^}`, and then an emphasis of `x` and the text `y^}` 256 times: one repeated round escapes the `^}` of every later text child (carve#8031)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "superscript",
+       "children": [
+        {
+         "type": "superscript",
+         "children": [
+          {
+           "type": "text",
+           "value": "^}"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        },
+        {
+         "type": "emphasis",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": "y^}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{^{^\\^}^}\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}{/x/}y\\^}^}\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },
