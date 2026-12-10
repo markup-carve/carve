@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T04:11:14.165Z",
+  "generatedAt": "2026-12-10T04:56:47.051Z",
   "engineHeads": {
-    "carve-js": "7ee89bc50a1a4aba138b362a5aa431c2f2a62491",
+    "carve-js": "767e21d854451fc96b3d5a9b2ff279c6831d5883",
     "carve-php": "7240e8209ea21c3f0478ea10f39541a48c515c5d",
-    "carve-rs": "3d4f265c2bf528ef84771f517da497bc99a5c97a"
+    "carve-rs": "f8db152395ca7ac9754db59bf9d4b2b18731f624"
   },
   "areas": [
     "render",
@@ -25,10 +25,10 @@
     "carve-js": {
       "render": {
         "pass": 937,
-        "fail": 0,
+        "fail": 4,
         "unsupported": 0,
-        "total": 937,
-        "rate": 100
+        "total": 941,
+        "rate": 99.57
       },
       "import": {
         "pass": 390,
@@ -60,10 +60,10 @@
       },
       "parse": {
         "pass": 265,
-        "fail": 0,
+        "fail": 1,
         "unsupported": 0,
-        "total": 265,
-        "rate": 100
+        "total": 266,
+        "rate": 99.62
       },
       "cli": {
         "pass": 246,
@@ -118,10 +118,10 @@
     "carve-php": {
       "render": {
         "pass": 834,
-        "fail": 81,
+        "fail": 85,
         "unsupported": 22,
-        "total": 937,
-        "rate": 89.01
+        "total": 941,
+        "rate": 88.63
       },
       "import": {
         "pass": 386,
@@ -153,10 +153,10 @@
       },
       "parse": {
         "pass": 264,
-        "fail": 1,
+        "fail": 2,
         "unsupported": 0,
-        "total": 265,
-        "rate": 99.62
+        "total": 266,
+        "rate": 99.25
       },
       "cli": {
         "pass": 227,
@@ -204,10 +204,10 @@
     },
     "carve-rs": {
       "render": {
-        "pass": 920,
+        "pass": 924,
         "fail": 0,
         "unsupported": 17,
-        "total": 937,
+        "total": 941,
         "rate": 98.19
       },
       "import": {
@@ -240,10 +240,10 @@
       },
       "parse": {
         "pass": 265,
-        "fail": 0,
+        "fail": 1,
         "unsupported": 0,
-        "total": 265,
-        "rate": 100
+        "total": 266,
+        "rate": 99.62
       },
       "cli": {
         "pass": 246,
