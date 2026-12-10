@@ -6,6 +6,7 @@ declare(strict_types=1);
 use MarkupCarve\Carve\Carve;
 use MarkupCarve\Carve\Extension\Citations;
 use MarkupCarve\Carve\Extension\Glossary;
+use MarkupCarve\Carve\Generated\Options;
 
 $engine = getenv('CARVE_PHP_DIR');
 if (!$engine || !is_file($engine . '/vendor/autoload.php')) {
@@ -15,11 +16,16 @@ if (!$engine || !is_file($engine . '/vendor/autoload.php')) {
 require $engine . '/vendor/autoload.php';
 
 $cases = json_decode((string)stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
-$extensions = [...Citations::bundle()->definitions(), ...Glossary::bundle()->definitions()];
+// carve-php main takes typed options (carve-php#7195); 0.2.0 took an options array.
+$typed = class_exists(Options::class);
+$extensionOptions = $typed
+    ? new Options(extensions: [Citations::bundle(), Glossary::bundle()])
+    : ['extensions' => [...Citations::bundle()->definitions(), ...Glossary::bundle()->definitions()]];
+$coreOptions = $typed ? null : [];
 $out = [];
 foreach ($cases as $case) {
     try {
-        $found = Carve::lint($case['source'], $case['extensions'] ? ['extensions' => $extensions] : []);
+        $found = Carve::lint($case['source'], $case['extensions'] ? $extensionOptions : $coreOptions);
         $list = [];
         foreach ($found as $d) {
             if (empty($case['allChannels']) && $d->channel !== 'lint') {
