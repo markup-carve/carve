@@ -300,6 +300,40 @@ function lintOptions(array $options): array
     return array_intersect_key($options, array_flip(['includes', 'extensions', 'rules', 'platforms', 'headingIds']));
 }
 
+/**
+ * The public exporters changed from engine trees and array options in 0.2.0 to readonly trees and typed options.
+ * Keep both released APIs in the readiness worker without calling the internal Exports implementation.
+ */
+function exportCase(string $source, array $case, array $options): array
+{
+    $exporters = [
+        'markdown' => 'MarkupCarve\\Carve\\Export\\MarkdownExporter',
+        'plain' => 'MarkupCarve\\Carve\\Export\\PlainTextExporter',
+        'ansi' => 'MarkupCarve\\Carve\\Export\\AnsiExporter',
+    ];
+    $target = $case['to'] ?? '';
+    $exporterClass = $exporters[$target] ?? null;
+    if ($exporterClass === null || !class_exists($exporterClass)) {
+        return ['unsupported' => 'export to ' . ($case['to'] ?? '?') . ' is not offered'];
+    }
+
+    $typedOptions = 'MarkupCarve\\Carve\\Generated\\Options';
+    if (class_exists($typedOptions)) {
+        $api = TYPED_CARVE;
+        $tree = $api::parse($source, new $typedOptions(...parseOptions($options)));
+        unset($options['documentTransforms']);
+        $colors = $options['useColors'] ?? true;
+        unset($options['useColors']);
+        $exporter = $target === 'ansi' ? new $exporterClass($colors) : new $exporterClass();
+        $result = $exporter->export($tree, new $typedOptions(...$options));
+    } else {
+        $tree = Carve2::parse($source, parseOptions($options));
+        $result = (new $exporterClass())->export($tree, $options);
+    }
+
+    return ['output' => $result->output, 'diagnostics' => findings($result->diagnostics)];
+}
+
 function positionlessTree(string $source): \MarkupCarve\Carve\Node
 {
     $tree = json_decode(Carve2::encodeTree(Carve2::parse($source)), true, 4096, JSON_THROW_ON_ERROR);
@@ -574,21 +608,7 @@ function runCase(array $case): array
                 return ['tree' => json_decode($typed::encodeTree($tree), true, 4096, JSON_THROW_ON_ERROR)];
             case 'export':
                 // The Markdown, plain-text and ANSI exports (C2-T-003, C2-H-209).
-                $exporters = [
-                    'markdown' => 'MarkupCarve\\Carve\\Export\\MarkdownExporter',
-                    'plain' => 'MarkupCarve\\Carve\\Export\\PlainTextExporter',
-                    'ansi' => 'MarkupCarve\\Carve\\Export\\AnsiExporter',
-                ];
-                $exporter = $exporters[$case['to'] ?? ''] ?? null;
-                if ($exporter === null || !class_exists($exporter)) {
-                    return ['unsupported' => 'export to ' . ($case['to'] ?? '?') . ' is not offered'];
-                }
-                $tree = Carve2::parse($source, parseOptions($options));
-                // The typed exporters take a readonly tree (carve-php#6658); `Exports` runs them on the engine tree.
-                $result = class_exists('MarkupCarve\\Carve\\Export\\Exports')
-                    ? \MarkupCarve\Carve\Export\Exports::run($case['to'], $tree, $options)
-                    : (new $exporter())->export($tree, $options);
-                return ['output' => $result->output, 'diagnostics' => findings($result->diagnostics)];
+                return exportCase($source, $case, $options);
             case 'tree-fixture':
                 return ['accepted' => true, 'tree' => json_decode(Carve2::toJson($source, parseOptions($options)), true, 4096, JSON_THROW_ON_ERROR)];
             default:
