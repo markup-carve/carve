@@ -4150,7 +4150,11 @@
     "extensions/render/REG-6027": "003b712fc968de28"
   },
   "caseFailures": {
-    "js": {},
+    "js": {
+      "clauses/parse/CC-557": "fail",
+      "clauses/parse/CC-629": "fail",
+      "clauses/lint/CC-2336": "fail"
+    },
     "php": {
       "clauses/import/CC-2660": "fail",
       "clauses/import/CC-2661": "fail",
@@ -4169,7 +4173,10 @@
       "clauses/export/REG-7246-AUTO": "fail",
       "clauses/export/REG-7248": "fail",
       "clauses/export/REG-7249": "fail",
-      "extensions/render/EXT-136": "fail"
+      "extensions/render/EXT-136": "fail",
+      "clauses/parse/CC-557": "fail",
+      "clauses/parse/CC-629": "fail",
+      "clauses/lint/CC-2336": "fail"
     },
     "rs": {
       "clauses/import/CC-2660": "fail",
@@ -4190,8 +4197,8 @@
   "counts": {
     "js": {
       "clauses": {
-        "pass": 2607,
-        "fail": 0,
+        "pass": 2604,
+        "fail": 3,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0
@@ -4234,8 +4241,8 @@
     },
     "php": {
       "clauses": {
-        "pass": 2587,
-        "fail": 15,
+        "pass": 2584,
+        "fail": 18,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 5

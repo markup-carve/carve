@@ -79,7 +79,7 @@
       "oneOf": [
         { "required": ["text"], "properties": { "text": { "type": "string" } }, "additionalProperties": false },
         { "required": ["bytes"], "properties": { "bytes": { "type": "string", "pattern": "^[0-9A-F]{2}( [0-9A-F]{2})*$" } }, "additionalProperties": false },
-        { "required": ["error"], "properties": { "error": { "enum": ["outside_root", "unreadable"] } }, "additionalProperties": false }
+        { "required": ["error"], "properties": { "error": { "enum": ["outside-root", "unreadable"] } }, "additionalProperties": false }
       ]
     },
     "code": { "type": "string", "pattern": "^[a-z0-9/-]+$" },

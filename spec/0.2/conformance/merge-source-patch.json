@@ -792,8 +792,8 @@
       "source": "a\n",
       "edits": [
         {
-          "startByte": 0,
-          "endByte": 1,
+          "startOffset": 0,
+          "endOffset": 1,
           "replacement": "b"
         }
       ],
@@ -814,13 +814,13 @@
       "source": "a\nb\n",
       "edits": [
         {
-          "startByte": 0,
-          "endByte": 1,
+          "startOffset": 0,
+          "endOffset": 1,
           "replacement": "A"
         },
         {
-          "startByte": 2,
-          "endByte": 3,
+          "startOffset": 2,
+          "endOffset": 3,
           "replacement": "B"
         }
       ],
@@ -841,8 +841,8 @@
       "source": "a\n",
       "edits": [
         {
-          "startByte": 1,
-          "endByte": 1,
+          "startOffset": 1,
+          "endOffset": 1,
           "replacement": "b"
         }
       ],
@@ -863,8 +863,8 @@
       "source": "a\n",
       "edits": [
         {
-          "startByte": 0,
-          "endByte": 1,
+          "startOffset": 0,
+          "endOffset": 1,
           "replacement": ""
         }
       ],
@@ -885,8 +885,8 @@
       "source": "x\n",
       "edits": [
         {
-          "startByte": 0,
-          "endByte": 1,
+          "startOffset": 0,
+          "endOffset": 1,
           "replacement": "b"
         }
       ],
@@ -910,8 +910,8 @@
       "source": "a\n",
       "edits": [
         {
-          "startByte": 0,
-          "endByte": 1,
+          "startOffset": 0,
+          "endOffset": 1,
           "replacement": "b"
         }
       ],
@@ -935,8 +935,8 @@
       "source": "a\n",
       "edits": [
         {
-          "startByte": 0,
-          "endByte": 1,
+          "startOffset": 0,
+          "endOffset": 1,
           "replacement": "b"
         }
       ],
@@ -961,8 +961,8 @@
       "source": "a\n",
       "edits": [
         {
-          "startByte": 0,
-          "endByte": 3,
+          "startOffset": 0,
+          "endOffset": 3,
           "replacement": "b"
         }
       ],
@@ -970,7 +970,7 @@
       "sourceBytes": 2,
       "expectedError": {
         "type": "CarveSourcePatchError",
-        "path": "/edits/0/endByte"
+        "path": "/edits/0/endOffset"
       }
     },
     {
@@ -986,13 +986,13 @@
       "source": "a\nb\n",
       "edits": [
         {
-          "startByte": 0,
-          "endByte": 2,
+          "startOffset": 0,
+          "endOffset": 2,
           "replacement": "A"
         },
         {
-          "startByte": 1,
-          "endByte": 3,
+          "startOffset": 1,
+          "endOffset": 3,
           "replacement": "B"
         }
       ],
@@ -1000,7 +1000,7 @@
       "sourceBytes": 4,
       "expectedError": {
         "type": "CarveSourcePatchError",
-        "path": "/edits/1/startByte"
+        "path": "/edits/1/startOffset"
       }
     },
     {
@@ -1016,8 +1016,8 @@
       "source": "ä\n",
       "edits": [
         {
-          "startByte": 1,
-          "endByte": 2,
+          "startOffset": 1,
+          "endOffset": 2,
           "replacement": "b"
         }
       ],
@@ -1025,7 +1025,7 @@
       "sourceBytes": 3,
       "expectedError": {
         "type": "CarveSourcePatchError",
-        "path": "/edits/0/startByte"
+        "path": "/edits/0/startOffset"
       }
     },
     {
@@ -1040,8 +1040,8 @@
       "status": "staged",
       "edits": [
         {
-          "startByte": 0,
-          "endByte": 1,
+          "startOffset": 0,
+          "endOffset": 1,
           "replacement": "A"
         }
       ],
@@ -1063,13 +1063,13 @@
       "source": "a\n",
       "edits": [
         {
-          "startByte": 1,
-          "endByte": 1,
+          "startOffset": 1,
+          "endOffset": 1,
           "replacement": "b"
         },
         {
-          "startByte": 1,
-          "endByte": 1,
+          "startOffset": 1,
+          "endOffset": 1,
           "replacement": "c"
         }
       ],
@@ -1077,7 +1077,7 @@
       "sourceBytes": 2,
       "expectedError": {
         "type": "CarveSourcePatchError",
-        "path": "/edits/1/startByte"
+        "path": "/edits/1/startOffset"
       }
     },
     {
@@ -1093,13 +1093,13 @@
       "source": "a\nb\n",
       "edits": [
         {
-          "startByte": 2,
-          "endByte": 3,
+          "startOffset": 2,
+          "endOffset": 3,
           "replacement": "B"
         },
         {
-          "startByte": 0,
-          "endByte": 1,
+          "startOffset": 0,
+          "endOffset": 1,
           "replacement": "A"
         }
       ],
@@ -1107,7 +1107,7 @@
       "sourceBytes": 4,
       "expectedError": {
         "type": "CarveSourcePatchError",
-        "path": "/edits/1/startByte"
+        "path": "/edits/1/startOffset"
       }
     },
     {

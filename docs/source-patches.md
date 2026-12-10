@@ -16,7 +16,7 @@ The planner uses host identity and unambiguous structure to find changed nodes, 
 
 ## Version 2 patch
 
-The version 2 JSON schema describes the wire shape. A patch has `version: 2`, `sourceFingerprint`, `sourceBytes`, `targetTreeFingerprint` and ordered `edits`. Fingerprints have the `sha256:` form of C2-T-046. Each edit is a half-open range in the original UTF-8 bytes with `startByte`, `endByte` and a UTF-8 text `replacement`. Separate safe changes can be separate edits. An unchanged result has an empty list.
+The version 2 JSON schema describes the wire shape. A patch has `version: 2`, `sourceFingerprint`, `sourceBytes`, `targetTreeFingerprint` and ordered `edits`. Fingerprints have the `sha256:` form of C2-T-046. Each edit is a half-open range in the original UTF-8 bytes with `startOffset`, `endOffset` and a UTF-8 text `replacement`. Separate safe changes can be separate edits. An unchanged result has an empty list.
 
 `applySourcePatch(source, patch)` checks the version, original byte count and source fingerprint before any edit. It then checks order, overlap, bounds and UTF-8 boundaries. Two insertions at one offset are refused as ambiguous. A stale or malformed patch throws `CarveSourcePatchError` with a stable `reason` and a `path` into the patch, empty for stale source. No partial source is returned.
 

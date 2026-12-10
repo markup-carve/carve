@@ -31,13 +31,13 @@ Quoted *text*.
   "lineEndings": "lf",
   "bom": false,
   "nodes": [
-    { "path": "/children/0", "startByte": 0, "endByte": 24, "fenced": true, "openerRaw": ":::", "closerRaw": ":::", "blankLinesBefore": 0, "blankLinesAfter": 1 },
-    { "path": "/children/0/children/0", "startByte": 6, "endByte": 20, "blankLinesBefore": 0, "blankLinesAfter": 0 },
-    { "path": "/children/1", "startByte": 26, "endByte": 44, "bare": false, "blankLinesBefore": 1, "blankLinesAfter": 0 },
-    { "path": "/children/1/children/0", "startByte": 26, "endByte": 34, "markerRaw": "1.", "markerColumn": 0, "contentColumn": 3, "continuationStyle": "marker_line", "blankLinesBefore": 0, "blankLinesAfter": 0 },
-    { "path": "/children/1/children/0/children/0", "startByte": 29, "endByte": 34, "blankLinesBefore": 0, "blankLinesAfter": 0 },
-    { "path": "/children/1/children/1", "startByte": 35, "endByte": 44, "markerRaw": "2.", "markerColumn": 0, "contentColumn": 3, "continuationStyle": "marker_line", "blankLinesBefore": 0, "blankLinesAfter": 0 },
-    { "path": "/children/1/children/1/children/0", "startByte": 38, "endByte": 44, "blankLinesBefore": 0, "blankLinesAfter": 0 }
+    { "path": "/children/0", "startOffset": 0, "endOffset": 24, "fenced": true, "openerRaw": ":::", "closerRaw": ":::", "blankLinesBefore": 0, "blankLinesAfter": 1 },
+    { "path": "/children/0/children/0", "startOffset": 6, "endOffset": 20, "blankLinesBefore": 0, "blankLinesAfter": 0 },
+    { "path": "/children/1", "startOffset": 26, "endOffset": 44, "bare": false, "blankLinesBefore": 1, "blankLinesAfter": 0 },
+    { "path": "/children/1/children/0", "startOffset": 26, "endOffset": 34, "markerRaw": "1.", "markerColumn": 0, "contentColumn": 3, "continuationStyle": "marker-line", "blankLinesBefore": 0, "blankLinesAfter": 0 },
+    { "path": "/children/1/children/0/children/0", "startOffset": 29, "endOffset": 34, "blankLinesBefore": 0, "blankLinesAfter": 0 },
+    { "path": "/children/1/children/1", "startOffset": 35, "endOffset": 44, "markerRaw": "2.", "markerColumn": 0, "contentColumn": 3, "continuationStyle": "marker-line", "blankLinesBefore": 0, "blankLinesAfter": 0 },
+    { "path": "/children/1/children/1/children/0", "startOffset": 38, "endOffset": 44, "blankLinesBefore": 0, "blankLinesAfter": 0 }
   ]
 }
 ```
@@ -79,10 +79,10 @@ The sidecar is an object with exactly six fields:
 | `bom` | whether the input starts with U+FEFF |
 | `nodes` | the node entries |
 
-Each node entry has `path`, `startByte`, and `endByte`, plus any facts measured for that node, and no other fields:
+Each node entry has `path`, `startOffset`, and `endOffset`, plus any facts measured for that node, and no other fields:
 
 - `path` is an RFC 6901 JSON Pointer into the tree returned with the sidecar. The empty string is the root, and `/children/2/children/0` is the first child of the third block.
-- `startByte` and `endByte` are a start-inclusive, end-exclusive range of the original input bytes. For a node that has `pos`, they equal `pos.startOffset` and `pos.endOffset`. A byte-order mark and every CR count as they stand.
+- `startOffset` and `endOffset` are a start-inclusive, end-exclusive range of the original input bytes. For a node that has `pos`, they equal `pos.startOffset` and `pos.endOffset`. A byte-order mark and every CR count as they stand.
 - Entries stand in document order, a node before the nodes inside it, comparing each path index as a number (`/children/2` before `/children/10`). No two entries share a path.
 
 `write` and `writeWithDiagnostics` check a supplied record before they write and throw `CarveLayoutError` with the `path` of the field it refuses and a `reason`, including any version other than 2. They judge a fact by the type of the node its entry names in the tree they are given, and ignore an entry whose path names no node.
@@ -113,13 +113,13 @@ These facts describe layout for editors and other tools. No writer rule reads th
 | `markerRaw` | list items, terms, descriptions, headings, thematic breaks, definitions | the marker as typed, without the space after it |
 | `markerColumn` | the same | the column of the marker's first character |
 | `contentColumn` | a `list_item`, a `definition_description`, a `footnote` | the content column; `- ` gives 2 |
-| `continuationStyle` | the same three | `lazy`, `indent`, `marker_line`, or `none` |
+| `continuationStyle` | the same three | `lazy`, `indent`, `marker-line`, or `none` |
 | `blankLinesBefore`, `blankLinesAfter` | blocks outside captions and table cells, items, terms, descriptions, captions | the authored count of blank lines around the node inside its container |
 | `openerRaw`, `closerRaw` | fenced blocks: code, divs, line blocks, quote fences, comment blocks, raw blocks, frontmatter | the delimiter runs as typed, without the info string |
 | `metadataSeparatorRaw` | a definition, a `definition_term` | the separator after the label or term, whitespace included |
 | `attachment` | a `caption` | `preceding` or `none` |
 
-`continuationStyle` takes one value by precedence: `lazy` when a later paragraph line stands left of the content column, else `indent` when a later line reaches it, else `marker_line` when all content is on the marker line. A parse never gives `none`; it appears only in a supplied record. A task box does not move the content column: `- [x] a` has `contentColumn` 2. An unclosed fenced block has `closerRaw` present and empty, never omitted.
+`continuationStyle` takes one value by precedence: `lazy` when a later paragraph line stands left of the content column, else `indent` when a later line reaches it, else `marker-line` when all content is on the marker line. A parse never gives `none`; it appears only in a supplied record. A task box does not move the content column: `- [x] a` has `contentColumn` 2. An unclosed fenced block has `closerRaw` present and empty, never omitted.
 
 ## Missing means unknown
 
@@ -151,7 +151,7 @@ The bullet character is meaning in 0.2 (`list.marker.char`), so it is in the tre
 **A sidecar belongs to one tree.** Its paths name nodes in the tree returned with it and nothing else. After an edit, parse again and use the new sidecar. Passing an old sidecar to `write` with an edited tree is not safe: in the example below, a paragraph inserted at the top moves the table from `/children/0` to `/children/1`, the table entry no longer matches, and the continuation row is lost without a report.
 
 ```json
-{ "path": "/children/0", "startByte": 0, "endByte": 11, "sourceFormat": "pipe", "blankLinesBefore": 0, "blankLinesAfter": 0 }
+{ "path": "/children/0", "startOffset": 0, "endOffset": 11, "sourceFormat": "pipe", "blankLinesBefore": 0, "blankLinesAfter": 0 }
 ```
 
 If the shifted paths happen to land on nodes of the same type, the writer may apply facts to the wrong node instead.
@@ -168,7 +168,7 @@ If the shifted paths happen to land on nodes of the same type, the writer may ap
 ```
 
 ```json
-{"path":"/children/0/children/0/children/0/children/0","startByte":1,"endByte":10,"wraps":[{"line":1,"path":"/children/0/children/0/children/0/children/0/children/0/children/0","offset":2}]}
+{"path":"/children/0/children/0/children/0/children/0","startOffset":1,"endOffset":10,"wraps":[{"line":1,"path":"/children/0/children/0/children/0/children/0/children/0/children/0","offset":2}]}
 ```
 
 The cell's text is `a b`, and the wrap says the fragment of the first continuation row starts at byte 2 of that text value.

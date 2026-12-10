@@ -41,13 +41,13 @@ The draft had `version: 1`. The version changes because the closed schema gains 
 
 **C2-L-058** A reader also refuses a record that breaks C2-L-011, C2-L-012, C2-L-020, C2-L-027 or C2-L-056, judging a fact only on an entry whose node type defines it. The first-fragment wrap of C2-L-048 meets C2-L-020. The calls that read a sidecar are `write` and `writeWithDiagnostics` (C2-W-001), and they judge a fact by the type of the node of the tree they are given; an entry whose path names no node of that tree is judged only by C2-L-011, C2-L-012 and the schema. The `path` of the `CarveLayoutError` names the field that breaks the check, and of two entries or two wraps out of order the later one. A writer ignores an entry whose path names no node of the tree, and a fact that is not defined for the type of the node its entry names (C2-L-006).
 
-**C2-L-009** A node entry has `path`, `startByte` and `endByte`, and may have any of the facts below. It has no other fields.
+**C2-L-009** A node entry has `path`, `startOffset` and `endOffset`, and may have any of the facts below. It has no other fields.
 
 **C2-L-010** `path` is an RFC 6901 JSON Pointer into the tree. The empty string is the root, and `/children/2/children/0` is the first child of the third block. This is how every sidecar fact refers to its node.
 
 **C2-L-011** Entries stand in document order, a node before the nodes inside it, which compares each index of a `path` as a number: `/children/2` stands before `/children/10`. The slots of one node are visited in the order `title`, `children`, `caption`, and its other slots after them in the order of `data/node-slots.json`, the named slots of an extension node in the order of its declaration (C2-X-020). The nodes in a `fallback` have no entry. No two entries have the same path.
 
-**C2-L-012** `startByte` and `endByte` are a range in bytes of the original input, start inclusive and end exclusive: its UTF-8 bytes, or under `"base64"` the bytes as given (C2-L-056). For a node that has `pos` they equal `pos.startOffset` and `pos.endOffset` (C2-A-141): a byte-order mark and every CR are counted as they stand. A range never exceeds the byte length of the input. An offset into a node value, as in `wraps` (C2-L-020), counts the UTF-8 bytes of that value.
+**C2-L-012** `startOffset` and `endOffset` are a range in bytes of the original input, start inclusive and end exclusive: its UTF-8 bytes, or under `"base64"` the bytes as given (C2-L-056). For a node that has `pos` they equal `pos.startOffset` and `pos.endOffset` (C2-A-141): a byte-order mark and every CR are counted as they stand. A range never exceeds the byte length of the input. An offset into a node value, as in `wraps` (C2-L-020), counts the UTF-8 bytes of that value.
 
 **C2-L-056** `encoding` is `"base64"` exactly when the input was given as bytes that are not well-formed UTF-8 (C2-B-218), and `"utf-8"` for every other input. Under `"base64"`, `source` holds those bytes in the base64 alphabet of RFC 4648, section 4, with padding, and the ranges count them as they stand, so they still equal `pos`. A string input with an unpaired surrogate is no byte input: it keeps `"utf-8"`, and its `source` holds U+FFFD in place of the surrogate, whose three bytes are the ones C2-B-218 counts. For the bytes `61 FF 62` the sidecar has `"encoding": "base64"` and `"source": "Yf9i"`, and the entry of the paragraph spans bytes 0 to 3.
 
@@ -65,9 +65,9 @@ The draft had `version: 1`. The version changes because the closed schema gains 
   "lineEndings": "lf",
   "bom": false,
   "nodes": [
-    { "path": "/children/0", "startByte": 0, "endByte": 7, "bare": true },
-    { "path": "/children/0/children/0", "startByte": 0, "endByte": 3, "markerRaw": ".", "markerColumn": 0, "contentColumn": 2 },
-    { "path": "/children/0/children/1", "startByte": 4, "endByte": 7, "markerRaw": ".", "markerColumn": 0, "contentColumn": 2 }
+    { "path": "/children/0", "startOffset": 0, "endOffset": 7, "bare": true },
+    { "path": "/children/0/children/0", "startOffset": 0, "endOffset": 3, "markerRaw": ".", "markerColumn": 0, "contentColumn": 2 },
+    { "path": "/children/0/children/1", "startOffset": 4, "endOffset": 7, "markerRaw": ".", "markerColumn": 0, "contentColumn": 2 }
   ]
 }
 ```
@@ -110,12 +110,12 @@ These facts hold spelling that the tree does not. The last column names the fiel
   "lineEndings": "lf",
   "bom": false,
   "nodes": [
-    { "path": "/children/0", "startByte": 0, "endByte": 11, "sourceFormat": "pipe" },
-    { "path": "/children/0/children/0/children/0", "startByte": 0, "endByte": 11, "continuationLines": 1 },
+    { "path": "/children/0", "startOffset": 0, "endOffset": 11, "sourceFormat": "pipe" },
+    { "path": "/children/0/children/0/children/0", "startOffset": 0, "endOffset": 11, "continuationLines": 1 },
     {
       "path": "/children/0/children/0/children/0/children/0",
-      "startByte": 1,
-      "endByte": 10,
+      "startOffset": 1,
+      "endOffset": 10,
       "wraps": [
         { "line": 1, "path": "/children/0/children/0/children/0/children/0/children/0/children/0", "offset": 2 }
       ]
@@ -135,7 +135,7 @@ These facts are ported from the draft. Columns in them are the zero-based column
 | `markerRaw` | a `list_item`, a `definition_term`, a `definition_description`, a `heading`, a `thematic_break`, a definition | the marker as typed, without the space after it |
 | `markerColumn` | the same | the column of the marker's first character |
 | `contentColumn` | a `list_item`, a `definition_description`, a `footnote` | the content column |
-| `continuationStyle` | a `list_item`, a `definition_description` and a `footnote` (C2-L-052) | `lazy`, `indent`, `marker_line` or `none` |
+| `continuationStyle` | a `list_item`, a `definition_description` and a `footnote` (C2-L-052) | `lazy`, `indent`, `marker-line` or `none` |
 | `blankLinesBefore`, `blankLinesAfter` | the nodes named in C2-L-047 | the number of blank lines around the node inside its container |
 | `openerRaw`, `closerRaw` | a `code_block`, a `div`, an `admonition`, a `directive`, a `line_block`, a fenced `block_quote`, a block `comment`, a `raw_block`, `frontmatter` | the delimiter runs as typed, without the info string |
 | `metadataSeparatorRaw` | a definition, a `definition_term` | the separator between the label or term and its body, whitespace included |
@@ -143,7 +143,7 @@ These facts are ported from the draft. Columns in them are the zero-based column
 
 **C2-L-024** `markerRaw` is the exact source text of the marker that opened the node. For a heading it tells `#` from `=`, and for a fence `openerRaw` gives the length of the run.
 
-**C2-L-025** `continuationStyle` has one value, chosen in this order: `lazy` when a paragraph line stands left of the content column, else `indent` when a later line reaches the content column, else `marker_line` when all content is on the marker line, else `none`. For an effective plus, use the virtual continuation lines of C2-B-251 to choose the value, not their authored columns.
+**C2-L-025** `continuationStyle` has one value, chosen in this order: `lazy` when a paragraph line stands left of the content column, else `indent` when a later line reaches the content column, else `marker-line` when all content is on the marker line, else `none`. For an effective plus, use the virtual continuation lines of C2-B-251 to choose the value, not their authored columns.
 
 **C2-L-026** `blankLinesBefore` and `blankLinesAfter` are the authored counts, not a normalized 0 or 1.
 
@@ -214,7 +214,7 @@ Where 0.2 has one canonical form, the formatter writes it whatever the sidecar r
 
 **C2-L-051** A task box is item text and does not move the item’s content column: `contentColumn` of `- [x] a` is 2, the task mark’s column after the list marker (C2-B-027). Attribute blocks glued to a marker are not item content. The marker tests of the block chapter read the text behind the marker before the box is taken out (C2-B-229).
 
-**C2-L-052** `continuationStyle` stands on every `list_item`, `definition_description` and `footnote`, with `marker_line` when the node has no later line. `lazy` is a later line of a paragraph inside the node, at any depth, that stands left of the content column; `indent` is a later line at or right of it. A parse never gives `none`, which occurs only in a supplied record, as for `attachment` (C2-L-054). For an effective plus, classify its region lines with the virtual prefix of C2-B-251; positions and spans still use authored offsets and columns (C2-L-028).
+**C2-L-052** `continuationStyle` stands on every `list_item`, `definition_description` and `footnote`, with `marker-line` when the node has no later line. `lazy` is a later line of a paragraph inside the node, at any depth, that stands left of the content column; `indent` is a later line at or right of it. A parse never gives `none`, which occurs only in a supplied record, as for `attachment` (C2-L-054). For an effective plus, classify its region lines with the virtual prefix of C2-B-251; positions and spans still use authored offsets and columns (C2-L-028).
 
 **C2-L-053** A line is blank inside a quote when it carries exactly the marks of the open quotes and nothing else. Blank lines behind the last content of a quote that still carry its mark are counted as `blankLinesAfter` of the last block of the quote; a blank line without the mark is outside the quote and counts for the blocks around the quote.
 

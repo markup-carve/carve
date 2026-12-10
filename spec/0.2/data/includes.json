@@ -3,7 +3,7 @@
   "causes": [
     {
       "rank": 1,
-      "name": "no_resolver",
+      "name": "no-resolver",
       "code": "include-no-resolver",
       "stage": "before_resolver",
       "when": "no resolver is given (C2-N-003)",
@@ -15,7 +15,7 @@
     },
     {
       "rank": 2,
-      "name": "option_invalid",
+      "name": "option-invalid",
       "code": "include-option-invalid",
       "stage": "before_resolver",
       "when": "the directive holds an invalid option (C2-B-206)",
@@ -50,7 +50,7 @@
     },
     {
       "rank": 5,
-      "name": "size_spent",
+      "name": "size-spent",
       "code": "include-budget",
       "stage": "before_resolver",
       "when": "the returned texts have already reached include_bytes",
@@ -61,7 +61,7 @@
     },
     {
       "rank": 6,
-      "name": "outside_root",
+      "name": "outside-root",
       "code": "include-outside-root",
       "stage": "resolver",
       "when": "the canonical target lies outside the containment root or the path starts with a URI scheme",
@@ -73,7 +73,7 @@
     },
     {
       "rank": 7,
-      "name": "not_found",
+      "name": "not-found",
       "code": "include-not-found",
       "stage": "resolver",
       "when": "no target exists inside the root",
@@ -95,7 +95,7 @@
     },
     {
       "rank": 9,
-      "name": "non_text",
+      "name": "non-text",
       "code": "include-non-text",
       "stage": "resolver",
       "when": "the content is not well-formed UTF-8 or holds U+0000",
@@ -117,7 +117,7 @@
     },
     {
       "rank": 11,
-      "name": "size_exceeded",
+      "name": "size-exceeded",
       "code": "include-budget",
       "stage": "after_resolver",
       "when": "the returned text would carry the sum past include_bytes",
@@ -128,7 +128,7 @@
     },
     {
       "rank": 12,
-      "name": "section_missing",
+      "name": "section-missing",
       "code": "include-section",
       "stage": "after_resolver",
       "when": "the section selects nothing",
@@ -139,7 +139,7 @@
     },
     {
       "rank": 13,
-      "name": "region_invalid",
+      "name": "region-invalid",
       "code": "include-region-invalid",
       "stage": "after_resolver",
       "when": "the region markers are malformed or the region is missing",
@@ -153,7 +153,7 @@
     },
     {
       "rank": 14,
-      "name": "lines_past_end",
+      "name": "lines-past-end",
       "code": "include-lines-out-of-range",
       "stage": "after_resolver",
       "when": "the line range starts past the last line",
@@ -164,7 +164,7 @@
     },
     {
       "rank": 15,
-      "name": "rows_past_end",
+      "name": "rows-past-end",
       "code": "include-rows-out-of-range",
       "stage": "after_resolver",
       "when": "the row range starts past the last record",
@@ -174,7 +174,7 @@
     },
     {
       "rank": 16,
-      "name": "cols_invalid",
+      "name": "cols-invalid",
       "code": "include-cols-invalid",
       "stage": "after_resolver",
       "when": "a requested column name is missing from the head or stands there twice, or a column range is invalid for the table",
@@ -184,7 +184,7 @@
     },
     {
       "rank": 17,
-      "name": "cols_duplicate",
+      "name": "cols-duplicate",
       "code": "include-cols-duplicate",
       "stage": "after_resolver",
       "when": "a column is named twice",

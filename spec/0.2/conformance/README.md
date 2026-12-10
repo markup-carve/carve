@@ -91,7 +91,7 @@ Two branches that both append cases usually claim the same next ids. When a reba
 | `source-patch` | `input`, and `sourcePatch`, the version 2 source patch as JSON | `applySourcePatch` (C2-T-068) | `refusal` |
 | `reversible-patch` | `input`, parsed with positions off, `reversiblePatch`, the patch as JSON, and `direction` | `applyReversibleTreePatch` (C2-T-071) | `refusal` |
 
-`inputBytes` is the input as bytes in hex, for a source that is not well-formed UTF-8 (C2-B-218). `files` holds the files a resolver serves, as for an include example; a case with `files` is parsed with that resolver and one without `files` with none (see "Options"). A file entry with `{"error":"outside_root"}` or `{"error":"unreadable"}` makes the resolver return that cause for the path, so include failure cases do not depend on filesystem permissions or the runner's directory.
+`inputBytes` is the input as bytes in hex, for a source that is not well-formed UTF-8 (C2-B-218). `files` holds the files a resolver serves, as for an include example; a case with `files` is parsed with that resolver and one without `files` with none (see "Options"). A file entry with `{"error":"outside-root"}` or `{"error":"unreadable"}` makes the resolver return that cause for the path, so include failure cases do not depend on filesystem permissions or the runner's directory.
 
 `expected.children` and `expected.tree` are compared field by field, unlike the tree equality of C2-A-162: the resolution fields of `data/ast-results.json` count too, so a case pins a field such as `abbreviation.expansion` by stating it and pins its absence by leaving it out. Only `pos` and `segments` are skipped where the expected value holds no `pos`, `srcByteLength` where it states none, and the `children` and `file` of an `include`.
 
@@ -129,7 +129,7 @@ A `layout` case compares the sidecar that `parseWithLayout` returns with `expect
   "input": "> a\n",
   "options": {},
   "expected": {
-    "layout": { "lineEndings": "lf", "nodes": [{ "path": "/children/0", "startByte": 0, "endByte": 3, "fenced": false }] },
+    "layout": { "lineEndings": "lf", "nodes": [{ "path": "/children/0", "startOffset": 0, "endOffset": 3, "fenced": false }] },
     "layoutAbsent": { "/children/0": ["openerRaw"] }
   }
 }
@@ -139,7 +139,7 @@ A `layout` case compares the sidecar that `parseWithLayout` returns with `expect
 {
   "kind": "write",
   "tree": { "type": "document", "astVersion": "3.0", "children": [{ "type": "block_quote", "children": [{ "type": "paragraph", "children": [{ "type": "text", "value": "a" }] }] }] },
-  "layout": { "version": 2, "encoding": "utf-8", "source": "::: >\na\n:::\n", "lineEndings": "lf", "bom": false, "nodes": [{ "path": "/children/0", "startByte": 0, "endByte": 11, "fenced": true }] },
+  "layout": { "version": 2, "encoding": "utf-8", "source": "::: >\na\n:::\n", "lineEndings": "lf", "bom": false, "nodes": [{ "path": "/children/0", "startOffset": 0, "endOffset": 11, "fenced": true }] },
   "options": {},
   "expected": { "carve": "::: >\na\n:::\n" }
 }

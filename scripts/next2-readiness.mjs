@@ -122,7 +122,7 @@ function sourceOf(c) { return c.inputBytes ? Buffer.from(c.inputBytes.replaceAll
 function resolver(files) {
   return request => {
     const file = files[request.path]
-    return file ? file.error ? { error: file.error } : { text: typeof file === 'string' ? file : file.text ?? Buffer.from(file.bytes.replaceAll(' ', ''), 'hex'), id: request.path } : { error: 'not_found' }
+    return file ? file.error ? { error: file.error } : { text: typeof file === 'string' ? file : file.text ?? Buffer.from(file.bytes.replaceAll(' ', ''), 'hex'), id: request.path } : { error: 'not-found' }
   }
 }
 function point(source, offset) {

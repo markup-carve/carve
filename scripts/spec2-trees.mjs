@@ -299,7 +299,7 @@ const read = (name) => JSON.parse(readFileSync(join(dir, name), 'utf8'))
 const exampleFile = (chapter) => `examples-${chapter}.json`
 const INCLUDE_FILE = exampleFile('includes')
 // includes.md, conventions: the resolver serves exactly the files of the example and returns each name as its id.
-const fixtureResolver = (files) => (request) => Object.hasOwn(files, request.path) ? { text: files[request.path], id: request.path } : { error: 'not_found' }
+const fixtureResolver = (files) => (request) => Object.hasOwn(files, request.path) ? { text: files[request.path], id: request.path } : { error: 'not-found' }
 
 if (process.argv[2] === '--write') {
   const engineRoot = resolve(process.argv[3] ?? '')
@@ -431,7 +431,7 @@ function layoutProblems (layout) {
   for (const node of layout.nodes) {
     if (paths.has(node.path)) problems.push(`${node.path} has two entries (C2-L-011)`)
     paths.add(node.path)
-    if (node.startByte > node.endByte || node.endByte > bytes.length) problems.push(`${node.path} has a range outside the input (C2-L-012)`)
+    if (node.startOffset > node.endOffset || node.endOffset > bytes.length) problems.push(`${node.path} has a range outside the input (C2-L-012)`)
     if (('openerRaw' in node) !== ('closerRaw' in node) || node.openerRaw === '') problems.push(`${node.path} breaks the delimiter pair (C2-L-027)`)
     const keys = (node.wraps ?? []).map(wrap => [wrap.line, wrap.row ?? 0, wrap.col ?? 0])
     const before = (x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2]
