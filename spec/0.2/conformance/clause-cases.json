@@ -128390,6 +128390,54 @@
    "carve": "x\n"
   },
   "from": []
+ },
+  {
+  "id": "CC-3531",
+  "clauses": [
+   "C2-W-069",
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: The bare text gives each emphasis and strong its C2-W-069 form: where that parse shows a bare pair's own delimiter in its content pairing, or its content reading on past it, write that pair braced and parse the bare text again, and take that parse as the bare parse where it reads back or still reports a kind or asks for a form; otherwise the pair stays unbraced and the first parse stands.",
+  "summary": "an emphasis behind a strong whose bare form closes early stays bare: the bare parse holds it (carve-js#6462)",
+  "kind": "format",
+  "input": "{*a*/*} /b/\n",
+  "options": {},
+  "expected": {
+   "carve": "{*a*/*} /b/\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3532",
+  "clauses": [
+   "C2-W-069",
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: The bare text gives each emphasis and strong its C2-W-069 form: where that parse shows a bare pair's own delimiter in its content pairing, or its content reading on past it, write that pair braced and parse the bare text again, and take that parse as the bare parse where it reads back or still reports a kind or asks for a form; otherwise the pair stays unbraced and the first parse stands.",
+  "summary": "in a quote, an emphasis behind a strong whose bare form closes early stays bare (carve-js#6462)",
+  "kind": "format",
+  "input": "> {*a*/*} /b*/+\n",
+  "options": {},
+  "expected": {
+   "carve": "> {*a*/*} /b*/+\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3533",
+  "clauses": [
+   "C2-W-069",
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: The bare text gives each emphasis and strong its C2-W-069 form: where that parse shows a bare pair's own delimiter in its content pairing, or its content reading on past it, write that pair braced and parse the bare text again, and take that parse as the bare parse where it reads back or still reports a kind or asks for a form; otherwise the pair stays unbraced and the first parse stands.",
+  "summary": "in a quote in an item, a strong behind an emphasis whose bare form closes early stays bare (carve-js#6462)",
+  "kind": "format",
+  "input": "- > {/a/*/} *b* c\n",
+  "options": {},
+  "expected": {
+   "carve": "- > {/a/*/} *b* c\n"
+  },
+  "from": []
  }
 ]
 }
