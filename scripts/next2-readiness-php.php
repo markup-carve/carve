@@ -368,15 +368,15 @@ function assertExportOptions(array $options, string $target): void
 }
 
 /** Convert the conformance case's JSON option values to the public typed option values. */
-function typedExportOptions(array $options): \MarkupCarve\Carve\Generated\Options
+function typedExportOptions(array $options): \MarkupCarve\Carve\Options|\MarkupCarve\Carve\Generated\Options
 {
     unset($options['documentTransforms'], $options['positions'], $options['useColors']);
     foreach ([
-        'adapter' => \MarkupCarve\Carve\Generated\Option\Adapter::class,
-        'headingIds' => \MarkupCarve\Carve\Generated\Option\HeadingIds::class,
-        'mode' => \MarkupCarve\Carve\Generated\Option\RenderMode::class,
-        'profile' => \MarkupCarve\Carve\Generated\Option\RenderProfile::class,
-        'softBreak' => \MarkupCarve\Carve\Generated\Option\SoftBreak::class,
+        'adapter' => typedOptionClass('Adapter'),
+        'headingIds' => typedOptionClass('HeadingIds'),
+        'mode' => typedOptionClass('RenderMode'),
+        'profile' => typedOptionClass('RenderProfile'),
+        'softBreak' => typedOptionClass('SoftBreak'),
     ] as $key => $type) {
         if (isset($options[$key]) && is_string($options[$key])) {
             $options[$key] = $type::tryFrom($options[$key])
@@ -387,13 +387,15 @@ function typedExportOptions(array $options): \MarkupCarve\Carve\Generated\Option
         $options['extensions'] = typedExportExtensions($options['extensions']);
     }
     if (isset($options['urlPolicy']) && is_array($options['urlPolicy'])) {
-        $options['urlPolicy'] = new \MarkupCarve\Carve\Generated\Option\UrlPolicy(...$options['urlPolicy']);
+        $type = typedOptionClass('UrlPolicy');
+        $options['urlPolicy'] = new $type(...$options['urlPolicy']);
     }
     if (isset($options['social']) && is_array($options['social'])) {
         if (array_key_exists('context', $options['social'])) {
             $options['social']['context'] = new \MarkupCarve\Carve\Ast\Value\JsonValue(json_encode($options['social']['context'], JSON_THROW_ON_ERROR));
         }
-        $options['social'] = new \MarkupCarve\Carve\Generated\Option\Social(...$options['social']);
+        $type = typedOptionClass('Social');
+        $options['social'] = new $type(...$options['social']);
     }
     if (isset($options['includes']) && is_array($options['includes'])) {
         $config = $options['includes'];
@@ -406,9 +408,11 @@ function typedExportOptions(array $options): \MarkupCarve\Carve\Generated\Option
                 isset($answer['error']) ? \MarkupCarve\Carve\Include\IncludeFailure::from($answer['error']) : null,
             );
         };
-        $options['includes'] = new \MarkupCarve\Carve\Generated\Option\Includes(...$config);
+        $type = typedOptionClass('Includes');
+        $options['includes'] = new $type(...$config);
     }
-    return new \MarkupCarve\Carve\Generated\Options(...$options);
+    $type = finalTypedOptions() ? \MarkupCarve\Carve\Options::class : \MarkupCarve\Carve\Generated\Options::class;
+    return new $type(...$options);
 }
 
 /**
@@ -428,8 +432,7 @@ function exportCase(string $source, array $case, array $options): array
         return ['unsupported' => 'export to ' . ($case['to'] ?? '?') . ' is not offered'];
     }
 
-    $typedOptions = 'MarkupCarve\\Carve\\Generated\\Options';
-    if (class_exists($typedOptions)) {
+    if (finalTypedOptions() || class_exists(\MarkupCarve\Carve\Generated\Options::class)) {
         $api = TYPED_CARVE;
         validateExportParseValues(parseOptions($options));
         $tree = $api::parse($source, typedExportOptions(parseOptions($options)));
