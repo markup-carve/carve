@@ -128299,6 +128299,40 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3529",
+  "clauses": [
+   "C2-H-165",
+   "C2-H-096"
+  ],
+  "why": "C2-H-165: Inside a block that is degraded as a whole, the plain text is that of C2-H-143 for every node except an image, which keeps `[img: ALT]`, and a `raw_inline`, an `xref` and a `symbol`, which give the text of the inline forms, so a node with no children writes the same text at both levels.",
+  "summary": "a resolved cross-reference inside a definition list the profile degrades writes its target's text (carve-rs#5738)",
+  "kind": "render",
+  "input": ":: t\n: See </#e1> new\n\n{#e1}\n$$`E=mc^2`\n^ Equation #: Mass\n",
+  "options": {
+   "profile": "comment"
+  },
+  "expected": {
+   "html": "<p>t</p>\n<p>See Equation 1 new</p>\n<p>E=mc^2</p>\n<p>Equation 1: Mass</p>"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3530",
+  "clauses": [
+   "C2-I-118",
+   "C2-I-089"
+  ],
+  "why": "C2-I-118: The depth of an opener is the number of entries open on the bracket stack and the delimiter stack together when the opener is read. ... An opener read while 200 entries are open is text: it is not pushed and takes part in no pairing, and the scan goes on behind it. ... A later closer pairs as if that opener were not there, so a closing bracket pairs with the nearest pushed bracket or is text when there is none",
+  "summary": "past the depth cap, a `]` that closes no bracket keeps the open entries, so a trailing `^[` forms no note (carve-rs#5730)",
+  "kind": "render",
+  "input": "*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[*^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[[[^1]]/[^]*^[*/[]\n",
+  "options": {},
+  "expected": {
+   "html": "<p><strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[<strong>^[</strong>^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a><em>[^]<strong>^[</strong></em>[]</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[[[^1]<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+  },
+  "from": []
  }
 ]
 }
