@@ -748,6 +748,26 @@
       ]
     }
   ],
+  "engine_commands": [
+    {
+      "name": "call",
+      "engines": [
+        "carve-rs"
+      ],
+      "clauses": [
+        "C2-T-003"
+      ]
+    },
+    {
+      "name": "region",
+      "engines": [
+        "carve-rs"
+      ],
+      "clauses": [
+        "C2-T-003"
+      ]
+    }
+  ],
   "engine_flags": [
     {
       "name": "abbreviations",

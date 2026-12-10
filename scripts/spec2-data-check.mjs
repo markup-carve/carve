@@ -687,6 +687,15 @@ for (const row of cli.engine_flags ?? []) {
 }
 const engineNames = (cli.engine_flags ?? []).map(row => row.name)
 if (engineNames.join() !== [...engineNames].sort().join()) fail('cli.json engine_flags: not sorted by name')
+// The engine commands of C2-T-003: a name of their own, sorted, and no row of the other lists.
+const engineCommandNames = (cli.engine_commands ?? []).map(row => row.name)
+if (engineCommandNames.join() !== [...engineCommandNames].sort().join()) fail('cli.json engine_commands: not sorted by name')
+for (const row of cli.engine_commands ?? []) {
+  const where = `cli.json engine_commands ${row.name}`
+  if (commandNames.has(row.name)) fail(`${where}: the name is a command of cli.json (C2-T-003)`)
+  if ((cli.flags ?? []).some(entry => entry.name === row.name)) fail(`${where}: the name is a flag of cli.json (C2-T-003)`)
+  if ((cli.engine_flags ?? []).some(entry => entry.name === row.name)) fail(`${where}: the name is an engine flag of cli.json (C2-T-003)`)
+}
 const categoryRows = toolingTable(tooling, '| Status | Category |')
 sameSet(new Set(categoryRows.map(row => unquote(row[1]))), new Set((cli.categories ?? []).map(row => row.name)), 'tooling.md categories')
 for (const row of categoryRows) {
