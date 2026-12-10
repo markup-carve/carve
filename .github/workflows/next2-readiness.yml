@@ -115,8 +115,6 @@ jobs:
           fi
       - name: Baseline classifier tests
         run: node --test tests/next2-readiness-classify.test.mjs tests/next2-readiness-extensions.test.mjs
-      - name: Rust readiness adapter tests
-        run: cargo test --manifest-path scripts/next2-readiness-rs/Cargo.toml -- --test-threads=4
       # The tests that need carve-js skip in the plain test job.
       - name: Expected-section check tests
         if: matrix.mode == 'baseline'
@@ -131,6 +129,13 @@ jobs:
           # main pushes and the schedule report engine regressions; a dispatched engine ref fails on them.
           if test "$MODE" = heads && test "$EVENT" != workflow_dispatch; then flags+=(--report-only); fi
           npm --prefix scripts run readiness:next2 -- "${flags[@]}"
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-rs
+          ref: main
+          path: engines/carve-rs
+      - name: Rust readiness adapter tests against carve-rs main
+        run: cargo test --manifest-path scripts/next2-readiness-rs/Cargo.toml -- --test-threads=4
       - name: Write job summary
         if: always()
         run: |
