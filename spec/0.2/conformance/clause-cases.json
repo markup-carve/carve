@@ -93108,6 +93108,55 @@
   "from": []
  },
  {
+  "id": "CC-3550",
+  "clauses": [
+   "C2-X-032",
+   "C2-I-081"
+  ],
+  "why": "C2-X-032: Resolution visits one view of an extension node: its `children` and named slots when a renderer is registered in the selected mode's channel (C2-X-033, C2-X-052) for its name and version or for an extension node whose slots hold it, and the profile admits the node (C2-H-163), and its fallback otherwise. C2-I-081: The stored key of a full or collapsed link reference is looked up first in the link definitions, where it matches a key that is the same string.",
+  "summary": "a reference link in a claimed div resolves against a definition outside it, in the view resolution visits (carve-php#7150)",
+  "kind": "lint",
+  "input": "::: details\na [link][k]\n:::\n\n[k]: /out\n",
+  "options": {
+   "extensions": [
+    "carve.details"
+   ]
+  },
+  "expected": {
+   "diagnostics": []
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3551",
+  "clauses": [
+   "C2-X-032",
+   "C2-I-081",
+   "C2-I-085"
+  ],
+  "why": "C2-X-032: Resolution visits one view of an extension node: its `children` and named slots when a renderer is registered in the selected mode's channel (C2-X-033, C2-X-052) for its name and version or for an extension node whose slots hold it, and the profile admits the node (C2-H-163), and its fallback otherwise. C2-I-081: The stored key of a full or collapsed link reference is looked up first in the link definitions, where it matches a key that is the same string. C2-I-085: An unresolved reference renders its brackets and its label as literal text",
+  "summary": "an unresolved reference link in a claimed div is reported once, though the node holds its source in its fallback and its slots (carve-php#7150)",
+  "kind": "lint",
+  "input": "::: details\na [link][k]\n:::\n",
+  "options": {
+   "extensions": [
+    "carve.details"
+   ]
+  },
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "unresolved-reference-link",
+     "line": 2,
+     "column": 3,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+ {
   "id": "CC-2342",
   "clauses": [
    "C2-B-119",
