@@ -129607,6 +129607,42 @@
    "html": "<p>a <span class=\"swatch\"><span class=\"swatch-chip\" style=\"background-color:#F008\"></span> #F008</span> b <span class=\"swatch\"><span class=\"swatch-chip\" style=\"background-color:#ff000080\"></span> #ff000080</span> c <span class=\"tag\"><strong>#ff00f</strong></span></p>"
   },
   "from": []
+ },
+ {
+  "id": "CC-3559",
+  "clauses": [
+   "C2-W-125",
+   "C2-W-091"
+  ],
+  "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash, `x *\\{*` for a strong `{`; of several braces it is the one glued before the construct, or else the last one inside the construct before its own attribute block, or else the nearest before it. C2-W-091: A verified candidate keeps its placed backslashes, even when another backslash would have made one unnecessary; the writer does not prune them.",
+  "summary": "a tag brace below an escaped colon fence takes no closer escape when a bullet line follows (carve-js#6447)",
+  "kind": "format",
+  "input": "x\n\\::: c\n\\:::\n\\{#id}\n- v\n",
+  "options": {},
+  "expected": {
+   "carve": "x\n\\::: c\n\\:::\n\\{#id}\n\\- v\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3560",
+  "clauses": [
+   "C2-W-125",
+   "C2-W-091"
+  ],
+  "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash, `x *\\{*` for a strong `{`; of several braces it is the one glued before the construct, or else the last one inside the construct before its own attribute block, or else the nearest before it. C2-W-091: A verified candidate keeps its placed backslashes, even when another backslash would have made one unnecessary; the writer does not prune them.",
+  "summary": "a tag brace below an escaped colon fence takes no closer escape when an ordered line follows (carve-js#6447)",
+  "kind": "format",
+  "input": "x\n\\::: c\n\\:::\n\\{#id}\n1. v\n",
+  "options": {},
+  "expected": {
+   "carve": "x\n\\::: c\n\\:::\n\\{#id}\n1\\. v\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
