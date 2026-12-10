@@ -122,7 +122,7 @@ PHP:
 ```php
 use MarkupCarve\Carve\Carve;
 
-$html = Carve::toHtml('/italic/, *bold*, and {_underline_}');
+$html = Carve::render('/italic/, *bold*, and {_underline_}');
 ```
 
 Rust CLI:

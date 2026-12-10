@@ -24,7 +24,7 @@ The upgrade guide of the specification, linked at the end of this page, has the 
 
 0.2 replaces 0.1 in the same Composer package and namespace, `MarkupCarve\Carve`, and the 0.1 classes are gone. The configured `CarveConverter` object gives way to static calls on `MarkupCarve\Carve\Carve` that each take one validated options array.
 
-Move `$converter->convert($source)` to `Carve::render($source, $options)` and keep the options array where you kept the converter. The command line stays `vendor/bin/carve` with the 0.2 commands. The call-by-call table is [Moving a PHP host from Carve 0.1 to 0.2](https://github.com/markup-carve/carve-php/blob/main/docs/migration.md) in carve-php; the summary is in PHP API.
+Move `$converter->convert($source)` to `Carve::render($source, $options)` and keep the options array where you kept the converter. The command line stays `vendor/bin/carve` with the 0.2 commands. The call-by-call table is [Moving a PHP host from Carve 0.1 to 0.2](https://github.com/markup-carve/carve-php/blob/main/docs/migration-0.1.md) in carve-php; the summary is in PHP API. From carve-php 0.2.1 the options are a typed `MarkupCarve\Carve\Generated\Options` object instead of an array; [Moving a PHP host from 0.2.0 to the typed API](https://github.com/markup-carve/carve-php/blob/main/docs/migration.md) maps each array key to its named argument.
 
 ## Rust API {#api-rust}
 
