@@ -237,7 +237,7 @@ Explicit raw HTML now needs `rawHtml: true` or `carve render --raw-html`; in 0.1
 
 ### A caller limit for HTML import
 
-`importDocument` accepts `maxNodes` to bound the parsed HTML nodes and table slots covered by spans, and `maxDepth` to bound element nesting. An input over the caller's budget raises `ImportLimitError`, which names the option and the budget, before returning a tree. The importers also keep their fixed depth limit. See [HTML import](./html-import#choose-the-options).
+`importDocument` accepts `maxNodes` to bound the parsed HTML nodes and table slots covered by spans, and `maxDepth` to bound element nesting. An input over the caller's budget raises `ImportLimitError` before returning a tree; from 0.2.1 the error names the option and the budget. The importers also keep their fixed depth limit. See [HTML import](./html-import#choose-the-options).
 
 ### Soft breaks and code highlighting
 

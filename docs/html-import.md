@@ -86,7 +86,7 @@ There are no import modes in 0.2. Every input is read by the same mapping, and a
 | `maxNodes` | none | your host needs a cap on parsed HTML nodes and table slots covered by spans; pass a nonnegative count to the library call. An input over the cap is refused before a tree is returned |
 | `maxDepth` | none | your host needs a lower cap on element nesting; pass a nonnegative count, an element of the body's top level standing at level 1. A deeper element refuses the input before a tree is returned. The fixed depth limit stays in force |
 
-`maxNodes` and `maxDepth` are library options, not command line flags. For example, `importDocument('<p>one <b>two</b></p>', { from: 'html', maxNodes: 3 })` throws `ImportLimitError` with `option: 'maxNodes'` and `limit: 3`; with `maxNodes: 4` it imports `one *two*`. The engine's fixed depth limit also applies to every import.
+`maxNodes` and `maxDepth` are library options, not command line flags. For example, `importDocument('<p>one <b>two</b></p>', { from: 'html', maxNodes: 3 })` throws `ImportLimitError`; with `maxNodes: 4` it imports `one *two*`. From 0.2.1 the error names the budget in `option` (`maxNodes` here) and its value in `limit` (3); 0.2.0 engines set `limit` to the text `nodes` or `depth` instead. The engine's fixed depth limit also applies to every import.
 
 This Word export turns into a footnote with `--adapter word`:
 
