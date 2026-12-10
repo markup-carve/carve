@@ -1538,33 +1538,7 @@
                 }
               ]
             }
-          ],
-          "extensions": [
-            {
-              "name": "carve.source",
-              "version": "1",
-              "required": false,
-              "slots": []
-            },
-            {
-              "name": "carve.style",
-              "version": "1",
-              "required": false,
-              "slots": []
-            }
-          ],
-          "data": {
-            "carve.source": {
-              "format": "html",
-              "locator": {
-                "part": "input"
-              },
-              "importer": {
-                "name": "carve-import",
-                "version": "0.0.0"
-              }
-            }
-          }
+          ]
         },
         "losses": [],
         "carve": "{*a \\</\\#x\\*}> b*}\n{*a \\</\\#x\\*}> b*}\n",
@@ -1611,33 +1585,7 @@
                 }
               ]
             }
-          ],
-          "extensions": [
-            {
-              "name": "carve.source",
-              "version": "1",
-              "required": false,
-              "slots": []
-            },
-            {
-              "name": "carve.style",
-              "version": "1",
-              "required": false,
-              "slots": []
-            }
-          ],
-          "data": {
-            "carve.source": {
-              "format": "html",
-              "locator": {
-                "part": "input"
-              },
-              "importer": {
-                "name": "carve-import",
-                "version": "0.0.0"
-              }
-            }
-          }
+          ]
         },
         "losses": [],
         "carve": "/*\\<\\/\\#h>a*/ b\n",
@@ -1694,33 +1642,7 @@
                 }
               ]
             }
-          ],
-          "extensions": [
-            {
-              "name": "carve.source",
-              "version": "1",
-              "required": false,
-              "slots": []
-            },
-            {
-              "name": "carve.style",
-              "version": "1",
-              "required": false,
-              "slots": []
-            }
-          ],
-          "data": {
-            "carve.source": {
-              "format": "html",
-              "locator": {
-                "part": "input"
-              },
-              "importer": {
-                "name": "carve-import",
-                "version": "0.0.0"
-              }
-            }
-          }
+          ]
         },
         "losses": [],
         "carve": "/*mult\\<\\/\\#h>i\nline*/\nline*/\n",
@@ -1794,33 +1716,7 @@
                 }
               ]
             }
-          ],
-          "extensions": [
-            {
-              "name": "carve.source",
-              "version": "1",
-              "required": false,
-              "slots": []
-            },
-            {
-              "name": "carve.style",
-              "version": "1",
-              "required": false,
-              "slots": []
-            }
-          ],
-          "data": {
-            "carve.source": {
-              "format": "html",
-              "locator": {
-                "part": "input"
-              },
-              "importer": {
-                "name": "carve-import",
-                "version": "0.0.0"
-              }
-            }
-          }
+          ]
         },
         "losses": [],
         "carve": "[x]{kbd}\n\\[*Ctrl*+C]\\{#copy .shortcut kbd data-key=“copy” onclick=“alert(1)}\n",
@@ -1901,33 +1797,7 @@
                 }
               ]
             }
-          ],
-          "extensions": [
-            {
-              "name": "carve.source",
-              "version": "1",
-              "required": false,
-              "slots": []
-            },
-            {
-              "name": "carve.style",
-              "version": "1",
-              "required": false,
-              "slots": []
-            }
-          ],
-          "data": {
-            "carve.source": {
-              "format": "html",
-              "locator": {
-                "part": "input"
-              },
-              "importer": {
-                "name": "carve-import",
-                "version": "0.0.0"
-              }
-            }
-          }
+          ]
         },
         "losses": [],
         "carve": "\\[*Ctrl*+C]\\{#copy .sshortcut kbd data-key=“copy” onclick=“alert(1)””}\n{,︎x,}\n[x]{kbd}\n",
@@ -1985,33 +1855,7 @@
                 }
               ]
             }
-          ],
-          "extensions": [
-            {
-              "name": "carve.source",
-              "version": "1",
-              "required": false,
-              "slots": []
-            },
-            {
-              "name": "carve.style",
-              "version": "1",
-              "required": false,
-              "slots": []
-            }
-          ],
-          "data": {
-            "carve.source": {
-              "format": "html",
-              "locator": {
-                "part": "input"
-              },
-              "importer": {
-                "name": "carve-import",
-                "version": "0.0.0"
-              }
-            }
-          }
+          ]
         },
         "losses": [],
         "carve": "/\\_a_\\{t=“/”{.c} b*{t=c/}\n/\\_a_\\{t=“/”{.c} b*{t=c/}\n",
@@ -2069,33 +1913,7 @@
                 }
               ]
             }
-          ],
-          "extensions": [
-            {
-              "name": "carve.source",
-              "version": "1",
-              "required": false,
-              "slots": []
-            },
-            {
-              "name": "carve.style",
-              "version": "1",
-              "required": false,
-              "slots": []
-            }
-          ],
-          "data": {
-            "carve.source": {
-              "format": "html",
-              "locator": {
-                "part": "input"
-              },
-              "importer": {
-                "name": "carve-import",
-                "version": "0.0.0"
-              }
-            }
-          }
+          ]
         },
         "losses": [],
         "carve": "{*a*/*} b*/\n{*a*/*} b*/\n",
@@ -2170,33 +1988,7 @@
                 }
               ]
             }
-          ],
-          "extensions": [
-            {
-              "name": "carve.source",
-              "version": "1",
-              "required": false,
-              "slots": []
-            },
-            {
-              "name": "carve.style",
-              "version": "1",
-              "required": false,
-              "slots": []
-            }
-          ],
-          "data": {
-            "carve.source": {
-              "format": "html",
-              "locator": {
-                "part": "input"
-              },
-              "importer": {
-                "name": "carve-import",
-                "version": "0.0.0"
-              }
-            }
-          }
+          ]
         },
         "losses": [],
         "carve": "\\{{*a*/*} b*/+\n{{*a*/*} b*/+\n",

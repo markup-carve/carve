@@ -40,6 +40,7 @@ Releases before 0.1.6 are archived in
 
 ### Improvements
 
+- Shared import fixtures drop document-level import provenance from fifteen ticket rows, which the fixture contract leaves out (#8007).
 - `data/cli.json` lists the engine-only commands `call` and `region` in a new `engine_commands` list (#7889).
 - The GFM linked image reference import fixture is covered by the shared ratchet (#7750).
 - A staged tree-summary case covers a move between reordered parents (#7757).
