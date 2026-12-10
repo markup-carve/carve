@@ -2006,6 +2006,24 @@ In 0.2.0 an `ImportLimitError` carried `limit` as the text `nodes` or `depth` an
 
 Code that tested `error.limit === 'depth'` tests `error.option === 'maxDepth'`.
 
+## Part 8. The inline spoiler tree: from 0.2.0 to 0.2.1
+
+In 0.2.0 the `carve.spoiler` node kept its content only in its fallback, and its `children` were empty. The renderer wrote that fallback, which resolution does not visit when the renderer is registered (C2-X-032), so a reference link inside a spoiler wrote `[k]` on some paths and the link on others. From 0.2.1 (#8009) the node holds the content in `children`, which the renderer writes, and a copy in its fallback (C2-X-064). The link is written from source, from a parsed tree and from a decoded tree, at top level and inside the slot of another extension. A reader without the renderer still writes the fallback.
+
+Before:
+
+```json
+{"type":"inline_extension","name":"carve.spoiler","version":"1","children":[],"fallback":[{"type":"text","value":"secret"}]}
+```
+
+After:
+
+```json
+{"type":"inline_extension","name":"carve.spoiler","version":"1","children":[{"type":"text","value":"secret"}],"fallback":[{"type":"text","value":"secret"}]}
+```
+
+A stored 0.2.0 tree with empty `children` still decodes; its spoiler renders empty with the renderer registered. Parse the source again, or copy the fallback into `children`. Code that read the spoiler text from `fallback` keeps working.
+
 ## Tooling not yet shipped
 
 - Finish the loss and include reports, the include diagnostics cap and the categories of [tooling](tooling.md) that `carve` lacks. The `lint` command is shipped.
