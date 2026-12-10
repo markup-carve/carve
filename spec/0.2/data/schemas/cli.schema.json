@@ -1,13 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Carve 0.2 command line and library",
-  "description": "The commands, flags, engine flags, failure categories, library calls and diagnostic entry fields of tooling.md (C2-T-004). Every list is sorted by name, by code point.",
+  "description": "The commands, flags, engine commands, engine flags, failure categories, library calls and diagnostic entry fields of tooling.md (C2-T-004). Every list is sorted by name, by code point.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "$schema",
     "commands",
     "flags",
+    "engine_commands",
     "engine_flags",
     "categories",
     "library",
@@ -178,6 +179,49 @@
           }
         }
       }
+    },
+    "engine_commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "engines",
+          "clauses"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "The command name without its leading `carve`. No row of `commands` or `engine_flags` has this name (C2-T-003)."
+          },
+          "engines": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "carve-js",
+                "carve-php",
+                "carve-rs"
+              ]
+            },
+            "description": "The engines that offer the command, sorted. Every other engine refuses it with the category `usage` (C2-T-008)."
+          },
+          "clauses": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^C2-[ABHILMNTWX]-[0-9]{3}$"
+            },
+            "description": "The clause ids of the 0.2 documents that the row encodes. The row is normative together with these clauses."
+          }
+        }
+      },
+      "description": "The further commands that engines offer outside this specification (C2-T-003), sorted by name."
     },
     "engine_flags": {
       "type": "array",
