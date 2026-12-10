@@ -2,6 +2,24 @@
 
 declare(strict_types=1);
 
+/** Preserve parse-option refusals before the typed export path constructs its options. */
+function validateExportParseValues(array $options): void
+{
+    if (array_key_exists('extensions', $options)
+        && (!is_array($options['extensions']) || !array_is_list($options['extensions']))) {
+        throw new \MarkupCarve\Carve\CarveOptionError('extensions', 'not a list');
+    }
+    if (array_key_exists('headingIds', $options)
+        && (!is_string($options['headingIds'])
+            || \MarkupCarve\Carve\Generated\Option\HeadingIds::tryFrom($options['headingIds']) === null)) {
+        throw new \MarkupCarve\Carve\CarveOptionError('headingIds', 'bad value');
+    }
+    if (array_key_exists('includes', $options) && $options['includes'] !== null
+        && (!is_array($options['includes']) || !($options['includes']['resolver'] ?? null) instanceof Closure)) {
+        throw new \MarkupCarve\Carve\CarveOptionError('includes', 'invalid resolver');
+    }
+}
+
 /** Preserve array export option refusals before constructing the public typed values. */
 function validateExportValues(array $options): void
 {
