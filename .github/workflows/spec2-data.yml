@@ -8,6 +8,7 @@ on:
     paths:
       - 'spec/0.2/**'
       - 'scripts/spec2-data-check.mjs'
+      - 'scripts/spec2-status-counts.mjs'
       - 'scripts/spec2-trees.mjs'
       - 'scripts/spec2-unicode.mjs'
       - 'scripts/spec2-conformance.mjs'
@@ -20,6 +21,7 @@ on:
     paths:
       - 'spec/0.2/**'
       - 'scripts/spec2-data-check.mjs'
+      - 'scripts/spec2-status-counts.mjs'
       - 'scripts/spec2-trees.mjs'
       - 'scripts/spec2-unicode.mjs'
       - 'scripts/spec2-conformance.mjs'
@@ -51,5 +53,6 @@ jobs:
       - run: npm run spec2:data
         env:
           IMPORT_FIXTURES_BASE: ${{ github.event_name == 'push' && github.event.before || 'origin/main' }}
+      - run: npm run spec2:status
       # Fetches UnicodeData.txt of the pinned version and regenerates the category ranges.
       - run: npm run spec2:unicode
