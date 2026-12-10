@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+/** Preserve array export option refusals before constructing the public typed values. */
+function validateExportValues(array $options): void
+{
+    foreach (['smartTypography', 'strictLosses', 'roundtrip'] as $name) {
+        if (array_key_exists($name, $options) && !is_bool($options[$name])) {
+            throw new \MarkupCarve\Carve\CarveOptionError($name, 'not a boolean');
+        }
+    }
+    foreach (['maxLosses', 'headingShift'] as $name) {
+        if (array_key_exists($name, $options) && (!is_int($options[$name]) || $options[$name] < 0)) {
+            throw new \MarkupCarve\Carve\CarveOptionError($name, 'not a count');
+        }
+    }
+    if (array_key_exists('profile', $options) && (!is_string($options['profile'])
+        || \MarkupCarve\Carve\Generated\Option\RenderProfile::tryFrom($options['profile']) === null)) {
+        throw new \MarkupCarve\Carve\CarveOptionError('profile', 'bad value');
+    }
+    validateExportUrlPolicy($options);
+    validateExportSocial($options);
+}
+
+function validateExportUrlPolicy(array $options): void
+{
+    if (!array_key_exists('urlPolicy', $options)) return;
+    $policy = $options['urlPolicy'];
+    if (!is_array($policy) || ($policy !== [] && array_is_list($policy))) {
+        throw new \MarkupCarve\Carve\CarveOptionError('urlPolicy', 'not an object');
+    }
+    foreach (array_keys($policy) as $key) {
+        if ($key !== 'allow' && $key !== 'deny') {
+            throw new \MarkupCarve\Carve\CarveOptionError('urlPolicy', 'unknown field ' . $key);
+        }
+    }
+    if (isset($policy['allow'], $policy['deny'])) {
+        throw new \MarkupCarve\Carve\CarveOptionError('urlPolicy', 'both a deny list and an allow list');
+    }
+    $schemes = $policy['allow'] ?? $policy['deny'] ?? [];
+    if (!is_array($schemes) || !array_is_list($schemes) || count(array_filter($schemes, 'is_string')) !== count($schemes)) {
+        throw new \MarkupCarve\Carve\CarveOptionError('urlPolicy', 'not a list of strings');
+    }
+}
+
+function validateExportSocial(array $options): void
+{
+    if (!array_key_exists('social', $options) || $options['social'] === null) return;
+    $social = $options['social'];
+    if (!is_array($social) || ($social !== [] && array_is_list($social))) {
+        throw new \MarkupCarve\Carve\CarveOptionError('social', 'not an object');
+    }
+    foreach ($social as $key => $value) {
+        if ($key === 'context') continue;
+        if ($key === 'mentionUrl' || $key === 'tagUrl') {
+            if (!is_string($value)) throw new \MarkupCarve\Carve\CarveOptionError('social', $key . ' is not a string');
+            preg_match_all('/\{[A-Za-z0-9_]+\}/', $value, $matches);
+            foreach ($matches[0] as $placeholder) {
+                if ($placeholder !== '{name}') throw new \MarkupCarve\Carve\CarveOptionError('social', 'unsupported placeholder ' . $placeholder);
+            }
+            continue;
+        }
+        if (($key === 'resolveMention' || $key === 'resolveTag') && !$value instanceof Closure) {
+            throw new \MarkupCarve\Carve\CarveOptionError('social', $key . ' is not a function');
+        }
+        if ($key !== 'resolveMention' && $key !== 'resolveTag') {
+            throw new \MarkupCarve\Carve\CarveOptionError('social', 'unknown field ' . $key);
+        }
+    }
+}

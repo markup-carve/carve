@@ -27,6 +27,7 @@ if (!$engine || !is_file($engine . '/vendor/autoload.php')) {
     exit(2);
 }
 require $engine . '/vendor/autoload.php';
+require __DIR__ . '/lib/readiness-php-export-options.php';
 // carve-php next2 moved the 0.2 engine to the package root as MarkupCarve\Carve (carve-php#5248).
 if (!class_exists(Carve2::class)) {
     spl_autoload_register(static function (string $class): void {
@@ -300,6 +301,53 @@ function lintOptions(array $options): array
     return array_intersect_key($options, array_flip(['includes', 'extensions', 'rules', 'platforms', 'headingIds']));
 }
 
+/** A conformance case's catalog names as public extension registrations. */
+function typedExportExtensions(array $extensions): array
+{
+    $names = [
+        'carve.autolink' => Extension\Name::Autolink,
+        'carve.cite' => Extension\Name::Citations,
+        'carve.codeGroup' => Extension\Name::CodeGroup,
+        'carve.colorSwatch' => Extension\Name::ColorSwatch,
+        'carve.details' => Extension\Name::Details,
+        'carve.glossary' => Extension\Name::Glossary,
+        'carve.headingPermalinks' => Extension\Name::HeadingPermalinks,
+        'carve.headingReference' => Extension\Name::HeadingReference,
+        'carve.imgFence.image' => Extension\ImgFence::definition('image'),
+        'carve.imgFence.img' => Extension\ImgFence::definition('img'),
+        'carve.index' => Extension\Name::Index,
+        'carve.indexTerm' => Extension\IndexTerms::markerDefinition()->withoutRenderers(),
+        'carve.mathBlock' => Extension\Name::MathBlock,
+        'carve.spoiler' => Extension\Name::Spoiler,
+        'carve.spoilerBlock' => Extension\Name::Spoiler,
+        'carve.smartQuotes' => Extension\Name::SmartQuotes,
+        'carve.tab' => Extension\Tabs::bundle()->definitions()[0],
+        'carve.tabNormalize' => Extension\Name::TabNormalize,
+        'carve.term' => Extension\Glossary::termDefinition()->withoutRenderers(),
+        'carve.wiki' => Extension\Name::Wikilinks,
+    ];
+    return array_map(static fn ($entry) => is_string($entry) ? ($names[$entry] ?? $entry) : $entry, $extensions);
+}
+
+/** Refuse an option the selected public export does not read before constructing its typed value. */
+function assertExportOptions(array $options, string $target): void
+{
+    $common = ['smartTypography', 'strictLosses', 'maxLosses', 'urlPolicy', 'extensions', 'profile'];
+    foreach (array_keys($options) as $name) {
+        if ($name === 'documentTransforms' || $name === 'useColors' && $target === 'ansi'
+            || $name === 'roundtrip' && $target === 'markdown') {
+            continue;
+        }
+        if ($name === 'headingShift' && $target !== 'markdown') {
+            throw new \MarkupCarve\Carve\CarveOptionError('headingShift', 'not read by the ' . $target . ' export',
+                \MarkupCarve\Carve\OptionErrorReason::UnreadOption);
+        }
+        if (!in_array($name, [...$common, ...($target === 'markdown' ? ['headingShift', 'social'] : [])], true)) {
+            throw new \MarkupCarve\Carve\CarveOptionError($name, 'unknown option', \MarkupCarve\Carve\OptionErrorReason::UnknownOption);
+        }
+    }
+}
+
 /** Convert the conformance case's JSON option values to the public typed option values. */
 function typedExportOptions(array $options): \MarkupCarve\Carve\Generated\Options
 {
@@ -312,8 +360,12 @@ function typedExportOptions(array $options): \MarkupCarve\Carve\Generated\Option
         'softBreak' => \MarkupCarve\Carve\Generated\Option\SoftBreak::class,
     ] as $key => $type) {
         if (isset($options[$key]) && is_string($options[$key])) {
-            $options[$key] = $type::from($options[$key]);
+            $options[$key] = $type::tryFrom($options[$key])
+                ?? throw new \MarkupCarve\Carve\CarveOptionError($key, 'bad value');
         }
+    }
+    if (isset($options['extensions']) && is_array($options['extensions'])) {
+        $options['extensions'] = typedExportExtensions($options['extensions']);
     }
     if (isset($options['urlPolicy']) && is_array($options['urlPolicy'])) {
         $options['urlPolicy'] = new \MarkupCarve\Carve\Generated\Option\UrlPolicy(...$options['urlPolicy']);
@@ -365,6 +417,8 @@ function exportCase(string $source, array $case, array $options): array
         if ($target === 'ansi' && !is_bool($colors)) {
             throw new \MarkupCarve\Carve\CarveOptionError('useColors', 'not a boolean');
         }
+        assertExportOptions($options, $target);
+        validateExportValues($options);
         $exporter = $target === 'ansi' ? new $exporterClass($colors) : new $exporterClass();
         $result = $exporter->export($tree, typedExportOptions($options));
     } else {
