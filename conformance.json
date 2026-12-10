@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T05:21:02.101Z",
+  "generatedAt": "2026-12-10T05:44:22.888Z",
   "engineHeads": {
-    "carve-js": "767e21d854451fc96b3d5a9b2ff279c6831d5883",
+    "carve-js": "217038f739499ead05dadda377f258a095311a30",
     "carve-php": "7240e8209ea21c3f0478ea10f39541a48c515c5d",
     "carve-rs": "f8db152395ca7ac9754db59bf9d4b2b18731f624"
   },
@@ -32,10 +32,10 @@
       },
       "import": {
         "pass": 390,
-        "fail": 0,
+        "fail": 3,
         "unsupported": 0,
-        "total": 390,
-        "rate": 100
+        "total": 393,
+        "rate": 99.24
       },
       "export": {
         "pass": 16,
@@ -46,10 +46,10 @@
       },
       "format": {
         "pass": 268,
-        "fail": 0,
+        "fail": 1,
         "unsupported": 0,
-        "total": 268,
-        "rate": 100
+        "total": 269,
+        "rate": 99.63
       },
       "write": {
         "pass": 163,
@@ -124,11 +124,11 @@
         "rate": 88.63
       },
       "import": {
-        "pass": 386,
+        "pass": 389,
         "fail": 4,
         "unsupported": 0,
-        "total": 390,
-        "rate": 98.97
+        "total": 393,
+        "rate": 98.98
       },
       "export": {
         "pass": 16,
@@ -138,11 +138,11 @@
         "rate": 100
       },
       "format": {
-        "pass": 251,
+        "pass": 252,
         "fail": 17,
         "unsupported": 0,
-        "total": 268,
-        "rate": 93.66
+        "total": 269,
+        "rate": 93.68
       },
       "write": {
         "pass": 153,
@@ -211,11 +211,11 @@
         "rate": 98.19
       },
       "import": {
-        "pass": 390,
-        "fail": 0,
+        "pass": 392,
+        "fail": 1,
         "unsupported": 0,
-        "total": 390,
-        "rate": 100
+        "total": 393,
+        "rate": 99.75
       },
       "export": {
         "pass": 16,
@@ -226,10 +226,10 @@
       },
       "format": {
         "pass": 258,
-        "fail": 10,
+        "fail": 11,
         "unsupported": 0,
-        "total": 268,
-        "rate": 96.27
+        "total": 269,
+        "rate": 95.91
       },
       "write": {
         "pass": 178,
