@@ -129196,6 +129196,68 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3538",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-092"
+  ],
+  "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one; C2-W-125 and C2-W-146 name the few it adds.",
+  "summary": "a list marker on a later line of a paragraph whose first line the bare parse reads as a line block opener stays bare: the line-block line opens nothing, and a list marker on a later line of a top-level paragraph is text (markup-carve/carve#7983)",
+  "kind": "format",
+  "input": "\\::: |\n- x\n",
+  "options": {},
+  "expected": {
+   "carve": "\\::: |\n- x\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3539",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-092"
+  ],
+  "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one; C2-W-125 and C2-W-146 name the few it adds.",
+  "summary": "an imported line block whose first line reads as a line block opener: only that opener and the comment openers take a backslash, the list markers of the later lines stay bare (markup-carve/carve#7983)",
+  "kind": "import",
+  "html": "<div class=\"line-block\">\n  <p>::: |<br>\n- %% empty<br>\n- not a list<br>\n%% text, not a comment</p>\n</div>",
+  "options": {},
+  "expected": {
+   "carve": "::: line-block\n\\::: |\\\n- \\%% empty\\\n- not a list\\\n\\%% text, not a comment\n:::\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3540",
+  "clauses": [
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: A kind keeps the mark the reporting parse gives it: a brace that parse holds as a braced comment reports `{%`, not every brace.",
+  "summary": "an imported line block whose code span runs pair across lines and whose braced comment openers `{%` are reported: every `{%` takes a backslash and no other brace, so `{}}` and the `{*` behind `{%` stay bare (markup-carve/carve#7984)",
+  "kind": "import",
+  "html": "<div class=\"line-block\">\n  <p>{}}<br>\n``}`*`{%{*%}<br>\n``}`*`{%{*%}</p>\n</div>",
+  "options": {},
+  "expected": {
+   "carve": "::: line-block\n{}}\\\n\\`\\`}\\`\\*\\`\\{%{\\*%}\\\n\\`\\`}\\`\\*\\`\\{%{\\*%}\n:::\n"
+  },
+  "from": []
+ },
+ {
+  "id": "CC-3541",
+  "clauses": [
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: A kind keeps the mark the reporting parse gives it: a brace that parse holds as a braced comment reports `{%`, not every brace.",
+  "summary": "an imported line block whose first line opens a code span and holds a braced comment: the kind rescue escapes the backticks and the `{%`, and the `{*` of the next line stays bare (markup-carve/carve#7984)",
+  "kind": "import",
+  "html": "<div class=\"line-block\"><p>`a`{%{*%}<br>{*</p></div>",
+  "options": {},
+  "expected": {
+   "carve": "::: line-block\n\\`a\\`\\{%{*%}\\\n{*\n:::\n"
+  },
+  "from": []
  }
 ]
 }
