@@ -52,7 +52,10 @@ test('a matching install passes, whatever URL scheme the git dependency came thr
   assert.deepEqual(installProblems(root), [])
 })
 
-test('without the hidden lockfile the installed versions are compared', () => {
+test('without the hidden lockfile a git pin cannot be checked and versions are compared', () => {
   const root = checkout({ installed: { '@markup-carve/carve': '0.2.0', ajv: '8.19.0' } })
-  assert.deepEqual(installProblems(root), ['ajv: installed 8.19.0, package-lock.json pins 8.20.0'])
+  assert.deepEqual(installProblems(root), [
+    '@markup-carve/carve: installed commit unknown (no node_modules/.package-lock.json), package-lock.json pins new',
+    'ajv: installed 8.19.0, package-lock.json pins 8.20.0',
+  ])
 })

@@ -36,6 +36,10 @@ export function installProblems(root = repo) {
       problems.push(`${name}: not installed`)
       continue
     }
+    if (!installed && pin(wanted) !== wanted.version) {
+      problems.push(`${name}: installed commit unknown (no node_modules/.package-lock.json), package-lock.json pins ${pin(wanted)}`)
+      continue
+    }
     const have = installed ? pin(installed[key]) : readJson(packageJson).version
     const want = installed ? pin(wanted) : wanted.version
     if (have !== want) problems.push(`${name}: installed ${have ?? 'unknown'}, package-lock.json pins ${want}`)
