@@ -146,7 +146,7 @@ function point(source, offset) {
 }
 const lintEntries = (diagnostics, source) => diagnostics.map(d => {
   const base = { code: d.code, severity: d.severity, channel: d.channel, ...(d.path !== undefined ? { path: d.path } : {}) }
-  if (!d.range) return base
+  if (!d.range || typeof source !== 'string') return base
   const start = point(source, d.range.startOffset)
   const end = point(source, d.range.endOffset)
   return { ...base, ...start, endLine: end.line, endColumn: end.column }
@@ -222,7 +222,7 @@ export function namedExtensions(catalog, options, render) {
     const made = catalog.registration([name], new Map([[name, choice?.standard ?? {}]]), render && standard)
     for (const definition of made.extensions) if (!seen.has(definition.name)) { seen.add(definition.name); extensions.push(definition) }
     Object.assign(renderers, made.renderers)
-    transforms.push(...made.transforms)
+    transforms.push(...(made.transforms ?? []))
   }
   const { renderers: _, ...rest } = options
   return { ...rest, extensions, ...(render || Object.keys(renderers).length ? { renderers } : {}), ...(transforms.length ? { transforms } : {}) }
@@ -335,7 +335,8 @@ function clauseCasePasses(model, c) {
     return (c.expected.carve === undefined || r.output === c.expected.carve) && diagnosticsHold(r.diagnostics, c.expected)
   }
   const operation = kind === 'format' ? 'fmt' : kind === 'lint' ? 'lint' : c.expected.html !== undefined ? 'html' : 'ast'
-  const r = model.run(operation, c.input, c.options)
+  // A render case may give its input as a tree (C2-H-047 cases); carve-js renders a tree as well.
+  const r = model.run(operation, operation === 'html' ? c.input ?? c.tree : c.input, c.options)
   if (r.error) return !!c.expected.refusal
   if (!diagnosticsHold(operation === 'lint' ? r.output : r.diagnostics, c.expected)) return false
   if (operation === 'fmt') return c.expected.carve === undefined || r.output === c.expected.carve
