@@ -1224,7 +1224,7 @@ The table audits the remaining 0.1 function exports. Many moved to `@markup-carv
 | `renderMarkdownWithReport` | `toMarkdown` of `@markup-carve/carve/export`. It returns `output` and `diagnostics`; `strictLosses` throws `CarveExportError` instead (C2-T-003). |
 | `renderPlainTextWithReport` | `toPlainText` of `@markup-carve/carve/export`. It returns `output` and `diagnostics`; `strictLosses` throws `CarveExportError` instead (C2-T-003). |
 | `sanitizeSvg` | The `sanitizeSvg` helper in `@markup-carve/carve/extensions`. |
-| `selectIncludeRegion` | `includeRegion(text, name, { code })` of the 0.2 core entry; `code: true` is the 0.1 mode `'code'`. It returns the text and the first and last line, or `ok: false` with the reason of `region_invalid` (C2-N-037 to C2-N-043). |
+| `selectIncludeRegion` | `includeRegion(text, name, { code })` of the 0.2 core entry; `code: true` is the 0.1 mode `'code'`. It returns the text and the first and last line, or `ok: false` with the reason of `region-invalid` (C2-N-037 to C2-N-043). |
 | `semanticSpan` | The `semanticSpan` factory in `@markup-carve/carve/extensions`. |
 | `smartQuoteLocales` | The `smartQuoteLocales` helper in `@markup-carve/carve/extensions`. |
 | `sourceFingerprint` | The same-named function in the 0.2 core entry point; it returns a `sha256:` hash of source bytes. |
@@ -2023,6 +2023,42 @@ After:
 ```
 
 A stored 0.2.0 tree with empty `children` still decodes; its spoiler renders empty with the renderer registered. Parse the source again, or copy the fallback into `children`. Code that read the spoiler text from `fallback` keeps working.
+
+## Part 9. Source ranges and codes: from 0.2.0 to 0.2.1
+
+In 0.2.0 a range of the source had two spellings: `startOffset` and `endOffset` in `pos` and in diagnostic ranges, `startByte` and `endByte` in the layout sidecar and in source patch edits. Three value sets also used snake case where every other code is kebab case. From 0.2.1 (#8042) one spelling holds everywhere. There is no alias: a reader refuses a layout entry or a patch edit that still has `startByte` (C2-L-009, C2-T-068).
+
+| Where | 0.2.0 | 0.2.1 | Rule |
+| --- | --- | --- | --- |
+| layout sidecar node entry | `startByte`, `endByte` | `startOffset`, `endOffset` | C2-L-009 C2-L-012 |
+| source patch edit | `{startByte, endByte, replacement}` | `{startOffset, endOffset, replacement}` | C2-T-068 |
+| `continuationStyle` | `marker_line` | `marker-line` | C2-L-025 C2-L-052 |
+| resolver error cause | `not_found`, `outside_root`, `unreadable`, `non_text` | `not-found`, `outside-root`, `unreadable`, `non-text` | C2-N-007 C2-N-011 C2-N-012 |
+| include cause names of `data/includes.json` | `no_resolver`, `option_invalid`, `size_spent`, `size_exceeded`, `section_missing`, `region_invalid`, `lines_past_end`, `rows_past_end`, `cols_invalid`, `cols_duplicate` | the same names with `-` for `_` | C2-N-061 C2-N-062 |
+
+The diagnostic codes (`include-not-found` and the rest) do not change.
+
+Before:
+
+```json
+{"path":"/children/0/children/0","startByte":0,"endByte":8,"markerRaw":"1.","markerColumn":0,"contentColumn":3,"continuationStyle":"marker_line"}
+```
+
+```js
+const resolver = ({ path }) => path in files ? { text: files[path], id: path } : { error: 'not_found' }
+```
+
+After:
+
+```json
+{"path":"/children/0/children/0","startOffset":0,"endOffset":8,"markerRaw":"1.","markerColumn":0,"contentColumn":3,"continuationStyle":"marker-line"}
+```
+
+```js
+const resolver = ({ path }) => path in files ? { text: files[path], id: path } : { error: 'not-found' }
+```
+
+Code that read `entry.startByte` reads `entry.startOffset`. A stored 0.2.0 sidecar or patch is rewritten once with the two keys renamed, or produced again from the source. A resolver returns one of the four kebab-case causes (C2-N-007).
 
 ## Tooling not yet shipped
 

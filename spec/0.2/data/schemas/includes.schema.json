@@ -34,7 +34,7 @@
           },
           "name": {
             "type": "string",
-            "pattern": "^[a-z][a-z_]*$",
+            "pattern": "^[a-z][a-z-]*$",
             "description": "The cause. The four causes with stage `resolver` are the error causes a resolver returns (C2-N-007)."
           },
           "code": {

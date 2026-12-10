@@ -75,7 +75,7 @@ fn options(v: &Value, files: Option<&Value>) -> carve::Options {
         for (name, file) in files.as_object().into_iter().flatten() {
             if let Some(error) = file["error"].as_str() {
                 errors.insert(name.clone(), match error {
-                    "outside_root" => carve::include::Cause::OutsideRoot,
+                    "outside-root" => carve::include::Cause::OutsideRoot,
                     "unreadable" => carve::include::Cause::Unreadable,
                     _ => carve::include::Cause::NotFound,
                 });

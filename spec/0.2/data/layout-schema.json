@@ -38,11 +38,11 @@
             "type": "string",
             "pattern": "^(?:|/(?:[^~/]|~[01])*)*$"
           },
-          "startByte": {
+          "startOffset": {
             "type": "integer",
             "minimum": 0
           },
-          "endByte": {
+          "endOffset": {
             "type": "integer",
             "minimum": 0
           },
@@ -105,7 +105,7 @@
             "enum": [
               "lazy",
               "indent",
-              "marker_line",
+              "marker-line",
               "none"
             ]
           },
@@ -175,8 +175,8 @@
         },
         "required": [
           "path",
-          "startByte",
-          "endByte"
+          "startOffset",
+          "endOffset"
         ],
         "additionalProperties": false
       }

@@ -1039,7 +1039,7 @@ inside a snippet resolves against the file that holds the snippet definition
 The parser reads no files. The host gives it a **resolver**, a function that
 receives the decoded path, the section name, the valid options and the id of
 the including file, and returns either the text of the target and an id for it,
-or one cause: `not_found`, `outside_root`, `unreadable` or `non_text`
+or one cause: `not-found`, `outside-root`, `unreadable` or `non-text`
 (`C2-N-007`). It returns the whole target; the processor applies every
 selection itself. A resolver may read the section and the options, for example
 to decide access, but it does not select (`C2-N-008`).
@@ -1050,7 +1050,7 @@ to decide access, but it does not select (`C2-N-008`).
 - **Relative to the including file**, never to the root or a working directory
   (`C2-N-010`).
 - **Text only.** Content is text when it is well-formed UTF-8 without U+0000;
-  anything else is `non_text`, and no byte is replaced (`C2-N-011`).
+  anything else is `non-text`, and no byte is replaced (`C2-N-011`).
 
 In the JavaScript engine the resolver goes in the `includes` option of
 `parse`, `render` and `lint`. `fileSystemResolver(root)` from
@@ -1063,7 +1063,7 @@ import { fileSystemResolver } from '@markup-carve/carve/node'
 
 const files = { 'intro.crv': 'Hello from /intro/.\n' }
 const resolver = ({ path }) =>
-  path in files ? { text: files[path], id: path } : { error: 'not_found' }
+  path in files ? { text: files[path], id: path } : { error: 'not-found' }
 
 render('{{ intro.crv }}\n', { includes: { resolver } })
 // <p>Hello from <em>intro</em>.</p>
@@ -1121,11 +1121,11 @@ carve render --include-root book < book/main.crv
 ```
 
 The file resolver resolves the path against the including file's directory,
-canonicalizes it with every symbolic link resolved, and returns `outside_root`
+canonicalizes it with every symbolic link resolved, and returns `outside-root`
 unless the result lies inside the canonical root. A `..` segment is fine when
 the result stays inside, and an absolute path is allowed when it canonicalizes
 inside the root. A path that starts with a URI scheme (letters and `:` before
-any `/`) is always `outside_root`, so nothing remote is fetched. The library
+any `/`) is always `outside-root`, so nothing remote is fetched. The library
 resolver takes `allowAbsolute: false` to refuse every absolute path; the
 command line keeps it on (`C2-N-012`).
 
@@ -1140,7 +1140,7 @@ book/            <- root (the directory of main.crv)
 
 From `chapters/one.crv`, <code v-pre>{{ ../shared/glossary.crv }}</code> reads
 the glossary, and <code v-pre>{{ ../../etc/passwd }}</code> gives
-`outside_root`.
+`outside-root`.
 
 - **One root for the whole expansion.** A nested include resolves against its
   own file but is tested against the root of the top-level document. A root
@@ -1338,7 +1338,7 @@ include cycles, size amplification and depth exhaustion.
   wrong both ways: it refuses `../shared/glossary.crv` inside the project and
   misses a symbolic link or an absolute path that leaves it (`C2-N-012`).
 - **No existence oracle.** The root test comes before any test of existence,
-  so a target outside the root is `outside_root` whether or not it exists. For
+  so a target outside the root is `outside-root` whether or not it exists. For
   a missing target the resolver canonicalizes the longest prefix that exists
   and appends the rest. A resolver that read first and tested afterwards would
   answer "not found" for an absent file and "outside the root" for a present
@@ -1349,7 +1349,7 @@ include cycles, size amplification and depth exhaustion.
   segment from a handle of the root. A platform that offers neither serves the
   files from a store that cannot change during the expansion, such as a
   snapshot or a preopened WASI directory (`C2-N-013`).
-- **Nothing remote.** A path with a URI scheme is `outside_root` (`C2-N-012`).
+- **Nothing remote.** A path with a URI scheme is `outside-root` (`C2-N-012`).
 - **No relaxed rules for included content.** One `urlPolicy`, one `rawHtml`
   setting, one profile and every sanitizing rule apply to the whole expanded
   tree. An include is not a way around any of them (`C2-N-069`).

@@ -18,10 +18,10 @@
     "edit": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["startByte", "endByte", "replacement"],
+      "required": ["startOffset", "endOffset", "replacement"],
       "properties": {
-        "startByte": { "type": "integer", "minimum": 0 },
-        "endByte": { "type": "integer", "minimum": 0 },
+        "startOffset": { "type": "integer", "minimum": 0 },
+        "endOffset": { "type": "integer", "minimum": 0 },
         "replacement": { "type": "string", "description": "Text encoded as UTF-8 bytes when applied." }
       }
     }

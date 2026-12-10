@@ -315,7 +315,7 @@ function layoutProblems(entry) {
     const complete = { version: 2, encoding: 'utf-8', source: '', lineEndings: 'none', bom: false, nodes: [], ...expected }
     if (!validateLayout(complete)) problems.push(`expects a sidecar the layout schema refuses at ${validateLayout.errors[0].instancePath || '/'}: ${validateLayout.errors[0].message}`)
     if (expected.source !== undefined && expected.source !== (expected.encoding === 'base64' ? bytes.toString('base64') : entry.input)) problems.push('expects a sidecar whose source is not the input')
-    for (const node of expected.nodes ?? []) if (node.startByte > node.endByte || node.endByte > bytes.length) problems.push(`expects ${node.path} at a range outside the input`)
+    for (const node of expected.nodes ?? []) if (node.startOffset > node.endOffset || node.endOffset > bytes.length) problems.push(`expects ${node.path} at a range outside the input`)
   }
   for (const [path, facts] of Object.entries(entry.expected.layoutAbsent ?? {})) {
     const stated = expected?.nodes?.find(node => node.path === path)

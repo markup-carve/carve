@@ -19591,8 +19591,8 @@
     "nodes": [
      {
       "path": "/children/0",
-      "startByte": 0,
-      "endByte": 3,
+      "startOffset": 0,
+      "endOffset": 3,
       "fenced": false
      }
     ]
@@ -19621,8 +19621,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 11,
+       "startOffset": 0,
+       "endOffset": 11,
        "fenced": true
       }
      ]
@@ -19677,8 +19677,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 1
+       "startOffset": 0,
+       "endOffset": 1
       }
      ]
     }
@@ -19842,19 +19842,19 @@
     "nodes": [
      {
       "path": "/children/0",
-      "startByte": 0,
-      "endByte": 9,
+      "startOffset": 0,
+      "endOffset": 9,
       "bare": true
      },
      {
       "path": "/children/0/children/0",
-      "startByte": 0,
-      "endByte": 4
+      "startOffset": 0,
+      "endOffset": 4
      },
      {
       "path": "/children/0/children/1",
-      "startByte": 5,
-      "endByte": 9
+      "startOffset": 5,
+      "endOffset": 9
      }
     ]
    },
@@ -19880,14 +19880,14 @@
      "nodes": [
       {
        "path": "/children/0/children/0/children/0",
-       "startByte": 0,
-       "endByte": 11,
+       "startOffset": 0,
+       "endOffset": 11,
        "continuationLines": 1
       },
       {
        "path": "/children/0/children/0/children/0/children/0",
-       "startByte": 1,
-       "endByte": 10,
+       "startOffset": 1,
+       "endOffset": 10,
        "wraps": [
         {
          "line": 1,
@@ -19917,14 +19917,14 @@
      "nodes": [
       {
        "path": "/children/0/children/0/children/0",
-       "startByte": 0,
-       "endByte": 15,
+       "startOffset": 0,
+       "endOffset": 15,
        "continuationLines": 2
       },
       {
        "path": "/children/0/children/0/children/0/children/0",
-       "startByte": 1,
-       "endByte": 14,
+       "startOffset": 1,
+       "endOffset": 14,
        "wraps": [
         {
          "line": 2,
@@ -19953,14 +19953,14 @@
      "nodes": [
       {
        "path": "/children/0/children/0/children/0",
-       "startByte": 0,
-       "endByte": 9,
+       "startOffset": 0,
+       "endOffset": 9,
        "continuationLines": 1
       },
       {
        "path": "/children/0/children/0/children/0/children/0",
-       "startByte": 1,
-       "endByte": 8,
+       "startOffset": 1,
+       "endOffset": 8,
        "wraps": [
         {
          "line": 1,
@@ -20037,20 +20037,20 @@
     "nodes": [
      {
       "path": "/children/0",
-      "startByte": 0,
-      "endByte": 9,
+      "startOffset": 0,
+      "endOffset": 9,
       "blankLinesBefore": 0,
       "blankLinesAfter": 0
      },
      {
       "path": "/children/0/children/0",
-      "startByte": 0,
-      "endByte": 4
+      "startOffset": 0,
+      "endOffset": 4
      },
      {
       "path": "/children/0/children/1",
-      "startByte": 5,
-      "endByte": 9
+      "startOffset": 5,
+      "endOffset": 9
      }
     ]
    },
@@ -20075,8 +20075,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 9,
+       "startOffset": 0,
+       "endOffset": 9,
        "bare": false
       }
      ]
@@ -20099,8 +20099,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 8,
+       "startOffset": 0,
+       "endOffset": 8,
        "bare": true
       }
      ]
@@ -20201,8 +20201,8 @@
     "nodes": [
      {
       "path": "/children/0",
-      "startByte": 0,
-      "endByte": 9,
+      "startOffset": 0,
+      "endOffset": 9,
       "bare": false
      }
     ]
@@ -20228,8 +20228,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 11,
+       "startOffset": 0,
+       "endOffset": 11,
        "fenced": true
       }
      ]
@@ -20252,8 +20252,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 13,
+       "startOffset": 0,
+       "endOffset": 13,
        "hardBreakOpener": true
       }
      ]
@@ -20276,8 +20276,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 26,
+       "startOffset": 0,
+       "endOffset": 26,
        "hardBreakOpener": false
       }
      ]
@@ -20301,8 +20301,8 @@
      "nodes": [
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 13,
+       "startOffset": 0,
+       "endOffset": 13,
        "rawRef": "[a][Foo  Bar]"
       }
      ]
@@ -20325,8 +20325,8 @@
      "nodes": [
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 5,
+       "startOffset": 0,
+       "endOffset": 5,
        "rawRef": "[Foo]"
       }
      ]
@@ -20349,8 +20349,8 @@
      "nodes": [
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 7,
+       "startOffset": 0,
+       "endOffset": 7,
        "rawRef": "[a][b]"
       }
      ]
@@ -20373,8 +20373,8 @@
      "nodes": [
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 10,
+       "startOffset": 0,
+       "endOffset": 10,
        "rawRef": "[a][b]"
       }
      ]
@@ -20397,8 +20397,8 @@
      "nodes": [
       {
        "path": "/children/0/children/0/children/0",
-       "startByte": 2,
-       "endByte": 16,
+       "startOffset": 2,
+       "endOffset": 16,
        "rawRef": "[a][Foo\nBar]"
       }
      ]
@@ -20454,19 +20454,19 @@
     "nodes": [
      {
       "path": "/children/0",
-      "startByte": 0,
-      "endByte": 13
+      "startOffset": 0,
+      "endOffset": 13
      },
      {
       "path": "/children/0/children/0",
-      "startByte": 0,
-      "endByte": 13,
+      "startOffset": 0,
+      "endOffset": 13,
       "rawRef": "[a][Foo  Bar]"
      },
      {
       "path": "/children/1",
-      "startByte": 15,
-      "endByte": 27
+      "startOffset": 15,
+      "endOffset": 27
      }
     ]
    },
@@ -20491,8 +20491,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 4,
+       "startOffset": 0,
+       "endOffset": 4,
        "markerRaw": "##"
       }
      ]
@@ -20515,8 +20515,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 11,
+       "startOffset": 0,
+       "endOffset": 11,
        "openerRaw": "````",
        "closerRaw": "````"
       }
@@ -20541,8 +20541,8 @@
      "nodes": [
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 5,
+       "startOffset": 0,
+       "endOffset": 5,
        "continuationStyle": "lazy"
       }
      ]
@@ -20566,8 +20566,8 @@
      "nodes": [
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 7,
+       "startOffset": 0,
+       "endOffset": 7,
        "continuationStyle": "indent"
       }
      ]
@@ -20590,8 +20590,8 @@
      "nodes": [
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 10,
+       "startOffset": 0,
+       "endOffset": 10,
        "continuationStyle": "lazy"
       }
      ]
@@ -20604,8 +20604,8 @@
    "clauses": [
     "C2-L-052"
    ],
-   "why": "C2-L-052: `continuationStyle` stands on every `list_item`, `definition_description` and `footnote`, with `marker_line` when the node has no later line.",
-   "summary": "an item with no later line has continuationStyle marker_line",
+   "why": "C2-L-052: `continuationStyle` stands on every `list_item`, `definition_description` and `footnote`, with `marker-line` when the node has no later line.",
+   "summary": "an item with no later line has continuationStyle marker-line",
    "kind": "layout",
    "input": "- a\n",
    "options": {},
@@ -20614,9 +20614,9 @@
      "nodes": [
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 3,
-       "continuationStyle": "marker_line"
+       "startOffset": 0,
+       "endOffset": 3,
+       "continuationStyle": "marker-line"
       }
      ]
     }
@@ -20628,8 +20628,8 @@
    "clauses": [
     "C2-L-052"
    ],
-   "why": "C2-L-052: `continuationStyle` stands on every `list_item`, `definition_description` and `footnote`, with `marker_line` when the node has no later line.",
-   "summary": "a footnote and a description on one line have continuationStyle marker_line",
+   "why": "C2-L-052: `continuationStyle` stands on every `list_item`, `definition_description` and `footnote`, with `marker-line` when the node has no later line.",
+   "summary": "a footnote and a description on one line have continuationStyle marker-line",
    "kind": "layout",
    "input": "[^1]: a\n\n:: t\n: d\n",
    "options": {},
@@ -20638,15 +20638,15 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 7,
-       "continuationStyle": "marker_line"
+       "startOffset": 0,
+       "endOffset": 7,
+       "continuationStyle": "marker-line"
       },
       {
        "path": "/children/1/children/1",
-       "startByte": 14,
-       "endByte": 17,
-       "continuationStyle": "marker_line"
+       "startOffset": 14,
+       "endOffset": 17,
+       "continuationStyle": "marker-line"
       }
      ]
     }
@@ -20668,8 +20668,8 @@
      "nodes": [
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 7,
+       "startOffset": 0,
+       "endOffset": 7,
        "continuationStyle": "lazy"
       }
      ]
@@ -20692,15 +20692,15 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 1,
+       "startOffset": 0,
+       "endOffset": 1,
        "blankLinesBefore": 0,
        "blankLinesAfter": 2
       },
       {
        "path": "/children/1",
-       "startByte": 4,
-       "endByte": 5,
+       "startOffset": 4,
+       "endOffset": 5,
        "blankLinesBefore": 2,
        "blankLinesAfter": 0
       }
@@ -20724,22 +20724,22 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 8,
+       "startOffset": 0,
+       "endOffset": 8,
        "blankLinesBefore": 0,
        "blankLinesAfter": 0
       },
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 3,
+       "startOffset": 0,
+       "endOffset": 3,
        "blankLinesBefore": 0,
        "blankLinesAfter": 1
       },
       {
        "path": "/children/0/children/1",
-       "startByte": 5,
-       "endByte": 8,
+       "startOffset": 5,
+       "endOffset": 8,
        "blankLinesBefore": 1,
        "blankLinesAfter": 0
       }
@@ -20763,22 +20763,22 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 8,
+       "startOffset": 0,
+       "endOffset": 8,
        "blankLinesBefore": 0,
        "blankLinesAfter": 0
       },
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 4,
+       "startOffset": 0,
+       "endOffset": 4,
        "blankLinesBefore": 0,
        "blankLinesAfter": 0
       },
       {
        "path": "/children/0/children/1",
-       "startByte": 5,
-       "endByte": 8,
+       "startOffset": 5,
+       "endOffset": 8,
        "blankLinesBefore": 0,
        "blankLinesAfter": 0
       }
@@ -20803,15 +20803,15 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 13,
+       "startOffset": 0,
+       "endOffset": 13,
        "blankLinesBefore": 0,
        "blankLinesAfter": 0
       },
       {
        "path": "/children/0/caption",
-       "startByte": 6,
-       "endByte": 13,
+       "startOffset": 6,
+       "endOffset": 13,
        "blankLinesBefore": 0,
        "blankLinesAfter": 0,
        "attachment": "preceding"
@@ -20864,8 +20864,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 11,
+       "startOffset": 0,
+       "endOffset": 11,
        "blankLinesBefore": 0,
        "blankLinesAfter": 0
       }
@@ -20896,8 +20896,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 24,
+       "startOffset": 0,
+       "endOffset": 24,
        "optionSpelling": {
         "lines": "\"1-2\""
        }
@@ -21940,8 +21940,8 @@
      "nodes": [
       {
        "path": "/children/0/children/1",
-       "startByte": 11,
-       "endByte": 15,
+       "startOffset": 11,
+       "endOffset": 15,
        "markerColumn": 1
       }
      ]
@@ -21964,8 +21964,8 @@
      "nodes": [
       {
        "path": "/children/0/children/1",
-       "startByte": 7,
-       "endByte": 11
+       "startOffset": 7,
+       "endOffset": 11
       }
      ]
     },
@@ -21992,8 +21992,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 26
+       "startOffset": 0,
+       "endOffset": 26
       }
      ]
     },
@@ -22038,8 +22038,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 7,
+       "startOffset": 0,
+       "endOffset": 7,
        "markerRaw": "[r]:",
        "metadataSeparatorRaw": ":  "
       }
@@ -22063,8 +22063,8 @@
      "nodes": [
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 5,
+       "startOffset": 0,
+       "endOffset": 5,
        "markerRaw": "::",
        "metadataSeparatorRaw": "  "
       }
@@ -22088,8 +22088,8 @@
      "nodes": [
       {
        "path": "/children/0/children/0",
-       "startByte": 0,
-       "endByte": 7,
+       "startOffset": 0,
+       "endOffset": 7,
        "contentColumn": 2
       }
      ]
@@ -22112,27 +22112,27 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 9,
+       "startOffset": 0,
+       "endOffset": 9,
        "blankLinesAfter": 1
       },
       {
        "path": "/children/0/children/0",
-       "startByte": 2,
-       "endByte": 3,
+       "startOffset": 2,
+       "endOffset": 3,
        "blankLinesAfter": 1
       },
       {
        "path": "/children/0/children/1",
-       "startByte": 8,
-       "endByte": 9,
+       "startOffset": 8,
+       "endOffset": 9,
        "blankLinesBefore": 1,
        "blankLinesAfter": 1
       },
       {
        "path": "/children/1",
-       "startByte": 13,
-       "endByte": 14,
+       "startOffset": 13,
+       "endOffset": 14,
        "blankLinesBefore": 1
       }
      ]
@@ -22173,8 +22173,8 @@
     "nodes": [
      {
       "path": "/children/0",
-      "startByte": 0,
-      "endByte": 3,
+      "startOffset": 0,
+      "endOffset": 3,
       "markerRaw": "#",
       "markerColumn": 0
      }
@@ -22228,15 +22228,15 @@
     "nodes": [
      {
       "path": "/children/0",
-      "startByte": 0,
-      "endByte": 1,
+      "startOffset": 0,
+      "endOffset": 1,
       "blankLinesBefore": 0,
       "blankLinesAfter": 3
      },
      {
       "path": "/children/1",
-      "startByte": 5,
-      "endByte": 6,
+      "startOffset": 5,
+      "endOffset": 6,
       "blankLinesBefore": 3,
       "blankLinesAfter": 0
      }
@@ -22276,8 +22276,8 @@
     "nodes": [
      {
       "path": "/children/0",
-      "startByte": 0,
-      "endByte": 11,
+      "startOffset": 0,
+      "endOffset": 11,
       "openerRaw": "````",
       "closerRaw": "````"
      }
@@ -22349,20 +22349,20 @@
     "nodes": [
      {
       "path": "/children/0",
-      "startByte": 0,
-      "endByte": 11,
+      "startOffset": 0,
+      "endOffset": 11,
       "sourceFormat": "pipe"
      },
      {
       "path": "/children/0/children/0/children/0",
-      "startByte": 0,
-      "endByte": 11,
+      "startOffset": 0,
+      "endOffset": 11,
       "continuationLines": 1
      },
      {
       "path": "/children/0/children/0/children/0/children/0",
-      "startByte": 1,
-      "endByte": 10,
+      "startOffset": 1,
+      "endOffset": 10,
       "wraps": [
        {
         "line": 1,
@@ -42511,7 +42511,7 @@
     "C2-N-065",
     "C2-N-061"
    ],
-   "why": "C2-N-065: A text that would carry the sum past the cap is refused with `include-budget` (`size_exceeded`) and does not count toward the sum ... A host may lower the cap and may not raise it. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "why": "C2-N-065: A text that would carry the sum past the cap is refused with `include-budget` (`size-exceeded`) and does not count toward the sum ... A host may lower the cap and may not raise it. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
    "summary": "a 5-byte text under a lowered cap of 4 bytes is reported",
    "kind": "parse",
    "input": "{{ a.crv }}",
@@ -42544,7 +42544,7 @@
     "C2-N-065",
     "C2-N-061"
    ],
-   "why": "C2-N-065: A text that would carry the sum past the cap is refused with `include-budget` (`size_exceeded`) and does not count toward the sum ... A host may lower the cap and may not raise it. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "why": "C2-N-065: A text that would carry the sum past the cap is refused with `include-budget` (`size-exceeded`) and does not count toward the sum ... A host may lower the cap and may not raise it. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
    "summary": "a 5-byte text under a cap of 5 bytes does not carry the sum past it",
    "kind": "parse",
    "input": "{{ a.crv }}",
@@ -42627,7 +42627,7 @@
     "C2-N-013",
     "C2-N-061"
    ],
-   "why": "C2-N-013: Inside the root, a missing target is `not_found` C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "why": "C2-N-013: Inside the root, a missing target is `not-found` C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
    "summary": "an include of a file the resolver does not serve is reported",
    "kind": "parse",
    "input": "{{ b.crv }}",
@@ -42656,7 +42656,7 @@
     "C2-N-013",
     "C2-N-061"
    ],
-   "why": "C2-N-013: Inside the root, a missing target is `not_found` C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "why": "C2-N-013: Inside the root, a missing target is `not-found` C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
    "summary": "an include of a served file is not reported",
    "kind": "parse",
    "input": "{{ a.crv }}",
@@ -42679,7 +42679,7 @@
     "C2-N-011",
     "C2-N-061"
    ],
-   "why": "C2-N-011: Content is text when it is well-formed UTF-8 and holds no U+0000. A resolver reports any other content as `non_text` C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "why": "C2-N-011: Content is text when it is well-formed UTF-8 and holds no U+0000. A resolver reports any other content as `non-text` C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
    "summary": "an included file that is not well-formed UTF-8 is reported",
    "kind": "parse",
    "input": "{{ a.crv }}",
@@ -42708,7 +42708,7 @@
     "C2-N-011",
     "C2-N-061"
    ],
-   "why": "C2-N-011: Content is text when it is well-formed UTF-8 and holds no U+0000. A resolver reports any other content as `non_text` C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "why": "C2-N-011: Content is text when it is well-formed UTF-8 and holds no U+0000. A resolver reports any other content as `non-text` C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
    "summary": "an included file of well-formed UTF-8 is not reported",
    "kind": "parse",
    "input": "{{ a.crv }}",
@@ -43097,7 +43097,7 @@
     "C2-T-032",
     "C2-N-013"
    ],
-   "why": "C2-N-012: returns `outside_root` unless that form lies inside the canonical root C2-N-004: It uses the resolver of C2-N-012 with the containment root set to the directory of the entry file C2-T-032: `diagnostics` writes the entries of the parse channel and ends with status 0 whatever they report.",
+   "why": "C2-N-012: returns `outside-root` unless that form lies inside the canonical root C2-N-004: It uses the resolver of C2-N-012 with the containment root set to the directory of the entry file C2-T-032: `diagnostics` writes the entries of the parse channel and ends with status 0 whatever they report.",
    "summary": "an include path that leaves the directory of the entry file is outside the root",
    "kind": "cli",
    "files": {
@@ -43133,7 +43133,7 @@
     "C2-T-032",
     "C2-N-013"
    ],
-   "why": "C2-N-012: returns `outside_root` unless that form lies inside the canonical root C2-N-004: It uses the resolver of C2-N-012 with the containment root set to the directory of the entry file C2-T-032: `diagnostics` writes the entries of the parse channel and ends with status 0 whatever they report.",
+   "why": "C2-N-012: returns `outside-root` unless that form lies inside the canonical root C2-N-004: It uses the resolver of C2-N-012 with the containment root set to the directory of the entry file C2-T-032: `diagnostics` writes the entries of the parse channel and ends with status 0 whatever they report.",
    "summary": "an include path inside the directory of the entry file is not outside the root",
    "kind": "cli",
    "files": {
@@ -48893,8 +48893,8 @@
      "nodes": [
       {
        "path": "/children/0/children/0/children/0/children/2",
-       "startByte": 19,
-       "endByte": 22,
+       "startOffset": 19,
+       "endOffset": 22,
        "wraps": [
         {
          "line": 1,
@@ -49008,20 +49008,20 @@
     "nodes": [
      {
       "path": "/children/0",
-      "startByte": 0,
-      "endByte": 23,
+      "startOffset": 0,
+      "endOffset": 23,
       "sourceFormat": "pipe"
      },
      {
       "path": "/children/0/children/0/children/0",
-      "startByte": 0,
-      "endByte": 23,
+      "startOffset": 0,
+      "endOffset": 23,
       "continuationLines": 1
      },
      {
       "path": "/children/0/children/0/children/0/children/0",
-      "startByte": 1,
-      "endByte": 14,
+      "startOffset": 1,
+      "endOffset": 14,
       "wraps": [
        {
         "line": 1,
@@ -49032,8 +49032,8 @@
      },
      {
       "path": "/children/0/children/0/children/0/children/1",
-      "startByte": 5,
-      "endByte": 18,
+      "startOffset": 5,
+      "endOffset": 18,
       "wraps": [
        {
         "line": 1,
@@ -49044,8 +49044,8 @@
      },
      {
       "path": "/children/0/children/0/children/0/children/2",
-      "startByte": 19,
-      "endByte": 22,
+      "startOffset": 19,
+      "endOffset": 22,
       "wraps": [
        {
         "line": 1,
@@ -55490,13 +55490,13 @@
     "nodes": [
      {
       "path": "/children/0",
-      "startByte": 0,
-      "endByte": 14
+      "startOffset": 0,
+      "endOffset": 14
      },
      {
       "path": "/children/0/children/1",
-      "startByte": 1,
-      "endByte": 9,
+      "startOffset": 1,
+      "endOffset": 9,
       "rawRef": "[\\{*][a]"
      }
     ]
@@ -55948,8 +55948,8 @@
      "nodes": [
       {
        "path": "/children/0",
-       "startByte": 0,
-       "endByte": 1,
+       "startOffset": 0,
+       "endOffset": 1,
        "blankLinesBefore": 0,
        "blankLinesAfter": 0
       }
@@ -60737,13 +60737,13 @@
     "C2-N-007",
     "C2-N-061"
    ],
-   "why": "C2-N-007: It returns either the text of the target and an id for it, or one error cause: `not_found`, `outside_root`, `unreadable` or `non_text`. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "why": "C2-N-007: It returns either the text of the target and an id for it, or one error cause: `not-found`, `outside-root`, `unreadable` or `non-text`. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
    "summary": "a resolver outside-root result reports its include cause",
    "kind": "parse",
    "input": "{{ remote.crv }}\n",
    "files": {
     "remote.crv": {
-     "error": "outside_root"
+     "error": "outside-root"
     }
    },
    "options": {},
@@ -60767,7 +60767,7 @@
     "C2-N-013",
     "C2-N-061"
    ],
-   "why": "C2-N-007: It returns either the text of the target and an id for it, or one error cause: `not_found`, `outside_root`, `unreadable` or `non_text`. C2-N-013: Inside the root, a missing target is `not_found` and a file that cannot be read is `unreadable`. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "why": "C2-N-007: It returns either the text of the target and an id for it, or one error cause: `not-found`, `outside-root`, `unreadable` or `non-text`. C2-N-013: Inside the root, a missing target is `not-found` and a file that cannot be read is `unreadable`. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
    "summary": "a resolver unreadable result reports its include cause",
    "kind": "parse",
    "input": "{{ unreadable.crv }}\n",
@@ -83716,8 +83716,8 @@
     "nodes": [
      {
       "path": "/children/0/children/0/children/0/children/0",
-      "startByte": 1,
-      "endByte": 22,
+      "startOffset": 1,
+      "endOffset": 22,
       "wraps": [
        {
         "line": 1,
@@ -83817,8 +83817,8 @@
     "nodes": [
      {
       "path": "/children/0/children/0/children/0/children/0",
-      "startByte": 1,
-      "endByte": 18,
+      "startOffset": 1,
+      "endOffset": 18,
       "wraps": [
        {
         "line": 1,
@@ -116850,8 +116850,8 @@
     "nodes": [
      {
       "path": "/children/0/children/0",
-      "startByte": 0,
-      "endByte": 10,
+      "startOffset": 0,
+      "endOffset": 10,
       "continuationStyle": "indent",
       "blankLinesBefore": 0,
       "blankLinesAfter": 0
@@ -116878,9 +116878,9 @@
     "nodes": [
      {
       "path": "/children/0/children/0",
-      "startByte": 0,
-      "endByte": 8,
-      "continuationStyle": "marker_line",
+      "startOffset": 0,
+      "endOffset": 8,
+      "continuationStyle": "marker-line",
       "blankLinesBefore": 0,
       "blankLinesAfter": 0
      }
@@ -124021,8 +124021,8 @@
    "targetTreeFingerprint": "sha256:9780e6d024a90218a0a824af997827639f980656b9de18e7dbf001d6c2401d9c",
    "edits": [
     {
-     "startByte": 0,
-     "endByte": 1,
+     "startOffset": 0,
+     "endOffset": 1,
      "replacement": "b"
     }
    ]
@@ -124054,8 +124054,8 @@
    "targetTreeFingerprint": "sha256:9780e6d024a90218a0a824af997827639f980656b9de18e7dbf001d6c2401d9c",
    "edits": [
     {
-     "startByte": 0,
-     "endByte": 1,
+     "startOffset": 0,
+     "endOffset": 1,
      "replacement": "b"
     }
    ]
@@ -124087,8 +124087,8 @@
    "targetTreeFingerprint": "sha256:x",
    "edits": [
     {
-     "startByte": 0,
-     "endByte": 1,
+     "startOffset": 0,
+     "endOffset": 1,
      "replacement": "b"
     }
    ]
@@ -124120,8 +124120,8 @@
    "targetTreeFingerprint": "sha256:9780e6d024a90218a0a824af997827639f980656b9de18e7dbf001d6c2401d9c",
    "edits": [
     {
-     "startByte": 0,
-     "endByte": 1,
+     "startOffset": 0,
+     "endOffset": 1,
      "replacement": "b"
     }
    ],
@@ -124154,8 +124154,8 @@
    "targetTreeFingerprint": "sha256:9780e6d024a90218a0a824af997827639f980656b9de18e7dbf001d6c2401d9c",
    "edits": [
     {
-     "startByte": 0,
-     "endByte": 3,
+     "startOffset": 0,
+     "endOffset": 3,
      "replacement": "b"
     }
    ]
@@ -124164,7 +124164,7 @@
   "expected": {
    "refusal": {
     "error": "CarveSourcePatchError",
-    "path": "/edits/0/endByte",
+    "path": "/edits/0/endOffset",
     "reason": "out-of-bounds"
    }
   },
@@ -124187,13 +124187,13 @@
    "targetTreeFingerprint": "sha256:9780e6d024a90218a0a824af997827639f980656b9de18e7dbf001d6c2401d9c",
    "edits": [
     {
-     "startByte": 0,
-     "endByte": 2,
+     "startOffset": 0,
+     "endOffset": 2,
      "replacement": "A"
     },
     {
-     "startByte": 1,
-     "endByte": 3,
+     "startOffset": 1,
+     "endOffset": 3,
      "replacement": "B"
     }
    ]
@@ -124202,7 +124202,7 @@
   "expected": {
    "refusal": {
     "error": "CarveSourcePatchError",
-    "path": "/edits/1/startByte",
+    "path": "/edits/1/startOffset",
     "reason": "out-of-order-or-overlap"
    }
   },
@@ -124225,13 +124225,13 @@
    "targetTreeFingerprint": "sha256:9780e6d024a90218a0a824af997827639f980656b9de18e7dbf001d6c2401d9c",
    "edits": [
     {
-     "startByte": 1,
-     "endByte": 1,
+     "startOffset": 1,
+     "endOffset": 1,
      "replacement": "b"
     },
     {
-     "startByte": 1,
-     "endByte": 1,
+     "startOffset": 1,
+     "endOffset": 1,
      "replacement": "c"
     }
    ]
@@ -124240,7 +124240,7 @@
   "expected": {
    "refusal": {
     "error": "CarveSourcePatchError",
-    "path": "/edits/1/startByte",
+    "path": "/edits/1/startOffset",
     "reason": "ambiguous-insertion"
    }
   },
@@ -124263,8 +124263,8 @@
    "targetTreeFingerprint": "sha256:9780e6d024a90218a0a824af997827639f980656b9de18e7dbf001d6c2401d9c",
    "edits": [
     {
-     "startByte": 1,
-     "endByte": 2,
+     "startOffset": 1,
+     "endOffset": 2,
      "replacement": "b"
     }
    ]
@@ -124273,7 +124273,7 @@
   "expected": {
    "refusal": {
     "error": "CarveSourcePatchError",
-    "path": "/edits/0/startByte",
+    "path": "/edits/0/startOffset",
     "reason": "invalid-utf8-boundary"
    }
   },
@@ -124772,8 +124772,8 @@
    "nodes": [
     {
      "path": "/children/0",
-     "startByte": 0,
-     "endByte": 0,
+     "startOffset": 0,
+     "endOffset": 0,
      "headerRows": -1
     }
    ]
@@ -124831,14 +124831,14 @@
    "nodes": [
     {
      "path": "/children/0",
-     "startByte": 0,
-     "endByte": 3,
+     "startOffset": 0,
+     "endOffset": 3,
      "fenced": true
     },
     {
      "path": "/children/0",
-     "startByte": 0,
-     "endByte": 3,
+     "startOffset": 0,
+     "endOffset": 3,
      "fenced": false
     }
    ]
@@ -124885,8 +124885,8 @@
    "nodes": [
     {
      "path": "/children/0",
-     "startByte": 0,
-     "endByte": 9,
+     "startOffset": 0,
+     "endOffset": 9,
      "openerRaw": "```"
     }
    ]
@@ -124938,8 +124938,8 @@
    "nodes": [
     {
      "path": "/children/0",
-     "startByte": 0,
-     "endByte": 1
+     "startOffset": 0,
+     "endOffset": 1
     }
    ]
   },
@@ -125083,8 +125083,8 @@
    "nodes": [
     {
      "path": "/children/0",
-     "startByte": 0,
-     "endByte": 1,
+     "startOffset": 0,
+     "endOffset": 1,
      "extra": 1
     }
    ]
@@ -125136,8 +125136,8 @@
    "nodes": [
     {
      "path": "children/0",
-     "startByte": 0,
-     "endByte": 1
+     "startOffset": 0,
+     "endOffset": 1
     }
    ]
   },
@@ -125188,8 +125188,8 @@
    "nodes": [
     {
      "path": "/children/0",
-     "startByte": 0,
-     "endByte": 2
+     "startOffset": 0,
+     "endOffset": 2
     }
    ]
   },
@@ -125197,7 +125197,7 @@
   "expected": {
    "refusal": {
     "error": "CarveLayoutError",
-    "path": "/nodes/0/endByte",
+    "path": "/nodes/0/endOffset",
     "reason": "invalid-range"
    }
   },
@@ -125267,8 +125267,8 @@
    "nodes": [
     {
      "path": "/children/0/children/0/children/0/children/0",
-     "startByte": 1,
-     "endByte": 16,
+     "startOffset": 1,
+     "endOffset": 16,
      "wraps": [
       {
        "line": 2,
@@ -125331,8 +125331,8 @@
    "nodes": [
     {
      "path": "/children/0",
-     "startByte": 0,
-     "endByte": 1,
+     "startOffset": 0,
+     "endOffset": 1,
      "leadingPipe": true
     }
    ]
@@ -125384,8 +125384,8 @@
    "nodes": [
     {
      "path": "/children/0",
-     "startByte": 0,
-     "endByte": 1,
+     "startOffset": 0,
+     "endOffset": 1,
      "optionSpelling": {
       "unknown": "x"
      }
@@ -125476,8 +125476,8 @@
    "nodes": [
     {
      "path": "/children/0/children/0/children/0/children/0",
-     "startByte": 1,
-     "endByte": 18,
+     "startOffset": 1,
+     "endOffset": 18,
      "wraps": [
       {
        "line": 1,
@@ -125541,8 +125541,8 @@
    "nodes": [
     {
      "path": "/children/0",
-     "startByte": 0,
-     "endByte": 1,
+     "startOffset": 0,
+     "endOffset": 1,
      "wraps": [
       {
        "line": 2,
@@ -125600,13 +125600,13 @@
    "nodes": [
     {
      "path": "/children/0",
-     "startByte": 0,
-     "endByte": 1
+     "startOffset": 0,
+     "endOffset": 1
     },
     {
      "path": "/children/3",
-     "startByte": 0,
-     "endByte": 1,
+     "startOffset": 0,
+     "endOffset": 1,
      "openerRaw": "```"
     }
    ]
