@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T05:44:22.888Z",
+  "generatedAt": "2026-12-10T06:20:26.599Z",
   "engineHeads": {
     "carve-js": "217038f739499ead05dadda377f258a095311a30",
     "carve-php": "7240e8209ea21c3f0478ea10f39541a48c515c5d",
-    "carve-rs": "f8db152395ca7ac9754db59bf9d4b2b18731f624"
+    "carve-rs": "a14a8556f7c2ae7e0e635afc5848042d0f095a4b"
   },
   "areas": [
     "render",
@@ -73,10 +73,10 @@
         "rate": 100
       },
       "lint": {
-        "pass": 938,
+        "pass": 940,
         "fail": 0,
         "unsupported": 0,
-        "total": 938,
+        "total": 940,
         "rate": 100
       },
       "tree": {
@@ -166,10 +166,10 @@
         "rate": 93.03
       },
       "lint": {
-        "pass": 930,
+        "pass": 932,
         "fail": 8,
         "unsupported": 0,
-        "total": 938,
+        "total": 940,
         "rate": 99.15
       },
       "tree": {
@@ -253,10 +253,10 @@
         "rate": 100
       },
       "lint": {
-        "pass": 938,
+        "pass": 940,
         "fail": 0,
         "unsupported": 0,
-        "total": 938,
+        "total": 940,
         "rate": 100
       },
       "tree": {
