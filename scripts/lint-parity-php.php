@@ -6,7 +6,7 @@ declare(strict_types=1);
 use MarkupCarve\Carve\Carve;
 use MarkupCarve\Carve\Extension\Citations;
 use MarkupCarve\Carve\Extension\Glossary;
-use MarkupCarve\Carve\Generated\Options;
+use MarkupCarve\Carve\Options;
 
 $engine = getenv('CARVE_PHP_DIR');
 if (!$engine || !is_file($engine . '/vendor/autoload.php')) {
