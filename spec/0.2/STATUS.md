@@ -77,14 +77,14 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `syntax-blocks.md` | C2-B | 232 | 684 | 85 | 8 | 297 |
 | `syntax-inline.md` | C2-I | 111 | 339 | 66 | 15 | 133 |
 | `ast.md` | C2-A | 212 | 661 | 76 | 3 | 0 |
-| `html.md` | C2-H | 217 | 948 | 60 | 6 | 87 |
+| `html.md` | C2-H | 217 | 954 | 60 | 6 | 87 |
 | `writer.md` | C2-W | 155 | 839 | 74 | 6 | 47 |
 | `source-layout.md` | C2-L | 54 | 155 | 8 | 0 | 0 |
 | `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
-| `extensions.md` | C2-X | 87 | 371 | 24 | 0 | 0 |
-| `import-html.md` | C2-M | 103 | 392 | 27 | 1 | 69 |
+| `extensions.md` | C2-X | 87 | 372 | 28 | 0 | 0 |
+| `import-html.md` | C2-M | 103 | 397 | 28 | 1 | 69 |
 | `tooling.md` | C2-T | 81 | 528 | 40 | 0 | 0 |
-| **Total** | | **1,349** | **5,250** | **485** | **41** | **674** |
+| **Total** | | **1,349** | **5,262** | **490** | **41** | **674** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1132,3 +1132,11 @@ The maintainer ruling on #7929 (option A) ends the lint line of an entry from an
 
 - `carve-php`: writes no suffix (CC-3499).
 - `carve-rs`: writes no suffix (CC-3499).
+
+## Engine gaps from the inline spoiler ruling of 10 December (#8009)
+
+The maintainer ruling on #8009 (option 1) moves the content of the inline spoiler into `children`, which its standard renderer writes, and keeps a copy in its fallback (C2-X-064). Resolution then visits the content on every path (C2-X-032), so a reference link inside a spoiler writes the link from source and from a parsed tree, at top level and inside a tab slot. Clause case CC-3542 pins the tree and replaces the shape of #6983; CC-3543 to CC-3546 pin the HTML. A `carve-js` main checkout with the matcher and renderer changed passes all five.
+
+- `carve-js`: the matcher leaves `children` empty and the definition refuses non-empty `children`; the renderer writes the fallback (CC-3542 to CC-3546).
+- `carve-php` (`typed-api`): the matcher and renderer port (CC-3542 to CC-3546).
+- `carve-rs`: the matcher and renderer port (CC-3542 to CC-3546).

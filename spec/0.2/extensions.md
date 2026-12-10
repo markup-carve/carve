@@ -281,7 +281,7 @@ These extensions follow the catalog status of the tabs section. Each with a matc
 
 **C2-X-063** The `code-group` div matcher of `carve.codeGroup` claims a div only when its body holds one or more code blocks and no other blocks; a body with another block stays a core div, as a `tabs` body does (C2-X-040), so no block is lost. The label of a panel is the bracket label of its code block, or, where it has none, its quoted title, or else its language.
 
-**C2-X-064** The spoiler is one extension with two node names, because a definition has one matcher form: `carve.spoiler`, which the `spoiler` inline matcher makes of `:spoiler[...]`, and `carve.spoilerBlock`, which the `spoiler` div matcher makes of `::: spoiler`. A host registers both together.
+**C2-X-064** The spoiler is one extension with two node names, because a definition has one matcher form: `carve.spoiler`, which the `spoiler` inline matcher makes of `:spoiler[...]`, and `carve.spoilerBlock`, which the `spoiler` div matcher makes of `::: spoiler`. A host registers both together. The `carve.spoiler` node holds the bracket content in `children`, which its renderer writes, and a copy of it in its fallback, so resolution visits the content on every path (C2-X-032, C2-A-122).
 
 **C2-X-065** `carve.details`, which the `details` div matcher makes, and `carve.spoilerBlock` take the fallback of a tab (C2-X-042): the quoted title as a `strong` paragraph, when present, followed by the body blocks. The core div with its class is not their fallback.
 
