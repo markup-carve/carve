@@ -604,10 +604,17 @@ mod tests {
 
     #[test]
     fn deep_engine_answer_is_read_not_nulled() {
-        let depth = 150;
-        let html = format!("{}<p>x</p>{}", "<blockquote>".repeat(depth), "</blockquote>".repeat(depth));
-        let output = run(&json!({"kind":"import", "html":html}));
-        assert_eq!(output["carve"], format!("{}x\n", "> ".repeat(depth)), "{output}");
+        std::thread::Builder::new()
+            .stack_size(8 << 20)
+            .spawn(|| {
+                let depth = 150;
+                let html = format!("{}<p>x</p>{}", "<blockquote>".repeat(depth), "</blockquote>".repeat(depth));
+                let output = run(&json!({"kind":"import", "html":html}));
+                assert_eq!(output["carve"], format!("{}x\n", "> ".repeat(depth)), "{output}");
+            })
+            .expect("spawn deep readiness test")
+            .join()
+            .expect("deep readiness test panicked");
     }
 
     #[test]
