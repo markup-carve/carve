@@ -30,7 +30,7 @@ Conventions:
 
 **C2-M-006** An input that would give a tree deeper than the nesting limits a reader accepts (C2-A-171, C2-B-190, C2-I-118) is refused. The importer returns no tree, and the command line fails with status 2 and the category `import-input-invalid`, in the form of C2-W-101.
 
-**C2-M-114** The caller may set `maxNodes`, a nonnegative count of parsed HTML nodes and extra table slots covered by spans. An import that would exceed it is refused with a typed import-limit error before a tree is returned. Each later copy that C2-M-119 makes counts as one more node.
+**C2-M-114** The caller may set `maxNodes`, a nonnegative count of parsed HTML nodes and extra table slots covered by spans. An import that would exceed it is refused with a typed import-limit error before a tree is returned. Each later copy that C2-M-119 makes counts as one more node. The caller may also set `maxDepth`, a nonnegative count of element levels: an element of the body's top level stands at level 1 and an element inside another one level deeper; `<html>`, `<head>` and `<body>` take no level, and text and comments have none. An import with an element deeper than `maxDepth` is refused in the same way. The error names the option and the caller's value (C2-T-080). `maxDepth` only lowers the limit of C2-M-006 and never raises it.
 
 Example 1 (verified)
 

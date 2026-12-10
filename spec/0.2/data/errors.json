@@ -703,7 +703,7 @@
         {
           "name": "option",
           "type": "option_name",
-          "meaning": "The option that holds the exhausted budget: `maxNodes`.",
+          "meaning": "The option that holds the exhausted budget: `maxNodes` or `maxDepth`.",
           "clauses": [
             "C2-M-114"
           ]
