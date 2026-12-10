@@ -100,7 +100,7 @@ use MarkupCarve\Carve\Carve;
 $html = Carve::render("= Hello\n\nSome /emphasis/ and *strong* text.\n");
 ```
 
-Every entry point is a static method on `MarkupCarve\Carve\Carve` that takes its options as one argument: a typed `MarkupCarve\Carve\Generated\Options` object from carve-php 0.2.1 on, an options array in 0.2.0. PHP 8.2 or later is required. The command line is `vendor/bin/carve`.
+Every entry point is a static method on `MarkupCarve\Carve\Carve` that takes its options as one argument: a typed `MarkupCarve\Carve\Options` object from carve-php 0.2.1 on, an options array in 0.2.0. PHP 8.2 or later is required. The command line is `vendor/bin/carve`.
 
 ### Rust: [carve-rs](https://github.com/markup-carve/carve-rs)
 
