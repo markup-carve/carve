@@ -22583,7 +22583,7 @@
     "C2-X-009",
     "C2-X-024"
    ],
-   "why": "C2-X-009: The div matcher receives that name, the quoted title, the bracket label, parsed attributes and parsed body blocks. C2-X-024: A source transform carries a `source` record with `form`, `name`, canonical `body` text, and any quoted title or bracket label, plus the core node's attributes on the extension node.",
+   "why": "C2-X-009: The div matcher receives that name, the quoted title, the bracket label, parsed attributes and parsed body blocks, and also the claimed core node itself, read-only, and its source record (C2-X-024), which the extension node it makes may keep as its `source`. C2-X-024: A source transform carries a `source` record with `form`, `name`, canonical `body` text, and any quoted title or bracket label, plus the core node's attributes on the extension node.",
    "summary": "the attributes of the claimed tabs div move to the extension node and stay out of the source body",
    "kind": "parse",
    "input": "{#t}\n:::: tabs\n::: tab \"A\"\nx\n:::\n::::\n",
@@ -128445,7 +128445,7 @@
    "C2-X-011",
    "C2-X-024"
   ],
-  "why": "C2-X-011: the fence matcher also receives the claimed core node itself, read-only, and its source record (C2-X-024). carve.mathBlock builds its fallback from that node, the code block without the attributes the extension node holds, and keeps the source record as its `source`.",
+  "why": "C2-X-011: The fence matcher receives that language, the title, the bracket label, parsed attributes and the code text value, and also the claimed core node itself, read-only, and its source record (C2-X-024), which the extension node it makes may keep as its `source`. C2-X-024: Where the fallback is the claimed core node, it is that node without these attributes, which the extension node holds",
   "summary": "a claimed math fence keeps the claimed code block, without its attributes, as its fallback and its source spelling as `source` (carve#8002)",
   "kind": "parse",
   "input": "{#m .wide}\n``` math \"Area *of* a circle\"\nA = \\pi r^2\n```\n",
