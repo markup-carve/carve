@@ -28,8 +28,8 @@
   },
   "allowed": {
     "js": 4,
-    "php": 231,
-    "rs": 139
+    "php": 103,
+    "rs": 90
   },
   "pending": {
     "js": [
@@ -121,6 +121,10 @@
     {
       "ticket": "carve#7983",
       "cases": 1
+    },
+    {
+      "ticket": "carve#8039",
+      "cases": 21
     }
   ],
   "added": [
