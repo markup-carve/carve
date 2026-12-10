@@ -322,8 +322,11 @@ function exportCase(string $source, array $case, array $options): array
         $api = TYPED_CARVE;
         $tree = $api::parse($source, new $typedOptions(...parseOptions($options)));
         unset($options['documentTransforms']);
-        $colors = $options['useColors'] ?? true;
+        $colors = array_key_exists('useColors', $options) ? $options['useColors'] : true;
         unset($options['useColors']);
+        if ($target === 'ansi' && !is_bool($colors)) {
+            throw new \MarkupCarve\Carve\CarveOptionError('useColors', 'not a boolean');
+        }
         $exporter = $target === 'ansi' ? new $exporterClass($colors) : new $exporterClass();
         $result = $exporter->export($tree, new $typedOptions(...$options));
     } else {
