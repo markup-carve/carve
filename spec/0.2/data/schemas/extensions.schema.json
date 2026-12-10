@@ -5,11 +5,50 @@
   "additionalProperties": false,
   "required": [
     "$schema",
+    "claim",
     "extensions"
   ],
   "properties": {
     "$schema": {
       "const": "schemas/extensions.schema.json"
+    },
+    "claim": {
+      "description": "What a matcher receives for the node it claims (C2-X-007, C2-X-009, C2-X-011, C2-X-080).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "forms"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "forms": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "inline",
+            "div",
+            "fence",
+            "leaf"
+          ],
+          "properties": {
+            "inline": {
+              "$ref": "#/$defs/claimForm"
+            },
+            "div": {
+              "$ref": "#/$defs/claimForm"
+            },
+            "fence": {
+              "$ref": "#/$defs/claimForm"
+            },
+            "leaf": {
+              "$ref": "#/$defs/claimForm"
+            }
+          }
+        }
+      }
     },
     "extensions": {
       "type": "array",
@@ -207,6 +246,46 @@
             ]
           }
         ]
+      }
+    }
+  },
+  "$defs": {
+    "claimForm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receives",
+        "clauses"
+      ],
+      "properties": {
+        "receives": {
+          "type": "array",
+          "uniqueItems": true,
+          "contains": {
+            "const": "node"
+          },
+          "items": {
+            "enum": [
+              "name",
+              "title",
+              "label",
+              "attrs",
+              "children",
+              "body",
+              "value",
+              "node",
+              "source"
+            ]
+          }
+        },
+        "clauses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^C2-X-[0-9]{3}$"
+          }
+        }
       }
     }
   }

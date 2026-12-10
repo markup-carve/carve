@@ -18,17 +18,17 @@ This document defines the extension interface for Carve 0.2.0.
 
 **C2-X-006** An inline matcher claims `:name[content]{attributes}` under C2-I-094 by its source name.
 
-**C2-X-007** The inline matcher receives the source name, parsed inline children and parsed attributes.
+**C2-X-007** The inline matcher receives the source name, parsed inline children and parsed attributes, and also the claimed core node itself, read-only, and its source record (C2-X-024), which the extension node it makes may keep as its `source`.
 
 **C2-X-008** A block div matcher claims a `div` by the name after its opener run under C2-B-119.
 
-**C2-X-009** The div matcher receives that name, the quoted title, the bracket label, parsed attributes and parsed body blocks.
+**C2-X-009** The div matcher receives that name, the quoted title, the bracket label, parsed attributes and parsed body blocks, and also the claimed core node itself, read-only, and its source record (C2-X-024), which the extension node it makes may keep as its `source`.
 
 **C2-X-010** A block fence matcher claims a `code_block` by the language on its opener.
 
-**C2-X-011** The fence matcher receives that language, the title, the bracket label, parsed attributes and the code text value.
+**C2-X-011** The fence matcher receives that language, the title, the bracket label, parsed attributes and the code text value, and also the claimed core node itself, read-only, and its source record (C2-X-024), which the extension node it makes may keep as its `source`.
 
-**C2-X-080** A block leaf matcher claims a `leaf_extension` by its name (C2-B-238) and receives that name, the parsed label as inline children and the parsed attributes.
+**C2-X-080** A block leaf matcher claims a `leaf_extension` by its name (C2-B-238) and receives that name, the parsed label as inline children and the parsed attributes, and also the claimed core node itself, read-only, and its source record (C2-X-024), which the extension node it makes may keep as its `source`.
 
 **C2-X-012** A name without a declared and enabled matcher stays the core node that the parser built: an inline source extension, a leaf extension, a div with its first class, or a code block.
 

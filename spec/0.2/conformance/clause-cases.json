@@ -128438,6 +128438,64 @@
    "carve": "- > {/a/*/} *b* c\n"
   },
   "from": []
+ },
+  {
+  "id": "CC-3537",
+  "clauses": [
+   "C2-X-011",
+   "C2-X-024"
+  ],
+  "why": "C2-X-011: the fence matcher also receives the claimed core node itself, read-only, and its source record (C2-X-024). carve.mathBlock builds its fallback from that node, the code block without the attributes the extension node holds, and keeps the source record as its `source`.",
+  "summary": "a claimed math fence keeps the claimed code block, without its attributes, as its fallback and its source spelling as `source` (carve#8002)",
+  "kind": "parse",
+  "input": "{#m .wide}\n``` math \"Area *of* a circle\"\nA = \\pi r^2\n```\n",
+  "options": {
+   "extensions": [
+    "carve.mathBlock"
+   ]
+  },
+  "expected": {
+   "children": [
+    {
+     "type": "block_extension",
+     "name": "carve.mathBlock",
+     "version": "1",
+     "children": [],
+     "payload": [
+      {
+       "format": "application/x-tex",
+       "value": "A = \\pi r^2\n"
+      }
+     ],
+     "fallback": [
+      {
+       "type": "code_block",
+       "value": "A = \\pi r^2\n",
+       "syntax": "math",
+       "title": [
+        {
+         "type": "text",
+         "value": "Area *of* a circle"
+        }
+       ]
+      }
+     ],
+     "source": {
+      "form": "fence",
+      "name": "math",
+      "body": "A = \\pi r^2\n",
+      "title": "Area *of* a circle"
+     },
+     "attrs": {
+      "id": "m",
+      "classes": [
+       "wide"
+      ]
+     }
+    }
+   ]
+  },
+  "from": []
  }
 ]
 }
