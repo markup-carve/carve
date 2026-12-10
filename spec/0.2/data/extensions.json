@@ -1,5 +1,62 @@
 {
   "$schema": "schemas/extensions.schema.json",
+  "claim": {
+    "description": "What a matcher receives for the core node it claims, by matcher form. Every form receives the claimed node itself, read-only, and its source record (C2-X-024). The extension interface is frozen as of 0.2.1.",
+    "forms": {
+      "inline": {
+        "receives": [
+          "name",
+          "children",
+          "attrs",
+          "node",
+          "source"
+        ],
+        "clauses": [
+          "C2-X-007"
+        ]
+      },
+      "div": {
+        "receives": [
+          "name",
+          "title",
+          "label",
+          "attrs",
+          "body",
+          "node",
+          "source"
+        ],
+        "clauses": [
+          "C2-X-009"
+        ]
+      },
+      "fence": {
+        "receives": [
+          "name",
+          "title",
+          "label",
+          "attrs",
+          "value",
+          "node",
+          "source"
+        ],
+        "clauses": [
+          "C2-X-011"
+        ]
+      },
+      "leaf": {
+        "receives": [
+          "name",
+          "children",
+          "attrs",
+          "node",
+          "source"
+        ],
+        "clauses": [
+          "C2-X-080"
+        ]
+      }
+    }
+  },
   "extensions": [
     {
       "name": "carve.autolink",
