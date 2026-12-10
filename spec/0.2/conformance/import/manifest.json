@@ -2321,19 +2321,16 @@
           "test-gfm-3bc5e6a15c",
           "test-gfm-48429be288",
           "test-gfm-5882aeeb6c",
-          "test-gfm-5eebcfcfbb",
           "test-gfm-a33ffae3bf",
           "test-gfm-b3b3811d5e",
           "test-gfm-c2ea74687d",
           "test-gfm-c5325d1c32",
-          "test-gfm-ca056edbe9",
           "test-gfm-d254599206",
           "test-gfm-d2d2c96def",
           "test-gfm-d7b936bd7b",
           "test-gfm-ebb381e9fc",
           "test-gfm-edfd8d8f05",
           "test-gfm-f84b587fc5",
-          "test-gfm-f9f1ad40ca",
           "test-gfm-fa3fb96a29",
           "ticket-carve-7444-taken",
           "ticket-carve-php-6585-long-label",
@@ -2854,7 +2851,7 @@
           "fails": {
             "js": 0,
             "php": 4,
-            "rs": 4
+            "rs": 2
           }
         },
         {
@@ -3464,7 +3461,7 @@
           "fails": {
             "js": 0,
             "php": 5,
-            "rs": 3
+            "rs": 2
           }
         },
         {
