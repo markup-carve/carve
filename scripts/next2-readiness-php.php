@@ -310,6 +310,7 @@ function typedExportExtensions(array $extensions): array
         'carve.codeGroup' => Extension\Name::CodeGroup,
         'carve.colorSwatch' => Extension\Name::ColorSwatch,
         'carve.details' => Extension\Name::Details,
+        'carve.fencedRender.mermaid' => Extension\Name::Mermaid,
         'carve.glossary' => Extension\Name::Glossary,
         'carve.headingPermalinks' => Extension\Name::HeadingPermalinks,
         'carve.headingReference' => Extension\Name::HeadingReference,
@@ -326,7 +327,25 @@ function typedExportExtensions(array $extensions): array
         'carve.term' => Extension\Glossary::termDefinition()->withoutRenderers(),
         'carve.wiki' => Extension\Name::Wikilinks,
     ];
-    return array_map(static fn ($entry) => is_string($entry) ? ($names[$entry] ?? $entry) : $entry, $extensions);
+    $result = [];
+    $fromCatalog = [];
+    foreach ($extensions as $entry) {
+        if (!is_string($entry) || !isset($names[$entry])) {
+            $result[] = $entry;
+            continue;
+        }
+        $registration = $names[$entry];
+        $definitions = $registration instanceof Extension\Name
+            ? $registration->create()->withoutRenderers()->definitions()
+            : [$registration];
+        foreach ($definitions as $definition) {
+            if (!isset($fromCatalog[$definition->name])) {
+                $fromCatalog[$definition->name] = true;
+                $result[] = $definition;
+            }
+        }
+    }
+    return $result;
 }
 
 /** Refuse an option the selected public export does not read before constructing its typed value. */

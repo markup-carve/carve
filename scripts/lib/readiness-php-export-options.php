@@ -18,6 +18,21 @@ function validateExportParseValues(array $options): void
         && (!is_array($options['includes']) || !($options['includes']['resolver'] ?? null) instanceof Closure)) {
         throw new \MarkupCarve\Carve\CarveOptionError('includes', 'invalid resolver');
     }
+    if (is_array($options['includes'] ?? null)) {
+        validateExportIncludeFields($options['includes']);
+    }
+}
+
+/** Match the public array API's field-level include refusals. */
+function validateExportIncludeFields(array $includes): void
+{
+    $limits = ['depth', 'bytes', 'maxDiagnostics'];
+    foreach ($includes as $key => $value) {
+        if ($key === 'resolver') continue;
+        if ($key === 'file' && ($value === null || is_string($value))) continue;
+        if (in_array($key, $limits, true) && is_int($value) && $value >= 0) continue;
+        throw new \MarkupCarve\Carve\CarveOptionError('includes', 'invalid field ' . $key);
+    }
 }
 
 /** Preserve array export option refusals before constructing the public typed values. */
