@@ -481,7 +481,10 @@ function typedTreePatch(): bool
         $typed = false;
         if (method_exists(TYPED_CARVE, 'applyPatch') && class_exists('MarkupCarve\\Carve\\Json\\PatchOperationReader')) {
             $type = (new ReflectionMethod(TYPED_CARVE, 'applyPatch'))->getParameters()[0]->getType();
-            $typed = $type instanceof ReflectionNamedType && $type->getName() === 'MarkupCarve\\Carve\\Ast\\Node\\Document';
+            $typed = $type instanceof ReflectionNamedType && in_array($type->getName(), [
+                \MarkupCarve\Carve\Ast\Generated\Document::class,
+                \MarkupCarve\Carve\Ast\Node\Document::class,
+            ], true);
         }
     }
 
