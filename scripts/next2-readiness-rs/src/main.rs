@@ -513,8 +513,8 @@ mod tests {
 
     #[test]
     fn tree_case_returns_the_decoded_envelope_document() {
-        let envelope = r#"{"astVersion":"2.0","extensions":[{"name":"x.b","version":"1","required":false,"slots":[]}],
-            "document":{"type":"document","astVersion":"2.0","children":[]}}"#;
+        let envelope = r#"{"astVersion":"3.0","extensions":[{"name":"x.b","version":"1","required":false,"slots":[]}],
+            "document":{"type":"document","astVersion":"3.0","children":[]}}"#;
         let output = run(&json!({"kind":"tree", "json":envelope, "options":{}}));
         assert_eq!(output["tree"]["type"], "document", "{output}");
         assert_eq!(output["tree"]["extensions"][0]["name"], "x.b", "{output}");
@@ -531,11 +531,7 @@ mod tests {
 
     #[test]
     fn strict_write_refusal_keeps_its_loss_diagnostic() {
-        let tree = json!({"type":"document","astVersion":"2.0","children":[
-            {"type":"paragraph","role":"image","children":[
-                {"type":"image","src":"i.png","decorative":true}
-            ]}
-        ]});
+        let tree = json!({"type":"document","astVersion":"3.0","lang":"de","children":[]});
         let output = run(&json!({"kind":"write","tree":tree,
             "expected":{"refusal":{"error":"CarveWriteError"}}}));
         assert_eq!(output["error"], "CarveWriteError");

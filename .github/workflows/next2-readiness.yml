@@ -115,6 +115,8 @@ jobs:
           fi
       - name: Baseline classifier tests
         run: node --test tests/next2-readiness-classify.test.mjs tests/next2-readiness-extensions.test.mjs
+      - name: Rust readiness adapter tests
+        run: cargo test --manifest-path scripts/next2-readiness-rs/Cargo.toml -- --test-threads=4
       # The tests that need carve-js skip in the plain test job.
       - name: Expected-section check tests
         if: matrix.mode == 'baseline'
