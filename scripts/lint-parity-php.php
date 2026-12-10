@@ -17,7 +17,7 @@ require $engine . '/vendor/autoload.php';
 
 $cases = json_decode((string)stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
 // carve-php main takes typed options (carve-php#7195); 0.2.0 took an options array.
-$typed = class_exists(Options::class);
+$typed = class_exists(Options::class) && (new ReflectionClass(Options::class))->isReadOnly();
 $extensionOptions = $typed
     ? new Options(extensions: [Citations::bundle(), Glossary::bundle()])
     : ['extensions' => [...Citations::bundle()->definitions(), ...Glossary::bundle()->definitions()]];
