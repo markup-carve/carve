@@ -69,10 +69,15 @@ function optionsOf(array $case): array
         $renderer = $options['renderers']['carve.tabs'] ?? null;
         $standard = $renderer === 'standard' || is_array($renderer) && isset($renderer['standard']);
         $mode = is_array($renderer) ? ($renderer['standard']['mode'] ?? 'css') : 'css';
-        // carve-php 0.2.1 (carve-php#6886) replaced Tabs::extensions() with Tabs::bundle(?TabsMode).
-        $options['extensions'] = method_exists(Tabs::class, 'bundle')
-            ? Tabs::bundle($standard ? Extension\TabsMode::from($mode) : null)->definitions()
-            : Tabs::extensions($standard, $mode);
+        // carve-php 0.2.1 (carve-php#6886) replaced Tabs::extensions() with Tabs::bundle(?TabsMode); carve 8042
+        // made the mode required, with the renderer inside the bundle and withoutRenderers() for the fallback.
+        $options['extensions'] = match (true) {
+            !method_exists(Tabs::class, 'bundle') => Tabs::extensions($standard, $mode),
+            (new ReflectionParameter([Tabs::class, 'bundle'], 0))->allowsNull()
+                => Tabs::bundle($standard ? Extension\TabsMode::from($mode) : null)->definitions(),
+            $standard => Tabs::bundle(Extension\TabsMode::from($mode))->definitions(),
+            default => Tabs::bundle()->withoutRenderers()->definitions(),
+        };
         unset($options['renderers']);
     }
     // Standard extensions outside data/extensions.json, by the name an engine selects them with (see the JS runner).
