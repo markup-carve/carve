@@ -651,6 +651,19 @@ function runCase(array $case): array
                 }
                 return $out;
             case 'write':
+                if (finalTypedOptions()) {
+                    $typed = TYPED_CARVE;
+                    $document = (new \MarkupCarve\Carve\Writer\WriterInput())->document($case['tree']);
+                    $layout = isset($case['layout']) ? (new \MarkupCarve\Carve\Layout\LayoutReader())->fromJson(
+                        json_encode($case['layout'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+                    ) : null;
+                    $typedOptions = typedExportOptions($options);
+                    if (isset($case['expected']['refusal'])) {
+                        return ['carve' => $typed::write($document, $typedOptions, $layout)];
+                    }
+                    $result = $typed::writeWithDiagnostics($document, $typedOptions, $layout);
+                    return ['carve' => $result->source, 'diagnostics' => findings($result->diagnostics)];
+                }
                 if (isset($case['expected']['refusal'])) {
                     return ['carve' => Carve2::write($case['tree'], $case['layout'] ?? null, $options)];
                 }
@@ -665,7 +678,16 @@ function runCase(array $case): array
                     ? hex2bin(str_replace(' ', '', $case['input'])) : (string) ($case['layout']['source'] ?? '');
                 $parsed = Carve2::parseWithLayout($layoutSource, $options);
                 try {
-                    Carve2::writeWithDiagnostics($parsed->tree, $case['layout'], $options);
+                    if (finalTypedOptions()) {
+                        $typed = TYPED_CARVE;
+                        $tree = $typed::parse($layoutSource, typedExportOptions(parseOptions($options)));
+                        $layout = (new \MarkupCarve\Carve\Layout\LayoutReader())->fromJson(
+                            json_encode($case['layout'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+                        );
+                        $typed::writeWithDiagnostics($tree, typedExportOptions($options), $layout);
+                    } else {
+                        Carve2::writeWithDiagnostics($parsed->tree, $case['layout'], $options);
+                    }
                 } catch (Throwable $error) {
                     return ['accepted' => false, 'error' => $error::class];
                 }
