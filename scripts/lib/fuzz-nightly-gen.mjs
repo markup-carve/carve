@@ -4,6 +4,16 @@ import { createHash } from 'node:crypto'
 
 export const dateSeed = (date = new Date()) => Number(date.toISOString().slice(0, 10).replaceAll('-', ''))
 
+const LOSS = new Set(['structure-unspellable', 'field-unspellable', 'writer-refused'])
+export const writerLosses = diagnostics => (diagnostics ?? [])
+  .filter(d => LOSS.has(d.code))
+  .map(d => [d.code, d.path ?? null])
+  .sort(([codeA, pathA], [codeB, pathB]) => codeA.localeCompare(codeB) || String(pathA).localeCompare(String(pathB)))
+
+export const formatComparisonKey = view => view.losses.length
+  ? JSON.stringify(['loss', view.losses])
+  : view.fmt === undefined ? undefined : JSON.stringify(['source', view.fmt])
+
 export function rng(seed) {
   let state = seed >>> 0 || 1
   const next = () => (state = (state * 1664525 + 1013904223) >>> 0) / 4294967296
