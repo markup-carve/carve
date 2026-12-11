@@ -136784,6 +136784,26 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-3573",
+   "clauses": ["C2-M-081"],
+   "why": "C2-M-081: An element the HTML parser inserts without a tag of its own starts at the token that caused its insertion and ends where that element ends.",
+   "summary": "an implied head starts at the title token that inserted it",
+   "kind": "import",
+   "html": "<html><title onclick=x>",
+   "options": {},
+   "expected": {
+    "diagnostics": [{
+     "code": "import-element-dropped",
+     "channel": "render-loss",
+     "severity": "warning",
+     "foreignType": "head",
+     "range": {"startOffset": 6, "endOffset": 23}
+    }],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
