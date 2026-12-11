@@ -706,7 +706,7 @@ function runCase(array $case): array
                     return ['unsupported' => 'applySourcePatch is not offered'];
                 }
                 $patch = $fromJson
-                    ? (new $readerClass())->fromJson(json_encode($case['sourcePatch'], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE))
+                    ? (new $readerClass())->fromJson($case['sourcePatchJson'])
                     : (new $readerClass())->read($case['sourcePatch']);
                 return ['carve' => $api::applySourcePatch($source, $patch)];
             case 'reversible-patch':
@@ -765,11 +765,14 @@ function runCase(array $case): array
 
 $input = stream_get_contents(STDIN);
 $cases = json_decode($input, true, 4096, JSON_THROW_ON_ERROR);
-// A reversible patch is read as JSON text, where an array decode would turn `{}` into a list.
+// Reversible and source patches are read as JSON text, where an array decode would turn `{}` into a list.
 foreach ($cases as $i => $case) {
     if (($case['kind'] ?? null) === 'reversible-patch') {
         $objects ??= json_decode($input, false, 4096, JSON_THROW_ON_ERROR);
         $cases[$i]['reversiblePatchJson'] = json_encode($objects[$i]->reversiblePatch, JSON_THROW_ON_ERROR);
+    } elseif (($case['kind'] ?? null) === 'source-patch' && array_key_exists('sourcePatch', $case)) {
+        $objects ??= json_decode($input, false, 4096, JSON_THROW_ON_ERROR);
+        $cases[$i]['sourcePatchJson'] = json_encode($objects[$i]->sourcePatch, JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     } elseif (($case['kind'] ?? null) === 'patch' && isset($case['patch'])) {
         $objects ??= json_decode($input, false, 4096, JSON_THROW_ON_ERROR);
         $cases[$i]['patchJson'] = json_encode($objects[$i]->patch, JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR);
