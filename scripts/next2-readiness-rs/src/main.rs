@@ -74,6 +74,13 @@ fn answer(bytes: Vec<u8>, id: String) -> carve::include::IncludeAnswer { carve::
 #[cfg(not(carve_include_answer))]
 fn answer(bytes: Vec<u8>, id: String) -> (Vec<u8>, String) { (bytes, id) }
 
+/// The written source: `WriteResult::source` from 0.2.1; before, the result
+/// converts to `Written` (the readiness baseline engine returns `Written` itself).
+#[cfg(carve_parse_options)]
+fn written_source(r: &carve::api::WriteResult) -> String { r.source.clone() }
+#[cfg(not(carve_parse_options))]
+fn written_source<W: Clone + Into<carve::api::Written>>(r: &W) -> String { r.clone().into().output }
+
 fn options(v: &Value, files: Option<&Value>) -> Opts {
     let mut o = Opts::default();
     for (name, slot) in [
@@ -314,7 +321,7 @@ fn run_boundary(c: &Value, kind: &str) -> Result<Value, Value> {
             })?);
             let tree = decode_tree(&c["tree"].to_string()).map_err(refused)?;
             let r = host.write_with_diagnostics(&tree, &w).map_err(refused)?;
-            json!({"carve": r.source, "diagnostics": r.diagnostics})
+            json!({"carve": written_source(&r), "diagnostics": r.diagnostics})
         }
         "write" => {
             if c["expected"].get("refusal").is_some() {
