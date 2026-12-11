@@ -81,6 +81,16 @@ fn written_source(r: &carve::api::WriteResult) -> String { r.source.clone() }
 #[cfg(not(carve_parse_options))]
 fn written_source<W: Clone + Into<carve::api::Written>>(r: &W) -> String { r.clone().into().output }
 
+#[cfg(carve_typed_standard_host)]
+fn enable_standard(host: &mut carve::api::Carve, name: &str) -> Result<(), carve::api::Error> {
+    let name: carve::api::StandardExtension = name.parse()?;
+    host.enable_standard(name, false)
+}
+#[cfg(not(carve_typed_standard_host))]
+fn enable_standard(host: &mut carve::api::Carve, name: &str) -> Result<(), carve::api::Error> {
+    host.enable_standard(name, false)
+}
+
 fn options(v: &Value, files: Option<&Value>) -> Opts {
     let mut o = Opts::default();
     for (name, slot) in [
@@ -311,7 +321,10 @@ fn run_boundary(c: &Value, kind: &str) -> Result<Value, Value> {
             let mut host = carve::api::Carve::default();
             let mut w = carve::api::WriteOptions::default();
             for ext in opts["extensions"].as_array().into_iter().flatten().filter_map(Value::as_str) {
-                host.enable_standard(ext, false).map_err(refused)?;
+                enable_standard(&mut host, ext).map_err(refused)?;
+                #[cfg(carve_typed_extension_fields)]
+                w.extensions.push(ext.parse().map_err(refused)?);
+                #[cfg(not(carve_typed_extension_fields))]
                 w.extensions.push(ext.to_owned());
             }
             // Deserializing reads the layout as a JSON value (carve-rs main) or as the checked
@@ -503,8 +516,17 @@ fn run(c: &Value) -> Value {
             let mut opts = carve::lint::LintOptions::default();
             opts.includes = o.includes.clone();
             opts.heading_ids = o.heading_ids;
-            opts.extensions = c["options"]["extensions"].as_array().into_iter().flatten()
+            #[cfg(carve_typed_extension_fields)]
+            let extensions = c["options"]["extensions"].as_array().into_iter().flatten()
+                .filter_map(Value::as_str)
+                .map(str::parse)
+                .collect::<Result<Vec<_>, carve::api::Error>>();
+            #[cfg(carve_typed_extension_fields)]
+            let extensions = match extensions { Ok(names) => names, Err(error) => return layout_refusal(&error) };
+            #[cfg(not(carve_typed_extension_fields))]
+            let extensions = c["options"]["extensions"].as_array().into_iter().flatten()
                 .filter_map(Value::as_str).map(str::to_owned).collect();
+            opts.extensions = extensions;
             let mut result = json!({"diagnostics":diagnostics(carve::lint::lint(input, &opts))});
             if c["area"] == "examples" {
                 result["tree"] = match decode(&carve::tree_json(input, &o)) { Ok(tree) => tree, Err(error) => return error };
