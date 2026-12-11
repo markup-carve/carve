@@ -424,6 +424,10 @@ fn run(c: &Value) -> Value {
         let name = match kind { "parse" | "lint" => kind, "layout" => "parseWithLayout", _ => "render" };
         if let Err(refused) = invoke(json!({"call":name,"source":"","options":{"headingShift":shift}})) { return refused; }
     }
+    if let Some(labels) = c["options"].get("labels").filter(|_| c.get("files").is_some() && kind == "render") {
+        // As above: a typed `Labels` drops a key it does not know, which the boundary refuses.
+        if let Err(refused) = invoke(json!({"call":"render","source":"","options":{"labels":labels}})) { return refused; }
+    }
     let o = options(&c["options"], c.get("files"));
     match kind {
         "layout" => match carve::api::parse_with_layout(input, &parse_settings(&o)) {
