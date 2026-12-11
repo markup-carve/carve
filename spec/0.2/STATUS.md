@@ -1178,4 +1178,4 @@ The ruling on #7855 (option A) lets an output attribute name of an extension ren
 
 ## Engine gaps from a misspelled label key (#8058)
 
-The #8042 decision makes a label key that is neither a core key nor a qualified extension name an option error (C2-H-125). Import fixture `test-html-c0df670900` now expects the refusal category `usage` for `tabGroup`. carve-js and carve-php refuse the key and still skip the row in their fixture runners. carve-rs imports it (expected failure in `import/manifest.json`) and follows with its #8042 line.
+The #8042 decision makes a label key that is neither a core key nor a qualified extension name an option error (C2-H-125). Import fixture `test-html-c0df670900` now expects the refusal category `usage` for `tabGroup`. carve-js and carve-php refuse the key and still skip the row in their fixture runners. carve-rs refuses it too since carve-rs PR 5851.
