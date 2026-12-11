@@ -4151,6 +4151,7 @@
   },
   "caseFailures": {
     "js": {
+      "clauses/import/CC-3573": "fail",
       "clauses/parse/CC-557": "fail",
       "clauses/parse/CC-629": "fail",
       "clauses/lint/CC-2336": "fail"
@@ -4166,6 +4167,7 @@
       "clauses/import/CC-2679": "fail",
       "clauses/import/CC-2680": "fail",
       "clauses/import/CC-2681": "fail",
+      "clauses/import/CC-3573": "fail",
       "examples/import/import-gfm-escaped-pipe-footnote-6031": "fail",
       "examples/import/import-djot-malformed-nested-image-6029": "fail",
       "clauses/export/REG-7244": "fail",
