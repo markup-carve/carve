@@ -84297,6 +84297,40 @@
    "reason": "the written source was written by hand from the clauses (writer.md, conventions)"
   },
   {
+   "id": "writer-52",
+   "document": "writer.md",
+   "number": 52,
+   "section": "Escaping",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-089",
+    "C2-W-090",
+    "C2-W-091",
+    "C2-W-125",
+    "C2-W-092",
+    "C2-W-093",
+    "C2-W-094",
+    "C2-W-095",
+    "C2-W-096",
+    "C2-W-097",
+    "C2-W-098",
+    "C2-W-152",
+    "C2-W-154",
+    "C2-W-155",
+    "C2-W-099",
+    "C2-W-146"
+   ],
+   "clauseScope": "section",
+   "kind": "write",
+   "input": ":: t\n---l",
+   "options": {},
+   "expected": {
+    "carve": ":: t\n---l\n"
+   },
+   "status": "verified",
+   "reason": "the written source was produced by carve fmt of the 0.1 reference engine, because the 0.2 rule equals 0.1 behavior for that input (writer.md, conventions)"
+  },
+  {
    "id": "writer-1",
    "document": "writer.md",
    "number": 1,
