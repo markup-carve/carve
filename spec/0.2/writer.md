@@ -59,6 +59,46 @@ Written:
 > > >`=\`\`}\`}\`
 ```
 
+The list marker before the quote does not add padding to the comment continuation (C2-W-003, C2-W-059, C2-W-088).
+
+Example 50 (unverified, C2-W-003, C2-W-059, C2-W-088)
+
+Input:
+
+```carve
+- > {%
+%}`
+  >`=\`\`}\`}`
+```
+
+Written:
+
+```carve
+- > {%
+  >  %}`
+  > >`=\`\`}\`}\`
+```
+
+The written source is stable on the next pass (C2-W-003).
+
+Example 51 (unverified, C2-W-003, C2-W-059, C2-W-088)
+
+Input:
+
+```carve
+- > {%
+  >  %}`
+  > >`=\`\`}\`}\`
+```
+
+Written:
+
+```carve
+- > {%
+  >  %}`
+  > >`=\`\`}\`}\`
+```
+
 **Exception C2-W-131** When the writer reports `structure-unspellable` or `field-unspellable` for an input, its nearest spelling may change on another pass. The report must name the lost node or field. The stability gate of C2-W-003 applies when the first pass reports no loss.
 
 **Exception C2-W-133** If a block group returns to the same repair state or exceeds the repair limit of the engine under C2-W-010, the writer stops that group and reports `writer-refused` in the render-loss channel at the first node of the group. C2-W-002 and C2-W-003 do not apply to a refused result. The limit is one budget for the whole document, and every group draws on it: the parses of the repairs of all groups count together. Once the budget is spent, the writer refuses every later group that needs a repair parse. The budget is 24,000,000 characters, or 1,000 times the characters of the document as written, line ends included, where that is more. Engines differ in which groups need a repair parse and in what those parses read, so two engines may refuse different groups, and a refusal is outside byte conformance.
@@ -1695,7 +1735,7 @@ Totals over the 82 clauses: 28 ported, 8 simplified, 6 removed, 40 out of scope.
 
 | Section | Clauses | Exceptions | Examples generated | Examples unverified |
 |---|---|---|---|---|
-| The writer and its two gates | 13 | 2 | 0 | 4 |
+| The writer and its two gates | 13 | 2 | 0 | 6 |
 | What the writer cannot spell | 11 | 0 | 0 | 2 |
 | Layout | 23 | 3 | 0 | 4 |
 | Canonical forms: blocks | 25 | 0 | 0 | 22 |
@@ -1706,6 +1746,6 @@ Totals over the 82 clauses: 28 ported, 8 simplified, 6 removed, 40 out of scope.
 | `carve fmt` | 3 | 0 | 3 | 2 |
 | Diagnostics and lint | 26 | 0 | 0 | 3 |
 | Plus attachment | 3 | 0 | 0 | 0 |
-| **Total** | **155** | **6** | **6** | **43** |
+| **Total** | **155** | **6** | **6** | **45** |
 
-The document has 155 clauses, 6 of them marked with the word "Exception", and 49 examples, 6 generated and 43 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.
+The document has 155 clauses, 6 of them marked with the word "Exception", and 51 examples, 6 generated and 45 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.
