@@ -1,5 +1,15 @@
 {
   "js": {
+    "export-markdown/8069-01": "carve#8069",
+    "export-markdown/8069-02": "carve#8069",
+    "export-markdown/8069-03": "carve#8069",
+    "export-markdown/8069-04": "carve#8069",
+    "export-markdown/8069-05": "carve#8069",
+    "export-markdown/8069-06": "carve#8069",
+    "export-markdown/8069-09": "carve#8069",
+    "export-markdown/8069-10": "carve#8069",
+    "export-markdown/8069-12": "carve#8069",
+    "export-markdown/8069-13": "carve#8069",
     "format/pack/combined-01.json/combined-01937804ff13": "carve#6579",
     "format/pack/plus-01.json/plus-ada6c790fc8f": "carve#7899",
     "format/pack/plus-01.json/plus-ffcd137ca45b": "carve#7899",
