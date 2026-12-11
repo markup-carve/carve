@@ -31,8 +31,58 @@ fn decode(source: &str) -> Result<Value, Value> {
         "message":format!("engine answer is not readable JSON: {error}"),"path":null}))
 }
 
-fn options(v: &Value, files: Option<&Value>) -> carve::Options {
-    let mut o = carve::Options::default();
+/// The render options type: `Options` on carve-rs 0.2.0, `RenderOptions` from 0.2.1.
+#[cfg(carve_parse_options)]
+type Opts = carve::RenderOptions;
+#[cfg(not(carve_parse_options))]
+type Opts = carve::Options;
+
+/// What a parse call takes: the parse settings of `o` from 0.2.1, `o` itself before.
+#[cfg(carve_parse_options)]
+fn parse_settings(o: &Opts) -> carve::api::ParseOptions { o.parse_options() }
+#[cfg(not(carve_parse_options))]
+fn parse_settings(o: &Opts) -> Opts { o.clone() }
+
+#[cfg(carve_parse_options)]
+fn named<T: std::str::FromStr>(name: &str) -> Option<T> { name.parse().ok() }
+#[cfg(not(carve_parse_options))]
+trait FromName: Sized { fn from_name(name: &str) -> Option<Self>; }
+#[cfg(not(carve_parse_options))]
+macro_rules! from_name { ($($t:ty),*) => { $(impl FromName for $t {
+    fn from_name(name: &str) -> Option<Self> { <$t>::from_name(name) }
+})* } }
+#[cfg(not(carve_parse_options))]
+from_name!(carve::options::HeadingIds, carve::options::Profile, carve::options::SoftBreak);
+#[cfg(not(carve_parse_options))]
+fn named<T: FromName>(name: &str) -> Option<T> { T::from_name(name) }
+
+/// Labels are a typed `Labels` from 0.2.1 and a string map before.
+#[cfg(carve_parse_options)]
+fn set_labels(o: &mut Opts, labels: &serde_json::Map<String, Value>) {
+    for (key, value) in labels {
+        if let Some(text) = value.as_str() { let _ = o.labels.set(key, text); }
+    }
+}
+#[cfg(not(carve_parse_options))]
+fn set_labels(o: &mut Opts, labels: &serde_json::Map<String, Value>) {
+    o.labels = labels.iter().filter_map(|(k, v)| v.as_str().map(|s| (k.clone(), s.to_owned()))).collect();
+}
+
+/// A resolver's answer: `IncludeAnswer` from 0.2.1, a `(bytes, id)` pair before.
+#[cfg(carve_include_answer)]
+fn answer(bytes: Vec<u8>, id: String) -> carve::include::IncludeAnswer { carve::include::IncludeAnswer::new(bytes, id) }
+#[cfg(not(carve_include_answer))]
+fn answer(bytes: Vec<u8>, id: String) -> (Vec<u8>, String) { (bytes, id) }
+
+/// The written source: `WriteResult::source` from 0.2.1; before, the result
+/// converts to `Written` (the readiness baseline engine returns `Written` itself).
+#[cfg(carve_parse_options)]
+fn written_source(r: &carve::api::WriteResult) -> String { r.source.clone() }
+#[cfg(not(carve_parse_options))]
+fn written_source<W: Clone + Into<carve::api::Written>>(r: &W) -> String { r.clone().into().output }
+
+fn options(v: &Value, files: Option<&Value>) -> Opts {
+    let mut o = Opts::default();
     for (name, slot) in [
         ("roundtrip", &mut o.roundtrip), ("rawHtml", &mut o.raw_html),
         ("sections", &mut o.sections), ("smartTypography", &mut o.smart_typography),
@@ -40,14 +90,14 @@ fn options(v: &Value, files: Option<&Value>) -> carve::Options {
     ] {
         if let Some(value) = v[name].as_bool() { *slot = value; }
     }
-    if let Some(h) = v["headingIds"].as_str().and_then(carve::options::HeadingIds::from_name) {
+    if let Some(h) = v["headingIds"].as_str().and_then(named) {
         o.heading_ids = h;
     }
-    if let Some(p) = v["profile"].as_str().and_then(carve::options::Profile::from_name) {
+    if let Some(p) = v["profile"].as_str().and_then(named) {
         o.profile = p;
     }
     if v["mode"] == "static" { o.mode = carve::options::Mode::Static; }
-    if let Some(s) = v["softBreak"].as_str().and_then(carve::options::SoftBreak::from_name) {
+    if let Some(s) = v["softBreak"].as_str().and_then(named) {
         o.soft_break = s;
     }
     if let Some(n) = v["maxLosses"].as_u64() { o.max_losses = n as usize; }
@@ -67,7 +117,7 @@ fn options(v: &Value, files: Option<&Value>) -> carve::Options {
         o.symbols = symbols.iter().filter_map(|(k, v)| v.as_str().map(|s| (k.clone(), s.to_owned()))).collect();
     }
     if let Some(labels) = v["labels"].as_object() {
-        o.labels = labels.iter().filter_map(|(k, v)| v.as_str().map(|s| (k.clone(), s.to_owned()))).collect();
+        set_labels(&mut o, labels);
     }
     if let Some(files) = files {
         let mut map = BTreeMap::new();
@@ -89,7 +139,7 @@ fn options(v: &Value, files: Option<&Value>) -> carve::Options {
         }
         let resolver: carve::include::Resolver = Arc::new(move |request| {
             if let Some(cause) = errors.get(request.path) { return Err(*cause); }
-            map.get(request.path).map(|bytes| (bytes.clone(), request.path.to_string()))
+            map.get(request.path).map(|bytes| answer(bytes.clone(), request.path.to_string()))
                 .ok_or(carve::include::Cause::NotFound)
         });
         let mut includes = carve::include::Includes::new(resolver);
@@ -270,9 +320,8 @@ fn run_boundary(c: &Value, kind: &str) -> Result<Value, Value> {
                 json!({"accepted":false,"error":"CarveLayoutError","message":e.to_string()})
             })?);
             let tree = decode_tree(&c["tree"].to_string()).map_err(refused)?;
-            // `Written` on carve-rs main, `WriteResult { source }` after carve-rs#5636; both convert.
-            let r: carve::api::Written = host.write_with_diagnostics(&tree, &w).map_err(refused)?.into();
-            json!({"carve": r.output, "diagnostics": r.diagnostics})
+            let r = host.write_with_diagnostics(&tree, &w).map_err(refused)?;
+            json!({"carve": written_source(&r), "diagnostics": r.diagnostics})
         }
         "write" => {
             if c["expected"].get("refusal").is_some() {
@@ -382,9 +431,13 @@ fn run(c: &Value) -> Value {
         let name = match kind { "parse" | "lint" => kind, "layout" => "parseWithLayout", _ => "render" };
         if let Err(refused) = invoke(json!({"call":name,"source":"","options":{"headingShift":shift}})) { return refused; }
     }
+    if let Some(labels) = c["options"].get("labels").filter(|_| c.get("files").is_some() && kind == "render") {
+        // As above: a typed `Labels` drops a key it does not know, which the boundary refuses.
+        if let Err(refused) = invoke(json!({"call":"render","source":"","options":{"labels":labels}})) { return refused; }
+    }
     let o = options(&c["options"], c.get("files"));
     match kind {
-        "layout" => match carve::api::parse_with_layout(input, &o) {
+        "layout" => match carve::api::parse_with_layout(input, &parse_settings(&o)) {
             Ok(result) => match decode(&carve::api::encode_tree(&result.tree)) {
                 Ok(tree) => json!({"tree":tree,"layout":result.layout,"diagnostics":result.diagnostics}),
                 Err(error) => error,
@@ -398,9 +451,9 @@ fn run(c: &Value) -> Value {
                 let bytes: Vec<u8> = (0..hex.len() / 2)
                     .filter_map(|i| u8::from_str_radix(hex.get(i * 2..i * 2 + 2)?, 16).ok())
                     .collect();
-                carve::api::parse_with_layout(&bytes, &o)
+                carve::api::parse_with_layout(&bytes, &parse_settings(&o))
             } else {
-                carve::api::parse_with_layout(c["layout"]["source"].as_str().unwrap_or(""), &o)
+                carve::api::parse_with_layout(c["layout"]["source"].as_str().unwrap_or(""), &parse_settings(&o))
             };
             let refused = |error: carve::api::Error| layout_refusal(&error);
             let result = match parsed { Ok(result) => result, Err(error) => return refused(error) };
@@ -430,7 +483,7 @@ fn run(c: &Value) -> Value {
             } else { carve::tree_json(input, &o) };
             let tree = match decode(&tree) { Ok(tree) => tree, Err(error) => return error };
             if kind == "parse" {
-                return match carve::api::parse_with_diagnostics(input, &o) {
+                return match carve::api::parse_with_diagnostics(input, &parse_settings(&o)) {
                     Ok(parsed) => json!({"tree":tree,"diagnostics":parsed.diagnostics,
                         "suppressed":parsed.suppressed_diagnostics}),
                     Err(error) => json!({"accepted":false,"error":error.spec_name(),
