@@ -22,6 +22,16 @@ export const JS_COLD_SIGNAL = 50_000_000
 // the work done and agree within a few percent across repeated calls.
 export const JS_NODE_FLAGS = ['--predictable', '--jitless']
 export function workInstructions(raw, baseline) { return raw - baseline }
+// Subtraction cannot compare a call cheaper than its empty-file run. Raw
+// counts contain version-specific startup, so the ratio is inconclusive.
+export function comparedInstructions(main, release, engine) {
+  const belowBaseline = engine !== 'js' && (main?.instructions <= 0 || release?.instructions <= 0)
+  return {
+    main: main?.instructions ?? null,
+    release: release?.instructions ?? null,
+    accounting: belowBaseline ? 'below-baseline' : 'adjusted',
+  }
+}
 export function needsControlledJsCount(work) { return !Number.isFinite(work) || work < JS_COLD_SIGNAL }
 export function exposedJsCliPath(cli) { return `${cli}.perf-gate-exposed.mjs` }
 
@@ -42,6 +52,22 @@ export function releaseLimit(policy, engine, operation = OPERATION) {
 
 export function sourceRenderLimit(policy, engine, releaseRender, releaseParse, benchmarkLimit) {
   return benchmarkLimit(policy.limits, engine, OPERATION, releaseRender, releaseParse, 'instructions')
+}
+
+export function comparisonLimit(policy, engine, releaseRender, releaseParse, accounting, benchmarkLimit) {
+  return accounting === 'below-baseline' ? null
+    : sourceRenderLimit(policy, engine, releaseRender, releaseParse, benchmarkLimit)
+}
+
+export function growthCounts(adjusted, raw) {
+  if ([8192, 32768].some(size => adjusted[size] <= 0)) return raw
+  return adjusted[2048] <= 0 ? { ...adjusted, 2048: raw[2048] } : adjusted
+}
+
+export function roundGrowthCounts(round) {
+  const adjusted = Object.fromEntries(SIZES.map(size => [size, round[size].mainAdjusted]))
+  const raw = Object.fromEntries(SIZES.map(size => [size, round[size].mainRaw]))
+  return growthCounts(adjusted, raw)
 }
 
 export function releaseVerdict(main, release, limit) {
@@ -125,7 +151,7 @@ function measureCell(run, files, size, counter, directory) {
   const file = files[size]
   if (run.engine === 'js') return jsWarmCell(run, files[SIZES[0]], file, counter, directory)
   const raw = measure(run.command, file, counter, directory)
-  return { instructions: workInstructions(raw.instructions, run.baseline), output: raw.output }
+  return { instructions: workInstructions(raw.instructions, run.baseline), rawInstructions: raw.instructions, output: raw.output }
 }
 
 async function main() {
@@ -204,7 +230,7 @@ async function main() {
       report.limits.releaseRatioByEngine[engine] = releaseRatio
       const runs = Object.fromEntries(['main', 'release'].map(version =>
         [version, { engine, command: commands[engine][version], baseline: baselines[`${engine}.${version}`] }]))
-      const row = { family, engine, bytes: {}, main: {}, release: {}, releaseParse: {}, limit: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [] }
+      const row = { family, engine, bytes: {}, main: {}, mainAdjusted: {}, mainRaw: {}, release: {}, releaseParse: {}, accounting: {}, limit: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [] }
       for (const size of SIZES) {
         row.bytes[size] = Buffer.byteLength(readFileSync(files[size]))
         if (engine === 'php') {
@@ -216,15 +242,13 @@ async function main() {
             report.baselineUnavailable.push({ family, engine, size, reason: `release parse: ${error.message}` })
           }
         }
-        const outputs = {}
+        const observed = {}
         // Interleave main/release so any counter drift affects both versions.
         for (const version of ['main', 'release']) {
           try {
-            const cell = measureCell(runs[version], files, size, counter, directory)
-            row[version][size] = cell.instructions
-            outputs[version] = cell.output
+            observed[version] = measureCell(runs[version], files, size, counter, directory)
           } catch (error) {
-            row[version][size] = null
+            observed[version] = null
             if (version === 'main') row.failures.push(`${version} ${size}: ${error.message}`)
             else {
               row.baselineUnavailable.push(size)
@@ -232,39 +256,50 @@ async function main() {
             }
           }
         }
-        row.sameOutput[size] = outputs.main !== undefined && outputs.main === outputs.release
-        row.limit[size] = sourceRenderLimit(policy, engine, row.release[size], row.releaseParse[size], cellRatioLimit)
-        const problem = row.sameOutput[size] ? releaseVerdict(row.main[size], row.release[size], row.limit[size]) : null
-        row.ratio[size] = row.release[size] > 0 ? row.main[size] / row.release[size] : null
+        const counts = comparedInstructions(observed.main, observed.release, engine)
+        row.main[size] = counts.main
+        row.mainAdjusted[size] = observed.main?.instructions ?? null
+        row.mainRaw[size] = observed.main?.rawInstructions ?? counts.main
+        row.release[size] = counts.release
+        row.accounting[size] = counts.accounting
+        row.sameOutput[size] = observed.main?.output !== undefined && observed.main.output === observed.release?.output
+        row.limit[size] = comparisonLimit(policy, engine, row.release[size], row.releaseParse[size], counts.accounting, cellRatioLimit)
+        const problem = row.sameOutput[size] && counts.accounting !== 'below-baseline'
+          ? releaseVerdict(row.main[size], row.release[size], row.limit[size]) : null
+        row.ratio[size] = counts.accounting === 'adjusted' && row.main[size] > 0 && row.release[size] > 0
+          ? row.main[size] / row.release[size] : null
         if (problem) row.failures.push(`${size}: ${problem}`)
       }
-      row.failures.push(...verdict(row.main).map(problem => `main: ${problem}`))
+      row.failures.push(...verdict(growthCounts(row.mainAdjusted, row.mainRaw)).map(problem => `main: ${problem}`))
       if (row.failures.length && !SIZES.some(size => row.main[size] === null)) {
         // A candidate must fail twice in three interleaved rounds. Instruction
         // counts ignore host load, but cold runtime and JIT paths can still vary.
         const rounds = [Object.fromEntries(SIZES.map(size => [size, {
           main: row.main[size], release: row.release[size], sameOutput: row.sameOutput[size],
-          ratio: row.ratio[size],
+          ratio: row.ratio[size], mainAdjusted: row.mainAdjusted[size], mainRaw: row.mainRaw[size], limit: row.limit[size],
         }]))]
         for (let repeat = 0; repeat < 2; repeat++) {
           const sample = {}
           for (const size of SIZES) {
-            const values = {}
+            const observed = {}
             for (const version of ['main', 'release']) {
               try {
-                const cell = measureCell(runs[version], files, size, counter, directory)
-                values[version] = cell.instructions
-                values[`${version}Output`] = cell.output
+                observed[version] = measureCell(runs[version], files, size, counter, directory)
               } catch (error) {
-                values[version] = null
+                observed[version] = null
                 if (version === 'main') row.failures.push(`main ${size}: ${error.message}`)
                 else report.baselineUnavailable.push({ family, engine, size, reason: error.message })
               }
             }
+            const values = comparedInstructions(observed.main, observed.release, engine)
             sample[size] = {
               main: values.main, release: values.release,
-              sameOutput: values.mainOutput !== undefined && values.mainOutput === values.releaseOutput,
-              ratio: values.release > 0 ? values.main / values.release : null,
+              mainAdjusted: observed.main?.instructions ?? null,
+              mainRaw: observed.main?.rawInstructions ?? values.main,
+              limit: comparisonLimit(policy, engine, values.release, row.releaseParse[size], values.accounting, cellRatioLimit),
+              sameOutput: observed.main?.output !== undefined && observed.main.output === observed.release?.output,
+              ratio: values.accounting === 'adjusted' && values.main > 0 && values.release > 0
+                ? values.main / values.release : null,
             }
           }
           rounds.push(sample)
@@ -273,18 +308,16 @@ async function main() {
         const hardFailures = row.failures.filter(problem => problem.startsWith('main') && !problem.includes('32k/8k'))
         const confirmed = [...hardFailures]
         for (const size of SIZES) {
-          const votes = rounds.filter(round => round[size].sameOutput && releaseVerdict(round[size].main, round[size].release, row.limit[size])).length
-          if (votes >= 2) confirmed.push(`${size}: release regression in ${votes}/3 rounds; limit ${row.limit[size].toFixed(2)}; ratios ${rounds.map(round => round[size].ratio?.toFixed(2) ?? 'n/a').join('/')}`)
+          const votes = rounds.filter(round => round[size].sameOutput && round[size].limit !== null && releaseVerdict(round[size].main, round[size].release, round[size].limit)).length
+          if (votes >= 2) confirmed.push(`${size}: release regression in ${votes}/3 rounds; limits ${rounds.map(round => round[size].limit?.toFixed(2) ?? 'n/a').join('/')}; ratios ${rounds.map(round => round[size].ratio?.toFixed(2) ?? 'n/a').join('/')}`)
         }
-        const growthVotes = rounds.filter(round => verdict({
-          2048: round[2048].main, 8192: round[8192].main, 32768: round[32768].main,
-        }).length > 0).length
+        const growthVotes = rounds.filter(round => verdict(roundGrowthCounts(round)).length > 0).length
         if (growthVotes >= 2) confirmed.push(`main: 32k/8k exceeded ${GROWTH_LIMIT} in ${growthVotes}/3 rounds`)
         row.failures = confirmed
       }
       if (row.failures.length) report.failures.push({ family, engine, problems: row.failures })
       report.rows.push(row)
-      console.log(`${engine} ${family}: main ${SIZES.map(s => row.main[s]).join('/')} release ${SIZES.map(s => row.release[s]).join('/')} ratio ${SIZES.map(s => row.ratio[s]?.toFixed(2) ?? 'n/a').join('/')} limit ${SIZES.map(s => row.limit[s]?.toFixed(2) ?? 'n/a').join('/')} same-output ${SIZES.map(s => row.sameOutput[s] ? 'yes' : 'no').join('/')} ${row.failures.length ? `FAIL ${row.failures.join('; ')}` : row.baselineUnavailable.length ? `BASELINE UNAVAILABLE ${row.baselineUnavailable.join(',')}` : 'PASS'}`)
+      console.log(`${engine} ${family}: main ${SIZES.map(s => row.main[s]).join('/')} release ${SIZES.map(s => row.release[s]).join('/')} ratio ${SIZES.map(s => row.ratio[s]?.toFixed(2) ?? 'n/a').join('/')} limit ${SIZES.map(s => row.limit[s]?.toFixed(2) ?? 'n/a').join('/')} accounting ${SIZES.map(s => row.accounting[s]).join('/')} same-output ${SIZES.map(s => row.sameOutput[s] ? 'yes' : 'no').join('/')} ${row.failures.length ? `FAIL ${row.failures.join('; ')}` : row.baselineUnavailable.length ? `BASELINE UNAVAILABLE ${row.baselineUnavailable.join(',')}` : 'PASS'}`)
     }
   }
   const unavailableCells = new Set(report.baselineUnavailable.map(cell => `${cell.engine}.${cell.family}.${cell.size}`)).size
