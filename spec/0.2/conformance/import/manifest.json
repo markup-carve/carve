@@ -70,8 +70,7 @@
           "ticket-carve-7872-words",
           "ticket-carve-7876-strong-closer",
           "ticket-carve-7876-strong-slash",
-          "ticket-carve-7876-brace-strong",
-          "test-html-c0df670900"
+          "ticket-carve-7876-brace-strong"
         ]
       },
       "causes": [
@@ -347,7 +346,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
