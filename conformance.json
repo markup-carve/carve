@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-11T23:25:12.899Z",
+  "generatedAt": "2026-12-11T23:58:52.542Z",
   "engineHeads": {
-    "carve-js": "7615576d4f4c3632cee55633d3058cfe517d1e10",
-    "carve-php": "48acff8180ffff92e7f139e621c4ab3d41b59c97",
+    "carve-js": "3ee5a02d2ae7483d36ffa316dfda53b166f6f455",
+    "carve-php": "92d01b165a88148692c4a4e0297ee1b32e670d43",
     "carve-rs": "6ab654b374e57ed581b38c189d8f3d489e02b868"
   },
   "areas": [
@@ -73,24 +73,24 @@
         "rate": 100
       },
       "lint": {
-        "pass": 940,
-        "fail": 2,
-        "unsupported": 0,
-        "total": 942,
-        "rate": 99.79
-      },
-      "tree": {
-        "pass": 844,
-        "fail": 15,
-        "unsupported": 0,
-        "total": 859,
-        "rate": 98.25
-      },
-      "examples": {
-        "pass": 865,
+        "pass": 942,
         "fail": 0,
         "unsupported": 0,
-        "total": 865,
+        "total": 942,
+        "rate": 100
+      },
+      "tree": {
+        "pass": 845,
+        "fail": 15,
+        "unsupported": 0,
+        "total": 860,
+        "rate": 98.26
+      },
+      "examples": {
+        "pass": 866,
+        "fail": 0,
+        "unsupported": 0,
+        "total": 866,
         "rate": 100
       },
       "extensions": {
@@ -173,18 +173,18 @@
         "rate": 100
       },
       "tree": {
-        "pass": 859,
+        "pass": 860,
         "fail": 0,
         "unsupported": 0,
-        "total": 859,
+        "total": 860,
         "rate": 100
       },
       "examples": {
         "pass": 863,
-        "fail": 2,
+        "fail": 3,
         "unsupported": 0,
-        "total": 865,
-        "rate": 99.77
+        "total": 866,
+        "rate": 99.65
       },
       "extensions": {
         "pass": 163,
@@ -260,18 +260,18 @@
         "rate": 100
       },
       "tree": {
-        "pass": 859,
+        "pass": 860,
         "fail": 0,
         "unsupported": 0,
-        "total": 859,
+        "total": 860,
         "rate": 100
       },
       "examples": {
         "pass": 865,
-        "fail": 0,
+        "fail": 1,
         "unsupported": 0,
-        "total": 865,
-        "rate": 100
+        "total": 866,
+        "rate": 99.88
       },
       "extensions": {
         "pass": 163,
