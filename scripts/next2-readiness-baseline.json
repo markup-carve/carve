@@ -4186,6 +4186,7 @@
       "clauses/import/CC-2664": "fail",
       "clauses/import/CC-2665": "fail",
       "clauses/import/CC-2666": "fail",
+      "clauses/import/CC-3573": "fail",
       "examples/import/import-gfm-escaped-pipe-footnote-6031": "fail",
       "clauses/export/REG-7244": "fail",
       "clauses/export/REG-7246-REF": "fail",
