@@ -40,6 +40,15 @@ export function releaseLimit(policy, engine, operation = OPERATION) {
   return ratio
 }
 
+// Match carve-bench's source-string render budget: charge the released parse
+// share at its operation limit and the remaining share at the render limit.
+export function sourceRenderLimit(policy, engine, releaseRender, releaseParse) {
+  const normal = releaseLimit(policy, engine)
+  const parse = releaseLimit(policy, engine, 'parse')
+  if (parse === policy.limits.ratio || !(releaseParse > 0) || !(releaseRender > releaseParse)) return normal
+  return (parse * releaseParse + normal * (releaseRender - releaseParse)) / releaseRender
+}
+
 export function releaseVerdict(main, release, limit) {
   if (!Number.isFinite(main) || !Number.isFinite(release) || main <= 0 || release <= 0) return 'invalid instruction count'
   return main > release * limit
@@ -140,6 +149,9 @@ function main() {
       release: [resolve(option('rs-release', 'engines/carve-rs-release/target/release/carve'))],
     },
   }
+  const phpReleaseDir = resolve(option('php-release', 'engines/carve-php-release/bin/carve'), '..', '..')
+  const phpParseRelease = ['php', '-d', 'opcache.enable_cli=1', '-d', 'memory_limit=1G',
+    resolve('scripts/perf-gate-php-parse.php'), join(phpReleaseDir, 'vendor/autoload.php')]
   const familyFilter = option('families', '').split(',').filter(Boolean)
   const families = Object.entries(LONG).filter(([name]) => !familyFilter.length || familyFilter.includes(name))
   if (!families.length || familyFilter.some(name => !(name in LONG))) throw new Error('unknown or empty family selection')
@@ -183,6 +195,7 @@ function main() {
   for (const engine of engineFilter.filter(name => name !== 'js')) for (const version of ['main', 'release']) {
     baselines[`${engine}.${version}`] = measure(commands[engine][version], empty, counter, directory).instructions
   }
+  if (engineFilter.includes('php')) baselines.phpParseRelease = measure(phpParseRelease, empty, counter, directory).instructions
   for (const [family, make] of families) {
     const files = Object.fromEntries(SIZES.map(size => {
       const file = join(directory, `${family}-${size}.crv`)
@@ -194,9 +207,18 @@ function main() {
       report.limits.releaseRatioByEngine[engine] = releaseRatio
       const runs = Object.fromEntries(['main', 'release'].map(version =>
         [version, { engine, command: commands[engine][version], baseline: baselines[`${engine}.${version}`] }]))
-      const row = { family, engine, bytes: {}, main: {}, release: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [] }
+      const row = { family, engine, bytes: {}, main: {}, release: {}, releaseParse: {}, limit: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [] }
       for (const size of SIZES) {
         row.bytes[size] = Buffer.byteLength(readFileSync(files[size]))
+        if (engine === 'php') {
+          try {
+            row.releaseParse[size] = workInstructions(measure(phpParseRelease, files[size], counter, directory).instructions, baselines.phpParseRelease)
+          } catch (error) {
+            row.releaseParse[size] = null
+            row.baselineUnavailable.push(size)
+            report.baselineUnavailable.push({ family, engine, size, reason: `release parse: ${error.message}` })
+          }
+        }
         const outputs = {}
         // Interleave main/release so any counter drift affects both versions.
         for (const version of ['main', 'release']) {
@@ -214,7 +236,8 @@ function main() {
           }
         }
         row.sameOutput[size] = outputs.main !== undefined && outputs.main === outputs.release
-        const problem = row.sameOutput[size] ? releaseVerdict(row.main[size], row.release[size], releaseRatio) : null
+        row.limit[size] = sourceRenderLimit(policy, engine, row.release[size], row.releaseParse[size])
+        const problem = row.sameOutput[size] ? releaseVerdict(row.main[size], row.release[size], row.limit[size]) : null
         row.ratio[size] = row.release[size] > 0 ? row.main[size] / row.release[size] : null
         if (problem) row.failures.push(`${size}: ${problem}`)
       }
@@ -253,8 +276,8 @@ function main() {
         const hardFailures = row.failures.filter(problem => problem.startsWith('main') && !problem.includes('32k/8k'))
         const confirmed = [...hardFailures]
         for (const size of SIZES) {
-          const votes = rounds.filter(round => round[size].sameOutput && releaseVerdict(round[size].main, round[size].release, releaseRatio)).length
-          if (votes >= 2) confirmed.push(`${size}: release regression in ${votes}/3 rounds; ratios ${rounds.map(round => round[size].ratio?.toFixed(2) ?? 'n/a').join('/')}`)
+          const votes = rounds.filter(round => round[size].sameOutput && releaseVerdict(round[size].main, round[size].release, row.limit[size])).length
+          if (votes >= 2) confirmed.push(`${size}: release regression in ${votes}/3 rounds; limit ${row.limit[size].toFixed(2)}; ratios ${rounds.map(round => round[size].ratio?.toFixed(2) ?? 'n/a').join('/')}`)
         }
         const growthVotes = rounds.filter(round => verdict({
           2048: round[2048].main, 8192: round[8192].main, 32768: round[32768].main,
@@ -264,7 +287,7 @@ function main() {
       }
       if (row.failures.length) report.failures.push({ family, engine, problems: row.failures })
       report.rows.push(row)
-      console.log(`${engine} ${family}: main ${SIZES.map(s => row.main[s]).join('/')} release ${SIZES.map(s => row.release[s]).join('/')} ratio ${SIZES.map(s => row.ratio[s]?.toFixed(2) ?? 'n/a').join('/')} same-output ${SIZES.map(s => row.sameOutput[s] ? 'yes' : 'no').join('/')} ${row.failures.length ? `FAIL ${row.failures.join('; ')}` : row.baselineUnavailable.length ? `BASELINE UNAVAILABLE ${row.baselineUnavailable.join(',')}` : 'PASS'}`)
+      console.log(`${engine} ${family}: main ${SIZES.map(s => row.main[s]).join('/')} release ${SIZES.map(s => row.release[s]).join('/')} ratio ${SIZES.map(s => row.ratio[s]?.toFixed(2) ?? 'n/a').join('/')} limit ${SIZES.map(s => row.limit[s]?.toFixed(2) ?? 'n/a').join('/')} same-output ${SIZES.map(s => row.sameOutput[s] ? 'yes' : 'no').join('/')} ${row.failures.length ? `FAIL ${row.failures.join('; ')}` : row.baselineUnavailable.length ? `BASELINE UNAVAILABLE ${row.baselineUnavailable.join(',')}` : 'PASS'}`)
     }
   }
   const unavailableCells = new Set(report.baselineUnavailable.map(cell => `${cell.engine}.${cell.family}.${cell.size}`)).size

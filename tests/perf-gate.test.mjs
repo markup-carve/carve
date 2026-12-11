@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert'
 import { test } from 'node:test'
-import { GROWTH_LIMIT, outputFingerprint, parsePerf, releaseLimit, releaseVerdict, verdict } from '../scripts/perf-gate.mjs'
+import { GROWTH_LIMIT, outputFingerprint, parsePerf, releaseLimit, releaseVerdict, sourceRenderLimit, verdict } from '../scripts/perf-gate.mjs'
 
 test('counter parser accepts perf CSV and rejects missing counts', () => {
   assert.equal(parsePerf('123456,,instructions:u,1000,100.00,,\n'), 123456)
@@ -28,4 +28,14 @@ test('release ratio comes from the benchmark operation policy', () => {
   assert.match(releaseVerdict(1_110_000, 1_000_000, releaseLimit(policy, 'php')), /main\/release/)
   assert.match(releaseVerdict(0, 1_000_000, releaseLimit(policy, 'php')), /invalid/)
   assert.throws(() => releaseLimit({ limits: {} }, 'php'))
+})
+
+test('source render charges the released parse and render shares separately', () => {
+  const policy = { limits: { ratio: 1.1, ratioByEngineOperation: { php: { parse: 1.6 } } } }
+  assert.equal(sourceRenderLimit(policy, 'php', 10_000_000, 5_000_000), 1.35)
+  assert.equal(sourceRenderLimit(policy, 'php', 10_000_000, 2_000_000), 1.2)
+  assert.equal(sourceRenderLimit(policy, 'php', 10_000_000, null), 1.1)
+  assert.equal(sourceRenderLimit(policy, 'php', 10_000_000, 12_000_000), 1.1)
+  assert.equal(sourceRenderLimit(policy, 'js', 10_000_000, 5_000_000), 1.1)
+  assert.equal(releaseVerdict(13_600_000, 10_000_000, sourceRenderLimit(policy, 'php', 10_000_000, 5_000_000)), 'main/release = 1.36 > 1.35')
 })
