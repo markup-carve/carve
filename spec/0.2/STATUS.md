@@ -1179,3 +1179,11 @@ The ruling on #7855 (option A) lets an output attribute name of an extension ren
 ## Engine gaps from a misspelled label key (#8058)
 
 The #8042 decision makes a label key that is neither a core key nor a qualified extension name an option error (C2-H-125). Import fixture `test-html-c0df670900` now expects the refusal category `usage` for `tabGroup`. carve-js and carve-php refuse the key and still skip the row in their fixture runners. carve-rs refuses it too since carve-rs PR 5851.
+
+## Engine gaps from a formed value followed by an empty block (#8083)
+
+CC-8083 pins a formed value bracket that does not pair with later text. CC-8084 adds a glued empty block to the span run. The empty block stays attached under C2-I-040, and both value brackets stay outside the lint pair scan under C2-W-107.
+
+- `carve-js`: reports `inline-attribute-as-text` for both cases; carve-js#6528 fixes them.
+- `carve-php`: reports the warning for CC-8083; carve-php#7322 fixes it.
+- `carve-rs`: reports the warning for CC-8084 on main; carve-rs#5861 also still warns on CC-8084.
