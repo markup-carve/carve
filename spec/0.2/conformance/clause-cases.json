@@ -136838,6 +136838,71 @@
     "diagnosticsComplete": true
    },
    "from": []
-  }
+  },
+{
+  "id": "CC-8085",
+  "clauses": [
+    "C2-W-016",
+    "C2-W-117"
+  ],
+  "why": "C2-W-016: Where that line would open a block (C2-B-014 to C2-B-019), or would be a comment-only line because it starts with `%%` after its spaces and tabs (C2-B-137, C2-B-138), no spelling keeps the value, and the writer refuses it with `field-unspellable`. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+  "summary": "a code span with a line break before an ordered marker keeps the list and code node (carve#7991)",
+  "kind": "write",
+  "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+      {
+        "type": "list",
+        "marker": {
+          "kind": "bullet",
+          "char": "-"
+        },
+        "spacing": "tight",
+        "children": [
+          {
+            "type": "list_item",
+            "children": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "a"
+                  },
+                  {
+                    "type": "soft_break"
+                  },
+                  {
+                    "type": "text",
+                    "value": "1. "
+                  },
+                  {
+                    "type": "code",
+                    "value": "\n1. "
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "options": {},
+  "expected": {
+    "carve": "- a\n  1\\. ` 1. `\n",
+    "diagnostics": [
+      {
+        "code": "field-unspellable",
+        "path": "/children/0/children/0/children/0/children/3/value",
+        "channel": "render-loss",
+        "severity": "warning"
+      }
+    ],
+    "diagnosticsComplete": true
+  },
+  "from": []
+}
 ]
 }
