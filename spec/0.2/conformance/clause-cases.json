@@ -136605,6 +136605,24 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-3570",
+  "clauses": [
+   "C2-W-145",
+   "C2-W-088"
+  ],
+  "why": "C2-W-145: A `colspan` of n adds n - 1 cells `| < |` directly behind the cell. ... The added cells are written as C2-W-063 writes a mark, and the writer reports no loss for the count. C2-W-088: First write it bare and parse the whole block group in its document context, including the document's link definitions. ... For every kind reported in a leaf block, escape every potential opener of that kind in that block",
+  "summary": "carve-php#7245: a paragraph beside an imported table with a colspan keeps its escape and reports nothing",
+  "kind": "import",
+  "html": "<p>a *b*</p><table><thead><tr><th colspan=\"2\">a</th><th>c</th></tr></thead></table>",
+  "options": {},
+  "expected": {
+   "carve": "a \\*b*\n\n|= a |= < |= c |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
