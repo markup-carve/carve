@@ -65,7 +65,7 @@ Releases before 0.1.6 are archived in
 - `renderDiff` alignment has a 4,000,000 pair budget, a whole inserted or deleted item holding blocks is marked block by block, and new DR cases cover endnotes, cross-references, code, table cells, degraded lists and blocks that render nothing (C2-H-220, C2-H-221, #7971, #7987, #7951, #7957, #7958, #7963, #7968, #7980, #7993).
 - `data/node-slots.json` gives every slot a kind (`inlines`, `blocks`, `node`, `nodes`, `extension`, `metadata`) for writer and importer walks (C2-A-026, #7845).
 - Extension matchers receive the claimed core node and its source record (C2-X-007, C2-X-009, C2-X-011, C2-X-080, CC-3537, #8005).
-- Shared import fixtures harvest the engines' BBCode tests and add Djot, GFM and BBCode cases for list ownership and columns, comment runs, note-call attributes, escaped braces, whitespace-only code lines, fence lines, block tags in table cells and nested marks (#7814, #7834, #7819, #7824, #7829, #7831, #7901, #7904, #7906, #7914, #7918, #7972, #8072).
+- Shared import fixtures harvest the engines' BBCode tests and add Djot, GFM and BBCode cases for list ownership and columns, comment runs, note-call attributes, escaped braces, whitespace-only code lines, fence lines, block tags in table cells and nested marks (#7814, #7818, #7834, #7819, #7824, #7829, #7831, #7901, #7904, #7906, #7914, #7918, #7972, #8072).
 - Upgrade guide PHP examples use carve-php's final public namespaces and typed options (#8028, #8038).
 - Shared import fixtures drop document-level import provenance from fifteen ticket rows, which the fixture contract leaves out (#8007).
 - `data/cli.json` lists the engine-only commands `call` and `region` in a new `engine_commands` list (#7889, #8000).
