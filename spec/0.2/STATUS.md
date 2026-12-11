@@ -77,14 +77,14 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `syntax-blocks.md` | C2-B | 232 | 684 | 85 | 8 | 297 |
 | `syntax-inline.md` | C2-I | 111 | 339 | 66 | 15 | 133 |
 | `ast.md` | C2-A | 212 | 661 | 76 | 3 | 0 |
-| `html.md` | C2-H | 217 | 954 | 60 | 6 | 87 |
+| `html.md` | C2-H | 217 | 956 | 60 | 6 | 87 |
 | `writer.md` | C2-W | 155 | 845 | 74 | 6 | 51 |
 | `source-layout.md` | C2-L | 54 | 155 | 8 | 0 | 0 |
 | `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
 | `extensions.md` | C2-X | 87 | 374 | 28 | 0 | 0 |
 | `import-html.md` | C2-M | 103 | 397 | 28 | 1 | 69 |
 | `tooling.md` | C2-T | 81 | 528 | 40 | 0 | 0 |
-| **Total** | | **1,349** | **5,270** | **490** | **41** | **678** |
+| **Total** | | **1,349** | **5,272** | **490** | **41** | **678** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1167,3 +1167,15 @@ Examples `writer-48` and `writer-49` pin the first and second formatter passes f
 ## Engine gaps from a list quote around a multiline braced comment (#8068)
 
 Examples `writer-50` and `writer-51`, and their positioned tree fixtures, pin the first and second formatter passes under a quote nested in a list item (C2-W-003, C2-W-059, C2-W-088). At the readiness baseline heads, carve-js, carve-php and carve-rs fail both examples and both tree fixtures. The carve-js fix is PR 6522; the carve-php and carve-rs checklist lines of #8068 cover their ports.
+
+## Engine gaps from an output attribute name that starts with `_` (#7855)
+
+The ruling on #7855 (option A) lets an output attribute name of an extension renderer start with `_`, as an authored key may (C2-I-030, C2-X-033, C2-X-084). CC-3571 pins a written `_k` attribute; CC-3572 pins that a name starting with `-` still fails the check.
+
+- `carve-js`: refuses the `_k` name and writes the fallback (CC-3571).
+- `carve-php`: the same, where its structured output check is ported (CC-3571).
+- `carve-rs`: the same, where its structured output check is ported (CC-3571).
+
+## Engine gaps from a misspelled label key (#8058)
+
+The #8042 decision makes a label key that is neither a core key nor a qualified extension name an option error (C2-H-125). Import fixture `test-html-c0df670900` now expects the refusal category `usage` for `tabGroup`. carve-js and carve-php refuse the key and still skip the row in their fixture runners. carve-rs imports it (expected failure in `import/manifest.json`) and follows with its #8042 line.

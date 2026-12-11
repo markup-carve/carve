@@ -136623,6 +136623,167 @@
    "diagnosticsComplete": true
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-3571",
+   "clauses": [
+    "C2-X-084"
+   ],
+   "why": "C2-X-084: an attribute name is not an ASCII letter or `_` followed by ASCII letters, digits, `-`, `_`, `.` and `:`",
+   "summary": "an output attribute name that starts with `_` passes the check and is written",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.k",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "inline_extension",
+        "name": "ex.k",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " c"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "renderers": {
+     "ex.k": {
+      "output": {
+       "type": "element",
+       "name": "span",
+       "attributes": [
+        [
+         "_k",
+         "v"
+        ],
+        [
+         "class",
+         "a"
+        ]
+       ],
+       "children": [
+        {
+         "type": "text",
+         "value": "t"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<p>a <span _k=\"v\" class=\"a\">t</span> c</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3572",
+   "clauses": [
+    "C2-X-084"
+   ],
+   "why": "C2-X-084: an attribute name is not an ASCII letter or `_` followed by ASCII letters, digits, `-`, `_`, `.` and `:`",
+   "summary": "an output attribute name that starts with `-` fails the check",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.k",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "inline_extension",
+        "name": "ex.k",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " c"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "renderers": {
+     "ex.k": {
+      "output": {
+       "type": "element",
+       "name": "span",
+       "attributes": [
+        [
+         "-k",
+         "v"
+        ]
+       ],
+       "children": [
+        {
+         "type": "text",
+         "value": "t"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<p>a f c</p>",
+    "diagnostics": [
+     {
+      "code": "extension-renderer-failed",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  }
 ]
 }
