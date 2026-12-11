@@ -2825,6 +2825,21 @@
           }
         },
         {
+          "id": "gfm-joining-mark-nested",
+          "summary": "GFM nested marks followed by a combining character",
+          "cases": [
+            "ticket-carve-rs-5842"
+          ],
+          "tickets": [
+            "markup-carve/carve-rs#5842"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 0
+          }
+        },
+        {
           "id": "gfm-label-case-fold",
           "summary": "Cases harvested from tests/import_markdown/gfm_label_case_fold_5339",
           "cases": [
