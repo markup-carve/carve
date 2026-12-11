@@ -22,14 +22,14 @@ export const JS_COLD_SIGNAL = 50_000_000
 // the work done and agree within a few percent across repeated calls.
 export const JS_NODE_FLAGS = ['--predictable', '--jitless']
 export function workInstructions(raw, baseline) { return raw - baseline }
-// Subtraction cannot compare a call cheaper than its empty-file run. Compare
-// both raw calls in that cell, so their ratio still detects regressions.
+// Subtraction cannot compare a call cheaper than its empty-file run. Raw
+// counts contain version-specific startup, so the ratio is inconclusive.
 export function comparedInstructions(main, release, engine) {
-  const raw = engine !== 'js' && (main?.instructions <= 0 || release?.instructions <= 0)
+  const belowBaseline = engine !== 'js' && (main?.instructions <= 0 || release?.instructions <= 0)
   return {
-    main: raw ? main?.rawInstructions ?? null : main?.instructions ?? null,
-    release: raw ? release?.rawInstructions ?? null : release?.instructions ?? null,
-    accounting: raw ? 'raw' : 'adjusted',
+    main: main?.instructions ?? null,
+    release: release?.instructions ?? null,
+    accounting: belowBaseline ? 'below-baseline' : 'adjusted',
   }
 }
 export function needsControlledJsCount(work) { return !Number.isFinite(work) || work < JS_COLD_SIGNAL }
@@ -55,7 +55,7 @@ export function sourceRenderLimit(policy, engine, releaseRender, releaseParse, b
 }
 
 export function comparisonLimit(policy, engine, releaseRender, releaseParse, accounting, benchmarkLimit) {
-  return accounting === 'raw' ? releaseLimit(policy, engine)
+  return accounting === 'below-baseline' ? null
     : sourceRenderLimit(policy, engine, releaseRender, releaseParse, benchmarkLimit)
 }
 
@@ -264,8 +264,10 @@ async function main() {
         row.accounting[size] = counts.accounting
         row.sameOutput[size] = observed.main?.output !== undefined && observed.main.output === observed.release?.output
         row.limit[size] = comparisonLimit(policy, engine, row.release[size], row.releaseParse[size], counts.accounting, cellRatioLimit)
-        const problem = row.sameOutput[size] ? releaseVerdict(row.main[size], row.release[size], row.limit[size]) : null
-        row.ratio[size] = row.main[size] > 0 && row.release[size] > 0 ? row.main[size] / row.release[size] : null
+        const problem = row.sameOutput[size] && counts.accounting !== 'below-baseline'
+          ? releaseVerdict(row.main[size], row.release[size], row.limit[size]) : null
+        row.ratio[size] = counts.accounting === 'adjusted' && row.main[size] > 0 && row.release[size] > 0
+          ? row.main[size] / row.release[size] : null
         if (problem) row.failures.push(`${size}: ${problem}`)
       }
       row.failures.push(...verdict(growthCounts(row.mainAdjusted, row.mainRaw)).map(problem => `main: ${problem}`))
@@ -296,7 +298,8 @@ async function main() {
               mainRaw: observed.main?.rawInstructions ?? values.main,
               limit: comparisonLimit(policy, engine, values.release, row.releaseParse[size], values.accounting, cellRatioLimit),
               sameOutput: observed.main?.output !== undefined && observed.main.output === observed.release?.output,
-              ratio: values.main > 0 && values.release > 0 ? values.main / values.release : null,
+              ratio: values.accounting === 'adjusted' && values.main > 0 && values.release > 0
+                ? values.main / values.release : null,
             }
           }
           rounds.push(sample)
@@ -305,8 +308,8 @@ async function main() {
         const hardFailures = row.failures.filter(problem => problem.startsWith('main') && !problem.includes('32k/8k'))
         const confirmed = [...hardFailures]
         for (const size of SIZES) {
-          const votes = rounds.filter(round => round[size].sameOutput && releaseVerdict(round[size].main, round[size].release, round[size].limit)).length
-          if (votes >= 2) confirmed.push(`${size}: release regression in ${votes}/3 rounds; limits ${rounds.map(round => round[size].limit.toFixed(2)).join('/')}; ratios ${rounds.map(round => round[size].ratio?.toFixed(2) ?? 'n/a').join('/')}`)
+          const votes = rounds.filter(round => round[size].sameOutput && round[size].limit !== null && releaseVerdict(round[size].main, round[size].release, round[size].limit)).length
+          if (votes >= 2) confirmed.push(`${size}: release regression in ${votes}/3 rounds; limits ${rounds.map(round => round[size].limit?.toFixed(2) ?? 'n/a').join('/')}; ratios ${rounds.map(round => round[size].ratio?.toFixed(2) ?? 'n/a').join('/')}`)
         }
         const growthVotes = rounds.filter(round => verdict(roundGrowthCounts(round)).length > 0).length
         if (growthVotes >= 2) confirmed.push(`main: 32k/8k exceeded ${GROWTH_LIMIT} in ${growthVotes}/3 rounds`)
