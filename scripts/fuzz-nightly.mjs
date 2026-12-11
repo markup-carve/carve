@@ -24,7 +24,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  agreementPattern, dateSeed, DEEP, family, formatComparisonKey, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses,
+  agreementPattern, dateSeed, DEEP, family, formatComparisonKey, formatFindingOutput, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses,
 } from './lib/fuzz-nightly-gen.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -367,7 +367,8 @@ const record = (target, pattern, input, extra = {}) => {
   const views = runInputs([reduced])[0]
   findings.push({
     target, pattern, origin: input.origin, mode: input.mode, applied: input.applied, reduced, ...extra,
-    outputs: Object.fromEntries(ENGINES.map(e => [e, CROSS.includes(target) ? views[e][target] : { fmt: views[e].fmt, internal: views[e].internal }])),
+    outputs: Object.fromEntries(ENGINES.map(e => [e, target === 'fmt' ? formatFindingOutput(views[e])
+      : CROSS.includes(target) ? views[e][target] : { fmt: views[e].fmt, internal: views[e].internal }])),
     signature: signature(target, pattern, reduced), family: family(target, pattern, reduced),
   })
 }

@@ -1,7 +1,7 @@
 // The pure half of the 0.2 nightly fuzz: generators, agreement, reduction and the issue plan.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { agreementPattern, DEEP, fence, formatComparisonKey, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses } from '../scripts/lib/fuzz-nightly-gen.mjs'
+import { agreementPattern, DEEP, fence, formatComparisonKey, formatFindingOutput, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses } from '../scripts/lib/fuzz-nightly-gen.mjs'
 import { findingsOf, issueBody, issueTitle, plan, SIGNATURE_MARKER, signaturesIn } from '../scripts/lib/fuzz-nightly-issues.mjs'
 
 test('a seed gives the same inputs', () => {
@@ -58,6 +58,7 @@ test('formatter comparison keeps losses distinct from success and from other los
   assert.notEqual(formatComparisonKey({ fmt: 'first', losses: loss }), formatComparisonKey({ fmt: 'first', losses: [['field-unspellable', '/other']] }))
   assert.notEqual(formatComparisonKey({ fmt: 'first', losses: [] }), formatComparisonKey({ fmt: 'second', losses: [] }))
   assert.equal(formatComparisonKey({ fmt: undefined, losses: [] }), undefined)
+  assert.deepEqual(formatFindingOutput({ fmt: 'nearest', losses: loss }), { source: 'nearest', losses: loss })
 })
 
 test('reduction keeps the finding and drops what it does not need', () => {
