@@ -9,7 +9,7 @@ fn main() {
     let core = carve::lint::LintOptions::default();
     let mut ext = carve::lint::LintOptions::default();
     ext.extensions = ["carve.cite", "carve.references", "carve.term", "carve.glossary"]
-        .map(str::to_owned)
+        .map(|name| name.parse().expect("standard lint extension"))
         .to_vec();
     let out: Vec<Value> = cases
         .iter()
