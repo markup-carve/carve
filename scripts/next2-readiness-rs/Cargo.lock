@@ -36,6 +36,7 @@ dependencies = [
  "html5ever",
  "libc",
  "markup5ever_rcdom",
+ "memchr",
  "regex",
  "regex-syntax",
  "serde",
