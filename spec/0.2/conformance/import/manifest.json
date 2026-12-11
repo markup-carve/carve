@@ -903,7 +903,6 @@
           "ticket-carve-7475",
           "ticket-carve-7507-sibling",
           "ticket-carve-7573",
-          "ticket-carve-7827",
           "ticket-carve-js-6190",
           "ticket-carve-js-6356-0ce3f4ccf0",
           "ticket-carve-js-6356-19e754b42e",
@@ -1956,7 +1955,7 @@
           ],
           "fails": {
             "js": 0,
-            "php": 2,
+            "php": 1,
             "rs": 1
           }
         },
