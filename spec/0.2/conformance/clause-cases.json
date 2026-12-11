@@ -136827,7 +136827,7 @@
     "C2-I-040",
     "C2-W-107"
    ],
-   "why": "C2-I-040: The block with no part, `{}` or braces around spaces, is valid only in the glued run after a bracket pair, where it adds nothing. C2-W-107: Lint does not search the body of a comment block ... an attribute key or value ... unless the row expressly names that place.",
+   "why": "C2-I-040: The block with no part, `{}` or braces around spaces, is valid only in the glued run after a bracket pair C2-W-107: Lint does not search the body of a comment block ... an attribute key or value ... unless the row expressly names that place.",
    "summary": "span value bracket remains opaque through a glued empty block",
    "kind": "lint",
    "input": "[x]{title=\"[\"}{} ]{#?}\n",
