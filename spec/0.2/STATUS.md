@@ -1186,4 +1186,4 @@ CC-8083 pins a formed value bracket that does not pair with later text. CC-8084 
 
 - `carve-js`: reports `inline-attribute-as-text` for both cases; carve-js#6528 fixes them.
 - `carve-php`: reports the warning for CC-8083; carve-php#7322 fixes it.
-- `carve-rs`: reports the warning for CC-8084 on main; carve-rs#5861 has the value mask under review.
+- `carve-rs`: reports the warning for CC-8084 on main; carve-rs#5861 also still warns on CC-8084.
