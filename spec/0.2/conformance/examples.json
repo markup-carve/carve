@@ -79379,6 +79379,220 @@
    "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
   },
   {
+   "id": "writer-48",
+   "document": "writer.md",
+   "number": 48,
+   "section": "The writer and its two gates",
+   "clauses": [
+    "C2-W-003",
+    "C2-W-059",
+    "C2-W-088"
+   ],
+   "clauseScope": "example",
+   "kind": "write",
+   "input": "> > {%\n%}`\n> >`=\\`\\`}\\`}`",
+   "options": {},
+   "expected": {
+    "carve": "> > {%\n> >  %}`\n> > >`=\\`\\`}\\`}\\`\n",
+    "tree": {
+     "astVersion": "3.0",
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [
+            {
+             "form": "braced",
+             "pos": {
+              "endColumn": 3,
+              "endLine": 2,
+              "endOffset": 9,
+              "startColumn": 5,
+              "startLine": 1,
+              "startOffset": 4
+             },
+             "type": "comment",
+             "value": "\n"
+            },
+            {
+             "pos": {
+              "endColumn": 5,
+              "endLine": 3,
+              "endOffset": 15,
+              "startColumn": 3,
+              "startLine": 2,
+              "startOffset": 9
+             },
+             "type": "code",
+             "value": "\n>"
+            },
+            {
+             "pos": {
+              "endColumn": 15,
+              "endLine": 3,
+              "endOffset": 25,
+              "startColumn": 5,
+              "startLine": 3,
+              "startOffset": 15
+             },
+             "type": "text",
+             "value": "=``}`}`"
+            }
+           ],
+           "pos": {
+            "endColumn": 15,
+            "endLine": 3,
+            "endOffset": 25,
+            "startColumn": 5,
+            "startLine": 1,
+            "startOffset": 4
+           },
+           "type": "paragraph"
+          }
+         ],
+         "pos": {
+          "endColumn": 15,
+          "endLine": 3,
+          "endOffset": 25,
+          "startColumn": 3,
+          "startLine": 1,
+          "startOffset": 2
+         },
+         "type": "block_quote"
+        }
+       ],
+       "pos": {
+        "endColumn": 15,
+        "endLine": 3,
+        "endOffset": 25,
+        "startColumn": 1,
+        "startLine": 1,
+        "startOffset": 0
+       },
+       "type": "block_quote"
+      }
+     ],
+     "srcByteLength": 25,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ],
+     "type": "document"
+    }
+   },
+   "status": "unverified",
+   "reason": "the written source was written by hand from the clauses (writer.md, conventions)"
+  },
+  {
+   "id": "writer-49",
+   "document": "writer.md",
+   "number": 49,
+   "section": "The writer and its two gates",
+   "clauses": [
+    "C2-W-003",
+    "C2-W-059",
+    "C2-W-088"
+   ],
+   "clauseScope": "example",
+   "kind": "write",
+   "input": "> > {%\n> >  %}`\n> > >`=\\`\\`}\\`}\\`",
+   "options": {},
+   "expected": {
+    "carve": "> > {%\n> >  %}`\n> > >`=\\`\\`}\\`}\\`\n",
+    "tree": {
+     "astVersion": "3.0",
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [
+            {
+             "form": "braced",
+             "pos": {
+              "endColumn": 8,
+              "endLine": 2,
+              "endOffset": 14,
+              "startColumn": 5,
+              "startLine": 1,
+              "startOffset": 4
+             },
+             "type": "comment",
+             "value": "\n"
+            },
+            {
+             "pos": {
+              "endColumn": 7,
+              "endLine": 3,
+              "endOffset": 22,
+              "startColumn": 8,
+              "startLine": 2,
+              "startOffset": 14
+             },
+             "type": "code",
+             "value": "\n>"
+            },
+            {
+             "pos": {
+              "endColumn": 18,
+              "endLine": 3,
+              "endOffset": 33,
+              "startColumn": 7,
+              "startLine": 3,
+              "startOffset": 22
+             },
+             "type": "text",
+             "value": "=``}`}`"
+            }
+           ],
+           "pos": {
+            "endColumn": 18,
+            "endLine": 3,
+            "endOffset": 33,
+            "startColumn": 5,
+            "startLine": 1,
+            "startOffset": 4
+           },
+           "type": "paragraph"
+          }
+         ],
+         "pos": {
+          "endColumn": 18,
+          "endLine": 3,
+          "endOffset": 33,
+          "startColumn": 3,
+          "startLine": 1,
+          "startOffset": 2
+         },
+         "type": "block_quote"
+        }
+       ],
+       "pos": {
+        "endColumn": 18,
+        "endLine": 3,
+        "endOffset": 33,
+        "startColumn": 1,
+        "startLine": 1,
+        "startOffset": 0
+       },
+       "type": "block_quote"
+      }
+     ],
+     "srcByteLength": 33,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ],
+     "type": "document"
+    }
+   },
+   "status": "unverified",
+   "reason": "the written source was written by hand from the clauses (writer.md, conventions)"
+  },
+  {
    "id": "writer-23",
    "document": "writer.md",
    "number": 23,

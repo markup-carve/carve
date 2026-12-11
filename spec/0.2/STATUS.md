@@ -78,13 +78,13 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `syntax-inline.md` | C2-I | 111 | 339 | 66 | 15 | 133 |
 | `ast.md` | C2-A | 212 | 661 | 76 | 3 | 0 |
 | `html.md` | C2-H | 217 | 954 | 60 | 6 | 87 |
-| `writer.md` | C2-W | 155 | 845 | 74 | 6 | 47 |
+| `writer.md` | C2-W | 155 | 845 | 74 | 6 | 49 |
 | `source-layout.md` | C2-L | 54 | 155 | 8 | 0 | 0 |
 | `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
 | `extensions.md` | C2-X | 87 | 374 | 28 | 0 | 0 |
 | `import-html.md` | C2-M | 103 | 397 | 28 | 1 | 69 |
 | `tooling.md` | C2-T | 81 | 528 | 40 | 0 | 0 |
-| **Total** | | **1,349** | **5,270** | **490** | **41** | **674** |
+| **Total** | | **1,349** | **5,270** | **490** | **41** | **676** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1155,3 +1155,11 @@ C2-H-125 permits a host label for each extension key, and C2-X-064 gives the blo
 - `carve-js` writes the default `Spoiler` summary; carve-js#6515 supplies the block label.
 - `carve-php` writes the default `Spoiler` summary.
 - `carve-rs` refuses the qualified inline label with `CarveOptionError`.
+
+## Engine gaps from multiline braced comment format stability (#8059)
+
+Examples `writer-48` and `writer-49` pin the first and second formatter passes for a multiline braced comment whose closer keeps its canonical space (C2-W-003, C2-W-059, C2-W-088). The expected output agrees with the reference model.
+
+- `carve-js`: `writer-49` drops one space before the closer on the second pass at `f8f85420`; carve-js#6518 fixes it.
+- `carve-php`: `writer-48` and `writer-49` keep a different authored spelling.
+- `carve-rs`: `writer-49` drops one space before the closer on the second pass.
