@@ -84325,7 +84325,95 @@
    "input": ":: t\n---l",
    "options": {},
    "expected": {
-    "carve": ":: t\n---l\n"
+    "carve": ":: t\n---l\n",
+    "tree": {
+     "astVersion": "3.0",
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "pos": {
+            "endColumn": 5,
+            "endLine": 1,
+            "endOffset": 4,
+            "startColumn": 4,
+            "startLine": 1,
+            "startOffset": 3
+           },
+           "type": "text",
+           "value": "t"
+          }
+         ],
+         "pos": {
+          "endColumn": 5,
+          "endLine": 1,
+          "endOffset": 4,
+          "startColumn": 1,
+          "startLine": 1,
+          "startOffset": 0
+         },
+         "type": "definition_term"
+        }
+       ],
+       "pos": {
+        "endColumn": 5,
+        "endLine": 1,
+        "endOffset": 4,
+        "startColumn": 1,
+        "startLine": 1,
+        "startOffset": 0
+       },
+       "type": "definition_list"
+      },
+      {
+       "children": [
+        {
+         "glyph": "—",
+         "kind": "em_dash",
+         "pos": {
+          "endColumn": 4,
+          "endLine": 2,
+          "endOffset": 8,
+          "startColumn": 1,
+          "startLine": 2,
+          "startOffset": 5
+         },
+         "source": "---",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 5,
+          "endLine": 2,
+          "endOffset": 9,
+          "startColumn": 4,
+          "startLine": 2,
+          "startOffset": 8
+         },
+         "type": "text",
+         "value": "l"
+        }
+       ],
+       "pos": {
+        "endColumn": 5,
+        "endLine": 2,
+        "endOffset": 9,
+        "startColumn": 1,
+        "startLine": 2,
+        "startOffset": 5
+       },
+       "type": "paragraph"
+      }
+     ],
+     "srcByteLength": 9,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ],
+     "type": "document"
+    }
    },
    "status": "verified",
    "reason": "the written source was produced by carve fmt of the 0.1 reference engine, because the 0.2 rule equals 0.1 behavior for that input (writer.md, conventions)"

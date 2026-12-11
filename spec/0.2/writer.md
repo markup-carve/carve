@@ -1761,10 +1761,10 @@ Totals over the 82 clauses: 28 ported, 8 simplified, 6 removed, 40 out of scope.
 | Canonical forms: tables | 13 | 0 | 2 | 2 |
 | Canonical forms: inline | 15 | 1 | 0 | 2 |
 | The sidecar | 6 | 0 | 0 | 1 |
-| Escaping | 17 | 0 | 1 | 1 |
+| Escaping | 17 | 0 | 2 | 1 |
 | `carve fmt` | 3 | 0 | 3 | 2 |
 | Diagnostics and lint | 26 | 0 | 0 | 3 |
 | Plus attachment | 3 | 0 | 0 | 0 |
-| **Total** | **155** | **6** | **6** | **45** |
+| **Total** | **155** | **6** | **7** | **45** |
 
-The document has 155 clauses, 6 of them marked with the word "Exception", and 51 examples, 6 generated and 45 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.
+The document has 155 clauses, 6 of them marked with the word "Exception", and 52 examples, 7 generated and 45 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.
