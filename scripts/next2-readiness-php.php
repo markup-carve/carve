@@ -695,15 +695,20 @@ function runCase(array $case): array
             case 'source-patch':
                 // applySourcePatch (C2-T-068); an engine commit without it reports the kind unsupported. The typed
                 // carve-php facade (carve-php#6885) offers it on `Carve`, not on the engine-tree `Engine`, and
-                // `SourcePatchReader` decodes the patch. A carve-php commit before the error table (C2-T-080) has no
-                // reason codes to compare, so it reports the kind unsupported.
+                // `SourcePatchReader` decodes the patch: from JSON text since carve-php 0.2.1 (carve#8042), from the
+                // decoded array before. A carve-php commit before the error table (C2-T-080) has no reason codes to
+                // compare, so it reports the kind unsupported.
                 $readerClass = 'MarkupCarve\\Carve\\SourcePatch\\SourcePatchReader';
                 $api = method_exists(Carve2::class, 'applySourcePatch') ? Carve2::class : TYPED_CARVE;
-                if (!method_exists($api, 'applySourcePatch') || !method_exists($readerClass, 'read')
+                $fromJson = method_exists($readerClass, 'fromJson');
+                if (!method_exists($api, 'applySourcePatch') || (!$fromJson && !method_exists($readerClass, 'read'))
                     || !enum_exists('MarkupCarve\\Carve\\SourcePatch\\SourcePatchErrorReason')) {
                     return ['unsupported' => 'applySourcePatch is not offered'];
                 }
-                return ['carve' => $api::applySourcePatch($source, (new $readerClass())->read($case['sourcePatch']))];
+                $patch = $fromJson
+                    ? (new $readerClass())->fromJson($case['sourcePatchJson'])
+                    : (new $readerClass())->read($case['sourcePatch']);
+                return ['carve' => $api::applySourcePatch($source, $patch)];
             case 'reversible-patch':
                 // applyReversibleTreePatch (C2-T-071); `ReversibleTreePatchReader` decodes the patch.
                 $readerClass = 'MarkupCarve\\Carve\\ReversiblePatch\\ReversibleTreePatchReader';
@@ -760,11 +765,14 @@ function runCase(array $case): array
 
 $input = stream_get_contents(STDIN);
 $cases = json_decode($input, true, 4096, JSON_THROW_ON_ERROR);
-// A reversible patch is read as JSON text, where an array decode would turn `{}` into a list.
+// Reversible and source patches are read as JSON text, where an array decode would turn `{}` into a list.
 foreach ($cases as $i => $case) {
     if (($case['kind'] ?? null) === 'reversible-patch') {
         $objects ??= json_decode($input, false, 4096, JSON_THROW_ON_ERROR);
         $cases[$i]['reversiblePatchJson'] = json_encode($objects[$i]->reversiblePatch, JSON_THROW_ON_ERROR);
+    } elseif (($case['kind'] ?? null) === 'source-patch' && array_key_exists('sourcePatch', $case)) {
+        $objects ??= json_decode($input, false, 4096, JSON_THROW_ON_ERROR);
+        $cases[$i]['sourcePatchJson'] = json_encode($objects[$i]->sourcePatch, JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     } elseif (($case['kind'] ?? null) === 'patch' && isset($case['patch'])) {
         $objects ??= json_decode($input, false, 4096, JSON_THROW_ON_ERROR);
         $cases[$i]['patchJson'] = json_encode($objects[$i]->patch, JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR);
