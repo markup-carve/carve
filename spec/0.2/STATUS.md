@@ -1167,3 +1167,11 @@ Examples `writer-48` and `writer-49` pin the first and second formatter passes f
 ## Engine gaps from a list quote around a multiline braced comment (#8068)
 
 Examples `writer-50` and `writer-51`, and their positioned tree fixtures, pin the first and second formatter passes under a quote nested in a list item (C2-W-003, C2-W-059, C2-W-088). At the readiness baseline heads, carve-js, carve-php and carve-rs fail both examples and both tree fixtures. The carve-js fix is PR 6522; the carve-php and carve-rs checklist lines of #8068 cover their ports.
+
+## Engine gaps from an output attribute name that starts with `_` (#7855)
+
+The ruling on #7855 (option A) lets an output attribute name of an extension renderer start with `_`, as an authored key may (C2-I-030, C2-X-033, C2-X-084). CC-3571 pins a written `_k` attribute; CC-3572 pins that a name starting with `-` still fails the check.
+
+- `carve-js`: refuses the `_k` name and writes the fallback (CC-3571).
+- `carve-php`: the same, where its structured output check is ported (CC-3571).
+- `carve-rs`: the same, where its structured output check is ported (CC-3571).
