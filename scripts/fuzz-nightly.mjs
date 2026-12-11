@@ -24,7 +24,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  agreementPattern, dateSeed, DEEP, family, LONG, mutate, noise, randomDocument, reduce, rng, signature,
+  agreementPattern, dateSeed, DEEP, family, formatComparisonKey, formatFindingOutput, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses,
 } from './lib/fuzz-nightly-gen.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -143,7 +143,6 @@ const treeKey = tree => {
 }
 const findingKeys = (source, diagnostics) => (diagnostics ?? [])
   .map(d => `${d.code}@${d.line ?? (d.range ? lineOf(source, d.range.startOffset) : '?')}`).sort()
-const LOSS = new Set(['structure-unspellable', 'field-unspellable', 'writer-refused'])
 
 /** One engine's view of one input: a value per comparison target. */
 function viewOf(engine, input, [parse, render, format, lint]) {
@@ -169,7 +168,7 @@ function viewOf(engine, input, [parse, render, format, lint]) {
     fmt: value(format, r => r.carve),
     lint: value(lint, r => findingKeys(input, r.diagnostics).join(' ')),
   }
-  view.loss = (format?.diagnostics ?? []).some(d => LOSS.has(d.code))
+  view.losses = writerLosses(format?.diagnostics)
   view.internal = internal
   view.ms = Math.max(...[parse, render, format, lint].map(r => r?.ms ?? 0))
   return view
@@ -191,7 +190,7 @@ function selfChecks(inputs, views) {
   const results = inputs.map(() => ({}))
   for (const engine of ENGINES) {
     const todo = inputs.map((input, i) => ({ i, view: views[i][engine] }))
-      .filter(({ view }) => typeof view.fmt === 'string' && !view.fmt.startsWith('ERR:') && !view.fmt.startsWith('CRASH:') && !view.loss && typeof view.tree === 'string' && !view.tree.startsWith('ERR:'))
+      .filter(({ view }) => typeof view.fmt === 'string' && !view.fmt.startsWith('ERR:') && !view.fmt.startsWith('CRASH:') && !view.losses.length && typeof view.tree === 'string' && !view.tree.startsWith('ERR:'))
     const again = runInputs(todo.map(({ view }) => view.fmt), [engine])
     todo.forEach(({ i, view }, k) => {
       const second = again[k][engine]
@@ -264,7 +263,9 @@ function nextSmallInput() {
 }
 
 // ---- reduction
-const crossPattern = (views, target) => agreementPattern(Object.fromEntries(ENGINES.map(e => [e, views[e][target]])))
+const crossPattern = (views, target) => agreementPattern(Object.fromEntries(ENGINES.map(e => [
+  e, target === 'fmt' ? formatComparisonKey(views[e]) : views[e][target],
+])))
 function patternFor(target, source) {
   if (CROSS.includes(target)) return crossPattern(runInputs([source])[0], target)
   if (target === 'stable' || target === 'roundtrip') {
@@ -366,7 +367,8 @@ const record = (target, pattern, input, extra = {}) => {
   const views = runInputs([reduced])[0]
   findings.push({
     target, pattern, origin: input.origin, mode: input.mode, applied: input.applied, reduced, ...extra,
-    outputs: Object.fromEntries(ENGINES.map(e => [e, CROSS.includes(target) ? views[e][target] : { fmt: views[e].fmt, internal: views[e].internal }])),
+    outputs: Object.fromEntries(ENGINES.map(e => [e, target === 'fmt' ? formatFindingOutput(views[e])
+      : CROSS.includes(target) ? views[e][target] : { fmt: views[e].fmt, internal: views[e].internal }])),
     signature: signature(target, pattern, reduced), family: family(target, pattern, reduced),
   })
 }

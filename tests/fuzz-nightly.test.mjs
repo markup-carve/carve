@@ -1,7 +1,7 @@
 // The pure half of the 0.2 nightly fuzz: generators, agreement, reduction and the issue plan.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { agreementPattern, DEEP, fence, LONG, mutate, noise, randomDocument, reduce, rng, signature } from '../scripts/lib/fuzz-nightly-gen.mjs'
+import { agreementPattern, DEEP, fence, formatComparisonKey, formatFindingOutput, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses } from '../scripts/lib/fuzz-nightly-gen.mjs'
 import { findingsOf, issueBody, issueTitle, plan, SIGNATURE_MARKER, signaturesIn } from '../scripts/lib/fuzz-nightly-issues.mjs'
 
 test('a seed gives the same inputs', () => {
@@ -29,6 +29,36 @@ test('agreement groups the participants by equal output', () => {
   assert.equal(agreementPattern({ js: 'a', php: 'a', rs: 'a' }), 'js,php,rs')
   assert.equal(agreementPattern({ js: 'a', php: 'b', rs: 'a' }), 'js,rs|php')
   assert.equal(agreementPattern({ js: 'a', php: undefined, rs: 'b' }), 'js|rs')
+})
+
+test('the two lone-CR reports agree by writer loss despite different nearest forms', () => {
+  const cases = [
+    { input: '\r%%\r^ Listing #: L\r', source: { js: '\r%%\r^ Listing #: L\r\n', php: '\r%%\r^ Listing #: L\r\n', rs: '\r\\%%\r^ Listing #: L\r\n' } },
+    { input: '|b|\r', source: { js: '\\|b|\r\n', php: '\\|b\\|\r\n', rs: '\\|b|\r\n' } },
+  ]
+  for (const { input, source } of cases) {
+    assert.ok(input.endsWith('\r'))
+    const views = Object.fromEntries(Object.entries(source).map(([engine, fmt]) => [engine, {
+      fmt, losses: writerLosses([{ code: 'field-unspellable', path: '/children/0/children/0/value' }]),
+    }]))
+    assert.notEqual(new Set(Object.values(source)).size, 1)
+    assert.equal(agreementPattern(Object.fromEntries(Object.entries(views).map(([e, v]) => [e, formatComparisonKey(v)]))), 'js,php,rs')
+  }
+})
+
+test('formatter comparison keeps losses distinct from success and from other losses', () => {
+  const loss = writerLosses([
+    { code: 'writer-refused', path: '/b' },
+    { code: 'field-unspellable', path: '/a' },
+    { code: 'unrelated', path: '/c' },
+  ])
+  assert.deepEqual(loss, [['field-unspellable', '/a'], ['writer-refused', '/b']])
+  assert.equal(formatComparisonKey({ fmt: 'first', losses: loss }), formatComparisonKey({ fmt: 'second', losses: [...loss].reverse().sort((a, b) => a[0].localeCompare(b[0])) }))
+  assert.notEqual(formatComparisonKey({ fmt: 'first', losses: loss }), formatComparisonKey({ fmt: 'first', losses: [] }))
+  assert.notEqual(formatComparisonKey({ fmt: 'first', losses: loss }), formatComparisonKey({ fmt: 'first', losses: [['field-unspellable', '/other']] }))
+  assert.notEqual(formatComparisonKey({ fmt: 'first', losses: [] }), formatComparisonKey({ fmt: 'second', losses: [] }))
+  assert.equal(formatComparisonKey({ fmt: undefined, losses: [] }), undefined)
+  assert.deepEqual(formatFindingOutput({ fmt: 'nearest', losses: loss }), { source: 'nearest', losses: loss })
 })
 
 test('reduction keeps the finding and drops what it does not need', () => {
