@@ -15,9 +15,27 @@ Releases before 0.1.6 are archived in
 - Node identity is a core `id` field in AST 3.0; readers refuse older tree majors and `carve.identity` declarations, while `migrate-ast` converts stored trees (#7785).
 - A lone `+` at column 0 directly under a list item or quote attaches the next block, and `- +` starts an item on the next line; descriptions and footnotes are no hosts (C2-B-240 to C2-B-253, #7680). Source that used such a line as text changes shape: escape it as `\+`.
 - The writer follows the ordered Stage B escape procedure, so `carve fmt` writes different escapes for some inputs; the tree is unchanged (#7613, #7635, #7644, #7655, #7659, #7684, #7714). Pin the engine version where CI runs `carve fmt --check`.
+- The inline spoiler holds its bracket content in `children`, which its renderer writes, with a copy in its fallback (C2-X-064, CC-3542 to CC-3546, #8016). Trees stored from 0.2.0 carry empty `children`; the upgrade guide (Part 8) shows both shapes.
+- Source ranges are `startOffset`/`endOffset` everywhere: layout sidecar entries and source patch edits drop `startByte`/`endByte`. Resolver error causes and include cause names are kebab-case (`not-found`, `outside-root`, `unreadable`, `non-text`), and `continuationStyle` `marker_line` becomes `marker-line` (C2-L-009, C2-L-012, C2-T-068, C2-N-007, C2-L-025, #8045). No alias; see Part 9 of the upgrade guide.
+- `carve import` writes the nearest source and exits 0 on a `field-unspellable` or `structure-unspellable` loss, reporting it on standard error. It fails only under `--strict-losses` or on a `writer-refused` block group (C2-T-034, C2-W-133, #7845). Pipelines that relied on exit 1 pass `--strict-losses` (Part 5).
+- Extension renderers return structured output (`element`, `text`, `fragment`, `content`, `raw`) that the host checks and serializes; output that fails the check is a failed renderer. The extension host contract is frozen as of 0.2.1 (C2-X-034, C2-X-083 to C2-X-085, #7848; Part 6).
+- `ImportLimitError` names the `option` (`maxNodes` or `maxDepth`) and the caller's numeric budget as `limit`; HTML import keeps caller-set `maxDepth` (C2-M-114, C2-T-080, #8004; Part 7).
+- An `--include-root` that is empty or names no directory is refused with `usage` before any document is read (C2-T-018, CC-3433 to CC-3437, #7878).
+- `write` and `writeWithDiagnostics` refuse a layout sidecar that the schema, C2-L-008 or C2-L-058 rejects with `CarveLayoutError` and write nothing (C2-W-001, C2-L-058, #7867).
+- `labels` refuses a key that is neither a core label key nor a qualified extension name, and the block spoiler reads its own `carve.spoilerBlock` label (C2-H-125, #8076, #8049).
 
 ### Fixes
 
+- The writer's Stage B repair (C2-W-088) runs a kind rescue before it reports a loss, repeats the requested repairs after it, reaches every C2-W-125 placement, and escapes a whole chain of braced closers in one text node, so sources that reported a loss in 0.2.0 now write and read back (#7877, #7880, #7886, #7896, #7907, #7912, #7920, #7926, #8018, #8024, #8033).
+- Writer cases: a braced comment opener before a line break takes no space (C2-W-022, #7905), a continuation fragment ending in a hard break stays on its row (C2-W-067, #7911), multiline braced comments in quotes and list items format to themselves (#8062, #8071), and a ruled code span line break (#8093).
+- Clause cases pin brace lines below escaped fences and after the column-0 plus (#7811, #7916, #7924, #7925, #7939, #7940, #7948, #7949, #8032), notes and closers at the depth cap (#7928, #7934, #7944, #7946, #7997), and writer escape rows around reported kinds, early-closed pairs, line blocks and braced openers (#7932, #7967, #7977, #7992, #7996, #8006, #8015, #8026, #8073).
+- Clause cases pin snippet and reference shapes: a bracket in a snippet definition, a footnote reference in a used snippet, references in a claimed div, and attribute snippet text loss (#7908, #7917, #8017, #8048).
+- A cross-reference that a profile degrades draws on the derived-text budget and falls back to its key past it (C2-H-201, CC-3524, #7994).
+- A parser-inserted HTML element reports its diagnostic range at the source token that caused it (C2-M-081, CC-3573, #8081).
+- Lint bracket pairing skips brackets inside formed attribute values, and an empty span attribute run is pinned (C2-W-107, #8085, #8086).
+- Extension output attribute names may start with `_`, so an authored `_` key no longer turns a claimed node into its fallback (C2-X-084, CC-3571, #8076).
+- Layout and import results name their tree field `tree`, not `document` (C2-T-005, C2-T-076, #7805).
+- The GFM table-shaped paragraph import fixture expects the 0.2.0 output (#7998).
 - C2-X-074 names the hex forms `carve.colorSwatch` accepts: 3, 4, 6 or 8 digits in either case, with alpha in the 4- and 8-digit forms; CC-3558 pins them (#8030).
 - Djot image references to a heading use its native id in shared import fixtures (#7758).
 - A CRLF Djot attribute line reports no removed soft break in the shared import fixtures (#7759).
@@ -41,8 +59,16 @@ Releases before 0.1.6 are archived in
 
 ### Improvements
 
+- `data/errors.json` lists the fields and `reason` codes of the 13 typed errors, and new clause C2-T-080 binds engines to them; refusal cases may pin `reason`, `option`, `limit` and more (#7850).
+- `--version` writes `<engine> <version>`, `-h` and `-V` work on every command, and engine-only flags are listed as `engine_flags` in `data/cli.json` (C2-T-081, C2-T-008, C2-T-003, #7852).
+- Lint entries come in source-position order (C2-W-164, #7903), and a plain-text lint line from an included file ends with `(included from FILE:LINE:COLUMN)` (C2-T-019, #7931).
+- `renderDiff` alignment has a 4,000,000 pair budget, a whole inserted or deleted item holding blocks is marked block by block, and new DR cases cover endnotes, cross-references, code, table cells, degraded lists and blocks that render nothing (C2-H-220, C2-H-221, #7971, #7987, #7951, #7957, #7958, #7963, #7968, #7980, #7993).
+- `data/node-slots.json` gives every slot a kind (`inlines`, `blocks`, `node`, `nodes`, `extension`, `metadata`) for writer and importer walks (C2-A-026, #7845).
+- Extension matchers receive the claimed core node and its source record (C2-X-007, C2-X-009, C2-X-011, C2-X-080, CC-3537, #8005).
+- Shared import fixtures harvest the engines' BBCode tests and add Djot, GFM and BBCode cases for list ownership and columns, comment runs, note-call attributes, escaped braces, whitespace-only code lines, fence lines, block tags in table cells and nested marks (#7814, #7834, #7819, #7824, #7829, #7831, #7901, #7904, #7906, #7914, #7918, #7972, #8072).
+- Upgrade guide PHP examples use carve-php's final public namespaces and typed options (#8028, #8038).
 - Shared import fixtures drop document-level import provenance from fifteen ticket rows, which the fixture contract leaves out (#8007).
-- `data/cli.json` lists the engine-only commands `call` and `region` in a new `engine_commands` list (#7889).
+- `data/cli.json` lists the engine-only commands `call` and `region` in a new `engine_commands` list (#7889, #8000).
 - The GFM linked image reference import fixture is covered by the shared ratchet (#7750).
 - A staged tree-summary case covers a move between reordered parents (#7757).
 - Shared import fixtures retire Rust reference-link holds (#7768).
