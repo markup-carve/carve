@@ -1100,6 +1100,25 @@ Written:
 
 **C2-W-154** A top-level paragraph whose first line would read as a typed opener, as an em dash node with the source `---` followed by a format name does, cannot be kept by an escape, since a backslash would turn the dash into text (C2-W-152). Its first line is written indented by one space, which C2-B-232 leaves as text: the paragraph `---yaml`, `k: v`, `---` after a paragraph `a` is written `a`, a blank line, ` ---yaml`, `k: v`, `---`. After a list, a paragraph with an attribute line keeps that spelling, since the attribute line closes the list. Without one, the indented line below a blank line would be a block of the last item, so the spelling depends on the block the list ends on. Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line: the opener closes the list and stays text (C2-B-026, C2-B-232). Where it takes a lazy line, as an open paragraph or a quote does, the opener without a blank line is a lazy line of that block (C2-B-232, C2-B-024), so a list is then written under C2-W-155. A footnote or a description follows the same rules as a list, with the block it ends on deciding the spelling. A description list that ends in a block that takes a lazy line is written under C2-W-155; a footnote that ends in one has no spelling there.
 
+
+A term at the end of a description list takes no lazy line (C2-B-069, C2-B-234). The following typed-opener paragraph therefore uses the direct spelling (C2-W-154).
+
+Example 52 (generated)
+
+Input:
+
+```carve
+:: t
+---l
+```
+
+Written:
+
+```carve
+:: t
+---l
+```
+
 **C2-W-155** Where such a paragraph follows a list whose last block takes a lazy line, every line of the list is written indented by one space, and the paragraph follows it below a blank line with its first line indented by one space, which leaves it outside the item: the list `- b` and the paragraph `---yaml`, `k: v`, `---` are written ` - b`, a blank line, ` ---yaml`, `k: v`, `---`. A description list whose last block takes a lazy line is written the same way: the description list `:: t`, `: d` and that paragraph are written ` :: t`, ` : d`, a blank line, ` ---yaml`, `k: v`, `---`. That spelling holds while the indented list stays top-level. Where the block directly above it is a list, a description list or a footnote, the indented list stands past that container's marker column and, below the blank line, belongs to it, and the paragraph with it (C2-B-025, C2-B-026). A line comment between them changes nothing, since a comment-only line closes no container (C2-B-137). The container is closed only by a comment block between them, whose opener at column 0 it does not own (C2-B-014, C2-B-026), by a region marker line, which is no comment-only line and closes every container that does not own it (C2-B-137, C2-W-034), or by the line comment of C2-W-123, which ends it with its open fence. The writer then takes the smallest departure that keeps the tree (C2-W-005), in this order. Where the written list starts with an attribute line, that line stands at column 0: it closes the container above (C2-B-097) and still applies to the list (C2-B-091), and the other lines stay indented. Otherwise, where the block above is a list or a description list, that block is written indented by one space as well, and the same test applies to it and the block directly above it. Otherwise, as below a footnote, which has no indented spelling, the paragraph has no spelling there, and the writer reports `structure-unspellable` at its path (C2-W-117). The writer adds no attribute the tree lacks. After the footnote `[^n]: x`, the list `- b` with the class `c` and that paragraph are written `{.c}`, ` - b`, a blank line, ` ---yaml`, `k: v`, `---`, while the same list without the class has no spelling. After the description list `:: t`, `: d`, the list `- b` and that paragraph are written ` :: t`, ` : d`, a blank line, ` - b`, a blank line, ` ---yaml`, `k: v`, `---`. A line comment other than a region marker that stands between the blocks, or between a list and the paragraph, and that C2-W-122 does not spell is written at column 0 (C2-W-059), and the writer reports `structure-unspellable` at its path. Its loss changes the spelling of no other block, so the blocks around it are written as without it: after the list `- a`, the line comment `c`, the list `* b` and that paragraph are written ` - a`, a blank line, `%% c`, a blank line, ` * b`, a blank line, ` ---yaml`, `k: v`, `---`, and only the comment is reported. With the class `c` on the list `* b`, the attribute line stands above the comment (C2-W-122) and nothing is lost: `- a`, a blank line, `{.c}`, `%% c`, ` * b`, a blank line, ` ---yaml`, `k: v`, `---`.
 
 **C2-W-099** A text line that holds only underscores, or one hyphen, is written as it is and needs no escape: it is not a thematic break (C2-B-159). A text run of two or more hyphens that would read as dashes is written with every second hyphen escaped, starting with the second, on any line, as in `-\-` and `-\--` (C2-I-111, C2-W-095): that leaves no two bare hyphens side by side and adds no escape that is not needed (C2-W-088). The escape also keeps three hyphens on line 1 from opening frontmatter (C2-B-161). Where the first block of the document would read as another tree on line 1 and reads as itself below a blank line, as a paragraph that holds only an em dash node with the source `---` does (C2-B-161), the output starts with one blank line. Formatting that output again gives the same bytes.
@@ -1742,10 +1761,10 @@ Totals over the 82 clauses: 28 ported, 8 simplified, 6 removed, 40 out of scope.
 | Canonical forms: tables | 13 | 0 | 2 | 2 |
 | Canonical forms: inline | 15 | 1 | 0 | 2 |
 | The sidecar | 6 | 0 | 0 | 1 |
-| Escaping | 17 | 0 | 1 | 1 |
+| Escaping | 17 | 0 | 2 | 1 |
 | `carve fmt` | 3 | 0 | 3 | 2 |
 | Diagnostics and lint | 26 | 0 | 0 | 3 |
 | Plus attachment | 3 | 0 | 0 | 0 |
-| **Total** | **155** | **6** | **6** | **45** |
+| **Total** | **155** | **6** | **7** | **45** |
 
-The document has 155 clauses, 6 of them marked with the word "Exception", and 51 examples, 6 generated and 45 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.
+The document has 155 clauses, 6 of them marked with the word "Exception", and 52 examples, 7 generated and 45 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.
