@@ -2607,6 +2607,7 @@
     "clauses/import/CC-2679": "07e2cb7124156a6e",
     "clauses/import/CC-2680": "9f543644bf6fc836",
     "clauses/import/CC-2681": "b3b6e38863ced32c",
+    "clauses/import/CC-3573": "9de30e58392576ae",
     "examples/render/syntax-blocks-1": "e8fa59723ee6544d",
     "examples/render/syntax-blocks-2": "6786111604464735",
     "examples/render/syntax-blocks-3": "4517290d2293a0fa",
@@ -4151,6 +4152,7 @@
   },
   "caseFailures": {
     "js": {
+      "clauses/import/CC-3573": "fail",
       "clauses/parse/CC-557": "fail",
       "clauses/parse/CC-629": "fail",
       "clauses/lint/CC-2336": "fail"
@@ -4166,6 +4168,7 @@
       "clauses/import/CC-2679": "fail",
       "clauses/import/CC-2680": "fail",
       "clauses/import/CC-2681": "fail",
+      "clauses/import/CC-3573": "fail",
       "examples/import/import-gfm-escaped-pipe-footnote-6031": "fail",
       "examples/import/import-djot-malformed-nested-image-6029": "fail",
       "clauses/export/REG-7244": "fail",
@@ -4186,6 +4189,7 @@
       "clauses/import/CC-2664": "fail",
       "clauses/import/CC-2665": "fail",
       "clauses/import/CC-2666": "fail",
+      "clauses/import/CC-3573": "fail",
       "examples/import/import-gfm-escaped-pipe-footnote-6031": "fail",
       "clauses/export/REG-7244": "fail",
       "clauses/export/REG-7246-REF": "fail",
@@ -4198,7 +4202,7 @@
     "js": {
       "clauses": {
         "pass": 2604,
-        "fail": 3,
+        "fail": 4,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 0
@@ -4242,7 +4246,7 @@
     "php": {
       "clauses": {
         "pass": 2584,
-        "fail": 18,
+        "fail": 19,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 5
@@ -4279,7 +4283,7 @@
     "rs": {
       "clauses": {
         "pass": 2605,
-        "fail": 21,
+        "fail": 22,
         "unsupported": 0,
         "excluded": 0,
         "engineLocal": 10
