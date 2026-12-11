@@ -30,12 +30,12 @@ test('release ratio comes from the benchmark operation policy', () => {
   assert.throws(() => releaseLimit({ limits: {} }, 'php'))
 })
 
-test('source render charges the released parse and render shares separately', () => {
+test('source render sends measured counts and operation to the benchmark gate', () => {
   const policy = { limits: { ratio: 1.1, ratioByEngineOperation: { php: { parse: 1.6 } } } }
-  assert.equal(sourceRenderLimit(policy, 'php', 10_000_000, 5_000_000), 1.35)
-  assert.equal(sourceRenderLimit(policy, 'php', 10_000_000, 2_000_000), 1.2)
-  assert.equal(sourceRenderLimit(policy, 'php', 10_000_000, null), 1.1)
-  assert.equal(sourceRenderLimit(policy, 'php', 10_000_000, 12_000_000), 1.1)
-  assert.equal(sourceRenderLimit(policy, 'js', 10_000_000, 5_000_000), 1.1)
-  assert.equal(releaseVerdict(13_600_000, 10_000_000, sourceRenderLimit(policy, 'php', 10_000_000, 5_000_000)), 'main/release = 1.36 > 1.35')
+  const calls = []
+  const benchmarkLimit = (...args) => { calls.push(args); return 1.27 }
+  const limit = sourceRenderLimit(policy, 'php', 10_000_000, 5_000_000, benchmarkLimit)
+  assert.equal(limit, 1.27)
+  assert.deepEqual(calls, [[policy.limits, 'php', 'render', 10_000_000, 5_000_000, 'instructions']])
+  assert.equal(releaseVerdict(13_600_000, 10_000_000, limit), 'main/release = 1.36 > 1.27')
 })

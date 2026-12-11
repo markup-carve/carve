@@ -8,8 +8,8 @@ import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { LONG } from './lib/fuzz-nightly-gen.mjs'
 
 export const SIZES = [2048, 8192, 32768]
@@ -40,19 +40,14 @@ export function releaseLimit(policy, engine, operation = OPERATION) {
   return ratio
 }
 
-// Match carve-bench's source-string render budget: charge the released parse
-// share at its operation limit and the remaining share at the render limit.
-export function sourceRenderLimit(policy, engine, releaseRender, releaseParse) {
-  const normal = releaseLimit(policy, engine)
-  const parse = releaseLimit(policy, engine, 'parse')
-  if (parse === policy.limits.ratio || !(releaseParse > 0) || !(releaseRender > releaseParse)) return normal
-  return (parse * releaseParse + normal * (releaseRender - releaseParse)) / releaseRender
+export function sourceRenderLimit(policy, engine, releaseRender, releaseParse, benchmarkLimit) {
+  return benchmarkLimit(policy.limits, engine, OPERATION, releaseRender, releaseParse, 'instructions')
 }
 
 export function releaseVerdict(main, release, limit) {
   if (!Number.isFinite(main) || !Number.isFinite(release) || main <= 0 || release <= 0) return 'invalid instruction count'
   return main > release * limit
-    ? `main/release = ${(main / release).toFixed(2)} > ${limit}`
+    ? `main/release = ${(main / release).toFixed(2)} > ${limit.toFixed(2)}`
     : null
 }
 
@@ -133,8 +128,10 @@ function measureCell(run, files, size, counter, directory) {
   return { instructions: workInstructions(raw.instructions, run.baseline), output: raw.output }
 }
 
-function main() {
-  const policy = JSON.parse(readFileSync(resolve(option('policy', 'bench-policy/perf/config.json')), 'utf8'))
+async function main() {
+  const policyPath = resolve(option('policy', 'bench-policy/perf/config.json'))
+  const policy = JSON.parse(readFileSync(policyPath, 'utf8'))
+  const { cellRatioLimit } = await import(pathToFileURL(join(dirname(policyPath), 'gate.mjs')).href)
   const commands = {
     js: {
       main: ['node', ...JS_NODE_FLAGS, resolve('scripts/perf-gate-js-warm.mjs'), exposedJsCliPath(resolve(option('js-main', 'engines/carve-js/dist/cli.js')))],
@@ -236,7 +233,7 @@ function main() {
           }
         }
         row.sameOutput[size] = outputs.main !== undefined && outputs.main === outputs.release
-        row.limit[size] = sourceRenderLimit(policy, engine, row.release[size], row.releaseParse[size])
+        row.limit[size] = sourceRenderLimit(policy, engine, row.release[size], row.releaseParse[size], cellRatioLimit)
         const problem = row.sameOutput[size] ? releaseVerdict(row.main[size], row.release[size], row.limit[size]) : null
         row.ratio[size] = row.release[size] > 0 ? row.main[size] / row.release[size] : null
         if (problem) row.failures.push(`${size}: ${problem}`)
@@ -301,5 +298,5 @@ function main() {
 }
 
 if (fileURLToPath(import.meta.url) === resolve(process.argv[1] ?? '')) {
-  try { main() } catch (error) { console.error(`perf-gate: ${error.stack ?? error}`); process.exitCode = 2 }
+  main().catch(error => { console.error(`perf-gate: ${error.stack ?? error}`); process.exitCode = 2 })
 }
