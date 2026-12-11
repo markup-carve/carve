@@ -136817,7 +136817,8 @@
    "input": "*x*{title=\"[\"} ]{#?}\n",
    "options": {},
    "expected": {
-    "diagnostics": []
+    "diagnostics": [],
+    "diagnosticsComplete": true
    },
    "from": []
   },
@@ -136833,7 +136834,8 @@
    "input": "[x]{title=\"[\"}{} ]{#?}\n",
    "options": {},
    "expected": {
-    "diagnostics": []
+    "diagnostics": [],
+    "diagnosticsComplete": true
    },
    "from": []
   }

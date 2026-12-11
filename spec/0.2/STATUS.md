@@ -1182,7 +1182,8 @@ The #8042 decision makes a label key that is neither a core key nor a qualified 
 
 ## Engine gaps from a formed value followed by an empty block (#8083)
 
-CC-8084 pins the span run `[x]{title="["}{}` followed by ` ]{#?}`. The empty block stays attached to the span under C2-I-040, and the value bracket stays outside the lint pair scan under C2-W-107.
+CC-8083 pins a formed value bracket that does not pair with later text. CC-8084 adds a glued empty block to the span run. The empty block stays attached under C2-I-040, and both value brackets stay outside the lint pair scan under C2-W-107.
 
-- `carve-js`: reports `inline-attribute-as-text`; carve-js#6528 fixes the run.
-- `carve-rs`: reports the same warning on main; carve-rs#5861 has the value mask under review.
+- `carve-js`: reports `inline-attribute-as-text` for both cases; carve-js#6528 fixes them.
+- `carve-php`: reports the warning for CC-8083; carve-php#7322 fixes it.
+- `carve-rs`: reports the warning for CC-8084 on main; carve-rs#5861 has the value mask under review.
