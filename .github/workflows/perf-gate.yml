@@ -24,6 +24,10 @@ jobs:
       CARGO_BUILD_JOBS: 4
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: markup-carve/carve-bench
+          path: bench-policy
       - name: Find latest published engine versions
         id: releases
         env:
@@ -75,6 +79,7 @@ jobs:
         run: |
           MAIN_REF=$(git -C engines/carve-${{ matrix.engine }} rev-parse HEAD)
           node scripts/perf-gate.mjs \
+            --policy=bench-policy/perf/config.json \
             --engines=${{ matrix.engine }} --main-ref="$MAIN_REF" --release-ref="$RELEASE_REF" \
             --js-main=engines/carve-js/dist/cli.js --js-release=engines/carve-js-release/dist/cli.js \
             --php-main=engines/carve-php/bin/carve --php-release=engines/carve-php-release/bin/carve \

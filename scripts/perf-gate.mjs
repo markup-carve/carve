@@ -14,8 +14,7 @@ import { LONG } from './lib/fuzz-nightly-gen.mjs'
 
 export const SIZES = [2048, 8192, 32768]
 export const GROWTH_LIMIT = 4.8
-export const RELEASE_MARGIN = 1.15
-export const RELEASE_FLOOR = 200_000
+export const OPERATION = 'render'
 export const JS_COLD_SIGNAL = 50_000_000
 // --predictable makes V8 single-threaded and deterministic (otherwise a run
 // varies by ~5M instructions). --jitless keeps tier-up from moving a call's
@@ -34,10 +33,17 @@ export function verdict(cells) {
   return problems
 }
 
-export function releaseVerdict(main, release) {
+export function releaseLimit(policy, engine, operation = OPERATION) {
+  const limits = policy?.limits
+  const ratio = limits?.ratioByEngineOperation?.[engine]?.[operation] ?? limits?.ratio
+  if (!Number.isFinite(ratio) || ratio <= 0) throw new Error(`invalid ${engine} ${operation} release ratio in benchmark policy`)
+  return ratio
+}
+
+export function releaseVerdict(main, release, limit) {
   if (!Number.isFinite(main) || !Number.isFinite(release) || main <= 0 || release <= 0) return 'invalid instruction count'
-  return main > release * RELEASE_MARGIN + RELEASE_FLOOR
-    ? `main/release = ${(main / release).toFixed(2)} > ${RELEASE_MARGIN} plus ${RELEASE_FLOOR} instructions`
+  return main > release * limit
+    ? `main/release = ${(main / release).toFixed(2)} > ${limit}`
     : null
 }
 
@@ -119,6 +125,7 @@ function measureCell(run, files, size, counter, directory) {
 }
 
 function main() {
+  const policy = JSON.parse(readFileSync(resolve(option('policy', 'bench-policy/perf/config.json')), 'utf8'))
   const commands = {
     js: {
       main: ['node', ...JS_NODE_FLAGS, resolve('scripts/perf-gate-js-warm.mjs'), exposedJsCliPath(resolve(option('js-main', 'engines/carve-js/dist/cli.js')))],
@@ -165,7 +172,7 @@ function main() {
   }
   const report = {
     counter, sizes: SIZES, refs: { main: option('main-ref', 'unknown'), release: option('release-ref', 'unknown') },
-    limits: { growth: GROWTH_LIMIT, releaseMargin: RELEASE_MARGIN, releaseFloor: RELEASE_FLOOR },
+    limits: { growth: GROWTH_LIMIT, operation: OPERATION, releaseRatioByEngine: {} },
     rows: [], failures: [], baselineUnavailable: [],
   }
   const baselines = {}
@@ -183,6 +190,8 @@ function main() {
       return [size, file]
     }))
     for (const engine of engineFilter) {
+      const releaseRatio = releaseLimit(policy, engine)
+      report.limits.releaseRatioByEngine[engine] = releaseRatio
       const runs = Object.fromEntries(['main', 'release'].map(version =>
         [version, { engine, command: commands[engine][version], baseline: baselines[`${engine}.${version}`] }]))
       const row = { family, engine, bytes: {}, main: {}, release: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [] }
@@ -205,7 +214,7 @@ function main() {
           }
         }
         row.sameOutput[size] = outputs.main !== undefined && outputs.main === outputs.release
-        const problem = row.sameOutput[size] ? releaseVerdict(row.main[size], row.release[size]) : null
+        const problem = row.sameOutput[size] ? releaseVerdict(row.main[size], row.release[size], releaseRatio) : null
         row.ratio[size] = row.release[size] > 0 ? row.main[size] / row.release[size] : null
         if (problem) row.failures.push(`${size}: ${problem}`)
       }
@@ -244,7 +253,7 @@ function main() {
         const hardFailures = row.failures.filter(problem => problem.startsWith('main') && !problem.includes('32k/8k'))
         const confirmed = [...hardFailures]
         for (const size of SIZES) {
-          const votes = rounds.filter(round => round[size].sameOutput && releaseVerdict(round[size].main, round[size].release)).length
+          const votes = rounds.filter(round => round[size].sameOutput && releaseVerdict(round[size].main, round[size].release, releaseRatio)).length
           if (votes >= 2) confirmed.push(`${size}: release regression in ${votes}/3 rounds; ratios ${rounds.map(round => round[size].ratio?.toFixed(2) ?? 'n/a').join('/')}`)
         }
         const growthVotes = rounds.filter(round => verdict({
