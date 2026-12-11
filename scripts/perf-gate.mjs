@@ -8,14 +8,13 @@ import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { LONG } from './lib/fuzz-nightly-gen.mjs'
 
 export const SIZES = [2048, 8192, 32768]
 export const GROWTH_LIMIT = 4.8
-export const RELEASE_MARGIN = 1.15
-export const RELEASE_FLOOR = 200_000
+export const OPERATION = 'render'
 export const JS_COLD_SIGNAL = 50_000_000
 // --predictable makes V8 single-threaded and deterministic (otherwise a run
 // varies by ~5M instructions). --jitless keeps tier-up from moving a call's
@@ -34,10 +33,21 @@ export function verdict(cells) {
   return problems
 }
 
-export function releaseVerdict(main, release) {
+export function releaseLimit(policy, engine, operation = OPERATION) {
+  const limits = policy?.limits
+  const ratio = limits?.ratioByEngineOperation?.[engine]?.[operation] ?? limits?.ratio
+  if (!Number.isFinite(ratio) || ratio <= 0) throw new Error(`invalid ${engine} ${operation} release ratio in benchmark policy`)
+  return ratio
+}
+
+export function sourceRenderLimit(policy, engine, releaseRender, releaseParse, benchmarkLimit) {
+  return benchmarkLimit(policy.limits, engine, OPERATION, releaseRender, releaseParse, 'instructions')
+}
+
+export function releaseVerdict(main, release, limit) {
   if (!Number.isFinite(main) || !Number.isFinite(release) || main <= 0 || release <= 0) return 'invalid instruction count'
-  return main > release * RELEASE_MARGIN + RELEASE_FLOOR
-    ? `main/release = ${(main / release).toFixed(2)} > ${RELEASE_MARGIN} plus ${RELEASE_FLOOR} instructions`
+  return main > release * limit
+    ? `main/release = ${(main / release).toFixed(2)} > ${limit.toFixed(2)}`
     : null
 }
 
@@ -118,7 +128,10 @@ function measureCell(run, files, size, counter, directory) {
   return { instructions: workInstructions(raw.instructions, run.baseline), output: raw.output }
 }
 
-function main() {
+async function main() {
+  const policyPath = resolve(option('policy', 'bench-policy/perf/config.json'))
+  const policy = JSON.parse(readFileSync(policyPath, 'utf8'))
+  const { cellRatioLimit } = await import(pathToFileURL(join(dirname(policyPath), 'gate.mjs')).href)
   const commands = {
     js: {
       main: ['node', ...JS_NODE_FLAGS, resolve('scripts/perf-gate-js-warm.mjs'), exposedJsCliPath(resolve(option('js-main', 'engines/carve-js/dist/cli.js')))],
@@ -133,6 +146,9 @@ function main() {
       release: [resolve(option('rs-release', 'engines/carve-rs-release/target/release/carve'))],
     },
   }
+  const phpReleaseDir = resolve(option('php-release', 'engines/carve-php-release/bin/carve'), '..', '..')
+  const phpParseRelease = ['php', '-d', 'opcache.enable_cli=1', '-d', 'memory_limit=1G',
+    resolve('scripts/perf-gate-php-parse.php'), join(phpReleaseDir, 'vendor/autoload.php')]
   const familyFilter = option('families', '').split(',').filter(Boolean)
   const families = Object.entries(LONG).filter(([name]) => !familyFilter.length || familyFilter.includes(name))
   if (!families.length || familyFilter.some(name => !(name in LONG))) throw new Error('unknown or empty family selection')
@@ -165,7 +181,7 @@ function main() {
   }
   const report = {
     counter, sizes: SIZES, refs: { main: option('main-ref', 'unknown'), release: option('release-ref', 'unknown') },
-    limits: { growth: GROWTH_LIMIT, releaseMargin: RELEASE_MARGIN, releaseFloor: RELEASE_FLOOR },
+    limits: { growth: GROWTH_LIMIT, operation: OPERATION, releaseRatioByEngine: {} },
     rows: [], failures: [], baselineUnavailable: [],
   }
   const baselines = {}
@@ -176,6 +192,7 @@ function main() {
   for (const engine of engineFilter.filter(name => name !== 'js')) for (const version of ['main', 'release']) {
     baselines[`${engine}.${version}`] = measure(commands[engine][version], empty, counter, directory).instructions
   }
+  if (engineFilter.includes('php')) baselines.phpParseRelease = measure(phpParseRelease, empty, counter, directory).instructions
   for (const [family, make] of families) {
     const files = Object.fromEntries(SIZES.map(size => {
       const file = join(directory, `${family}-${size}.crv`)
@@ -183,11 +200,22 @@ function main() {
       return [size, file]
     }))
     for (const engine of engineFilter) {
+      const releaseRatio = releaseLimit(policy, engine)
+      report.limits.releaseRatioByEngine[engine] = releaseRatio
       const runs = Object.fromEntries(['main', 'release'].map(version =>
         [version, { engine, command: commands[engine][version], baseline: baselines[`${engine}.${version}`] }]))
-      const row = { family, engine, bytes: {}, main: {}, release: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [] }
+      const row = { family, engine, bytes: {}, main: {}, release: {}, releaseParse: {}, limit: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [] }
       for (const size of SIZES) {
         row.bytes[size] = Buffer.byteLength(readFileSync(files[size]))
+        if (engine === 'php') {
+          try {
+            row.releaseParse[size] = workInstructions(measure(phpParseRelease, files[size], counter, directory).instructions, baselines.phpParseRelease)
+          } catch (error) {
+            row.releaseParse[size] = null
+            row.baselineUnavailable.push(size)
+            report.baselineUnavailable.push({ family, engine, size, reason: `release parse: ${error.message}` })
+          }
+        }
         const outputs = {}
         // Interleave main/release so any counter drift affects both versions.
         for (const version of ['main', 'release']) {
@@ -205,7 +233,8 @@ function main() {
           }
         }
         row.sameOutput[size] = outputs.main !== undefined && outputs.main === outputs.release
-        const problem = row.sameOutput[size] ? releaseVerdict(row.main[size], row.release[size]) : null
+        row.limit[size] = sourceRenderLimit(policy, engine, row.release[size], row.releaseParse[size], cellRatioLimit)
+        const problem = row.sameOutput[size] ? releaseVerdict(row.main[size], row.release[size], row.limit[size]) : null
         row.ratio[size] = row.release[size] > 0 ? row.main[size] / row.release[size] : null
         if (problem) row.failures.push(`${size}: ${problem}`)
       }
@@ -244,8 +273,8 @@ function main() {
         const hardFailures = row.failures.filter(problem => problem.startsWith('main') && !problem.includes('32k/8k'))
         const confirmed = [...hardFailures]
         for (const size of SIZES) {
-          const votes = rounds.filter(round => round[size].sameOutput && releaseVerdict(round[size].main, round[size].release)).length
-          if (votes >= 2) confirmed.push(`${size}: release regression in ${votes}/3 rounds; ratios ${rounds.map(round => round[size].ratio?.toFixed(2) ?? 'n/a').join('/')}`)
+          const votes = rounds.filter(round => round[size].sameOutput && releaseVerdict(round[size].main, round[size].release, row.limit[size])).length
+          if (votes >= 2) confirmed.push(`${size}: release regression in ${votes}/3 rounds; limit ${row.limit[size].toFixed(2)}; ratios ${rounds.map(round => round[size].ratio?.toFixed(2) ?? 'n/a').join('/')}`)
         }
         const growthVotes = rounds.filter(round => verdict({
           2048: round[2048].main, 8192: round[8192].main, 32768: round[32768].main,
@@ -255,7 +284,7 @@ function main() {
       }
       if (row.failures.length) report.failures.push({ family, engine, problems: row.failures })
       report.rows.push(row)
-      console.log(`${engine} ${family}: main ${SIZES.map(s => row.main[s]).join('/')} release ${SIZES.map(s => row.release[s]).join('/')} ratio ${SIZES.map(s => row.ratio[s]?.toFixed(2) ?? 'n/a').join('/')} same-output ${SIZES.map(s => row.sameOutput[s] ? 'yes' : 'no').join('/')} ${row.failures.length ? `FAIL ${row.failures.join('; ')}` : row.baselineUnavailable.length ? `BASELINE UNAVAILABLE ${row.baselineUnavailable.join(',')}` : 'PASS'}`)
+      console.log(`${engine} ${family}: main ${SIZES.map(s => row.main[s]).join('/')} release ${SIZES.map(s => row.release[s]).join('/')} ratio ${SIZES.map(s => row.ratio[s]?.toFixed(2) ?? 'n/a').join('/')} limit ${SIZES.map(s => row.limit[s]?.toFixed(2) ?? 'n/a').join('/')} same-output ${SIZES.map(s => row.sameOutput[s] ? 'yes' : 'no').join('/')} ${row.failures.length ? `FAIL ${row.failures.join('; ')}` : row.baselineUnavailable.length ? `BASELINE UNAVAILABLE ${row.baselineUnavailable.join(',')}` : 'PASS'}`)
     }
   }
   const unavailableCells = new Set(report.baselineUnavailable.map(cell => `${cell.engine}.${cell.family}.${cell.size}`)).size
@@ -269,5 +298,5 @@ function main() {
 }
 
 if (fileURLToPath(import.meta.url) === resolve(process.argv[1] ?? '')) {
-  try { main() } catch (error) { console.error(`perf-gate: ${error.stack ?? error}`); process.exitCode = 2 }
+  main().catch(error => { console.error(`perf-gate: ${error.stack ?? error}`); process.exitCode = 2 })
 }

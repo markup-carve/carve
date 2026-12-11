@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert'
 import { test } from 'node:test'
-import { GROWTH_LIMIT, outputFingerprint, parsePerf, releaseVerdict, verdict } from '../scripts/perf-gate.mjs'
+import { GROWTH_LIMIT, outputFingerprint, parsePerf, releaseLimit, releaseVerdict, sourceRenderLimit, verdict } from '../scripts/perf-gate.mjs'
 
 test('counter parser accepts perf CSV and rejects missing counts', () => {
   assert.equal(parsePerf('123456,,instructions:u,1000,100.00,,\n'), 123456)
@@ -19,8 +19,23 @@ test('linear growth passes and a deliberate quadratic mutation fails', () => {
   assert.match(verdict(mutated)[0], new RegExp(`> ${GROWTH_LIMIT}`))
 })
 
-test('release regression margin fails only material increases', () => {
-  assert.equal(releaseVerdict(1_250_000, 1_000_000), null)
-  assert.match(releaseVerdict(1_400_000, 1_000_000), /main\/release/)
-  assert.match(releaseVerdict(0, 1_000_000), /invalid/)
+test('release ratio comes from the benchmark operation policy', () => {
+  const policy = { limits: { ratio: 1.1, ratioByEngineOperation: { php: { parse: 1.6 } } } }
+  assert.equal(releaseLimit(policy, 'php', 'parse'), 1.6)
+  assert.equal(releaseLimit(policy, 'php'), 1.1)
+  assert.equal(releaseLimit(policy, 'js'), 1.1)
+  assert.equal(releaseVerdict(1_090_000, 1_000_000, releaseLimit(policy, 'php')), null)
+  assert.match(releaseVerdict(1_110_000, 1_000_000, releaseLimit(policy, 'php')), /main\/release/)
+  assert.match(releaseVerdict(0, 1_000_000, releaseLimit(policy, 'php')), /invalid/)
+  assert.throws(() => releaseLimit({ limits: {} }, 'php'))
+})
+
+test('source render sends measured counts and operation to the benchmark gate', () => {
+  const policy = { limits: { ratio: 1.1, ratioByEngineOperation: { php: { parse: 1.6 } } } }
+  const calls = []
+  const benchmarkLimit = (...args) => { calls.push(args); return 1.27 }
+  const limit = sourceRenderLimit(policy, 'php', 10_000_000, 5_000_000, benchmarkLimit)
+  assert.equal(limit, 1.27)
+  assert.deepEqual(calls, [[policy.limits, 'php', 'render', 10_000_000, 5_000_000, 'instructions']])
+  assert.equal(releaseVerdict(13_600_000, 10_000_000, limit), 'main/release = 1.36 > 1.27')
 })
