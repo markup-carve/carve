@@ -136804,6 +136804,22 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8083",
+   "clauses": [
+    "C2-I-036",
+    "C2-W-107"
+   ],
+   "why": "C2-W-107: Lint does not search the body of a comment block ... an attribute key or value ... unless the row expressly names that place. C2-I-036: A valid attribute block attaches when it is glued to the end of a formed host, and is literal text otherwise.",
+   "summary": "formed attribute value bracket cannot open a later text pair",
+   "kind": "lint",
+   "input": "*x*{title=\"[\"} ]{#?}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": []
+   },
+   "from": []
   }
 ]
 }
