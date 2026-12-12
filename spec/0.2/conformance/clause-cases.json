@@ -137152,5 +137152,42 @@
   },
   "from": []
 }
+,
+{
+  "id": "CC-8102",
+  "clauses": [
+    "C2-W-099",
+    "C2-B-161"
+  ],
+  "why": "C2-W-099: Where the first block of the document would read as another tree on line 1 and reads as itself below a blank line, as a paragraph that holds only an em dash node with the source `---` does (C2-B-161), the output starts with one blank line. C2-B-161: Line 1 opens frontmatter when it is exactly three hyphens at column 0",
+  "summary": "the first paragraph of carve#8090 starts below a blank line to avoid frontmatter",
+  "kind": "format",
+  "input": " ---\n---\n= ading that\n",
+  "options": {},
+  "expected": {
+    "carve": "\n---\n---\n= ading that\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+  },
+  "from": []
+},
+{
+  "id": "CC-8103",
+  "clauses": [
+    "C2-W-088",
+    "C2-I-015"
+  ],
+  "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets. C2-I-015: The span closes at the next backtick run of exactly the opener's length.",
+  "summary": "the HTML import of carve#8091 escapes text backticks across both links",
+  "kind": "import",
+  "html": "<p>intro</p>\n<section id=\"a-a\">\n  <h1>_<a href=\"\">`a</a>_ a`</h1>\n</section>\n<section id=\"a-a-2\">\n  <h1>_<a href=\"\">`a</a>_ a`</h1>\n</section>\n",
+  "options": {},
+  "expected": {
+    "carve": "intro\n\n{#a-a}\n= _[\\`a]()_ a\\`\n\n{#a-a-2}\n= _[\\`a]()_ a\\`\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+  },
+  "from": []
+}
 ]
 }
