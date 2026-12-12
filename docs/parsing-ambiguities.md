@@ -742,6 +742,7 @@ A backslash escapes any ASCII punctuation character. An escaped opener cannot op
 | `<=`, `>=`, `!=` | ≤, ≥, ≠ | |
 | `->`, `<-`, `=>` | text | Two characters are too short for an arrow. |
 
+<!-- carve-sample {"fmtSkip":"shows the longer arrow spellings that fmt writes in their canonical form"} -->
 ::: compare
 ```crv
 a -- b, wait..., a --> b, a <-- b, a ==> b, a <== b, a <=> b, a <==> b, a <---> b, a <= b, a -> b, a => b, run --verbose, run `--verbose`
