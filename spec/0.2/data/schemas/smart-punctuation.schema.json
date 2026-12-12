@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Carve 0.2 smart punctuation runs",
-  "description": "The fixed runs of characters that smart typography replaces, and the similar runs the chapter names as text. The longest match is taken. Quotes and hyphen runs follow rules that are not table-shaped (C2-I-104, C2-I-105, C2-I-111). `runs` is sorted by `source`, `quotes` and `dashes` by `kind`.",
+  "description": "The runs of characters that smart typography replaces, and the similar runs the chapter names as text. The longest match is taken. An arrow row matches every run its `pattern` describes (C2-I-115). Quotes and hyphen runs follow rules that are not table-shaped (C2-I-104, C2-I-105, C2-I-111). `runs` is sorted by `source`, `quotes` and `dashes` by `kind`.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -21,7 +21,14 @@
         "additionalProperties": false,
         "required": ["source", "replaced", "clauses"],
         "properties": {
-          "source": { "type": "string", "description": "The characters as typed." },
+          "source": {
+            "type": "string",
+            "description": "The characters as typed. For a row with a `pattern`, the canonical spelling: the node of every matched run keeps it as `source` (C2-A-098), and the writer writes it (C2-W-078)."
+          },
+          "pattern": {
+            "type": "string",
+            "description": "A regular expression over the whole run. Every run it matches becomes a node of the row's kind (C2-I-115)."
+          },
           "replaced": {
             "type": "boolean",
             "description": "True when the run becomes a smart-punctuation node. False: the chapter names the run as text."

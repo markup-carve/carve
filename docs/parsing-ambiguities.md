@@ -998,7 +998,7 @@ These 0.1 ambiguities no longer exist:
 - **A same-kind marker below the content column as a sibling item.** A bullet indented past the item's marker opens a nested list (C2-B-015).
 - **An unclosed `%%%` falling back to a line comment.** It runs to the end of its container (C2-B-111).
 - **`%%% end` closing a comment block.** A closer is a bare run (C2-B-110); `carve lint --upgrade` reports such a line as `comment-fence-closer-with-text`.
-- **The deprecated arrows `->`, `<-` and `<->`.** The single-hyphen forms are text (C2-I-115).
+- **The arrows `->`, `<-` and `=>`.** An arrow takes at least three characters, so these are text; `<->` is an arrow (C2-I-115).
 - **Hyphen runs before a letter staying literal, and `{--}`.** Every run of two or more hyphens becomes dashes (C2-I-111).
 - **The `%% carve-version` provenance comment written by `carve fmt --stamp`.** The 0.2 CLI has no `--stamp`; a document declares its version with `carve` or `carve-version` in its line-1 frontmatter (C2-B-231).
 
