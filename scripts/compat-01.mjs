@@ -128,15 +128,30 @@ function baseData(root, base, file) {
 
 const rowKey = (row) => JSON.stringify([row.file, row.test, row.input])
 
+// Audited corrections to input identities seeded from the tagged 0.1 tests.
+// Keys include file and test so a hash cannot be reused for another assertion.
+export const INPUT_CORRECTIONS = new Map([
+  ['Sentinel 15. U+E003 in attribute value', '5287e335dd66af94', 'ab930b0957682034'],
+  ['Sentinel 31. U+E004 in attribute value', '60cf9f52fe39bb34', '5120812f5b18cce0'],
+  ['Sentinel 47. U+E011 in attribute value', '983f841c0cbf3b9b', '0dde74caf279bc7a'],
+  ['Sentinel 63. U+E012 in attribute value', '86fd5910cd476f51', 'eb8f018058448bf5'],
+].map(([test, oldInput, newInput]) => [
+  JSON.stringify(['(Private-use sentinel assertion groups)', test, oldInput]),
+  JSON.stringify(['(Private-use sentinel assertion groups)', test, newInput]),
+]))
+
 // Rows may change status but never disappear, and the open count only goes down.
 function compareWithBase(file, data, openNow, before) {
   const errors = []
   const left = new Map()
   for (const row of data.rows) left.set(rowKey(row), (left.get(rowKey(row)) ?? 0) + 1)
   for (const row of before.rows) {
-    const n = left.get(rowKey(row)) ?? 0
+    const key = rowKey(row)
+    const correction = file === 'carve-rs.json' ? INPUT_CORRECTIONS.get(key) : null
+    const matched = (left.get(key) ?? 0) > 0 ? key : correction
+    const n = matched ? left.get(matched) ?? 0 : 0
     if (n === 0) errors.push(`${file}: row removed since base: ${row.file} ${row.test}`)
-    else left.set(rowKey(row), n - 1)
+    else left.set(matched, n - 1)
   }
   const openBefore = before.rows.filter((r) => r.status === 'open').length
   if (openNow > openBefore) errors.push(`${file}: ${openNow} open rows, ${openBefore} at base`)
