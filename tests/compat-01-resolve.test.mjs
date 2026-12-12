@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { jsAssertions, phpAssertions, resolveRemovedRows, resolveRows } from '../scripts/compat-01-resolve.mjs'
+import { jsAssertions, phpAssertions, phpProviderAssertions, resolveRemovedRows, resolveRows } from '../scripts/compat-01-resolve.mjs'
 
 const hash = (input) => createHash('sha256').update(input).digest('hex').slice(0, 16)
 const row = (input, testName = 'renders a') => ({ file: 'test/a.test.ts', test: testName, input: hash(input), status: 'open', ref: 'unpinned' })
@@ -83,5 +83,35 @@ test('JavaScript literal local bindings and formatting assertions are indexed', 
   })`
   assert.deepEqual(jsAssertions(source, 'test/example.test.ts').map((item) => [item.input, item.expected, item.operation]), [
     ['a\n', 'a\n', 'fmt'],
+  ])
+})
+
+test('skipped JavaScript tests and conditional assertions are not pins', () => {
+  const source = `describe.skip('old', () => {
+    it('never runs', () => { expect(render('a')).toBe('<p>a</p>') })
+  })
+  if (false) it('also never runs', () => { expect(render('b')).toBe('<p>b</p>') })
+  describe('live', () => {
+    it('checks one', () => {
+      if (false) expect(render('c')).toBe('<p>c</p>')
+      expect(render('d')).toBe('<p>d</p>')
+    })
+  })`
+  assert.deepEqual(jsAssertions(source, 'test/example.test.ts').map((item) => item.input), ['d'])
+})
+
+test('PHP data provider evidence stays with the named test', () => {
+  const source = `public static function first(): iterable {
+    yield 'one' => ['a', '<p>a</p>'];
+  }
+  public static function second(): iterable {
+    yield 'two' => ['b', '<p>b</p>'];
+  }
+  #[DataProvider('second')]
+  public function testSecond(string $source, string $expected): void {
+    self::assertSame($expected, (new CarveConverter())->convert($source));
+  }`
+  assert.deepEqual(phpProviderAssertions(source, 'tests/ExampleTest.php').map((item) => [item.input, item.name, item.caseName]), [
+    ['b', 'testSecond', 'two'],
   ])
 })

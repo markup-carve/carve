@@ -25,16 +25,6 @@ function filesBelow(dir, suffix) {
   })
 }
 
-function visit(node, fn) {
-  if (!node || typeof node !== 'object') return
-  if (typeof node.type === 'string') fn(node)
-  for (const [key, value] of Object.entries(node)) {
-    if (key === 'loc' || key === 'start' || key === 'end' || key === 'extra') continue
-    if (Array.isArray(value)) value.forEach((item) => visit(item, fn))
-    else if (value && typeof value === 'object') visit(value, fn)
-  }
-}
-
 function literal(node, env) {
   if (!node) return undefined
   if (node.type === 'StringLiteral') return node.value
@@ -72,14 +62,16 @@ function sourceCall(node, env) {
 
 function assertions(body, env) {
   const out = []
-  visit(body, (node) => {
-    if (node.type !== 'CallExpression' || !['toBe', 'toEqual', 'toStrictEqual'].includes(calleeName(node.callee))) return
+  for (const statement of body.type === 'BlockStatement' ? body.body : []) {
+    if (statement.type !== 'ExpressionStatement') continue
+    const node = statement.expression
+    if (node.type !== 'CallExpression' || !['toBe', 'toEqual', 'toStrictEqual'].includes(calleeName(node.callee))) continue
     const expected = literal(node.arguments[0], env)
     const expectCall = node.callee.object
-    if (typeof expected !== 'string' || expectCall?.type !== 'CallExpression' || calleeName(expectCall.callee) !== 'expect') return
+    if (typeof expected !== 'string' || expectCall?.type !== 'CallExpression' || calleeName(expectCall.callee) !== 'expect') continue
     const source = sourceCall(expectCall.arguments[0], env)
     if (source) out.push({ ...source, expected })
-  })
+  }
   return out
 }
 
@@ -93,9 +85,26 @@ function testCall(node) {
   return { args: node.arguments, cases: each.arguments[0] }
 }
 
+function activeTests(statements) {
+  const out = []
+  for (const statement of statements) {
+    if (statement.type !== 'ExpressionStatement' || statement.expression.type !== 'CallExpression') continue
+    const node = statement.expression
+    if (testCall(node)) {
+      out.push(node)
+      continue
+    }
+    if (calleeName(node.callee) !== 'describe') continue
+    const callback = node.arguments[1]
+    if (callback?.body?.type === 'BlockStatement') out.push(...activeTests(callback.body.body))
+  }
+  return out
+}
+
 export function jsAssertions(text, path) {
   let ast
   try { ast = parse(text, { sourceType: 'module', plugins: ['typescript', 'jsx'] }) } catch { return [] }
+  if (/\b(?:describe|it|test)\.only\s*\(/.test(text)) return []
   const globals = new Map()
   for (const statement of ast.program.body) {
     if (statement.type !== 'VariableDeclaration') continue
@@ -106,14 +115,14 @@ export function jsAssertions(text, path) {
     }
   }
   const out = []
-  visit(ast.program, (node) => {
+  for (const node of activeTests(ast.program.body)) {
     const test = testCall(node)
-    if (!test) return
+    if (!test) continue
     const [label, body] = test.args
     const name = literal(label, globals)
-    if (typeof name !== 'string' || !body || !['ArrowFunctionExpression', 'FunctionExpression'].includes(body.type)) return
+    if (typeof name !== 'string' || !body || !['ArrowFunctionExpression', 'FunctionExpression'].includes(body.type)) continue
     const cases = test.cases ? literal(test.cases, globals) : [null]
-    if (!Array.isArray(cases)) return
+    if (!Array.isArray(cases)) continue
     for (const values of cases) {
       const env = new Map(globals)
       if (test.cases) {
@@ -133,7 +142,7 @@ export function jsAssertions(text, path) {
       const caseName = test.cases && Array.isArray(values) && typeof values[0] === 'string' ? values[0] : null
       for (const assertion of assertions(body.body, env)) out.push({ ...assertion, name, caseName, path })
     }
-  })
+  }
   return out
 }
 
@@ -206,17 +215,27 @@ export function phpAssertions(text, path) {
   return out
 }
 
-function phpProviderAssertions(text, path) {
-  if (!/assertSame\(\$expected,\s*\(new CarveConverter\(\)\)->convert\(\$source\)\)/.test(text)) return []
-  const method = /public\s+function\s+(test\w+)\s*\(\s*string\s+\$source\s*,\s*string\s+\$expected/.exec(text)?.[1]
-  if (!method) return []
+export function phpProviderAssertions(text, path) {
+  const methods = [...text.matchAll(/#\[DataProvider\(['"](\w+)['"]\)\]\s*public\s+function\s+(test\w+)\s*\(\s*string\s+\$source\s*,\s*string\s+\$expected/g)]
+  const providers = [...text.matchAll(/public\s+static\s+function\s+(\w+)\s*\(/g)]
+  const yieldPattern = new RegExp(String.raw`^\s*yield\s+${phpString}\s*=>\s*\[\s*${phpString}\s*,\s*${phpString}\s*,?\s*\]`, 'gm')
   const rows = []
-  const pattern = new RegExp(String.raw`yield\s+${phpString}\s*=>\s*\[\s*${phpString}\s*,\s*${phpString}\s*,?\s*\]`, 'g')
-  for (const match of text.matchAll(pattern)) {
-    const name = phpLiteral(match[1])
-    const input = phpLiteral(match[2])
-    const expected = phpLiteral(match[3])
-    if ([name, input, expected].every((value) => typeof value === 'string')) rows.push({ input, expected, operation: 'html', name: method, caseName: name, path })
+  const bodyFrom = (start) => {
+    const next = /(?:public|protected|private)\s+(?:static\s+)?function\s+/g
+    next.lastIndex = text.indexOf('{', start) + 1
+    return text.slice(start, next.exec(text)?.index ?? text.length)
+  }
+  for (const match of methods) {
+    const body = bodyFrom(match.index)
+    if (!/assertSame\(\$expected,\s*\(new CarveConverter\(\)\)->convert\(\$source\)\)/.test(body)) continue
+    const provider = providers.find((item) => item[1] === match[1])
+    if (!provider) continue
+    for (const item of bodyFrom(provider.index).matchAll(yieldPattern)) {
+      const name = phpLiteral(item[1])
+      const input = phpLiteral(item[2])
+      const expected = phpLiteral(item[3])
+      if ([name, input, expected].every((value) => typeof value === 'string')) rows.push({ input, expected, operation: 'html', name: match[2], caseName: name, path })
+    }
   }
   return rows
 }
