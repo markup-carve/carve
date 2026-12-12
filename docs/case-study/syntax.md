@@ -1389,16 +1389,16 @@ On by default in the conformant core; a processor MAY disable it
 | `>=`        | ≥      | Greater or equal |
 | `+-`        | ±      | Plus/minus       |
 
-**The arrows are a closed set: the spellings in the table, plus `<->` and
-`<=>`** (C2-I-115). `<->` renders ↔ and `<=>` renders ⇔, and `carve fmt`
-writes them as `<-->` and `<==>`; every other arrow is written as typed. A
-third `-` or `=` is the long arrow on purpose, as LaTeX `\longrightarrow`.
-A longer run with `<` before it or `>` after it stays text, angle brackets
-included: `a ----> b` holds no arrow and no dash.
+**The arrows are a closed set: exactly the spellings in the table**
+(C2-I-115), and `carve fmt` writes each one as typed. A third `-` or `=` is
+the long arrow on purpose, as LaTeX `\longrightarrow`. A longer run with `<`
+before it or `>` after it stays text, angle brackets included: `a ----> b`
+holds no arrow and no dash.
 
-`->`, `<-` and `=>` are text. Two characters are too short: `key => value`,
-`x -> y` and `a<-b` are ordinary prose about code, and none of them turns into
-an arrow. `<=` keeps its comparison meaning, ≤.
+`->`, `<-`, `=>`, `<->` and `<=>` are text. A one-character shaft is too
+short: `key => value`, `x -> y`, `a<-b` and the spaceship operator `a <=> b`
+are ordinary prose about code, and none of them turns into an arrow. `<=`
+keeps its comparison meaning, ≤, but not inside `<=>`.
 
 The comparison signs need their exact run (C2-I-117): next to `<`, `>`, `=` or
 `!` they are text, so the code operators `!==`, `>>=` and `>=>` stay as typed.
