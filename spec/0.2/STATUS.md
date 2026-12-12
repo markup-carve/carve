@@ -75,8 +75,8 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | Document | Prefix | Clauses | Rules | Exceptions | Labeled | Examples |
 |---|---|---|---|---|---|---|
 | `syntax-blocks.md` | C2-B | 232 | 684 | 85 | 8 | 297 |
-| `syntax-inline.md` | C2-I | 110 | 341 | 63 | 14 | 134 |
-| `ast.md` | C2-A | 212 | 663 | 76 | 3 | 0 |
+| `syntax-inline.md` | C2-I | 110 | 342 | 63 | 14 | 134 |
+| `ast.md` | C2-A | 212 | 662 | 76 | 3 | 0 |
 | `html.md` | C2-H | 217 | 956 | 60 | 6 | 87 |
 | `writer.md` | C2-W | 155 | 847 | 74 | 6 | 52 |
 | `source-layout.md` | C2-L | 54 | 155 | 8 | 0 | 0 |
@@ -1194,6 +1194,14 @@ C2-I-115 makes every run of `-` or `=` with `<` before it, `>` after it, or both
 
 - `carve-js`: the cases fail at its pin until the carve-js port of #8096 merges and moves the pin.
 - `carve-php`: held; the render cases of the long runs, `<->` and `<=>` and every format case with a long run fail until its port of #8096.
+- `carve-rs`: held; the same cases fail until its port of #8096.
+
+## Engine gaps from the amended arrow ruling (#8096)
+
+The amended ruling of #8096 makes the arrows a closed set (C2-I-115): the twelve spellings of `data/smart-punctuation.json`, the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` as six kinds of their own, and a run of four or more hyphens or equals signs with `<` before it or `>` after it as text. Only `<->` and `<=>` keep another spelling as `source`, `<-->` and `<==>` (C2-A-098, C2-W-078). CC-8090 to CC-8101 move to the amended table; CC-8106 and CC-8107 are new, and examples 100, 122 and 134 change.
+
+- `carve-js`: passes with the carve-js port of #8096 that moves its pin to this commit.
+- `carve-php`: held; the render and format cases of the long arrows and the longer runs, CC-8106, CC-8107 and examples 100, 122 and 134 fail until its port of #8096.
 - `carve-rs`: held; the same cases fail until its port of #8096.
 
 ## Engine gaps from the writer recovery cases (#8090 and #8091)

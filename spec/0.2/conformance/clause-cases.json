@@ -136925,7 +136925,7 @@
     "C2-W-078",
     "C2-I-115"
   ],
-  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change. C2-I-115: The shorter forms `->`, `<-` and `=>` are text, and `<=` is the comparison sign of C2-I-117.",
+  "why": "C2-W-078: The arrows `<->` and `<=>` are thus written `<-->` and `<==>`, and every other arrow as typed (C2-I-115): `fmt` writes `a <-> b <=> c ---> d` as `a <--> b <==> c ---> d`, and the HTML does not change. C2-I-115: The shorter forms `->`, `<-` and `=>` are text, and `<=` is the comparison sign of C2-I-117.",
   "summary": "the two-character forms `->`, `<-` and `=>` stay text, and fmt writes it as typed (carve#8096)",
   "kind": "format",
   "input": "a -> b, a <- b, a => b\n",
@@ -136956,7 +136956,7 @@
     "C2-W-078",
     "C2-I-115"
   ],
-  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change. C2-I-115: The shorter forms `->`, `<-` and `=>` are text, and `<=` is the comparison sign of C2-I-117.",
+  "why": "C2-W-078: The arrows `<->` and `<=>` are thus written `<-->` and `<==>`, and every other arrow as typed (C2-I-115): `fmt` writes `a <-> b <=> c ---> d` as `a <--> b <==> c ---> d`, and the HTML does not change. C2-I-115: The shorter forms `->`, `<-` and `=>` are text, and `<=` is the comparison sign of C2-I-117.",
   "summary": "`<=` stays the comparison sign, and fmt writes it as typed (carve#8096)",
   "kind": "format",
   "input": "a <= b\n",
@@ -136971,13 +136971,13 @@
   "clauses": [
     "C2-I-115"
   ],
-  "why": "C2-I-115: An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long.",
-  "summary": "every hyphen run with `>` after it is the rightwards arrow (carve#8096)",
+  "why": "C2-I-115: Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "a hyphen run with `>` after it: two hyphens give `→`, three `⟶`, four are text (carve#8096)",
   "kind": "render",
   "input": "a --> b, a ---> b, a ----> b\n",
   "options": {},
   "expected": {
-    "html": "<p>a → b, a → b, a → b</p>"
+    "html": "<p>a → b, a ⟶ b, a ----&gt; b</p>"
   },
   "from": []
 },
@@ -136987,13 +136987,13 @@
     "C2-W-078",
     "C2-I-115"
   ],
-  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change.",
-  "summary": "every hyphen run with `>` after it is the rightwards arrow, and fmt writes its canonical form (carve#8096)",
+  "why": "C2-W-078: The arrows `<->` and `<=>` are thus written `<-->` and `<==>`, and every other arrow as typed (C2-I-115): `fmt` writes `a <-> b <=> c ---> d` as `a <--> b <==> c ---> d`, and the HTML does not change. C2-I-115: Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "a hyphen run with `>` after it: two hyphens give `→`, three `⟶`, four are text, and fmt writes it as typed (carve#8096)",
   "kind": "format",
   "input": "a --> b, a ---> b, a ----> b\n",
   "options": {},
   "expected": {
-    "carve": "a --> b, a --> b, a --> b\n"
+    "carve": "a --> b, a ---> b, a ----> b\n"
   },
   "from": []
 },
@@ -137002,13 +137002,13 @@
   "clauses": [
     "C2-I-115"
   ],
-  "why": "C2-I-115: An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long.",
-  "summary": "every hyphen run with `<` before it is the leftwards arrow (carve#8096)",
+  "why": "C2-I-115: Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "a hyphen run with `<` before it: two hyphens give `←`, three `⟵`, four are text (carve#8096)",
   "kind": "render",
   "input": "a <-- b, a <--- b, a <---- b\n",
   "options": {},
   "expected": {
-    "html": "<p>a ← b, a ← b, a ← b</p>"
+    "html": "<p>a ← b, a ⟵ b, a &lt;---- b</p>"
   },
   "from": []
 },
@@ -137018,13 +137018,13 @@
     "C2-W-078",
     "C2-I-115"
   ],
-  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change.",
-  "summary": "every hyphen run with `<` before it is the leftwards arrow, and fmt writes its canonical form (carve#8096)",
+  "why": "C2-W-078: The arrows `<->` and `<=>` are thus written `<-->` and `<==>`, and every other arrow as typed (C2-I-115): `fmt` writes `a <-> b <=> c ---> d` as `a <--> b <==> c ---> d`, and the HTML does not change. C2-I-115: Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "a hyphen run with `<` before it: two hyphens give `←`, three `⟵`, four are text, and fmt writes it as typed (carve#8096)",
   "kind": "format",
   "input": "a <-- b, a <--- b, a <---- b\n",
   "options": {},
   "expected": {
-    "carve": "a <-- b, a <-- b, a <-- b\n"
+    "carve": "a <-- b, a <--- b, a <---- b\n"
   },
   "from": []
 },
@@ -137033,13 +137033,13 @@
   "clauses": [
     "C2-I-115"
   ],
-  "why": "C2-I-115: An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long.",
-  "summary": "every hyphen run between `<` and `>` is the left right arrow (carve#8096)",
+  "why": "C2-I-115: Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "a hyphen run between `<` and `>`: one or two hyphens give `↔`, three `⟷`, four are text (carve#8096)",
   "kind": "render",
-  "input": "a <-> b, a <--> b, a <---> b\n",
+  "input": "a <-> b, a <--> b, a <---> b, a <----> b\n",
   "options": {},
   "expected": {
-    "html": "<p>a ↔ b, a ↔ b, a ↔ b</p>"
+    "html": "<p>a ↔ b, a ↔ b, a ⟷ b, a &lt;----&gt; b</p>"
   },
   "from": []
 },
@@ -137049,13 +137049,13 @@
     "C2-W-078",
     "C2-I-115"
   ],
-  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change.",
-  "summary": "every hyphen run between `<` and `>` is the left right arrow, and fmt writes its canonical form (carve#8096)",
+  "why": "C2-W-078: The arrows `<->` and `<=>` are thus written `<-->` and `<==>`, and every other arrow as typed (C2-I-115): `fmt` writes `a <-> b <=> c ---> d` as `a <--> b <==> c ---> d`, and the HTML does not change. C2-I-115: Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "a hyphen run between `<` and `>`: one or two hyphens give `↔`, three `⟷`, four are text, and fmt writes it with the four-character spelling of `<->` and `<=>` (carve#8096)",
   "kind": "format",
-  "input": "a <-> b, a <--> b, a <---> b\n",
+  "input": "a <-> b, a <--> b, a <---> b, a <----> b\n",
   "options": {},
   "expected": {
-    "carve": "a <--> b, a <--> b, a <--> b\n"
+    "carve": "a <--> b, a <--> b, a <---> b, a <----> b\n"
   },
   "from": []
 },
@@ -137064,13 +137064,13 @@
   "clauses": [
     "C2-I-115"
   ],
-  "why": "C2-I-115: An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long.",
-  "summary": "every equals run with `>` after it is the rightwards double arrow (carve#8096)",
+  "why": "C2-I-115: Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "an equals run with `>` after it: two give `⇒`, three `⟹`, four are text (carve#8096)",
   "kind": "render",
   "input": "a ==> b, a ===> b, a ====> b\n",
   "options": {},
   "expected": {
-    "html": "<p>a ⇒ b, a ⇒ b, a ⇒ b</p>"
+    "html": "<p>a ⇒ b, a ⟹ b, a ====&gt; b</p>"
   },
   "from": []
 },
@@ -137080,13 +137080,13 @@
     "C2-W-078",
     "C2-I-115"
   ],
-  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change.",
-  "summary": "every equals run with `>` after it is the rightwards double arrow, and fmt writes its canonical form (carve#8096)",
+  "why": "C2-W-078: The arrows `<->` and `<=>` are thus written `<-->` and `<==>`, and every other arrow as typed (C2-I-115): `fmt` writes `a <-> b <=> c ---> d` as `a <--> b <==> c ---> d`, and the HTML does not change. C2-I-115: Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "an equals run with `>` after it: two give `⇒`, three `⟹`, four are text, and fmt writes it as typed (carve#8096)",
   "kind": "format",
   "input": "a ==> b, a ===> b, a ====> b\n",
   "options": {},
   "expected": {
-    "carve": "a ==> b, a ==> b, a ==> b\n"
+    "carve": "a ==> b, a ===> b, a ====> b\n"
   },
   "from": []
 },
@@ -137095,13 +137095,13 @@
   "clauses": [
     "C2-I-115"
   ],
-  "why": "C2-I-115: An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long.",
-  "summary": "every equals run with `<` before it is the leftwards double arrow (carve#8096)",
+  "why": "C2-I-115: Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "an equals run with `<` before it: two give `⇐`, three `⟸`, four are text (carve#8096)",
   "kind": "render",
   "input": "a <== b, a <=== b, a <==== b\n",
   "options": {},
   "expected": {
-    "html": "<p>a ⇐ b, a ⇐ b, a ⇐ b</p>"
+    "html": "<p>a ⇐ b, a ⟸ b, a &lt;==== b</p>"
   },
   "from": []
 },
@@ -137111,13 +137111,13 @@
     "C2-W-078",
     "C2-I-115"
   ],
-  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change.",
-  "summary": "every equals run with `<` before it is the leftwards double arrow, and fmt writes its canonical form (carve#8096)",
+  "why": "C2-W-078: The arrows `<->` and `<=>` are thus written `<-->` and `<==>`, and every other arrow as typed (C2-I-115): `fmt` writes `a <-> b <=> c ---> d` as `a <--> b <==> c ---> d`, and the HTML does not change. C2-I-115: Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "an equals run with `<` before it: two give `⇐`, three `⟸`, four are text, and fmt writes it as typed (carve#8096)",
   "kind": "format",
   "input": "a <== b, a <=== b, a <==== b\n",
   "options": {},
   "expected": {
-    "carve": "a <== b, a <== b, a <== b\n"
+    "carve": "a <== b, a <=== b, a <==== b\n"
   },
   "from": []
 },
@@ -137126,13 +137126,13 @@
   "clauses": [
     "C2-I-115"
   ],
-  "why": "C2-I-115: An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long.",
-  "summary": "every equals run between `<` and `>` is the left right double arrow (carve#8096)",
+  "why": "C2-I-115: Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "an equals run between `<` and `>`: one or two give `⇔`, three `⟺`, four are text (carve#8096)",
   "kind": "render",
-  "input": "a <=> b, a <==> b, a <===> b\n",
+  "input": "a <=> b, a <==> b, a <===> b, a <====> b\n",
   "options": {},
   "expected": {
-    "html": "<p>a ⇔ b, a ⇔ b, a ⇔ b</p>"
+    "html": "<p>a ⇔ b, a ⇔ b, a ⟺ b, a &lt;====&gt; b</p>"
   },
   "from": []
 },
@@ -137142,13 +137142,13 @@
     "C2-W-078",
     "C2-I-115"
   ],
-  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change.",
-  "summary": "every equals run between `<` and `>` is the left right double arrow, and fmt writes its canonical form (carve#8096)",
+  "why": "C2-W-078: The arrows `<->` and `<=>` are thus written `<-->` and `<==>`, and every other arrow as typed (C2-I-115): `fmt` writes `a <-> b <=> c ---> d` as `a <--> b <==> c ---> d`, and the HTML does not change. C2-I-115: Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "an equals run between `<` and `>`: one or two give `⇔`, three `⟺`, four are text, and fmt writes it with the four-character spelling of `<->` and `<=>` (carve#8096)",
   "kind": "format",
-  "input": "a <=> b, a <==> b, a <===> b\n",
+  "input": "a <=> b, a <==> b, a <===> b, a <====> b\n",
   "options": {},
   "expected": {
-    "carve": "a <==> b, a <==> b, a <==> b\n"
+    "carve": "a <==> b, a <==> b, a <===> b, a <====> b\n"
   },
   "from": []
 }
@@ -137186,6 +137186,36 @@
     "carve": "intro\n\n{#a-a}\n= _[\\`a]()_ a\\`\n\n{#a-a-2}\n= _[\\`a]()_ a\\`\n",
     "diagnostics": [],
     "diagnosticsComplete": true
+  },
+  "from": []
+},
+{
+  "id": "CC-8106",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: The arrow takes the whole run of hyphens or equals signs beside its angle brackets, and it is matched before a hyphen run is split into dashes (C2-I-111). ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "without spaces a run of three is a long arrow and no dash, a run of four is text and no dash (carve#8096)",
+  "kind": "render",
+  "input": "a--->b a<---b a---->b a<----b a<====>b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a⟶b a⟵b a----&gt;b a&lt;----b a&lt;====&gt;b</p>"
+  },
+  "from": []
+},
+{
+  "id": "CC-8107",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: The arrow takes the whole run of hyphens or equals signs beside its angle brackets, and it is matched before a hyphen run is split into dashes (C2-I-111). ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "only `<` before a run and `>` after it make an arrow: a run beside other angle brackets is split into dashes (carve#8096)",
+  "kind": "render",
+  "input": "a ----< b, a >---- b, a >--< b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a ––&lt; b, a &gt;–– b, a &gt;–&lt; b</p>"
   },
   "from": []
 }

@@ -159,7 +159,7 @@ The rules:
 
 1. **Colspan:** `<` as the only content of a table cell.
 2. **Autolink:** `<`, a URL (a scheme, a colon and URL characters) or an email address, and `>`.
-3. **Smart typography:** an arrow (`<` and a run of `-` or `=`, at least three characters, as `<--`, `<->` or `<==>`) or `<=`, longest match first.
+3. **Smart typography:** an arrow (`<` and one to three `-` or `=`, as `<--`, `<->`, `<---` or `<==>`) or `<=`, longest match first. A longer run after `<` is text.
 4. **Literal:** everything else.
 
 ::: compare
@@ -733,22 +733,25 @@ A backslash escapes any ASCII punctuation character. An escaped opener cannot op
 | `--` | – (en dash) | Any run of two or more hyphens becomes dashes, also in `run --verbose`. Write flags in a code span or escape one hyphen: `-\-verbose`. |
 | `---` | em dash (U+2014) | A line of only `---` is not a thematic break in 0.2. |
 | `...` | … (ellipsis) | |
-| `-->` | → | Any run of `-` or `=` with `<` before it, `>` after it or both, at least three characters long, is an arrow and takes the whole run: `--->` is → too. `carve fmt` writes the spelling in this column. |
+| `-->` | → | An arrow takes the whole run of `-` or `=` beside its angle brackets. |
 | `<--` | ← | |
-| `<-->` | ↔ | `<->` and `<--->` too. |
+| `<-->` | ↔ | `<->` too; `carve fmt` writes `<-->`. |
 | `==>` | ⇒ | |
 | `<==` | ⇐ | Longest match first, so `<==` is the arrow and a bare `<=` stays ≤. |
-| `<==>` | ⇔ | `<=>` and `<===>` too. |
+| `<==>` | ⇔ | `<=>` too; `carve fmt` writes `<==>`. |
+| `--->`, `<---`, `<--->` | ⟶, ⟵, ⟷ | The long arrows. |
+| `===>`, `<===`, `<===>` | ⟹, ⟸, ⟺ | |
+| `---->`, `<====` | text | Four or more `-` or `=` beside `<` or `>`: no arrow, no dash. |
 | `<=`, `>=`, `!=` | ≤, ≥, ≠ | |
 | `->`, `<-`, `=>` | text | Two characters are too short for an arrow. |
 
 <!-- carve-sample {"fmtSkip":"shows the longer arrow spellings that fmt writes in their canonical form"} -->
 ::: compare
 ```crv
-a -- b, wait..., a --> b, a <-- b, a ==> b, a <== b, a <=> b, a <==> b, a <---> b, a <= b, a -> b, a => b, run --verbose, run `--verbose`
+a -- b, wait..., a --> b, a <-- b, a ==> b, a <== b, a <=> b, a <==> b, a <---> b, a ----> b, a <= b, a -> b, a => b, run --verbose, run `--verbose`
 ```
 ```html
-<p>a – b, wait…, a → b, a ← b, a ⇒ b, a ⇐ b, a ⇔ b, a ⇔ b, a ↔ b, a ≤ b, a -&gt; b, a =&gt; b, run –verbose, run <code>--verbose</code></p>
+<p>a – b, wait…, a → b, a ← b, a ⇒ b, a ⇐ b, a ⇔ b, a ⇔ b, a ⟷ b, a ----&gt; b, a ≤ b, a -&gt; b, a =&gt; b, run –verbose, run <code>--verbose</code></p>
 ```
 :::
 

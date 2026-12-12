@@ -1378,16 +1378,23 @@ On by default in the conformant core; a processor MAY disable it
 | `==>`       | ⇒      | Right double arrow |
 | `<==`       | ⇐      | Left double arrow |
 | `<==>`      | ⇔      | Bi double arrow  |
+| `--->`      | ⟶      | Long right arrow |
+| `<---`      | ⟵      | Long left arrow  |
+| `<--->`     | ⟷      | Long bi-arrow    |
+| `===>`      | ⟹      | Long right double arrow |
+| `<===`      | ⟸      | Long left double arrow |
+| `<===>`     | ⟺      | Long bi double arrow |
 | `!=`        | ≠      | Not equal        |
 | `<=`        | ≤      | Less or equal    |
 | `>=`        | ≥      | Greater or equal |
 | `+-`        | ±      | Plus/minus       |
 
-**An arrow is a run of `-` or `=` with `<` before it, `>` after it, or
-both, at least three characters long** (C2-I-115). Every such run is a valid
-spelling: `--->`, `<->`, `<--->`, `<=>` and `<===>` render as arrows too, and
-the arrow takes the whole run, so `a---->b` holds no dash. `carve fmt` writes
-one spelling per glyph, the one in the table.
+**The arrows are a closed set: the spellings in the table, plus `<->` and
+`<=>`** (C2-I-115). `<->` renders ↔ and `<=>` renders ⇔, and `carve fmt`
+writes them as `<-->` and `<==>`; every other arrow is written as typed. A
+third `-` or `=` is the long arrow on purpose, as LaTeX `\longrightarrow`.
+A longer run with `<` before it or `>` after it stays text, angle brackets
+included: `a ----> b` holds no arrow and no dash.
 
 `->`, `<-` and `=>` are text. Two characters are too short: `key => value`,
 `x -> y` and `a<-b` are ordinary prose about code, and none of them turns into

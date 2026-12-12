@@ -2210,11 +2210,11 @@ Where the guess is wrong, the author types the curly character.
 
 **C2-I-114** Three dots become an ellipsis.
 
-**C2-I-115** An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long. Hyphens give `→` when the run ends in `>`, `←` when it starts with `<` and `↔` with both; equals signs give `⇒`, `⇐` and `⇔` the same way. So `-->`, `--->`, `<->`, `<--->`, `==>`, `<=>` and `<===>` are arrows. The arrow takes the whole run of hyphens or equals signs beside its angle brackets, and it is matched before a hyphen run is split into dashes (C2-I-111): `a---->b` holds one arrow and no dash. The shorter forms `->`, `<-` and `=>` are text, and `<=` is the comparison sign of C2-I-117. The longest match is taken, among the arrows and the runs of C2-I-117 together, so `<=>` is the arrow and not `<=` followed by `>`. Only replaced runs take part in the match: `->`, `<-` and `=>` take no characters, so `->=` holds the text `-` and the sign for `>=`. All arrows of one glyph are one spelling of it: the node keeps the canonical spelling `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>` as its `source` (C2-A-098), so the writer writes `--->` as `-->` (C2-W-078).
+**C2-I-115** Twelve runs become arrows, each one glyph: `-->` gives `→`, `<--` gives `←`, `<->` and `<-->` give `↔`, `==>` gives `⇒`, `<==` gives `⇐`, and `<=>` and `<==>` give `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. The arrow takes the whole run of hyphens or equals signs beside its angle brackets, and it is matched before a hyphen run is split into dashes (C2-I-111). A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash. The shorter forms `->`, `<-` and `=>` are text, and `<=` is the comparison sign of C2-I-117. The longest match is taken, among the arrows and the runs of C2-I-117 together, so `<=>` is the arrow and not `<=` followed by `>`. Only replaced runs take part in the match: `->`, `<-` and `=>` take no characters, so `->=` holds the text `-` and the sign for `>=`. `<->` and `<=>` are spellings of `<-->` and `<==>`: the node keeps the four-character spelling as its `source` (C2-A-098), so the writer writes `<->` as `<-->` (C2-W-078). Every other arrow keeps its own spelling.
 
 **C2-I-117** `!=`, `<=` and `>=` become the comparison signs, `+-` becomes the plus-minus sign and `(tm)` the trademark sign. `+-` needs its exact run: next to another `+` or `-` it is text, so `C++-style` stays as typed. `(c)` and `(r)` are text. For this test the neighbors are the characters of the same text on each side of the run: the mark of a delimiter, opening or closing, is never a neighbor, and a braced comment between two characters is transparent (C2-I-026). So `{++-+}` inserts a plus-minus sign.
 
-Every run of an arrow is the whole run, of hyphens and of equals signs alike.
+An arrow takes its whole run, of hyphens and of equals signs alike.
 
 Example 122 (unverified)
 
@@ -2225,7 +2225,7 @@ a ===> b <==> c
 ```
 
 ```html
-<p>a ⇒ b ⇔ c</p>
+<p>a ⟹ b ⇔ c</p>
 ```
 
 :::
@@ -2322,7 +2322,7 @@ pages 1--10 and a---b and a----b and `git log --oneline` and x --- y
 
 :::
 
-An arrow takes the whole hyphen run beside its angle bracket, so a longer run is no dash.
+An arrow takes the whole hyphen run beside its angle bracket, so a run of three is a long arrow and no dash.
 
 Example 100 (unverified)
 
@@ -2333,12 +2333,12 @@ a--->b and a<---b and a --> b
 ```
 
 ```html
-<p>a→b and a←b and a → b</p>
+<p>a⟶b and a⟵b and a → b</p>
 ```
 
 :::
 
-Every run of three or more characters is an arrow; the two-character forms stay text, and `<=` is a comparison sign.
+The arrows are a closed set: a long arrow has three hyphens or equals signs, a longer run is text, and the two-character forms stay text, while `<=` is a comparison sign.
 
 Example 134 (unverified)
 
@@ -2346,12 +2346,14 @@ Example 134 (unverified)
 
 ```carve
 a <-> b, a <--> b, a <---> b, a <=> b, a <==> b, a <===> b
-a ---> b, a <=== b, a ===> b, a -> b, a <- b, a => b, a <= b
+a --> b, a ---> b, a <-- b, a <--- b, a ==> b, a ===> b, a <== b, a <=== b
+a ----> b, a <==== b, a -> b, a <- b, a => b, a <= b
 ```
 
 ```html
-<p>a ↔ b, a ↔ b, a ↔ b, a ⇔ b, a ⇔ b, a ⇔ b
-a → b, a ⇐ b, a ⇒ b, a -&gt; b, a &lt;- b, a =&gt; b, a ≤ b</p>
+<p>a ↔ b, a ↔ b, a ⟷ b, a ⇔ b, a ⇔ b, a ⟺ b
+a → b, a ⟶ b, a ← b, a ⟵ b, a ⇒ b, a ⟹ b, a ⇐ b, a ⟸ b
+a ----&gt; b, a &lt;==== b, a -&gt; b, a &lt;- b, a =&gt; b, a ≤ b</p>
 ```
 
 :::
