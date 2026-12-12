@@ -20,7 +20,7 @@ export function byteToUtf16(source: string): (byteOffset: number) => number {
   return (byteOffset) => offsets[Math.max(0, Math.min(offsets.length - 1, byteOffset))] ?? source.length
 }
 
-export type ByteEdit = { startOffset: number; endOffset: number; text: string }
+export type ByteEdit = { startOffset: number; endOffset: number } & ({ replacement: string } | { text: string })
 
 /** Applies edits given in UTF-8 byte ranges. Edits that overlap an earlier one are skipped. */
 export function applyByteEdits(source: string, edits: readonly ByteEdit[]): { text: string; applied: number } {
@@ -33,7 +33,7 @@ export function applyByteEdits(source: string, edits: readonly ByteEdit[]): { te
     const from = toUtf16(edit.startOffset)
     const to = Math.max(from, toUtf16(edit.endOffset))
     if (from < at) continue
-    text += source.slice(at, from) + edit.text
+    text += source.slice(at, from) + ('replacement' in edit ? edit.replacement : edit.text)
     at = to
     applied++
   }

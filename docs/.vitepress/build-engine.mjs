@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 import { execFileSync } from 'node:child_process'
 
 // Same commit as the @markup-carve/carve package pin.
-const ENGINE_REVISION = '17690a46b92d51aad2924561e0f43157abd3bcf9'
+const ENGINE_REVISION = '0dd3801de4f91684d525be23448f8797ec1ec912'
 
 const checkout = resolve(process.argv[2] ?? '../carve-js')
 const actual = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: checkout, encoding: 'utf8' }).trim()
@@ -24,11 +24,11 @@ const bundles = [
   },
   {
     file: 'engine-tools.js',
-    names: 'upgrade, importDocument, exportDocument',
+    names: 'upgrade, importDocument, toMarkdown, toPlainText, toAnsi',
     contents: [
       `export { upgrade } from './public/upgrade.ts'`,
       `export { importDocument } from './public/formats.ts'`,
-      `export { exportDocument } from './public/export.ts'`,
+      `export { toMarkdown, toPlainText, toAnsi } from './public/export.ts'`,
       '',
     ].join('\n'),
   },

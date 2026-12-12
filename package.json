@@ -32,7 +32,7 @@
     "import:fixtures:harvest": "node scripts/import-fixtures-harvest.mjs"
   },
   "devDependencies": {
-    "@markup-carve/carve": "github:markup-carve/carve-js#17690a46b92d51aad2924561e0f43157abd3bcf9",
+    "@markup-carve/carve": "github:markup-carve/carve-js#0dd3801de4f91684d525be23448f8797ec1ec912",
     "@markup-carve/carve-css": "github:markup-carve/carve-css#b95e688b0659799952b2149ebd94ae3c8cea85c6",
     "@markup-carve/carve-grammars": "github:markup-carve/carve-grammars#73dd5b500ce3fe225a5f64ba4e24f92f1acff649",
     "@markup-carve/vite-plugin-carve": "git+https://github.com/markup-carve/vite-plugin-carve.git#190ca99bb1cecd98647d0aa468a7f9d4112538b5",
