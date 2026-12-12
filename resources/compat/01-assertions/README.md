@@ -33,14 +33,14 @@ PR that closes rows.
 The release workflow runs `--release --version <version>`, which picks its mode
 from the version being tagged (default: `package.json`):
 
-- **Every 0.2.x release and earlier: ratchet.** The checks above, with `--base` defaulting to
+- **0.2.1 and earlier: ratchet.** The checks above, with `--base` defaulting to
   the latest tag, or to the commit that added this directory when that tag
   predates it. Open rows pass as long as no file has more than its
   `baseline.open`, no row was deleted and every reference resolves.
-- **0.3.0 and later: hard.** Any `open` row fails the release.
+- **0.2.2 and later: hard.** Any `open` row fails the release.
 
 The switch needs no edit; `HARD_FROM` in `scripts/compat-01.mjs` holds the
-version. Ruled by the maintainer on carve PR 7209 and extended to all of 0.2.x
+version. Ruled by the maintainer on carve PR 7209 and extended through 0.2.1
 on 2026-12-12.
 
 The rows were seeded by `scripts/compat01-seed.mjs` from the 0.1 test-port
