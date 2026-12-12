@@ -26,13 +26,13 @@ These are availability groups, not quality levels. "Optional" means that a docum
 
 ## Standard extensions
 
-The JavaScript reference engine ships the standard extensions in `@markup-carve/carve/extensions`; the tabs definitions (`tabsExtensions`, a plain list rather than a factory) come from the core `@markup-carve/carve` entry. The command line registers them by name with `--extensions`.
+The JavaScript reference engine ships the standard extension factories in `@markup-carve/carve/extensions`. The command line registers them by name with `--extensions`.
 
 | Family | Source form | Names for `--extensions` | Factory | Core output without the extension |
 |---|---|---|---|---|
 | Details | `::: details "Title"` | `carve.details` | `details()` | A div with a title paragraph |
 | Spoiler | `:spoiler[...]`, `::: spoiler` | `carve.spoiler`, `carve.spoilerBlock` | `spoiler()` | A visible span or titled div |
-| Tabs | `:::: tabs` of `::: tab "Title"` | `carve.tabs`, `carve.tab` | `tabsExtensions`, `standardTabsRenderer()` | Each panel as a titled div |
+| Tabs | `:::: tabs` of `::: tab "Title"` | `carve.tabs`, `carve.tab` | `tabs()` | Each panel as a titled div |
 | Code groups | `::: code-group` of code blocks | `carve.codeGroup` | `codeGroup()` | The code blocks inside a div |
 | List tables | `::: list-table` of nested lists | `carve.listTable` | `listTable()` | The nested list |
 | Diagrams | fences `mermaid`, `chart`, `d2`, `dot`, `graphviz`, `plantuml`, `puml`, `vega-lite`, `wavedrom`, `abc` | `carve.fencedRender.<language>` | `mermaid()`, `chart()`, ..., `presets()` | The code block |

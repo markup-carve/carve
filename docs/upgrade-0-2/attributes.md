@@ -226,7 +226,7 @@ paragraph
 # H {#id .cls}
 ```
 ```crv
-= H {#id .cls\}
+= H \{#id .cls}
 ```
 :::
 

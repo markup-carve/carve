@@ -13,7 +13,6 @@
 // The extension objects are imported from the pinned `@markup-carve/carve`
 // dependency (see package.json) so they come from the same Carve build the
 // Playground renders with.
-import { tabsExtensions } from '@markup-carve/carve'
 import {
   details,
   mermaid,
@@ -27,7 +26,7 @@ import {
   headingPermalinks,
   citations,
   externalLinks,
-  standardTabsRenderer,
+  tabs,
 } from '@markup-carve/carve/extensions'
 
 import * as lib from '@markup-carve/carve/extensions'
@@ -116,7 +115,7 @@ const ENABLED_FACTORIES = {
   wikilinks,
   autolink,
   codeGroup,
-  tabs: () => ({ extensions: tabsExtensions, renderers: { 'carve.tabs': standardTabsRenderer() } }),
+  tabs,
   listTable,
   headingPermalinks,
   citations,
