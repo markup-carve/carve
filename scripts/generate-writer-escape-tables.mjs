@@ -19,11 +19,6 @@ function escapePlacement(unit, opener, value) {
   }
   return { escape_target: opener[0], escape_offset: 0 }
 }
-// C2-I-115: an arrow row matches every run of its pattern; its shortest run is the opener a potential arrow starts with.
-function shortestRun(pattern) {
-  return pattern.replace(/^\^|\$$/g, '').replace(/(.)\{(\d+),\}/g, (_, char, count) => char.repeat(Number(count)))
-    .replace(/(.)\+/g, '$1')
-}
 const kinds = catalog.opener_kinds.map(row => {
   const { file, list, object, field, filter, exclude_names: excluded = [] } = row.parser
   const source = read(file)
@@ -33,9 +28,8 @@ const kinds = catalog.opener_kinds.map(row => {
     .filter(entry => !excluded.includes(entry.name))
     .filter(entry => Object.hasOwn(entry, field) && (!Array.isArray(entry[field]) || entry[field].length > 0))
     .flatMap(entry => {
-      const shortest = entry.pattern && field === 'source' ? shortestRun(entry.pattern) : undefined
-      const value = shortest ?? entry[field]
-      const baseOpener = shortest ?? entry.mark ?? entry.opener ?? entry.opener_run ?? entry.prefix ?? entry.suffix_opener
+      const value = entry[field]
+      const baseOpener = entry.mark ?? entry.opener ?? entry.opener_run ?? entry.prefix ?? entry.suffix_opener
         ?? entry.sigil ?? entry.char ?? entry.first ?? entry.source
         ?? (object === 'hyphen_run' ? source.dashes?.[0]?.source?.[0]?.repeat(value) : undefined)
       if (baseOpener === undefined) throw new Error(`${row.name}: parser opener is missing`)

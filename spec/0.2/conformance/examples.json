@@ -54935,7 +54935,7 @@
    "input": "a ===> b <==> c",
    "options": {},
    "expected": {
-    "html": "<p>a ⇒ b ⇔ c</p>",
+    "html": "<p>a ⟹ b ⇔ c</p>",
     "tree": {
      "astVersion": "3.0",
      "children": [
@@ -54954,8 +54954,8 @@
          "value": "a "
         },
         {
-         "glyph": "⇒",
-         "kind": "rightwards_double_arrow",
+         "glyph": "⟹",
+         "kind": "long_rightwards_double_arrow",
          "pos": {
           "endColumn": 7,
           "endLine": 1,
@@ -54964,7 +54964,7 @@
           "startLine": 1,
           "startOffset": 2
          },
-         "source": "==>",
+         "source": "===>",
          "type": "smart_punctuation"
         },
         {
@@ -56372,7 +56372,7 @@
    "input": "a--->b and a<---b and a --> b",
    "options": {},
    "expected": {
-    "html": "<p>a→b and a←b and a → b</p>",
+    "html": "<p>a⟶b and a⟵b and a → b</p>",
     "tree": {
      "astVersion": "3.0",
      "children": [
@@ -56391,8 +56391,8 @@
          "value": "a"
         },
         {
-         "glyph": "→",
-         "kind": "rightwards_arrow",
+         "glyph": "⟶",
+         "kind": "long_rightwards_arrow",
          "pos": {
           "endColumn": 6,
           "endLine": 1,
@@ -56401,7 +56401,7 @@
           "startLine": 1,
           "startOffset": 1
          },
-         "source": "-->",
+         "source": "--->",
          "type": "smart_punctuation"
         },
         {
@@ -56417,8 +56417,8 @@
          "value": "b and a"
         },
         {
-         "glyph": "←",
-         "kind": "leftwards_arrow",
+         "glyph": "⟵",
+         "kind": "long_leftwards_arrow",
          "pos": {
           "endColumn": 17,
           "endLine": 1,
@@ -56427,7 +56427,7 @@
           "startLine": 1,
           "startOffset": 12
          },
-         "source": "<--",
+         "source": "<---",
          "type": "smart_punctuation"
         },
         {
@@ -56506,10 +56506,10 @@
    ],
    "clauseScope": "section",
    "kind": "render",
-   "input": "a <-> b, a <--> b, a <---> b, a <=> b, a <==> b, a <===> b\na ---> b, a <=== b, a ===> b, a -> b, a <- b, a => b, a <= b",
+   "input": "a <-> b, a <--> b, a <---> b, a <=> b, a <==> b, a <===> b\na --> b, a ---> b, a <-- b, a <--- b, a ==> b, a ===> b, a <== b, a <=== b\na ----> b, a <==== b, a -> b, a <- b, a => b, a <= b",
    "options": {},
    "expected": {
-    "html": "<p>a ↔ b, a ↔ b, a ↔ b, a ⇔ b, a ⇔ b, a ⇔ b\na → b, a ⇐ b, a ⇒ b, a -&gt; b, a &lt;- b, a =&gt; b, a ≤ b</p>",
+    "html": "<p>a ↔ b, a ↔ b, a ⟷ b, a ⇔ b, a ⇔ b, a ⟺ b\na → b, a ⟶ b, a ← b, a ⟵ b, a ⇒ b, a ⟹ b, a ⇐ b, a ⟸ b\na ----&gt; b, a &lt;==== b, a -&gt; b, a &lt;- b, a =&gt; b, a ≤ b</p>",
     "tree": {
      "astVersion": "3.0",
      "children": [
@@ -56580,8 +56580,8 @@
          "value": " b, a "
         },
         {
-         "glyph": "↔",
-         "kind": "left_right_arrow",
+         "glyph": "⟷",
+         "kind": "long_left_right_arrow",
          "pos": {
           "endColumn": 27,
           "endLine": 1,
@@ -56590,7 +56590,7 @@
           "startLine": 1,
           "startOffset": 21
          },
-         "source": "<-->",
+         "source": "<--->",
          "type": "smart_punctuation"
         },
         {
@@ -56658,8 +56658,8 @@
          "value": " b, a "
         },
         {
-         "glyph": "⇔",
-         "kind": "left_right_double_arrow",
+         "glyph": "⟺",
+         "kind": "long_left_right_double_arrow",
          "pos": {
           "endColumn": 57,
           "endLine": 1,
@@ -56668,7 +56668,7 @@
           "startLine": 1,
           "startOffset": 51
          },
-         "source": "<==>",
+         "source": "<===>",
          "type": "smart_punctuation"
         },
         {
@@ -56710,9 +56710,9 @@
          "glyph": "→",
          "kind": "rightwards_arrow",
          "pos": {
-          "endColumn": 7,
+          "endColumn": 6,
           "endLine": 2,
-          "endOffset": 65,
+          "endOffset": 64,
           "startColumn": 3,
           "startLine": 2,
           "startOffset": 61
@@ -56722,38 +56722,90 @@
         },
         {
          "pos": {
-          "endColumn": 13,
+          "endColumn": 12,
           "endLine": 2,
-          "endOffset": 71,
-          "startColumn": 7,
+          "endOffset": 70,
+          "startColumn": 6,
           "startLine": 2,
-          "startOffset": 65
+          "startOffset": 64
          },
          "type": "text",
          "value": " b, a "
         },
         {
-         "glyph": "⇐",
-         "kind": "leftwards_double_arrow",
+         "glyph": "⟶",
+         "kind": "long_rightwards_arrow",
          "pos": {
-          "endColumn": 17,
+          "endColumn": 16,
           "endLine": 2,
-          "endOffset": 75,
-          "startColumn": 13,
+          "endOffset": 74,
+          "startColumn": 12,
           "startLine": 2,
-          "startOffset": 71
+          "startOffset": 70
          },
-         "source": "<==",
+         "source": "--->",
          "type": "smart_punctuation"
         },
         {
          "pos": {
-          "endColumn": 23,
+          "endColumn": 22,
           "endLine": 2,
-          "endOffset": 81,
-          "startColumn": 17,
+          "endOffset": 80,
+          "startColumn": 16,
           "startLine": 2,
-          "startOffset": 75
+          "startOffset": 74
+         },
+         "type": "text",
+         "value": " b, a "
+        },
+        {
+         "glyph": "←",
+         "kind": "leftwards_arrow",
+         "pos": {
+          "endColumn": 25,
+          "endLine": 2,
+          "endOffset": 83,
+          "startColumn": 22,
+          "startLine": 2,
+          "startOffset": 80
+         },
+         "source": "<--",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 31,
+          "endLine": 2,
+          "endOffset": 89,
+          "startColumn": 25,
+          "startLine": 2,
+          "startOffset": 83
+         },
+         "type": "text",
+         "value": " b, a "
+        },
+        {
+         "glyph": "⟵",
+         "kind": "long_leftwards_arrow",
+         "pos": {
+          "endColumn": 35,
+          "endLine": 2,
+          "endOffset": 93,
+          "startColumn": 31,
+          "startLine": 2,
+          "startOffset": 89
+         },
+         "source": "<---",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 41,
+          "endLine": 2,
+          "endOffset": 99,
+          "startColumn": 35,
+          "startLine": 2,
+          "startOffset": 93
          },
          "type": "text",
          "value": " b, a "
@@ -56762,59 +56814,160 @@
          "glyph": "⇒",
          "kind": "rightwards_double_arrow",
          "pos": {
-          "endColumn": 27,
+          "endColumn": 44,
           "endLine": 2,
-          "endOffset": 85,
-          "startColumn": 23,
+          "endOffset": 102,
+          "startColumn": 41,
           "startLine": 2,
-          "startOffset": 81
+          "startOffset": 99
          },
          "source": "==>",
          "type": "smart_punctuation"
         },
         {
          "pos": {
-          "endColumn": 57,
+          "endColumn": 50,
           "endLine": 2,
-          "endOffset": 115,
-          "startColumn": 27,
+          "endOffset": 108,
+          "startColumn": 44,
           "startLine": 2,
-          "startOffset": 85
+          "startOffset": 102
          },
          "type": "text",
-         "value": " b, a -> b, a <- b, a => b, a "
+         "value": " b, a "
+        },
+        {
+         "glyph": "⟹",
+         "kind": "long_rightwards_double_arrow",
+         "pos": {
+          "endColumn": 54,
+          "endLine": 2,
+          "endOffset": 112,
+          "startColumn": 50,
+          "startLine": 2,
+          "startOffset": 108
+         },
+         "source": "===>",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 60,
+          "endLine": 2,
+          "endOffset": 118,
+          "startColumn": 54,
+          "startLine": 2,
+          "startOffset": 112
+         },
+         "type": "text",
+         "value": " b, a "
+        },
+        {
+         "glyph": "⇐",
+         "kind": "leftwards_double_arrow",
+         "pos": {
+          "endColumn": 63,
+          "endLine": 2,
+          "endOffset": 121,
+          "startColumn": 60,
+          "startLine": 2,
+          "startOffset": 118
+         },
+         "source": "<==",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 69,
+          "endLine": 2,
+          "endOffset": 127,
+          "startColumn": 63,
+          "startLine": 2,
+          "startOffset": 121
+         },
+         "type": "text",
+         "value": " b, a "
+        },
+        {
+         "glyph": "⟸",
+         "kind": "long_leftwards_double_arrow",
+         "pos": {
+          "endColumn": 73,
+          "endLine": 2,
+          "endOffset": 131,
+          "startColumn": 69,
+          "startLine": 2,
+          "startOffset": 127
+         },
+         "source": "<===",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 75,
+          "endLine": 2,
+          "endOffset": 133,
+          "startColumn": 73,
+          "startLine": 2,
+          "startOffset": 131
+         },
+         "type": "text",
+         "value": " b"
+        },
+        {
+         "pos": {
+          "endColumn": 1,
+          "endLine": 3,
+          "endOffset": 134,
+          "startColumn": 75,
+          "startLine": 2,
+          "startOffset": 133
+         },
+         "type": "soft_break"
+        },
+        {
+         "pos": {
+          "endColumn": 49,
+          "endLine": 3,
+          "endOffset": 182,
+          "startColumn": 1,
+          "startLine": 3,
+          "startOffset": 134
+         },
+         "type": "text",
+         "value": "a ----> b, a <==== b, a -> b, a <- b, a => b, a "
         },
         {
          "glyph": "≤",
          "kind": "less_than_or_equal",
          "pos": {
-          "endColumn": 59,
-          "endLine": 2,
-          "endOffset": 117,
-          "startColumn": 57,
-          "startLine": 2,
-          "startOffset": 115
+          "endColumn": 51,
+          "endLine": 3,
+          "endOffset": 184,
+          "startColumn": 49,
+          "startLine": 3,
+          "startOffset": 182
          },
          "source": "<=",
          "type": "smart_punctuation"
         },
         {
          "pos": {
-          "endColumn": 61,
-          "endLine": 2,
-          "endOffset": 119,
-          "startColumn": 59,
-          "startLine": 2,
-          "startOffset": 117
+          "endColumn": 53,
+          "endLine": 3,
+          "endOffset": 186,
+          "startColumn": 51,
+          "startLine": 3,
+          "startOffset": 184
          },
          "type": "text",
          "value": " b"
         }
        ],
        "pos": {
-        "endColumn": 61,
-        "endLine": 2,
-        "endOffset": 119,
+        "endColumn": 53,
+        "endLine": 3,
+        "endOffset": 186,
         "startColumn": 1,
         "startLine": 1,
         "startOffset": 0
@@ -56822,7 +56975,245 @@
        "type": "paragraph"
       }
      ],
-     "srcByteLength": 119,
+     "srcByteLength": 186,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ],
+     "type": "document"
+    }
+   },
+   "status": "unverified",
+   "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
+  },
+  {
+   "id": "syntax-inline-135",
+   "document": "syntax-inline.md",
+   "number": 135,
+   "section": "Smart typography",
+   "clauses": [
+    "C2-I-104",
+    "C2-I-105",
+    "C2-I-111",
+    "C2-I-114",
+    "C2-I-115",
+    "C2-I-117"
+   ],
+   "clauseScope": "section",
+   "kind": "render",
+   "input": "a !== b, a >>= b, x <<= 1, f >=> g, f <=< g, x =>= y, a !=! b\na != b, a!=b, 0<=x<=1, x >= y, a<=b",
+   "options": {},
+   "expected": {
+    "html": "<p>a !== b, a &gt;&gt;= b, x &lt;&lt;= 1, f &gt;=&gt; g, f &lt;=&lt; g, x =&gt;= y, a !=! b\na ≠ b, a≠b, 0≤x≤1, x ≥ y, a≤b</p>",
+    "tree": {
+     "astVersion": "3.0",
+     "children": [
+      {
+       "children": [
+        {
+         "pos": {
+          "endColumn": 62,
+          "endLine": 1,
+          "endOffset": 61,
+          "startColumn": 1,
+          "startLine": 1,
+          "startOffset": 0
+         },
+         "type": "text",
+         "value": "a !== b, a >>= b, x <<= 1, f >=> g, f <=< g, x =>= y, a !=! b"
+        },
+        {
+         "pos": {
+          "endColumn": 1,
+          "endLine": 2,
+          "endOffset": 62,
+          "startColumn": 62,
+          "startLine": 1,
+          "startOffset": 61
+         },
+         "type": "soft_break"
+        },
+        {
+         "pos": {
+          "endColumn": 3,
+          "endLine": 2,
+          "endOffset": 64,
+          "startColumn": 1,
+          "startLine": 2,
+          "startOffset": 62
+         },
+         "type": "text",
+         "value": "a "
+        },
+        {
+         "glyph": "≠",
+         "kind": "not_equal",
+         "pos": {
+          "endColumn": 5,
+          "endLine": 2,
+          "endOffset": 66,
+          "startColumn": 3,
+          "startLine": 2,
+          "startOffset": 64
+         },
+         "source": "!=",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 10,
+          "endLine": 2,
+          "endOffset": 71,
+          "startColumn": 5,
+          "startLine": 2,
+          "startOffset": 66
+         },
+         "type": "text",
+         "value": " b, a"
+        },
+        {
+         "glyph": "≠",
+         "kind": "not_equal",
+         "pos": {
+          "endColumn": 12,
+          "endLine": 2,
+          "endOffset": 73,
+          "startColumn": 10,
+          "startLine": 2,
+          "startOffset": 71
+         },
+         "source": "!=",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 16,
+          "endLine": 2,
+          "endOffset": 77,
+          "startColumn": 12,
+          "startLine": 2,
+          "startOffset": 73
+         },
+         "type": "text",
+         "value": "b, 0"
+        },
+        {
+         "glyph": "≤",
+         "kind": "less_than_or_equal",
+         "pos": {
+          "endColumn": 18,
+          "endLine": 2,
+          "endOffset": 79,
+          "startColumn": 16,
+          "startLine": 2,
+          "startOffset": 77
+         },
+         "source": "<=",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 19,
+          "endLine": 2,
+          "endOffset": 80,
+          "startColumn": 18,
+          "startLine": 2,
+          "startOffset": 79
+         },
+         "type": "text",
+         "value": "x"
+        },
+        {
+         "glyph": "≤",
+         "kind": "less_than_or_equal",
+         "pos": {
+          "endColumn": 21,
+          "endLine": 2,
+          "endOffset": 82,
+          "startColumn": 19,
+          "startLine": 2,
+          "startOffset": 80
+         },
+         "source": "<=",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 26,
+          "endLine": 2,
+          "endOffset": 87,
+          "startColumn": 21,
+          "startLine": 2,
+          "startOffset": 82
+         },
+         "type": "text",
+         "value": "1, x "
+        },
+        {
+         "glyph": "≥",
+         "kind": "greater_than_or_equal",
+         "pos": {
+          "endColumn": 28,
+          "endLine": 2,
+          "endOffset": 89,
+          "startColumn": 26,
+          "startLine": 2,
+          "startOffset": 87
+         },
+         "source": ">=",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 33,
+          "endLine": 2,
+          "endOffset": 94,
+          "startColumn": 28,
+          "startLine": 2,
+          "startOffset": 89
+         },
+         "type": "text",
+         "value": " y, a"
+        },
+        {
+         "glyph": "≤",
+         "kind": "less_than_or_equal",
+         "pos": {
+          "endColumn": 35,
+          "endLine": 2,
+          "endOffset": 96,
+          "startColumn": 33,
+          "startLine": 2,
+          "startOffset": 94
+         },
+         "source": "<=",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 36,
+          "endLine": 2,
+          "endOffset": 97,
+          "startColumn": 35,
+          "startLine": 2,
+          "startOffset": 96
+         },
+         "type": "text",
+         "value": "b"
+        }
+       ],
+       "pos": {
+        "endColumn": 36,
+        "endLine": 2,
+        "endOffset": 97,
+        "startColumn": 1,
+        "startLine": 1,
+        "startOffset": 0
+       },
+       "type": "paragraph"
+      }
+     ],
+     "srcByteLength": 97,
      "stages": [
       "referenceResolution",
       "tableAlignment"

@@ -93,7 +93,8 @@ A note.<a id="fnref1" href="#fn1" role="doc-noteref"><sup>1</sup></a> An <span c
 | --- | --- | --- |
 | `\*literal\*` | \*literal\* | backslash before any ASCII punctuation |
 | `--` `---` `...` | – — … | dashes and ellipsis |
-| `-->` `<--` `<-->` `==>` `<==` `<==>` | → ← ↔ ⇒ ⇐ ⇔ | arrows; any longer run too |
+| `-->` `<--` `<-->` `==>` `<==` `<==>` | → ← ↔ ⇒ ⇐ ⇔ | arrows; `<->` and `<=>` too |
+| `--->` `<---` `<--->` `===>` `<===` `<===>` | ⟶ ⟵ ⟷ ⟹ ⟸ ⟺ | long arrows |
 | `!=` `<=` `>=` `+-` `(tm)` | ≠ ≤ ≥ ± ™ | signs |
 | `\` at the end of a line | hard break | |
 | `\ ` (backslash, space) mid-line | no-break space | |

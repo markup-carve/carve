@@ -15,7 +15,7 @@ export function readerChecks (spec) {
   const NODE_TYPES = new Set(Object.keys(schema.$defs))
   const smart = load(spec, 'smart-punctuation.json')
   const smartKinds = new Map()
-  for (const rows of Object.values(smart)) if (Array.isArray(rows)) for (const row of rows) if (row.kind) smartKinds.set(row.kind, row)
+  for (const rows of Object.values(smart)) if (Array.isArray(rows)) for (const row of rows) if (row.kind && !row.canonical) smartKinds.set(row.kind, row)
   const standard = new Map(load(spec, 'extensions.json').extensions.map(ext => [ext.name, ext]))
   const slots = load(spec, 'node-slots.json').nodes
   const limits = Object.fromEntries(load(spec, 'limits.json').limits.map(limit => [limit.name, limit.value]))
