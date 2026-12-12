@@ -27,14 +27,17 @@
     "split": 9
   },
   "allowed": {
-    "js": 4,
+    "js": 7,
     "php": 224,
     "rs": 211
   },
   "pending": {
     "js": [
       "format/pack/combined-01.json/combined-01937804ff13",
-      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
+      "format/pack/inline-01.json/inline-c61fdcbd84f7",
+      "import/pack/inline-01.json/inline-28f15946aa8f/rendered-html",
+      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html",
+      "import/pack/inline-01.json/inline-c61fdcbd84f7/rendered-html"
     ],
     "rs": [
       "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
