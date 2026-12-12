@@ -27,26 +27,18 @@
     "split": 9
   },
   "allowed": {
-    "js": 7,
-    "php": 226,
-    "rs": 213
+    "js": 4,
+    "php": 224,
+    "rs": 211
   },
   "pending": {
     "js": [
       "format/pack/combined-01.json/combined-01937804ff13",
-      "format/pack/inline-01.json/inline-c61fdcbd84f7",
-      "import/pack/inline-01.json/inline-28f15946aa8f/rendered-html",
-      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html",
-      "import/pack/inline-01.json/inline-c61fdcbd84f7/rendered-html"
+      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
     ],
-    "php": [
-      "format/pack/inline-01.json/inline-c61fdcbd84f7",
-      "import/pack/inline-01.json/inline-c61fdcbd84f7/rendered-html"
-    ],
+    "php": [],
     "rs": [
-      "format/pack/inline-01.json/inline-c61fdcbd84f7",
-      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html",
-      "import/pack/inline-01.json/inline-c61fdcbd84f7/rendered-html"
+      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
     ]
   },
   "sample": 2000,
@@ -154,6 +146,10 @@
     {
       "ticket": "carve#8096",
       "cases": 87
+    },
+    {
+      "ticket": "carve#8109",
+      "cases": 3
     }
   ],
   "added": [
