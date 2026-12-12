@@ -56509,7 +56509,7 @@
    "input": "a <-> b, a <--> b, a <---> b, a <=> b, a <==> b, a <===> b\na --> b, a ---> b, a <-- b, a <--- b, a ==> b, a ===> b, a <== b, a <=== b\na ----> b, a <==== b, a -> b, a <- b, a => b, a <= b",
    "options": {},
    "expected": {
-    "html": "<p>a ↔ b, a ↔ b, a ⟷ b, a ⇔ b, a ⇔ b, a ⟺ b\na → b, a ⟶ b, a ← b, a ⟵ b, a ⇒ b, a ⟹ b, a ⇐ b, a ⟸ b\na ----&gt; b, a &lt;==== b, a -&gt; b, a &lt;- b, a =&gt; b, a ≤ b</p>",
+    "html": "<p>a &lt;-&gt; b, a ↔ b, a ⟷ b, a &lt;=&gt; b, a ⇔ b, a ⟺ b\na → b, a ⟶ b, a ← b, a ⟵ b, a ⇒ b, a ⟹ b, a ⇐ b, a ⟸ b\na ----&gt; b, a &lt;==== b, a -&gt; b, a &lt;- b, a =&gt; b, a ≤ b</p>",
     "tree": {
      "astVersion": "3.0",
      "children": [
@@ -56517,41 +56517,15 @@
        "children": [
         {
          "pos": {
-          "endColumn": 3,
+          "endColumn": 12,
           "endLine": 1,
-          "endOffset": 2,
+          "endOffset": 11,
           "startColumn": 1,
           "startLine": 1,
           "startOffset": 0
          },
          "type": "text",
-         "value": "a "
-        },
-        {
-         "glyph": "↔",
-         "kind": "left_right_arrow",
-         "pos": {
-          "endColumn": 6,
-          "endLine": 1,
-          "endOffset": 5,
-          "startColumn": 3,
-          "startLine": 1,
-          "startOffset": 2
-         },
-         "source": "<-->",
-         "type": "smart_punctuation"
-        },
-        {
-         "pos": {
-          "endColumn": 12,
-          "endLine": 1,
-          "endOffset": 11,
-          "startColumn": 6,
-          "startLine": 1,
-          "startOffset": 5
-         },
-         "type": "text",
-         "value": " b, a "
+         "value": "a <-> b, a "
         },
         {
          "glyph": "↔",
@@ -56595,41 +56569,15 @@
         },
         {
          "pos": {
-          "endColumn": 33,
+          "endColumn": 42,
           "endLine": 1,
-          "endOffset": 32,
+          "endOffset": 41,
           "startColumn": 27,
           "startLine": 1,
           "startOffset": 26
          },
          "type": "text",
-         "value": " b, a "
-        },
-        {
-         "glyph": "⇔",
-         "kind": "left_right_double_arrow",
-         "pos": {
-          "endColumn": 36,
-          "endLine": 1,
-          "endOffset": 35,
-          "startColumn": 33,
-          "startLine": 1,
-          "startOffset": 32
-         },
-         "source": "<==>",
-         "type": "smart_punctuation"
-        },
-        {
-         "pos": {
-          "endColumn": 42,
-          "endLine": 1,
-          "endOffset": 41,
-          "startColumn": 36,
-          "startLine": 1,
-          "startOffset": 35
-         },
-         "type": "text",
-         "value": " b, a "
+         "value": " b, a <=> b, a "
         },
         {
          "glyph": "⇔",
@@ -57242,7 +57190,7 @@
    "input": "x -- y and wait... really and a --> b <-- c <--> d ==> e <== f <=> g",
    "options": {},
    "expected": {
-    "html": "<p>x – y and wait… really and a → b ← c ↔ d ⇒ e ⇐ f ⇔ g</p>",
+    "html": "<p>x – y and wait… really and a → b ← c ↔ d ⇒ e ⇐ f &lt;=&gt; g</p>",
     "tree": {
      "astVersion": "3.0",
      "children": [
@@ -57432,41 +57380,15 @@
         },
         {
          "pos": {
-          "endColumn": 64,
+          "endColumn": 69,
           "endLine": 1,
-          "endOffset": 63,
+          "endOffset": 68,
           "startColumn": 61,
           "startLine": 1,
           "startOffset": 60
          },
          "type": "text",
-         "value": " f "
-        },
-        {
-         "glyph": "⇔",
-         "kind": "left_right_double_arrow",
-         "pos": {
-          "endColumn": 67,
-          "endLine": 1,
-          "endOffset": 66,
-          "startColumn": 64,
-          "startLine": 1,
-          "startOffset": 63
-         },
-         "source": "<==>",
-         "type": "smart_punctuation"
-        },
-        {
-         "pos": {
-          "endColumn": 69,
-          "endLine": 1,
-          "endOffset": 68,
-          "startColumn": 67,
-          "startLine": 1,
-          "startOffset": 66
-         },
-         "type": "text",
-         "value": " g"
+         "value": " f <=> g"
         }
        ],
        "pos": {
@@ -57488,8 +57410,8 @@
      "type": "document"
     }
    },
-   "status": "verified",
-   "reason": "the HTML was produced by the 0.1 reference engine, because the 0.2 rule equals 0.1 behavior for that input (conventions of the document)"
+   "status": "unverified",
+   "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
   },
   {
    "id": "syntax-inline-102",

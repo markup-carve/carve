@@ -458,7 +458,7 @@ The comment of a comment-only line belongs to the open leaf, if any, or else to 
 }
 ```
 
-**C2-A-098** A `smart_punctuation` node carries `kind`, `source`, the characters as typed, and `glyph`, the glyph that `data/smart-punctuation.json` gives its kind; a reader refuses another glyph, and a `source` other than the one the table gives the kind. The arrows `<->` and `<=>` are spellings of `<-->` and `<==>` (C2-I-115): their `source` is the four-character spelling the table gives the kind. `source` stays in the tree, because a renderer with `smartTypography` off prints it. The `kind` of a smart punctuation node is one of the kinds of `data/smart-punctuation.json`; a reader refuses any other value.
+**C2-A-098** A `smart_punctuation` node carries `kind`, `source`, the characters as typed, and `glyph`, the glyph that `data/smart-punctuation.json` gives its kind; a reader refuses another glyph, and a `source` other than the one the table gives the kind. `source` stays in the tree, because a renderer with `smartTypography` off prints it. The `kind` of a smart punctuation node is one of the kinds of `data/smart-punctuation.json`; a reader refuses any other value.
 
 **C2-A-099** A line break inside a leaf is a `soft_break` or a `hard_break`. Neither has a value.
 

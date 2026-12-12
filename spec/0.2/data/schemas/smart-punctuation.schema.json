@@ -23,10 +23,6 @@
         "required": ["source", "replaced", "clauses"],
         "properties": {
           "source": { "type": "string", "description": "The characters as typed." },
-          "canonical": {
-            "type": "string",
-            "description": "The spelling of the same kind that the node keeps as `source` (C2-A-098) and the writer writes (C2-W-078), where it is not the row's own source."
-          },
           "replaced": {
             "type": "boolean",
             "description": "True when the run becomes a smart-punctuation node. False: the chapter names the run as text."
