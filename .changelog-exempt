@@ -259,3 +259,4 @@ b01bd0df6: 0.1.14 - reached main without a pull request; the attribute line betw
 8067: 0.2.1 - repository gate machinery under scripts/, tests/ and .github/ only (test runner, perf gate, fuzz nightly); no clause, case or data file changed.
 8075: 0.2.1 - repository gate machinery under scripts/, tests/ and .github/ only (test runner, perf gate, fuzz nightly); no clause, case or data file changed.
 8025: 0.2.1 - compat-01 assertion ledger under resources/compat/ only; no clause, case or data file changed.
+8120: release gate tooling and its README only; no case or clause changed.
