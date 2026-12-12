@@ -70,6 +70,9 @@ test('PHP literal assertions include static and instance forms', () => {
   }
   public function testC(): void {
     $this->assertSame('<p>c</p>', Carve::render('c'));
+  }
+  public function testInterpolated(): void {
+    self::assertSame("<p>$name</p>", (new CarveConverter())->convert("d"));
   }`
   assert.deepEqual(phpAssertions(source, 'tests/ExampleTest.php').map((item) => [item.input, item.expected, item.name]), [
     ['a', '<p>a</p>', 'testA'],

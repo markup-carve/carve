@@ -11,7 +11,6 @@ import { DATA_DIR, serializeData } from './compat-01.mjs'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const tags = { 'carve-js': '0.1.17' }
 const hash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 16)
-const normalizedHtml = (html) => html.split('\n').map((line) => line.trim()).filter(Boolean).join('\n')
 
 function git(dir, ...args) {
   return execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] })
@@ -107,7 +106,7 @@ export function jsAssertions(text, path) {
   if (/\b(?:describe|it|test)\.only\s*\(/.test(text)) return []
   const globals = new Map()
   for (const statement of ast.program.body) {
-    if (statement.type !== 'VariableDeclaration') continue
+    if (statement.type !== 'VariableDeclaration' || statement.kind !== 'const') continue
     for (const node of statement.declarations) {
       if (node.id.type !== 'Identifier') continue
       const value = literal(node.init, globals)
@@ -152,27 +151,6 @@ export function oldJsAssertions(dir) {
   return paths.flatMap((path) => jsAssertions(git(dir, 'show', `${tags['carve-js']}:${path}`), path))
 }
 
-export function oldJsFixtureAssertions(dir) {
-  const paths = git(dir, 'ls-tree', '-r', '--name-only', tags['carve-js'], '--', 'test/fixtures').split('\n')
-    .filter((path) => path.endsWith('.json'))
-  const out = []
-  for (const fixturePath of paths) {
-    const runner = fixturePath.replace('/fixtures/', '/').replace(/\.json$/, '.test.ts')
-    let text
-    try { text = git(dir, 'show', `${tags['carve-js']}:${runner}`) } catch { continue }
-    if (!text.includes('expect(normalized(carveToHtml(row.source))).toBe(normalized(row.html))')) continue
-    if (!/html\.split\(['"]\\n['"]\)\.map\(\(line\) => line\.trim\(\)\)\.filter\(Boolean\)\.join\(['"]\\n['"]\)/.test(text)) continue
-    let rows
-    try { rows = JSON.parse(git(dir, 'show', `${tags['carve-js']}:${fixturePath}`)) } catch { continue }
-    if (!Array.isArray(rows)) continue
-    for (const row of rows) {
-      if (typeof row.source !== 'string' || typeof row.html !== 'string' || typeof row.id !== 'string') continue
-      out.push({ input: row.source, operation: 'html:normalized', expected: normalizedHtml(row.html), name: row.id, caseName: row.id, path: runner })
-    }
-  }
-  return out
-}
-
 export function currentJsAssertions(dir) {
   return ['test', 'import/test', 'upgrade/test'].flatMap((folder) => filesBelow(join(dir, folder), '.test.ts'))
     .map((path) => [path, relative(dir, path)])
@@ -199,6 +177,7 @@ const phpString = String.raw`("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')`
 
 function phpLiteral(value) {
   if (value.startsWith("'")) return value.slice(1, -1).replace(/\\(['\\])/g, '$1')
+  if (value.includes('$')) return undefined // PHP interpolates double-quoted variables.
   try { return JSON.parse(value) } catch { return undefined }
 }
 
@@ -359,14 +338,11 @@ export function resolveCompat({ rootDir = root, engines = dirname(rootDir), writ
   const cases = specCases(rootDir)
   const upgrades = JSON.parse(readFileSync(join(rootDir, 'spec/0.2/data/upgrade-map.json'), 'utf8')).source
   const guide = readFileSync(join(rootDir, 'spec/0.2/UPGRADING.md'), 'utf8')
-  const jsOld = [...oldJsAssertions(jsDir), ...oldJsFixtureAssertions(jsDir)]
+  const jsOld = oldJsAssertions(jsDir)
   const jsCurrent = [
     ...currentJsAssertions(jsDir).map((item) => ({ ...item, ref: `carve-js:${item.path}::${item.name}` })),
     ...cases,
   ]
-  for (const item of [...jsCurrent]) {
-    if (item.operation === 'html') jsCurrent.push({ ...item, operation: 'html:normalized', expected: normalizedHtml(item.expected) })
-  }
   const phpOld = phpEvidence(phpDir, '0.1.18')
   const phpCurrent = [...phpEvidence(phpDir).map((item) => ({ ...item, ref: `carve-php:${item.path}::${item.name}` })), ...cases]
   const rsOld = rustEvidence(rsDir, '0.1.14')
