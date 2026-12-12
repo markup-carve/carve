@@ -136903,6 +136903,254 @@
     "diagnosticsComplete": true
   },
   "from": []
+},
+{
+  "id": "CC-8086",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: The shorter forms `->`, `<-` and `=>` are text, and `<=` is the comparison sign of C2-I-117.",
+  "summary": "the two-character forms `->`, `<-` and `=>` stay text (carve#8096)",
+  "kind": "render",
+  "input": "a -> b, a <- b, a => b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a -&gt; b, a &lt;- b, a =&gt; b</p>"
+  },
+  "from": []
+},
+{
+  "id": "CC-8087",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change. C2-I-115: The shorter forms `->`, `<-` and `=>` are text, and `<=` is the comparison sign of C2-I-117.",
+  "summary": "the two-character forms `->`, `<-` and `=>` stay text, and fmt writes it as typed (carve#8096)",
+  "kind": "format",
+  "input": "a -> b, a <- b, a => b\n",
+  "options": {},
+  "expected": {
+    "carve": "a -> b, a <- b, a => b\n"
+  },
+  "from": []
+},
+{
+  "id": "CC-8088",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: The shorter forms `->`, `<-` and `=>` are text, and `<=` is the comparison sign of C2-I-117.",
+  "summary": "`<=` stays the comparison sign (carve#8096)",
+  "kind": "render",
+  "input": "a <= b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a ≤ b</p>"
+  },
+  "from": []
+},
+{
+  "id": "CC-8089",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change. C2-I-115: The shorter forms `->`, `<-` and `=>` are text, and `<=` is the comparison sign of C2-I-117.",
+  "summary": "`<=` stays the comparison sign, and fmt writes it as typed (carve#8096)",
+  "kind": "format",
+  "input": "a <= b\n",
+  "options": {},
+  "expected": {
+    "carve": "a <= b\n"
+  },
+  "from": []
+},
+{
+  "id": "CC-8090",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long.",
+  "summary": "every hyphen run with `>` after it is the rightwards arrow (carve#8096)",
+  "kind": "render",
+  "input": "a --> b, a ---> b, a ----> b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a → b, a → b, a → b</p>"
+  },
+  "from": []
+},
+{
+  "id": "CC-8091",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change.",
+  "summary": "every hyphen run with `>` after it is the rightwards arrow, and fmt writes its canonical form (carve#8096)",
+  "kind": "format",
+  "input": "a --> b, a ---> b, a ----> b\n",
+  "options": {},
+  "expected": {
+    "carve": "a --> b, a --> b, a --> b\n"
+  },
+  "from": []
+},
+{
+  "id": "CC-8092",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long.",
+  "summary": "every hyphen run with `<` before it is the leftwards arrow (carve#8096)",
+  "kind": "render",
+  "input": "a <-- b, a <--- b, a <---- b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a ← b, a ← b, a ← b</p>"
+  },
+  "from": []
+},
+{
+  "id": "CC-8093",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change.",
+  "summary": "every hyphen run with `<` before it is the leftwards arrow, and fmt writes its canonical form (carve#8096)",
+  "kind": "format",
+  "input": "a <-- b, a <--- b, a <---- b\n",
+  "options": {},
+  "expected": {
+    "carve": "a <-- b, a <-- b, a <-- b\n"
+  },
+  "from": []
+},
+{
+  "id": "CC-8094",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long.",
+  "summary": "every hyphen run between `<` and `>` is the left right arrow (carve#8096)",
+  "kind": "render",
+  "input": "a <-> b, a <--> b, a <---> b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a ↔ b, a ↔ b, a ↔ b</p>"
+  },
+  "from": []
+},
+{
+  "id": "CC-8095",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change.",
+  "summary": "every hyphen run between `<` and `>` is the left right arrow, and fmt writes its canonical form (carve#8096)",
+  "kind": "format",
+  "input": "a <-> b, a <--> b, a <---> b\n",
+  "options": {},
+  "expected": {
+    "carve": "a <--> b, a <--> b, a <--> b\n"
+  },
+  "from": []
+},
+{
+  "id": "CC-8096",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long.",
+  "summary": "every equals run with `>` after it is the rightwards double arrow (carve#8096)",
+  "kind": "render",
+  "input": "a ==> b, a ===> b, a ====> b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a ⇒ b, a ⇒ b, a ⇒ b</p>"
+  },
+  "from": []
+},
+{
+  "id": "CC-8097",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change.",
+  "summary": "every equals run with `>` after it is the rightwards double arrow, and fmt writes its canonical form (carve#8096)",
+  "kind": "format",
+  "input": "a ==> b, a ===> b, a ====> b\n",
+  "options": {},
+  "expected": {
+    "carve": "a ==> b, a ==> b, a ==> b\n"
+  },
+  "from": []
+},
+{
+  "id": "CC-8098",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long.",
+  "summary": "every equals run with `<` before it is the leftwards double arrow (carve#8096)",
+  "kind": "render",
+  "input": "a <== b, a <=== b, a <==== b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a ⇐ b, a ⇐ b, a ⇐ b</p>"
+  },
+  "from": []
+},
+{
+  "id": "CC-8099",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change.",
+  "summary": "every equals run with `<` before it is the leftwards double arrow, and fmt writes its canonical form (carve#8096)",
+  "kind": "format",
+  "input": "a <== b, a <=== b, a <==== b\n",
+  "options": {},
+  "expected": {
+    "carve": "a <== b, a <== b, a <== b\n"
+  },
+  "from": []
+},
+{
+  "id": "CC-8100",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: An arrow is a run of hyphens or of equals signs with `<` before it, `>` after it, or both, at least three characters long.",
+  "summary": "every equals run between `<` and `>` is the left right double arrow (carve#8096)",
+  "kind": "render",
+  "input": "a <=> b, a <==> b, a <===> b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a ⇔ b, a ⇔ b, a ⇔ b</p>"
+  },
+  "from": []
+},
+{
+  "id": "CC-8101",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: An arrow is thus written in its canonical form, `-->`, `<--`, `<-->`, `==>`, `<==` or `<==>`, whichever of its runs was typed (C2-I-115): `fmt` writes `a ---> b <=> c` as `a --> b <==> c`, and the HTML does not change.",
+  "summary": "every equals run between `<` and `>` is the left right double arrow, and fmt writes its canonical form (carve#8096)",
+  "kind": "format",
+  "input": "a <=> b, a <==> b, a <===> b\n",
+  "options": {},
+  "expected": {
+    "carve": "a <==> b, a <==> b, a <==> b\n"
+  },
+  "from": []
 }
 ]
 }

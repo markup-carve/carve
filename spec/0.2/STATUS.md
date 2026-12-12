@@ -75,16 +75,16 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | Document | Prefix | Clauses | Rules | Exceptions | Labeled | Examples |
 |---|---|---|---|---|---|---|
 | `syntax-blocks.md` | C2-B | 232 | 684 | 85 | 8 | 297 |
-| `syntax-inline.md` | C2-I | 111 | 339 | 66 | 15 | 133 |
-| `ast.md` | C2-A | 212 | 661 | 76 | 3 | 0 |
+| `syntax-inline.md` | C2-I | 110 | 341 | 63 | 14 | 134 |
+| `ast.md` | C2-A | 212 | 663 | 76 | 3 | 0 |
 | `html.md` | C2-H | 217 | 956 | 60 | 6 | 87 |
-| `writer.md` | C2-W | 155 | 845 | 74 | 6 | 52 |
+| `writer.md` | C2-W | 155 | 847 | 74 | 6 | 52 |
 | `source-layout.md` | C2-L | 54 | 155 | 8 | 0 | 0 |
 | `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
 | `extensions.md` | C2-X | 87 | 374 | 28 | 0 | 0 |
 | `import-html.md` | C2-M | 103 | 398 | 28 | 1 | 69 |
 | `tooling.md` | C2-T | 81 | 528 | 40 | 0 | 0 |
-| **Total** | | **1,349** | **5,273** | **490** | **41** | **679** |
+| **Total** | | **1,348** | **5,279** | **487** | **40** | **680** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1187,3 +1187,11 @@ CC-8083 pins a formed value bracket that does not pair with later text. CC-8084 
 - `carve-js`: reports `inline-attribute-as-text` for both cases; carve-js#6528 fixes them.
 - `carve-php`: reports the warning for CC-8083; carve-php#7322 fixes it.
 - `carve-rs`: reports the warning for CC-8084 on main; carve-rs#5861 also still warns on CC-8084.
+
+## Engine gaps from the arrow-run ruling of 12 December (#8096)
+
+C2-I-115 makes every run of `-` or `=` with `<` before it, `>` after it, or both, and at least three characters long, an arrow, and C2-I-116 is deleted. The node keeps the canonical spelling as `source` (C2-A-098), so the writer writes `-->`, `<--`, `<-->`, `==>`, `<==` and `<==>` (C2-W-078). CC-8086 to CC-8101 pin each row of the ruling table for render and format; examples 100, 122 and 134 of the inline chapter change with them.
+
+- `carve-js`: the cases fail at its pin until the carve-js port of #8096 merges and moves the pin.
+- `carve-php`: held; the render cases of the long runs, `<->` and `<=>` and every format case with a long run fail until its port of #8096.
+- `carve-rs`: held; the same cases fail until its port of #8096.
