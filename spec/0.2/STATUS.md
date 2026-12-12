@@ -75,7 +75,7 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | Document | Prefix | Clauses | Rules | Exceptions | Labeled | Examples |
 |---|---|---|---|---|---|---|
 | `syntax-blocks.md` | C2-B | 232 | 684 | 85 | 8 | 297 |
-| `syntax-inline.md` | C2-I | 110 | 342 | 63 | 14 | 134 |
+| `syntax-inline.md` | C2-I | 110 | 344 | 63 | 14 | 135 |
 | `ast.md` | C2-A | 212 | 662 | 76 | 3 | 0 |
 | `html.md` | C2-H | 217 | 956 | 60 | 6 | 87 |
 | `writer.md` | C2-W | 155 | 847 | 74 | 6 | 52 |
@@ -84,7 +84,7 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `extensions.md` | C2-X | 87 | 374 | 28 | 0 | 0 |
 | `import-html.md` | C2-M | 103 | 398 | 28 | 1 | 69 |
 | `tooling.md` | C2-T | 81 | 528 | 40 | 0 | 0 |
-| **Total** | | **1,348** | **5,279** | **487** | **40** | **680** |
+| **Total** | | **1,348** | **5,281** | **487** | **40** | **681** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1196,13 +1196,13 @@ C2-I-115 makes every run of `-` or `=` with `<` before it, `>` after it, or both
 - `carve-php`: held; the render cases of the long runs, `<->` and `<=>` and every format case with a long run fail until its port of #8096.
 - `carve-rs`: held; the same cases fail until its port of #8096.
 
-## Engine gaps from the amended arrow ruling (#8096)
+## Engine gaps from the amended arrow ruling and the exact comparison run (#8096, #8098)
 
-The amended ruling of #8096 makes the arrows a closed set (C2-I-115): the twelve spellings of `data/smart-punctuation.json`, the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` as six kinds of their own, and a run of four or more hyphens or equals signs with `<` before it or `>` after it as text. Only `<->` and `<=>` keep another spelling as `source`, `<-->` and `<==>` (C2-A-098, C2-W-078). CC-8090 to CC-8101 move to the amended table; CC-8106 and CC-8107 are new, and examples 100, 122 and 134 change.
+The amended ruling of #8096 makes the arrows a closed set (C2-I-115): the twelve spellings of `data/smart-punctuation.json`, the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` as six kinds of their own, and a run of four or more hyphens or equals signs with `<` before it or `>` after it as text. Only `<->` and `<=>` keep another spelling as `source`, `<-->` and `<==>` (C2-A-098, C2-W-078). #8098 gives `!=`, `<=` and `>=` their exact run (C2-I-117). CC-8090 to CC-8101 move to the amended table; CC-8104 to CC-8107 and example 135 of the inline chapter are new, and examples 100, 122 and 134 change.
 
-- `carve-js`: passes with the carve-js port of #8096 that moves its pin to this commit.
-- `carve-php`: held; the render and format cases of the long arrows and the longer runs, CC-8106, CC-8107 and examples 100, 122 and 134 fail until its port of #8096.
-- `carve-rs`: held; the same cases fail until its port of #8096.
+- `carve-js`: passes with the carve-js port of #8096 and #8098 that moves its pin to this commit.
+- `carve-php`: held; the render and format cases of the long arrows and the longer runs, CC-8104, CC-8106, CC-8107 and examples 100, 122, 134 and 135 fail until its port of #8096 and #8098.
+- `carve-rs`: held; the same cases fail until its port of #8096 and #8098.
 
 ## Engine gaps from the writer recovery cases (#8090 and #8091)
 

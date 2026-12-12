@@ -56987,6 +56987,244 @@
    "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
   },
   {
+   "id": "syntax-inline-135",
+   "document": "syntax-inline.md",
+   "number": 135,
+   "section": "Smart typography",
+   "clauses": [
+    "C2-I-104",
+    "C2-I-105",
+    "C2-I-111",
+    "C2-I-114",
+    "C2-I-115",
+    "C2-I-117"
+   ],
+   "clauseScope": "section",
+   "kind": "render",
+   "input": "a !== b, a >>= b, x <<= 1, f >=> g, f <=< g, x =>= y, a !=! b\na != b, a!=b, 0<=x<=1, x >= y, a<=b",
+   "options": {},
+   "expected": {
+    "html": "<p>a !== b, a &gt;&gt;= b, x &lt;&lt;= 1, f &gt;=&gt; g, f &lt;=&lt; g, x =&gt;= y, a !=! b\na ≠ b, a≠b, 0≤x≤1, x ≥ y, a≤b</p>",
+    "tree": {
+     "astVersion": "3.0",
+     "children": [
+      {
+       "children": [
+        {
+         "pos": {
+          "endColumn": 62,
+          "endLine": 1,
+          "endOffset": 61,
+          "startColumn": 1,
+          "startLine": 1,
+          "startOffset": 0
+         },
+         "type": "text",
+         "value": "a !== b, a >>= b, x <<= 1, f >=> g, f <=< g, x =>= y, a !=! b"
+        },
+        {
+         "pos": {
+          "endColumn": 1,
+          "endLine": 2,
+          "endOffset": 62,
+          "startColumn": 62,
+          "startLine": 1,
+          "startOffset": 61
+         },
+         "type": "soft_break"
+        },
+        {
+         "pos": {
+          "endColumn": 3,
+          "endLine": 2,
+          "endOffset": 64,
+          "startColumn": 1,
+          "startLine": 2,
+          "startOffset": 62
+         },
+         "type": "text",
+         "value": "a "
+        },
+        {
+         "glyph": "≠",
+         "kind": "not_equal",
+         "pos": {
+          "endColumn": 5,
+          "endLine": 2,
+          "endOffset": 66,
+          "startColumn": 3,
+          "startLine": 2,
+          "startOffset": 64
+         },
+         "source": "!=",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 10,
+          "endLine": 2,
+          "endOffset": 71,
+          "startColumn": 5,
+          "startLine": 2,
+          "startOffset": 66
+         },
+         "type": "text",
+         "value": " b, a"
+        },
+        {
+         "glyph": "≠",
+         "kind": "not_equal",
+         "pos": {
+          "endColumn": 12,
+          "endLine": 2,
+          "endOffset": 73,
+          "startColumn": 10,
+          "startLine": 2,
+          "startOffset": 71
+         },
+         "source": "!=",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 16,
+          "endLine": 2,
+          "endOffset": 77,
+          "startColumn": 12,
+          "startLine": 2,
+          "startOffset": 73
+         },
+         "type": "text",
+         "value": "b, 0"
+        },
+        {
+         "glyph": "≤",
+         "kind": "less_than_or_equal",
+         "pos": {
+          "endColumn": 18,
+          "endLine": 2,
+          "endOffset": 79,
+          "startColumn": 16,
+          "startLine": 2,
+          "startOffset": 77
+         },
+         "source": "<=",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 19,
+          "endLine": 2,
+          "endOffset": 80,
+          "startColumn": 18,
+          "startLine": 2,
+          "startOffset": 79
+         },
+         "type": "text",
+         "value": "x"
+        },
+        {
+         "glyph": "≤",
+         "kind": "less_than_or_equal",
+         "pos": {
+          "endColumn": 21,
+          "endLine": 2,
+          "endOffset": 82,
+          "startColumn": 19,
+          "startLine": 2,
+          "startOffset": 80
+         },
+         "source": "<=",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 26,
+          "endLine": 2,
+          "endOffset": 87,
+          "startColumn": 21,
+          "startLine": 2,
+          "startOffset": 82
+         },
+         "type": "text",
+         "value": "1, x "
+        },
+        {
+         "glyph": "≥",
+         "kind": "greater_than_or_equal",
+         "pos": {
+          "endColumn": 28,
+          "endLine": 2,
+          "endOffset": 89,
+          "startColumn": 26,
+          "startLine": 2,
+          "startOffset": 87
+         },
+         "source": ">=",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 33,
+          "endLine": 2,
+          "endOffset": 94,
+          "startColumn": 28,
+          "startLine": 2,
+          "startOffset": 89
+         },
+         "type": "text",
+         "value": " y, a"
+        },
+        {
+         "glyph": "≤",
+         "kind": "less_than_or_equal",
+         "pos": {
+          "endColumn": 35,
+          "endLine": 2,
+          "endOffset": 96,
+          "startColumn": 33,
+          "startLine": 2,
+          "startOffset": 94
+         },
+         "source": "<=",
+         "type": "smart_punctuation"
+        },
+        {
+         "pos": {
+          "endColumn": 36,
+          "endLine": 2,
+          "endOffset": 97,
+          "startColumn": 35,
+          "startLine": 2,
+          "startOffset": 96
+         },
+         "type": "text",
+         "value": "b"
+        }
+       ],
+       "pos": {
+        "endColumn": 36,
+        "endLine": 2,
+        "endOffset": 97,
+        "startColumn": 1,
+        "startLine": 1,
+        "startOffset": 0
+       },
+       "type": "paragraph"
+      }
+     ],
+     "srcByteLength": 97,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ],
+     "type": "document"
+    }
+   },
+   "status": "unverified",
+   "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
+  },
+  {
    "id": "syntax-inline-101",
    "document": "syntax-inline.md",
    "number": 101,

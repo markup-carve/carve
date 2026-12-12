@@ -1400,6 +1400,9 @@ included: `a ----> b` holds no arrow and no dash.
 `x -> y` and `a<-b` are ordinary prose about code, and none of them turns into
 an arrow. `<=` keeps its comparison meaning, ≤.
 
+The comparison signs need their exact run (C2-I-117): next to `<`, `>`, `=` or
+`!` they are text, so the code operators `!==`, `>>=` and `>=>` stay as typed.
+
 Escape with backslash: a backslash breaks the run, so `-\->` and `\-->` are
 both a literal `-->`, and `\==>` is a literal `==>`.
 

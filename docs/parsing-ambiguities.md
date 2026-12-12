@@ -742,7 +742,7 @@ A backslash escapes any ASCII punctuation character. An escaped opener cannot op
 | `--->`, `<---`, `<--->` | ⟶, ⟵, ⟷ | The long arrows. |
 | `===>`, `<===`, `<===>` | ⟹, ⟸, ⟺ | |
 | `---->`, `<====` | text | Four or more `-` or `=` beside `<` or `>`: no arrow, no dash. |
-| `<=`, `>=`, `!=` | ≤, ≥, ≠ | |
+| `<=`, `>=`, `!=` | ≤, ≥, ≠ | Only as the exact run: next to `<`, `>`, `=` or `!` they are text, so `!==` and `>>=` stay as typed. |
 | `->`, `<-`, `=>` | text | Two characters are too short for an arrow. |
 
 <!-- carve-sample {"fmtSkip":"shows the longer arrow spellings that fmt writes in their canonical form"} -->

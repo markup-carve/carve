@@ -137190,6 +137190,38 @@
   "from": []
 },
 {
+  "id": "CC-8104",
+  "clauses": [
+    "C2-I-117"
+  ],
+  "why": "C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text, so `!==`, `>>=` and `f >=> g` stay as typed; the arrows of C2-I-115 are matched first, so `<==` stays an arrow.",
+  "summary": "a comparison sign next to `<`, `>`, `=` or `!` is text (carve#8098)",
+  "kind": "render",
+  "input": "a !== b, a >>= b, x <<= 1, f >=> g, f <=< g, x =>= y, a !=! b\na != b, a!=b, 0<=x<=1, x >= y, a<=b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a !== b, a &gt;&gt;= b, x &lt;&lt;= 1, f &gt;=&gt; g, f &lt;=&lt; g, x =&gt;= y, a !=! b\na ≠ b, a≠b, 0≤x≤1, x ≥ y, a≤b</p>"
+  },
+  "from": []
+},
+{
+  "id": "CC-8105",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-117",
+    "C2-W-146"
+  ],
+  "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text, so `!==`, `>>=` and `f >=> g` stay as typed; the arrows of C2-I-115 are matched first, so `<==` stays an arrow. C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+  "summary": "a comparison sign next to `<`, `>`, `=` or `!` is text, and fmt writes it as typed but for the `=` that opens a bare highlight pair (carve#8098)",
+  "kind": "format",
+  "input": "a !== b, a >>= b, x <<= 1, f >=> g, f <=< g, x =>= y, a !=! b\na != b, a!=b, 0<=x<=1, x >= y, a<=b\n",
+  "options": {},
+  "expected": {
+    "carve": "a !== b, a >>= b, x <<= 1, f >\\=> g, f <\\=< g, x \\=>= y, a !=! b\na != b, a!=b, 0<=x<=1, x >= y, a<=b\n"
+  },
+  "from": []
+},
+{
   "id": "CC-8106",
   "clauses": [
     "C2-I-115"
