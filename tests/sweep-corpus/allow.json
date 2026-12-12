@@ -1,18 +1,6 @@
 {
   "js": {
-    "export-ansi/examples.json/syntax-inline-100": "carve#8096",
-    "export-ansi/examples.json/syntax-inline-122": "carve#8096",
-    "export-ansi/pack/plus-01.json/plus-3dc9b6a1346a": "carve#8096",
-    "export-markdown/examples.json/syntax-inline-100": "carve#8096",
-    "export-markdown/examples.json/syntax-inline-122": "carve#8096",
-    "export-markdown/pack/plus-01.json/plus-3dc9b6a1346a": "carve#8096",
-    "export-plain/examples.json/syntax-inline-100": "carve#8096",
-    "export-plain/examples.json/syntax-inline-122": "carve#8096",
-    "export-plain/pack/plus-01.json/plus-3dc9b6a1346a": "carve#8096",
-    "format/examples.json/syntax-inline-100": "carve#8096",
-    "format/examples.json/syntax-inline-122": "carve#8096",
     "format/pack/combined-01.json/combined-01937804ff13": "carve#6579",
-    "format/pack/plus-01.json/plus-3dc9b6a1346a": "carve#8096",
     "format/pack/plus-01.json/plus-ada6c790fc8f": "carve#7899",
     "format/pack/plus-01.json/plus-ffcd137ca45b": "carve#7899",
     "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html": "carve#6579"
