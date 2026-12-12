@@ -126238,13 +126238,14 @@
  {
   "id": "CC-3444",
   "clauses": [
-   "C2-W-164"
+   "C2-W-164",
+   "C2-N-003",
+   "C2-N-085"
   ],
-  "why": "C2-W-164: A lint call lists the entries of its record in source order, so every engine gives them in one sequence. ... Entries with the same key are ordered by code, in code-point order, then by the end of their range, the earlier first.",
-  "summary": "lint entries come in source order, and two entries at one offset in code order (carve#7897)",
+  "why": "C2-W-164: A lint call lists the entries of its record in source order, so every engine gives them in one sequence. ... Entries with the same key are ordered by code, in code-point order, then by the end of their range, the earlier first. C2-N-003: A library call that gives no resolver expands nothing: every include stays unexpanded and is reported with `include-no-resolver` (C2-N-061). C2-N-085: Without one it reads no include target, and each include reports `include-no-resolver` as in any parse.",
+  "summary": "lint entries come in source order, and an include with no resolver reports include-no-resolver at the shared offset (carve#7897, carve#8121)",
   "kind": "lint",
   "input": "::: note Title\nbody\n:::\n\n{#x}\n{{ missing.txt }}\n",
-  "files": {},
   "options": {},
   "expected": {
    "diagnostics": [
@@ -126263,7 +126264,7 @@
      "severity": "warning"
     },
     {
-     "code": "include-not-found",
+     "code": "include-no-resolver",
      "line": 5,
      "column": 1,
      "channel": "parse",
