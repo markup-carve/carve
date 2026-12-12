@@ -3,7 +3,10 @@
     "format/pack/combined-01.json/combined-01937804ff13": "carve#6579",
     "format/pack/plus-01.json/plus-ada6c790fc8f": "carve#7899",
     "format/pack/plus-01.json/plus-ffcd137ca45b": "carve#7899",
-    "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html": "carve#6579"
+    "import/pack/attributes-01.json/attributes-1652d2e3964e/rendered-html": "carve-js#6509",
+    "import/pack/attributes-01.json/attributes-2cf3335d8ef6/rendered-html": "carve-js#6509",
+    "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html": "carve#6579",
+    "import/pack/inline-01.json/inline-ea86811628dd/rendered-html": "carve-js#6509"
   },
   "php": {
     "export-ansi/examples.json/syntax-inline-100": "carve#8096",
