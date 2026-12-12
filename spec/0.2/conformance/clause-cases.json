@@ -137280,6 +137280,124 @@
     "carve": "a<=>b, a<->b\n\nx <=> y, x <-> y\n"
   },
   "from": []
+},
+{
+ "id": "CC-8110",
+ "clauses": [
+  "C2-W-146",
+  "C2-I-117"
+ ],
+ "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text. C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text",
+ "summary": "operator equals marks stay literal in canonical source (carve#8109)",
+ "kind": "format",
+ "input": "a<=>b, x <=> y\n",
+ "options": {},
+ "expected": {
+  "carve": "a<=>b, x <=> y\n"
+ },
+ "from": []
+},
+{
+ "id": "CC-8111",
+ "clauses": [
+  "C2-W-146",
+  "C2-I-117"
+ ],
+ "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text. C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text",
+ "summary": "operator equals marks do not report deprecated highlight (carve#8109)",
+ "kind": "lint",
+ "input": "a<=>b, x <=> y\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "notReported": [
+   "deprecated-bare-highlight"
+  ]
+ },
+ "from": []
+},
+{
+ "id": "CC-8112",
+ "clauses": [
+  "C2-W-146",
+  "C2-I-117"
+ ],
+ "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text. C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text",
+ "summary": "adjacent comparison operators stay literal in canonical source (carve#8109)",
+ "kind": "format",
+ "input": "f >=> g, f <=< g, x =>= y\n",
+ "options": {},
+ "expected": {
+  "carve": "f >=> g, f <=< g, x =>= y\n"
+ },
+ "from": []
+},
+{
+ "id": "CC-8113",
+ "clauses": [
+  "C2-W-146",
+  "C2-I-117"
+ ],
+ "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text. C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text",
+ "summary": "adjacent comparison operators do not report deprecated highlight (carve#8109)",
+ "kind": "lint",
+ "input": "f >=> g, f <=< g, x =>= y\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "notReported": [
+   "deprecated-bare-highlight"
+  ]
+ },
+ "from": []
+},
+{
+ "id": "CC-8114",
+ "clauses": [
+  "C2-W-146",
+  "C2-I-117"
+ ],
+ "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text. C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text",
+ "summary": "an opener followed by an angle sign takes no closer (carve#8109)",
+ "kind": "lint",
+ "input": "a =>b= c\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "notReported": [
+   "deprecated-bare-highlight"
+  ]
+ },
+ "from": []
+},
+{
+ "id": "CC-8115",
+ "clauses": [
+  "C2-W-146",
+  "C2-I-117"
+ ],
+ "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text. C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text",
+ "summary": "an operator equals cannot close but a later ordinary pair reports (carve#8109)",
+ "kind": "lint",
+ "input": "a =b=> c\n\nx =h= c\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "diagnostics": [
+   {
+    "code": "deprecated-bare-highlight",
+    "line": 3,
+    "column": 3,
+    "channel": "lint",
+    "severity": "warning"
+   }
+  ]
+ },
+ "from": []
 }
 ]
 }
