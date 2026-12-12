@@ -745,7 +745,6 @@ A backslash escapes any ASCII punctuation character. An escaped opener cannot op
 | `<=`, `>=`, `!=` | ≤, ≥, ≠ | Only as the exact run: next to `<`, `>`, `=` or `!` they are text, so `!==` and `>>=` stay as typed. |
 | `->`, `<-`, `=>`, `<->`, `<=>` | text | A one-character shaft is too short for an arrow; `<=>` holds no ≤. |
 
-<!-- carve-sample {"fmtSkip":"the docs engine pin predates the final arrow ruling of #8096, which writes every arrow as typed"} -->
 ::: compare
 ```crv
 a -- b, wait..., a --> b, a <-- b, a ==> b, a <== b, a <=> b, a <==> b, a <---> b, a ----> b, a <= b, a -> b, a => b, run --verbose, run `--verbose`
