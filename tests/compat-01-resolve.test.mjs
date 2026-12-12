@@ -1,0 +1,59 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { resolveRemovedRows, resolveRows } from '../scripts/compat-01-resolve.mjs'
+
+const hash = (input) => createHash('sha256').update(input).digest('hex').slice(0, 16)
+const row = (input, testName = 'renders a') => ({ file: 'test/a.test.ts', test: testName, input: hash(input), status: 'open', ref: 'unpinned' })
+
+test('resolves only the same input, operation, and exact output', () => {
+  const data = { rows: [row('a'), row('b'), row('c'), row('d'), row('e')] }
+  const old = data.rows.map((entry) => ({ input: 'abcde'[data.rows.indexOf(entry)], path: entry.file, name: entry.test, operation: 'html', expected: '<p>x</p>' }))
+  const current = [
+    { ...old[0], ref: 'carve-js:test/new.test.ts::renders a' },
+    { ...old[1], input: 'other', ref: 'carve-js:test/new.test.ts::renders b' },
+    { ...old[2], expected: '<p>y</p>', ref: 'carve-js:test/new.test.ts::renders c' },
+    { ...old[3], operation: 'fmt', ref: 'carve-js:test/new.test.ts::formats d' },
+  ]
+  assert.equal(resolveRows(data, old, current).ported, 1)
+  assert.equal(data.rows[0].status, 'ported')
+  assert.equal(data.rows[0].ref, current[0].ref)
+  assert.ok(data.rows.slice(1).every((entry) => entry.status === 'open'))
+  assert.equal(resolveRows(data, old, current).ported, 0)
+})
+
+test('ambiguous old assertions and unrelated old test names remain open', () => {
+  const data = { rows: [row('x'), row('y')] }
+  const old = [
+    { input: 'x', path: data.rows[0].file, name: 'renders a', operation: 'html', expected: 'one' },
+    { input: 'x', path: data.rows[0].file, name: 'renders a', operation: 'html', expected: 'two' },
+    { input: 'y', path: data.rows[1].file, name: 'another test', operation: 'html', expected: 'one' },
+  ]
+  const current = old.map((entry, i) => ({ ...entry, ref: `carve:test/pin.test.ts::pin ${i}` }))
+  assert.equal(resolveRows(data, old, current).ported, 0)
+})
+
+test('a pinned duplicate ledger key does not settle another assertion in that test', () => {
+  const open = row('x')
+  const data = { rows: [{ ...open, status: 'removed', ref: 'carve:spec/0.2/UPGRADING.md#U-001' }, open] }
+  assert.equal(resolveRows(data, [], []).ported, 0)
+  assert.equal(open.status, 'open')
+})
+
+test('a documented change needs the same input and a conflicting 0.2 case', () => {
+  const data = { rows: [row('x'), row('y'), row('z')] }
+  const old = data.rows.map((entry, i) => ({ input: 'xyz'[i], path: entry.file, name: entry.test, operation: 'html', expected: '<p>old</p>' }))
+  const cases = [
+    { input: 'x', operation: 'html', expected: '<p>new</p>' },
+    { input: 'y', operation: 'html', expected: '<p>old</p>' },
+    { input: 'z', operation: 'html', expected: '<p>new</p>' },
+  ]
+  const upgrades = [
+    { id: 'U-001', from: 'x', kind: 'rewrite' },
+    { id: 'U-002', from: 'y', kind: 'rewrite' },
+    { id: 'U-003', from: 'z', kind: 'rewrite' },
+  ]
+  assert.equal(resolveRemovedRows(data, old, cases, upgrades, '| U-001 | change |\n| U-002 | change |\n'), 1)
+  assert.equal(data.rows[0].ref, 'carve:spec/0.2/UPGRADING.md#U-001')
+  assert.ok(data.rows.slice(1).every((entry) => entry.status === 'open'))
+})

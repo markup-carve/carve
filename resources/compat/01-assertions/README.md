@@ -45,3 +45,14 @@ on 2026-12-12.
 
 The rows were seeded by `scripts/compat01-seed.mjs` from the 0.1 test-port
 audit ledgers. Do not reseed over hand-maintained rows.
+
+## Conservative mechanical resolution
+
+Run `node scripts/compat-01-resolve.mjs` to preview matches, then add `--write`
+to apply them and lower the open baselines. The resolver reads 0.1 release-tag
+tests from the sibling engine checkouts and current 0.2 tests and conformance
+cases. It moves a row only when it can identify a named 0.1 assertion with a
+literal input and an exact output assertion, and a named 0.2 pin with the same
+input, operation, and output. It does not infer a match from a shared test name,
+input hash alone, substring assertion, dynamic value, or another row's status.
+Rows without enough evidence stay open for manual audit or a new pin.
