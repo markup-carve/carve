@@ -144,3 +144,35 @@ test('a ratchet release falls back to the commit that added the ledger when the 
   write({ repo: 'carve-js', tag: '0.1.17', baseline: { open: 2 }, rows: [{ ...row('open', 'unclear'), test: 'a' }] })
   assert.match(checkCompat({ root, engines, ...opts }).errors[0], /row removed since base/)
 })
+
+test('audited input corrections preserve the ratchet without allowing unrelated deletions', () => {
+  const oldInput = '5287e335dd66af94'
+  const newInput = 'ab930b0957682034'
+  const original = { file: '(Private-use sentinel assertion groups)', test: 'Sentinel 15. U+E003 in attribute value', input: oldInput, status: 'open', ref: 'unpinned' }
+  const { root, engines, write } = fixture([original])
+  const git = (...x) => execFileSync('git', ['-C', root, ...x], { stdio: 'ignore' })
+  git('init', '-q')
+  git('add', '.')
+  git('-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-qm', 'base')
+  const corrected = { ...original, input: newInput, status: 'ported', ref: 'carve-js:test/a.test.ts::keeps the item tight' }
+  write({ repo: 'carve-js', tag: '0.1.17', baseline: { open: 0 }, rows: [corrected] })
+  assert.match(checkCompat({ root, engines, base: 'HEAD' }).errors[0], /row removed since base/)
+})
+
+test('audited sentinel correction matches the old row exactly once', () => {
+  const file = '(Private-use sentinel assertion groups)'
+  const name = 'Sentinel 15. U+E003 in attribute value'
+  const old = { file, test: name, input: '5287e335dd66af94', status: 'open', ref: 'unpinned' }
+  const { root } = fixture([])
+  const path = join(root, DATA_DIR, 'carve-rs.json')
+  writeFileSync(path, serializeData({ repo: 'carve-rs', tag: '0.1.14', baseline: { open: 1 }, rows: [old] }))
+  const git = (...x) => execFileSync('git', ['-C', root, ...x], { stdio: 'ignore' })
+  git('init', '-q')
+  git('add', '.')
+  git('-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-qm', 'base')
+  const corrected = { ...old, input: 'ab930b0957682034', status: 'ported', ref: 'carve-rs:tests/compat01_sentinel_batch4_1.rs::compat01_sentinel_15' }
+  writeFileSync(path, serializeData({ repo: 'carve-rs', tag: '0.1.14', baseline: { open: 0 }, rows: [corrected] }))
+  assert.deepEqual(checkCompat({ root, engines: null, base: 'HEAD' }).errors, [])
+  writeFileSync(path, serializeData({ repo: 'carve-rs', tag: '0.1.14', baseline: { open: 0 }, rows: [{ ...corrected, input: 'other' }] }))
+  assert.match(checkCompat({ root, engines: null, base: 'HEAD' }).errors[0], /row removed since base/)
+})
