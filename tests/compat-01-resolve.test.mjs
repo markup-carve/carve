@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { phpAssertions, resolveRemovedRows, resolveRows } from '../scripts/compat-01-resolve.mjs'
+import { jsAssertions, phpAssertions, resolveRemovedRows, resolveRows } from '../scripts/compat-01-resolve.mjs'
 
 const hash = (input) => createHash('sha256').update(input).digest('hex').slice(0, 16)
 const row = (input, testName = 'renders a') => ({ file: 'test/a.test.ts', test: testName, input: hash(input), status: 'open', ref: 'unpinned' })
@@ -72,5 +72,16 @@ test('PHP literal assertions include static and instance forms', () => {
     ['a', '<p>a</p>', 'testA'],
     ['b', '<p>b</p>', 'testB'],
     ['c', '<p>c</p>', 'testC'],
+  ])
+})
+
+test('JavaScript literal local bindings and formatting assertions are indexed', () => {
+  const source = `it('keeps the spelling', () => {
+    const input = 'a' + '\\n'
+    const expected = 'a\\n'
+    expect(carveToCarve(input)).toBe(expected)
+  })`
+  assert.deepEqual(jsAssertions(source, 'test/example.test.ts').map((item) => [item.input, item.expected, item.operation]), [
+    ['a\n', 'a\n', 'fmt'],
   ])
 })

@@ -41,6 +41,11 @@ function literal(node, env) {
   if (node.type === 'NumericLiteral' || node.type === 'BooleanLiteral') return node.value
   if (node.type === 'TemplateLiteral' && node.expressions.length === 0) return node.quasis[0].value.cooked
   if (node.type === 'Identifier') return env.get(node.name)
+  if (node.type === 'BinaryExpression' && node.operator === '+') {
+    const left = literal(node.left, env)
+    const right = literal(node.right, env)
+    return typeof left === 'string' && typeof right === 'string' ? left + right : undefined
+  }
   if (node.type === 'ArrayExpression') {
     return node.elements.map((part) => literal(part, env))
   }
@@ -56,11 +61,11 @@ function calleeName(node) {
 function sourceCall(node, env) {
   if (node?.type !== 'CallExpression' || node.arguments.length !== 1) return null
   const name = calleeName(node.callee)
-  if (name === 'render' || name === 'renderHtml' || name === 'carveToHtml' || name === 'format') {
+  if (name === 'render' || name === 'renderHtml' || name === 'carveToHtml' || name === 'format' || name === 'carveToCarve') {
     const arg = node.arguments[0]
     const input = name === 'renderHtml' && arg?.type === 'CallExpression' && calleeName(arg.callee) === 'parse' && arg.arguments.length === 1
       ? literal(arg.arguments[0], env) : literal(arg, env)
-    return typeof input === 'string' ? { input, operation: name === 'format' ? 'fmt' : 'html' } : null
+    return typeof input === 'string' ? { input, operation: name === 'format' || name === 'carveToCarve' ? 'fmt' : 'html' } : null
   }
   return null
 }
@@ -88,7 +93,7 @@ function testCall(node) {
   return { args: node.arguments, cases: each.arguments[0] }
 }
 
-function jsAssertions(text, path) {
+export function jsAssertions(text, path) {
   let ast
   try { ast = parse(text, { sourceType: 'module', plugins: ['typescript', 'jsx'] }) } catch { return [] }
   const globals = new Map()
@@ -114,6 +119,16 @@ function jsAssertions(text, path) {
       if (test.cases) {
         if (!Array.isArray(values)) continue
         body.params.forEach((param, i) => { if (param.type === 'Identifier') env.set(param.name, values[i]) })
+      }
+      if (body.body.type === 'BlockStatement') {
+        for (const statement of body.body.body) {
+          if (statement.type !== 'VariableDeclaration' || statement.kind !== 'const') continue
+          for (const binding of statement.declarations) {
+            if (binding.id.type !== 'Identifier') continue
+            const value = literal(binding.init, env)
+            if (value !== undefined) env.set(binding.id.name, value)
+          }
+        }
       }
       const caseName = test.cases && Array.isArray(values) && typeof values[0] === 'string' ? values[0] : null
       for (const assertion of assertions(body.body, env)) out.push({ ...assertion, name, caseName, path })
