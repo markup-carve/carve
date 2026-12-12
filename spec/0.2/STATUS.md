@@ -1195,3 +1195,11 @@ C2-I-115 makes every run of `-` or `=` with `<` before it, `>` after it, or both
 - `carve-js`: the cases fail at its pin until the carve-js port of #8096 merges and moves the pin.
 - `carve-php`: held; the render cases of the long runs, `<->` and `<=>` and every format case with a long run fail until its port of #8096.
 - `carve-rs`: held; the same cases fail until its port of #8096.
+
+## Engine gaps from the writer recovery cases (#8090 and #8091)
+
+CC-8102 pins the first blank line required by C2-W-099 when a first paragraph would read as frontmatter on line one (C2-B-161). CC-8103 pins the escaped text backticks of the HTML import result under C2-W-088 and C2-I-015. Both cases expect no writer loss.
+
+- `carve-js`: both cases fail before carve-js#6536; that PR implements the two Expected sections.
+- `carve-php`: both cases pass on main and in v0.2.0.
+- `carve-rs`: both cases fail until the carve-rs lines of #8090 and #8091 are ported.
