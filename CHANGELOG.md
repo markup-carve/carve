@@ -10,6 +10,10 @@ Releases before 0.1.6 are archived in
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-12
+
+Carve 0.2.1 fixes the contracts the engines freeze: node identity, the extension host, typed errors, source ranges and arrows. The upgrade guide covers each break.
+
 ### Breaking
 
 - Node identity is a core `id` field in AST 3.0; readers refuse older tree majors and `carve.identity` declarations, while `migrate-ast` converts stored trees (#7785).
