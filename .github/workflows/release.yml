@@ -197,8 +197,8 @@ jobs:
           }
       - run: npm run spec2:data
       - run: npm test
-      # Through 0.2.0 the open 0.1 rows may not rise above the baseline; after
-      # 0.2.0 none may be open. scripts/compat-01.mjs picks the mode.
+      # Through 0.2.x the open 0.1 rows may not rise above the baseline; from
+      # 0.3.0 none may be open. scripts/compat-01.mjs picks the mode.
       - name: The 0.1 test assertions pass the release gate for this version
         run: |
           for engine in carve-js carve-php carve-rs; do

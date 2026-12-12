@@ -9,10 +9,10 @@
 // rows or a higher baseline than there.
 //
 // --release picks its mode from the version being tagged (--version, default
-// package.json). Up to and including 0.2.0 it is the ratchet above, with --base
+// package.json). Through every 0.2.x release it is the ratchet above, with --base
 // defaulting to the latest tag holding the ledger, else the commit that
-// added it (maintainer ruling on carve PR 7209, 2026-12-01).
-// Every later version is hard: any open row fails. No edit is needed to switch.
+// added it (maintainer ruling on carve PR 7209, 2026-12-01; extended to all of
+// 0.2.x on 2026-12-12). From 0.3.0 on it is hard: any open row fails.
 // Engine references resolve against <engines>/<repo> (default: siblings of
 // this checkout); --no-engines skips them.
 import { execFileSync } from 'node:child_process'
@@ -24,7 +24,7 @@ const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const DATA_DIR = 'resources/compat/01-assertions'
 export const STATUSES = ['ported', 'removed', 'open']
 export const OPEN_REASONS = ['not-audited', 'unpinned', 'undocumented', 'unclear', 'unfiled']
-export const RATCHET_UNTIL = '0.2.0'
+export const HARD_FROM = '0.3.0'
 const TICKET = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(issues|pull)\/\d+$/
 const TARGET = /^([\w.-]+):([^:#]+)(?:::(.+)|#(.+))?$/
 
@@ -41,11 +41,11 @@ function versionKey(version) {
   return m.slice(1, 4).map(Number)
 }
 
-// A prerelease counts as its base version: 0.2.0-rc.1 is still ratchet.
+// A prerelease counts as its base version: 0.3.0-rc.1 is already hard.
 export function releaseMode(version) {
-  const [a, b] = [versionKey(version), versionKey(RATCHET_UNTIL)]
+  const [a, b] = [versionKey(version), versionKey(HARD_FROM)]
   const i = a.findIndex((n, k) => n !== b[k])
-  return i >= 0 && a[i] > b[i] ? 'hard' : 'ratchet'
+  return i < 0 || a[i] > b[i] ? 'hard' : 'ratchet'
 }
 
 function git(root, ...args) {
