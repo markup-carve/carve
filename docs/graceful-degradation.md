@@ -191,11 +191,13 @@ and reports `extension-fallback-rendered`. The tabs fallback is each title as a
 
 ```js
 import { readFileSync } from 'node:fs'
-import { renderWithDiagnostics, tabsExtensions } from '@markup-carve/carve'
+import { renderWithDiagnostics } from '@markup-carve/carve'
+import { tabs } from '@markup-carve/carve/extensions'
 
 const source = readFileSync('tabs.crv', 'utf8')
+const { extensions } = tabs()
 // The tabs matcher claims the div, but no tabs renderer is registered.
-const { html, diagnostics } = renderWithDiagnostics(source, { extensions: tabsExtensions })
+const { html, diagnostics } = renderWithDiagnostics(source, { extensions })
 console.log(html)
 console.log(diagnostics.map((d) => d.code))
 ```

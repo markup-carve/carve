@@ -24,11 +24,11 @@ const bundles = [
   },
   {
     file: 'engine-tools.js',
-    names: 'upgrade, importDocument, exportDocument',
+    names: 'upgrade, importDocument, toMarkdown, toPlainText, toAnsi',
     contents: [
       `export { upgrade } from './public/upgrade.ts'`,
       `export { importDocument } from './public/formats.ts'`,
-      `export { exportDocument } from './public/export.ts'`,
+      `export { toMarkdown, toPlainText, toAnsi } from './public/export.ts'`,
       '',
     ].join('\n'),
   },

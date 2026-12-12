@@ -197,15 +197,20 @@ async function formatSource(): Promise<void> {
 }
 watch(source, value => { if (value !== formattedText) formatNote.value = '' })
 // The upgrade, import and export entries hold the 0.1 reader and the Markdown and Djot libraries, so they load on first use.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Tools = any
+type Tools = {
+  upgrade: typeof import('@markup-carve/carve/upgrade').upgrade
+  importDocument: typeof import('@markup-carve/carve/import').importDocument
+  toMarkdown: typeof import('@markup-carve/carve/export').toMarkdown
+  toPlainText: typeof import('@markup-carve/carve/export').toPlainText
+  toAnsi: typeof import('@markup-carve/carve/export').toAnsi
+}
 const tools = shallowRef<Tools | null>(null)
 let toolsLoading: Promise<Tools> | null = null
 const toolsError = ref('')
 function loadTools(): Promise<Tools> {
   toolsLoading ??= import('../../engine-tools.js').then((module) => {
     toolsError.value = ''
-    return (tools.value = module)
+    return (tools.value = module as Tools)
   }, (error) => {
     // Forget the failure so a later action can retry.
     toolsLoading = null
@@ -595,8 +600,9 @@ const exported = computed<{ text: string; losses: number } | null>(() => {
   }
   try {
     // Plain text and ANSI refuse headingShift (C2-T-005).
-    const exportOptions = target === 'markdown' ? { headingShift: headingShift.value } : undefined
-    const result = entry.exportDocument(target, parse(source.value, { headingIds: headingIds.value }), exportOptions)
+    const document = parse(source.value, { headingIds: headingIds.value })
+    const result = target === 'markdown' ? entry.toMarkdown(document, { headingShift: headingShift.value })
+      : target === 'plain' ? entry.toPlainText(document) : entry.toAnsi(document)
     return { text: result.output, losses: result.diagnostics?.length ?? 0 }
   } catch (error) {
     return { text: error instanceof Error ? error.message : String(error), losses: 0 }
