@@ -29,7 +29,7 @@
   "allowed": {
     "js": 7,
     "php": 226,
-    "rs": 211
+    "rs": 213
   },
   "pending": {
     "js": [
@@ -44,7 +44,9 @@
       "import/pack/inline-01.json/inline-c61fdcbd84f7/rendered-html"
     ],
     "rs": [
-      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
+      "format/pack/inline-01.json/inline-c61fdcbd84f7",
+      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html",
+      "import/pack/inline-01.json/inline-c61fdcbd84f7/rendered-html"
     ]
   },
   "sample": 2000,
