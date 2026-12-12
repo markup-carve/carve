@@ -176,10 +176,10 @@ function phpLiteral(value) {
   try { return JSON.parse(value) } catch { return undefined }
 }
 
-function phpAssertions(text, path) {
+export function phpAssertions(text, path) {
   const out = []
   const methods = [...text.matchAll(/public\s+function\s+(test\w+)\s*\(/g)]
-  const pair = new RegExp(String.raw`(?:self|\$this)->assertSame\(\s*${phpString}\s*,\s*(?:(?:new\s+CarveConverter\(\)\s*\)\s*->convert|Carve::render)\(\s*${phpString}\s*\))\s*\)`, 'g')
+  const pair = new RegExp(String.raw`(?:self::|\$this->)assertSame\(\s*${phpString}\s*,\s*(?:(?:\(new\s+CarveConverter\(\)\)|\$this->converter)->convert|Carve::render)\(\s*${phpString}\s*\)\s*\)`, 'g')
   for (let i = 0; i < methods.length; i++) {
     const body = text.slice(methods[i].index, methods[i + 1]?.index ?? text.length)
     for (const match of body.matchAll(pair)) {

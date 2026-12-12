@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { resolveRemovedRows, resolveRows } from '../scripts/compat-01-resolve.mjs'
+import { phpAssertions, resolveRemovedRows, resolveRows } from '../scripts/compat-01-resolve.mjs'
 
 const hash = (input) => createHash('sha256').update(input).digest('hex').slice(0, 16)
 const row = (input, testName = 'renders a') => ({ file: 'test/a.test.ts', test: testName, input: hash(input), status: 'open', ref: 'unpinned' })
@@ -56,4 +56,21 @@ test('a documented change needs the same input and a conflicting 0.2 case', () =
   assert.equal(resolveRemovedRows(data, old, cases, upgrades, '| U-001 | change |\n| U-002 | change |\n'), 1)
   assert.equal(data.rows[0].ref, 'carve:spec/0.2/UPGRADING.md#U-001')
   assert.ok(data.rows.slice(1).every((entry) => entry.status === 'open'))
+})
+
+test('PHP literal assertions include static and instance forms', () => {
+  const source = String.raw`public function testA(): void {
+    self::assertSame("<p>a</p>", (new CarveConverter())->convert("a"));
+  }
+  public function testB(): void {
+    $this->assertSame('<p>b</p>', $this->converter->convert('b'));
+  }
+  public function testC(): void {
+    $this->assertSame('<p>c</p>', Carve::render('c'));
+  }`
+  assert.deepEqual(phpAssertions(source, 'tests/ExampleTest.php').map((item) => [item.input, item.expected, item.name]), [
+    ['a', '<p>a</p>', 'testA'],
+    ['b', '<p>b</p>', 'testB'],
+    ['c', '<p>c</p>', 'testC'],
+  ])
 })
