@@ -23,9 +23,14 @@ Releases before 0.1.6 are archived in
 - An `--include-root` that is empty or names no directory is refused with `usage` before any document is read (C2-T-018, CC-3433 to CC-3437, #7878).
 - `write` and `writeWithDiagnostics` refuse a layout sidecar that the schema, C2-L-008 or C2-L-058 rejects with `CarveLayoutError` and write nothing (C2-W-001, C2-L-058, #7867).
 - `labels` refuses a key that is neither a core label key nor a qualified extension name, and the block spoiler reads its own `carve.spoilerBlock` label (C2-H-125, #8076, #8049).
+- `<=>` is text and no longer renders ⇔; write `<==>` for ⇔. The arrows are exactly `-->`, `<--`, `<-->`, `==>`, `<==` and `<==>`, plus the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>`, which render ⟶ ⟵ ⟷ ⟹ ⟸ ⟺. `->`, `<-`, `=>`, `<->` and runs of four or more `-` or `=` stay text, and `carve fmt` writes every arrow as typed (C2-I-115, C2-W-078, #8096, #8099, #8105, #8110).
+- Six new smart punctuation kinds, `long_rightwards_arrow` to `long_left_right_double_arrow`, hold the long arrows; code that matches every kind needs the new cases. Trees stored from 0.2.0 that hold `<=>` as `left_right_double_arrow` fail the reader's source check, since that kind's source is now `<==>` (C2-A-098, #8105, #8110).
 
 ### Fixes
 
+- The comparison signs need their exact run: `!==`, `>>=`, `<<=` and `f >=> g` stay text instead of rendering `≠=` or `>≥` (C2-I-117, #8098, #8105).
+- `deprecated-bare-highlight` lint and `carve fmt` no longer pair an `=` that touches `<`, `>`, `=` or `!`, so `<=>`, `>=>`, `<=<` and `=>=` keep their source unescaped (C2-W-147, CC-8110 to CC-8115, #8109, #8113).
+- Writer cases pin the blank line in front of a first paragraph that would read as frontmatter and the escaped backticks of imported links (CC-8102, CC-8103, #8090, #8091, #8100), and shared HTML import fixtures pin diagnostic ranges around tables and `head` (C2-M-081, #8106).
 - The writer's Stage B repair (C2-W-088) runs a kind rescue before it reports a loss, repeats the requested repairs after it, reaches every C2-W-125 placement, and escapes a whole chain of braced closers in one text node, so sources that reported a loss in 0.2.0 now write and read back (#7877, #7880, #7886, #7896, #7907, #7912, #7920, #7926, #8018, #8024, #8033).
 - Writer cases: a braced comment opener before a line break takes no space (C2-W-022, #7905), a continuation fragment ending in a hard break stays on its row (C2-W-067, #7911), multiline braced comments in quotes and list items format to themselves (#8062, #8071), a ruled code span line break (#8093), and a term-only typed opener (#8094).
 - Clause cases pin brace lines below escaped fences and after the column-0 plus (#7811, #7916, #7924, #7925, #7939, #7940, #7948, #7949, #8032), notes and closers at the depth cap (#7928, #7934, #7944, #7946, #7997), and writer escape rows around reported kinds, early-closed pairs, line blocks and braced openers (#7932, #7967, #7977, #7992, #7996, #8006, #8015, #8026, #8073).
@@ -67,6 +72,7 @@ Releases before 0.1.6 are archived in
 - Extension matchers receive the claimed core node and its source record (C2-X-007, C2-X-009, C2-X-011, C2-X-080, CC-3537, #8005).
 - Shared import fixtures harvest the engines' BBCode tests and add Djot, GFM and BBCode cases for list ownership and columns, comment runs, note-call attributes, escaped braces, whitespace-only code lines, fence lines, block tags in table cells and nested marks (#7814, #7818, #7834, #7819, #7824, #7829, #7831, #7901, #7904, #7906, #7914, #7918, #7972, #8072).
 - Upgrade guide PHP examples use carve-php's final public namespaces and typed options (#8028, #8038).
+- The upgrade guide points the 0.1 tabs factory to `tabs()` in `@markup-carve/carve/extensions` (#8104).
 - Shared import fixtures drop document-level import provenance from fifteen ticket rows, which the fixture contract leaves out (#8007).
 - `data/cli.json` lists the engine-only commands `call` and `region` in a new `engine_commands` list (#7889, #8000).
 - The GFM linked image reference import fixture is covered by the shared ratchet (#7750).
