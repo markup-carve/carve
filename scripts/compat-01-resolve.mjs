@@ -179,13 +179,15 @@ export function currentJsAssertions(dir) {
     .flatMap(([path, rel]) => jsAssertions(readFileSync(path, 'utf8'), rel))
 }
 
-function specCases(dir) {
+export function specCases(dir) {
   const out = []
   const paths = ['spec/0.2/conformance/clause-cases.json', 'spec/0.2/conformance/examples.json']
   for (const path of paths) {
     const data = JSON.parse(readFileSync(join(dir, path), 'utf8'))
     for (const item of data.cases ?? data.examples ?? []) {
-      if (typeof item.input === 'string' && typeof item.expected?.html === 'string') {
+      const defaultRender = (item.kind === undefined || item.kind === 'render') &&
+        Object.keys(item.options ?? {}).length === 0 && !item.host && !item.files
+      if (defaultRender && typeof item.input === 'string' && typeof item.expected?.html === 'string') {
         out.push({ input: item.input, operation: 'html', expected: item.expected.html, ref: `carve:${path}#${item.id}` })
       }
     }
@@ -200,12 +202,15 @@ function phpLiteral(value) {
   try { return JSON.parse(value) } catch { return undefined }
 }
 
+const conditionalBody = /\b(?:if|for|foreach|while|switch|try|catch|return|function|markTestSkipped|markTestIncomplete)\b/
+
 export function phpAssertions(text, path) {
   const out = []
   const methods = [...text.matchAll(/public\s+function\s+(test\w+)\s*\(/g)]
-  const pair = new RegExp(String.raw`(?:self::|\$this->)assertSame\(\s*${phpString}\s*,\s*(?:(?:\(new\s+CarveConverter\(\)\)|\$this->converter)->convert|Carve::render)\(\s*${phpString}\s*\)\s*\)`, 'g')
+  const pair = new RegExp(String.raw`^\s*(?:self::|\$this->)assertSame\(\s*${phpString}\s*,\s*(?:(?:\(new\s+CarveConverter\(\)\)|\$this->converter)->convert|Carve::render)\(\s*${phpString}\s*\)\s*\)`, 'gm')
   for (let i = 0; i < methods.length; i++) {
     const body = text.slice(methods[i].index, methods[i + 1]?.index ?? text.length)
+    if (conditionalBody.test(body.slice(body.indexOf('{') + 1))) continue
     for (const match of body.matchAll(pair)) {
       const expected = phpLiteral(match[1])
       const input = phpLiteral(match[2])
@@ -227,6 +232,7 @@ export function phpProviderAssertions(text, path) {
   }
   for (const match of methods) {
     const body = bodyFrom(match.index)
+    if (conditionalBody.test(body.slice(body.indexOf('{') + 1))) continue
     if (!/assertSame\(\$expected,\s*\(new CarveConverter\(\)\)->convert\(\$source\)\)/.test(body)) continue
     const provider = providers.find((item) => item[1] === match[1])
     if (!provider) continue
@@ -252,24 +258,29 @@ export function phpEvidence(dir, tag = null) {
 export function rustEvidence(dir, tag = null) {
   const paths = tag ? git(dir, 'ls-tree', '-r', '--name-only', tag, '--', 'tests', 'src').split('\n').filter((path) => path.endsWith('.rs'))
     : [...filesBelow(join(dir, 'tests'), '.rs'), ...filesBelow(join(dir, 'src'), '.rs')].map((path) => relative(dir, path))
-  const pattern = /assert_eq!\(\s*carve::(?:to_html|to_markdown|markdown_to_carve)\(\s*("(?:\\.|[^"\\])*")\s*\)\s*,\s*("(?:\\.|[^"\\])*")/g
   return paths.flatMap((path) => {
     const text = tag ? git(dir, 'show', `${tag}:${path}`) : readFileSync(join(dir, path), 'utf8')
-    const functions = [...text.matchAll(/#\[test\]\s*fn\s+(\w+)\s*\(/g)]
-    const out = []
-    for (let i = 0; i < functions.length; i++) {
-      const from = functions[i].index
-      const body = text.slice(from, functions[i + 1]?.index ?? text.length)
-      for (const match of body.matchAll(pattern)) {
-        let input, expected
-        try { input = JSON.parse(match[1]); expected = JSON.parse(match[2]) } catch { continue }
-        const operation = match[0].includes('to_html') ? 'html' : match[0].includes('to_markdown') ? 'markdown' : 'fmt'
-        const line = text.slice(0, from + match.index).split('\n').length
-        out.push({ input, expected, operation, name: functions[i][1], line, path })
-      }
-    }
-    return out
+    return rustAssertions(text, path)
   })
+}
+
+export function rustAssertions(text, path) {
+  const pattern = /^\s*assert_eq!\(\s*carve::(?:to_html|to_markdown|markdown_to_carve)\(\s*("(?:\\.|[^"\\])*")\s*\)\s*,\s*("(?:\\.|[^"\\])*")/gm
+  const functions = [...text.matchAll(/#\[test\]\s*fn\s+(\w+)\s*\(/g)]
+  const out = []
+  for (let i = 0; i < functions.length; i++) {
+    const from = functions[i].index
+    const body = text.slice(from, functions[i + 1]?.index ?? text.length)
+    if (/\b(?:if|for|while|match|return)\b/.test(body.slice(body.indexOf('{') + 1))) continue
+    for (const match of body.matchAll(pattern)) {
+      let input, expected
+      try { input = JSON.parse(match[1]); expected = JSON.parse(match[2]) } catch { continue }
+      const operation = match[0].includes('to_html') ? 'html' : match[0].includes('to_markdown') ? 'markdown' : 'fmt'
+      const line = text.slice(0, from + match.index).split('\n').length
+      out.push({ input, expected, operation, name: functions[i][1], line, path })
+    }
+  }
+  return out
 }
 
 function oldNameFits(row, assertion) {

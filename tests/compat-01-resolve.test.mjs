@@ -1,7 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { jsAssertions, phpAssertions, phpProviderAssertions, resolveRemovedRows, resolveRows } from '../scripts/compat-01-resolve.mjs'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { jsAssertions, phpAssertions, phpProviderAssertions, resolveRemovedRows, resolveRows, rustAssertions, specCases } from '../scripts/compat-01-resolve.mjs'
 
 const hash = (input) => createHash('sha256').update(input).digest('hex').slice(0, 16)
 const row = (input, testName = 'renders a') => ({ file: 'test/a.test.ts', test: testName, input: hash(input), status: 'open', ref: 'unpinned' })
@@ -114,4 +117,41 @@ test('PHP data provider evidence stays with the named test', () => {
   assert.deepEqual(phpProviderAssertions(source, 'tests/ExampleTest.php').map((item) => [item.input, item.name, item.caseName]), [
     ['b', 'testSecond', 'two'],
   ])
+})
+
+test('optioned and hosted conformance cases do not pin default rendering', () => {
+  const root = mkdtempSync(join(tmpdir(), 'compat01-spec-'))
+  const dir = join(root, 'spec/0.2/conformance')
+  mkdirSync(dir, { recursive: true })
+  const item = (id, extras = {}) => ({ id, input: 'a\nb', options: {}, expected: { html: '<p>a\nb</p>' }, ...extras })
+  writeFileSync(join(dir, 'clause-cases.json'), JSON.stringify({ cases: [
+    item('CC-1'),
+    item('CC-2', { options: { softBreak: 'br' } }),
+    item('CC-3', { files: { 'a.crv': { text: 'a' } } }),
+    item('CC-4', { kind: 'include' }),
+  ] }))
+  writeFileSync(join(dir, 'examples.json'), JSON.stringify({ examples: [item('example-1', { kind: 'render' })] }))
+  assert.deepEqual(specCases(root).map((entry) => entry.ref), [
+    'carve:spec/0.2/conformance/clause-cases.json#CC-1',
+    'carve:spec/0.2/conformance/examples.json#example-1',
+  ])
+})
+
+test('conditional PHP and Rust assertions are excluded', () => {
+  const php = `public function testConditional(): void {
+    if (false) { self::assertSame('<p>a</p>', (new CarveConverter())->convert('a')); }
+  }
+  public function testDirect(): void {
+    self::assertSame('<p>b</p>', (new CarveConverter())->convert('b'));
+  }`
+  assert.deepEqual(phpAssertions(php, 'tests/ExampleTest.php').map((item) => item.input), ['b'])
+  const rust = `#[test]
+fn conditional() {
+    if false { assert_eq!(carve::to_html("a"), "<p>a</p>"); }
+}
+#[test]
+fn direct() {
+    assert_eq!(carve::to_html("b"), "<p>b</p>");
+}`
+  assert.deepEqual(rustAssertions(rust, 'tests/example.rs').map((item) => item.input), ['b'])
 })
