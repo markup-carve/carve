@@ -1377,35 +1377,24 @@ On by default in the conformant core; a processor MAY disable it
 | `<-->`      | ↔      | Bi-arrow         |
 | `==>`       | ⇒      | Right double arrow |
 | `<==`       | ⇐      | Left double arrow |
-| `<=>`       | ⇔      | Bi double arrow  |
+| `<==>`      | ⇔      | Bi double arrow  |
 | `!=`        | ≠      | Not equal        |
 | `<=`        | ≤      | Less or equal    |
 | `>=`        | ≥      | Greater or equal |
 | `+-`        | ±      | Plus/minus       |
 
-**The doubled run is the canonical arrow in both families** (PART 9 §8). Runs
-are matched longest-first, so `<==` beats `<=` and `-->` beats the hyphen run.
+**An arrow is a run of `-` or `=` with `<` before it, `>` after it, or
+both, at least three characters long** (C2-I-115). Every such run is a valid
+spelling: `--->`, `<->`, `<--->`, `<=>` and `<===>` render as arrows too, and
+the arrow takes the whole run, so `a---->b` holds no dash. `carve fmt` writes
+one spelling per glyph, the one in the table.
 
-`->`, `<-` and `<->` are **deprecated but still rendered** - a document written
-before the doubled forms landed goes on working, and they are what an author
-should stop writing rather than what a processor may stop reading.
+`->`, `<-` and `=>` are text. Two characters are too short: `key => value`,
+`x -> y` and `a<-b` are ordinary prose about code, and none of them turns into
+an arrow. `<=` keeps its comparison meaning, ≤.
 
-`=>` is **removed**, not deprecated, and that one is a behavior change. It was
-the form that was actively harmful rather than merely non-canonical: every
-`key => value`, `x => x + 1` and `Some(x) => x` is ordinary prose about code,
-and every one of them silently became ⇒. It now renders as the two characters
-written.
-
-The double family is asymmetric on purpose. `<=` keeps its comparison meaning,
-so the left double arrow has to grow a character - and the bi-arrow is `<=>`,
-not `<==>`. `<==>` is read longest-first as `<==` followed by `>` and renders
-`⇐>`, which is correct rather than a bug.
-
-Escape with backslash: `\->` = literal `->`. A backslash breaks the run it
-starts, so escaping a DOUBLED arrow takes the escape one character in: `-\->`
-is a literal `-->`, while `\-->` leaves `-` followed by a live `->`. The
-double-line family has no such split - `\==>` is a literal `==>` - because `=`
-converts to nothing on its own.
+Escape with backslash: a backslash breaks the run, so `-\->` and `\-->` are
+both a literal `-->`, and `\==>` is a literal `==>`.
 
 Single quotes are contextual (matching djot): a `'` is an apostrophe /
 closing quote `’` when the preceding character is alphanumeric (`it's`,

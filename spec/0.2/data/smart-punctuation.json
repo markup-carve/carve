@@ -11,7 +11,8 @@
       "replaced": true,
       "kind": "rightwards_arrow",
       "glyph": "→",
-      "clauses": ["C2-I-115", "C2-I-116"]
+      "pattern": "^-{2,}>$",
+      "clauses": ["C2-I-115"]
     },
     { "source": "->", "replaced": false, "clauses": ["C2-I-115"] },
     { "source": "...", "replaced": true, "kind": "ellipsis", "glyph": "…", "clauses": ["C2-I-114"] },
@@ -21,19 +22,42 @@
       "replaced": true,
       "kind": "leftwards_arrow",
       "glyph": "←",
-      "clauses": ["C2-I-115", "C2-I-116"]
+      "pattern": "^<-{2,}$",
+      "clauses": ["C2-I-115"]
     },
     {
       "source": "<-->",
       "replaced": true,
       "kind": "left_right_arrow",
       "glyph": "↔",
-      "clauses": ["C2-I-115", "C2-I-116"]
+      "pattern": "^<-+>$",
+      "clauses": ["C2-I-115"]
     },
     { "source": "<=", "replaced": true, "kind": "less_than_or_equal", "glyph": "≤", "clauses": ["C2-I-117"] },
-    { "source": "<==", "replaced": true, "kind": "leftwards_double_arrow", "glyph": "⇐", "clauses": ["C2-I-115"] },
-    { "source": "<=>", "replaced": true, "kind": "left_right_double_arrow", "glyph": "⇔", "clauses": ["C2-I-115"] },
-    { "source": "==>", "replaced": true, "kind": "rightwards_double_arrow", "glyph": "⇒", "clauses": ["C2-I-115"] },
+    {
+      "source": "<==",
+      "replaced": true,
+      "kind": "leftwards_double_arrow",
+      "glyph": "⇐",
+      "pattern": "^<={2,}$",
+      "clauses": ["C2-I-115"]
+    },
+    {
+      "source": "<==>",
+      "replaced": true,
+      "kind": "left_right_double_arrow",
+      "glyph": "⇔",
+      "pattern": "^<=+>$",
+      "clauses": ["C2-I-115"]
+    },
+    {
+      "source": "==>",
+      "replaced": true,
+      "kind": "rightwards_double_arrow",
+      "glyph": "⇒",
+      "pattern": "^={2,}>$",
+      "clauses": ["C2-I-115"]
+    },
     { "source": "=>", "replaced": false, "clauses": ["C2-I-115"] },
     { "source": ">=", "replaced": true, "kind": "greater_than_or_equal", "glyph": "≥", "clauses": ["C2-I-117"] }
   ],
@@ -58,6 +82,6 @@
     "divisible_by_3": "em_dashes",
     "divisible_by_2": "en_dashes",
     "otherwise": "one_em_dash_then_rest_by_same_rule",
-    "clauses": ["C2-I-111", "C2-I-116"]
+    "clauses": ["C2-I-111", "C2-I-115"]
   }
 }

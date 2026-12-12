@@ -159,7 +159,7 @@ The rules:
 
 1. **Colspan:** `<` as the only content of a table cell.
 2. **Autolink:** `<`, a URL (a scheme, a colon and URL characters) or an email address, and `>`.
-3. **Smart typography:** the runs `<--`, `<-->`, `<==`, `<=>` and `<=`, longest match first.
+3. **Smart typography:** an arrow (`<` and a run of `-` or `=`, at least three characters, as `<--`, `<->` or `<==>`) or `<=`, longest match first.
 4. **Literal:** everything else.
 
 ::: compare
@@ -733,21 +733,21 @@ A backslash escapes any ASCII punctuation character. An escaped opener cannot op
 | `--` | – (en dash) | Any run of two or more hyphens becomes dashes, also in `run --verbose`. Write flags in a code span or escape one hyphen: `-\-verbose`. |
 | `---` | em dash (U+2014) | A line of only `---` is not a thematic break in 0.2. |
 | `...` | … (ellipsis) | |
-| `-->` | → | |
-| `<--` | ← | Needs its exact run; a longer hyphen run is a dash run. |
-| `<-->` | ↔ | |
+| `-->` | → | Any run of `-` or `=` with `<` before it, `>` after it or both, at least three characters long, is an arrow and takes the whole run: `--->` is → too. `carve fmt` writes the spelling in this column. |
+| `<--` | ← | |
+| `<-->` | ↔ | `<->` and `<--->` too. |
 | `==>` | ⇒ | |
 | `<==` | ⇐ | Longest match first, so `<==` is the arrow and a bare `<=` stays ≤. |
-| `<=>` | ⇔ | Same rule. `<==>` is `<==` then `>`, and renders `⇐>`. |
+| `<==>` | ⇔ | `<=>` and `<===>` too. |
 | `<=`, `>=`, `!=` | ≤, ≥, ≠ | |
-| `->`, `<-`, `=>` | text | The single forms are not replaced. |
+| `->`, `<-`, `=>` | text | Two characters are too short for an arrow. |
 
 ::: compare
 ```crv
-a -- b, wait..., a --> b, a <-- b, a ==> b, a <== b, a <=> b, a <==> b, a <= b, a -> b, a => b, run --verbose, run `--verbose`
+a -- b, wait..., a --> b, a <-- b, a ==> b, a <== b, a <=> b, a <==> b, a <---> b, a <= b, a -> b, a => b, run --verbose, run `--verbose`
 ```
 ```html
-<p>a – b, wait…, a → b, a ← b, a ⇒ b, a ⇐ b, a ⇔ b, a ⇐&gt; b, a ≤ b, a -&gt; b, a =&gt; b, run –verbose, run <code>--verbose</code></p>
+<p>a – b, wait…, a → b, a ← b, a ⇒ b, a ⇐ b, a ⇔ b, a ⇔ b, a ↔ b, a ≤ b, a -&gt; b, a =&gt; b, run –verbose, run <code>--verbose</code></p>
 ```
 :::
 
@@ -998,7 +998,7 @@ These 0.1 ambiguities no longer exist:
 - **A same-kind marker below the content column as a sibling item.** A bullet indented past the item's marker opens a nested list (C2-B-015).
 - **An unclosed `%%%` falling back to a line comment.** It runs to the end of its container (C2-B-111).
 - **`%%% end` closing a comment block.** A closer is a bare run (C2-B-110); `carve lint --upgrade` reports such a line as `comment-fence-closer-with-text`.
-- **The deprecated arrows `->`, `<-` and `<->`.** The single-hyphen forms are text (C2-I-115).
+- **The arrows `->`, `<-` and `=>`.** An arrow takes at least three characters, so these are text; `<->` is an arrow (C2-I-115).
 - **Hyphen runs before a letter staying literal, and `{--}`.** Every run of two or more hyphens becomes dashes (C2-I-111).
 - **The `%% carve-version` provenance comment written by `carve fmt --stamp`.** The 0.2 CLI has no `--stamp`; a document declares its version with `carve` or `carve-version` in its line-1 frontmatter (C2-B-231).
 
