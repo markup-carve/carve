@@ -23,7 +23,8 @@ function args(argv) {
   if (!out.old || !out.current || !out.out) throw new Error('usage: --old <0.1.17 worktree> --current <0.2.1 checkout> --out <directory> [--top 20]')
   const top = Number(out.top ?? 20)
   if (!Number.isSafeInteger(top) || top < 1) throw new Error('--top must be a positive integer')
-  return { old: resolve(out.old), current: resolve(out.current), out: resolve(out.out), top }
+  return { old: resolve(out.old), current: resolve(out.current), out: resolve(out.out), top,
+    files: out.files ? resolve(out.files) : null }
 }
 
 export function captureFiles(out, files) {
@@ -49,9 +50,163 @@ function operationHint(row, call) {
   return true
 }
 
+const DIAGNOSTIC_CODES = new Map([
+  ['continuation-marker-refused', 'deprecated-continuation-marker'],
+  ['duplicate-heading-id', 'duplicate-id'],
+  ['gfm-delimiter-row', 'deprecated-separator-row'],
+  ['include-duplicate-option', 'include-option-invalid'],
+  ['include-id-rename', 'duplicate-id'],
+  ['include-lines-invalid', 'include-option-invalid'],
+  ['include-rows-invalid', 'include-option-invalid'],
+  ['include-unknown-option', 'include-option-invalid'],
+  ['list-item-body-detached', 'list-item-body-below-content-column'],
+  ['markdown-italic-underline', 'deprecated-bare-underline'],
+  ['ordered-list-split-by-indent', 'uneven-list-indent'],
+  ['refused-continuation-marker', 'deprecated-continuation-marker'],
+  ['table-separator-near-miss', 'deprecated-separator-row'],
+])
+
+function valueAt(value, path) {
+  return path.reduce((part, key) => part?.[key], value)
+}
+
+function stableStringify(value) {
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`
+  if (value && typeof value === 'object') return `{${Object.keys(value).sort().map((key) =>
+    `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`
+  return JSON.stringify(value)
+}
+
+function hasUnsupported(value) {
+  if (!value || typeof value !== 'object') return false
+  if (Object.hasOwn(value, '$unreplayable')) return true
+  return Object.values(value).some(hasUnsupported)
+}
+
+export function applyStringTransform(input, steps) {
+  let value = input
+  for (const step of steps) {
+    const args = (step.args ?? []).map((arg) => arg && typeof arg === 'object' && 'regex' in arg ?
+      new RegExp(arg.regex, arg.flags) : arg)
+    if (step.method === 'trim') value = value.trim()
+    else if (step.method === 'split') value = value.split(...args)
+    else if (step.method === 'join') value = value.join(...args)
+    else if (step.method === 'replace') value = value.replace(...args)
+    else if (step.method === 'replaceAll') value = value.replaceAll(...args)
+    else if (step.method === 'mapTrim') value = value.map((part) => part.trim())
+    else if (step.method === 'filterBoolean') value = value.filter(Boolean)
+    else throw new Error(`unsupported string transform ${step.method}`)
+  }
+  if (typeof value !== 'string') throw new Error('string transform did not produce text')
+  return value
+}
+
+function structuredRoute(call, path) {
+  if (call.operation === 'selectIncludeRegion' &&
+    (path.length === 0 || ['ok', 'start', 'end'].includes(path.join('.')))) return 'region'
+  if (call.operation === 'carveToAstJson' && path.length === 0) return 'ast'
+  if (call.operation === 'htmlToAst' && path.join('.') === 'value') return 'ast'
+  if (call.operation === 'lintCarve' && path.length === 0) return 'diagnostics'
+  if (path.join('.') === 'report.diagnostics' && /^(migrate|.*WithReport)/.test(call.operation)) {
+    return 'diagnostics'
+  }
+  return null
+}
+
+function diagnosticView(value, source = null, legacyLint = false) {
+  if (!Array.isArray(value) || value.some((entry) => !entry || typeof entry !== 'object' ||
+    typeof (legacyLint ? entry.rule : entry.code) !== 'string' || typeof entry.message !== 'string')) {
+    throw new Error('diagnostics have no documented comparable shape')
+  }
+  const offset = (index) => new TextEncoder().encode(source.slice(0, index)).length
+  return value.map((entry) => {
+    const code = legacyLint ? entry.rule : entry.code
+    const range = legacyLint && Number.isSafeInteger(entry.start) && Number.isSafeInteger(entry.end) ?
+      { start: offset(entry.start), end: offset(entry.end) } : entry.range ?? null
+    return { code: DIAGNOSTIC_CODES.get(code) ?? code, message: entry.message, range }
+  })
+}
+
+function structuredChoice(row, event) {
+  if (row.input !== null) return null
+  const direct = event.calls.length === 1 && event.calls[0].operation === 'selectIncludeRegion' &&
+    event.scalarPath ? { index: event.calls[0].index, path: event.scalarPath } : null
+  const origin = event.sourceCall ?? direct
+  if (!origin) return null
+  const { index, path } = origin
+  if (!Array.isArray(path)) return null
+  const call = [...event.calls, ...event.recent].find((item) => item.index === index)
+  const route = call && structuredRoute(call, path)
+  if (!route || call.input === null || call.inputKind !== 'string') return null
+  if (hasUnsupported(valueAt(call.result, path)) || hasUnsupported(event.value)) return null
+  if (stableStringify(valueAt(call.result, path)) !== stableStringify(event.value)) return null
+  return { event, call, path, route }
+}
+
+function chainChoices(row, event) {
+  if (row.input === null || event.actualKind !== 'string') return []
+  const found = []
+  for (let i = 0; i < event.calls.length; i++) {
+    const first = event.calls[i]
+    if (first.inputKind !== 'string' || first.output === null || hash(first.input) !== row.input) continue
+    for (const second of event.calls.slice(i + 1)) {
+      if (second.input !== first.output || second.output === null) continue
+      try {
+        const output = event.transform ? applyStringTransform(second.output, event.transform) : second.output
+        if (output === event.actual) found.push({ event, chain: [first, second] })
+      } catch { /* A transform can apply to another call in the assertion. */ }
+    }
+  }
+  return found
+}
+
+function resolveChoices(choices, structured, transformed, chains, nonOutputKinds) {
+  // Repeated tests may exercise the same input. Only one distinct 0.1 output and operation is safe.
+  const unique = new Map(choices.map((choice) => [JSON.stringify([choice.call.operation, choice.call.input,
+    choice.call.options, choice.call.output]), choice]))
+  if (unique.size === 0 && structured.length) {
+    const distinct = new Map(structured.map((choice) => [JSON.stringify([choice.call.operation,
+      choice.call.input, choice.call.options, choice.path, choice.event.assertion]), choice]))
+    if (distinct.size === 1) {
+      const found = [...distinct.values()][0]
+      return { state: 'mapped', calls: [found.call], event: found.event, structured: found }
+    }
+    return { state: 'unmapped', reason: 'ambiguous structured assertions' }
+  }
+  if (unique.size === 0 && transformed.length) {
+    const distinct = new Map(transformed.map((choice) => [JSON.stringify([choice.call.operation,
+      choice.call.input, choice.call.options, choice.event.assertion]), choice]))
+    if (distinct.size === 1) {
+      const found = [...distinct.values()][0]
+      return { state: 'mapped', calls: [found.call], event: found.event, transform: found.event.transform }
+    }
+    return { state: 'unmapped', reason: 'ambiguous transformed assertions' }
+  }
+  if (unique.size === 0 && chains.length) {
+    const distinct = new Map(chains.map((choice) => [JSON.stringify(choice.chain.map((call) =>
+      [call.index, call.operation, call.input, call.options])), choice]))
+    if (distinct.size === 1) {
+      const found = [...distinct.values()][0]
+      return { state: 'mapped', calls: found.chain, chain: found.chain, event: found.event,
+        transform: found.event.transform }
+    }
+    return { state: 'unmapped', reason: 'ambiguous call chains' }
+  }
+  if (unique.size === 0) return { state: 'unmapped', reason: nonOutputKinds.size ?
+    `non-output assertion: ${[...nonOutputKinds].sort().join(', ')}` : 'no matching string assertion' }
+  const found = [...unique.values()]
+  if (new Set(found.map(({ call }) => JSON.stringify([call.input, call.output]))).size !== 1) {
+    return { state: 'unmapped', reason: 'ambiguous calls' }
+  }
+  return { state: 'mapped', calls: found.map(({ call }) => call), event: found[0].event }
+}
+
 export function matchRow(row, events) {
-  let choices = []
+  const choices = []
+  const structured = []
+  const transformed = []
   const nonOutputKinds = new Set()
+  const chains = []
   for (const event of events) {
     if (event.file !== row.file || !nameMatches(row, event)) continue
     const line = rowLine(row)
@@ -60,26 +215,25 @@ export function matchRow(row, events) {
     if (matcher && matcher !== event.matcher) continue
     if (event.actualKind !== 'string') {
       if (row.input === null) nonOutputKinds.add(event.actualKind)
+      const choice = structuredChoice(row, event)
+      if (choice) structured.push(choice)
       continue
     }
+    chains.push(...chainChoices(row, event))
     const calls = event.calls.length ? event.calls : event.recent.filter((call) => call.output === event.actual)
     for (const call of calls) {
-      if (call.output === null || call.output !== event.actual || call.input === null ||
+      if (call.output === null || call.input === null ||
         (row.input !== null && !operationHint(row, call))) continue
       if (row.input !== null && hash(call.input) !== row.input) continue
-      choices.push({ event, call })
+      if (call.output === event.actual) choices.push({ event, call })
+      else if (event.transform && event.calls.includes(call)) {
+        try {
+          if (applyStringTransform(call.output, event.transform) === event.actual) transformed.push({ event, call })
+        } catch { /* The descriptor may apply to another call in this assertion. */ }
+      }
     }
   }
-  // Repeated tests may exercise the same input. Only one distinct 0.1 output and operation is safe.
-  const unique = new Map(choices.map((choice) => [JSON.stringify([choice.call.operation, choice.call.input,
-    choice.call.options, choice.call.output]), choice]))
-  if (unique.size === 0) return { state: 'unmapped', reason: nonOutputKinds.size ?
-    `non-output assertion: ${[...nonOutputKinds].sort().join(', ')}` : 'no matching string assertion' }
-  const found = [...unique.values()]
-  if (new Set(found.map(({ call }) => JSON.stringify([call.input, call.output]))).size !== 1) {
-    return { state: 'unmapped', reason: 'ambiguous calls' }
-  }
-  return { state: 'mapped', calls: found.map(({ call }) => call), event: found[0].event }
+  return resolveChoices(choices, structured, transformed, chains, nonOutputKinds)
 }
 
 function plainOptions(options) {
@@ -112,23 +266,81 @@ export function replayOptions(operation, recorded) {
   return options
 }
 
+function replayDiagnostics(call, core, imports, exports, options, path) {
+  const { operation, input } = call
+  const before = diagnosticView(valueAt(call.result, path), input, operation === 'lintCarve')
+  if (operation === 'lintCarve') return { before, after: diagnosticView(core.lint(input, options)) }
+  if (operation === 'migrateDjot') {
+    return { before, after: diagnosticView(imports.importDocument(input, { from: 'djot', ...options }).diagnostics) }
+  }
+  if (operation === 'migrateMarkdown') {
+    return { before, after: diagnosticView(imports.importDocument(input, { from: 'gfm', ...options }).diagnostics) }
+  }
+  if (operation === 'migrateHtml') {
+    return { before, after: diagnosticView(imports.importDocument(input, { from: 'html', ...options }).diagnostics) }
+  }
+  if (operation === 'carveToHtmlWithReport' || operation === 'renderHtmlWithReport') {
+    return { before, after: diagnosticView(core.renderWithDiagnostics(input, options).diagnostics) }
+  }
+  if (operation === 'carveToCarveWithReport') {
+    return { before, after: diagnosticView(core.formatWithDiagnostics(input, options).diagnostics) }
+  }
+  if (operation === 'renderCarveWithReport') {
+    return { before, after: diagnosticView(core.writeWithDiagnostics(input, options).diagnostics) }
+  }
+  if (/^(carveTo|render)(Markdown|PlainText|Ansi)WithReport$/.test(operation)) {
+    const format = /Markdown/.test(operation) ? 'toMarkdown' : /PlainText/.test(operation) ? 'toPlainText' : 'toAnsi'
+    return { before, after: diagnosticView(exports[format](core.parse(input), options).diagnostics) }
+  }
+  throw new Error(`no 0.2 diagnostic route for ${operation}`)
+}
+
 export async function makeReplayer(current) {
   const core = await import(pathToFileURL(join(current, 'dist/index.js')).href)
   const imports = await import(pathToFileURL(join(current, 'dist/import.js')).href)
   const exports = await import(pathToFileURL(join(current, 'dist/export.js')).href)
-  return (call) => {
+  return (call, route = 'string', path = []) => {
     const { operation, input } = call
     if (call.inputKind === 'tree') throw new Error('0.1 tree input has no equivalent source replay')
     const options = replayOptions(operation, call.options)
+    if (route === 'ast') {
+      const before = core.migrateTree(valueAt(call.result, path)).tree
+      if (operation === 'carveToAstJson') {
+        const after = core.parse(input, options)
+        return { before, after, equal: core.treesEqual(before, after) }
+      }
+      if (operation === 'htmlToAst') {
+        const after = imports.importDocument(input, { from: 'html', ...options }).tree
+        return { before, after, equal: core.treesEqual(before, after) }
+      }
+      throw new Error(`no 0.2 AST route for ${operation}`)
+    }
+    if (route === 'region') {
+      const old = call.result
+      const current = core.includeRegion(input, call.args[0], { code: call.args[1] === 'code' })
+      const view = (value) => value.ok ? { ok: true, start: value.start, end: value.end } : { ok: false }
+      const before = path.length ? valueAt(view(old), path) : view(old)
+      const after = path.length ? valueAt(view(current), path) : view(current)
+      return { before, after }
+    }
+    if (route === 'diagnostics') return replayDiagnostics(call, core, imports, exports, options, path)
     switch (operation) {
-      case 'carveToHtml': case 'renderHtml': return core.render(input, options)
-      case 'carveToCarve': case 'renderCarve': return core.format(input, options)
+      case 'carveToHtml': case 'renderHtml':
+      case 'carveToHtmlWithReport': case 'renderHtmlWithReport': return core.render(input, options)
+      case 'carveToCarve': case 'renderCarve':
+      case 'carveToCarveWithReport': case 'renderCarveWithReport': return core.format(input, options)
       case 'djotToCarve': case 'migrateDjot': return imports.importDocument(input, { from: 'djot', ...options }).source
       case 'markdownToCarve': case 'migrateMarkdown': return imports.importDocument(input, { from: 'gfm', ...options }).source
       case 'htmlToCarve': case 'migrateHtml': return imports.importDocument(input, { from: 'html', ...options }).source
-      case 'carveToMarkdown': case 'renderMarkdown': return exports.toMarkdown(core.parse(input), options).output
-      case 'carveToPlainText': case 'renderPlainText': return exports.toPlainText(core.parse(input), options).output
-      case 'carveToAnsi': case 'renderAnsi': return exports.toAnsi(core.parse(input), options).output
+      case 'carveToMarkdown': case 'renderMarkdown':
+      case 'carveToMarkdownWithReport': case 'renderMarkdownWithReport':
+        return exports.toMarkdown(core.parse(input), options).output
+      case 'carveToPlainText': case 'renderPlainText':
+      case 'carveToPlainTextWithReport': case 'renderPlainTextWithReport':
+        return exports.toPlainText(core.parse(input), options).output
+      case 'carveToAnsi': case 'renderAnsi':
+      case 'carveToAnsiWithReport': case 'renderAnsiWithReport':
+        return exports.toAnsi(core.parse(input), options).output
       default: throw new Error(`no 0.2 public replay route for ${operation}`)
     }
   }
@@ -140,10 +352,14 @@ export function replayCalls(events, replay) {
     if (call.inputKind === 'tree') {
       return { ...identity, state: 'not-replayable', reason: '0.1 tree input has no equivalent source replay' }
     }
-    if (call.output === null || call.input === null) {
+    if ((call.output === null && call.operation !== 'selectIncludeRegion') || call.input === null) {
       return { ...identity, state: 'not-replayable', reason: 'no string input or output' }
     }
     try {
+      if (call.operation === 'selectIncludeRegion') {
+        const { before, after } = replay(call, 'region')
+        return { ...identity, state: stableStringify(before) === stableStringify(after) ? 'same' : 'different', after }
+      }
       const after = replay(call)
       return { ...identity, state: after === call.output ? 'same' : 'different', after }
     } catch (error) {
@@ -165,75 +381,61 @@ export async function classify(rows, events, replay, allRows = rows) {
     if (identities.get(KEY(row)) !== 1) return { row, state: 'unmapped', reason: 'duplicate ledger identity' }
     const match = matchRow(row, byFile.get(row.file) ?? [])
     if (match.state !== 'mapped') return { row, state: 'unmapped', reason: match.reason }
+    if (match.structured) {
+      const { call, route, path } = match.structured
+      try {
+        const { before, after, equal } = replay(call, route, path)
+        return { row, state: (equal ?? stableStringify(before) === stableStringify(after)) ? 'same' : 'different',
+          calls: [call], checks: [{ call, route, path, expected: before }], after: [after],
+          assertion: { test: match.event.test, index: match.event.assertion, line: match.event.line,
+            matcher: match.event.matcher, callIndex: call.index } }
+      } catch (error) {
+        return { row, state: 'not-replayable', reason: String(error), calls: [call] }
+      }
+    }
+    if (match.chain) {
+      try {
+        const first = replay(match.chain[0])
+        const output = replay({ ...match.chain[1], input: first })
+        const after = match.transform ? applyStringTransform(output, match.transform) : output
+        return { row, state: after === match.event.actual ? 'same' : 'different',
+          calls: match.chain, checks: [{ call: match.chain[1], chain: match.chain,
+            route: 'string', expected: match.event.actual, transform: match.transform ?? null }],
+          after: [after], assertion: { test: match.event.test, index: match.event.assertion,
+            line: match.event.line, matcher: match.event.matcher,
+            callIndex: match.chain.map((call) => call.index) } }
+      } catch (error) {
+        return { row, state: 'not-replayable', reason: String(error), calls: match.chain }
+      }
+    }
     let after
-    try { after = match.calls.map(replay) } catch (error) {
+    try { after = match.calls.map((call) => match.transform ?
+      applyStringTransform(replay(call), match.transform) : replay(call)) } catch (error) {
       return { row, state: 'not-replayable', reason: String(error), calls: match.calls }
     }
-    return { row, state: after.every((value, i) => value === match.calls[i].output) ? 'same' : 'different',
-      calls: match.calls, after, assertion: { test: match.event.test, index: match.event.assertion,
-        line: match.event.line, matcher: match.event.matcher } }
+    const expected = match.transform ? match.event.actual : null
+    return { row, state: after.every((value, i) => value === (expected ?? match.calls[i].output)) ? 'same' : 'different',
+      calls: match.calls, checks: match.calls.map((call) => ({ call, route: 'string',
+        expected: expected ?? call.output, transform: match.transform ?? null })),
+      after, assertion: { test: match.event.test, index: match.event.assertion,
+        line: match.event.line, matcher: match.event.matcher,
+        callIndex: match.calls.length === 1 ? match.calls[0].index : null } }
   })
 }
-
-const RECORDER_TEST_PRELUDE = `import { expect, it } from 'vitest'
-import { render, format, parse } from '__PUBLIC_PATH__/index.ts'
-import { importDocument } from '__PUBLIC_PATH__/formats.ts'
-import { toMarkdown, toPlainText, toAnsi } from '__PUBLIC_PATH__/export.ts'
-import fixtures from './compat-01-recorder-fixtures.json'
-
-type RecorderCheck = (typeof fixtures)[number]['checks'][number]
-
-function coreOutput(check: RecorderCheck): string | null {
-  const options = check.options ?? {}
-  switch (check.operation) {
-    case 'carveToHtml': case 'renderHtml': return render(check.input, options as Parameters<typeof render>[1])
-    case 'carveToCarve': case 'renderCarve': return format(check.input, options as Parameters<typeof format>[1])
-    default: return null
-  }
-}
-
-function importOutput(check: RecorderCheck): string | null {
-  const options = check.options ?? {}
-  switch (check.operation) {
-    case 'djotToCarve': case 'migrateDjot':
-      return importDocument(check.input, { from: 'djot', ...options } as Parameters<typeof importDocument>[1]).source
-    case 'markdownToCarve': case 'migrateMarkdown':
-      return importDocument(check.input, { from: 'gfm', ...options } as Parameters<typeof importDocument>[1]).source
-    case 'htmlToCarve': case 'migrateHtml':
-      return importDocument(check.input, { from: 'html', ...options } as Parameters<typeof importDocument>[1]).source
-    default: return null
-  }
-}
-
-function exportOutput(check: RecorderCheck): string {
-  const options = check.options ?? {}
-  switch (check.operation) {
-    case 'carveToMarkdown': case 'renderMarkdown':
-      return toMarkdown(parse(check.input), options as Parameters<typeof toMarkdown>[1]).output
-    case 'carveToPlainText': case 'renderPlainText':
-      return toPlainText(parse(check.input), options as Parameters<typeof toPlainText>[1]).output
-    case 'carveToAnsi': case 'renderAnsi':
-      return toAnsi(parse(check.input), options as Parameters<typeof toAnsi>[1]).output
-    default: throw new Error('unreplayable ' + check.operation)
-  }
-}
-
-function check(row: (typeof fixtures)[number]) {
-  for (const item of row.checks) {
-    expect(coreOutput(item) ?? importOutput(item) ?? exportOutput(item)).toBe(item.expected)
-  }
-}
-
-`
 
 export function emit(out, data, results, current = null) {
   const identities = new Map()
   for (const row of data.rows) identities.set(KEY(row), (identities.get(KEY(row)) ?? 0) + 1)
   const same = results.filter((result) => result.state === 'same' && result.row.status === 'open' &&
     identities.get(KEY(result.row)) === 1)
-  const fixtures = same.map(({ calls, row }) => ({ checks: calls.map((call) => ({ operation: call.operation,
-    input: call.input, options: replayOptions(call.operation, call.options), recordedOptions: call.options,
-    expected: call.output })),
+  const fixtures = same.map(({ calls, checks, row }) => ({ checks: (checks ?? calls.map((call) =>
+    ({ call, route: 'string', expected: call.output }))).map(({ call, route, expected, transform, chain }) => ({
+    operation: call.operation, route, input: chain ? chain[0].input : call.input, args: call.args ?? null,
+    path: checks?.find((item) => item.call === call)?.path ?? null,
+    options: replayOptions(call.operation, call.options), recordedOptions: call.options,
+    pipeline: chain ? chain.map((step) => ({ operation: step.operation,
+      options: replayOptions(step.operation, step.options) })) : null,
+    transform: transform ?? null, expected })),
     source: { file: row.file, test: row.test, inputHash: row.input } }))
   writeFileSync(join(out, 'compat-01-recorder-fixtures.json'), `${JSON.stringify(fixtures, null, 2)}\n`)
   if (fixtures.length === 0) {
@@ -242,7 +444,8 @@ export function emit(out, data, results, current = null) {
   }
   const path = current ? relative(out, join(current, 'public')).replaceAll('\\', '/') : '../public'
   const source = path.startsWith('.') ? path : `./${path}`
-  const prelude = RECORDER_TEST_PRELUDE.replaceAll('__PUBLIC_PATH__', source)
+  const prelude = readFileSync(join(root, 'scripts/compat-01-runtime/generated-test.ts'), 'utf8')
+    .replaceAll('__PUBLIC_PATH__', source)
   const test = prelude + fixtures.map((_, index) =>
     `it('compat 0.1 recorder ${index}', () => check(fixtures[${index}]!))\n`).join('')
   if (fixtures.length) writeFileSync(join(out, 'compat-01-recorder.test.ts'), test)
@@ -272,7 +475,11 @@ async function main() {
     throw new Error('the tagged 0.1.17 checkout has modified or untracked source, tests, or fixtures')
   }
   const data = JSON.parse(readFileSync(join(root, DATA_DIR, 'carve-js.json'), 'utf8'))
-  const files = topFiles(data.rows, config.top)
+  const files = config.files ? JSON.parse(readFileSync(config.files, 'utf8')) : topFiles(data.rows, config.top)
+  if (!Array.isArray(files) || files.length !== new Set(files).size ||
+    files.some((file) => typeof file !== 'string' || !file.startsWith('test/') || !file.endsWith('.test.ts'))) {
+    throw new Error('--files must be a JSON array of distinct test paths')
+  }
   copyFileSync(join(root, 'scripts/compat-01-runtime/vitest-config.mjs'), join(config.old, '_compat01-config.mjs'))
   copyFileSync(join(root, 'scripts/compat-01-runtime/vitest-setup.ts'), join(config.old, '_compat01-setup.ts'))
   const start = performance.now()

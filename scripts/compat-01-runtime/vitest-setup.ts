@@ -2,15 +2,53 @@ import { appendFileSync } from 'node:fs'
 import { beforeEach, expect, vi } from 'vitest'
 
 const sourceOf = new WeakMap()
+const originOf = new WeakMap()
 let calls = []
 let recent = []
 let assertion = 0
+let callIndex = 0
 const OUTPUTS = new Set(['carveToHtml', 'carveToCarve', 'carveToMarkdown', 'carveToPlainText', 'carveToAnsi',
   'djotToCarve', 'markdownToCarve', 'htmlToCarve', 'renderHtml', 'renderCarve', 'renderMarkdown',
-  'renderPlainText', 'renderAnsi', 'migrateDjot', 'migrateMarkdown', 'migrateHtml', 'carveToAstJson'])
+  'renderPlainText', 'renderAnsi', 'migrateDjot', 'migrateMarkdown', 'migrateHtml', 'carveToAstJson',
+  'htmlToAst', 'lintCarve', 'carveToHtmlWithReport', 'renderHtmlWithReport',
+  'carveToCarveWithReport', 'renderCarveWithReport', 'carveToMarkdownWithReport',
+  'renderMarkdownWithReport', 'carveToPlainTextWithReport', 'renderPlainTextWithReport',
+  'carveToAnsiWithReport', 'renderAnsiWithReport', 'selectIncludeRegion'])
 const PROPAGATE = new Set(['parse', 'resolve', 'parseWithSourceLayout', 'parseWithProvenance'])
 
-beforeEach(() => { calls = []; recent = []; assertion = 0 })
+beforeEach(() => { calls = []; recent = []; assertion = 0; callIndex = 0 })
+
+function stableValue(value, seen = new WeakSet()) {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return value
+  if (typeof value === 'number') return Number.isFinite(value) ? value : { $number: String(value) }
+  if (typeof value === 'undefined') return { $undefined: true }
+  if (typeof value === 'bigint') return { $bigint: String(value) }
+  if (typeof value !== 'object' || seen.has(value)) return { $unreplayable: 'non-JSON value' }
+  if (!Array.isArray(value) && Object.getPrototypeOf(value) !== Object.prototype) {
+    return { $unreplayable: 'non-plain object' }
+  }
+  seen.add(value)
+  const keys = Array.isArray(value) ? Array.from({ length: value.length }, (_, index) => String(index)) :
+    Object.keys(value).sort()
+  const out = Array.isArray(value) ? [] : {}
+  for (const key of keys) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key)
+    out[key] = descriptor && 'value' in descriptor ? stableValue(descriptor.value, seen) :
+      { $unreplayable: 'accessor or missing element' }
+  }
+  seen.delete(value)
+  return out
+}
+
+function rememberOrigin(value, call, path = [], seen = new WeakSet()) {
+  if (value === null || typeof value !== 'object' || seen.has(value)) return
+  seen.add(value)
+  originOf.set(value, originOf.has(value) ? { ambiguous: true } : { index: call.index, path })
+  for (const key of Object.keys(value)) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key)
+    if (descriptor && 'value' in descriptor) rememberOrigin(descriptor.value, call, [...path, key], seen)
+  }
+}
 
 function copyOption(value, seen = new WeakSet()) {
   if (value === null || typeof value === 'string' || typeof value === 'boolean') return value
@@ -49,9 +87,11 @@ vi.mock('./src/index.js', async (importOriginal) => {
       if (OUTPUTS.has(operation)) {
         const output = typeof result === 'string' ? result : result !== null && typeof result === 'object' &&
           'value' in result && typeof result.value === 'string' ? result.value : null
-        const options = snapshotOptions(args[1])
-        const call = { operation, input, inputKind, options, output,
-          outputKind: output === null ? 'non-string' : 'string' }
+        const options = operation === 'selectIncludeRegion' ? null : snapshotOptions(args[1])
+        const call = { index: ++callIndex, operation, input, inputKind, options, output,
+          args: operation === 'selectIncludeRegion' ? args.slice(1).map((arg) => stableValue(arg)) : null,
+          outputKind: output === null ? 'non-string' : 'string', result: stableValue(result) }
+        rememberOrigin(result, call)
         calls.push(call)
         recent.push(call)
         if (recent.length > 12) recent.shift()
@@ -62,10 +102,12 @@ vi.mock('./src/index.js', async (importOriginal) => {
 })
 
 ;globalThis.__compat01Expect =
-  (file, line, matcher, actual) => {
+  (file, line, matcher, transform, scalarPath, actual) => {
     const test = expect.getState().currentTestName ?? ''
     const actualText = typeof actual === 'string' ? actual : null
-    const event = { file, test, assertion: ++assertion, line, matcher, actual: actualText,
+    const event = { file, test, assertion: ++assertion, line, matcher, transform, scalarPath, actual: actualText,
+      value: stableValue(actual), sourceCall: actual !== null && typeof actual === 'object' ?
+        originOf.get(actual) ?? null : null,
       actualKind: actual === null ? 'null' : Array.isArray(actual) ? 'array' : typeof actual,
       calls: calls.splice(0), recent: recent.slice() }
     appendFileSync(`${process.env.COMPAT01_CAPTURE}-${process.pid}.jsonl`, `${JSON.stringify(event)}\n`)
