@@ -137679,5 +137679,24 @@
  },
  "from": []
 }
+,
+{
+ "id": "CC-8137",
+ "clauses": [
+  "C2-W-088",
+  "C2-W-146"
+ ],
+ "why": "C2-W-146: After the test of C2-W-088, the text the procedure writes is tested with the rules `deprecated-bare-underline`, `deprecated-bare-strike`, `deprecated-bare-highlight`, `markdown-strikethrough-double-tilde`, `markdown-strong-double-star`, as lint runs them on the written source (C2-W-107). Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+ "summary": "a bare highlight pair after a tag gets its opening equals escaped (carve#8203)",
+ "kind": "format",
+ "input": "#d=k=\n",
+ "options": {},
+ "expected": {
+  "carve": "#d\\=k=\n",
+  "diagnostics": [],
+  "diagnosticsComplete": true
+ },
+ "from": []
+}
 ]
 }
