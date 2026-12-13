@@ -137,11 +137,14 @@ function layoutAnchor(engine, before, after) {
 export function htmlShape(html, { classes = true } = {}) {
   return html
     .replace(/<\/?(?:section|tbody|thead)\b[^>]*>/g, '')
-    .replace(/<a\b[^>]*role="doc-(?:noteref|backlink)"[^>]*>[\s\S]*?<\/a>/g, '')
+    .replace(/<a\b[^>]*role="doc-noteref"[^>]*>[\s\S]*?<\/a>/g, '<noteref>')
+    .replace(/<a\b[^>]*role="doc-backlink"[^>]*>[\s\S]*?<\/a>/g, '')
     .replace(/<(\w+)(\s[^>]*?)?(\/?)>/g, (_, name, attrs = '', end) => {
       const classList = /\bclass="([^"]*)"/.exec(attrs)?.[1].split(/\s+/).filter((c) => c && !/^(?:footnote|task)/.test(c)).sort()
       const target = /\b(?:href|src)="([^"]*)"/.exec(attrs)?.[1]
-      const where = target === undefined ? '' : `@${decodeTarget(target)}`
+      const start = /\bstart="([^"]*)"/.exec(attrs)?.[1]
+      const where = (target === undefined ? '' : `@${decodeTarget(target)}`) + (start === undefined ? '' : `#${start}`) +
+        (/\bchecked\b/.test(attrs) ? '!' : '')
       return classes && classList?.length ? `<${name}.${classList.join('.')}${where}${end}>` : `<${name}${where}${end}>`
     })
     .replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replaceAll('&nbsp;', '\u00a0')
@@ -304,8 +307,9 @@ export function assertionKind(result) {
   if (!expectation || !['toBe', 'toEqual', 'toStrictEqual'].includes(expectation.matcher)) return 'unknown'
   const call = result.checks[0].call
   if (expectation.expectedFrom) {
-    return result.checks.length === 1 && DJOT_ENTRY.has(call.operation) &&
-      DJOT_ENTRY.has(expectation.expectedFrom.operation) && expectation.expectedFrom.operation !== call.operation ?
+    const from = expectation.expectedFrom
+    return result.checks.length === 1 && DJOT_ENTRY.has(call.operation) && DJOT_ENTRY.has(from.operation) &&
+      from.operation !== call.operation && from.input === call.input && from.options == null && call.options == null ?
       'djot-entry-points' : 'computed'
   }
   return result.checks.length === 1 && expectation.expected === result.checks[0].expected ? 'literal' : 'unknown'

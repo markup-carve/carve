@@ -138,7 +138,8 @@ function watchMatchers(target, event, path) {
         appendFileSync(`${process.env.COMPAT01_CAPTURE.replace(/capture$/, 'expected')}-${process.pid}.jsonl`,
           `${JSON.stringify({ file: event.file, test: event.test, assertion: event.assertion,
             matcher: `${path}${property}`, expected: stableValue(expected),
-            expectedFrom: source ? { index: source.index, operation: source.operation } : null })}\n`)
+            expectedFrom: source ? { index: source.index, operation: source.operation, input: source.input,
+              options: source.options } : null })}\n`)
         return value.apply(object, args)
       }
     },

@@ -40,6 +40,8 @@ test('a Djot import that does not read as djot.js gets no anchor, even for a fin
 test('a Djot comparison keeps link destinations', () => {
   assert.notEqual(htmlShape('<p><a href="/u">x</a></p>'), htmlShape('<p><a href="/v">x</a></p>'))
   assert.equal(htmlShape('<p><a href="/u_r`d">x</a></p>'), htmlShape('<p><a href="/u_r%60d">x</a></p>'))
+  assert.notEqual(htmlShape('<p>x<a role="doc-noteref" href="#fn1">1</a></p>'), htmlShape('<p>x</p>'))
+  assert.notEqual(htmlShape('<ol start="2"><li>a</li></ol>'), htmlShape('<ol><li>a</li></ol>'))
 })
 
 test('a blank line that moved inside a tight item cites C2-W-030', () => {
@@ -180,6 +182,9 @@ test('only an equality with a literal is explained by its output', () => {
 
 test('an equality of the two 0.1 Djot entry points cites their 0.2 replacement', () => {
   const row = { ...result('migrateDjot', 'src', 'x', 'y\n'),
-    expectation: { matcher: 'toBe', expected: 'x', expectedFrom: { index: 2, operation: 'djotToCarve' } } }
+    expectation: { matcher: 'toBe', expected: 'x', expectedFrom: { index: 2, operation: 'djotToCarve', input: 'src',
+      options: null } } }
   assert.equal(explainDifference(row, engine()), ANCHORS.djotEntryPoints)
+  const other = { ...row, expectation: { ...row.expectation, expectedFrom: { ...row.expectation.expectedFrom, input: 'b' } } }
+  assert.equal(explainDifference(other, engine()), null)
 })
