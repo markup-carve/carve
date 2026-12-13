@@ -503,6 +503,9 @@
       "kind": "path",
       "short": "-o",
       "help": "Write the result to this file instead of standard output",
+      "help_for": {
+        "import": "Write the result to this file, or to this directory with --directory"
+      },
       "clauses": [
         "C2-T-053"
       ]
