@@ -199,3 +199,8 @@ test('a Djot import that reports a dropped attribute never reads as the same', (
     diagnostics: [{ code: 'import-attribute-dropped', foreignType: 'id' }] })
   assert.equal(explainDifference(result('migrateDjot', 'src', '{#foo}\n\npara', 'para\n'), lost), null)
 })
+
+test('an image paragraph and a link title keep their attributes in the Djot comparison', () => {
+  assert.equal(htmlShape('<p><img src="u" alt="x"></p>'), htmlShape('<img alt="x" src="u">'))
+  assert.notEqual(htmlShape('<p><a href="/u" title="a">x</a></p>'), htmlShape('<p><a href="/u" title="b">x</a></p>'))
+})

@@ -32,6 +32,8 @@ export const ANCHORS = {
 
 const WRITERS = new Set(['carveToCarve', 'renderCarve', 'migrateDjot', 'djotToCarve', 'htmlToCarve', 'migrateHtml'])
 const HTML = new Set(['carveToHtml', 'renderHtml'])
+// A chain is checked by formatting its input, so only a Carve formatter may start it.
+const CARVE_WRITERS = new Set(['carveToCarve', 'renderCarve'])
 const DJOT = new Set(['migrateDjot', 'djotToCarve'])
 const IMPORT_HTML = new Set(['htmlToCarve', 'migrateHtml'])
 const REFUSED = new Set(['structure-unspellable', 'field-unspellable'])
@@ -143,13 +145,16 @@ export function htmlShape(html, { classes = true } = {}) {
       const classList = /\bclass="([^"]*)"/.exec(attrs)?.[1].split(/\s+/).filter((c) => c && !/^(?:footnote|task)/.test(c)).sort()
       const target = /\b(?:href|src)="([^"]*)"/.exec(attrs)?.[1]
       const start = /\bstart="([^"]*)"/.exec(attrs)?.[1]
+      const title = /\btitle="([^"]*)"/.exec(attrs)?.[1]
+      const alt = /\balt="([^"]*)"/.exec(attrs)?.[1]
       const where = (target === undefined ? '' : `@${decodeTarget(target)}`) + (start === undefined ? '' : `#${start}`) +
-        (/\bchecked\b/.test(attrs) ? '!' : '')
+        (/\bchecked\b/.test(attrs) ? '!' : '') + (title === undefined ? '' : `"${title}"`) +
+        (alt === undefined ? '' : `'${alt.replace(/\s+/g, ' ')}'`)
       return classes && classList?.length ? `<${name}.${classList.join('.')}${where}${end}>` : `<${name}${where}${end}>`
     })
     .replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replaceAll('&nbsp;', '\u00a0')
     .replace(/[ \t\r\n]+/g, ' ').replace(/ *(<[^>]+>) */g, '$1').trim()
-    .replace(/<p>(<img>)<\/p>/g, '$1')
+    .replace(/<p>(<img[^>]*>)<\/p>/g, '$1')
     .replace(/<li><p>((?:(?!<\/?p>).)*)<\/p><\/li>/g, '<li>$1</li>')
 }
 
@@ -295,7 +300,7 @@ export function explainDifference(result, engine, optionsFor = (_operation, opti
     const context = { operation: check.call.operation, source: first.input, before: check.expected, after: result.after[i],
       options: optionsFor(check.call.operation, check.call.options),
       pipeline: check.chain ? safe(() => engine.format(first.input)) : null }
-    if (check.chain && !(check.chain.length === 2 && WRITERS.has(check.chain[0].operation))) return null
+    if (check.chain && !(check.chain.length === 2 && CARVE_WRITERS.has(check.chain[0].operation))) return null
     if (WRITERS.has(context.operation) && !check.chain) return explainWriter(context, engine)
     if (HTML.has(context.operation)) return explainHtml(context, engine)
     return null
