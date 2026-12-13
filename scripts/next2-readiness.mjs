@@ -257,6 +257,9 @@ if (args.has('--prepared') && !corpusPath) {
 const jsV2 = existsSync(resolve(jsDir, 'v2/src/index.ts'))
 const load = path => useJs && existsSync(path) ? import(pathToFileURL(path)) : null
 const js = useJs ? await import(pathToFileURL(resolve(jsDir, jsV2 ? 'v2/src/index.ts' : 'src/index.ts'))) : {}
+// The published `write` calls read a supplied sidecar before they write (C2-W-001); the internal ones take partial facts.
+const jsPublic = await load(resolve(jsDir, 'public/index.ts'))
+const layoutWriter = jsPublic?.writeWithDiagnostics ? jsPublic : js
 const jsLimitHook = await load(resolve(jsDir, 'src/harness-limits.ts'))
 const standard = useJs ? await import(pathToFileURL(resolve(jsDir, 'public/extensions.ts'))) : {}
 // The published entry checks the loss options (C2-H-204, C2-H-205); the internal module does not.
@@ -421,7 +424,7 @@ function jsRunCase(c) {
       // The writer is the call that reads a supplied sidecar (C2-W-001); it gets the tree of the sidecar's source.
       const source = c.input ? Buffer.from(c.input.replaceAll(' ', ''), 'hex') : c.layout.source
       const parsed = js.parseWithLayout(source)
-      try { js.writeWithDiagnostics(parsed.tree, { layout: c.layout }) }
+      try { layoutWriter.writeWithDiagnostics(parsed.tree, { layout: c.layout }) }
       catch (e) { return { accepted: false, error: e.name, path: e.path } }
       return { accepted: true, layout: parsed.layout }
     }
@@ -461,8 +464,9 @@ function jsRunCase(c) {
     if (kind === 'tree-fixture') return { tree: js.parse(input, parseOptions(options)), accepted: true }
     if (kind === 'write') {
       const writeOptions = { ...options, ...(c.layout ? { layout: c.layout } : {}) }
-      if (c.expected?.refusal) return { carve: js.write(c.tree, writeOptions) }
-      const r = js.writeWithDiagnostics(c.tree, writeOptions)
+      const writer = c.layout ? layoutWriter : js
+      if (c.expected?.refusal) return { carve: writer.write(c.tree, writeOptions) }
+      const r = writer.writeWithDiagnostics(c.tree, writeOptions)
       return { carve: r.source, diagnostics: r.diagnostics }
     }
     if (kind === 'format' || kind === 'write-example') {

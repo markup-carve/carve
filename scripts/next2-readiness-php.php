@@ -28,6 +28,7 @@ if (!$engine || !is_file($engine . '/vendor/autoload.php')) {
 }
 require $engine . '/vendor/autoload.php';
 require __DIR__ . '/lib/readiness-php-export-options.php';
+require __DIR__ . '/lib/readiness-php-output.php';
 // carve-php next2 moved the 0.2 engine to the package root as MarkupCarve\Carve (carve-php#5248).
 if (!class_exists(Carve2::class)) {
     spl_autoload_register(static function (string $class): void {
@@ -71,14 +72,17 @@ function optionsOf(array $case): array
         $mode = is_array($renderer) ? ($renderer['standard']['mode'] ?? 'css') : 'css';
         // carve-php 0.2.1 (carve-php#6886) replaced Tabs::extensions() with Tabs::bundle(?TabsMode); carve 8042
         // made the mode required, with the renderer inside the bundle and withoutRenderers() for the fallback.
-        $options['extensions'] = match (true) {
+        // The other extensions and renderers of the case stay beside the tabs bundle (CC-3545).
+        $others = array_filter($options['extensions'], static fn (mixed $name): bool => !in_array($name, ['carve.tabs', 'carve.tab'], true));
+        $tabs = match (true) {
             !method_exists(Tabs::class, 'bundle') => Tabs::extensions($standard, $mode),
             (new ReflectionParameter([Tabs::class, 'bundle'], 0))->allowsNull()
                 => Tabs::bundle($standard ? Extension\TabsMode::from($mode) : null)->definitions(),
             $standard => Tabs::bundle(Extension\TabsMode::from($mode))->definitions(),
             default => Tabs::bundle()->withoutRenderers()->definitions(),
         };
-        unset($options['renderers']);
+        $options['extensions'] = [...$tabs, ...array_values($others)];
+        unset($options['renderers']['carve.tabs']);
     }
     // Standard extensions outside data/extensions.json, by the name an engine selects them with (see the JS runner).
     $named = [
@@ -573,7 +577,7 @@ function runCase(array $case): array
         $source = hex2bin(str_replace(' ', '', $case['inputBytes']));
     }
     foreach ($case['options']['renderers'] ?? [] as $renderer) {
-        if ($renderer !== 'standard' && !(is_array($renderer) && isset($renderer['standard']))) {
+        if ($renderer !== 'standard' && !(is_array($renderer) && (isset($renderer['standard']) || (isset($renderer['output']) && offersOutputNodes())))) {
             return ['unsupported' => 'standard renderer host options are not offered'];
         }
     }
@@ -585,6 +589,7 @@ function runCase(array $case): array
     }
     $transforms = $options['documentTransforms'];
     unset($options['documentTransforms']);
+    $options = withFixedRenderers($options);
     $previousLimits = property_exists(SnippetExpander::class, 'testLimits') ? SnippetExpander::$testLimits : null;
     if (isset($case['host']['limits'])) {
         SnippetExpander::$testLimits = $case['host']['limits'];
@@ -762,6 +767,15 @@ function runCase(array $case): array
             case 'export':
                 // The Markdown, plain-text and ANSI exports (C2-T-003, C2-H-209).
                 return exportCase($source, $case, $options);
+            case 'view':
+                // The resolved render view (C2-T-054), on the typed facade since carve-php 0.2.1.
+                if (!finalTypedOptions() || !method_exists(TYPED_CARVE, 'renderView')) {
+                    return ['unsupported' => 'renderView is not offered'];
+                }
+                $typed = TYPED_CARVE;
+                $view = $typed::renderView($source, typedExportOptions($options));
+
+                return ['tree' => json_decode($view->json(), true, 4096, JSON_THROW_ON_ERROR)];
             case 'tree-fixture':
                 return ['accepted' => true, 'tree' => json_decode(Carve2::toJson($source, parseOptions($options)), true, 4096, JSON_THROW_ON_ERROR)];
             default:
