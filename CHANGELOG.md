@@ -10,6 +10,10 @@ Releases before 0.1.6 are archived in
 
 ## [Unreleased]
 
+### Improvements
+
+- Every command and flag in `data/cli.json` has a one-line `help` text, with `help_for` where a flag means something else on one command. The engines print it in `carve COMMAND --help` (#8147).
+
 ## [0.2.1] - 2026-12-12
 
 Carve 0.2.1 fixes the contracts the engines freeze: node identity, the extension host, typed errors, source ranges and arrows. The upgrade guide covers each break.

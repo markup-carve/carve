@@ -27,6 +27,7 @@
           "name",
           "specified",
           "expands",
+          "help",
           "clauses"
         ],
         "properties": {
@@ -60,6 +61,13 @@
             "type": "boolean",
             "description": "Whether the command expands includes by default (C2-T-018)."
           },
+          "help": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 76,
+            "pattern": "^[^\\r\\n]*[^.\\r\\n]$",
+            "description": "What `--help` prints about the command (C2-T-007). Informative, one line, for a user: no clause ids and no closing period."
+          },
           "clauses": {
             "type": "array",
             "minItems": 0,
@@ -82,6 +90,7 @@
           "name",
           "commands",
           "kind",
+          "help",
           "clauses"
         ],
         "properties": {
@@ -167,6 +176,39 @@
             "pattern": "^-[a-zA-Z]$",
             "description": "A one-letter spelling of the same flag."
           },
+          "help": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 76,
+            "pattern": "^[^\\r\\n]*[^.\\r\\n]$",
+            "description": "What `--help` prints next to the flag (C2-T-007). Informative, one line, for a user: no clause ids and no closing period."
+          },
+          "help_for": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "enum": [
+                "ast",
+                "diagnostics",
+                "fix",
+                "flatten",
+                "fmt",
+                "import",
+                "lint",
+                "merge",
+                "migrate-ast",
+                "render",
+                "upgrade"
+              ]
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 76,
+              "pattern": "^[^\\r\\n]*[^.\\r\\n]$"
+            },
+            "description": "The text that replaces `help` in the help of one command, for a flag whose meaning differs there."
+          },
           "clauses": {
             "type": "array",
             "minItems": 1,
@@ -233,6 +275,7 @@
           "commands",
           "kind",
           "engines",
+          "help",
           "clauses"
         ],
         "properties": {
@@ -297,6 +340,13 @@
               ]
             },
             "description": "The engines that offer the flag, sorted. Every other engine refuses it with the category `usage` (C2-T-008)."
+          },
+          "help": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 76,
+            "pattern": "^[^\\r\\n]*[^.\\r\\n]$",
+            "description": "As for a row of `flags`."
           },
           "clauses": {
             "type": "array",
