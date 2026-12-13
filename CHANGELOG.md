@@ -13,7 +13,7 @@ Releases before 0.1.6 are archived in
 ### Fixes
 
 - Lint reports `include-no-resolver` for an include when no resolver is configured, as the corrected conformance case now requires (#8122).
-- The Djot import readiness case preserves a raw-only inline code span in a list item instead of converting it to an HTML block (#8155).
+- A Djot import readiness case pins a raw-only inline code span inside a list item, with held engine results recorded until their imports preserve it (#8155).
 
 ### Improvements
 
