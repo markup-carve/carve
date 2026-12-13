@@ -24,7 +24,7 @@ carve render page.crv > page.html
 | `import` | Carve source from HTML or BBCode; `--from` is required |
 | `flatten` | Carve source with file includes expanded |
 | `fix` | The same lint fixes as `lint --fix` |
-| `merge` | Two edited copies of a document merged with their common base: `carve merge BASE OURS THEIRS`; a conflict exits with status 1 |
+| `merge` | Two edited copies of a document merged with their common base: `carve merge BASE OURS THEIRS`; a conflict exits with status 1, and `--keep-layout` keeps the spelling of `ours` outside the changed blocks ([Three-way tree merge](./tree-merge#command-line)) |
 | `migrate-ast` | A stored tree in the older format 1.x or 2.x rewritten as format 3.0 (Carve 0.2.0 rewrites 1.x as 2.0) |
 
 The JavaScript reference engine also supplies `upgrade` for 0.1 source and `diff`, which compares two parsed documents. See [Upgrading from 0.1](./upgrade-0-2#tool) for the rewrite workflow, [HTML import](./html-import) for importer options, and [Validation](./validation) for lint rules and diagnostics.
