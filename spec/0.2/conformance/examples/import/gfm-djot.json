@@ -1157,8 +1157,8 @@
    "options": {},
    "expected": {
     "diagnostics": [
-     {"code": "structure-unspellable"},
-     {"code": "structure-unspellable"},
+     {"code": "structure-unspellable", "messageWhen": "the Djot importer keeps the text of an unresolved Djot link reference without its link element"},
+     {"code": "structure-unspellable", "messageWhen": "the Djot importer keeps the text of an unresolved Djot link reference without its link element"},
      {"code": "field-unspellable", "path": "/children/0/children/0/children/0/key"}
     ],
     "diagnosticsComplete": true,
@@ -1217,7 +1217,8 @@
     "carve": "= a�\n\n\\[/a/�]\\[]\n",
     "diagnostics": [
      {
-      "code": "structure-unspellable"
+      "code": "structure-unspellable",
+      "messageWhen": "the Djot importer keeps the text of an unresolved Djot link reference without its link element"
      }
     ],
     "diagnosticsComplete": true
@@ -1252,7 +1253,7 @@
    "options": {},
    "expected": {
     "carve": "= ![x][ ]\n",
-    "diagnostics": [{ "code": "structure-unspellable" }],
+    "diagnostics": [{ "code": "structure-unspellable", "messageWhen": "the Djot importer keeps the text of an unresolved Djot image reference without its image element" }],
     "diagnosticsComplete": true
    }
   },
@@ -1274,7 +1275,7 @@
    "options": {},
    "expected": {
     "carve": "= a\n\n\\[{=a=}][\\{\\=a=}]\n",
-    "diagnostics": [{ "code": "structure-unspellable" }],
+    "diagnostics": [{ "code": "structure-unspellable", "messageWhen": "the Djot importer keeps the text of an unresolved Djot link reference without its link element" }],
     "diagnosticsComplete": true
    }
   },
@@ -1988,7 +1989,7 @@
    "options": {},
    "expected": {
     "carve": "= \\%% x\n\n[[q][z]](#x)\n",
-    "diagnostics": [{ "code": "structure-unspellable" }],
+    "diagnostics": [{ "code": "structure-unspellable", "messageWhen": "the Djot importer keeps the text of an unresolved Djot link reference without its link element" }],
     "diagnosticsComplete": true
    }
   }
