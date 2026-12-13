@@ -18,7 +18,7 @@ This page describes the 0.1 line. It is kept as history and is not updated for C
 ### 4.1 Document Structure
 
 #### Frontmatter (Optional)
-```
+```crv
 ---
 title: My Document
 author: Jane Doe
@@ -29,7 +29,8 @@ date: 2024-01-15
 YAML frontmatter at document start. Well-established convention.
 
 #### Headings
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 # Heading 1
 ## Heading 2
 ### Heading 3
@@ -51,7 +52,8 @@ heading text (or the explicit `{#id}` attribute) lives on the
 authors target sections directly with CSS, JavaScript, and `:target`
 selectors:
 
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 # Intro
 
 A paragraph.
@@ -110,7 +112,7 @@ heading text by the following algorithm, applied in order:
 3. Replace each maximal run of **non-alphanumeric ASCII** characters
    (spaces, punctuation, `_`, and runs of `-`) with a single `-`.
 4. Trim leading and trailing `-`.
-5. **Preserve case and non-ASCII characters** — the slug keeps the heading's
+5. **Preserve case and non-ASCII characters:** the slug keeps the heading's
    original letter case and any non-ASCII characters verbatim
    (`Über café` → `Über-café`, `日本語` stays `日本語`). This matches
    djot.js / djot-php. Cross-references match the id **exactly**, so
@@ -159,7 +161,8 @@ is never the default; attach an explicit `{#id}` to pin any specific anchor.
 
 ### 4.2 Inline Formatting
 
-```
+<!-- carve-sample {"lint":"historical 0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 This is /italic/ text.
 This is *bold* text.
 This is /*bold italic*/ text.
@@ -186,7 +189,7 @@ This is =highlighted= text.
 The `/italic/` syntax comes from Org-mode, where it has worked well for decades.
 
 #### Rule: No Bare Nesting of Same Type
-```
+```text
 /This /does not/ nest/    --> Invalid
 /This *does* nest/        --> Valid: italic with bold inside
 ```
@@ -196,7 +199,7 @@ Explicit braced children may repeat an active kind. See [the specification chang
 A direct consequence: a **doubled** bare delimiter never opens nested
 same-type emphasis, so it stays literal text, uniformly across all five
 single-character delimiters.
-```
+```text
 **x**   --> **x**     (literal, not nested bold)
 ~~x~~   --> ~~x~~     (literal)
 ==x==   --> ==x==     (literal)
@@ -207,14 +210,15 @@ __x__   --> __x__     (literal)
 ### 4.3 Links
 
 **Standard form:**
-```
+```crv
 See the [documentation](https://docs.example.com) for more.
 ```
 
 **With title:** titles accept double **or** single quotes (a deliberate
 enhancement over djot, which has no single-quote titles and would fold
 `'…'` into the URL). The two forms are equivalent:
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 Visit [Google](https://google.com "Search engine") today.
 Visit [Google](https://google.com 'Search engine') today.
 ```
@@ -223,7 +227,7 @@ literal quote in the rendered `title`/`alt` is escaped (`&apos;`,
 `&quot;`). The same applies to image titles: `![alt](img.png 'caption')`.
 
 **Reference style:**
-```
+```crv
 Read the [introduction][intro] first.
 
 [intro]: https://example.com/intro "Introduction"
@@ -232,12 +236,12 @@ Read the [introduction][intro] first.
 **Bare URLs are not auto-linked** (matching djot and the reference
 implementations). A plain `https://example.com` in text stays literal;
 wrap it in angle brackets for an explicit autolink:
-```
+```crv
 See <https://example.com> for details.
 ```
 
 **Email:**
-```
+```crv
 Contact [support](mailto:help@example.com) for help.
 ```
 
@@ -250,7 +254,7 @@ Contact [support](mailto:help@example.com) for help.
 
 #### Cross-References (Auto-Text Links)
 
-```
+```text
 {#intro}
 # Introduction
 
@@ -277,7 +281,7 @@ A `#` placeholder in a caption turns it into a numbered figure, table,
 listing, or equation. The label is the text before the `#`; the number is
 injected in its place and runs per label, 1-based, in document order:
 
-```
+```text
 {#fig-sun}
 ![A sunset](sun.jpg)
 ^ Figure #: A sunset
@@ -303,7 +307,8 @@ markup preserved, not the caption prose. Notes:
 A bracket containing a `@key` is a citation; a bare `@key` stays a mention.
 Define entries in-document, like footnote definitions:
 
-```
+<!-- carve-sample {"lint":"historical 0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 Smith [@smith2020] and others [see @jones2019, p. 4] agree.
 
 [@smith2020]: {author="Smith" year="2020"} Smith, J. (2020). *A Study*. Pub.
@@ -344,7 +349,8 @@ Smith [@smith2020] and others [see @jones2019, p. 4] agree.
 
 #### Wiki-Style Links
 For internal documents, use collapsed reference links:
-```
+<!-- carve-sample {"lint":"historical 0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 See [Other Page][] for details.
 ```
 
@@ -352,7 +358,7 @@ The empty `[]` signals "use the link text as the target". A wiki processor
 converts this to the appropriate URL (e.g., `other-page.html`).
 
 For custom display text, use regular link syntax:
-```
+```crv
 See [click here](other-page.html) for details.
 ```
 
@@ -364,7 +370,8 @@ See [click here](other-page.html) for details.
 A bracketed inline run immediately followed by an attribute block
 attaches those attributes to a `<span>`:
 
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 [some text]{.highlight #note key=val}
 ```
 
@@ -378,9 +385,9 @@ The character right after `]` decides the construct (PART 9 §14):
 
 | After `]` | Construct |
 |---|---|
-| `(` | inline link — `[text](url)` |
-| `[` | reference link — `[text][ref]` / `[text][]` |
-| `{` | **inline span** — `[text]{attrs}` |
+| `(` | inline link: `[text](url)` |
+| `[` | reference link: `[text][ref]` / `[text][]` |
+| `{` | **inline span**: `[text]{attrs}` |
 | anything else | literal `[text]` (carve has no shortcut reference links) |
 
 The content is full inline content, parsed recursively
@@ -391,13 +398,13 @@ literal text, not a span.
 ### 4.4 Images
 
 Use djot's standard image syntax:
-```
+```crv
 ![Alt text](photo.jpg)
 ![A sunset over the ocean](photo.jpg)
 ```
 
 **With caption:**
-```
+```crv
 ![A sunset over the ocean](photo.jpg)
 ^ Figure 1: Taken in Hawaii, 2024.
 ```
@@ -405,12 +412,12 @@ Use djot's standard image syntax:
 The `^` prefix on the following line creates a `<figure>` with `<figcaption>`.
 
 **Linked images:**
-```
+```crv
 [![Preview](thumb.jpg)](https://gallery.com)
 ```
 
 **With attributes:**
-```
+```crv
 ![Photo](image.jpg){#fig-1 .hero width=800}
 ^ The main hero image for the article.
 ```
@@ -418,7 +425,7 @@ The `^` prefix on the following line creates a `<figure>` with `<figcaption>`.
 ### 4.5 Lists
 
 #### Unordered
-```
+```crv
 - Item one
 - Item two
   - Nested item
@@ -428,7 +435,7 @@ The `^` prefix on the following line creates a `<figure>` with `<figcaption>`.
 ```
 
 **Alternative bullet:**
-```
+```crv
 * Also works
 ```
 
@@ -440,7 +447,8 @@ Use whichever of `-`/`*` you prefer for a given list. The two markers are
 **not interchangeable within one list**: changing the marker character
 starts a new list (matching djot, see PART 9 §11). So
 
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 - a
 - b
 * c
@@ -457,7 +465,7 @@ To consolidate visually-mixed bullets into a single list, normalize the
 markers in the source.
 
 #### Ordered
-```
+```crv
 . First item
 . Second item
   - Sub-item
@@ -474,7 +482,8 @@ Use explicit numbers when the source must also parse as Markdown or Djot, when
 visible source numbering is useful, or when the list must start somewhere other
 than 1:
 
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 1. First item
 2. Second item
 
@@ -512,7 +521,7 @@ list rather than becoming indented code (unlike CommonMark). The leading
 indentation becomes the new list's base column. (Nesting *inside* an existing
 item is gated by the content column - see below.)
 
-```
+```text
   - item        →  a list (indented; no column-0 requirement)
 ```
 
@@ -522,7 +531,7 @@ blank line, though, a bullet does not start a list - it folds into the paragraph
 like any list marker (the §10 rule above).
 
 **Auto-numbering:**
-```
+```crv
 . First
 . Second
 . Third
@@ -551,7 +560,7 @@ content column opens a sub-list. One **below** it is a sibling item when it is
 the same kind of marker, and lazy paragraph text that folds into the item when
 it is another kind:
 
-```
+```text
 - a
   - b          →  nested            (column 2 = content column)
 
@@ -589,7 +598,7 @@ Keep four decisions separate:
 Literal marker numbers are auto-renumbered and never create nesting.
 
 #### Task Lists
-```
+```crv
 - [ ] Unchecked task
 - [x] Completed task
 ```
@@ -632,7 +641,8 @@ for. See the [examples](/examples) and PART 9 §17.
 #### Definition Lists
 
 **Basic syntax:**
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 :: Term
 : Definition here.
 
@@ -647,14 +657,14 @@ for. See the [examples](/examples) and PART 9 §17.
 
 > **`::` vs `:::`.** A term is *exactly two* colons; *three* colons is a
 > div/admonition (§4.12). The parser keys on the colon count with no
-> lookahead — `:: x` is always a term, `::: x` always a fenced block —
+> lookahead: `:: x` is always a term, and `::: x` is always a fenced block,
 > so the one-keystroke visual difference is never ambiguous to the
 > parser. (Carve keeps the explicit `::` term marker rather than djot's
 > bare-line-plus-`:` form precisely to avoid the setext-style lookahead
 > Carve dropped in §4.1.)
 
 **Multiple terms sharing a definition:**
-```
+```crv
 :: color
 :: colour
 : The visual property of objects.
@@ -670,7 +680,7 @@ Output:
 ```
 
 **Multiple definitions for the same term(s):**
-```
+```crv
 :: color
 :: colour
 : The visual property of objects.
@@ -688,14 +698,14 @@ Output:
 ```
 
 **Multi-line terms:**
-```
+```crv
 :: This is a long term \
    that spans two lines
 : Definition here.
 ```
 
 **Multi-line definitions:**
-```
+```crv
 :: Term
 : This definition continues \
   on the next line.
@@ -703,7 +713,7 @@ Output:
 ```
 
 Or with indentation:
-```
+```crv
 :: Term
 : This definition has
   multiple lines through
@@ -728,7 +738,7 @@ Or with indentation:
 ### 4.6 Code
 
 #### Inline
-```
+```crv
 Use the `print()` function.
 ```
 
@@ -739,7 +749,7 @@ language info string when you need highlighting.
 #### Blocks
 
 **Fenced:**
-~~~
+~~~crv
 ```python
 def hello():
     print("Hello, World!")
@@ -755,7 +765,7 @@ Keep triple backtick - it's universal and well-established:
 optional bracketed label (PART 9 §11). A multiword or `{…}` info string is
 **not** a fence (it falls back to an inline code span), so attributes go in a
 label, not braces:
-~~~
+~~~crv
 ```python [Example 1]
 def hello():
     print("Hello!")
@@ -764,7 +774,8 @@ def hello():
 
 ### 4.7 Blockquotes
 
-```
+<!-- carve-sample {"lint":"historical 0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 > Simple one-line quote.
 
 > Multi-line quote continues
@@ -775,7 +786,7 @@ def hello():
 ```
 
 **With attribution (using caption syntax):**
-```
+```crv
 > To be or not to be, that is the question.
 ^ William Shakespeare, Hamlet
 ```
@@ -783,7 +794,7 @@ def hello():
 The `^` prefix creates a `<figure>` wrapper with `<figcaption>` for attribution.
 
 **Multi-paragraph quote with attribution:**
-```
+```crv
 > The only thing we have to fear is fear itself.
 >
 > Nameless, unreasoning, unjustified terror.
@@ -793,7 +804,8 @@ The `^` prefix creates a `<figure>` wrapper with `<figcaption>` for attribution.
 ### 4.8 Tables
 
 #### Simple Tables
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 |= Name     |= Age |= City     |
 | Alice     | 28   | New York  |
 | Bob       | 34   | London    |
@@ -809,7 +821,8 @@ row. A `|=` cell in a body row is a **row header**: it renders as `<th>` inside
 `<tbody>` while the row itself stays a body row. This expresses a leading
 first-column header per data row - something a separator row cannot describe.
 
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 |=         |= Diameter (km) |= Size vs Earth |
 |= Mercury | 4,879.4         | 38%            |
 |= Venus   | 12,104          | 95%            |
@@ -829,7 +842,8 @@ first row becomes the header and the colons set per-column alignment for the
 whole column (`:--` left, `--:` right, `:-:` center). The separator row is
 dropped.
 
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 | Name | Age |
 |:-----|----:|
 | Alice | 28  |
@@ -841,7 +855,8 @@ as literal content (smart-punctuation may turn `---` into an em dash). The `|=`
 form and the separator form are equivalent; `|=` is preferred for new content.
 
 #### With Caption
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 |= Month    |= Sales  |
 | January   | $10,000 |
 | February  | $12,000 |
@@ -862,7 +877,8 @@ kind. They may be followed by ordinary attributes in the same braces.
 
 Mnemonics: `<` left, `>` right, `~` center.
 
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 |= Name |={>} Age |={~} City |
 | Alice  |   28   | NYC     |
 | Bob    |   34   | London  |
@@ -903,7 +919,8 @@ must lead the attribute block; a vertical symbol needs a horizontal symbol or
 **Rendered HTML.** An aligned cell renders with an inline style; a cell with
 no effective alignment renders with **no** `style` attribute.
 
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 |={>} Price |
 | 9        |
 ```
@@ -926,7 +943,8 @@ same output as djot-php.
 #### Colspan (`<`)
 
 The `<` marker means "this cell belongs to the cell on the left":
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 |= Name  |= Contact Info       |  <    |
 | Alice  | alice@example.com   | x5234 |
 ```
@@ -936,7 +954,8 @@ The `<` marker means "this cell belongs to the cell on the left":
 #### Rowspan (`^`)
 
 The `^` marker means "this cell belongs to the cell above":
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 |= Category |= Item   |= Price |
 | Fruits    | Apple   | $1.00  |
 | ^         | Banana  | $0.50  |
@@ -949,7 +968,8 @@ The `^` marker means "this cell belongs to the cell above":
 #### Multi-line Cells (`+`)
 
 The `+` line prefix continues the previous row's cell content:
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 |= Feature |= Description               |
 | Complex  | A long description         |
 +          | that continues             |
@@ -960,7 +980,8 @@ The `+` line prefix continues the previous row's cell content:
 The `+` keeps pipes aligned while clearly marking continuation.
 
 #### Combined: Rowspan + Multi-line
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 |= Category       |= Item   |
 | Fresh Fruits    | Apple   |
 + from local      |         |
@@ -972,7 +993,7 @@ The `+` keeps pipes aligned while clearly marking continuation.
 "Fresh Fruits from local farms" spans 3 rows with multi-line content.
 
 #### Headerless Tables
-```
+```crv
 | Cell | Cell |
 | Cell | Cell |
 ```
@@ -981,7 +1002,8 @@ No special syntax needed - absence of `|=` means no headers.
 
 ### 4.9 Horizontal Rules
 
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 ***
 ---
 ___
@@ -993,7 +1015,8 @@ Any of these, at least 3 characters, alone on a line. A `---` on the document's 
 
 Use Djot-style `{...}` syntax - it's proven and keeps `@` free for mentions:
 
-```
+<!-- carve-sample {"lint":"historical 0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 {#intro .important}
 # Heading
 
@@ -1006,7 +1029,7 @@ A heading line carries no trailing `{…}` block (djot-strict): block
 attributes always come from a preceding attribute line.
 
 **Syntax:**
-```
+```text
 {#id}                   --> id attribute
 {.class}                --> class attribute
 {.one .two}             --> multiple classes
@@ -1016,7 +1039,7 @@ attributes always come from a preceding attribute line.
 ```
 
 **Block-level attributes (before block):**
-```
+```crv
 {#special .note}
 This entire paragraph gets these attributes.
 ```
@@ -1070,7 +1093,7 @@ A `[^label]` reference points at a `[^label]: …` definition. References
 are numbered by document order; the definitions render in an endnotes
 section with backlinks, using djot-compatible roles.
 
-```
+```crv
 The theory[^einstein] revolutionized physics.
 
 [^einstein]: Published in 1905 by Albert Einstein.
@@ -1104,7 +1127,7 @@ renders as
 - A label referenced twice keeps one number and gets a backlink per
   reference.
 
-> **Inline footnotes** (`^[content]` — a caret immediately before `[`) are
+> **Inline footnotes** (`^[content]`, a caret immediately before `[`) are
 > implemented and corpus-pinned (Tier-1, grammar PART 9 §16; see the *Inline
 > footnotes* examples). The note text is carried in place and numbered into the
 > same endnote pool as reference footnotes. These two are the only note forms:
@@ -1114,7 +1137,7 @@ renders as
 
 ### 4.12 Special Blocks (Admonitions)
 
-```
+```crv
 ::: note
 This is informational content.
 :::
@@ -1156,7 +1179,7 @@ on (`::: tabs`, `::: mermaid`, `::: codepen` → `<div class="tabs">`
 etc., post-processed by a registered extension; an unregistered type
 still renders as its plain `<div class="{type}">`):
 
-```
+```crv
 ::: hint "Pro tip"
 Project-specific call-out.
 :::
@@ -1185,9 +1208,9 @@ and the title is never folded into the class. Carve does **not**
 synthesize a default title from the type name; `::: note` without `"…"`
 produces no title element at all.
 
-> **Design note — a conscious exception.** Whether `::: x` renders as an
+> **Design note: a conscious exception.** Whether `::: x` renders as an
 > `<aside>` (canonical) or a `<div>` (custom) depends on whether `x` is in
-> the canonical set — i.e. the *meaning* of the construct is
+> the canonical set. In other words, the *meaning* of the construct is
 > context-dependent, in mild tension with Design Principle 1 ("one
 > syntax, one meaning"). This is deliberate: both branches share the same
 > `<div>`-shaped fenced-container primitive, and the canonical names are
@@ -1202,7 +1225,8 @@ A `:::` opener with **no type word** (bare `:::` or an attributes-only
 the opener's attributes (no class added). This is the no-class case the
 two tiers above don't cover.
 
-```
+<!-- carve-sample {"lint":"historical 0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 :::
 A plain box.
 :::
@@ -1234,7 +1258,7 @@ Longer-outer and longer-inner documents both parse; `carve fmt` writes the
 outermost container as `:::` and adds a colon per level inward. This
 applies to admonitions and generic divs alike:
 
-```
+```crv
 :::: note
 Outer.
 
@@ -1249,13 +1273,13 @@ renders the `tip` aside inside the `note` aside.
 ### 4.13 Comments
 
 **Line comment:**
-```
+```crv
 %% This is a line comment, not rendered.
 %% Another line comment.
 ```
 
 **Block comment:**
-```
+```crv
 %%%
 This is a block comment.
 
@@ -1265,7 +1289,8 @@ Contains anything safely: // or /* or whatever.
 ```
 
 **Nesting (use more `%` characters):**
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 %%%%
 This block can contain %%% markers.
 %%%%
@@ -1279,7 +1304,7 @@ This block can contain %%% markers.
 
 ### 4.14 Editorial Markup (CriticMarkup-inspired)
 
-```
+```crv
 This is {+added+} text.
 This is {-removed-} text.
 This is {~old~>new~} replacement.
@@ -1297,7 +1322,7 @@ Useful for:
 
 ### 4.15 Raw/Passthrough Content
 
-~~~
+~~~crv
 ```=html
 <div class="custom">
   <p>Raw HTML here</p>
@@ -1317,7 +1342,7 @@ with `{=format}`. The verbatim content is emitted unescaped when the format
 matches the output, and dropped otherwise. Any *other* trailing `{…}` on a code
 span is a generic attribute block, not raw passthrough (PART 9 §20).
 
-```
+```crv
 Use `<br>`{=html} to force a break, and `\foo`{=latex} is dropped in HTML.
 ```
 
@@ -1329,7 +1354,8 @@ processor that implements them MUST forbid path traversal outside the
 project root, bound recursion depth, and treat includes as opt-in
 (PART 9 §19).
 
-```
+<!-- carve-sample {"lint":"historical 0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 {{ path/to/file.md }}
 {{ path/to/file.md#section-id }}
 {{ ./snippet.crv @indent:2 }}
@@ -1341,7 +1367,7 @@ Math uses djot's form: inline `` $`…` `` and display `` $$`…` ``. The
 backtick (verbatim) span removes any ambiguity with a literal `$`, so
 currency like `$5` stays literal. There is no bare `$…$` input form.
 
-```
+```crv
 Inline math: $`E = mc^2` renders in-line.
 
 Display math on its own line:
@@ -1420,7 +1446,8 @@ dates (`1/2/2024`) and paths, and djot has none (see
 
 Define abbreviations that are automatically expanded throughout the document:
 
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 The HTML specification defines how browsers render WWW content.
 
 *[HTML]: HyperText Markup Language
@@ -1452,7 +1479,8 @@ don't belong in core (embeds, mentions, custom widgets, etc.).
 
 #### Inline Extensions: `:name[content]{attrs}`
 
-```
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 Check out :youtube[dQw4w9WgXcQ] for the tutorial.
 
 
@@ -1473,7 +1501,8 @@ The color is :color[red]{hex=#ff0000}.
 
 Already exists for admonitions, extends naturally:
 
-```
+<!-- carve-sample {"lint":"historical 0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"historical 0.1 source is shown before migration"} -->
+```crv
 ::: youtube dQw4w9WgXcQ {width=560 height=315 autoplay=false}
 :::
 
@@ -1489,7 +1518,7 @@ https://twitter.com/example/status/123456789
 
 Some extensions are common enough to deserve shorthand:
 
-```
+```text
 @john                     --> :mention[john]
 #project-x                --> :tag[project-x]
 :emoji[rocket]  or  :rocket:  --> 🚀
@@ -1501,7 +1530,7 @@ Some extensions are common enough to deserve shorthand:
 - `:word:` → emoji shortcode (optional)
 
 These are **opt-in** per document or processor config:
-```
+```crv
 ---
 extensions:
   mentions: github    # renderer may map @user to GitHub
@@ -1746,7 +1775,7 @@ $converter = new CarveConverter(
 
 Carve documents use the `.crv` extension:
 
-```
+```text
 document.crv
 README.crv
 notes.crv
@@ -1754,7 +1783,7 @@ notes.crv
 
 ### 4.23 Frontmatter (Metadata Only)
 
-```
+```crv
 ---
 title: My Document
 author: Jane Doe
