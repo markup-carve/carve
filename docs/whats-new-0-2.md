@@ -26,8 +26,8 @@ Some 0.1 documents look different in 0.2, without any error. Run `carve upgrade 
 
 Name a short piece of inline text once and repeat it anywhere in the document. A definition is one line at column 0, `{$name}: value`, and <code v-pre>{{ $name }}</code> copies the value in place. Alone on its own line, a use becomes its own paragraph.
 
-````carve
-{$ver}: 0.2.0
+````crv
+{$ver}: 0.2.1
 
 {$rel .badge}: [0.2 overview](https://github.com/markup-carve/carve/blob/main/docs/whats-new-0-2.md)
 
@@ -37,7 +37,7 @@ Install {{ $ver }} today. Read the {{ $rel }}.
 ````
 
 ```html
-<p>Install 0.2.0 today. Read the <span class="badge"><a href="https://github.com/markup-carve/carve/blob/main/docs/whats-new-0-2.md">0.2 overview</a></span>.</p>
+<p>Install 0.2.1 today. Read the <span class="badge"><a href="https://github.com/markup-carve/carve/blob/main/docs/whats-new-0-2.md">0.2 overview</a></span>.</p>
 <p class="badge"><a href="https://github.com/markup-carve/carve/blob/main/docs/whats-new-0-2.md">0.2 overview</a></p>
 ```
 
@@ -51,7 +51,7 @@ Snippets work across included files, and lint reports unknown, unused and duplic
 
 Headings, description terms and captions are labels. A label continues on every line directly below it that is indented past its marker, so a long title no longer has to fit on one line. A backslash at the end of a line makes the break a hard line break.
 
-````carve
+````crv
 = Release notes for the
   spring update
 
@@ -88,7 +88,7 @@ In 0.1 a heading and a term ended at the line break, and the next line became a 
 Definitions and references can span lines too. A link definition takes its title and attributes on the indented next line, an abbreviation expansion continues over indented lines, and a reference label may wrap. `carve fmt` joins each definition back onto one line and moves the link's attributes to an attribute line above it.
 
 <!-- carve-sample {"fmtSkip":"shows the multi-line forms that fmt joins onto one line"} -->
-```carve
+```crv
 [a long label]: https://example.com
   "The docs" {.ext}
 
@@ -109,7 +109,7 @@ label].
 - A full reference `[the text][My Heading]` reaches a heading, including a heading inside a quote.
 - A reference in an included file resolves against the definitions of the file that includes it.
 
-````carve
+````crv
 See [the docs] and [the intro][Getting started].
 
 = Getting started
@@ -128,7 +128,7 @@ See [the docs] and [the intro][Getting started].
 
 Ordered lists take task boxes, and a one-letter or roman marker needs only one space (`a. one`, `i. first`).
 
-````carve
+````crv
 1. [x] Write the draft
 2. [ ] Review it
 ````
@@ -146,7 +146,7 @@ A line indented less than the item text, after a blank line, now stays in the it
 
 Emphasis of the same kind nests: `/a /b/ c/` gives `<em>a <em>b</em> c</em>`. Editorial comments take attributes, and inserts, deletions and comments take `author` and `datetime` ([Revision metadata](/revision-metadata)):
 
-````carve
+````crv
 {+new text+}{author=ann datetime=2026-11-01}
 ````
 
@@ -158,7 +158,7 @@ Emphasis of the same kind nests: `/a /b/ c/` gives `<em>a <em>b</em> c</em>`. Ed
 
 The first block of a document may still start with bare `---`. Later in the file, a typed opener such as `---yaml`, `---toml` or `---json` at column 0 starts another metadata block, for example one per chapter. The blocks hold data for your site or tool, such as a chapter's author; the HTML output shows nothing for them.
 
-````carve
+````crv
 ---
 title: Book
 ---
@@ -187,7 +187,7 @@ See [Metadata blocks](./metadata-blocks).
 A line that holds only `::name[label]`, with optional attributes glued to the bracket, is a block of its own. It is meant for content that has no body, such as a video, a map or a widget. An attribute line above it works as on any other block. When your site or tool has no extension for the name, the label stays visible in a `<div>` named after it:
 
 <!-- carve-sample {"fmtSkip":"shows the attribute line above the embed line, which fmt merges into the glued block"} -->
-````carve
+````crv
 {#intro}
 ::youtube[dQw4w9WgXcQ]{title="Never gonna give you up" width=640}
 ````
@@ -202,7 +202,7 @@ With a media embed extension turned on, the same line renders as a video player.
 
 An extension can claim inline `:name[text]`, a one-line block `::name[label]`, a named div, or a code fence. The source remains readable when no extension is registered. For example, the core renderer writes:
 
-````carve
+````crv
 :badge[New]
 
 ::youtube[dQw4w9WgXcQ]{title="Never gonna give you up" width=640}
