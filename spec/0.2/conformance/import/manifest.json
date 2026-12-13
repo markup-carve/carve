@@ -2189,6 +2189,27 @@
             "php": 27,
             "rs": 0
           }
+        },
+        {
+          "id": "djot-parser-7869",
+          "summary": "Djot 0.1.37 punctuation, empty-term and fence parsing",
+          "cases": [
+            "ticket-carve-7869-brace-dash",
+            "ticket-carve-7869-brace-underscore",
+            "ticket-carve-7869-colon-dashes",
+            "ticket-carve-7869-underscore-colons",
+            "ticket-carve-7869-curly-quotes",
+            "ticket-carve-7869-empty-term",
+            "ticket-carve-7869-fence-backtick"
+          ],
+          "tickets": [
+            "markup-carve/carve#7869"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 0
+          }
         }
       ],
       "verifiedBaseline": {
