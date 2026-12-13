@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { DATA_DIR, serializeData } from './compat-01.mjs'
 
@@ -175,7 +175,58 @@ export async function classify(rows, events, replay, allRows = rows) {
   })
 }
 
-export function emit(out, data, results) {
+const RECORDER_TEST_PRELUDE = `import { expect, it } from 'vitest'
+import { render, format, parse } from '__PUBLIC_PATH__/index.ts'
+import { importDocument } from '__PUBLIC_PATH__/formats.ts'
+import { toMarkdown, toPlainText, toAnsi } from '__PUBLIC_PATH__/export.ts'
+import fixtures from './compat-01-recorder-fixtures.json'
+
+type RecorderCheck = (typeof fixtures)[number]['checks'][number]
+
+function coreOutput(check: RecorderCheck): string | null {
+  const options = check.options ?? {}
+  switch (check.operation) {
+    case 'carveToHtml': case 'renderHtml': return render(check.input, options as Parameters<typeof render>[1])
+    case 'carveToCarve': case 'renderCarve': return format(check.input, options as Parameters<typeof format>[1])
+    default: return null
+  }
+}
+
+function importOutput(check: RecorderCheck): string | null {
+  const options = check.options ?? {}
+  switch (check.operation) {
+    case 'djotToCarve': case 'migrateDjot':
+      return importDocument(check.input, { from: 'djot', ...options } as Parameters<typeof importDocument>[1]).source
+    case 'markdownToCarve': case 'migrateMarkdown':
+      return importDocument(check.input, { from: 'gfm', ...options } as Parameters<typeof importDocument>[1]).source
+    case 'htmlToCarve': case 'migrateHtml':
+      return importDocument(check.input, { from: 'html', ...options } as Parameters<typeof importDocument>[1]).source
+    default: return null
+  }
+}
+
+function exportOutput(check: RecorderCheck): string {
+  const options = check.options ?? {}
+  switch (check.operation) {
+    case 'carveToMarkdown': case 'renderMarkdown':
+      return toMarkdown(parse(check.input), options as Parameters<typeof toMarkdown>[1]).output
+    case 'carveToPlainText': case 'renderPlainText':
+      return toPlainText(parse(check.input), options as Parameters<typeof toPlainText>[1]).output
+    case 'carveToAnsi': case 'renderAnsi':
+      return toAnsi(parse(check.input), options as Parameters<typeof toAnsi>[1]).output
+    default: throw new Error('unreplayable ' + check.operation)
+  }
+}
+
+function check(row: (typeof fixtures)[number]) {
+  for (const item of row.checks) {
+    expect(coreOutput(item) ?? importOutput(item) ?? exportOutput(item)).toBe(item.expected)
+  }
+}
+
+`
+
+export function emit(out, data, results, current = null) {
   const identities = new Map()
   for (const row of data.rows) identities.set(KEY(row), (identities.get(KEY(row)) ?? 0) + 1)
   const same = results.filter((result) => result.state === 'same' && result.row.status === 'open' &&
@@ -189,7 +240,9 @@ export function emit(out, data, results) {
     writeFileSync(join(out, 'compat-01-recorder.test.ts'),
       "import { it } from 'vitest'\nit.skip('compat 0.1 recorder has no exact matches', () => {})\n")
   }
-  const prelude = `import { expect, it } from 'vitest'\nimport { render, format, parse } from '@markup-carve/carve'\nimport { importDocument } from '@markup-carve/carve/import'\nimport { toMarkdown, toPlainText, toAnsi } from '@markup-carve/carve/export'\nimport fixtures from './compat-01-recorder-fixtures.json'\n\nfunction check(row: (typeof fixtures)[number]) {\n  for (const check of row.checks) {\n    const options = check.options ?? {}\n    const input = check.input\n    let actual\n    switch (check.operation) {\n      case 'carveToHtml': case 'renderHtml': actual = render(input, options as Parameters<typeof render>[1]); break\n      case 'carveToCarve': case 'renderCarve': actual = format(input, options as Parameters<typeof format>[1]); break\n      case 'djotToCarve': case 'migrateDjot': actual = importDocument(input, { from: 'djot', ...options } as Parameters<typeof importDocument>[1]).source; break\n      case 'markdownToCarve': case 'migrateMarkdown': actual = importDocument(input, { from: 'gfm', ...options } as Parameters<typeof importDocument>[1]).source; break\n      case 'htmlToCarve': case 'migrateHtml': actual = importDocument(input, { from: 'html', ...options } as Parameters<typeof importDocument>[1]).source; break\n      case 'carveToMarkdown': case 'renderMarkdown': actual = toMarkdown(parse(input), options as Parameters<typeof toMarkdown>[1]).output; break\n      case 'carveToPlainText': case 'renderPlainText': actual = toPlainText(parse(input), options as Parameters<typeof toPlainText>[1]).output; break\n      case 'carveToAnsi': case 'renderAnsi': actual = toAnsi(parse(input), options as Parameters<typeof toAnsi>[1]).output; break\n      default: throw new Error(\`unreplayable \${check.operation}\`)\n    }\n    expect(actual).toBe(check.expected)\n  }\n}\n\n`
+  const path = current ? relative(out, join(current, 'public')).replaceAll('\\', '/') : '../public'
+  const source = path.startsWith('.') ? path : `./${path}`
+  const prelude = RECORDER_TEST_PRELUDE.replaceAll('__PUBLIC_PATH__', source)
   const test = prelude + fixtures.map((_, index) =>
     `it('compat 0.1 recorder ${index}', () => check(fixtures[${index}]!))\n`).join('')
   if (fixtures.length) writeFileSync(join(out, 'compat-01-recorder.test.ts'), test)
@@ -235,7 +288,7 @@ async function main() {
   const results = await classify(data.rows.filter((row) => row.status === 'open' && files.includes(row.file)), events,
     replay, data.rows)
   const replaySeconds = (performance.now() - replayStart) / 1000
-  const emitted = emit(config.out, data, results)
+  const emitted = emit(config.out, data, results, config.current)
   const counts = Object.fromEntries(['same', 'different', 'not-replayable', 'unmapped'].map((state) =>
     [state, results.filter((result) => result.state === state).length]))
   const callCounts = Object.fromEntries(['same', 'different', 'not-replayable'].map((state) =>
