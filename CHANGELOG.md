@@ -12,10 +12,19 @@ Releases before 0.1.6 are archived in
 
 ### Fixes
 
+- Djot parser 0.1.37 import cases and BBCode mismatched-closer recovery cases are pinned for the engines (#8174, #8178).
+- `carve merge --keep-layout` keeps the layout of ours; its Unresolved fallback and duplicate-sibling conflict have shared cases (C2-T-065, CC-8121, #8180, #8184, #8194).
+- Import reports dropped fence info metadata as `import-attribute-dropped`, and fixtures preserve definition language and repeated carrier keys (#8181, #8183).
+- Djot unresolved-reference diagnostics are cataloged as `structure-unspellable` (#8200).
+
 - Lint reports `include-no-resolver` for an include when no resolver is configured, as the corrected conformance case now requires (#8122).
 - A Djot import readiness case pins a raw-only inline code span inside a list item, with held engine results recorded until their imports preserve it (#8155).
 
 ### Improvements
+
+- Per-rule lint trigger and near-miss pairs are published as spec data (#8182).
+- C2-T-082 tree builders and their shared cases cover tree construction (#8185).
+- Resolved import fixture expected failures are retired (#8192).
 
 - Every command and flag in `data/cli.json` has a one-line `help` text, with `help_for` where a flag means something else on one command. The engines print it in `carve COMMAND --help` (#8147, #8149).
 - `carve import --output` help explains that it writes a file or, with `--directory`, a directory (#8171).
