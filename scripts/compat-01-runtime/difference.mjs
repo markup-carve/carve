@@ -19,7 +19,6 @@ export const ANCHORS = {
   djotTrailingAttribute: `${SPEC}/UPGRADING.md#Block attribute at the end of its container`,
   djotDetachedAttribute: `${SPEC}/UPGRADING.md#Block attribute before a blank line`,
   djotCellAttribute: `${SPEC}/UPGRADING.md#Pipe inside an attribute in a table cell`,
-  codeLineOpensBlock: `${SPEC}/writer.md#C2-W-016`,
   definitionInContainer: `${SPEC}/syntax-blocks.md#C2-B-081`,
   djotEntryPoints: `${SPEC}/UPGRADING.md#| \`migrateDjot\` | Use \`importDocument(source, { from: 'djot' })\``,
   tightList: `${SPEC}/syntax-blocks.md#C2-B-062`,
@@ -99,7 +98,6 @@ function explainWriter(context, engine) {
   const { before, after, operation, source, options } = context
   const refusal = IMPORT_HTML.has(operation) ? refused(engine, source, { from: 'html', ...options }) :
     DJOT.has(operation) ? refused(engine, source, { from: 'djot' }) : false
-  if (refusal === 'code-line') return ANCHORS.codeLineOpensBlock
   if (refusal) return null
   const djot = DJOT.has(operation) ? djotReading(engine, source, after) : null
   if (DJOT.has(operation) && !djot) return null
@@ -161,14 +159,10 @@ function decodeTarget(value) {
   }
 }
 
-// The writer refused a value of the imported tree: its output cannot stand for
-// the import. A code span line that would open a block is refused by clause.
+// The writer refused a value of the imported tree: its output cannot stand for the import.
 function refused(engine, source, options) {
   try {
-    const found = (engine.importDocument(source, options).diagnostics ?? []).filter((d) => REFUSED.has(d.code))
-    if (!found.length) return false
-    return found.every((d) => d.code === 'field-unspellable' && /\bcode node\b/.test(d.message) &&
-      /`[^`\n]*\n(?:[> ]*|[-*+] )*(?::::|```|%%)/.test(source)) ? 'code-line' : true
+    return (engine.importDocument(source, options).diagnostics ?? []).some((d) => REFUSED.has(d.code))
   } catch {
     return true
   }
@@ -211,7 +205,7 @@ const tagList = (html) => html.match(/<\/?\w+/g) ?? []
 // paragraph (tightness): it moves only when a block moved.
 const nesting = (html) => tagList(html.replace(/(<li\b[^>]*>\s*(?:<input[^>]*>\s*)?)<p>([^<]*)<\/p>/g, '$1$2')).join(' ')
 const tags = (html) => tagList(html).filter((tag) => !/^<\/?(?:p|section|ul|ol)$/.test(tag)).sort().join(' ')
-const text = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, '')
+const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 // Source lines whose text 0.2 renders as paragraph text after a line break,
