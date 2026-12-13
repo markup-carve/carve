@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdtempSync, readFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -89,6 +89,17 @@ test('generated fixtures use the same translated options as replay', () => {
   const fixture = JSON.parse(readFileSync(join(out, 'compat-01-recorder-fixtures.json')))[0].checks[0]
   assert.deepEqual(fixture.options, { listTable: true })
   assert.deepEqual(fixture.recordedOptions, { listTableForBlockCells: true })
+})
+
+test('generated imports resolve from a nested output directory', () => {
+  const current = mkdtempSync(join(tmpdir(), 'compat01-source-'))
+  const out = join(current, 'test', 'trial')
+  mkdirSync(out, { recursive: true })
+  const row = { file: 'test/a.test.ts', test: 'a', input: hash('x'), status: 'open', ref: 'unpinned' }
+  const data = { repo: 'carve-js', tag: '0.1.17', baseline: { open: 1 }, rows: [row] }
+  emit(out, data, [{ row, state: 'same', calls: [call('carveToHtml', 'x', '<p>x</p>')] }], current)
+  const generated = readFileSync(join(out, 'compat-01-recorder.test.ts'), 'utf8')
+  assert.match(generated, /from '\.\.\/\.\.\/public\/index\.ts'/)
 })
 
 test('keeps diagnostic assertions and ambiguous outputs open', () => {

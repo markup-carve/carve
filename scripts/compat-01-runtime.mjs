@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { DATA_DIR, serializeData } from './compat-01.mjs'
 
@@ -175,24 +175,10 @@ export async function classify(rows, events, replay, allRows = rows) {
   })
 }
 
-export function emit(out, data, results) {
-  const identities = new Map()
-  for (const row of data.rows) identities.set(KEY(row), (identities.get(KEY(row)) ?? 0) + 1)
-  const same = results.filter((result) => result.state === 'same' && result.row.status === 'open' &&
-    identities.get(KEY(result.row)) === 1)
-  const fixtures = same.map(({ calls, row }) => ({ checks: calls.map((call) => ({ operation: call.operation,
-    input: call.input, options: replayOptions(call.operation, call.options), recordedOptions: call.options,
-    expected: call.output })),
-    source: { file: row.file, test: row.test, inputHash: row.input } }))
-  writeFileSync(join(out, 'compat-01-recorder-fixtures.json'), `${JSON.stringify(fixtures, null, 2)}\n`)
-  if (fixtures.length === 0) {
-    writeFileSync(join(out, 'compat-01-recorder.test.ts'),
-      "import { it } from 'vitest'\nit.skip('compat 0.1 recorder has no exact matches', () => {})\n")
-  }
-  const prelude = `import { expect, it } from 'vitest'
-import { render, format, parse } from '../public/index.ts'
-import { importDocument } from '../public/formats.ts'
-import { toMarkdown, toPlainText, toAnsi } from '../public/export.ts'
+const RECORDER_TEST_PRELUDE = `import { expect, it } from 'vitest'
+import { render, format, parse } from '__PUBLIC_PATH__/index.ts'
+import { importDocument } from '__PUBLIC_PATH__/formats.ts'
+import { toMarkdown, toPlainText, toAnsi } from '__PUBLIC_PATH__/export.ts'
 import fixtures from './compat-01-recorder-fixtures.json'
 
 type RecorderCheck = (typeof fixtures)[number]['checks'][number]
@@ -239,6 +225,24 @@ function check(row: (typeof fixtures)[number]) {
 }
 
 `
+
+export function emit(out, data, results, current = null) {
+  const identities = new Map()
+  for (const row of data.rows) identities.set(KEY(row), (identities.get(KEY(row)) ?? 0) + 1)
+  const same = results.filter((result) => result.state === 'same' && result.row.status === 'open' &&
+    identities.get(KEY(result.row)) === 1)
+  const fixtures = same.map(({ calls, row }) => ({ checks: calls.map((call) => ({ operation: call.operation,
+    input: call.input, options: replayOptions(call.operation, call.options), recordedOptions: call.options,
+    expected: call.output })),
+    source: { file: row.file, test: row.test, inputHash: row.input } }))
+  writeFileSync(join(out, 'compat-01-recorder-fixtures.json'), `${JSON.stringify(fixtures, null, 2)}\n`)
+  if (fixtures.length === 0) {
+    writeFileSync(join(out, 'compat-01-recorder.test.ts'),
+      "import { it } from 'vitest'\nit.skip('compat 0.1 recorder has no exact matches', () => {})\n")
+  }
+  const path = current ? relative(out, join(current, 'public')).replaceAll('\\', '/') : '../public'
+  const source = path.startsWith('.') ? path : `./${path}`
+  const prelude = RECORDER_TEST_PRELUDE.replaceAll('__PUBLIC_PATH__', source)
   const test = prelude + fixtures.map((_, index) =>
     `it('compat 0.1 recorder ${index}', () => check(fixtures[${index}]!))\n`).join('')
   if (fixtures.length) writeFileSync(join(out, 'compat-01-recorder.test.ts'), test)
@@ -284,7 +288,7 @@ async function main() {
   const results = await classify(data.rows.filter((row) => row.status === 'open' && files.includes(row.file)), events,
     replay, data.rows)
   const replaySeconds = (performance.now() - replayStart) / 1000
-  const emitted = emit(config.out, data, results)
+  const emitted = emit(config.out, data, results, config.current)
   const counts = Object.fromEntries(['same', 'different', 'not-replayable', 'unmapped'].map((state) =>
     [state, results.filter((result) => result.state === state).length]))
   const callCounts = Object.fromEntries(['same', 'different', 'not-replayable'].map((state) =>
