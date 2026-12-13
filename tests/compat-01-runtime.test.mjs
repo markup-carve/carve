@@ -1,12 +1,12 @@
 import { strict as assert } from 'node:assert'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { applyStringTransform, classify, emit, matchRow, replayCalls, replayOptions, topFiles } from '../scripts/compat-01-runtime.mjs'
+import { applyStringTransform, classify, emit, makeReplayer, matchRow, replayCalls, replayOptions, topFiles } from '../scripts/compat-01-runtime.mjs'
 
 const hash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 16)
 const call = (operation, input, output) =>
@@ -100,6 +100,28 @@ test('generated imports resolve from a nested output directory', () => {
   emit(out, data, [{ row, state: 'same', calls: [call('carveToHtml', 'x', '<p>x</p>')] }], current)
   const generated = readFileSync(join(out, 'compat-01-recorder.test.ts'), 'utf8')
   assert.match(generated, /from '\.\.\/\.\.\/public\/index\.ts'/)
+})
+
+test('report-backed string calls use the corresponding public 0.2 output', async () => {
+  const current = mkdtempSync(join(tmpdir(), 'compat01-report-'))
+  const dist = join(current, 'dist')
+  mkdirSync(dist)
+  writeFileSync(join(current, 'package.json'), '{"type":"module"}')
+  writeFileSync(join(dist, 'index.js'),
+    'export const render = (text) => `html:${text}`; export const format = (text) => `fmt:${text}`; export const parse = (text) => text;')
+  writeFileSync(join(dist, 'import.js'), 'export const importDocument = () => ({ source: "" });')
+  writeFileSync(join(dist, 'export.js'),
+    'export const toMarkdown = (text) => ({ output: `md:${text}` }); export const toPlainText = (text) => ({ output: `plain:${text}` }); export const toAnsi = (text) => ({ output: `ansi:${text}` });')
+  const replay = await makeReplayer(current)
+  for (const [operation, expected] of [
+    ['carveToHtmlWithReport', 'html:x'], ['renderHtmlWithReport', 'html:x'],
+    ['carveToCarveWithReport', 'fmt:x'], ['renderCarveWithReport', 'fmt:x'],
+    ['carveToMarkdownWithReport', 'md:x'], ['renderMarkdownWithReport', 'md:x'],
+    ['carveToPlainTextWithReport', 'plain:x'], ['renderPlainTextWithReport', 'plain:x'],
+    ['carveToAnsiWithReport', 'ansi:x'], ['renderAnsiWithReport', 'ansi:x'],
+  ]) {
+    assert.equal(replay({ operation, input: 'x', inputKind: 'string', options: null }), expected)
+  }
 })
 
 test('keeps diagnostic assertions and ambiguous outputs open', () => {

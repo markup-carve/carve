@@ -332,9 +332,15 @@ export async function makeReplayer(current) {
       case 'djotToCarve': case 'migrateDjot': return imports.importDocument(input, { from: 'djot', ...options }).source
       case 'markdownToCarve': case 'migrateMarkdown': return imports.importDocument(input, { from: 'gfm', ...options }).source
       case 'htmlToCarve': case 'migrateHtml': return imports.importDocument(input, { from: 'html', ...options }).source
-      case 'carveToMarkdown': case 'renderMarkdown': return exports.toMarkdown(core.parse(input), options).output
-      case 'carveToPlainText': case 'renderPlainText': return exports.toPlainText(core.parse(input), options).output
-      case 'carveToAnsi': case 'renderAnsi': return exports.toAnsi(core.parse(input), options).output
+      case 'carveToMarkdown': case 'renderMarkdown':
+      case 'carveToMarkdownWithReport': case 'renderMarkdownWithReport':
+        return exports.toMarkdown(core.parse(input), options).output
+      case 'carveToPlainText': case 'renderPlainText':
+      case 'carveToPlainTextWithReport': case 'renderPlainTextWithReport':
+        return exports.toPlainText(core.parse(input), options).output
+      case 'carveToAnsi': case 'renderAnsi':
+      case 'carveToAnsiWithReport': case 'renderAnsiWithReport':
+        return exports.toAnsi(core.parse(input), options).output
       default: throw new Error(`no 0.2 public replay route for ${operation}`)
     }
   }

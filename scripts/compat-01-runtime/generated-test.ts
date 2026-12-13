@@ -34,14 +34,24 @@ function transformText(input: string, steps: readonly Step[]): string {
 
 function stringResult(operation: string, input: string, options: object): string {
   switch (operation) {
-    case 'carveToHtml': case 'renderHtml': return render(input, options as Parameters<typeof render>[1])
-    case 'carveToCarve': case 'renderCarve': return format(input, options as Parameters<typeof format>[1])
+    case 'carveToHtml': case 'renderHtml':
+    case 'carveToHtmlWithReport': case 'renderHtmlWithReport':
+      return render(input, options as Parameters<typeof render>[1])
+    case 'carveToCarve': case 'renderCarve':
+    case 'carveToCarveWithReport': case 'renderCarveWithReport':
+      return format(input, options as Parameters<typeof format>[1])
     case 'djotToCarve': case 'migrateDjot': return importDocument(input, { from: 'djot', ...options } as Parameters<typeof importDocument>[1]).source
     case 'markdownToCarve': case 'migrateMarkdown': return importDocument(input, { from: 'gfm', ...options } as Parameters<typeof importDocument>[1]).source
     case 'htmlToCarve': case 'migrateHtml': return importDocument(input, { from: 'html', ...options } as Parameters<typeof importDocument>[1]).source
-    case 'carveToMarkdown': case 'renderMarkdown': return toMarkdown(parse(input), options as Parameters<typeof toMarkdown>[1]).output
-    case 'carveToPlainText': case 'renderPlainText': return toPlainText(parse(input), options as Parameters<typeof toPlainText>[1]).output
-    case 'carveToAnsi': case 'renderAnsi': return toAnsi(parse(input), options as Parameters<typeof toAnsi>[1]).output
+    case 'carveToMarkdown': case 'renderMarkdown':
+    case 'carveToMarkdownWithReport': case 'renderMarkdownWithReport':
+      return toMarkdown(parse(input), options as Parameters<typeof toMarkdown>[1]).output
+    case 'carveToPlainText': case 'renderPlainText':
+    case 'carveToPlainTextWithReport': case 'renderPlainTextWithReport':
+      return toPlainText(parse(input), options as Parameters<typeof toPlainText>[1]).output
+    case 'carveToAnsi': case 'renderAnsi':
+    case 'carveToAnsiWithReport': case 'renderAnsiWithReport':
+      return toAnsi(parse(input), options as Parameters<typeof toAnsi>[1]).output
     default: throw new Error(`unreplayable ${operation}`)
   }
 }
