@@ -1,9 +1,11 @@
 import { strict as assert } from 'node:assert'
+import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdtempSync, readFileSync } from 'node:fs'
+import { copyFileSync, mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import { emit, matchRow, replayCalls, topFiles } from '../scripts/compat-01-runtime.mjs'
 
 const hash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 16)
@@ -106,4 +108,14 @@ test('an empty proposal still emits a runnable skipped test', () => {
   const data = { repo: 'carve-js', tag: '0.1.17', baseline: { open: 0 }, rows: [] }
   assert.equal(emit(out, data, []).fixtures, 0)
   assert.match(readFileSync(join(out, 'compat-01-recorder.test.ts'), 'utf8'), /it\.skip\(/)
+})
+
+test('the CLI starts from a checkout path containing a space', () => {
+  const out = mkdtempSync(join(tmpdir(), 'compat 01 '))
+  const cli = join(out, 'compat-01-runtime.mjs')
+  copyFileSync(fileURLToPath(new URL('../scripts/compat-01-runtime.mjs', import.meta.url)), cli)
+  copyFileSync(fileURLToPath(new URL('../scripts/compat-01.mjs', import.meta.url)), join(out, 'compat-01.mjs'))
+  const run = spawnSync(process.execPath, [cli], { encoding: 'utf8' })
+  assert.notEqual(run.status, 0)
+  assert.match(run.stderr, /usage: --old/)
 })
