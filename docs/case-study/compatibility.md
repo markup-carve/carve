@@ -13,7 +13,7 @@ This page describes the 0.1 line, including tools and APIs of that time such as 
 ### 7.1 Migration Warnings
 
 Parser can emit warnings for Markdown-specific syntax:
-```
+```text
 Line 15: Double-asterisk bold **text** detected
          Suggestion: *text*
 
@@ -37,10 +37,10 @@ const carve = markdownToCarve(markdownSource)
 
 ### 7.3 Compatibility Modes (proposed)
 
-> Design proposal — `carve-compat` is not part of the current grammar or
+> Design proposal: `carve-compat` is not part of the current grammar or
 > corpus; it is sketched here as a possible future direction.
 
-```
+```crv
 ---
 carve-compat: markdown
 ---
@@ -158,7 +158,7 @@ How complex should tables get?
 
 ### 10.6 Versioning Strategy
 
-```
+```crv
 ---
 carve-version: 0.1
 ---
