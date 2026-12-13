@@ -10,9 +10,16 @@ Releases before 0.1.6 are archived in
 
 ## [Unreleased]
 
+### Fixes
+
+- Lint reports `include-no-resolver` for an include when no resolver is configured, as the corrected conformance case now requires (#8122).
+- The Djot import readiness case preserves a raw-only inline code span in a list item instead of converting it to an HTML block (#8155).
+
 ### Improvements
 
-- Every command and flag in `data/cli.json` has a one-line `help` text, with `help_for` where a flag means something else on one command. The engines print it in `carve COMMAND --help` (#8147).
+- Every command and flag in `data/cli.json` has a one-line `help` text, with `help_for` where a flag means something else on one command. The engines print it in `carve COMMAND --help` (#8147, #8149).
+- `carve import --output` help explains that it writes a file or, with `--directory`, a directory (#8171).
+- The U-256 upgrade sample uses the canonical brace escape for a heading attribute (#8172).
 
 ## [0.2.1] - 2026-12-12
 
