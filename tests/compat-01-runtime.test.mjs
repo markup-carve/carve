@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { emit, matchRow, replayCalls, replayOptions, topFiles } from '../scripts/compat-01-runtime.mjs'
+import { applyStringTransform, classify, emit, matchRow, replayCalls, replayOptions, topFiles } from '../scripts/compat-01-runtime.mjs'
 
 const hash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 16)
 const call = (operation, input, output) =>
@@ -109,6 +109,88 @@ test('keeps diagnostic assertions and ambiguous outputs open', () => {
   const a = event(row.file, 'suite > case', 8, 'a', [call('carveToCarve', 'x', 'a')])
   const b = event(row.file, 'suite > case', 8, 'b', [call('carveToCarve', 'x', 'b')])
   assert.equal(matchRow(row, [a, b]).reason, 'ambiguous calls')
+})
+
+test('binds a structured diagnostic assertion to its exact public result object', async () => {
+  const file = 'test/a.test.ts'
+  const row = { file, test: 'suite > case [line 9, .toEqual]', input: null, status: 'open' }
+  const diagnostics = [{ code: 'duplicate-heading-id', message: 'same id', range: null }]
+  const recorded = { ...call('migrateDjot', 'x', 'x'), index: 3,
+    result: { value: 'x', report: { diagnostics } } }
+  const observed = { ...event(file, 'suite > case', 9, null, [recorded]), matcher: 'toEqual', actualKind: 'array',
+    value: diagnostics, sourceCall: { index: 3, path: ['report', 'diagnostics'] } }
+  assert.equal(matchRow(row, [{ ...observed, sourceCall: null }]).state, 'unmapped')
+  assert.equal(matchRow(row, [observed]).state, 'mapped')
+  const result = await classify([row], [observed], (_call, route, path) => {
+    assert.equal(route, 'diagnostics')
+    assert.deepEqual(path, ['report', 'diagnostics'])
+    return { before: [{ code: 'duplicate-id', message: 'same id', range: null }],
+      after: [{ code: 'duplicate-id', message: 'same id', range: null }] }
+  })
+  assert.equal(result[0].state, 'same')
+  assert.equal(result[0].checks[0].route, 'diagnostics')
+})
+
+test('replays a proven string normalization at the assertion site', async () => {
+  const file = 'test/a.test.ts'
+  const row = { file, test: 'suite > case', input: hash('x'), status: 'open' }
+  const recorded = { ...call('carveToHtml', 'x', '<p>  x  </p>'), index: 1 }
+  const transform = [{ method: 'replace', args: [{ regex: ' +', flags: 'g' }, ' '] }]
+  const observed = { ...event(file, 'suite > case', 9, '<p> x </p>', [recorded]), transform }
+  assert.equal(applyStringTransform(recorded.output, transform), observed.actual)
+  const result = await classify([row], [observed], () => '<p>  x  </p>')
+  assert.equal(result[0].state, 'same')
+  assert.deepEqual(result[0].assertion, { test: 'suite > case', index: 1, line: 9,
+    matcher: 'toBe', callIndex: 1 })
+})
+
+test('compares documented boolean and number region fields without guessing another call', async () => {
+  const file = 'test/regions.test.ts'
+  const row = { file, test: 'selects region [line 4, .toBe]', input: null, status: 'open' }
+  const recorded = { ...call('selectIncludeRegion', '%% #region a\nx\n%% #endregion a\n', null),
+    index: 1, args: ['a', 'carve'], result: { ok: true, start: 2, end: 2 } }
+  const observed = { ...event(file, 'selects region', 4, null, [recorded]), actualKind: 'number',
+    value: 2, scalarPath: ['start'] }
+  assert.equal(matchRow(row, [observed]).state, 'mapped')
+  assert.equal(matchRow(row, [{ ...observed, calls: [recorded, recorded] }]).state, 'unmapped')
+  const result = await classify([row], [observed], (_call, route, path) => {
+    assert.equal(route, 'region')
+    assert.deepEqual(path, ['start'])
+    return { before: 2, after: 2 }
+  })
+  assert.equal(result[0].state, 'same')
+})
+
+test('uses tree equality after the documented AST migration', async () => {
+  const file = 'test/ast.test.ts'
+  const row = { file, test: 'ast [line 3, .toEqual]', input: null, status: 'open' }
+  const tree = { type: 'document', astVersion: '1.0', children: [] }
+  const recorded = { ...call('carveToAstJson', 'x', null), index: 1, result: tree }
+  const observed = { ...event(file, 'ast', 3, null, [recorded]), matcher: 'toEqual',
+    actualKind: 'object', value: tree, sourceCall: { index: 1, path: [] } }
+  const result = await classify([row], [observed], (_call, route) => {
+    assert.equal(route, 'ast')
+    return { before: { type: 'document' }, after: { type: 'document', stages: [] }, equal: true }
+  })
+  assert.equal(result[0].state, 'same')
+})
+
+test('binds a two-call formatter and renderer chain to the original input hash', async () => {
+  const file = 'test/chain.test.ts'
+  const row = { file, test: 'writer fixed point', input: hash('x  y'), status: 'open' }
+  const first = { ...call('carveToCarve', 'x  y', 'x y\n'), index: 1 }
+  const second = { ...call('carveToHtml', 'x y\n', '<p>x y</p>\n'), index: 2 }
+  const transform = [{ method: 'trim' }]
+  const observed = { ...event(file, 'writer fixed point', 3, '<p>x y</p>', [first, second]), transform }
+  assert.deepEqual(matchRow(row, [observed]).chain, [first, second])
+  const result = await classify([row], [observed], (item) => item.operation === 'carveToCarve' ?
+    'x y\n' : '<p>x y</p>\n')
+  assert.equal(result[0].state, 'same')
+  const out = mkdtempSync(join(tmpdir(), 'compat01-'))
+  emit(out, { repo: 'carve-js', tag: '0.1.17', baseline: { open: 1 }, rows: [row] }, result)
+  const check = JSON.parse(readFileSync(join(out, 'compat-01-recorder-fixtures.json')))[0].checks[0]
+  assert.equal(check.input, 'x  y')
+  assert.deepEqual(check.pipeline.map((stage) => stage.operation), ['carveToCarve', 'carveToHtml'])
 })
 
 test('writes a dry-run fixture and ledger patch only in the output directory', () => {
