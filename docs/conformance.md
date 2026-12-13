@@ -283,6 +283,24 @@ change fails the check until a carve pull request allows its differences with
 `allow --engine=js`; after it merges, `accept` moves the expected output and the
 carve-js entries drop off the allow list.
 
+**Editor corpus.** `tests/editor-corpus/cases.json` holds ProseMirror documents
+as a Tiptap host saves them: custom nodes and marks under a declared mapping,
+tables with and without a header row, nested and abutting marks, and editor
+attributes the bridges do not keep. `scripts/editor-corpus-cases.mjs` generates
+them. The **Editor corpus round trip** check saves each document through an
+engine's bridge (the carve-grammars Tiptap kit on carve-js, carve-php
+`ProseMirrorToCarve`, carve-rs `from_prosemirror`), loads the saved source back
+and saves it again. A case fails when the save differs from the one frozen in
+`expected.json`, when the second save differs from the first, or when the
+reloaded document lost text, a mark or an attribute the bridge did not report
+as ignored. A document no Carve source can spell is frozen as the refusal the
+engines agree on. A failing case gets a bug ticket with its expected result and
+is listed under that ticket in `known.json` until the fix lands; a listed case
+that passes fails the check, so the list shrinks. Pull requests that change the
+corpus or its harness run it against each engine's main, and a nightly run
+catches a bridge change on an engine main. `node scripts/editor-corpus.mjs`
+documents its commands.
+
 The report (per-area delta and sweep result) goes to the job summary and to the
 end of the pull request body, as a collapsed block between
 `<!-- conformance-gates:start -->` and `<!-- conformance-gates:end -->` that each

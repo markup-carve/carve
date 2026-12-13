@@ -1,0 +1,7638 @@
+{
+ "doc/seed-mapping-drops-text": {
+  "saved": "Hello []{.placeholder name=customer}!\n\n{tone=info}\n::: callout\nCallout text that must survive.\n:::\n",
+  "textLength": 38,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/1",
+    "type": "placeholderToken",
+    "attribute": "label"
+   }
+  ]
+ },
+ "doc/seed-strong-emphasis": {
+  "saved": "Report: *total is /final/ now*\n\n*/in/ and out*\n",
+  "textLength": 36,
+  "marks": {
+   "bold": 28,
+   "italic": 7
+  },
+  "ignored": []
+ },
+ "doc/seed-headerless-table": {
+  "saved": "| r0c0 | r0c1 |\n| r1c0 | r1c1 |\n",
+  "textLength": 16,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/table-body-1x1": {
+  "saved": "| r0c0 |\n",
+  "textLength": 4,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/table-body-1x3": {
+  "saved": "| r0c0 | r0c1 | r0c2 |\n",
+  "textLength": 12,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/table-body-3x1": {
+  "saved": "| r0c0 |\n| r1c0 |\n| r2c0 |\n",
+  "textLength": 12,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/table-body-3x3": {
+  "saved": "| r0c0 | r0c1 | r0c2 |\n| r1c0 | r1c1 | r1c2 |\n| r2c0 | r2c1 | r2c2 |\n",
+  "textLength": 36,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/table-body-4x2": {
+  "saved": "| r0c0 | r0c1 |\n| r1c0 | r1c1 |\n| r2c0 | r2c1 |\n| r3c0 | r3c1 |\n",
+  "textLength": 32,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/table-header-column": {
+  "saved": "|= k1 | v1 |\n|= k2 | v2 |\n",
+  "textLength": 8,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/table-header-two-rows": {
+  "saved": "|= A |= B |\n|= a |= b |\n| 1 | 2 |\n",
+  "textLength": 6,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/table-colwidth": {
+  "saved": "| wide | x |\n",
+  "textLength": 5,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0",
+    "type": "tableCell",
+    "attribute": "colwidth"
+   }
+  ]
+ },
+ "doc/table-empty-cell": {
+  "saved": "|= H |= I |\n| | y |\n",
+  "textLength": 3,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/table-colspan": {
+  "saved": "|= A |= B |\n| both | < |\n",
+  "textLength": 6,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/code-block": {
+  "saved": "```js\nconst a = 1;\nconsole.log(a)\n```\n",
+  "textLength": 27,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/code-block-plain": {
+  "saved": "```\nplain *not bold*\n```\n",
+  "textLength": 16,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/rule-between": {
+  "saved": "above\n\n***\n\nbelow\n",
+  "textLength": 10,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/image": {
+  "saved": "pic ![An image](https://example.com/i.png)\n",
+  "textLength": 4,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/image-alone": {
+  "saved": "![Alone](https://example.com/k.png)\n\nafter\n",
+  "textLength": 5,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/image-title": {
+  "saved": "![alt](https://example.com/j.png \"Title\")\n",
+  "textLength": 0,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/headings-1-6": {
+  "saved": "= Level 1\n\n== Level 2\n\n=== Level 3\n\n==== Level 4\n\n===== Level 5\n\n====== Level 6\n",
+  "textLength": 42,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/nested-lists": {
+  "saved": "- outer\n  . inner{* bold*}\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 5
+  },
+  "ignored": []
+ },
+ "doc/quote-in-list": {
+  "saved": "- item\n\n  > quoted\n",
+  "textLength": 10,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/list-two-paragraphs": {
+  "saved": ". first\n\n  second para\n",
+  "textLength": 16,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/page-break": {
+  "saved": "page one\n\n::: page-break\n\n:::\n\npage two\n",
+  "textLength": 16,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/callout-nested": {
+  "saved": "{tone=tip}\n::: callout\nlead\n\n- *point*\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 5
+  },
+  "ignored": []
+ },
+ "doc/paragraph-align": {
+  "saved": "centered\n",
+  "textLength": 8,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0",
+    "type": "paragraph",
+    "attribute": "textAlign"
+   }
+  ]
+ },
+ "doc/heading-id": {
+  "saved": "= Intro\n",
+  "textLength": 5,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0",
+    "type": "heading",
+    "attribute": "id"
+   }
+  ]
+ },
+ "doc/link-class": {
+  "saved": "[go](https://example.com/c)\n",
+  "textLength": 2,
+  "marks": {
+   "link": 2
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/marks/0",
+    "type": "link",
+    "attribute": "class"
+   }
+  ]
+ },
+ "doc/link-mailto": {
+  "saved": "[mail](mailto:a@example.com)\n",
+  "textLength": 4,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "doc/task-only": {
+  "saved": "- [ ] todo\n",
+  "textLength": 4,
+  "marks": {},
+  "ignored": []
+ },
+ "doc/many-paragraphs": {
+  "saved": "Paragraph 1 /with emphasis/\n\nParagraph 2 *with emphasis*\n\nParagraph 3 /with emphasis/\n\nParagraph 4 *with emphasis*\n\nParagraph 5 /with emphasis/\n\nParagraph 6 *with emphasis*\n\nParagraph 7 /with emphasis/\n\nParagraph 8 *with emphasis*\n\nParagraph 9 /with emphasis/\n\nParagraph 10 *with emphasis*\n\nParagraph 11 /with emphasis/\n\nParagraph 12 *with emphasis*\n",
+  "textLength": 303,
+  "marks": {
+   "bold": 78,
+   "italic": 78
+  },
+  "ignored": []
+ },
+ "run/paragraph/bold-inner": {
+  "saved": "a *word* b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/bold-whole": {
+  "saved": "*whole run*\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 9
+  },
+  "ignored": []
+ },
+ "run/paragraph/bold-start": {
+  "saved": "*lead* tail\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/bold-end": {
+  "saved": "head *last*\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/italic-inner": {
+  "saved": "a /word/ b\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/italic-whole": {
+  "saved": "/whole run/\n",
+  "textLength": 9,
+  "marks": {
+   "italic": 9
+  },
+  "ignored": []
+ },
+ "run/paragraph/italic-start": {
+  "saved": "/lead/ tail\n",
+  "textLength": 9,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/italic-end": {
+  "saved": "head /last/\n",
+  "textLength": 9,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/underline-inner": {
+  "saved": "a {_word_} b\n",
+  "textLength": 8,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/underline-whole": {
+  "saved": "{_whole run_}\n",
+  "textLength": 9,
+  "marks": {
+   "underline": 9
+  },
+  "ignored": []
+ },
+ "run/paragraph/underline-start": {
+  "saved": "{_lead_} tail\n",
+  "textLength": 9,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/underline-end": {
+  "saved": "head {_last_}\n",
+  "textLength": 9,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/strike-inner": {
+  "saved": "a {~word~} b\n",
+  "textLength": 8,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/strike-whole": {
+  "saved": "{~whole run~}\n",
+  "textLength": 9,
+  "marks": {
+   "strike": 9
+  },
+  "ignored": []
+ },
+ "run/paragraph/strike-start": {
+  "saved": "{~lead~} tail\n",
+  "textLength": 9,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/strike-end": {
+  "saved": "head {~last~}\n",
+  "textLength": 9,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/code-inner": {
+  "saved": "a `word` b\n",
+  "textLength": 8,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/code-whole": {
+  "saved": "`whole run`\n",
+  "textLength": 9,
+  "marks": {
+   "code": 9
+  },
+  "ignored": []
+ },
+ "run/paragraph/code-start": {
+  "saved": "`lead` tail\n",
+  "textLength": 9,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/code-end": {
+  "saved": "head `last`\n",
+  "textLength": 9,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/highlight-inner": {
+  "saved": "a {=word=} b\n",
+  "textLength": 8,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/highlight-whole": {
+  "saved": "{=whole run=}\n",
+  "textLength": 9,
+  "marks": {
+   "highlight": 9
+  },
+  "ignored": []
+ },
+ "run/paragraph/highlight-start": {
+  "saved": "{=lead=} tail\n",
+  "textLength": 9,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/highlight-end": {
+  "saved": "head {=last=}\n",
+  "textLength": 9,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/subscript-inner": {
+  "saved": "a {,word,} b\n",
+  "textLength": 8,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/subscript-whole": {
+  "saved": "{,whole run,}\n",
+  "textLength": 9,
+  "marks": {
+   "subscript": 9
+  },
+  "ignored": []
+ },
+ "run/paragraph/subscript-start": {
+  "saved": "{,lead,} tail\n",
+  "textLength": 9,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/subscript-end": {
+  "saved": "head {,last,}\n",
+  "textLength": 9,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/superscript-inner": {
+  "saved": "a {^word^} b\n",
+  "textLength": 8,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/superscript-whole": {
+  "saved": "{^whole run^}\n",
+  "textLength": 9,
+  "marks": {
+   "superscript": 9
+  },
+  "ignored": []
+ },
+ "run/paragraph/superscript-start": {
+  "saved": "{^lead^} tail\n",
+  "textLength": 9,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/superscript-end": {
+  "saved": "head {^last^}\n",
+  "textLength": 9,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/link-inner": {
+  "saved": "a [word](https://example.com/a) b\n",
+  "textLength": 8,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/link-whole": {
+  "saved": "[whole run](https://example.com/a)\n",
+  "textLength": 9,
+  "marks": {
+   "link": 9
+  },
+  "ignored": []
+ },
+ "run/paragraph/link-start": {
+  "saved": "[lead](https://example.com/a) tail\n",
+  "textLength": 9,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/link-end": {
+  "saved": "head [last](https://example.com/a)\n",
+  "textLength": 9,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-italic-inner": {
+  "saved": "a *out /in/ out* b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 10,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-italic-start": {
+  "saved": "*/in/ out* b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-italic-end": {
+  "saved": "a *out /in/*\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-italic-whole": {
+  "saved": "*/all/*\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-italic-punct": {
+  "saved": "a *out, /in/!* b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 8,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-italic-bold-inner": {
+  "saved": "a /out *in* out/ b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 2,
+   "italic": 10
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-italic-bold-start": {
+  "saved": "/*in* out/ b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-italic-bold-end": {
+  "saved": "a /out *in*/\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-italic-bold-whole": {
+  "saved": "/*all*/\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-italic-bold-punct": {
+  "saved": "a /out, *in*!/ b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 2,
+   "italic": 8
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-highlight-inner": {
+  "saved": "a *out {=in=} out* b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 10,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-highlight-start": {
+  "saved": "*{=in=} out* b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-highlight-end": {
+  "saved": "a *out {=in=}*\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-highlight-whole": {
+  "saved": "*{=all=}*\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "highlight": 3
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-highlight-punct": {
+  "saved": "a *out, {=in=}!* b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 8,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-link-bold-inner": {
+  "saved": "a [out *in* out](https://example.com/n) b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 2,
+   "link": 10
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-link-bold-start": {
+  "saved": "[*in* out](https://example.com/n) b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-link-bold-end": {
+  "saved": "a [out *in*](https://example.com/n)\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-link-bold-whole": {
+  "saved": "[*all*](https://example.com/n)\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "link": 3
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-link-bold-punct": {
+  "saved": "a [out, *in*!](https://example.com/n) b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 2,
+   "link": 8
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-strike-inner": {
+  "saved": "a *out {~in~} out* b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 10,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-strike-start": {
+  "saved": "*{~in~} out* b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-strike-end": {
+  "saved": "a *out {~in~}*\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-strike-whole": {
+  "saved": "*{~all~}*\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "strike": 3
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-bold-strike-punct": {
+  "saved": "a *out, {~in~}!* b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 8,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-italic-underline-inner": {
+  "saved": "a /out {_in_} out/ b\n",
+  "textLength": 14,
+  "marks": {
+   "italic": 10,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-italic-underline-start": {
+  "saved": "/{_in_} out/ b\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-italic-underline-end": {
+  "saved": "a /out {_in_}/\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-italic-underline-whole": {
+  "saved": "/{_all_}/\n",
+  "textLength": 3,
+  "marks": {
+   "italic": 3,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/paragraph/nest-italic-underline-punct": {
+  "saved": "a /out, {_in_}!/ b\n",
+  "textLength": 12,
+  "marks": {
+   "italic": 8,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/paragraph/three-marks": {
+  "saved": "x *{/bi{_biu_}/}b* y\n",
+  "textLength": 10,
+  "marks": {
+   "bold": 6,
+   "italic": 5,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/paragraph/hard-break": {
+  "saved": "line one\\\nline two\n",
+  "textLength": 16,
+  "marks": {},
+  "ignored": []
+ },
+ "run/paragraph/hard-break-marked": {
+  "saved": "*one\\\ntwo*\n",
+  "textLength": 6,
+  "marks": {
+   "bold": 6
+  },
+  "ignored": []
+ },
+ "run/paragraph/punctuation": {
+  "saved": "Stars * and slashes / and _ underscores ` ticks [brackets] {braces} | pipe\n",
+  "textLength": 74,
+  "marks": {},
+  "ignored": []
+ },
+ "run/paragraph/unicode": {
+  "saved": "Grüße, naïve café; 漢字 🙂 done\n",
+  "textLength": 28,
+  "marks": {},
+  "ignored": []
+ },
+ "run/paragraph/leading-space": {
+  "saved": "{* starts with space*}\n",
+  "textLength": 18,
+  "marks": {
+   "bold": 18
+  },
+  "ignored": []
+ },
+ "run/paragraph/url-text": {
+  "saved": "see https://example.com/x?y=1&z=2 now\n",
+  "textLength": 37,
+  "marks": {},
+  "ignored": []
+ },
+ "run/paragraph/host-textStyle": {
+  "saved": "note [marked]{.text-style color=#c00} end\n",
+  "textLength": 15,
+  "marks": {
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/paragraph/host-textStyle-bold": {
+  "saved": "note [*marked*]{.text-style color=#c00} end\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 6,
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/paragraph/host-comment": {
+  "saved": "note [marked]{.comment thread=t7} end\n",
+  "textLength": 15,
+  "marks": {
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/paragraph/host-comment-bold": {
+  "saved": "note [*marked*]{.comment thread=t7} end\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 6,
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/paragraph/host-atom": {
+  "saved": "Dear []{.placeholder name=first}, welcome.\n",
+  "textLength": 15,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/1",
+    "type": "placeholderToken",
+    "attribute": "label"
+   }
+  ]
+ },
+ "run/paragraph/host-atom-marked": {
+  "saved": "Dear []{.placeholder name=last} and *bold*\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/heading/bold-inner": {
+  "saved": "== a *word* b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/heading/bold-whole": {
+  "saved": "== *whole run*\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 9
+  },
+  "ignored": []
+ },
+ "run/heading/bold-start": {
+  "saved": "== *lead* tail\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/heading/bold-end": {
+  "saved": "== head *last*\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/heading/italic-inner": {
+  "saved": "== a /word/ b\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/heading/italic-whole": {
+  "saved": "== /whole run/\n",
+  "textLength": 9,
+  "marks": {
+   "italic": 9
+  },
+  "ignored": []
+ },
+ "run/heading/italic-start": {
+  "saved": "== /lead/ tail\n",
+  "textLength": 9,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/heading/italic-end": {
+  "saved": "== head /last/\n",
+  "textLength": 9,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/heading/underline-inner": {
+  "saved": "== a {_word_} b\n",
+  "textLength": 8,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/heading/underline-whole": {
+  "saved": "== {_whole run_}\n",
+  "textLength": 9,
+  "marks": {
+   "underline": 9
+  },
+  "ignored": []
+ },
+ "run/heading/underline-start": {
+  "saved": "== {_lead_} tail\n",
+  "textLength": 9,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/heading/underline-end": {
+  "saved": "== head {_last_}\n",
+  "textLength": 9,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/heading/strike-inner": {
+  "saved": "== a {~word~} b\n",
+  "textLength": 8,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/heading/strike-whole": {
+  "saved": "== {~whole run~}\n",
+  "textLength": 9,
+  "marks": {
+   "strike": 9
+  },
+  "ignored": []
+ },
+ "run/heading/strike-start": {
+  "saved": "== {~lead~} tail\n",
+  "textLength": 9,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/heading/strike-end": {
+  "saved": "== head {~last~}\n",
+  "textLength": 9,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/heading/code-inner": {
+  "saved": "== a `word` b\n",
+  "textLength": 8,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/heading/code-whole": {
+  "saved": "== `whole run`\n",
+  "textLength": 9,
+  "marks": {
+   "code": 9
+  },
+  "ignored": []
+ },
+ "run/heading/code-start": {
+  "saved": "== `lead` tail\n",
+  "textLength": 9,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/heading/code-end": {
+  "saved": "== head `last`\n",
+  "textLength": 9,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/heading/highlight-inner": {
+  "saved": "== a {=word=} b\n",
+  "textLength": 8,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/heading/highlight-whole": {
+  "saved": "== {=whole run=}\n",
+  "textLength": 9,
+  "marks": {
+   "highlight": 9
+  },
+  "ignored": []
+ },
+ "run/heading/highlight-start": {
+  "saved": "== {=lead=} tail\n",
+  "textLength": 9,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/heading/highlight-end": {
+  "saved": "== head {=last=}\n",
+  "textLength": 9,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/heading/subscript-inner": {
+  "saved": "== a {,word,} b\n",
+  "textLength": 8,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/heading/subscript-whole": {
+  "saved": "== {,whole run,}\n",
+  "textLength": 9,
+  "marks": {
+   "subscript": 9
+  },
+  "ignored": []
+ },
+ "run/heading/subscript-start": {
+  "saved": "== {,lead,} tail\n",
+  "textLength": 9,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/heading/subscript-end": {
+  "saved": "== head {,last,}\n",
+  "textLength": 9,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/heading/superscript-inner": {
+  "saved": "== a {^word^} b\n",
+  "textLength": 8,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/heading/superscript-whole": {
+  "saved": "== {^whole run^}\n",
+  "textLength": 9,
+  "marks": {
+   "superscript": 9
+  },
+  "ignored": []
+ },
+ "run/heading/superscript-start": {
+  "saved": "== {^lead^} tail\n",
+  "textLength": 9,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/heading/superscript-end": {
+  "saved": "== head {^last^}\n",
+  "textLength": 9,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/heading/link-inner": {
+  "saved": "== a [word](https://example.com/a) b\n",
+  "textLength": 8,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/heading/link-whole": {
+  "saved": "== [whole run](https://example.com/a)\n",
+  "textLength": 9,
+  "marks": {
+   "link": 9
+  },
+  "ignored": []
+ },
+ "run/heading/link-start": {
+  "saved": "== [lead](https://example.com/a) tail\n",
+  "textLength": 9,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/heading/link-end": {
+  "saved": "== head [last](https://example.com/a)\n",
+  "textLength": 9,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-italic-inner": {
+  "saved": "== a *out /in/ out* b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 10,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-italic-start": {
+  "saved": "== */in/ out* b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-italic-end": {
+  "saved": "== a *out /in/*\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-italic-whole": {
+  "saved": "== */all/*\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-italic-punct": {
+  "saved": "== a *out, /in/!* b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 8,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-italic-bold-inner": {
+  "saved": "== a /out *in* out/ b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 2,
+   "italic": 10
+  },
+  "ignored": []
+ },
+ "run/heading/nest-italic-bold-start": {
+  "saved": "== /*in* out/ b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/heading/nest-italic-bold-end": {
+  "saved": "== a /out *in*/\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/heading/nest-italic-bold-whole": {
+  "saved": "== /*all*/\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/heading/nest-italic-bold-punct": {
+  "saved": "== a /out, *in*!/ b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 2,
+   "italic": 8
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-highlight-inner": {
+  "saved": "== a *out {=in=} out* b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 10,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-highlight-start": {
+  "saved": "== *{=in=} out* b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-highlight-end": {
+  "saved": "== a *out {=in=}*\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-highlight-whole": {
+  "saved": "== *{=all=}*\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "highlight": 3
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-highlight-punct": {
+  "saved": "== a *out, {=in=}!* b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 8,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-link-bold-inner": {
+  "saved": "== a [out *in* out](https://example.com/n) b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 2,
+   "link": 10
+  },
+  "ignored": []
+ },
+ "run/heading/nest-link-bold-start": {
+  "saved": "== [*in* out](https://example.com/n) b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/heading/nest-link-bold-end": {
+  "saved": "== a [out *in*](https://example.com/n)\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/heading/nest-link-bold-whole": {
+  "saved": "== [*all*](https://example.com/n)\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "link": 3
+  },
+  "ignored": []
+ },
+ "run/heading/nest-link-bold-punct": {
+  "saved": "== a [out, *in*!](https://example.com/n) b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 2,
+   "link": 8
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-strike-inner": {
+  "saved": "== a *out {~in~} out* b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 10,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-strike-start": {
+  "saved": "== *{~in~} out* b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-strike-end": {
+  "saved": "== a *out {~in~}*\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-strike-whole": {
+  "saved": "== *{~all~}*\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "strike": 3
+  },
+  "ignored": []
+ },
+ "run/heading/nest-bold-strike-punct": {
+  "saved": "== a *out, {~in~}!* b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 8,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-italic-underline-inner": {
+  "saved": "== a /out {_in_} out/ b\n",
+  "textLength": 14,
+  "marks": {
+   "italic": 10,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-italic-underline-start": {
+  "saved": "== /{_in_} out/ b\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-italic-underline-end": {
+  "saved": "== a /out {_in_}/\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/heading/nest-italic-underline-whole": {
+  "saved": "== /{_all_}/\n",
+  "textLength": 3,
+  "marks": {
+   "italic": 3,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/heading/nest-italic-underline-punct": {
+  "saved": "== a /out, {_in_}!/ b\n",
+  "textLength": 12,
+  "marks": {
+   "italic": 8,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/heading/three-marks": {
+  "saved": "== x *{/bi{_biu_}/}b* y\n",
+  "textLength": 10,
+  "marks": {
+   "bold": 6,
+   "italic": 5,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/heading/hard-break": {
+  "saved": "== line one\\\n   line two\n",
+  "textLength": 16,
+  "marks": {},
+  "ignored": []
+ },
+ "run/heading/hard-break-marked": {
+  "saved": "== *one\\\n   two*\n",
+  "textLength": 6,
+  "marks": {
+   "bold": 6
+  },
+  "ignored": []
+ },
+ "run/heading/punctuation": {
+  "saved": "== Stars * and slashes / and _ underscores ` ticks [brackets] {braces} | pipe\n",
+  "textLength": 74,
+  "marks": {},
+  "ignored": []
+ },
+ "run/heading/unicode": {
+  "saved": "== Grüße, naïve café; 漢字 🙂 done\n",
+  "textLength": 28,
+  "marks": {},
+  "ignored": []
+ },
+ "run/heading/leading-space": {
+  "saved": "== {* starts with space*}\n",
+  "textLength": 18,
+  "marks": {
+   "bold": 18
+  },
+  "ignored": []
+ },
+ "run/heading/url-text": {
+  "saved": "== see https://example.com/x?y=1&z=2 now\n",
+  "textLength": 37,
+  "marks": {},
+  "ignored": []
+ },
+ "run/heading/host-textStyle": {
+  "saved": "== note [marked]{.text-style color=#c00} end\n",
+  "textLength": 15,
+  "marks": {
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/heading/host-textStyle-bold": {
+  "saved": "== note [*marked*]{.text-style color=#c00} end\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 6,
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/heading/host-comment": {
+  "saved": "== note [marked]{.comment thread=t7} end\n",
+  "textLength": 15,
+  "marks": {
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/heading/host-comment-bold": {
+  "saved": "== note [*marked*]{.comment thread=t7} end\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 6,
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/heading/host-atom": {
+  "saved": "== Dear []{.placeholder name=first}, welcome.\n",
+  "textLength": 15,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/1",
+    "type": "placeholderToken",
+    "attribute": "label"
+   }
+  ]
+ },
+ "run/heading/host-atom-marked": {
+  "saved": "== Dear []{.placeholder name=last} and *bold*\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/quote/bold-inner": {
+  "saved": "> a *word* b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/quote/bold-whole": {
+  "saved": "> *whole run*\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 9
+  },
+  "ignored": []
+ },
+ "run/quote/bold-start": {
+  "saved": "> *lead* tail\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/quote/bold-end": {
+  "saved": "> head *last*\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/quote/italic-inner": {
+  "saved": "> a /word/ b\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/quote/italic-whole": {
+  "saved": "> /whole run/\n",
+  "textLength": 9,
+  "marks": {
+   "italic": 9
+  },
+  "ignored": []
+ },
+ "run/quote/italic-start": {
+  "saved": "> /lead/ tail\n",
+  "textLength": 9,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/quote/italic-end": {
+  "saved": "> head /last/\n",
+  "textLength": 9,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/quote/underline-inner": {
+  "saved": "> a {_word_} b\n",
+  "textLength": 8,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/quote/underline-whole": {
+  "saved": "> {_whole run_}\n",
+  "textLength": 9,
+  "marks": {
+   "underline": 9
+  },
+  "ignored": []
+ },
+ "run/quote/underline-start": {
+  "saved": "> {_lead_} tail\n",
+  "textLength": 9,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/quote/underline-end": {
+  "saved": "> head {_last_}\n",
+  "textLength": 9,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/quote/strike-inner": {
+  "saved": "> a {~word~} b\n",
+  "textLength": 8,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/quote/strike-whole": {
+  "saved": "> {~whole run~}\n",
+  "textLength": 9,
+  "marks": {
+   "strike": 9
+  },
+  "ignored": []
+ },
+ "run/quote/strike-start": {
+  "saved": "> {~lead~} tail\n",
+  "textLength": 9,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/quote/strike-end": {
+  "saved": "> head {~last~}\n",
+  "textLength": 9,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/quote/code-inner": {
+  "saved": "> a `word` b\n",
+  "textLength": 8,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/quote/code-whole": {
+  "saved": "> `whole run`\n",
+  "textLength": 9,
+  "marks": {
+   "code": 9
+  },
+  "ignored": []
+ },
+ "run/quote/code-start": {
+  "saved": "> `lead` tail\n",
+  "textLength": 9,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/quote/code-end": {
+  "saved": "> head `last`\n",
+  "textLength": 9,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/quote/highlight-inner": {
+  "saved": "> a {=word=} b\n",
+  "textLength": 8,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/quote/highlight-whole": {
+  "saved": "> {=whole run=}\n",
+  "textLength": 9,
+  "marks": {
+   "highlight": 9
+  },
+  "ignored": []
+ },
+ "run/quote/highlight-start": {
+  "saved": "> {=lead=} tail\n",
+  "textLength": 9,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/quote/highlight-end": {
+  "saved": "> head {=last=}\n",
+  "textLength": 9,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/quote/subscript-inner": {
+  "saved": "> a {,word,} b\n",
+  "textLength": 8,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/quote/subscript-whole": {
+  "saved": "> {,whole run,}\n",
+  "textLength": 9,
+  "marks": {
+   "subscript": 9
+  },
+  "ignored": []
+ },
+ "run/quote/subscript-start": {
+  "saved": "> {,lead,} tail\n",
+  "textLength": 9,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/quote/subscript-end": {
+  "saved": "> head {,last,}\n",
+  "textLength": 9,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/quote/superscript-inner": {
+  "saved": "> a {^word^} b\n",
+  "textLength": 8,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/quote/superscript-whole": {
+  "saved": "> {^whole run^}\n",
+  "textLength": 9,
+  "marks": {
+   "superscript": 9
+  },
+  "ignored": []
+ },
+ "run/quote/superscript-start": {
+  "saved": "> {^lead^} tail\n",
+  "textLength": 9,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/quote/superscript-end": {
+  "saved": "> head {^last^}\n",
+  "textLength": 9,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/quote/link-inner": {
+  "saved": "> a [word](https://example.com/a) b\n",
+  "textLength": 8,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/quote/link-whole": {
+  "saved": "> [whole run](https://example.com/a)\n",
+  "textLength": 9,
+  "marks": {
+   "link": 9
+  },
+  "ignored": []
+ },
+ "run/quote/link-start": {
+  "saved": "> [lead](https://example.com/a) tail\n",
+  "textLength": 9,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/quote/link-end": {
+  "saved": "> head [last](https://example.com/a)\n",
+  "textLength": 9,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-italic-inner": {
+  "saved": "> a *out /in/ out* b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 10,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-italic-start": {
+  "saved": "> */in/ out* b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-italic-end": {
+  "saved": "> a *out /in/*\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-italic-whole": {
+  "saved": "> */all/*\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-italic-punct": {
+  "saved": "> a *out, /in/!* b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 8,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-italic-bold-inner": {
+  "saved": "> a /out *in* out/ b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 2,
+   "italic": 10
+  },
+  "ignored": []
+ },
+ "run/quote/nest-italic-bold-start": {
+  "saved": "> /*in* out/ b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/quote/nest-italic-bold-end": {
+  "saved": "> a /out *in*/\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/quote/nest-italic-bold-whole": {
+  "saved": "> /*all*/\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/quote/nest-italic-bold-punct": {
+  "saved": "> a /out, *in*!/ b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 2,
+   "italic": 8
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-highlight-inner": {
+  "saved": "> a *out {=in=} out* b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 10,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-highlight-start": {
+  "saved": "> *{=in=} out* b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-highlight-end": {
+  "saved": "> a *out {=in=}*\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-highlight-whole": {
+  "saved": "> *{=all=}*\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "highlight": 3
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-highlight-punct": {
+  "saved": "> a *out, {=in=}!* b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 8,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-link-bold-inner": {
+  "saved": "> a [out *in* out](https://example.com/n) b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 2,
+   "link": 10
+  },
+  "ignored": []
+ },
+ "run/quote/nest-link-bold-start": {
+  "saved": "> [*in* out](https://example.com/n) b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/quote/nest-link-bold-end": {
+  "saved": "> a [out *in*](https://example.com/n)\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/quote/nest-link-bold-whole": {
+  "saved": "> [*all*](https://example.com/n)\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "link": 3
+  },
+  "ignored": []
+ },
+ "run/quote/nest-link-bold-punct": {
+  "saved": "> a [out, *in*!](https://example.com/n) b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 2,
+   "link": 8
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-strike-inner": {
+  "saved": "> a *out {~in~} out* b\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 10,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-strike-start": {
+  "saved": "> *{~in~} out* b\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-strike-end": {
+  "saved": "> a *out {~in~}*\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-strike-whole": {
+  "saved": "> *{~all~}*\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "strike": 3
+  },
+  "ignored": []
+ },
+ "run/quote/nest-bold-strike-punct": {
+  "saved": "> a *out, {~in~}!* b\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 8,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-italic-underline-inner": {
+  "saved": "> a /out {_in_} out/ b\n",
+  "textLength": 14,
+  "marks": {
+   "italic": 10,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-italic-underline-start": {
+  "saved": "> /{_in_} out/ b\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-italic-underline-end": {
+  "saved": "> a /out {_in_}/\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/quote/nest-italic-underline-whole": {
+  "saved": "> /{_all_}/\n",
+  "textLength": 3,
+  "marks": {
+   "italic": 3,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/quote/nest-italic-underline-punct": {
+  "saved": "> a /out, {_in_}!/ b\n",
+  "textLength": 12,
+  "marks": {
+   "italic": 8,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/quote/three-marks": {
+  "saved": "> x *{/bi{_biu_}/}b* y\n",
+  "textLength": 10,
+  "marks": {
+   "bold": 6,
+   "italic": 5,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/quote/hard-break": {
+  "saved": "> line one\\\n> line two\n",
+  "textLength": 16,
+  "marks": {},
+  "ignored": []
+ },
+ "run/quote/hard-break-marked": {
+  "saved": "> *one\\\n> two*\n",
+  "textLength": 6,
+  "marks": {
+   "bold": 6
+  },
+  "ignored": []
+ },
+ "run/quote/punctuation": {
+  "saved": "> Stars * and slashes / and _ underscores ` ticks [brackets] {braces} | pipe\n",
+  "textLength": 74,
+  "marks": {},
+  "ignored": []
+ },
+ "run/quote/unicode": {
+  "saved": "> Grüße, naïve café; 漢字 🙂 done\n",
+  "textLength": 28,
+  "marks": {},
+  "ignored": []
+ },
+ "run/quote/leading-space": {
+  "saved": "> {* starts with space*}\n",
+  "textLength": 18,
+  "marks": {
+   "bold": 18
+  },
+  "ignored": []
+ },
+ "run/quote/url-text": {
+  "saved": "> see https://example.com/x?y=1&z=2 now\n",
+  "textLength": 37,
+  "marks": {},
+  "ignored": []
+ },
+ "run/quote/host-textStyle": {
+  "saved": "> note [marked]{.text-style color=#c00} end\n",
+  "textLength": 15,
+  "marks": {
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/quote/host-textStyle-bold": {
+  "saved": "> note [*marked*]{.text-style color=#c00} end\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 6,
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/quote/host-comment": {
+  "saved": "> note [marked]{.comment thread=t7} end\n",
+  "textLength": 15,
+  "marks": {
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/quote/host-comment-bold": {
+  "saved": "> note [*marked*]{.comment thread=t7} end\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 6,
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/quote/host-atom": {
+  "saved": "> Dear []{.placeholder name=first}, welcome.\n",
+  "textLength": 15,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/1",
+    "type": "placeholderToken",
+    "attribute": "label"
+   }
+  ]
+ },
+ "run/quote/host-atom-marked": {
+  "saved": "> Dear []{.placeholder name=last} and *bold*\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/bold-inner": {
+  "saved": "- a *word* b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/bold-whole": {
+  "saved": "- *whole run*\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "bold": 9
+  },
+  "ignored": []
+ },
+ "run/bullet/bold-start": {
+  "saved": "- *lead* tail\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/bold-end": {
+  "saved": "- head *last*\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/italic-inner": {
+  "saved": "- a /word/ b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/italic-whole": {
+  "saved": "- /whole run/\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "italic": 9
+  },
+  "ignored": []
+ },
+ "run/bullet/italic-start": {
+  "saved": "- /lead/ tail\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/italic-end": {
+  "saved": "- head /last/\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/underline-inner": {
+  "saved": "- a {_word_} b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/underline-whole": {
+  "saved": "- {_whole run_}\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "underline": 9
+  },
+  "ignored": []
+ },
+ "run/bullet/underline-start": {
+  "saved": "- {_lead_} tail\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/underline-end": {
+  "saved": "- head {_last_}\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/strike-inner": {
+  "saved": "- a {~word~} b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/strike-whole": {
+  "saved": "- {~whole run~}\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "strike": 9
+  },
+  "ignored": []
+ },
+ "run/bullet/strike-start": {
+  "saved": "- {~lead~} tail\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/strike-end": {
+  "saved": "- head {~last~}\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/code-inner": {
+  "saved": "- a `word` b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/code-whole": {
+  "saved": "- `whole run`\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "code": 9
+  },
+  "ignored": []
+ },
+ "run/bullet/code-start": {
+  "saved": "- `lead` tail\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/code-end": {
+  "saved": "- head `last`\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/highlight-inner": {
+  "saved": "- a {=word=} b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/highlight-whole": {
+  "saved": "- {=whole run=}\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "highlight": 9
+  },
+  "ignored": []
+ },
+ "run/bullet/highlight-start": {
+  "saved": "- {=lead=} tail\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/highlight-end": {
+  "saved": "- head {=last=}\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/subscript-inner": {
+  "saved": "- a {,word,} b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/subscript-whole": {
+  "saved": "- {,whole run,}\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "subscript": 9
+  },
+  "ignored": []
+ },
+ "run/bullet/subscript-start": {
+  "saved": "- {,lead,} tail\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/subscript-end": {
+  "saved": "- head {,last,}\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/superscript-inner": {
+  "saved": "- a {^word^} b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/superscript-whole": {
+  "saved": "- {^whole run^}\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "superscript": 9
+  },
+  "ignored": []
+ },
+ "run/bullet/superscript-start": {
+  "saved": "- {^lead^} tail\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/superscript-end": {
+  "saved": "- head {^last^}\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/link-inner": {
+  "saved": "- a [word](https://example.com/a) b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/link-whole": {
+  "saved": "- [whole run](https://example.com/a)\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "link": 9
+  },
+  "ignored": []
+ },
+ "run/bullet/link-start": {
+  "saved": "- [lead](https://example.com/a) tail\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/link-end": {
+  "saved": "- head [last](https://example.com/a)\n- second item\n",
+  "textLength": 20,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-italic-inner": {
+  "saved": "- a *out /in/ out* b\n- second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 10,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-italic-start": {
+  "saved": "- */in/ out* b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-italic-end": {
+  "saved": "- a *out /in/*\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-italic-whole": {
+  "saved": "- */all/*\n- second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-italic-punct": {
+  "saved": "- a *out, /in/!* b\n- second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 8,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-italic-bold-inner": {
+  "saved": "- a /out *in* out/ b\n- second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 2,
+   "italic": 10
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-italic-bold-start": {
+  "saved": "- /*in* out/ b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-italic-bold-end": {
+  "saved": "- a /out *in*/\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-italic-bold-whole": {
+  "saved": "- /*all*/\n- second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-italic-bold-punct": {
+  "saved": "- a /out, *in*!/ b\n- second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 2,
+   "italic": 8
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-highlight-inner": {
+  "saved": "- a *out {=in=} out* b\n- second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 10,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-highlight-start": {
+  "saved": "- *{=in=} out* b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-highlight-end": {
+  "saved": "- a *out {=in=}*\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-highlight-whole": {
+  "saved": "- *{=all=}*\n- second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "highlight": 3
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-highlight-punct": {
+  "saved": "- a *out, {=in=}!* b\n- second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 8,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-link-bold-inner": {
+  "saved": "- a [out *in* out](https://example.com/n) b\n- second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 2,
+   "link": 10
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-link-bold-start": {
+  "saved": "- [*in* out](https://example.com/n) b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-link-bold-end": {
+  "saved": "- a [out *in*](https://example.com/n)\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-link-bold-whole": {
+  "saved": "- [*all*](https://example.com/n)\n- second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "link": 3
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-link-bold-punct": {
+  "saved": "- a [out, *in*!](https://example.com/n) b\n- second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 2,
+   "link": 8
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-strike-inner": {
+  "saved": "- a *out {~in~} out* b\n- second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 10,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-strike-start": {
+  "saved": "- *{~in~} out* b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-strike-end": {
+  "saved": "- a *out {~in~}*\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-strike-whole": {
+  "saved": "- *{~all~}*\n- second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "strike": 3
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-bold-strike-punct": {
+  "saved": "- a *out, {~in~}!* b\n- second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 8,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-italic-underline-inner": {
+  "saved": "- a /out {_in_} out/ b\n- second item\n",
+  "textLength": 25,
+  "marks": {
+   "italic": 10,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-italic-underline-start": {
+  "saved": "- /{_in_} out/ b\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-italic-underline-end": {
+  "saved": "- a /out {_in_}/\n- second item\n",
+  "textLength": 19,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-italic-underline-whole": {
+  "saved": "- /{_all_}/\n- second item\n",
+  "textLength": 14,
+  "marks": {
+   "italic": 3,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/bullet/nest-italic-underline-punct": {
+  "saved": "- a /out, {_in_}!/ b\n- second item\n",
+  "textLength": 23,
+  "marks": {
+   "italic": 8,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/bullet/three-marks": {
+  "saved": "- x *{/bi{_biu_}/}b* y\n- second item\n",
+  "textLength": 21,
+  "marks": {
+   "bold": 6,
+   "italic": 5,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/bullet/hard-break": {
+  "saved": "- line one\\\n  line two\n- second item\n",
+  "textLength": 27,
+  "marks": {},
+  "ignored": []
+ },
+ "run/bullet/hard-break-marked": {
+  "saved": "- *one\\\n  two*\n- second item\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 6
+  },
+  "ignored": []
+ },
+ "run/bullet/punctuation": {
+  "saved": "- Stars * and slashes / and _ underscores ` ticks [brackets] {braces} | pipe\n- second item\n",
+  "textLength": 85,
+  "marks": {},
+  "ignored": []
+ },
+ "run/bullet/unicode": {
+  "saved": "- Grüße, naïve café; 漢字 🙂 done\n- second item\n",
+  "textLength": 39,
+  "marks": {},
+  "ignored": []
+ },
+ "run/bullet/leading-space": {
+  "saved": "- {* starts with space*}\n- second item\n",
+  "textLength": 29,
+  "marks": {
+   "bold": 18
+  },
+  "ignored": []
+ },
+ "run/bullet/url-text": {
+  "saved": "- see https://example.com/x?y=1&z=2 now\n- second item\n",
+  "textLength": 48,
+  "marks": {},
+  "ignored": []
+ },
+ "run/bullet/host-textStyle": {
+  "saved": "- note [marked]{.text-style color=#c00} end\n- second item\n",
+  "textLength": 26,
+  "marks": {
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/bullet/host-textStyle-bold": {
+  "saved": "- note [*marked*]{.text-style color=#c00} end\n- second item\n",
+  "textLength": 26,
+  "marks": {
+   "bold": 6,
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/bullet/host-comment": {
+  "saved": "- note [marked]{.comment thread=t7} end\n- second item\n",
+  "textLength": 26,
+  "marks": {
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/bullet/host-comment-bold": {
+  "saved": "- note [*marked*]{.comment thread=t7} end\n- second item\n",
+  "textLength": 26,
+  "marks": {
+   "bold": 6,
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/bullet/host-atom": {
+  "saved": "- Dear []{.placeholder name=first}, welcome.\n- second item\n",
+  "textLength": 26,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/1",
+    "type": "placeholderToken",
+    "attribute": "label"
+   }
+  ]
+ },
+ "run/bullet/host-atom-marked": {
+  "saved": "- Dear []{.placeholder name=last} and *bold*\n- second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/bold-inner": {
+  "saved": "{start=3}\n. a *word* b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/bold-whole": {
+  "saved": "{start=3}\n. *whole run*\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "bold": 9
+  },
+  "ignored": []
+ },
+ "run/ordered/bold-start": {
+  "saved": "{start=3}\n. *lead* tail\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/bold-end": {
+  "saved": "{start=3}\n. head *last*\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/italic-inner": {
+  "saved": "{start=3}\n. a /word/ b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/italic-whole": {
+  "saved": "{start=3}\n. /whole run/\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "italic": 9
+  },
+  "ignored": []
+ },
+ "run/ordered/italic-start": {
+  "saved": "{start=3}\n. /lead/ tail\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/italic-end": {
+  "saved": "{start=3}\n. head /last/\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/underline-inner": {
+  "saved": "{start=3}\n. a {_word_} b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/underline-whole": {
+  "saved": "{start=3}\n. {_whole run_}\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "underline": 9
+  },
+  "ignored": []
+ },
+ "run/ordered/underline-start": {
+  "saved": "{start=3}\n. {_lead_} tail\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/underline-end": {
+  "saved": "{start=3}\n. head {_last_}\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/strike-inner": {
+  "saved": "{start=3}\n. a {~word~} b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/strike-whole": {
+  "saved": "{start=3}\n. {~whole run~}\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "strike": 9
+  },
+  "ignored": []
+ },
+ "run/ordered/strike-start": {
+  "saved": "{start=3}\n. {~lead~} tail\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/strike-end": {
+  "saved": "{start=3}\n. head {~last~}\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/code-inner": {
+  "saved": "{start=3}\n. a `word` b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/code-whole": {
+  "saved": "{start=3}\n. `whole run`\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "code": 9
+  },
+  "ignored": []
+ },
+ "run/ordered/code-start": {
+  "saved": "{start=3}\n. `lead` tail\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/code-end": {
+  "saved": "{start=3}\n. head `last`\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/highlight-inner": {
+  "saved": "{start=3}\n. a {=word=} b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/highlight-whole": {
+  "saved": "{start=3}\n. {=whole run=}\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "highlight": 9
+  },
+  "ignored": []
+ },
+ "run/ordered/highlight-start": {
+  "saved": "{start=3}\n. {=lead=} tail\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/highlight-end": {
+  "saved": "{start=3}\n. head {=last=}\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/subscript-inner": {
+  "saved": "{start=3}\n. a {,word,} b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/subscript-whole": {
+  "saved": "{start=3}\n. {,whole run,}\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "subscript": 9
+  },
+  "ignored": []
+ },
+ "run/ordered/subscript-start": {
+  "saved": "{start=3}\n. {,lead,} tail\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/subscript-end": {
+  "saved": "{start=3}\n. head {,last,}\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/superscript-inner": {
+  "saved": "{start=3}\n. a {^word^} b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/superscript-whole": {
+  "saved": "{start=3}\n. {^whole run^}\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "superscript": 9
+  },
+  "ignored": []
+ },
+ "run/ordered/superscript-start": {
+  "saved": "{start=3}\n. {^lead^} tail\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/superscript-end": {
+  "saved": "{start=3}\n. head {^last^}\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/link-inner": {
+  "saved": "{start=3}\n. a [word](https://example.com/a) b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/link-whole": {
+  "saved": "{start=3}\n. [whole run](https://example.com/a)\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "link": 9
+  },
+  "ignored": []
+ },
+ "run/ordered/link-start": {
+  "saved": "{start=3}\n. [lead](https://example.com/a) tail\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/link-end": {
+  "saved": "{start=3}\n. head [last](https://example.com/a)\n. second item\n",
+  "textLength": 20,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-italic-inner": {
+  "saved": "{start=3}\n. a *out /in/ out* b\n. second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 10,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-italic-start": {
+  "saved": "{start=3}\n. */in/ out* b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-italic-end": {
+  "saved": "{start=3}\n. a *out /in/*\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-italic-whole": {
+  "saved": "{start=3}\n. */all/*\n. second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-italic-punct": {
+  "saved": "{start=3}\n. a *out, /in/!* b\n. second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 8,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-italic-bold-inner": {
+  "saved": "{start=3}\n. a /out *in* out/ b\n. second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 2,
+   "italic": 10
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-italic-bold-start": {
+  "saved": "{start=3}\n. /*in* out/ b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-italic-bold-end": {
+  "saved": "{start=3}\n. a /out *in*/\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-italic-bold-whole": {
+  "saved": "{start=3}\n. /*all*/\n. second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-italic-bold-punct": {
+  "saved": "{start=3}\n. a /out, *in*!/ b\n. second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 2,
+   "italic": 8
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-highlight-inner": {
+  "saved": "{start=3}\n. a *out {=in=} out* b\n. second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 10,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-highlight-start": {
+  "saved": "{start=3}\n. *{=in=} out* b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-highlight-end": {
+  "saved": "{start=3}\n. a *out {=in=}*\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-highlight-whole": {
+  "saved": "{start=3}\n. *{=all=}*\n. second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "highlight": 3
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-highlight-punct": {
+  "saved": "{start=3}\n. a *out, {=in=}!* b\n. second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 8,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-link-bold-inner": {
+  "saved": "{start=3}\n. a [out *in* out](https://example.com/n) b\n. second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 2,
+   "link": 10
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-link-bold-start": {
+  "saved": "{start=3}\n. [*in* out](https://example.com/n) b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-link-bold-end": {
+  "saved": "{start=3}\n. a [out *in*](https://example.com/n)\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-link-bold-whole": {
+  "saved": "{start=3}\n. [*all*](https://example.com/n)\n. second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "link": 3
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-link-bold-punct": {
+  "saved": "{start=3}\n. a [out, *in*!](https://example.com/n) b\n. second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 2,
+   "link": 8
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-strike-inner": {
+  "saved": "{start=3}\n. a *out {~in~} out* b\n. second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 10,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-strike-start": {
+  "saved": "{start=3}\n. *{~in~} out* b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-strike-end": {
+  "saved": "{start=3}\n. a *out {~in~}*\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-strike-whole": {
+  "saved": "{start=3}\n. *{~all~}*\n. second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "strike": 3
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-bold-strike-punct": {
+  "saved": "{start=3}\n. a *out, {~in~}!* b\n. second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 8,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-italic-underline-inner": {
+  "saved": "{start=3}\n. a /out {_in_} out/ b\n. second item\n",
+  "textLength": 25,
+  "marks": {
+   "italic": 10,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-italic-underline-start": {
+  "saved": "{start=3}\n. /{_in_} out/ b\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-italic-underline-end": {
+  "saved": "{start=3}\n. a /out {_in_}/\n. second item\n",
+  "textLength": 19,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-italic-underline-whole": {
+  "saved": "{start=3}\n. /{_all_}/\n. second item\n",
+  "textLength": 14,
+  "marks": {
+   "italic": 3,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/ordered/nest-italic-underline-punct": {
+  "saved": "{start=3}\n. a /out, {_in_}!/ b\n. second item\n",
+  "textLength": 23,
+  "marks": {
+   "italic": 8,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/ordered/three-marks": {
+  "saved": "{start=3}\n. x *{/bi{_biu_}/}b* y\n. second item\n",
+  "textLength": 21,
+  "marks": {
+   "bold": 6,
+   "italic": 5,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/ordered/hard-break": {
+  "saved": "{start=3}\n. line one\\\n  line two\n. second item\n",
+  "textLength": 27,
+  "marks": {},
+  "ignored": []
+ },
+ "run/ordered/hard-break-marked": {
+  "saved": "{start=3}\n. *one\\\n  two*\n. second item\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 6
+  },
+  "ignored": []
+ },
+ "run/ordered/punctuation": {
+  "saved": "{start=3}\n. Stars * and slashes / and _ underscores ` ticks [brackets] {braces} | pipe\n. second item\n",
+  "textLength": 85,
+  "marks": {},
+  "ignored": []
+ },
+ "run/ordered/unicode": {
+  "saved": "{start=3}\n. Grüße, naïve café; 漢字 🙂 done\n. second item\n",
+  "textLength": 39,
+  "marks": {},
+  "ignored": []
+ },
+ "run/ordered/leading-space": {
+  "saved": "{start=3}\n. {* starts with space*}\n. second item\n",
+  "textLength": 29,
+  "marks": {
+   "bold": 18
+  },
+  "ignored": []
+ },
+ "run/ordered/url-text": {
+  "saved": "{start=3}\n. see https://example.com/x?y=1&z=2 now\n. second item\n",
+  "textLength": 48,
+  "marks": {},
+  "ignored": []
+ },
+ "run/ordered/host-textStyle": {
+  "saved": "{start=3}\n. note [marked]{.text-style color=#c00} end\n. second item\n",
+  "textLength": 26,
+  "marks": {
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/ordered/host-textStyle-bold": {
+  "saved": "{start=3}\n. note [*marked*]{.text-style color=#c00} end\n. second item\n",
+  "textLength": 26,
+  "marks": {
+   "bold": 6,
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/ordered/host-comment": {
+  "saved": "{start=3}\n. note [marked]{.comment thread=t7} end\n. second item\n",
+  "textLength": 26,
+  "marks": {
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/ordered/host-comment-bold": {
+  "saved": "{start=3}\n. note [*marked*]{.comment thread=t7} end\n. second item\n",
+  "textLength": 26,
+  "marks": {
+   "bold": 6,
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/ordered/host-atom": {
+  "saved": "{start=3}\n. Dear []{.placeholder name=first}, welcome.\n. second item\n",
+  "textLength": 26,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/1",
+    "type": "placeholderToken",
+    "attribute": "label"
+   }
+  ]
+ },
+ "run/ordered/host-atom-marked": {
+  "saved": "{start=3}\n. Dear []{.placeholder name=last} and *bold*\n. second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/task/bold-inner": {
+  "saved": "- [x] a *word* b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/task/bold-whole": {
+  "saved": "- [x] *whole run*\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 9
+  },
+  "ignored": []
+ },
+ "run/task/bold-start": {
+  "saved": "- [x] *lead* tail\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/task/bold-end": {
+  "saved": "- [x] head *last*\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/task/italic-inner": {
+  "saved": "- [x] a /word/ b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/task/italic-whole": {
+  "saved": "- [x] /whole run/\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "italic": 9
+  },
+  "ignored": []
+ },
+ "run/task/italic-start": {
+  "saved": "- [x] /lead/ tail\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/task/italic-end": {
+  "saved": "- [x] head /last/\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/task/underline-inner": {
+  "saved": "- [x] a {_word_} b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/task/underline-whole": {
+  "saved": "- [x] {_whole run_}\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "underline": 9
+  },
+  "ignored": []
+ },
+ "run/task/underline-start": {
+  "saved": "- [x] {_lead_} tail\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/task/underline-end": {
+  "saved": "- [x] head {_last_}\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/task/strike-inner": {
+  "saved": "- [x] a {~word~} b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/task/strike-whole": {
+  "saved": "- [x] {~whole run~}\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "strike": 9
+  },
+  "ignored": []
+ },
+ "run/task/strike-start": {
+  "saved": "- [x] {~lead~} tail\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/task/strike-end": {
+  "saved": "- [x] head {~last~}\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/task/code-inner": {
+  "saved": "- [x] a `word` b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/task/code-whole": {
+  "saved": "- [x] `whole run`\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "code": 9
+  },
+  "ignored": []
+ },
+ "run/task/code-start": {
+  "saved": "- [x] `lead` tail\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/task/code-end": {
+  "saved": "- [x] head `last`\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/task/highlight-inner": {
+  "saved": "- [x] a {=word=} b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/task/highlight-whole": {
+  "saved": "- [x] {=whole run=}\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "highlight": 9
+  },
+  "ignored": []
+ },
+ "run/task/highlight-start": {
+  "saved": "- [x] {=lead=} tail\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/task/highlight-end": {
+  "saved": "- [x] head {=last=}\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/task/subscript-inner": {
+  "saved": "- [x] a {,word,} b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/task/subscript-whole": {
+  "saved": "- [x] {,whole run,}\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "subscript": 9
+  },
+  "ignored": []
+ },
+ "run/task/subscript-start": {
+  "saved": "- [x] {,lead,} tail\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/task/subscript-end": {
+  "saved": "- [x] head {,last,}\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/task/superscript-inner": {
+  "saved": "- [x] a {^word^} b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/task/superscript-whole": {
+  "saved": "- [x] {^whole run^}\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "superscript": 9
+  },
+  "ignored": []
+ },
+ "run/task/superscript-start": {
+  "saved": "- [x] {^lead^} tail\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/task/superscript-end": {
+  "saved": "- [x] head {^last^}\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/task/link-inner": {
+  "saved": "- [x] a [word](https://example.com/a) b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/task/link-whole": {
+  "saved": "- [x] [whole run](https://example.com/a)\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "link": 9
+  },
+  "ignored": []
+ },
+ "run/task/link-start": {
+  "saved": "- [x] [lead](https://example.com/a) tail\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/task/link-end": {
+  "saved": "- [x] head [last](https://example.com/a)\n- [ ] open\n",
+  "textLength": 13,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-italic-inner": {
+  "saved": "- [x] a *out /in/ out* b\n- [ ] open\n",
+  "textLength": 18,
+  "marks": {
+   "bold": 10,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-italic-start": {
+  "saved": "- [x] */in/ out* b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-italic-end": {
+  "saved": "- [x] a *out /in/*\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-italic-whole": {
+  "saved": "- [x] */all/*\n- [ ] open\n",
+  "textLength": 7,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-italic-punct": {
+  "saved": "- [x] a *out, /in/!* b\n- [ ] open\n",
+  "textLength": 16,
+  "marks": {
+   "bold": 8,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-italic-bold-inner": {
+  "saved": "- [x] a /out *in* out/ b\n- [ ] open\n",
+  "textLength": 18,
+  "marks": {
+   "bold": 2,
+   "italic": 10
+  },
+  "ignored": []
+ },
+ "run/task/nest-italic-bold-start": {
+  "saved": "- [x] /*in* out/ b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/task/nest-italic-bold-end": {
+  "saved": "- [x] a /out *in*/\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/task/nest-italic-bold-whole": {
+  "saved": "- [x] /*all*/\n- [ ] open\n",
+  "textLength": 7,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/task/nest-italic-bold-punct": {
+  "saved": "- [x] a /out, *in*!/ b\n- [ ] open\n",
+  "textLength": 16,
+  "marks": {
+   "bold": 2,
+   "italic": 8
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-highlight-inner": {
+  "saved": "- [x] a *out {=in=} out* b\n- [ ] open\n",
+  "textLength": 18,
+  "marks": {
+   "bold": 10,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-highlight-start": {
+  "saved": "- [x] *{=in=} out* b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-highlight-end": {
+  "saved": "- [x] a *out {=in=}*\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-highlight-whole": {
+  "saved": "- [x] *{=all=}*\n- [ ] open\n",
+  "textLength": 7,
+  "marks": {
+   "bold": 3,
+   "highlight": 3
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-highlight-punct": {
+  "saved": "- [x] a *out, {=in=}!* b\n- [ ] open\n",
+  "textLength": 16,
+  "marks": {
+   "bold": 8,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-link-bold-inner": {
+  "saved": "- [x] a [out *in* out](https://example.com/n) b\n- [ ] open\n",
+  "textLength": 18,
+  "marks": {
+   "bold": 2,
+   "link": 10
+  },
+  "ignored": []
+ },
+ "run/task/nest-link-bold-start": {
+  "saved": "- [x] [*in* out](https://example.com/n) b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/task/nest-link-bold-end": {
+  "saved": "- [x] a [out *in*](https://example.com/n)\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/task/nest-link-bold-whole": {
+  "saved": "- [x] [*all*](https://example.com/n)\n- [ ] open\n",
+  "textLength": 7,
+  "marks": {
+   "bold": 3,
+   "link": 3
+  },
+  "ignored": []
+ },
+ "run/task/nest-link-bold-punct": {
+  "saved": "- [x] a [out, *in*!](https://example.com/n) b\n- [ ] open\n",
+  "textLength": 16,
+  "marks": {
+   "bold": 2,
+   "link": 8
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-strike-inner": {
+  "saved": "- [x] a *out {~in~} out* b\n- [ ] open\n",
+  "textLength": 18,
+  "marks": {
+   "bold": 10,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-strike-start": {
+  "saved": "- [x] *{~in~} out* b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-strike-end": {
+  "saved": "- [x] a *out {~in~}*\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-strike-whole": {
+  "saved": "- [x] *{~all~}*\n- [ ] open\n",
+  "textLength": 7,
+  "marks": {
+   "bold": 3,
+   "strike": 3
+  },
+  "ignored": []
+ },
+ "run/task/nest-bold-strike-punct": {
+  "saved": "- [x] a *out, {~in~}!* b\n- [ ] open\n",
+  "textLength": 16,
+  "marks": {
+   "bold": 8,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-italic-underline-inner": {
+  "saved": "- [x] a /out {_in_} out/ b\n- [ ] open\n",
+  "textLength": 18,
+  "marks": {
+   "italic": 10,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-italic-underline-start": {
+  "saved": "- [x] /{_in_} out/ b\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-italic-underline-end": {
+  "saved": "- [x] a /out {_in_}/\n- [ ] open\n",
+  "textLength": 12,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/task/nest-italic-underline-whole": {
+  "saved": "- [x] /{_all_}/\n- [ ] open\n",
+  "textLength": 7,
+  "marks": {
+   "italic": 3,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/task/nest-italic-underline-punct": {
+  "saved": "- [x] a /out, {_in_}!/ b\n- [ ] open\n",
+  "textLength": 16,
+  "marks": {
+   "italic": 8,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/task/three-marks": {
+  "saved": "- [x] x *{/bi{_biu_}/}b* y\n- [ ] open\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 6,
+   "italic": 5,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/task/hard-break": {
+  "saved": "- [x] line one\\\n  line two\n- [ ] open\n",
+  "textLength": 20,
+  "marks": {},
+  "ignored": []
+ },
+ "run/task/hard-break-marked": {
+  "saved": "- [x] *one\\\n  two*\n- [ ] open\n",
+  "textLength": 10,
+  "marks": {
+   "bold": 6
+  },
+  "ignored": []
+ },
+ "run/task/punctuation": {
+  "saved": "- [x] Stars * and slashes / and _ underscores ` ticks [brackets] {braces} | pipe\n- [ ] open\n",
+  "textLength": 78,
+  "marks": {},
+  "ignored": []
+ },
+ "run/task/unicode": {
+  "saved": "- [x] Grüße, naïve café; 漢字 🙂 done\n- [ ] open\n",
+  "textLength": 32,
+  "marks": {},
+  "ignored": []
+ },
+ "run/task/leading-space": {
+  "saved": "- [x] {* starts with space*}\n- [ ] open\n",
+  "textLength": 22,
+  "marks": {
+   "bold": 18
+  },
+  "ignored": []
+ },
+ "run/task/url-text": {
+  "saved": "- [x] see https://example.com/x?y=1&z=2 now\n- [ ] open\n",
+  "textLength": 41,
+  "marks": {},
+  "ignored": []
+ },
+ "run/task/host-textStyle": {
+  "saved": "- [x] note [marked]{.text-style color=#c00} end\n- [ ] open\n",
+  "textLength": 19,
+  "marks": {
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/task/host-textStyle-bold": {
+  "saved": "- [x] note [*marked*]{.text-style color=#c00} end\n- [ ] open\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/task/host-comment": {
+  "saved": "- [x] note [marked]{.comment thread=t7} end\n- [ ] open\n",
+  "textLength": 19,
+  "marks": {
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/task/host-comment-bold": {
+  "saved": "- [x] note [*marked*]{.comment thread=t7} end\n- [ ] open\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/task/host-atom": {
+  "saved": "- [x] Dear []{.placeholder name=first}, welcome.\n- [ ] open\n",
+  "textLength": 19,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/1",
+    "type": "placeholderToken",
+    "attribute": "label"
+   }
+  ]
+ },
+ "run/task/host-atom-marked": {
+  "saved": "- [x] Dear []{.placeholder name=last} and *bold*\n- [ ] open\n",
+  "textLength": 18,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/bold-inner": {
+  "saved": "| a *word* b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/bold-whole": {
+  "saved": "| *whole run* | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 9
+  },
+  "ignored": []
+ },
+ "run/table-body/bold-start": {
+  "saved": "| *lead* tail | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/bold-end": {
+  "saved": "| head *last* | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/italic-inner": {
+  "saved": "| a /word/ b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/italic-whole": {
+  "saved": "| /whole run/ | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "italic": 9
+  },
+  "ignored": []
+ },
+ "run/table-body/italic-start": {
+  "saved": "| /lead/ tail | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/italic-end": {
+  "saved": "| head /last/ | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/underline-inner": {
+  "saved": "| a {_word_} b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/underline-whole": {
+  "saved": "| {_whole run_} | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "underline": 9
+  },
+  "ignored": []
+ },
+ "run/table-body/underline-start": {
+  "saved": "| {_lead_} tail | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/underline-end": {
+  "saved": "| head {_last_} | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/strike-inner": {
+  "saved": "| a {~word~} b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/strike-whole": {
+  "saved": "| {~whole run~} | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "strike": 9
+  },
+  "ignored": []
+ },
+ "run/table-body/strike-start": {
+  "saved": "| {~lead~} tail | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/strike-end": {
+  "saved": "| head {~last~} | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/code-inner": {
+  "saved": "| a `word` b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/code-whole": {
+  "saved": "| `whole run` | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "code": 9
+  },
+  "ignored": []
+ },
+ "run/table-body/code-start": {
+  "saved": "| `lead` tail | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/code-end": {
+  "saved": "| head `last` | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/highlight-inner": {
+  "saved": "| a {=word=} b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/highlight-whole": {
+  "saved": "| {=whole run=} | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "highlight": 9
+  },
+  "ignored": []
+ },
+ "run/table-body/highlight-start": {
+  "saved": "| {=lead=} tail | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/highlight-end": {
+  "saved": "| head {=last=} | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/subscript-inner": {
+  "saved": "| a {,word,} b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/subscript-whole": {
+  "saved": "| {,whole run,} | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "subscript": 9
+  },
+  "ignored": []
+ },
+ "run/table-body/subscript-start": {
+  "saved": "| {,lead,} tail | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/subscript-end": {
+  "saved": "| head {,last,} | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/superscript-inner": {
+  "saved": "| a {^word^} b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/superscript-whole": {
+  "saved": "| {^whole run^} | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "superscript": 9
+  },
+  "ignored": []
+ },
+ "run/table-body/superscript-start": {
+  "saved": "| {^lead^} tail | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/superscript-end": {
+  "saved": "| head {^last^} | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/link-inner": {
+  "saved": "| a [word](https://example.com/a) b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/link-whole": {
+  "saved": "| [whole run](https://example.com/a) | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "link": 9
+  },
+  "ignored": []
+ },
+ "run/table-body/link-start": {
+  "saved": "| [lead](https://example.com/a) tail | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/link-end": {
+  "saved": "| head [last](https://example.com/a) | b |\n| c | d |\n",
+  "textLength": 12,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-italic-inner": {
+  "saved": "| a *out /in/ out* b | b |\n| c | d |\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 10,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-italic-start": {
+  "saved": "| */in/ out* b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-italic-end": {
+  "saved": "| a *out /in/* | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-italic-whole": {
+  "saved": "| */all/* | b |\n| c | d |\n",
+  "textLength": 6,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-italic-punct": {
+  "saved": "| a *out, /in/!* b | b |\n| c | d |\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 8,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-italic-bold-inner": {
+  "saved": "| a /out *in* out/ b | b |\n| c | d |\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 2,
+   "italic": 10
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-italic-bold-start": {
+  "saved": "| /*in* out/ b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-italic-bold-end": {
+  "saved": "| a /out *in*/ | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-italic-bold-whole": {
+  "saved": "| /*all*/ | b |\n| c | d |\n",
+  "textLength": 6,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-italic-bold-punct": {
+  "saved": "| a /out, *in*!/ b | b |\n| c | d |\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 2,
+   "italic": 8
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-highlight-inner": {
+  "saved": "| a *out {=in=} out* b | b |\n| c | d |\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 10,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-highlight-start": {
+  "saved": "| *{=in=} out* b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-highlight-end": {
+  "saved": "| a *out {=in=}* | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-highlight-whole": {
+  "saved": "| *{=all=}* | b |\n| c | d |\n",
+  "textLength": 6,
+  "marks": {
+   "bold": 3,
+   "highlight": 3
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-highlight-punct": {
+  "saved": "| a *out, {=in=}!* b | b |\n| c | d |\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 8,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-link-bold-inner": {
+  "saved": "| a [out *in* out](https://example.com/n) b | b |\n| c | d |\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 2,
+   "link": 10
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-link-bold-start": {
+  "saved": "| [*in* out](https://example.com/n) b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-link-bold-end": {
+  "saved": "| a [out *in*](https://example.com/n) | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-link-bold-whole": {
+  "saved": "| [*all*](https://example.com/n) | b |\n| c | d |\n",
+  "textLength": 6,
+  "marks": {
+   "bold": 3,
+   "link": 3
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-link-bold-punct": {
+  "saved": "| a [out, *in*!](https://example.com/n) b | b |\n| c | d |\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 2,
+   "link": 8
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-strike-inner": {
+  "saved": "| a *out {~in~} out* b | b |\n| c | d |\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 10,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-strike-start": {
+  "saved": "| *{~in~} out* b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-strike-end": {
+  "saved": "| a *out {~in~}* | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-strike-whole": {
+  "saved": "| *{~all~}* | b |\n| c | d |\n",
+  "textLength": 6,
+  "marks": {
+   "bold": 3,
+   "strike": 3
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-bold-strike-punct": {
+  "saved": "| a *out, {~in~}!* b | b |\n| c | d |\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 8,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-italic-underline-inner": {
+  "saved": "| a /out {_in_} out/ b | b |\n| c | d |\n",
+  "textLength": 17,
+  "marks": {
+   "italic": 10,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-italic-underline-start": {
+  "saved": "| /{_in_} out/ b | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-italic-underline-end": {
+  "saved": "| a /out {_in_}/ | b |\n| c | d |\n",
+  "textLength": 11,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-italic-underline-whole": {
+  "saved": "| /{_all_}/ | b |\n| c | d |\n",
+  "textLength": 6,
+  "marks": {
+   "italic": 3,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/table-body/nest-italic-underline-punct": {
+  "saved": "| a /out, {_in_}!/ b | b |\n| c | d |\n",
+  "textLength": 15,
+  "marks": {
+   "italic": 8,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/table-body/three-marks": {
+  "saved": "| x *{/bi{_biu_}/}b* y | b |\n| c | d |\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 6,
+   "italic": 5,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/table-body/hard-break": {
+  "refused": [
+   "structure-unspellable"
+  ]
+ },
+ "run/table-body/hard-break-marked": {
+  "refused": [
+   "structure-unspellable"
+  ]
+ },
+ "run/table-body/punctuation": {
+  "saved": "| Stars * and slashes / and _ underscores ` ticks [brackets] {braces} \\| pipe | b |\n| c | d |\n",
+  "textLength": 77,
+  "marks": {},
+  "ignored": []
+ },
+ "run/table-body/unicode": {
+  "saved": "| Grüße, naïve café; 漢字 🙂 done | b |\n| c | d |\n",
+  "textLength": 31,
+  "marks": {},
+  "ignored": []
+ },
+ "run/table-body/leading-space": {
+  "saved": "| {* starts with space*} | b |\n| c | d |\n",
+  "textLength": 21,
+  "marks": {
+   "bold": 18
+  },
+  "ignored": []
+ },
+ "run/table-body/url-text": {
+  "saved": "| see https://example.com/x?y=1&z=2 now | b |\n| c | d |\n",
+  "textLength": 40,
+  "marks": {},
+  "ignored": []
+ },
+ "run/table-body/host-textStyle": {
+  "saved": "| note [marked]{.text-style color=#c00} end | b |\n| c | d |\n",
+  "textLength": 18,
+  "marks": {
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/table-body/host-textStyle-bold": {
+  "saved": "| note [*marked*]{.text-style color=#c00} end | b |\n| c | d |\n",
+  "textLength": 18,
+  "marks": {
+   "bold": 6,
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/table-body/host-comment": {
+  "saved": "| note [marked]{.comment thread=t7} end | b |\n| c | d |\n",
+  "textLength": 18,
+  "marks": {
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/table-body/host-comment-bold": {
+  "saved": "| note [*marked*]{.comment thread=t7} end | b |\n| c | d |\n",
+  "textLength": 18,
+  "marks": {
+   "bold": 6,
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/table-body/host-atom": {
+  "saved": "| Dear []{.placeholder name=first}, welcome. | b |\n| c | d |\n",
+  "textLength": 18,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/0/content/1",
+    "type": "placeholderToken",
+    "attribute": "label"
+   }
+  ]
+ },
+ "run/table-body/host-atom-marked": {
+  "saved": "| Dear []{.placeholder name=last} and *bold* | b |\n| c | d |\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/bold-inner": {
+  "saved": "|= H1 |= H2 |\n| a *word* b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/bold-whole": {
+  "saved": "|= H1 |= H2 |\n| *whole run* | d |\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 9
+  },
+  "ignored": []
+ },
+ "run/table-head/bold-start": {
+  "saved": "|= H1 |= H2 |\n| *lead* tail | d |\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/bold-end": {
+  "saved": "|= H1 |= H2 |\n| head *last* | d |\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/italic-inner": {
+  "saved": "|= H1 |= H2 |\n| a /word/ b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/italic-whole": {
+  "saved": "|= H1 |= H2 |\n| /whole run/ | d |\n",
+  "textLength": 14,
+  "marks": {
+   "italic": 9
+  },
+  "ignored": []
+ },
+ "run/table-head/italic-start": {
+  "saved": "|= H1 |= H2 |\n| /lead/ tail | d |\n",
+  "textLength": 14,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/italic-end": {
+  "saved": "|= H1 |= H2 |\n| head /last/ | d |\n",
+  "textLength": 14,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/underline-inner": {
+  "saved": "|= H1 |= H2 |\n| a {_word_} b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/underline-whole": {
+  "saved": "|= H1 |= H2 |\n| {_whole run_} | d |\n",
+  "textLength": 14,
+  "marks": {
+   "underline": 9
+  },
+  "ignored": []
+ },
+ "run/table-head/underline-start": {
+  "saved": "|= H1 |= H2 |\n| {_lead_} tail | d |\n",
+  "textLength": 14,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/underline-end": {
+  "saved": "|= H1 |= H2 |\n| head {_last_} | d |\n",
+  "textLength": 14,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/strike-inner": {
+  "saved": "|= H1 |= H2 |\n| a {~word~} b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/strike-whole": {
+  "saved": "|= H1 |= H2 |\n| {~whole run~} | d |\n",
+  "textLength": 14,
+  "marks": {
+   "strike": 9
+  },
+  "ignored": []
+ },
+ "run/table-head/strike-start": {
+  "saved": "|= H1 |= H2 |\n| {~lead~} tail | d |\n",
+  "textLength": 14,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/strike-end": {
+  "saved": "|= H1 |= H2 |\n| head {~last~} | d |\n",
+  "textLength": 14,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/code-inner": {
+  "saved": "|= H1 |= H2 |\n| a `word` b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/code-whole": {
+  "saved": "|= H1 |= H2 |\n| `whole run` | d |\n",
+  "textLength": 14,
+  "marks": {
+   "code": 9
+  },
+  "ignored": []
+ },
+ "run/table-head/code-start": {
+  "saved": "|= H1 |= H2 |\n| `lead` tail | d |\n",
+  "textLength": 14,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/code-end": {
+  "saved": "|= H1 |= H2 |\n| head `last` | d |\n",
+  "textLength": 14,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/highlight-inner": {
+  "saved": "|= H1 |= H2 |\n| a {=word=} b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/highlight-whole": {
+  "saved": "|= H1 |= H2 |\n| {=whole run=} | d |\n",
+  "textLength": 14,
+  "marks": {
+   "highlight": 9
+  },
+  "ignored": []
+ },
+ "run/table-head/highlight-start": {
+  "saved": "|= H1 |= H2 |\n| {=lead=} tail | d |\n",
+  "textLength": 14,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/highlight-end": {
+  "saved": "|= H1 |= H2 |\n| head {=last=} | d |\n",
+  "textLength": 14,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/subscript-inner": {
+  "saved": "|= H1 |= H2 |\n| a {,word,} b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/subscript-whole": {
+  "saved": "|= H1 |= H2 |\n| {,whole run,} | d |\n",
+  "textLength": 14,
+  "marks": {
+   "subscript": 9
+  },
+  "ignored": []
+ },
+ "run/table-head/subscript-start": {
+  "saved": "|= H1 |= H2 |\n| {,lead,} tail | d |\n",
+  "textLength": 14,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/subscript-end": {
+  "saved": "|= H1 |= H2 |\n| head {,last,} | d |\n",
+  "textLength": 14,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/superscript-inner": {
+  "saved": "|= H1 |= H2 |\n| a {^word^} b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/superscript-whole": {
+  "saved": "|= H1 |= H2 |\n| {^whole run^} | d |\n",
+  "textLength": 14,
+  "marks": {
+   "superscript": 9
+  },
+  "ignored": []
+ },
+ "run/table-head/superscript-start": {
+  "saved": "|= H1 |= H2 |\n| {^lead^} tail | d |\n",
+  "textLength": 14,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/superscript-end": {
+  "saved": "|= H1 |= H2 |\n| head {^last^} | d |\n",
+  "textLength": 14,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/link-inner": {
+  "saved": "|= H1 |= H2 |\n| a [word](https://example.com/a) b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/link-whole": {
+  "saved": "|= H1 |= H2 |\n| [whole run](https://example.com/a) | d |\n",
+  "textLength": 14,
+  "marks": {
+   "link": 9
+  },
+  "ignored": []
+ },
+ "run/table-head/link-start": {
+  "saved": "|= H1 |= H2 |\n| [lead](https://example.com/a) tail | d |\n",
+  "textLength": 14,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/link-end": {
+  "saved": "|= H1 |= H2 |\n| head [last](https://example.com/a) | d |\n",
+  "textLength": 14,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-italic-inner": {
+  "saved": "|= H1 |= H2 |\n| a *out /in/ out* b | d |\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 10,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-italic-start": {
+  "saved": "|= H1 |= H2 |\n| */in/ out* b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-italic-end": {
+  "saved": "|= H1 |= H2 |\n| a *out /in/* | d |\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-italic-whole": {
+  "saved": "|= H1 |= H2 |\n| */all/* | d |\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-italic-punct": {
+  "saved": "|= H1 |= H2 |\n| a *out, /in/!* b | d |\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 8,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-italic-bold-inner": {
+  "saved": "|= H1 |= H2 |\n| a /out *in* out/ b | d |\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "italic": 10
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-italic-bold-start": {
+  "saved": "|= H1 |= H2 |\n| /*in* out/ b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-italic-bold-end": {
+  "saved": "|= H1 |= H2 |\n| a /out *in*/ | d |\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-italic-bold-whole": {
+  "saved": "|= H1 |= H2 |\n| /*all*/ | d |\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-italic-bold-punct": {
+  "saved": "|= H1 |= H2 |\n| a /out, *in*!/ b | d |\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 2,
+   "italic": 8
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-highlight-inner": {
+  "saved": "|= H1 |= H2 |\n| a *out {=in=} out* b | d |\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 10,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-highlight-start": {
+  "saved": "|= H1 |= H2 |\n| *{=in=} out* b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-highlight-end": {
+  "saved": "|= H1 |= H2 |\n| a *out {=in=}* | d |\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-highlight-whole": {
+  "saved": "|= H1 |= H2 |\n| *{=all=}* | d |\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 3,
+   "highlight": 3
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-highlight-punct": {
+  "saved": "|= H1 |= H2 |\n| a *out, {=in=}!* b | d |\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 8,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-link-bold-inner": {
+  "saved": "|= H1 |= H2 |\n| a [out *in* out](https://example.com/n) b | d |\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "link": 10
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-link-bold-start": {
+  "saved": "|= H1 |= H2 |\n| [*in* out](https://example.com/n) b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-link-bold-end": {
+  "saved": "|= H1 |= H2 |\n| a [out *in*](https://example.com/n) | d |\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-link-bold-whole": {
+  "saved": "|= H1 |= H2 |\n| [*all*](https://example.com/n) | d |\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 3,
+   "link": 3
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-link-bold-punct": {
+  "saved": "|= H1 |= H2 |\n| a [out, *in*!](https://example.com/n) b | d |\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 2,
+   "link": 8
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-strike-inner": {
+  "saved": "|= H1 |= H2 |\n| a *out {~in~} out* b | d |\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 10,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-strike-start": {
+  "saved": "|= H1 |= H2 |\n| *{~in~} out* b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-strike-end": {
+  "saved": "|= H1 |= H2 |\n| a *out {~in~}* | d |\n",
+  "textLength": 13,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-strike-whole": {
+  "saved": "|= H1 |= H2 |\n| *{~all~}* | d |\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 3,
+   "strike": 3
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-bold-strike-punct": {
+  "saved": "|= H1 |= H2 |\n| a *out, {~in~}!* b | d |\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 8,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-italic-underline-inner": {
+  "saved": "|= H1 |= H2 |\n| a /out {_in_} out/ b | d |\n",
+  "textLength": 19,
+  "marks": {
+   "italic": 10,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-italic-underline-start": {
+  "saved": "|= H1 |= H2 |\n| /{_in_} out/ b | d |\n",
+  "textLength": 13,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-italic-underline-end": {
+  "saved": "|= H1 |= H2 |\n| a /out {_in_}/ | d |\n",
+  "textLength": 13,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-italic-underline-whole": {
+  "saved": "|= H1 |= H2 |\n| /{_all_}/ | d |\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 3,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/table-head/nest-italic-underline-punct": {
+  "saved": "|= H1 |= H2 |\n| a /out, {_in_}!/ b | d |\n",
+  "textLength": 17,
+  "marks": {
+   "italic": 8,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/table-head/three-marks": {
+  "saved": "|= H1 |= H2 |\n| x *{/bi{_biu_}/}b* y | d |\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 6,
+   "italic": 5,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/table-head/hard-break": {
+  "refused": [
+   "structure-unspellable"
+  ]
+ },
+ "run/table-head/hard-break-marked": {
+  "refused": [
+   "structure-unspellable"
+  ]
+ },
+ "run/table-head/punctuation": {
+  "saved": "|= H1 |= H2 |\n| Stars * and slashes / and _ underscores ` ticks [brackets] {braces} \\| pipe | d |\n",
+  "textLength": 79,
+  "marks": {},
+  "ignored": []
+ },
+ "run/table-head/unicode": {
+  "saved": "|= H1 |= H2 |\n| Grüße, naïve café; 漢字 🙂 done | d |\n",
+  "textLength": 33,
+  "marks": {},
+  "ignored": []
+ },
+ "run/table-head/leading-space": {
+  "saved": "|= H1 |= H2 |\n| {* starts with space*} | d |\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 18
+  },
+  "ignored": []
+ },
+ "run/table-head/url-text": {
+  "saved": "|= H1 |= H2 |\n| see https://example.com/x?y=1&z=2 now | d |\n",
+  "textLength": 42,
+  "marks": {},
+  "ignored": []
+ },
+ "run/table-head/host-textStyle": {
+  "saved": "|= H1 |= H2 |\n| note [marked]{.text-style color=#c00} end | d |\n",
+  "textLength": 20,
+  "marks": {
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/table-head/host-textStyle-bold": {
+  "saved": "|= H1 |= H2 |\n| note [*marked*]{.text-style color=#c00} end | d |\n",
+  "textLength": 20,
+  "marks": {
+   "bold": 6,
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/table-head/host-comment": {
+  "saved": "|= H1 |= H2 |\n| note [marked]{.comment thread=t7} end | d |\n",
+  "textLength": 20,
+  "marks": {
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/1/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/table-head/host-comment-bold": {
+  "saved": "|= H1 |= H2 |\n| note [*marked*]{.comment thread=t7} end | d |\n",
+  "textLength": 20,
+  "marks": {
+   "bold": 6,
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/1/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/table-head/host-atom": {
+  "saved": "|= H1 |= H2 |\n| Dear []{.placeholder name=first}, welcome. | d |\n",
+  "textLength": 20,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/1/content/0/content/0/content/1",
+    "type": "placeholderToken",
+    "attribute": "label"
+   }
+  ]
+ },
+ "run/table-head/host-atom-marked": {
+  "saved": "|= H1 |= H2 |\n| Dear []{.placeholder name=last} and *bold* | d |\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/callout/bold-inner": {
+  "saved": "{tone=warn}\n::: callout\na *word* b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/callout/bold-whole": {
+  "saved": "{tone=warn}\n::: callout\n*whole run*\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 9
+  },
+  "ignored": []
+ },
+ "run/callout/bold-start": {
+  "saved": "{tone=warn}\n::: callout\n*lead* tail\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/callout/bold-end": {
+  "saved": "{tone=warn}\n::: callout\nhead *last*\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/callout/italic-inner": {
+  "saved": "{tone=warn}\n::: callout\na /word/ b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/callout/italic-whole": {
+  "saved": "{tone=warn}\n::: callout\n/whole run/\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "italic": 9
+  },
+  "ignored": []
+ },
+ "run/callout/italic-start": {
+  "saved": "{tone=warn}\n::: callout\n/lead/ tail\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/callout/italic-end": {
+  "saved": "{tone=warn}\n::: callout\nhead /last/\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/callout/underline-inner": {
+  "saved": "{tone=warn}\n::: callout\na {_word_} b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/callout/underline-whole": {
+  "saved": "{tone=warn}\n::: callout\n{_whole run_}\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "underline": 9
+  },
+  "ignored": []
+ },
+ "run/callout/underline-start": {
+  "saved": "{tone=warn}\n::: callout\n{_lead_} tail\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/callout/underline-end": {
+  "saved": "{tone=warn}\n::: callout\nhead {_last_}\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/callout/strike-inner": {
+  "saved": "{tone=warn}\n::: callout\na {~word~} b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/callout/strike-whole": {
+  "saved": "{tone=warn}\n::: callout\n{~whole run~}\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "strike": 9
+  },
+  "ignored": []
+ },
+ "run/callout/strike-start": {
+  "saved": "{tone=warn}\n::: callout\n{~lead~} tail\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/callout/strike-end": {
+  "saved": "{tone=warn}\n::: callout\nhead {~last~}\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/callout/code-inner": {
+  "saved": "{tone=warn}\n::: callout\na `word` b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/callout/code-whole": {
+  "saved": "{tone=warn}\n::: callout\n`whole run`\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "code": 9
+  },
+  "ignored": []
+ },
+ "run/callout/code-start": {
+  "saved": "{tone=warn}\n::: callout\n`lead` tail\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/callout/code-end": {
+  "saved": "{tone=warn}\n::: callout\nhead `last`\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/callout/highlight-inner": {
+  "saved": "{tone=warn}\n::: callout\na {=word=} b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/callout/highlight-whole": {
+  "saved": "{tone=warn}\n::: callout\n{=whole run=}\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "highlight": 9
+  },
+  "ignored": []
+ },
+ "run/callout/highlight-start": {
+  "saved": "{tone=warn}\n::: callout\n{=lead=} tail\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/callout/highlight-end": {
+  "saved": "{tone=warn}\n::: callout\nhead {=last=}\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/callout/subscript-inner": {
+  "saved": "{tone=warn}\n::: callout\na {,word,} b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/callout/subscript-whole": {
+  "saved": "{tone=warn}\n::: callout\n{,whole run,}\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "subscript": 9
+  },
+  "ignored": []
+ },
+ "run/callout/subscript-start": {
+  "saved": "{tone=warn}\n::: callout\n{,lead,} tail\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/callout/subscript-end": {
+  "saved": "{tone=warn}\n::: callout\nhead {,last,}\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/callout/superscript-inner": {
+  "saved": "{tone=warn}\n::: callout\na {^word^} b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/callout/superscript-whole": {
+  "saved": "{tone=warn}\n::: callout\n{^whole run^}\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "superscript": 9
+  },
+  "ignored": []
+ },
+ "run/callout/superscript-start": {
+  "saved": "{tone=warn}\n::: callout\n{^lead^} tail\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/callout/superscript-end": {
+  "saved": "{tone=warn}\n::: callout\nhead {^last^}\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/callout/link-inner": {
+  "saved": "{tone=warn}\n::: callout\na [word](https://example.com/a) b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/callout/link-whole": {
+  "saved": "{tone=warn}\n::: callout\n[whole run](https://example.com/a)\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "link": 9
+  },
+  "ignored": []
+ },
+ "run/callout/link-start": {
+  "saved": "{tone=warn}\n::: callout\n[lead](https://example.com/a) tail\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/callout/link-end": {
+  "saved": "{tone=warn}\n::: callout\nhead [last](https://example.com/a)\n:::\n",
+  "textLength": 9,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-italic-inner": {
+  "saved": "{tone=warn}\n::: callout\na *out /in/ out* b\n:::\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 10,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-italic-start": {
+  "saved": "{tone=warn}\n::: callout\n*/in/ out* b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-italic-end": {
+  "saved": "{tone=warn}\n::: callout\na *out /in/*\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-italic-whole": {
+  "saved": "{tone=warn}\n::: callout\n*/all/*\n:::\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-italic-punct": {
+  "saved": "{tone=warn}\n::: callout\na *out, /in/!* b\n:::\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 8,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-italic-bold-inner": {
+  "saved": "{tone=warn}\n::: callout\na /out *in* out/ b\n:::\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 2,
+   "italic": 10
+  },
+  "ignored": []
+ },
+ "run/callout/nest-italic-bold-start": {
+  "saved": "{tone=warn}\n::: callout\n/*in* out/ b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/callout/nest-italic-bold-end": {
+  "saved": "{tone=warn}\n::: callout\na /out *in*/\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/callout/nest-italic-bold-whole": {
+  "saved": "{tone=warn}\n::: callout\n/*all*/\n:::\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/callout/nest-italic-bold-punct": {
+  "saved": "{tone=warn}\n::: callout\na /out, *in*!/ b\n:::\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 2,
+   "italic": 8
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-highlight-inner": {
+  "saved": "{tone=warn}\n::: callout\na *out {=in=} out* b\n:::\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 10,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-highlight-start": {
+  "saved": "{tone=warn}\n::: callout\n*{=in=} out* b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-highlight-end": {
+  "saved": "{tone=warn}\n::: callout\na *out {=in=}*\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-highlight-whole": {
+  "saved": "{tone=warn}\n::: callout\n*{=all=}*\n:::\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "highlight": 3
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-highlight-punct": {
+  "saved": "{tone=warn}\n::: callout\na *out, {=in=}!* b\n:::\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 8,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-link-bold-inner": {
+  "saved": "{tone=warn}\n::: callout\na [out *in* out](https://example.com/n) b\n:::\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 2,
+   "link": 10
+  },
+  "ignored": []
+ },
+ "run/callout/nest-link-bold-start": {
+  "saved": "{tone=warn}\n::: callout\n[*in* out](https://example.com/n) b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/callout/nest-link-bold-end": {
+  "saved": "{tone=warn}\n::: callout\na [out *in*](https://example.com/n)\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/callout/nest-link-bold-whole": {
+  "saved": "{tone=warn}\n::: callout\n[*all*](https://example.com/n)\n:::\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "link": 3
+  },
+  "ignored": []
+ },
+ "run/callout/nest-link-bold-punct": {
+  "saved": "{tone=warn}\n::: callout\na [out, *in*!](https://example.com/n) b\n:::\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 2,
+   "link": 8
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-strike-inner": {
+  "saved": "{tone=warn}\n::: callout\na *out {~in~} out* b\n:::\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 10,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-strike-start": {
+  "saved": "{tone=warn}\n::: callout\n*{~in~} out* b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-strike-end": {
+  "saved": "{tone=warn}\n::: callout\na *out {~in~}*\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-strike-whole": {
+  "saved": "{tone=warn}\n::: callout\n*{~all~}*\n:::\n",
+  "textLength": 3,
+  "marks": {
+   "bold": 3,
+   "strike": 3
+  },
+  "ignored": []
+ },
+ "run/callout/nest-bold-strike-punct": {
+  "saved": "{tone=warn}\n::: callout\na *out, {~in~}!* b\n:::\n",
+  "textLength": 12,
+  "marks": {
+   "bold": 8,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-italic-underline-inner": {
+  "saved": "{tone=warn}\n::: callout\na /out {_in_} out/ b\n:::\n",
+  "textLength": 14,
+  "marks": {
+   "italic": 10,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-italic-underline-start": {
+  "saved": "{tone=warn}\n::: callout\n/{_in_} out/ b\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-italic-underline-end": {
+  "saved": "{tone=warn}\n::: callout\na /out {_in_}/\n:::\n",
+  "textLength": 8,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/callout/nest-italic-underline-whole": {
+  "saved": "{tone=warn}\n::: callout\n/{_all_}/\n:::\n",
+  "textLength": 3,
+  "marks": {
+   "italic": 3,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/callout/nest-italic-underline-punct": {
+  "saved": "{tone=warn}\n::: callout\na /out, {_in_}!/ b\n:::\n",
+  "textLength": 12,
+  "marks": {
+   "italic": 8,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/callout/three-marks": {
+  "saved": "{tone=warn}\n::: callout\nx *{/bi{_biu_}/}b* y\n:::\n",
+  "textLength": 10,
+  "marks": {
+   "bold": 6,
+   "italic": 5,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/callout/hard-break": {
+  "saved": "{tone=warn}\n::: callout\nline one\\\nline two\n:::\n",
+  "textLength": 16,
+  "marks": {},
+  "ignored": []
+ },
+ "run/callout/hard-break-marked": {
+  "saved": "{tone=warn}\n::: callout\n*one\\\ntwo*\n:::\n",
+  "textLength": 6,
+  "marks": {
+   "bold": 6
+  },
+  "ignored": []
+ },
+ "run/callout/punctuation": {
+  "saved": "{tone=warn}\n::: callout\nStars * and slashes / and _ underscores ` ticks [brackets] {braces} | pipe\n:::\n",
+  "textLength": 74,
+  "marks": {},
+  "ignored": []
+ },
+ "run/callout/unicode": {
+  "saved": "{tone=warn}\n::: callout\nGrüße, naïve café; 漢字 🙂 done\n:::\n",
+  "textLength": 28,
+  "marks": {},
+  "ignored": []
+ },
+ "run/callout/leading-space": {
+  "saved": "{tone=warn}\n::: callout\n{* starts with space*}\n:::\n",
+  "textLength": 18,
+  "marks": {
+   "bold": 18
+  },
+  "ignored": []
+ },
+ "run/callout/url-text": {
+  "saved": "{tone=warn}\n::: callout\nsee https://example.com/x?y=1&z=2 now\n:::\n",
+  "textLength": 37,
+  "marks": {},
+  "ignored": []
+ },
+ "run/callout/host-textStyle": {
+  "saved": "{tone=warn}\n::: callout\nnote [marked]{.text-style color=#c00} end\n:::\n",
+  "textLength": 15,
+  "marks": {
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/callout/host-textStyle-bold": {
+  "saved": "{tone=warn}\n::: callout\nnote [*marked*]{.text-style color=#c00} end\n:::\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 6,
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/callout/host-comment": {
+  "saved": "{tone=warn}\n::: callout\nnote [marked]{.comment thread=t7} end\n:::\n",
+  "textLength": 15,
+  "marks": {
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/callout/host-comment-bold": {
+  "saved": "{tone=warn}\n::: callout\nnote [*marked*]{.comment thread=t7} end\n:::\n",
+  "textLength": 15,
+  "marks": {
+   "bold": 6,
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/callout/host-atom": {
+  "saved": "{tone=warn}\n::: callout\nDear []{.placeholder name=first}, welcome.\n:::\n",
+  "textLength": 15,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/1",
+    "type": "placeholderToken",
+    "attribute": "label"
+   }
+  ]
+ },
+ "run/callout/host-atom-marked": {
+  "saved": "{tone=warn}\n::: callout\nDear []{.placeholder name=last} and *bold*\n:::\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/bold-inner": {
+  "saved": "> - a *word* b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/bold-whole": {
+  "saved": "> - *whole run*\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "bold": 9
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/bold-start": {
+  "saved": "> - *lead* tail\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/bold-end": {
+  "saved": "> - head *last*\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/italic-inner": {
+  "saved": "> - a /word/ b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/italic-whole": {
+  "saved": "> - /whole run/\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "italic": 9
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/italic-start": {
+  "saved": "> - /lead/ tail\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/italic-end": {
+  "saved": "> - head /last/\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/underline-inner": {
+  "saved": "> - a {_word_} b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/underline-whole": {
+  "saved": "> - {_whole run_}\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "underline": 9
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/underline-start": {
+  "saved": "> - {_lead_} tail\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/underline-end": {
+  "saved": "> - head {_last_}\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/strike-inner": {
+  "saved": "> - a {~word~} b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/strike-whole": {
+  "saved": "> - {~whole run~}\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "strike": 9
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/strike-start": {
+  "saved": "> - {~lead~} tail\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/strike-end": {
+  "saved": "> - head {~last~}\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/code-inner": {
+  "saved": "> - a `word` b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/code-whole": {
+  "saved": "> - `whole run`\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "code": 9
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/code-start": {
+  "saved": "> - `lead` tail\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/code-end": {
+  "saved": "> - head `last`\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/highlight-inner": {
+  "saved": "> - a {=word=} b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/highlight-whole": {
+  "saved": "> - {=whole run=}\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "highlight": 9
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/highlight-start": {
+  "saved": "> - {=lead=} tail\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/highlight-end": {
+  "saved": "> - head {=last=}\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/subscript-inner": {
+  "saved": "> - a {,word,} b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/subscript-whole": {
+  "saved": "> - {,whole run,}\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "subscript": 9
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/subscript-start": {
+  "saved": "> - {,lead,} tail\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/subscript-end": {
+  "saved": "> - head {,last,}\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/superscript-inner": {
+  "saved": "> - a {^word^} b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/superscript-whole": {
+  "saved": "> - {^whole run^}\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "superscript": 9
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/superscript-start": {
+  "saved": "> - {^lead^} tail\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/superscript-end": {
+  "saved": "> - head {^last^}\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/link-inner": {
+  "saved": "> - a [word](https://example.com/a) b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/link-whole": {
+  "saved": "> - [whole run](https://example.com/a)\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "link": 9
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/link-start": {
+  "saved": "> - [lead](https://example.com/a) tail\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/link-end": {
+  "saved": "> - head [last](https://example.com/a)\n> - second item\n",
+  "textLength": 20,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-italic-inner": {
+  "saved": "> - a *out /in/ out* b\n> - second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 10,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-italic-start": {
+  "saved": "> - */in/ out* b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-italic-end": {
+  "saved": "> - a *out /in/*\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-italic-whole": {
+  "saved": "> - */all/*\n> - second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-italic-punct": {
+  "saved": "> - a *out, /in/!* b\n> - second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 8,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-italic-bold-inner": {
+  "saved": "> - a /out *in* out/ b\n> - second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 2,
+   "italic": 10
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-italic-bold-start": {
+  "saved": "> - /*in* out/ b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-italic-bold-end": {
+  "saved": "> - a /out *in*/\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-italic-bold-whole": {
+  "saved": "> - /*all*/\n> - second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-italic-bold-punct": {
+  "saved": "> - a /out, *in*!/ b\n> - second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 2,
+   "italic": 8
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-highlight-inner": {
+  "saved": "> - a *out {=in=} out* b\n> - second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 10,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-highlight-start": {
+  "saved": "> - *{=in=} out* b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-highlight-end": {
+  "saved": "> - a *out {=in=}*\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-highlight-whole": {
+  "saved": "> - *{=all=}*\n> - second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "highlight": 3
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-highlight-punct": {
+  "saved": "> - a *out, {=in=}!* b\n> - second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 8,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-link-bold-inner": {
+  "saved": "> - a [out *in* out](https://example.com/n) b\n> - second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 2,
+   "link": 10
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-link-bold-start": {
+  "saved": "> - [*in* out](https://example.com/n) b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-link-bold-end": {
+  "saved": "> - a [out *in*](https://example.com/n)\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-link-bold-whole": {
+  "saved": "> - [*all*](https://example.com/n)\n> - second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "link": 3
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-link-bold-punct": {
+  "saved": "> - a [out, *in*!](https://example.com/n) b\n> - second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 2,
+   "link": 8
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-strike-inner": {
+  "saved": "> - a *out {~in~} out* b\n> - second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 10,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-strike-start": {
+  "saved": "> - *{~in~} out* b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-strike-end": {
+  "saved": "> - a *out {~in~}*\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-strike-whole": {
+  "saved": "> - *{~all~}*\n> - second item\n",
+  "textLength": 14,
+  "marks": {
+   "bold": 3,
+   "strike": 3
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-bold-strike-punct": {
+  "saved": "> - a *out, {~in~}!* b\n> - second item\n",
+  "textLength": 23,
+  "marks": {
+   "bold": 8,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-italic-underline-inner": {
+  "saved": "> - a /out {_in_} out/ b\n> - second item\n",
+  "textLength": 25,
+  "marks": {
+   "italic": 10,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-italic-underline-start": {
+  "saved": "> - /{_in_} out/ b\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-italic-underline-end": {
+  "saved": "> - a /out {_in_}/\n> - second item\n",
+  "textLength": 19,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-italic-underline-whole": {
+  "saved": "> - /{_all_}/\n> - second item\n",
+  "textLength": 14,
+  "marks": {
+   "italic": 3,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/nest-italic-underline-punct": {
+  "saved": "> - a /out, {_in_}!/ b\n> - second item\n",
+  "textLength": 23,
+  "marks": {
+   "italic": 8,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/three-marks": {
+  "saved": "> - x *{/bi{_biu_}/}b* y\n> - second item\n",
+  "textLength": 21,
+  "marks": {
+   "bold": 6,
+   "italic": 5,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/hard-break": {
+  "saved": "> - line one\\\n>   line two\n> - second item\n",
+  "textLength": 27,
+  "marks": {},
+  "ignored": []
+ },
+ "run/quote-bullet/hard-break-marked": {
+  "saved": "> - *one\\\n>   two*\n> - second item\n",
+  "textLength": 17,
+  "marks": {
+   "bold": 6
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/punctuation": {
+  "saved": "> - Stars * and slashes / and _ underscores ` ticks [brackets] {braces} | pipe\n> - second item\n",
+  "textLength": 85,
+  "marks": {},
+  "ignored": []
+ },
+ "run/quote-bullet/unicode": {
+  "saved": "> - Grüße, naïve café; 漢字 🙂 done\n> - second item\n",
+  "textLength": 39,
+  "marks": {},
+  "ignored": []
+ },
+ "run/quote-bullet/leading-space": {
+  "saved": "> - {* starts with space*}\n> - second item\n",
+  "textLength": 29,
+  "marks": {
+   "bold": 18
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/url-text": {
+  "saved": "> - see https://example.com/x?y=1&z=2 now\n> - second item\n",
+  "textLength": 48,
+  "marks": {},
+  "ignored": []
+ },
+ "run/quote-bullet/host-textStyle": {
+  "saved": "> - note [marked]{.text-style color=#c00} end\n> - second item\n",
+  "textLength": 26,
+  "marks": {
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/host-textStyle-bold": {
+  "saved": "> - note [*marked*]{.text-style color=#c00} end\n> - second item\n",
+  "textLength": 26,
+  "marks": {
+   "bold": 6,
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/quote-bullet/host-comment": {
+  "saved": "> - note [marked]{.comment thread=t7} end\n> - second item\n",
+  "textLength": 26,
+  "marks": {
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/quote-bullet/host-comment-bold": {
+  "saved": "> - note [*marked*]{.comment thread=t7} end\n> - second item\n",
+  "textLength": 26,
+  "marks": {
+   "bold": 6,
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/quote-bullet/host-atom": {
+  "saved": "> - Dear []{.placeholder name=first}, welcome.\n> - second item\n",
+  "textLength": 26,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/0/content/0/content/1",
+    "type": "placeholderToken",
+    "attribute": "label"
+   }
+  ]
+ },
+ "run/quote-bullet/host-atom-marked": {
+  "saved": "> - Dear []{.placeholder name=last} and *bold*\n> - second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/bold-inner": {
+  "saved": "- outer\n  - a *word* b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/bold-whole": {
+  "saved": "- outer\n  - *whole run*\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 9
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/bold-start": {
+  "saved": "- outer\n  - *lead* tail\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/bold-end": {
+  "saved": "- outer\n  - head *last*\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/italic-inner": {
+  "saved": "- outer\n  - a /word/ b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/italic-whole": {
+  "saved": "- outer\n  - /whole run/\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "italic": 9
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/italic-start": {
+  "saved": "- outer\n  - /lead/ tail\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/italic-end": {
+  "saved": "- outer\n  - head /last/\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "italic": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/underline-inner": {
+  "saved": "- outer\n  - a {_word_} b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/underline-whole": {
+  "saved": "- outer\n  - {_whole run_}\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "underline": 9
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/underline-start": {
+  "saved": "- outer\n  - {_lead_} tail\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/underline-end": {
+  "saved": "- outer\n  - head {_last_}\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "underline": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/strike-inner": {
+  "saved": "- outer\n  - a {~word~} b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/strike-whole": {
+  "saved": "- outer\n  - {~whole run~}\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "strike": 9
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/strike-start": {
+  "saved": "- outer\n  - {~lead~} tail\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/strike-end": {
+  "saved": "- outer\n  - head {~last~}\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "strike": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/code-inner": {
+  "saved": "- outer\n  - a `word` b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/code-whole": {
+  "saved": "- outer\n  - `whole run`\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "code": 9
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/code-start": {
+  "saved": "- outer\n  - `lead` tail\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/code-end": {
+  "saved": "- outer\n  - head `last`\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "code": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/highlight-inner": {
+  "saved": "- outer\n  - a {=word=} b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/highlight-whole": {
+  "saved": "- outer\n  - {=whole run=}\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "highlight": 9
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/highlight-start": {
+  "saved": "- outer\n  - {=lead=} tail\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/highlight-end": {
+  "saved": "- outer\n  - head {=last=}\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "highlight": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/subscript-inner": {
+  "saved": "- outer\n  - a {,word,} b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/subscript-whole": {
+  "saved": "- outer\n  - {,whole run,}\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "subscript": 9
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/subscript-start": {
+  "saved": "- outer\n  - {,lead,} tail\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/subscript-end": {
+  "saved": "- outer\n  - head {,last,}\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "subscript": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/superscript-inner": {
+  "saved": "- outer\n  - a {^word^} b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/superscript-whole": {
+  "saved": "- outer\n  - {^whole run^}\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "superscript": 9
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/superscript-start": {
+  "saved": "- outer\n  - {^lead^} tail\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/superscript-end": {
+  "saved": "- outer\n  - head {^last^}\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "superscript": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/link-inner": {
+  "saved": "- outer\n  - a [word](https://example.com/a) b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/link-whole": {
+  "saved": "- outer\n  - [whole run](https://example.com/a)\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "link": 9
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/link-start": {
+  "saved": "- outer\n  - [lead](https://example.com/a) tail\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/link-end": {
+  "saved": "- outer\n  - head [last](https://example.com/a)\n  - second item\n",
+  "textLength": 25,
+  "marks": {
+   "link": 4
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-italic-inner": {
+  "saved": "- outer\n  - a *out /in/ out* b\n  - second item\n",
+  "textLength": 30,
+  "marks": {
+   "bold": 10,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-italic-start": {
+  "saved": "- outer\n  - */in/ out* b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-italic-end": {
+  "saved": "- outer\n  - a *out /in/*\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "bold": 6,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-italic-whole": {
+  "saved": "- outer\n  - */all/*\n  - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-italic-punct": {
+  "saved": "- outer\n  - a *out, /in/!* b\n  - second item\n",
+  "textLength": 28,
+  "marks": {
+   "bold": 8,
+   "italic": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-italic-bold-inner": {
+  "saved": "- outer\n  - a /out *in* out/ b\n  - second item\n",
+  "textLength": 30,
+  "marks": {
+   "bold": 2,
+   "italic": 10
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-italic-bold-start": {
+  "saved": "- outer\n  - /*in* out/ b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-italic-bold-end": {
+  "saved": "- outer\n  - a /out *in*/\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "bold": 2,
+   "italic": 6
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-italic-bold-whole": {
+  "saved": "- outer\n  - /*all*/\n  - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 3,
+   "italic": 3
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-italic-bold-punct": {
+  "saved": "- outer\n  - a /out, *in*!/ b\n  - second item\n",
+  "textLength": 28,
+  "marks": {
+   "bold": 2,
+   "italic": 8
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-highlight-inner": {
+  "saved": "- outer\n  - a *out {=in=} out* b\n  - second item\n",
+  "textLength": 30,
+  "marks": {
+   "bold": 10,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-highlight-start": {
+  "saved": "- outer\n  - *{=in=} out* b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-highlight-end": {
+  "saved": "- outer\n  - a *out {=in=}*\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "bold": 6,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-highlight-whole": {
+  "saved": "- outer\n  - *{=all=}*\n  - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 3,
+   "highlight": 3
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-highlight-punct": {
+  "saved": "- outer\n  - a *out, {=in=}!* b\n  - second item\n",
+  "textLength": 28,
+  "marks": {
+   "bold": 8,
+   "highlight": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-link-bold-inner": {
+  "saved": "- outer\n  - a [out *in* out](https://example.com/n) b\n  - second item\n",
+  "textLength": 30,
+  "marks": {
+   "bold": 2,
+   "link": 10
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-link-bold-start": {
+  "saved": "- outer\n  - [*in* out](https://example.com/n) b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-link-bold-end": {
+  "saved": "- outer\n  - a [out *in*](https://example.com/n)\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "bold": 2,
+   "link": 6
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-link-bold-whole": {
+  "saved": "- outer\n  - [*all*](https://example.com/n)\n  - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 3,
+   "link": 3
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-link-bold-punct": {
+  "saved": "- outer\n  - a [out, *in*!](https://example.com/n) b\n  - second item\n",
+  "textLength": 28,
+  "marks": {
+   "bold": 2,
+   "link": 8
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-strike-inner": {
+  "saved": "- outer\n  - a *out {~in~} out* b\n  - second item\n",
+  "textLength": 30,
+  "marks": {
+   "bold": 10,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-strike-start": {
+  "saved": "- outer\n  - *{~in~} out* b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-strike-end": {
+  "saved": "- outer\n  - a *out {~in~}*\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "bold": 6,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-strike-whole": {
+  "saved": "- outer\n  - *{~all~}*\n  - second item\n",
+  "textLength": 19,
+  "marks": {
+   "bold": 3,
+   "strike": 3
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-bold-strike-punct": {
+  "saved": "- outer\n  - a *out, {~in~}!* b\n  - second item\n",
+  "textLength": 28,
+  "marks": {
+   "bold": 8,
+   "strike": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-italic-underline-inner": {
+  "saved": "- outer\n  - a /out {_in_} out/ b\n  - second item\n",
+  "textLength": 30,
+  "marks": {
+   "italic": 10,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-italic-underline-start": {
+  "saved": "- outer\n  - /{_in_} out/ b\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-italic-underline-end": {
+  "saved": "- outer\n  - a /out {_in_}/\n  - second item\n",
+  "textLength": 24,
+  "marks": {
+   "italic": 6,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-italic-underline-whole": {
+  "saved": "- outer\n  - /{_all_}/\n  - second item\n",
+  "textLength": 19,
+  "marks": {
+   "italic": 3,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/nest-italic-underline-punct": {
+  "saved": "- outer\n  - a /out, {_in_}!/ b\n  - second item\n",
+  "textLength": 28,
+  "marks": {
+   "italic": 8,
+   "underline": 2
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/three-marks": {
+  "saved": "- outer\n  - x *{/bi{_biu_}/}b* y\n  - second item\n",
+  "textLength": 26,
+  "marks": {
+   "bold": 6,
+   "italic": 5,
+   "underline": 3
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/hard-break": {
+  "saved": "- outer\n  - line one\\\n    line two\n  - second item\n",
+  "textLength": 32,
+  "marks": {},
+  "ignored": []
+ },
+ "run/nested-bullet/hard-break-marked": {
+  "saved": "- outer\n  - *one\\\n    two*\n  - second item\n",
+  "textLength": 22,
+  "marks": {
+   "bold": 6
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/punctuation": {
+  "saved": "- outer\n  - Stars * and slashes / and _ underscores ` ticks [brackets] {braces} | pipe\n  - second item\n",
+  "textLength": 90,
+  "marks": {},
+  "ignored": []
+ },
+ "run/nested-bullet/unicode": {
+  "saved": "- outer\n  - Grüße, naïve café; 漢字 🙂 done\n  - second item\n",
+  "textLength": 44,
+  "marks": {},
+  "ignored": []
+ },
+ "run/nested-bullet/leading-space": {
+  "saved": "- outer\n  - {* starts with space*}\n  - second item\n",
+  "textLength": 34,
+  "marks": {
+   "bold": 18
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/url-text": {
+  "saved": "- outer\n  - see https://example.com/x?y=1&z=2 now\n  - second item\n",
+  "textLength": 53,
+  "marks": {},
+  "ignored": []
+ },
+ "run/nested-bullet/host-textStyle": {
+  "saved": "- outer\n  - note [marked]{.text-style color=#c00} end\n  - second item\n",
+  "textLength": 31,
+  "marks": {
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/host-textStyle-bold": {
+  "saved": "- outer\n  - note [*marked*]{.text-style color=#c00} end\n  - second item\n",
+  "textLength": 31,
+  "marks": {
+   "bold": 6,
+   "textStyle": 6
+  },
+  "ignored": []
+ },
+ "run/nested-bullet/host-comment": {
+  "saved": "- outer\n  - note [marked]{.comment thread=t7} end\n  - second item\n",
+  "textLength": 31,
+  "marks": {
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/1/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/nested-bullet/host-comment-bold": {
+  "saved": "- outer\n  - note [*marked*]{.comment thread=t7} end\n  - second item\n",
+  "textLength": 31,
+  "marks": {
+   "bold": 6,
+   "comment": 6
+  },
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/1/content/0/content/0/content/1/marks/0",
+    "type": "comment",
+    "attribute": "resolved"
+   }
+  ]
+ },
+ "run/nested-bullet/host-atom": {
+  "saved": "- outer\n  - Dear []{.placeholder name=first}, welcome.\n  - second item\n",
+  "textLength": 31,
+  "marks": {},
+  "ignored": [
+   {
+    "path": "/content/0/content/0/content/1/content/0/content/0/content/1",
+    "type": "placeholderToken",
+    "attribute": "label"
+   }
+  ]
+ },
+ "run/nested-bullet/host-atom-marked": {
+  "saved": "- outer\n  - Dear []{.placeholder name=last} and *bold*\n  - second item\n",
+  "textLength": 30,
+  "marks": {
+   "bold": 4
+  },
+  "ignored": []
+ }
+}
