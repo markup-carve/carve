@@ -3440,6 +3440,16 @@
       "meaning02": "The 0.1 semantic span extension read `:abbr[...]`, `:time[...]`, `:kbd[...]`, `:var[...]`, `:cite[...]` and `:dfn[...]` as their elements, as U-425 does `:samp[...]`; 0.2 reads that form as an unqualified inline extension (C2-A-124, C2-X-066), except that a registered citation matcher claims `:cite[key]` as a citation (C2-X-058). The span key keeps the element: `abbr`, `time` and `kbd` are core keys (C2-H-075), and a registered semantic span extension writes the others. An attribute block after the bracket stays glued to the span and merges. Rewrite only where the 0.1 host registered the semantic span extension.",
       "toolEntry": "U-449",
       "silent": true
+    },
+    {
+      "id": "U-450",
+      "kind": "rewrite",
+      "group": "upgrade replay",
+      "from": "a <=> b, x >>= 1\n",
+      "to": "a ⇔ b, x >≥ 1\n",
+      "meaning02": "<p>a &lt;=&gt; b, x &gt;&gt;= 1</p> C2-I-115 reads twelve exact arrow runs and C2-I-117 a comparison sign only as its exact run, so `<=>` and the sign inside `>>=`, `<<=` or `>==` stay text, and a run of three hyphens or equals signs beside `<` or `>` is a long arrow; 0.1 wrote `⇔`, `≥` or `≤` for them and split longer runs into dashes and shorter arrows. The characters 0.1 wrote for the run keep its HTML; where they would form a 0.2 arrow or sign again, a backslash keeps them text (C2-I-010). Every such run of the document is written, outside code; the tool writes them only when the complete 0.1 and 0.2 HTML compare equal. U-430 and U-115 escape a single run instead.",
+      "toolEntry": "U-450",
+      "silent": true
     }
   ],
   "tree": [

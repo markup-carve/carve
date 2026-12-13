@@ -7,7 +7,7 @@ description: "Upgrading from 0.1: *** is the only thematic break; hyphen runs fo
 # Thematic breaks and typography {#breaks}
 
 ::: info What changes for you
-`***` is the only thematic break in 0.2. A line of hyphens or underscores that was a break in 0.1 is read as text, and hyphen runs in text follow the dash rule. A few smart quotes open or close differently.
+`***` is the only thematic break in 0.2. A line of hyphens or underscores that was a break in 0.1 is read as text, and hyphen runs in text follow the dash rule. A few smart quotes open or close differently, and an arrow or comparison run that 0.1 read differently is written as the characters 0.1 wrote.
 
 **What to do:** Run `carve upgrade --check`, then `--write`: it rewrites the breaks to `***` and respells the affected quotes. Nothing on this page needs a decision by hand.
 :::
@@ -175,6 +175,20 @@ a ----------- b
 ```
 ```crv
 a ———– b
+```
+:::
+
+**U-450** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `a <=> b, x >>= 1`
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
+::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
+a <=> b, x >>= 1
+```
+```crv
+a ⇔ b, x >≥ 1
 ```
 :::
 
