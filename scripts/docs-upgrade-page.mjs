@@ -175,6 +175,18 @@ const specLine = (ids) => ids.length ? [`<small>Spec: ${ids.join(', ')}</small>`
 
 const sampleMarker = (kind, reason) => `<!-- carve-sample ${JSON.stringify({ [kind]: reason })} -->`
 
+function oldSample(source) {
+  const shown = `${visible(source.endsWith('\n') ? source.slice(0, -1) : source)}\n`
+  const options = {}
+  if (lint(shown).length) options.lint = '0.1 source demonstrates a spelling the 0.2 linter reports'
+  try {
+    if (format(shown) !== shown) options.fmtSkip = '0.1 source is shown before the upgrade rewrite'
+  } catch {
+    options.fmtSkip = '0.1 source is shown before the upgrade rewrite'
+  }
+  return `${Object.keys(options).length ? `<!-- carve-sample ${JSON.stringify(options)} -->\n` : ''}${fenced('crv', source)}`
+}
+
 // The 0.2 side is the upgrade output as `carve fmt` writes it, checked the way docs:samples:check reads it.
 // A sample that fmt refuses or that still lints needs a reason in `samples` of the config, usually a ticket.
 function upgradedSample(row, reasons, errors) {
@@ -263,9 +275,11 @@ function renderRow(row, cells, heading, reasons, errors, links, notes) {
   if (from && right) {
     // markdown-it-container closes at any colon run as long as its opener, fences included.
     const colons = ':'.repeat(Math.max(2, ...`${from}\n${right}`.split('\n').map((line) => /^\s*(:*)/.exec(line)[1].length)) + 1)
-    out.push(`${colons} compare no-render`, fenced('text', from), right, colons, '')
+    out.push(`${colons} compare no-render`, oldSample(from))
+    if (visible(from) !== from) out.push('<!-- HTML reflects the original control characters, shown above as U+ labels. -->')
+    out.push(right, colons, '')
   }
-  else if (from) out.push(fenced('text', from), '')
+  else if (from) out.push(oldSample(from), '')
   out.push(...specLine(ids))
   return out.join('\n')
 }

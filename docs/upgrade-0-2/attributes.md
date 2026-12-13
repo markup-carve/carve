@@ -21,7 +21,8 @@ An attribute line applies only to the block on the next line, and an attribute b
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 {.note}
 
 Paragraph.
@@ -37,7 +38,8 @@ Paragraph.
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {.a
  .b}
 Paragraph.
@@ -53,7 +55,8 @@ Paragraph.
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - a
 {.x}
 - b
@@ -73,7 +76,8 @@ Paragraph.
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 Paragraph.
 
 {.x}
@@ -88,7 +92,8 @@ Paragraph.
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {.a}{#b}
 Paragraph.
 ```
@@ -102,7 +107,8 @@ Paragraph.
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {.a #b}
 Paragraph.
 
@@ -119,7 +125,8 @@ Paragraph.
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 - {k}
 ```
 ```crv
@@ -134,7 +141,8 @@ Paragraph.
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 > {k}
 t
 ```
@@ -152,7 +160,8 @@ t
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 :: t
 : {empty}
 ```
@@ -169,7 +178,7 @@ t
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 []{:r lang}
 ```
 ```crv
@@ -184,7 +193,8 @@ t
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - a
   {.k}
 # H
@@ -203,7 +213,8 @@ t
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {.a
 	.b}
 
@@ -222,7 +233,8 @@ paragraph
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 # H {#id .cls}
 ```
 ```crv
@@ -237,7 +249,8 @@ paragraph
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 a {#id} b
 ```
 ```crv
@@ -252,7 +265,8 @@ a \{#id} b
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. An empty value adds no class, so no element carries `class=""`: `<p>p</p>`. No 0.2 source writes the empty attribute.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {class=""}
 p
 ```
@@ -268,7 +282,8 @@ p
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. A link carries no `rel` when nobody gives a word: `<a href="/u">x</a>`. No 0.2 source writes the empty attribute.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 [x](/u){rel=""}
 ```
 ```text
@@ -283,7 +298,8 @@ p
 **What to do:** Nothing; keep the source as it is.
 
 :::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {CLASS=z}
 ::: |
 verse

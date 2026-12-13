@@ -23,7 +23,8 @@ The writer escape rules get one data-driven procedure after 0.2.0 ([#6579](https
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 = 4 is the answer
 and more.
 ```
@@ -38,7 +39,8 @@ and more.
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 # Heading
   indented text
 ```
@@ -54,7 +56,7 @@ indented text
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 a. one
 b. two
 ```
@@ -69,7 +71,8 @@ b\. two
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 :::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 ::: > "T"
 quoted
 :::
@@ -89,7 +92,8 @@ quoted
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-````text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+````crv
 ```=html "T"
 <b>x</b>
 ```
@@ -108,7 +112,8 @@ quoted
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 :: term
   more term text
 : first description
@@ -127,7 +132,8 @@ more term text
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 | a | b |
 ^ first
   ^ second
@@ -145,7 +151,8 @@ more term text
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 | a | b | {.r}
 ```
 <!-- carve-sample {"lint":"the 0.1 source is reported too (table-shaped-paragraph)"} -->
@@ -159,7 +166,8 @@ more term text
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - item
 
  second paragraph
@@ -176,7 +184,8 @@ second paragraph
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 # My Heading
 
 See [My Heading][] and [the text][My Heading].
@@ -193,7 +202,7 @@ See [My Heading][] and \[the text]\[My Heading].
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 See [the text][a long
 label] here.
 
@@ -213,7 +222,7 @@ label] here.
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 See [x][^n].
 
 [^n]: Note.
@@ -231,7 +240,8 @@ See \[x]\[^n].
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 See [*b* and /i/][nope] and [`c`][].
 ```
 <!-- carve-sample {"lint":"the 0.1 source has the same finding: the sample is a fragment"} -->
@@ -245,7 +255,7 @@ See [\*b\* and \/i\/][nope] and [\`c\`][].
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+```crv
 . first
 . second
 ```
@@ -262,7 +272,7 @@ See [\*b\* and \/i\/][nope] and [\`c\`][].
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 a{--}b and --flag
 ```
 ```crv
@@ -275,7 +285,7 @@ a--b and -\-flag
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 1. [ ] x
 ```
 ```crv
@@ -288,7 +298,7 @@ a--b and -\-flag
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 [text]
 
 [text]: /u
@@ -306,7 +316,8 @@ a--b and -\-flag
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {%
 %}x
 ```
@@ -323,7 +334,7 @@ a--b and -\-flag
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 x^[]
 ```
 ```crv
@@ -338,7 +349,7 @@ x^\[]
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 \</#x>
 ```
 ```crv
@@ -353,7 +364,7 @@ x^\[]
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 [{^]^}
 ```
 ```crv
@@ -368,7 +379,8 @@ x^\[]
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 ![a][nope]
 ^ cap
 ```
@@ -386,7 +398,7 @@ x^\[]
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 :+-:
 ```
 ```crv
@@ -401,7 +413,7 @@ x^\[]
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 d[^]{}
 ```
 ```crv
@@ -416,7 +428,8 @@ d[\^]{}
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 > a
  ^ cap
 ```
@@ -433,7 +446,7 @@ d[\^]{}
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 ![alt](u)
 ^ %% hidden
 ```
@@ -450,7 +463,8 @@ d[\^]{}
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 |{>.c} a |
 ```
 ```crv
@@ -465,7 +479,8 @@ d[\^]{}
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 |{>}{^} a |
 ```
 ```crv
@@ -480,7 +495,8 @@ d[\^]{}
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 a /b {+c/ d+}
 ```
 ```crv

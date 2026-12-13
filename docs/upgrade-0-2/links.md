@@ -21,7 +21,8 @@ Definitions stand at column 0 outside quotes and items, and a duplicate definiti
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 > See [ref][].
 >
 > [ref]: https://example.com
@@ -42,7 +43,8 @@ Outside [ref][].
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 Text [a][].
 
  [a]: /u
@@ -59,7 +61,8 @@ Text [a][].
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 [a]: /one
 [a]: /two
 
@@ -77,7 +80,8 @@ Text [a][].
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 *[HTML]: First
 *[HTML]: Second
 
@@ -95,7 +99,8 @@ HTML here.
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 See [^n](/u).
 
 [^n]: Note.
@@ -118,7 +123,8 @@ See [^n](/u).
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The tool replaces a consumed definition with `{% %}` and releases a following colon when the complete HTML check passes. Review other shapes.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 * [d]:
 ```
 ```html
@@ -135,7 +141,8 @@ See [^n](/u).
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the definition.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 [r]:
 ```
 ```html
@@ -150,7 +157,8 @@ See [^n](/u).
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the quote.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 > [f]:
 ```
 ```html
@@ -165,7 +173,8 @@ See [^n](/u).
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the unresolved reference.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 [\[][]
 ```
 ```text
@@ -180,7 +189,8 @@ See [^n](/u).
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 ![][a
 b]
 ```
@@ -196,9 +206,10 @@ b]
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+```crv
 [](⟨U+202E⟩javascript:)
 ```
+<!-- HTML reflects the original control characters, shown above as U+ labels. -->
 ```text
 <p><a href=""></a></p> The same holds for an authored attribute that is no URL sink: `*x*{k="⟨U+202E⟩javascript:x"}` writes `<strong k="">`, where 0.1 wrote the value, since C2-H-161 removes the characters of `probe_removes` before it tests the scheme of any authored value. Without the control both engines write the value empty. No spelling keeps the 0.1 HTML.
 ```
@@ -211,7 +222,7 @@ b]
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+```crv
 [][@a]
 ```
 ```html
@@ -226,7 +237,7 @@ b]
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+```crv
 ![
 ]()
 ```
@@ -243,7 +254,7 @@ b]
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+```crv
 []( )
 ```
 ```html
@@ -258,7 +269,8 @@ b]
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 [@]: y
 ```
 ```crv
@@ -273,7 +285,8 @@ b]
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the cross-reference display.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 # *Setup*
 
 See </#Setup>.
@@ -290,7 +303,8 @@ C2-H-095 and C2-H-096 render a resolved cross-reference with the heading plain t
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the title; joining it onto one line gives a link whose title holds a space instead of the line break.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 [a](/u "t
 u")
 ```
@@ -306,7 +320,8 @@ The tail holds a line break and is no tail (C2-I-069), so the source is paragrap
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 [\^][]
 ```
 <!-- carve-sample {"lint":"the 0.1 source has the same finding: the sample is a fragment"} -->
@@ -322,7 +337,8 @@ The tail holds a line break and is no tail (C2-I-069), so the source is paragrap
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Write an empty comment in the nested item and a blank line before the colon: the structure is the 0.1 one, but the colon is `<p>:</p>` where 0.1 wrote it bare (U-019).
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 * * [d]: u
   :
 ```
@@ -340,7 +356,7 @@ The tail holds a line break and is no tail (C2-I-069), so the source is paragrap
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 [t][a	b]
 
 [a b]: /u
@@ -360,7 +376,8 @@ The tail holds a line break and is no tail (C2-I-069), so the source is paragrap
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 > # Quoted
 
 [Quoted][]
@@ -379,9 +396,10 @@ The tail holds a line break and is no tail (C2-I-069), so the source is paragrap
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 [t](u⟨U+202F⟩v)
 ```
+<!-- HTML reflects the original control characters, shown above as U+ labels. -->
 ```crv
 \[t](u⟨U+202F⟩v)
 ```
@@ -394,11 +412,12 @@ The tail holds a line break and is no tail (C2-I-069), so the source is paragrap
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 [a]: ⟨U+202F⟩/u
 
 [a][]
 ```
+<!-- HTML reflects the original control characters, shown above as U+ labels. -->
 <!-- carve-sample {"lint":"the 0.1 source has the same finding: the sample is a fragment"} -->
 ```crv
 \[a]: ⟨U+202F⟩/u
@@ -414,7 +433,8 @@ The tail holds a line break and is no tail (C2-I-069), so the source is paragrap
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[x]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]{.a}
 ```
 ```crv
@@ -429,7 +449,7 @@ The tail holds a line break and is no tail (C2-I-069), so the source is paragrap
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 [^ ]: x
 
 a[^ ]
@@ -448,7 +468,7 @@ a[^blank]
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 {#t}
 ![a](u)
 ^ #y#
@@ -471,7 +491,8 @@ a[^blank]
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Merged and written as one block in the fixed order, `<p>[x][no]{#i .c}</p>`, so the HTML is a function of the tree; candidate 7 had restored the typed form from a sidecar fact, which is gone. Review.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 [x][no]{.c}{#i}
 ```
 ```text
@@ -486,7 +507,7 @@ a[^blank]
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 *[HTML]:  Hyper Text
 
 HTML
@@ -503,7 +524,8 @@ HTML
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 # Intro
 
 See </#intro>.
@@ -520,7 +542,8 @@ See </#Intro>.
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 *[A]: B
   x
 ```
@@ -536,7 +559,7 @@ x
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[x]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}]{.a}
 ```
 <!-- carve-sample {"lint":"the attribute block is intentionally literal text after both brackets are escaped at the old shared depth cap"} -->

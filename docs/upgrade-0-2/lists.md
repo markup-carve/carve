@@ -21,7 +21,8 @@ Blank lines and indentation decide the shape of a list in 0.2. The broad 0.1 `+`
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - step one
 +
 > a note
@@ -40,7 +41,8 @@ Blank lines and indentation decide the shape of a list in 0.2. The broad 0.1 `+`
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. `- a`, a blank line, `  second`, `- b` keeps `second` in the item, but as `<p>second</p>` where 0.1 wrote it bare (U-019).
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - a
 +
 second
@@ -61,7 +63,8 @@ second
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-````text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+````crv
 - +
   ```
   code
@@ -81,7 +84,7 @@ second
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 - a
 
   second
@@ -101,7 +104,8 @@ second
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - # Heading
   more
 - b
@@ -122,7 +126,7 @@ second
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 {loose}
 - a
 - b
@@ -139,7 +143,7 @@ second
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+```crv
 {loose}
 - Note text.
 ```
@@ -153,7 +157,8 @@ second
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - item text
  3. child
 ```
@@ -169,7 +174,7 @@ second
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. `{start=1234567890}` above `. x` keeps the number only as an HTML attribute, since the tree starts at 1.
 
 ::: compare no-render
-```text
+```crv
 1234567890. x
 ```
 ```crv
@@ -185,7 +190,8 @@ second
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - a
 %%%
 x
@@ -207,7 +213,7 @@ x
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+```crv
 - a
 
 
@@ -229,7 +235,8 @@ x
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - one
 * two
 ```
@@ -248,7 +255,8 @@ x
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - a
 %% c
 - b
@@ -266,7 +274,7 @@ x
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+```crv
 A. Smith went home.
 
 A.  one
@@ -286,7 +294,7 @@ B.  two
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 - [ ] a
 - b
 ```
@@ -304,7 +312,7 @@ B.  two
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+```crv
 II. Background
 ```
 ```html
@@ -317,7 +325,8 @@ II. Background
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
   - a
 - b
 ```
@@ -334,7 +343,7 @@ II. Background
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+```crv
 - > +
 ```
 ```crv
@@ -347,7 +356,8 @@ II. Background
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review task HTML.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 - [ ] +
 ```
 ```text
@@ -364,7 +374,8 @@ II. Background
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The tool checks removal of the marker-padding tab against the complete HTML.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - 	e
 ```
 ```html
@@ -381,7 +392,7 @@ II. Background
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+```crv
 - [x] a  h
 ```
 ```html
@@ -398,7 +409,8 @@ II. Background
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Where one space after the bullet keeps the complete 0.1 HTML, U-434 writes it.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 -  [ ] q
 ```
 ```html
@@ -415,7 +427,7 @@ II. Background
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+```crv
 -{k} {#h}
 ```
 ```html
@@ -432,7 +444,8 @@ II. Background
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {start=9}
 3. x
 ```
@@ -448,7 +461,8 @@ II. Background
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - a
   * w
   1. v
@@ -471,7 +485,8 @@ II. Background
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 v.  x
 vi.  y
 ```
@@ -490,7 +505,8 @@ vi.  y
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 i.  x
 j.  y
 ```
@@ -509,7 +525,8 @@ j.  y
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 i) one
 j) two
 ```
@@ -528,7 +545,8 @@ j) two
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 v) one
 vi) two
 ```
@@ -547,7 +565,8 @@ vi) two
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 -   [ ] a
 ```
 ```crv
@@ -560,7 +579,8 @@ vi) two
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 - +
   %% c
 after
@@ -577,7 +597,8 @@ after
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
    1. inner
 1. outer
 lazy
@@ -597,7 +618,7 @@ lazy
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. No 0.2 source writes the paragraph bare, so a style or script that expects the `<img>` directly in `<li>` or `<dd>` finds a `<p>` around it.
 
 ::: compare no-render
-```text
+```crv
 - ![a](a.png)
   ![b](b.png)
 - c

@@ -19,7 +19,8 @@ description: "Upgrading from 0.1: # headings read as before; = headings are new,
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 # One
 # Two
 ```
@@ -38,7 +39,8 @@ description: "Upgrading from 0.1: # headings read as before; = headings are new,
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 # 	%%h
 ```
 ```html
@@ -55,7 +57,8 @@ description: "Upgrading from 0.1: # headings read as before; = headings are new,
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 # 	x
 ```
 ```html
@@ -72,9 +75,11 @@ description: "Upgrading from 0.1: # headings read as before; = headings are new,
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 # T⟨U+000D⟩b
 ```
+<!-- HTML reflects the original control characters, shown above as U+ labels. -->
 ```html
 <section id="T-b">
   <h1>T⟨U+000D⟩b</h1>
@@ -89,7 +94,8 @@ description: "Upgrading from 0.1: # headings read as before; = headings are new,
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 # A </#A>
 ```
 ```crv

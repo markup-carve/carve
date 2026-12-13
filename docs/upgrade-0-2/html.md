@@ -21,7 +21,7 @@ Raw HTML passthrough was a trusted-content default in 0.1: a host that rendered 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-````text
+````crv
 ```=html
 <b>x</b>
 ```
@@ -37,7 +37,7 @@ Raw HTML passthrough was a trusted-content default in 0.1: a host that rendered 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+```crv
 a `<b>x</b>`{=html} b
 ```
 ```html
@@ -50,7 +50,8 @@ a `<b>x</b>`{=html} b
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 a <b>bold</b> tag
 ```
 ```html
@@ -67,9 +68,10 @@ a <b>bold</b> tag
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the replacement character.
 
 ::: compare no-render
-```text
+```crv
 c⟨U+007F⟩d
 ```
+<!-- HTML reflects the original control characters, shown above as U+ labels. -->
 ```text
 <p>c�d</p> C2-H-176 replaces a rejected control character such as U+007F, U+000B, or U+0085 with U+FFFD in HTML text; 0.1 wrote the character itself, `<p>c` U+007F `d</p>`. The example holds U+007F, since the map holds no escaped character and JSON has no unescaped U+000B.
 ```
@@ -82,7 +84,7 @@ c⟨U+007F⟩d
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Rename the attribute.
 
 ::: compare no-render
-```text
+```crv
 [t]{data-carve-raw=html}
 ```
 ```text
@@ -97,7 +99,7 @@ c⟨U+007F⟩d
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Also on `<tbody>` and `<tr>`, and not on the bare `<img>`, the stanza `<p>` or the footnote `<li>`. Update readers of `data-source-line`.
 
 ::: compare no-render
-```text
+```crv
 | a | b |
 ```
 ```text
@@ -116,7 +118,8 @@ c⟨U+007F⟩d
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The generated value replaces it: `<p data-source-line="1">`. Without the option both write 99. Rename the authored key.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {data-source-line="99"}
 p
 ```
@@ -132,7 +135,8 @@ p
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. No placeholder word: a construct writes its plain text, behind the mark of its kind (`# `, `> `, `- `, `[img: ALT]`, so `[img: ]` for an empty alt), and an empty one writes nothing. Further degraded forms that differ, by input: A-18 `[](/u)` writes no text, and its paragraph renders nothing; A-19 `{#note#}` gives no text, where 0.1 wrote `note`; A-22 `#tag` is text without `<span class="tag">`; A-23 a caption is one more paragraph, `<p>[img: x]</p>` and `<p>cap</p>`, where 0.1 wrote `[img: x] cap`; A-24 the lines of a line block are paragraphs, and a hard-break block joins its lines with spaces, where 0.1 wrote `<br>`; A-25 `:: x` and `: y` give `<p>x</p>` and `<p>y</p>`, where 0.1 wrote `x<br>` and `- y`; A-26 `\| a \| < \|` gives `a`, where 0.1 wrote `a \| `; A-30 a code block is one paragraph holding its line breaks, where 0.1 wrote `<br>`; A-31 under `article` an empty div and an empty quote are written, since the profile admits them, where 0.1 wrote nothing; A-32 under `article` a raw block is a paragraph of its value, where 0.1 wrote a code block with the format as its language. Review pages rendered under a profile.
 
 :::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 :::
 :::
 ```
@@ -150,7 +154,7 @@ p
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. `{name}` is the only placeholder; a template that holds any other is refused with `CarveOptionError`, so no link goes to a literal `{user}`. Write `{name}`.
 
 ::: compare no-render
-```text
+```crv
 @alice and #news
 ```
 ```text
