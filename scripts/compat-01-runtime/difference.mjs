@@ -198,6 +198,8 @@ function absorbedLines(source, before, after) {
     const found = []
     for (let i = 0; i < line.length; i++) {
       if (line[i] === ' ' || (i > 0 && line[i - 1] !== ' ')) continue
+      // Only a line that would open a block can become lazy text; plain text moves by ownership.
+      if (!/^(?:[#>|[{:^*+=-]|\d+[.)])/.test(line.slice(i))) continue
       const rest = escapeHtml(line.slice(i).trimEnd())
       if (rest && after.includes(`\n${rest}`) && !before.includes(`\n${rest}`)) found.push(line.slice(i))
     }
