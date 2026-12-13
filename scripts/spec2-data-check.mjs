@@ -650,6 +650,13 @@ for (const row of cli.flags ?? []) {
   if ((row.kind === 'enum') !== (row.values !== undefined)) fail(`${where}: values belong to an enum flag and only to one`)
 }
 for (const flag of listed.keys()) if (!(cli.flags ?? []).some(row => row.name === flag)) fail(`tooling.md: --${flag} is not in cli.json flags`)
+// The texts of `--help` are for users: no clause ids, and an override only for a command that takes the flag (C2-T-049 lends flags).
+for (const list of ['commands', 'flags', 'engine_flags']) for (const row of cli[list] ?? []) {
+  const where = `cli.json ${list} ${row.name}`
+  for (const text of [row.help, ...Object.values(row.help_for ?? {})]) if (/\bC2-[A-Z]-\d/.test(text ?? '')) fail(`${where}: the help text names a clause`)
+  const lent = (cli.commands ?? []).filter(entry => row.commands?.includes(entry.flags_of)).map(entry => entry.name)
+  for (const command of Object.keys(row.help_for ?? {})) if (![...row.commands, ...lent].includes(command)) fail(`${where}: help_for names ${command}, which does not take the flag`)
+}
 // The Value and Meaning cells of each flag table against its row: kind, values, default, repeatable, short form and option.
 const tick = String.fromCharCode(96)
 const valueCell = row => {

@@ -5,6 +5,7 @@
       "name": "ast",
       "specified": true,
       "expands": true,
+      "help": "Print the document tree as JSON",
       "clauses": [
         "C2-A-012",
         "C2-T-018",
@@ -15,6 +16,7 @@
       "name": "diagnostics",
       "specified": true,
       "expands": true,
+      "help": "Report what the parser found, without lint rules",
       "clauses": [
         "C2-T-032"
       ]
@@ -24,6 +26,7 @@
       "specified": true,
       "expands": true,
       "flags_of": "lint",
+      "help": "Apply the fixes that lint offers, as lint --fix does",
       "clauses": [
         "C2-T-049",
         "C2-T-050"
@@ -33,6 +36,7 @@
       "name": "flatten",
       "specified": true,
       "expands": true,
+      "help": "Print the source with its includes expanded",
       "clauses": [
         "C2-T-047",
         "C2-T-048"
@@ -42,6 +46,7 @@
       "name": "fmt",
       "specified": true,
       "expands": false,
+      "help": "Print the source in canonical form, or rewrite the files with --write",
       "clauses": [
         "C2-W-100",
         "C2-T-030"
@@ -51,6 +56,7 @@
       "name": "import",
       "specified": true,
       "expands": false,
+      "help": "Convert another format to Carve source",
       "clauses": [
         "C2-M-001",
         "C2-T-033",
@@ -62,6 +68,7 @@
       "name": "lint",
       "specified": true,
       "expands": true,
+      "help": "Report likely mistakes in Carve source",
       "clauses": [
         "C2-W-103",
         "C2-T-031"
@@ -71,6 +78,7 @@
       "name": "merge",
       "specified": true,
       "expands": false,
+      "help": "Merge two edited versions of a file with their common base",
       "clauses": [
         "C2-T-065"
       ]
@@ -79,6 +87,7 @@
       "name": "migrate-ast",
       "specified": true,
       "expands": false,
+      "help": "Convert an older JSON tree to the current tree format",
       "clauses": [
         "C2-A-180",
         "C2-T-036"
@@ -88,6 +97,7 @@
       "name": "render",
       "specified": true,
       "expands": true,
+      "help": "Render Carve to HTML or another output format",
       "clauses": [
         "C2-H-137",
         "C2-T-025"
@@ -97,6 +107,7 @@
       "name": "upgrade",
       "specified": false,
       "expands": false,
+      "help": "Rewrite Carve 0.1 source as 0.2",
       "clauses": [
         "C2-T-003"
       ]
@@ -119,6 +130,7 @@
         "google-docs"
       ],
       "option": "adapter",
+      "help": "Editor that wrote the HTML (default: generic)",
       "clauses": [
         "C2-T-010",
         "C2-M-102"
@@ -131,6 +143,7 @@
       ],
       "kind": "switch",
       "option": "alignTables",
+      "help": "Pad table cells to the width of their column",
       "clauses": [
         "C2-T-010",
         "C2-W-118"
@@ -145,6 +158,7 @@
       "kind": "code",
       "channel": "render-loss",
       "repeatable": true,
+      "help": "Accept this loss code; repeatable",
       "clauses": [
         "C2-T-027",
         "C2-H-204"
@@ -157,6 +171,7 @@
       ],
       "kind": "switch",
       "default": false,
+      "help": "Write nothing; show the first changed line and exit 1 if a file differs",
       "clauses": [
         "C2-W-100",
         "C2-T-030"
@@ -169,6 +184,7 @@
       ],
       "kind": "switch",
       "default": false,
+      "help": "Write nothing; show the changes as a unified diff",
       "clauses": [
         "C2-W-100",
         "C2-T-030"
@@ -181,6 +197,7 @@
       ],
       "kind": "switch",
       "default": false,
+      "help": "Wrap the tree in an envelope that names its format version",
       "clauses": [
         "C2-A-012"
       ]
@@ -194,6 +211,7 @@
         "render"
       ],
       "kind": "json",
+      "help": "Renderer options of the standard extensions, by extension name",
       "clauses": [
         "C2-T-010"
       ]
@@ -208,6 +226,7 @@
       ],
       "kind": "json",
       "option": "extensions",
+      "help": "Standard extensions to turn on",
       "clauses": [
         "C2-T-010"
       ]
@@ -219,6 +238,7 @@
       ],
       "kind": "switch",
       "default": false,
+      "help": "Print the source with the available fixes applied",
       "clauses": [
         "C2-T-049",
         "C2-T-050"
@@ -234,6 +254,7 @@
         "html",
         "bbcode"
       ],
+      "help": "Input format; required",
       "clauses": [
         "C2-T-033",
         "C2-T-076"
@@ -247,6 +268,7 @@
       ],
       "kind": "switch",
       "default": false,
+      "help": "Read the files as JSON trees instead of Carve source",
       "clauses": [
         "C2-A-188",
         "C2-W-102",
@@ -270,6 +292,7 @@
         "ascii-strict-lower"
       ],
       "option": "headingIds",
+      "help": "How heading ids are generated (default: keep-case)",
       "clauses": [
         "C2-T-010",
         "C2-H-131"
@@ -282,6 +305,7 @@
       ],
       "kind": "count",
       "option": "headingShift",
+      "help": "Move headings down by this many levels, 0 to 5 (default: 0)",
       "clauses": [
         "C2-T-010",
         "C2-H-208",
@@ -305,6 +329,7 @@
       "kind": "switch",
       "default": false,
       "short": "-h",
+      "help": "Show this help",
       "clauses": [
         "C2-T-007"
       ]
@@ -316,6 +341,7 @@
       ],
       "kind": "string",
       "option": "idPrefix",
+      "help": "Put this text before every id in the HTML",
       "clauses": [
         "C2-T-010",
         "C2-H-223"
@@ -328,6 +354,7 @@
       ],
       "kind": "file",
       "repeatable": true,
+      "help": "Leave out the findings of this file; repeatable",
       "clauses": [
         "C2-T-009",
         "C2-T-052"
@@ -343,6 +370,7 @@
         "render"
       ],
       "kind": "path",
+      "help": "Directory that includes may read from",
       "clauses": [
         "C2-N-004",
         "C2-T-018"
@@ -358,6 +386,7 @@
       ],
       "kind": "switch",
       "default": true,
+      "help": "Expand includes (on by default)",
       "clauses": [
         "C2-N-004",
         "C2-T-018"
@@ -372,6 +401,10 @@
       ],
       "kind": "switch",
       "default": false,
+      "help": "Print the findings as a JSON report",
+      "help_for": {
+        "merge": "Print the merge result as JSON"
+      },
       "clauses": [
         "C2-T-021",
         "C2-T-065"
@@ -384,6 +417,7 @@
       ],
       "kind": "json",
       "option": "labels",
+      "help": "Replace generated texts such as \"Footnotes\"",
       "clauses": [
         "C2-T-010",
         "C2-H-137"
@@ -396,6 +430,7 @@
       ],
       "kind": "switch",
       "option": "listTable",
+      "help": "Import tables with block content in their cells as list tables",
       "clauses": [
         "C2-T-010",
         "C2-M-112"
@@ -408,6 +443,7 @@
       ],
       "kind": "switch",
       "default": false,
+      "help": "Print a compact summary, grouped by rule",
       "clauses": [
         "C2-T-062"
       ]
@@ -420,6 +456,7 @@
       ],
       "kind": "count",
       "default": 100,
+      "help": "Losses to keep per file (default: 100)",
       "clauses": [
         "C2-T-029",
         "C2-H-205"
@@ -436,6 +473,7 @@
         "static"
       ],
       "option": "mode",
+      "help": "HTML for an interactive page or a static one (default: interactive)",
       "clauses": [
         "C2-T-010",
         "C2-H-137"
@@ -448,6 +486,7 @@
       ],
       "kind": "switch",
       "option": "normalize",
+      "help": "Write one standard spelling where fmt would keep the author's",
       "clauses": [
         "C2-T-010",
         "C2-W-127"
@@ -463,6 +502,7 @@
       ],
       "kind": "path",
       "short": "-o",
+      "help": "Write the result to this file instead of standard output",
       "clauses": [
         "C2-T-053"
       ]
@@ -474,6 +514,7 @@
       ],
       "kind": "json",
       "option": "platforms",
+      "help": "Platforms whose lint rules to turn on, such as [\"github\"]",
       "clauses": [
         "C2-T-010",
         "C2-W-109"
@@ -486,6 +527,7 @@
       ],
       "kind": "switch",
       "default": true,
+      "help": "Include source positions (on by default)",
       "clauses": [
         "C2-T-005"
       ]
@@ -503,6 +545,7 @@
         "minimal"
       ],
       "option": "profile",
+      "help": "Limit what the document may use (default: full)",
       "clauses": [
         "C2-T-010",
         "C2-H-163"
@@ -516,6 +559,10 @@
       ],
       "kind": "switch",
       "option": "rawHtml",
+      "help": "Output raw HTML unescaped (off by default)",
+      "help_for": {
+        "import": "Keep HTML without a Carve form as raw HTML (off by default)"
+      },
       "clauses": [
         "C2-T-010",
         "C2-M-066"
@@ -529,6 +576,7 @@
         "render"
       ],
       "kind": "path",
+      "help": "Write the list of included files as JSON; - is standard error",
       "clauses": [
         "C2-T-022"
       ]
@@ -540,6 +588,7 @@
         "render"
       ],
       "kind": "path",
+      "help": "Write the losses as JSON; - is standard error",
       "clauses": [
         "C2-T-021",
         "C2-T-028"
@@ -552,6 +601,7 @@
       ],
       "kind": "switch",
       "option": "roundtrip",
+      "help": "Add the data that HTML import needs to restore the source",
       "clauses": [
         "C2-T-010",
         "C2-H-137"
@@ -564,6 +614,7 @@
       ],
       "kind": "json",
       "option": "rules",
+      "help": "Turn single lint rules on or off, by rule id",
       "clauses": [
         "C2-T-010",
         "C2-W-109"
@@ -576,6 +627,7 @@
       ],
       "kind": "switch",
       "option": "sections",
+      "help": "Wrap headings and their content in sections (on by default)",
       "clauses": [
         "C2-T-010",
         "C2-H-137"
@@ -588,6 +640,7 @@
       ],
       "kind": "switch",
       "option": "smartTypography",
+      "help": "Turn quotes, dashes and arrows into typographic ones (on by default)",
       "clauses": [
         "C2-T-010",
         "C2-H-137"
@@ -600,6 +653,7 @@
       ],
       "kind": "json",
       "option": "social",
+      "help": "URL templates for mentions and tags",
       "clauses": [
         "C2-T-010",
         "C2-H-137"
@@ -617,6 +671,7 @@
         "br"
       ],
       "option": "softBreak",
+      "help": "Output for a line break inside a paragraph (default: newline)",
       "clauses": [
         "C2-T-010",
         "C2-H-203"
@@ -629,6 +684,7 @@
       ],
       "kind": "switch",
       "option": "sourceLines",
+      "help": "Add source line numbers to the HTML",
       "clauses": [
         "C2-T-010",
         "C2-H-137"
@@ -642,6 +698,7 @@
       ],
       "kind": "switch",
       "default": false,
+      "help": "Exit 1 if anything was reported, hints included",
       "clauses": [
         "C2-T-051"
       ]
@@ -654,6 +711,7 @@
       ],
       "kind": "switch",
       "option": "strictLosses",
+      "help": "Fail instead of writing output that loses content",
       "clauses": [
         "C2-T-026",
         "C2-T-034",
@@ -668,6 +726,7 @@
       ],
       "kind": "json",
       "option": "symbols",
+      "help": "Output for symbols, by name",
       "clauses": [
         "C2-T-010",
         "C2-H-137"
@@ -680,6 +739,7 @@
       ],
       "kind": "switch",
       "option": "upgrade",
+      "help": "Also report spellings that changed since Carve 0.1",
       "clauses": [
         "C2-T-010",
         "C2-W-156"
@@ -692,6 +752,7 @@
       ],
       "kind": "json",
       "option": "urlPolicy",
+      "help": "URL schemes to allow or deny",
       "clauses": [
         "C2-T-010",
         "C2-H-137"
@@ -714,6 +775,7 @@
       "kind": "switch",
       "default": false,
       "short": "-V",
+      "help": "Show the engine name and version",
       "clauses": [
         "C2-T-007"
       ]
@@ -728,6 +790,7 @@
         "parsed",
         "render"
       ],
+      "help": "Tree as parsed, or as resolved for rendering (default: parsed)",
       "clauses": [
         "C2-T-054"
       ]
@@ -741,6 +804,10 @@
       "kind": "switch",
       "default": false,
       "short": "-w",
+      "help": "Replace the files instead of printing the result",
+      "help_for": {
+        "lint": "With --fix, replace the files instead of printing the result"
+      },
       "clauses": [
         "C2-T-016",
         "C2-T-030",
@@ -778,6 +845,7 @@
       "engines": [
         "carve-php"
       ],
+      "help": "Read Markdown abbreviation definitions",
       "clauses": [
         "C2-T-003"
       ]
@@ -793,6 +861,7 @@
         "carve-php",
         "carve-rs"
       ],
+      "help": "Color the output of --to ansi (on by default)",
       "clauses": [
         "C2-T-003"
       ]
@@ -808,6 +877,7 @@
         "carve-php",
         "carve-rs"
       ],
+      "help": "Import this Markdown directory into the directory of --output",
       "clauses": [
         "C2-T-003",
         "C2-M-100"
@@ -823,6 +893,7 @@
         "carve-js",
         "carve-php"
       ],
+      "help": "Read ==text== in Markdown as a highlight",
       "clauses": [
         "C2-T-003"
       ]
@@ -838,6 +909,7 @@
         "carve-php",
         "carve-rs"
       ],
+      "help": "Read dollar math in Markdown",
       "clauses": [
         "C2-T-003"
       ]
@@ -851,6 +923,7 @@
       "engines": [
         "carve-rs"
       ],
+      "help": "Locale of the smart quotes, such as de",
       "clauses": [
         "C2-T-003",
         "C2-X-075"
@@ -865,6 +938,7 @@
       "engines": [
         "carve-php"
       ],
+      "help": "Leave out authored style attributes",
       "clauses": [
         "C2-T-003"
       ]
@@ -878,6 +952,7 @@
       "engines": [
         "carve-js"
       ],
+      "help": "Read ^text^ in Markdown as a superscript",
       "clauses": [
         "C2-T-003"
       ]
@@ -899,6 +974,7 @@
         "carve-php",
         "carve-rs"
       ],
+      "help": "Output format (default: html)",
       "clauses": [
         "C2-T-003"
       ]
@@ -913,6 +989,7 @@
       "engines": [
         "carve-php"
       ],
+      "help": "Write void elements in XHTML form, as <br />",
       "clauses": [
         "C2-T-003"
       ]
