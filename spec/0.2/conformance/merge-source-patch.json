@@ -313,6 +313,27 @@
       "expectedSource": "D\n\nA\n\nB\n\nX\n\nC\n"
     },
     {
+      "id": "CC-8127",
+      "draftId": "M19",
+      "kind": "mergeTree",
+      "clauses": [
+        "C2-T-063",
+        "C2-T-064"
+      ],
+      "scenario": "B=`%% c\n\na\n`, O=`a\n\na\n\n%% c\n`, T=`# H\n\na\n`: ours holds two copies of the one base paragraph `a`, so which copy is the base `a` is ambiguous",
+      "expected": "Conflicted, `concurrent-sequence-edit` at `/children`, no tree",
+      "status": "staged",
+      "input": {
+        "base": "%% c\n\na\n",
+        "ours": "a\n\na\n\n%% c\n",
+        "theirs": "# H\n\na\n"
+      },
+      "expectedConflict": {
+        "reason": "concurrent-sequence-edit",
+        "path": "/children"
+      }
+    },
+    {
       "id": "CC-3139",
       "draftId": "C01",
       "kind": "carve merge",
