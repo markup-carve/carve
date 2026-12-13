@@ -2156,7 +2156,7 @@
       "kind": "rewrite",
       "group": "tag inside a failed brace attribute",
       "from": "# H {#id .cls}\n",
-      "to": "# H {#id .cls\\}\n",
+      "to": "= H \\{#id .cls}\n",
       "meaning02": "C2-I-119 and C2-I-090 keep the tag visible when a failed brace attribute has its opening or closing brace escaped.",
       "toolEntry": "U-256",
       "silent": true
