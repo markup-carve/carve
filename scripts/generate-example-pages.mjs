@@ -58,7 +58,7 @@ function sample(entry, options = entry.options ?? {}) {
     `Options: \`${JSON.stringify(options)}\``, '',
     `<!-- carve-example ${declaration} -->`,
     '::: compare',
-    fence('carve', source), '',
+    fence('crv', source), '',
     fence('html', html),
     ':::', '',
   ].join('\n')
@@ -76,6 +76,8 @@ for (const [name, group] of Object.entries(groups)) {
 
 const tabSource = format(`:::: tabs\n::: tab "Install"\nRun setup.\n:::\n\n::: tab "Use"\nOpen the app.\n:::\n::::\n`)
 if (lint(tabSource).length) throw new Error('tabs example has lint findings')
+// markdown-it-container treats a colon run inside a code fence as a closer.
+const tabCompareFence = ':'.repeat(Math.max(2, ...tabSource.split('\n').map((line) => /^(:*)/u.exec(line)[1].length)) + 1)
 const extensionPage = [
   '---', 'title: Extensions', 'editLink: false', '---', '',
   '# Extensions', '',
@@ -85,7 +87,7 @@ const extensionPage = [
   'Admonitions are core containers in 0.2. See the [block syntax chapter](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#fences-divs-and-comment-blocks).', '',
   '## Tabs fallback', '',
   '<!-- carve-example {"id":"extensions-tabs","options":{}} -->',
-  '::: compare', fence('carve', tabSource), '', fence('html', render(tabSource)), ':::', '',
+  `${tabCompareFence} compare`, fence('crv', tabSource), '', fence('html', render(tabSource)), tabCompareFence, '',
 ].join('\n')
 writeFileSync(resolve(destination, 'extensions.md'), extensionPage)
 writeFileSync(resolve(root, 'docs/.vitepress/generated-examples.json'), JSON.stringify({ edgeCases: [] }, null, 2) + '\n')
