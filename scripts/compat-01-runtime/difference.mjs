@@ -17,6 +17,7 @@ export const ANCHORS = {
   noteKept: `${SPEC}/import-html.md#C2-M-107`,
   djotImport: `${SPEC}/UPGRADING.md#Other Djot input read the djot.js way`,
   djotTrailingAttribute: `${SPEC}/UPGRADING.md#Block attribute at the end of its container`,
+  djotDetachedAttribute: `${SPEC}/UPGRADING.md#Block attribute before a blank line`,
   djotCellAttribute: `${SPEC}/UPGRADING.md#Pipe inside an attribute in a table cell`,
   codeLineOpensBlock: `${SPEC}/writer.md#C2-W-016`,
   definitionInContainer: `${SPEC}/syntax-blocks.md#C2-B-081`,
@@ -64,12 +65,22 @@ function sameReading(engine, before, after) {
   }
 }
 
-// A blank line that moved inside or between list items.
+const unquoted = (line) => line.replace(/^(?:> ?)*/, '')
+const indent = (line) => line.length - line.trimStart().length
+
+// A blank line, present on one side only, between an item's marker line and a
+// later line at that item's content column: it stands inside a tight item.
 function listBlankLine(before, after) {
   const changed = (a, b) => {
     const lines = a.split('\n')
-    return lines.some((line, i) => isBlank(line) && i > 0 && /^[>\s]*(?:[-*+]|\d+[.)])\s/.test(lines.slice(0, i).reverse()
-      .find((l) => !isBlank(l)) ?? '') && !b.includes(lines.slice(i - 1, i + 2).join('\n')))
+    return lines.some((line, i) => {
+      if (!isBlank(line) || i === 0 || b.includes(lines.slice(i - 1, i + 2).join('\n'))) return false
+      const above = lines.slice(0, i).reverse().find((l) => !isBlank(l)) ?? ''
+      const below = lines.slice(i + 1).find((l) => !isBlank(l))
+      const marker = /^(\s*(?:[-*+]|\d+[.)]) +)/.exec(unquoted(above))
+      const column = marker ? marker[1].length : indent(unquoted(above))
+      return below !== undefined && column > 0 && indent(unquoted(below)) >= column
+    })
   }
   return changed(after, before) || changed(before, after)
 }
@@ -93,6 +104,7 @@ function explainWriter(context, engine) {
   const djot = DJOT.has(operation) ? djotReading(engine, source, after) : null
   if (djot === 'same') return layoutAnchor(engine, before, after) ?? ANCHORS.djotImport
   if (djot === 'trailing-attribute') return ANCHORS.djotTrailingAttribute
+  if (djot === 'detached-attribute') return ANCHORS.djotDetachedAttribute
   if (djot === 'cell-attribute') return ANCHORS.djotCellAttribute
   if (DJOT.has(operation)) return null
   if (!sameReading(engine, source, after)) return null
@@ -138,6 +150,16 @@ function refused(engine, source, options) {
   }
 }
 
+// A dropped group with a blank line on both sides belongs to no container's
+// end: the blank line below it dropped it (carve#7402).
+function droppedKind(source, dropped) {
+  const lines = source.split('\n')
+  const blank = (index) => index < 0 || index >= lines.length || isBlank(lines[index])
+  const kinds = new Set(dropped.map((d) => typeof d.sourceLine !== 'number' ? null :
+    blank(d.sourceLine - 2) && blank(d.sourceLine) ? 'detached-attribute' : 'trailing-attribute'))
+  return kinds.size === 1 && !kinds.has(null) ? [...kinds][0] : null
+}
+
 // 'same' when the 0.2 output reads as the djot.js HTML of the input;
 // 'trailing-attribute' when only classes differ because the importer dropped a
 // block attribute that ends its container (carve#7402).
@@ -146,8 +168,10 @@ function djotReading(engine, source, after) {
     const [expected, actual] = [engine.djotHtml(source), engine.render(after)]
     if (htmlShape(expected) === htmlShape(actual)) return 'same'
     const dropped = (engine.importDocument(source, { from: 'djot' }).diagnostics ?? [])
-      .some((d) => d.code === 'import-attribute-dropped' && d.foreignType === 'block_attributes')
-    if (dropped && htmlShape(expected, { classes: false }) === htmlShape(actual, { classes: false })) return 'trailing-attribute'
+      .filter((d) => d.code === 'import-attribute-dropped' && d.foreignType === 'block_attributes')
+    if (dropped.length && htmlShape(expected, { classes: false }) === htmlShape(actual, { classes: false })) {
+      return droppedKind(source, dropped)
+    }
     // djot.js 0.3.2 reads `[x]{a="p|q"}` in a cell as a span; 0.2 follows djot.js main.
     const cell = source.split('\n').some((line) => /^[> \t-]*\|.*\{[^}]*\|/.test(line))
     return cell && htmlShape(expected).replace(/<span>([^<]*)<\/span>\{/g, '[$1]{') === htmlShape(actual) ?
@@ -196,9 +220,11 @@ function explainHtml(context, engine) {
   if (before.replace(/<\/?p>/g, '') === after.replace(/<\/?p>/g, '')) {
     return count(before, '<p>') > count(after, '<p>') ? ANCHORS.tightList : ANCHORS.tightParagraph
   }
+  const tildes = source.split('\n').filter((line) => /^[>\s]*(?:[-*+] +)?~{3,}/.test(line))
+  if (tildes.length && /<pre>/.test(before) && tildes.every((line) => after.includes(escapeHtml(line.trim()))) &&
+    count(after, '<pre>') < count(before, '<pre>')) return ANCHORS.tildeRun
   const lines = absorbedLines(source, before, after)
   if (lines.length) {
-    if (lines.every((line) => /^~{3,}/.test(line))) return ANCHORS.tildeRun
     if (lines.every((line) => !/^(?:```|:::|%%%|\*\*\*|\|)/.test(line))) return ANCHORS.lazyLine
     return null
   }

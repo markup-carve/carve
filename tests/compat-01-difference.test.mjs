@@ -64,9 +64,10 @@ test('a Djot import the writer could not spell gets no anchor', () => {
 
 test('a dropped trailing block attribute cites its UPGRADING entry', () => {
   const html = { 'next\n': '<p>next</p>' }
-  const dropped = engine({ html, djot: { src: '<p class="a">next</p>' },
-    diagnostics: [{ code: 'import-attribute-dropped', foreignType: 'block_attributes' }] })
-  assert.equal(explainDifference(result('migrateDjot', 'src', '{.a}\nnext', 'next\n'), dropped),
+  const source = '::: box\n{.a}\n:::\n\nnext'
+  const dropped = engine({ html, djot: { [source]: '<p class="a">next</p>' },
+    diagnostics: [{ code: 'import-attribute-dropped', foreignType: 'block_attributes', sourceLine: 2 }] })
+  assert.equal(explainDifference(result('migrateDjot', source, '{.a}\nnext', 'next\n'), dropped),
     ANCHORS.djotTrailingAttribute)
 })
 
@@ -127,4 +128,29 @@ test('applies only open rows with a unique identity and lowers the baseline', ()
   assert.equal(applied, 1)
   assert.deepEqual(patched.rows.map((r) => r.status), ['removed', 'open', 'open', 'ported', 'open'])
   assert.equal(patched.baseline.open, 3)
+})
+
+test('a blank line between sibling blocks of a quote is not a list blank line', () => {
+  const before = '> - ![*a*\n> ***\n> b](/u)'
+  const after = '> - ![*a*\n>\n> ***\n>\n> b](/u)\n'
+  const html = { [before]: '<x>', [after]: '<x>' }
+  const read = engine({ html: { ...html, src: '<x>' }, djot: { src: '<x>' } })
+  assert.equal(explainDifference(result('migrateDjot', 'src', before, after), read), ANCHORS.siblingBlankLine)
+})
+
+test('a tilde run that 0.2 reads as text cites U-116, not the lazy line it pulls in', () => {
+  const source = '- head\n\n      ~~~\n      a\n  - second\n'
+  const before = '<ul><li><p>head</p><pre><code>a\n- second\n</code></pre></li></ul>'
+  const after = '<ul><li>head<p>~~~\na</p><ul><li>second</li></ul></li></ul>'
+  assert.equal(explainDifference(result('carveToHtml', source, before, after), engine()), ANCHORS.tildeRun)
+})
+
+test('a block attribute dropped between blank lines cites the blank-line entry', () => {
+  const html = { 'p\n\nword\n': '<p>p</p><p>word</p>' }
+  const dropped = engine({ html, djot: { src: '<p>p</p><p class="x">word</p>' },
+    diagnostics: [{ code: 'import-attribute-dropped', foreignType: 'block_attributes', sourceLine: 3 }] })
+  const row = result('migrateDjot', 'src', 'p\n\n{.x}\n\nword', 'p\n\nword\n')
+  row.checks[0].call.input = 'p\n\n{.x}\n\nword'
+  assert.equal(explainDifference(row, { ...dropped, djotHtml: () => '<p>p</p><p class="x">word</p>' }),
+    ANCHORS.djotDetachedAttribute)
 })
