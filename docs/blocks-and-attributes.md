@@ -93,7 +93,7 @@ Task states are `[ ]` and `[_]` (open), `[/]` (in progress), `[!]` (blocked), `[
 
 Put the attribute block on the line directly above the block:
 
-::: compare
+:::: compare
 ```crv
 {#install .featured}
 == Setup
@@ -111,7 +111,7 @@ Read this first.
   </aside>
 </section>
 ```
-:::
+::::
 
 On a top-level heading the id moves to the `<section>` around it, and every other attribute stays on the `<h*>`. This applies whether the id was written as `{#install}` or generated from the heading text. The id names the region a `#fragment` URL targets, and that region is the section. `.featured` describes the heading the author wrote it on, so a class meant for the whole region belongs on a div instead. A heading inside a container (a quote, a div, a list item) gets no section, so there its id stays on the `<h*>` with the rest. Section wrapping is a render option, on by default; with it off, every heading keeps its own id.
 
@@ -170,14 +170,14 @@ A caption line `^ …` directly below a block captions it. The attribute line, t
 
 ::: compare
 ```crv
-{#harbor .wide}
-![Boats in the harbor](harbor.jpg)
-^ The harbor at dawn.
+{#sunset .wide}
+![Sunset](examples/sun.jpg)
+^ A sunset.
 ```
 ```html
-<figure id="harbor" class="wide">
-  <img src="harbor.jpg" alt="Boats in the harbor">
-  <figcaption>The harbor at dawn.</figcaption>
+<figure id="sunset" class="wide">
+  <img src="examples/sun.jpg" alt="Sunset">
+  <figcaption>A sunset.</figcaption>
 </figure>
 ```
 :::
@@ -202,16 +202,16 @@ A blank line breaks the group apart. An attribute line with a blank line below i
 <!-- carve-sample {"lint":"shows an attribute line and a caption cut off by blank lines","fmtSkip":"fmt escapes the orphaned caret"} -->
 ::: compare
 ```crv
-{#harbor .wide}
+{#sunset .wide}
 
-![Boats in the harbor](harbor.jpg)
+![Sunset](examples/sun.jpg)
 
-^ The harbor at dawn.
+^ A sunset.
 ```
 ```html
-<p>{#harbor .wide}</p>
-<img src="harbor.jpg" alt="Boats in the harbor">
-<p>^ The harbor at dawn.</p>
+<p>{#sunset .wide}</p>
+<img src="examples/sun.jpg" alt="Sunset">
+<p>^ A sunset.</p>
 ```
 :::
 
@@ -333,7 +333,7 @@ This is meant for instructional code changes. Use a regular `diff` fence for a c
 
 A `:::` fence line takes the same two metadata parts as a code fence, after the type word and in the same order: an optional quoted `"header"` and an optional bracketed `[label]`. This is the one-line way to title an admonition:
 
-::: compare
+:::: compare
 ```crv
 ::: note "Custom Title"
 The quoted header becomes the admonition title.
@@ -354,7 +354,7 @@ Header and label together: header first, label second.
   <p>Header and label together: header first, label second.</p>
 </aside>
 ```
-:::
+::::
 
 Two strictness rules:
 
@@ -362,7 +362,7 @@ Two strictness rules:
 - The quoted header is the only thing that produces the visible `<p class="admonition-title">`. A `title` key on the attribute line above is an ordinary HTML `title` attribute (a hover tooltip), as on any block.
 
 <!-- carve-sample {"lint":"shows a title without quotes","fmtSkip":"fmt drops the bare words"} -->
-::: compare
+:::: compare
 ```crv
 ::: note Custom Title
 The bare words are dropped.
@@ -373,9 +373,9 @@ The bare words are dropped.
   <p>The bare words are dropped.</p>
 </aside>
 ```
-:::
+::::
 
-::: compare
+:::: compare
 ```crv
 {title="Hover text"}
 ::: note
@@ -387,7 +387,7 @@ A tooltip, not a visible title.
   <p>A tooltip, not a visible title.</p>
 </aside>
 ```
-:::
+::::
 
 #### Title or label
 
@@ -407,54 +407,54 @@ A tab takes its name only from its quoted title. A bracket label, a `label` attr
 
 One container kind is reserved: a bare `::: figure` opener, with no title and no label, is a figure group. Its captioned children become panels, and a `^` caption after the closing fence captions the whole group. It is the one `:::` closer that takes a caption.
 
-::: compare
+:::: compare
 ```crv
 ::: figure
-![Before](before.png)
+![Before](examples/a.jpg)
 ^ Before
 
-![After](after.png)
+![After](examples/b.jpg)
 ^ After
 :::
-^ The same room before and after.
+^ Two versions of an image.
 ```
 ```html
 <figure class="carve-figure-group">
   <figure class="carve-figure-panel">
-    <img src="before.png" alt="Before">
+    <img src="examples/a.jpg" alt="Before">
     <figcaption>Before</figcaption>
   </figure>
   <figure class="carve-figure-panel">
-    <img src="after.png" alt="After">
+    <img src="examples/b.jpg" alt="After">
     <figcaption>After</figcaption>
   </figure>
-  <figcaption>The same room before and after.</figcaption>
+  <figcaption>Two versions of an image.</figcaption>
 </figure>
 ```
-:::
+::::
 
 Give the opener a quoted title or a `[label]` and it is no longer a group but a plain div with the class `figure`, and `carve lint` reports `figure-group-opener-metadata`. The group has no title slot; its caption carries that information.
 
 <!-- carve-sample {"lint":"shows a figure opener with a title","fmtSkip":"fmt rewrites the opener as a plain div with the class"} -->
-::: compare
+:::: compare
 ```crv
 ::: figure "Room"
-![Before](before.png)
+![Before](examples/a.jpg)
 :::
 ```
 ```html
 <div class="figure">
   <p class="admonition-title">Room</p>
-  <img src="before.png" alt="Before">
+  <img src="examples/a.jpg" alt="Before">
 </div>
 ```
-:::
+::::
 
 ### The block quote has two spellings
 
 `>` on every line, or a colon fence whose type is a bare `>`:
 
-::: compare
+:::: compare
 ```crv
 ::: >
 Notes from the meeting:
@@ -476,7 +476,7 @@ Notes from the meeting:
   <figcaption>Minutes, week 12</figcaption>
 </figure>
 ```
-:::
+::::
 
 Both give the same HTML. The fence is useful when the quote holds structure that would need a `>` on every line: a list, a code block, a table, a nested quote. A line without `>` directly below quoted text joins that text as more of the same paragraph; it never starts a list, a heading or another block inside the quote.
 
@@ -524,7 +524,7 @@ An alignment mark on a header cell, such as `|={>}`, aligns its whole column. A 
 
 Lines next to each other in a paragraph join into one running paragraph, as in Markdown. Two containers keep each line on its own line instead. A `\` at the end of a single line does the same for that one line.
 
-::: compare
+:::: compare
 ```crv
 ::: |
 Roses are red,
@@ -540,10 +540,10 @@ Roses are red,
   <p>- not a list</p>
 </div>
 ```
-:::
+::::
 
 <!-- carve-sample {"fmtSkip":"shows that leading spaces are dropped; fmt removes them from the source"} -->
-::: compare
+:::: compare
 ```crv
 ::: \
 Roses are red,
@@ -563,7 +563,7 @@ violets are blue.</p>
   </ul>
 </div>
 ```
-:::
+::::
 
 | | `::: \|` line block | `::: \` hard breaks |
 | --- | --- | --- |
@@ -575,7 +575,7 @@ violets are blue.</p>
 
 In a line block, a `\` alone on a line gives an empty verse line, because a blank line would start a new stanza instead:
 
-::: compare
+:::: compare
 ```crv
 ::: |
 First line
@@ -590,7 +590,7 @@ Third line
 Third line</p>
 </div>
 ```
-:::
+::::
 
 ## Inline elements
 
