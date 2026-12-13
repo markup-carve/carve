@@ -170,11 +170,17 @@ export default defineConfig({
     ['meta', { property: 'og:title', content: 'Carve' }],
     ['meta', { property: 'og:description', content: 'A markup language for structured documents.' }],
     ['meta', { property: 'og:url', content: siteUrl(docsBase) }],
-    ['meta', { property: 'og:image', content: `${siteUrl(docsBase)}og-image.svg` }],
+    // X, Facebook and LinkedIn ignore an SVG card image; og-image.png is rendered from og-image.svg.
+    ['meta', { property: 'og:image', content: `${siteUrl(docsBase)}og-image.png` }],
+    ['meta', { property: 'og:image:type', content: 'image/png' }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'Carve: a markup language for documents and the web' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:title', content: 'Carve' }],
     ['meta', { name: 'twitter:description', content: 'A markup language for structured documents.' }],
-    ['meta', { name: 'twitter:image', content: `${siteUrl(docsBase)}og-image.svg` }],
+    ['meta', { name: 'twitter:image', content: `${siteUrl(docsBase)}og-image.png` }],
+    ['meta', { name: 'twitter:image:alt', content: 'Carve: a markup language for documents and the web' }],
   ],
 
   themeConfig: {
