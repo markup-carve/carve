@@ -28,9 +28,14 @@ function stableValue(value, seen = new WeakSet()) {
     return { $unreplayable: 'non-plain object' }
   }
   seen.add(value)
-  const keys = Object.keys(value).sort()
-  const out = Array.isArray(value) ? value.map((item) => stableValue(item, seen)) :
-    Object.fromEntries(keys.map((key) => [key, stableValue(value[key], seen)]))
+  const keys = Array.isArray(value) ? Array.from({ length: value.length }, (_, index) => String(index)) :
+    Object.keys(value).sort()
+  const out = Array.isArray(value) ? [] : {}
+  for (const key of keys) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key)
+    out[key] = descriptor && 'value' in descriptor ? stableValue(descriptor.value, seen) :
+      { $unreplayable: 'accessor or missing element' }
+  }
   seen.delete(value)
   return out
 }
@@ -39,7 +44,10 @@ function rememberOrigin(value, call, path = [], seen = new WeakSet()) {
   if (value === null || typeof value !== 'object' || seen.has(value)) return
   seen.add(value)
   originOf.set(value, originOf.has(value) ? { ambiguous: true } : { index: call.index, path })
-  for (const key of Object.keys(value)) rememberOrigin(value[key], call, [...path, key], seen)
+  for (const key of Object.keys(value)) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key)
+    if (descriptor && 'value' in descriptor) rememberOrigin(descriptor.value, call, [...path, key], seen)
+  }
 }
 
 function copyOption(value, seen = new WeakSet()) {
