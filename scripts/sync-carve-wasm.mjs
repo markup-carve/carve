@@ -19,6 +19,8 @@ import {
   copyFileSync,
   statSync,
   existsSync,
+  readFileSync,
+  writeFileSync,
 } from 'node:fs'
 import { resolve, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -82,4 +84,8 @@ for (const [source, destination] of KEEP) {
   copyFileSync(src, target)
   count += 1
 }
-console.log(`Copied ${count} files to ${libDir}`)
+const manifest = readFileSync(resolve(wasmRoot, 'Cargo.toml'), 'utf8')
+const version = manifest.match(/^version = \"([^\"]+)\"/m)?.[1]
+if (!version) throw new Error('Missing carve-wasm package version')
+writeFileSync(join(libDir, 'version.js'), `export const WASM_VERSION = ${JSON.stringify(version)}\n`)
+console.log(`Copied ${count} files and version ${version} to ${libDir}`)

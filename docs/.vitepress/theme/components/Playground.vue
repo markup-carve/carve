@@ -9,6 +9,7 @@ import { renderMathIn } from '../../render-math.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { encodeShare, decodeShare } from '../../share-link.js'
 import { render, parse, lint, format, fix, fixEdits, encodeTree, VERSION } from '../../engine.js'
+import { WASM_VERSION } from '../../carve-wasm/version.js'
 import { applyByteEdits, byteToUtf16, type ByteEdit } from '../editor/offsets'
 import { isDiffPre } from '../../diff-fences.js'
 // @ts-expect-error - local ESM helper without TS resolution context
@@ -208,9 +209,19 @@ const tools = shallowRef<Tools | null>(null)
 let toolsLoading: Promise<Tools> | null = null
 const toolsError = ref('')
 function loadTools(): Promise<Tools> {
-  toolsLoading ??= import('../../engine-tools.js').then((module) => {
+  toolsLoading ??= Promise.all([
+    import('@markup-carve/carve/upgrade'),
+    import('@markup-carve/carve/import'),
+    import('@markup-carve/carve/export'),
+  ]).then(([upgradeModule, importModule, exportModule]) => {
     toolsError.value = ''
-    return (tools.value = module as Tools)
+    return (tools.value = {
+      upgrade: upgradeModule.upgrade,
+      importDocument: importModule.importDocument,
+      toMarkdown: exportModule.toMarkdown,
+      toPlainText: exportModule.toPlainText,
+      toAnsi: exportModule.toAnsi,
+    })
   }, (error) => {
     // Forget the failure so a later action can retry.
     toolsLoading = null
@@ -1020,7 +1031,7 @@ void mermaidInit
       <div class="pg-engines" role="group" aria-label="Rendering engine">
         <span class="pg-engines-label">Engine</span>
         <button class="pg-engine" :class="{ active: engine === 'js' }" type="button" :aria-pressed="engine === 'js'" :title="`Carve JavaScript engine ${VERSION}`" @click="engine = 'js'">JS {{ VERSION }}</button>
-        <button class="pg-engine" :class="{ active: engine === 'rust' }" type="button" :aria-pressed="engine === 'rust'" title="Carve 0.2 Rust engine in WebAssembly" @click="engine = 'rust'">Rust (WASM)</button>
+        <button class="pg-engine" :class="{ active: engine === 'rust' }" type="button" :aria-pressed="engine === 'rust'" :title="`Carve Rust WASM ${WASM_VERSION}`" @click="engine = 'rust'">Rust (WASM {{ WASM_VERSION }})</button>
         <a
           class="pg-engine pg-engine-link"
           :href="PHP_SANDBOX_URL"

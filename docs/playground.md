@@ -70,6 +70,6 @@ This example is read from a `.crv` file and rendered by the pinned 0.2 JavaScrip
 
 <DogfoodCarve />
 
-## Engine revision
+## Engine version
 
-The first line of each browser bundle, `docs/.vitepress/engine.js` and `docs/.vitepress/engine-tools.js`, names the carve-js revision it was built from. The import, export, and upgrade tools load on first use.
+The JS button shows the installed `@markup-carve/carve` release version. The import, export, and upgrade tools load from that same release on first use. The Rust option uses the bundled carve-wasm release.
