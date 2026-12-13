@@ -137652,6 +137652,32 @@
    "diagnosticsComplete": true
   },
   "from": []
- }
+ },
+  {
+ "id": "CC-8136",
+ "clauses": [
+  "C2-B-010",
+  "C2-W-016",
+  "C2-W-117"
+ ],
+ "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010), so `a` and a CR at the end of the input has no canonical spelling. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+ "summary": "a terminal carriage return in a pipe-shaped comment is lost on the comment value (carve#8202)",
+ "kind": "format",
+ "input": "| %%\r",
+ "options": {},
+ "expected": {
+  "carve": "| %% \r\n",
+  "diagnostics": [
+   {
+    "code": "field-unspellable",
+    "path": "/children/0/children/1/value",
+    "channel": "render-loss",
+    "severity": "warning"
+   }
+  ],
+  "diagnosticsComplete": true
+ },
+ "from": []
+}
 ]
 }
