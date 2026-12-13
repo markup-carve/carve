@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "djot",
+  "scopeName": "text.djot",
+  "fileTypes": ["djot"],
+  "patterns": [
+    { "name": "markup.heading.djot", "match": "^#{1,6}(?=\\s).*$" },
+    { "name": "markup.quote.djot", "match": "^\\s*>.*$" },
+    { "name": "markup.list.djot", "match": "^\\s*(?:[-+*]|[0-9]+[.)])\\s" },
+    { "name": "punctuation.definition.fence.djot", "match": "^\\s*:{3,}(?:\\s.*)?$" },
+    { "name": "entity.other.attribute-name.djot", "match": "\\{(?:[#.][^}\\n]+|[^}\\n]+=[^}\\n]+)\\}" },
+    { "name": "markup.inline.raw.djot", "begin": "`", "end": "`" },
+    { "name": "markup.bold.djot", "begin": "(?<!\\*)\\*(?!\\s)", "end": "\\*" },
+    { "name": "markup.italic.djot", "begin": "(?<!_)_(?!\\s)", "end": "_" },
+    { "name": "markup.link.djot", "match": "\\[[^\\]\\n]+\\]\\([^\\)\\n]+\\)" }
+  ]
+}
