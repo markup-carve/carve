@@ -1,49 +1,11 @@
 #!/usr/bin/env node
-// Build the playground's browser entries from a carve-js checkout at ENGINE_REVISION.
-// Usage: node docs/.vitepress/build-engine.mjs ../carve-js
-import { existsSync, writeFileSync } from 'node:fs'
-import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { execFileSync } from 'node:child_process'
+// Regenerate browser entries from the release pinned in package.json.
+import { readFileSync, writeFileSync } from 'node:fs'
 
-// Same commit as the @markup-carve/carve package pin.
-const ENGINE_REVISION = 'd5806ede239d5d1872c356132c2c23b39d16367f'
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+const version = pkg.devDependencies['@markup-carve/carve']
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Pin a published Carve version first')
 
-const checkout = resolve(process.argv[2] ?? '../carve-js')
-const actual = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: checkout, encoding: 'utf8' }).trim()
-if (ENGINE_REVISION !== actual) throw new Error(`carve-js checkout ${actual} differs from ENGINE_REVISION ${ENGINE_REVISION}`)
-if (!existsSync(resolve(checkout, 'public/index.ts'))) throw new Error('carve-js checkout has no public/ entry')
-const { build } = await import(pathToFileURL(resolve(checkout, 'node_modules/esbuild/lib/main.js')).href)
-
-// The core entry loads with the playground; the tools entry (0.1 reader, Markdown and Djot libraries) on first use.
-const bundles = [
-  {
-    file: 'engine.js',
-    names: 'parse, render, lint, format, fix, fixEdits',
-    contents: `export { parse, render, lint, format, fix, fixEdits } from './public/index.ts'\n`,
-  },
-  {
-    file: 'engine-tools.js',
-    names: 'upgrade, importDocument, toMarkdown, toPlainText, toAnsi',
-    contents: [
-      `export { upgrade } from './public/upgrade.ts'`,
-      `export { importDocument } from './public/formats.ts'`,
-      `export { toMarkdown, toPlainText, toAnsi } from './public/export.ts'`,
-      '',
-    ].join('\n'),
-  },
-]
-for (const bundle of bundles) {
-  const result = await build({
-    stdin: { contents: bundle.contents, resolveDir: checkout, sourcefile: `docs-${bundle.file}.ts`, loader: 'ts' },
-    bundle: true,
-    platform: 'browser',
-    format: 'esm',
-    minify: true,
-    write: false,
-    logLevel: 'silent',
-  })
-  const banner = `/*! Carve 0.2 browser API from markup-carve/carve-js ${ENGINE_REVISION} (MIT). Bundled with esbuild: ${bundle.names}. */\n`
-  writeFileSync(resolve('docs/.vitepress', bundle.file), banner + result.outputFiles[0].text)
-  console.log(`Built docs/.vitepress/${bundle.file} from ${ENGINE_REVISION}`)
-}
+writeFileSync('docs/.vitepress/engine.js',
+  "// Use the released engine pinned by package.json in Node and in the playground.\nexport { parse, render, lint, format, fix, fixEdits, encodeTree, VERSION } from '@markup-carve/carve'\n")
+console.log(`Playground browser entry uses @markup-carve/carve ${version}`)
