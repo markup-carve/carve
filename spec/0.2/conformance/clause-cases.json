@@ -137399,6 +137399,110 @@
   ]
  },
  "from": []
+},
+{
+ "id": "CC-8122",
+ "clauses": [
+  "C2-I-079"
+ ],
+ "why": "C2-I-079: A label whose key is empty after folding, one that holds only spaces, tabs or a line break, is no label: the brackets are text.",
+ "summary": "a footnote reference with a one-letter label is not reported as blank under the upgrade options of its trigger (carve#8021)",
+ "kind": "lint",
+ "input": "a[^b]\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "notReported": [
+   "blank-reference-label"
+  ]
+ },
+ "from": []
+},
+{
+ "id": "CC-8123",
+ "clauses": [
+  "C2-B-110",
+  "C2-B-195"
+ ],
+ "why": "C2-B-110: The closer of a code fence and of a comment block is a bare run: a run followed by other text is content of the body. C2-B-195: `comment-fence-closer-with-text` reports a percent run followed by other text in the body of a comment block.",
+ "summary": "a comment fence closer after text on its line is not reported under the upgrade options of its trigger (carve#8021)",
+ "kind": "lint",
+ "input": "%%%\nx %%%\n%%%\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "notReported": [
+   "comment-fence-closer-with-text"
+  ]
+ },
+ "from": []
+},
+{
+ "id": "CC-8124",
+ "clauses": [
+  "C2-W-106",
+  "C2-I-046"
+ ],
+ "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-I-046: `/` is the emphasis delimiter and `*` is the strong delimiter.",
+ "summary": "an emphasis followed by text on its line is not reported as a heading with the rule on (carve#8021)",
+ "kind": "lint",
+ "input": "/Title/ a\n",
+ "options": {
+  "rules": {
+   "emphasis-as-heading": "on"
+  }
+ },
+ "expected": {
+  "notReported": [
+   "emphasis-as-heading"
+  ]
+ },
+ "from": []
+},
+{
+ "id": "CC-8125",
+ "clauses": [
+  "C2-W-106",
+  "C2-I-066",
+  "C2-I-072"
+ ],
+ "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-I-066: A bracket pair with a link tail glued to it is an inline link. C2-I-072: A pair without another bracket construct glued to it is a shortcut reference when the folded source of its text is a key of a link definition in the document.",
+ "summary": "a link whose aria-label names its target is not reported with the rule on (carve#8021)",
+ "kind": "lint",
+ "input": "[here](/u){aria-label=\"Guide\"}\n",
+ "options": {
+  "rules": {
+   "non-descriptive-link-text": "on"
+  }
+ },
+ "expected": {
+  "notReported": [
+   "non-descriptive-link-text"
+  ]
+ },
+ "from": []
+},
+{
+ "id": "CC-8126",
+ "clauses": [
+  "C2-W-106",
+  "C2-I-090"
+ ],
+ "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-I-090: A sigil starts a form only at the start of the content or after a character outside the Unicode letter-or-number class.",
+ "summary": "a mention after a letter and a space is not reported under the upgrade options of its trigger (carve#8021)",
+ "kind": "lint",
+ "input": "ü @bob\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "notReported": [
+   "sigil-after-letter"
+  ]
+ },
+ "from": []
 }
 ]
 }
