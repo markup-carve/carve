@@ -88,6 +88,24 @@ function plainOptions(options) {
   return options
 }
 
+export function replayOptions(operation, recorded) {
+  const options = plainOptions(recorded)
+  if (operation === 'htmlToCarve' || operation === 'migrateHtml') {
+    if (!Object.hasOwn(options, 'listTableForBlockCells')) return options
+    const { listTableForBlockCells, ...rest } = options
+    return { ...rest, listTable: listTableForBlockCells }
+  }
+  if (operation === 'markdownToCarve' || operation === 'migrateMarkdown') {
+    const dialect = options.dialect
+    if (dialect && typeof dialect === 'object' && !Array.isArray(dialect) &&
+      Object.keys(dialect).length === 1 && Object.hasOwn(dialect, 'highlight')) {
+      const { dialect: _oldDialect, ...rest } = options
+      return { ...rest, highlight: dialect.highlight }
+    }
+  }
+  return options
+}
+
 export async function makeReplayer(current) {
   const core = await import(pathToFileURL(join(current, 'dist/index.js')).href)
   const imports = await import(pathToFileURL(join(current, 'dist/import.js')).href)
@@ -95,7 +113,7 @@ export async function makeReplayer(current) {
   return (call) => {
     const { operation, input } = call
     if (call.inputKind === 'tree') throw new Error('0.1 tree input has no equivalent source replay')
-    const options = plainOptions(call.options)
+    const options = replayOptions(operation, call.options)
     switch (operation) {
       case 'carveToHtml': case 'renderHtml': return core.render(input, options)
       case 'carveToCarve': case 'renderCarve': return core.format(input, options)
@@ -157,14 +175,15 @@ export function emit(out, data, results) {
   const same = results.filter((result) => result.state === 'same' && result.row.status === 'open' &&
     identities.get(KEY(result.row)) === 1)
   const fixtures = same.map(({ calls, row }) => ({ checks: calls.map((call) => ({ operation: call.operation,
-    input: call.input, options: call.options, expected: call.output })),
+    input: call.input, options: replayOptions(call.operation, call.options), recordedOptions: call.options,
+    expected: call.output })),
     source: { file: row.file, test: row.test, inputHash: row.input } }))
   writeFileSync(join(out, 'compat-01-recorder-fixtures.json'), `${JSON.stringify(fixtures, null, 2)}\n`)
   if (fixtures.length === 0) {
     writeFileSync(join(out, 'compat-01-recorder.test.ts'),
       "import { it } from 'vitest'\nit.skip('compat 0.1 recorder has no exact matches', () => {})\n")
   }
-  const prelude = `import { expect, it } from 'vitest'\nimport { render, format, parse } from '@markup-carve/carve'\nimport { importDocument } from '@markup-carve/carve/import'\nimport { toMarkdown, toPlainText, toAnsi } from '@markup-carve/carve/export'\nimport fixtures from './compat-01-recorder-fixtures.json'\n\nfunction check(row: (typeof fixtures)[number]) {\n  for (const check of row.checks) {\n    const options = check.options ?? {}\n    const input = check.input\n    let actual\n    switch (check.operation) {\n      case 'carveToHtml': case 'renderHtml': actual = render(input, options); break\n      case 'carveToCarve': case 'renderCarve': actual = format(input, options); break\n      case 'djotToCarve': case 'migrateDjot': actual = importDocument(input, { from: 'djot', ...options }).source; break\n      case 'markdownToCarve': case 'migrateMarkdown': actual = importDocument(input, { from: 'gfm', ...options }).source; break\n      case 'htmlToCarve': case 'migrateHtml': actual = importDocument(input, { from: 'html', ...options }).source; break\n      case 'carveToMarkdown': case 'renderMarkdown': actual = toMarkdown(parse(input), options).output; break\n      case 'carveToPlainText': case 'renderPlainText': actual = toPlainText(parse(input), options).output; break\n      case 'carveToAnsi': case 'renderAnsi': actual = toAnsi(parse(input), options).output; break\n      default: throw new Error(\`unreplayable \${check.operation}\`)\n    }\n    expect(actual).toBe(check.expected)\n  }\n}\n\n`
+  const prelude = `import { expect, it } from 'vitest'\nimport { render, format, parse } from '@markup-carve/carve'\nimport { importDocument } from '@markup-carve/carve/import'\nimport { toMarkdown, toPlainText, toAnsi } from '@markup-carve/carve/export'\nimport fixtures from './compat-01-recorder-fixtures.json'\n\nfunction check(row: (typeof fixtures)[number]) {\n  for (const check of row.checks) {\n    const options = check.options ?? {}\n    const input = check.input\n    let actual\n    switch (check.operation) {\n      case 'carveToHtml': case 'renderHtml': actual = render(input, options as Parameters<typeof render>[1]); break\n      case 'carveToCarve': case 'renderCarve': actual = format(input, options as Parameters<typeof format>[1]); break\n      case 'djotToCarve': case 'migrateDjot': actual = importDocument(input, { from: 'djot', ...options } as Parameters<typeof importDocument>[1]).source; break\n      case 'markdownToCarve': case 'migrateMarkdown': actual = importDocument(input, { from: 'gfm', ...options } as Parameters<typeof importDocument>[1]).source; break\n      case 'htmlToCarve': case 'migrateHtml': actual = importDocument(input, { from: 'html', ...options } as Parameters<typeof importDocument>[1]).source; break\n      case 'carveToMarkdown': case 'renderMarkdown': actual = toMarkdown(parse(input), options as Parameters<typeof toMarkdown>[1]).output; break\n      case 'carveToPlainText': case 'renderPlainText': actual = toPlainText(parse(input), options as Parameters<typeof toPlainText>[1]).output; break\n      case 'carveToAnsi': case 'renderAnsi': actual = toAnsi(parse(input), options as Parameters<typeof toAnsi>[1]).output; break\n      default: throw new Error(\`unreplayable \${check.operation}\`)\n    }\n    expect(actual).toBe(check.expected)\n  }\n}\n\n`
   const test = prelude + fixtures.map((_, index) =>
     `it('compat 0.1 recorder ${index}', () => check(fixtures[${index}]!))\n`).join('')
   if (fixtures.length) writeFileSync(join(out, 'compat-01-recorder.test.ts'), test)

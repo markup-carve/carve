@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { emit, matchRow, replayCalls, topFiles } from '../scripts/compat-01-runtime.mjs'
+import { emit, matchRow, replayCalls, replayOptions, topFiles } from '../scripts/compat-01-runtime.mjs'
 
 const hash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 16)
 const call = (operation, input, output) =>
@@ -68,6 +68,25 @@ test('a tree argument cannot be replayed as source text', () => {
   const treeCall = { ...call('renderCarve', 'x', 'old'), inputKind: 'tree' }
   const found = replayCalls([event('test/a.test.ts', 'a', 1, 'old', [treeCall])], () => 'old')
   assert.equal(found[0].state, 'not-replayable')
+})
+
+test('translates legacy importer options to the public 0.2 names', () => {
+  assert.deepEqual(replayOptions('htmlToCarve', { listTableForBlockCells: true }), { listTable: true })
+  assert.deepEqual(replayOptions('migrateMarkdown', { dialect: { highlight: true } }), { highlight: true })
+  assert.deepEqual(replayOptions('migrateMarkdown', { dialect: { highlight: true, other: true } }),
+    { dialect: { highlight: true, other: true } })
+  assert.deepEqual(replayOptions('migrateHtml', { mode: 'legacy' }), { mode: 'legacy' })
+})
+
+test('generated fixtures use the same translated options as replay', () => {
+  const out = mkdtempSync(join(tmpdir(), 'compat01-'))
+  const row = { file: 'test/a.test.ts', test: 'a', input: hash('<p>x</p>'), status: 'open', ref: 'unpinned' }
+  const data = { repo: 'carve-js', tag: '0.1.17', baseline: { open: 1 }, rows: [row] }
+  const old = { ...call('htmlToCarve', '<p>x</p>', 'x'), options: { listTableForBlockCells: true } }
+  emit(out, data, [{ row, state: 'same', calls: [old] }])
+  const fixture = JSON.parse(readFileSync(join(out, 'compat-01-recorder-fixtures.json')))[0].checks[0]
+  assert.deepEqual(fixture.options, { listTable: true })
+  assert.deepEqual(fixture.recordedOptions, { listTableForBlockCells: true })
 })
 
 test('keeps diagnostic assertions and ambiguous outputs open', () => {
