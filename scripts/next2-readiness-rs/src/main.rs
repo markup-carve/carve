@@ -383,7 +383,10 @@ fn run_boundary(c: &Value, kind: &str) -> Result<Value, Value> {
 /// A mix with standard extensions stays on the boundary path, which reports it unsupported.
 #[cfg(carve_structured_output)]
 fn has_fixed_output(c: &Value) -> bool {
-    c["options"].get("extensions").is_none()
+    // Only a plain render: host transforms, allowed losses and the other boundary-only options are not set here.
+    c["kind"].as_str().is_none_or(|k| k == "render") && c.get("host").is_none()
+        && c["options"].as_object().is_some_and(|o| o.keys().all(|k| !matches!(k.as_str(),
+            "extensions" | "allowLosses" | "codeBlockRenderer" | "rules" | "platforms" | "includes")))
         && c["options"]["renderers"].as_object().is_some_and(|r| !r.is_empty() && r.values().all(|v| v.get("output").is_some()))
 }
 
