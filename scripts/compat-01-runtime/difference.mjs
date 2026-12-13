@@ -125,7 +125,7 @@ function layoutAnchor(engine, before, after) {
 // wrappers, ids, the footnote section and the quote marks they choose.
 export function htmlShape(html, { classes = true } = {}) {
   return html
-    .replace(/<\/?(?:section|div|tbody|thead)\b[^>]*>/g, '')
+    .replace(/<\/?(?:section|tbody|thead)\b[^>]*>/g, '')
     .replace(/<a\b[^>]*role="doc-(?:noteref|backlink)"[^>]*>[\s\S]*?<\/a>/g, '')
     .replace(/<(\w+)(\s[^>]*?)?(\/?)>/g, (_, name, attrs = '', end) => {
       const classList = /\bclass="([^"]*)"/.exec(attrs)?.[1].split(/\s+/).filter((c) => c && !/^(?:footnote|task)/.test(c)).sort()
