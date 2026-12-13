@@ -70,7 +70,9 @@
           "ticket-carve-7872-words",
           "ticket-carve-7876-strong-closer",
           "ticket-carve-7876-strong-slash",
-          "ticket-carve-7876-brace-strong"
+          "ticket-carve-7876-brace-strong",
+          "ticket-carve-8177",
+          "ticket-carve-8177-repeated-key"
         ]
       },
       "causes": [
@@ -684,6 +686,22 @@
             "js": 8,
             "php": 5,
             "rs": 3
+          }
+        },
+        {
+          "id": "html-reference-definition-keys",
+          "summary": "HTML import of the definition attributes a reference carrier names: an authored lang key and repeated keys",
+          "cases": [
+            "ticket-carve-8177",
+            "ticket-carve-8177-repeated-key"
+          ],
+          "tickets": [
+            "markup-carve/carve#8177"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 2
           }
         }
       ],
