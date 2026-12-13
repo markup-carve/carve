@@ -23,17 +23,19 @@ function offersOutputNodes(): bool
  * conformance/README.md: `{ output, trustedRaw }` is a fixed renderer. The JSON is read inside the renderer call, so a
  * value that is no output node fails that call and the host writes the fallback (C2-X-084, C2-X-050).
  */
-function withFixedRenderers(array $options): array
+function withFixedRenderers(array $options, mixed $tree = null): array
 {
     foreach ($options['renderers'] ?? [] as $name => $choice) {
         if (!is_array($choice) || !isset($choice['output'])) {
             continue;
         }
         $output = $choice['output'];
+        $render = static fn (object $node, object $host): OutputNode => outputNode($output);
         $options['extensions'][] = new ExtensionDefinition(
             (string)$name,
-            '1',
-            renderer: static fn (object $node, object $host): OutputNode => outputNode($output),
+            nodeVersion($tree, (string)$name) ?? '1',
+            renderer: $render,
+            buildTimeRenderer: $render,
             trustedRaw: $choice['trustedRaw'] ?? false,
         );
         unset($options['renderers'][$name]);
@@ -43,6 +45,25 @@ function withFixedRenderers(array $options): array
     }
 
     return $options;
+}
+
+/** The version of the first extension node of that name in the supplied tree. */
+function nodeVersion(mixed $value, string $name): ?string
+{
+    if (!is_array($value)) {
+        return null;
+    }
+    if (($value['name'] ?? null) === $name && is_string($value['type'] ?? null) && is_string($value['version'] ?? null)) {
+        return $value['version'];
+    }
+    foreach ($value as $child) {
+        $found = nodeVersion($child, $name);
+        if ($found !== null) {
+            return $found;
+        }
+    }
+
+    return null;
 }
 
 function outputNode(mixed $value): OutputNode

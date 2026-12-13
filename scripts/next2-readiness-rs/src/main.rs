@@ -401,16 +401,25 @@ fn fixed_output_case(c: &Value) -> Result<Value, carve::api::Error> {
     use carve::api::{Carve, Channel, Extension, ExtensionDeclaration};
     let mut host = Carve::new();
     for (name, choice) in c["options"]["renderers"].as_object().into_iter().flatten() {
+        if choice.get("output").is_none() {
+            if choice == "standard" { enable_standard(&mut host, name)?; }
+            continue;
+        }
         let version = c["tree"]["extensions"].as_array().into_iter().flatten()
             .find(|d| d["name"] == name.as_str())
             .and_then(|d| d["version"].as_str()).unwrap_or("1");
         host.register_extension(Extension::new(ExtensionDeclaration::new(name.clone(), version))
             .with_renderer(Channel::Interactive, FixedOutput(choice["output"].clone()))
+            .with_renderer(Channel::BuildTime, FixedOutput(choice["output"].clone()))
             .with_trusted_raw(choice["trustedRaw"] == true))?;
     }
     let mut opts = options(&c["options"], c.get("files"));
     if let Some(prefix) = c["options"]["idPrefix"].as_str() { opts.id_prefix = prefix.into(); }
-    let r = host.render_tree_with_diagnostics(&decode_tree(&c["tree"].to_string())?, &opts)?;
+    let r = if c.get("tree").is_some() {
+        host.render_tree_with_diagnostics(&decode_tree(&c["tree"].to_string())?, &opts)?
+    } else {
+        host.render_with_diagnostics(c["input"].as_str().unwrap_or(""), &opts)?
+    };
     Ok(json!({"html": r.html, "diagnostics": r.diagnostics}))
 }
 

@@ -589,7 +589,7 @@ function runCase(array $case): array
     }
     $transforms = $options['documentTransforms'];
     unset($options['documentTransforms']);
-    $options = withFixedRenderers($options);
+    $options = withFixedRenderers($options, $case['tree'] ?? null);
     $previousLimits = property_exists(SnippetExpander::class, 'testLimits') ? SnippetExpander::$testLimits : null;
     if (isset($case['host']['limits'])) {
         SnippetExpander::$testLimits = $case['host']['limits'];
@@ -773,7 +773,8 @@ function runCase(array $case): array
                     return ['unsupported' => 'renderView is not offered'];
                 }
                 $typed = TYPED_CARVE;
-                $view = $typed::renderView($source, typedExportOptions($options));
+                $input = isset($case['tree']) ? $typed::decodeTree(json_encode($case['tree'], JSON_THROW_ON_ERROR)) : $source;
+                $view = $typed::renderView($input, typedExportOptions($options));
 
                 return ['tree' => json_decode($view->json(), true, 4096, JSON_THROW_ON_ERROR)];
             case 'tree-fixture':
