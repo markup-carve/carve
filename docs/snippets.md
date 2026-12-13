@@ -10,7 +10,7 @@ Use a snippet for text that must stay the same everywhere it appears and may cha
 
 ::: compare
 ```crv
-{$ver}: 0.2.0
+{$ver}: 0.2.1
 
 {$rel .badge}: [0.2 overview](https://github.com/markup-carve/carve/blob/main/docs/whats-new-0-2.md)
 
@@ -20,7 +20,7 @@ Install {{ $ver }} today. Read the {{ $rel }}.
 ```
 
 ```html
-<p>Install 0.2.0 today. Read the <span class="badge"><a href="https://github.com/markup-carve/carve/blob/main/docs/whats-new-0-2.md">0.2 overview</a></span>.</p>
+<p>Install 0.2.1 today. Read the <span class="badge"><a href="https://github.com/markup-carve/carve/blob/main/docs/whats-new-0-2.md">0.2 overview</a></span>.</p>
 <p class="badge"><a href="https://github.com/markup-carve/carve/blob/main/docs/whats-new-0-2.md">0.2 overview</a></p>
 ```
 :::

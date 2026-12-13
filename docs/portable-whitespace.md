@@ -60,7 +60,8 @@ Three lines do interrupt a Carve paragraph: a fence line (backticks, `:::` or
 `%%%`), a table row and a `***` thematic break. Djot does not interrupt for
 any of them and folds the line into the paragraph as text:
 
-````
+<!-- carve-sample {"fmtSkip":"the missing blank line demonstrates a paragraph interrupt"} -->
+````crv
 Some text
 ```
 code
@@ -73,7 +74,7 @@ the same blocks in both.
 
 The same holds one level in, where the paragraph is a list item's text:
 
-```
+```crv
 - a
   - b
 ```

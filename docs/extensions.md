@@ -112,7 +112,7 @@ The examples below show each family twice: a compare block with the core output,
 
 `details` turns a titled div into a native disclosure:
 
-::: compare
+:::: compare
 ```crv
 ::: details "Shipping costs"
 Orders over 50 EUR ship free.
@@ -124,7 +124,7 @@ Orders over 50 EUR ship free.
   <p>Orders over 50 EUR ship free.</p>
 </div>
 ```
-:::
+::::
 
 ```sh
 npx carve render --extensions '["carve.details"]' details.crv
@@ -139,7 +139,7 @@ npx carve render --extensions '["carve.details"]' details.crv
 
 A spoiler can be inline or a block. The inline form hides a few words inside a sentence; the block form hides whole paragraphs behind a disclosure. Both use existing core forms, and the two names are turned on together:
 
-::: compare
+:::: compare
 ```crv
 The killer is :spoiler[the butler] all along.
 
@@ -154,7 +154,7 @@ The butler did it.
   <p>The butler did it.</p>
 </div>
 ```
-:::
+::::
 
 ```sh
 npx carve render --extensions '["carve.spoiler","carve.spoilerBlock"]' spoiler.crv
@@ -188,7 +188,7 @@ Without the extension, the core keeps a class on each form, `<span class="ext-sp
 
 Tabs group titled `tab` divs into one set of panels. The group is claimed only when every block in it is a `::: tab`:
 
-::: compare
+::::: compare
 ```crv
 :::: tabs
 ::: tab "npm"
@@ -212,7 +212,7 @@ Run `pnpm add`.
   </div>
 </div>
 ```
-:::
+:::::
 
 ```sh
 npx carve render --extensions '["carve.tabs","carve.tab"]' tabs.crv
@@ -234,7 +234,7 @@ npx carve render --extensions '["carve.tabs","carve.tab"]' --extension-options '
 
 A code group does the same for code blocks. It claims a div only when its body holds nothing but code blocks. The label of each panel is the block's bracket label, else its quoted title, else its language:
 
-::: compare
+:::: compare
 ````crv
 ::: code-group
 ```js [JavaScript]
@@ -254,7 +254,7 @@ print(1)
 </code></pre>
 </div>
 ```
-:::
+::::
 
 ```sh
 npx carve render --extensions '["carve.codeGroup"]' codegroup.crv
@@ -270,7 +270,7 @@ npx carve render --extensions '["carve.codeGroup"]' codegroup.crv
 
 A list table builds a table from nested lists, so a cell can hold block content. Each item of the outer list is a row, and each item of its inner list is a cell. `header-rows`, `header-cols` and `footer-rows` place head and foot cells; the div's title becomes the caption. Inside a row, an item that holds only `<` joins its cell to the cell on its left, and one that holds only `^` joins it to the cell above.
 
-::: compare
+:::: compare
 ```crv
 {header-rows=1}
 ::: list-table "Sizes"
@@ -307,7 +307,7 @@ A list table builds a table from nested lists, so a cell can hold block content.
   </ul>
 </div>
 ```
-:::
+::::
 
 ```sh
 npx carve render --extensions '["carve.listTable"]' listtable.crv
@@ -438,7 +438,7 @@ npx carve render --extensions '["carve.wiki"]' wiki.crv
 
 `:cite[key]` cites an entry of a `references` or `bibliography` div, written as a description list with the key as the term. A locator is an attribute, and `:cite[a; b]` names several keys. The default mode writes numbers; `citations({ mode: 'author-date' })` writes author and year, and `citations({ bibliography })` takes CSL-JSON entries from your site's data:
 
-::: compare
+:::: compare
 ```crv
 Carve borrows from Djot :cite[macfarlane]{locator="p. 4"}.
 
@@ -456,7 +456,7 @@ Carve borrows from Djot :cite[macfarlane]{locator="p. 4"}.
   </dl>
 </div>
 ```
-:::
+::::
 
 ```sh
 npx carve render --extensions '["carve.cite"]' cite.crv
@@ -549,7 +549,7 @@ console.log(a) <b class="callout" data-callout="2">2</b>
 
 `:term[word]` links a word to its entry in a `glossary` div, whose description list holds the definitions:
 
-::: compare
+:::: compare
 ```crv
 A :term[lemma] is a proven statement.
 
@@ -567,7 +567,7 @@ A :term[lemma] is a proven statement.
   </dl>
 </div>
 ```
-:::
+::::
 
 ```sh
 npx carve render --extensions '["carve.glossary"]' glossary.crv
@@ -585,7 +585,7 @@ npx carve render --extensions '["carve.glossary"]' glossary.crv
 
 `:index[term]` marks a place for the index. With the extension the marker shows no text, so the word also belongs in the sentence; without it the term appears as plain text. An empty `index` div is replaced by the list of terms with back-links. `index({ backrefLabel })` sets the accessible label of those links:
 
-::: compare
+:::: compare
 ```crv
 Quicksort :index[quicksort] sorts in place.
 
@@ -599,7 +599,7 @@ Quicksort :index[quicksort] sorts in place.
 
 </div>
 ```
-:::
+::::
 
 ```sh
 npx carve render --extensions '["carve.index"]' index.crv
@@ -801,7 +801,7 @@ The label is inline content, and a bracket pair inside it nests. A bracket insid
 
 The inline form `:name[text]`, the embed form `::name[label]` and the block form `::: name` are core syntax. If no extension claims `name`, Carve writes a generic span, a one-line `<div class="ext-name">` or a container. This keeps the content present and gives applications a stable place to add behavior.
 
-::: compare
+:::: compare
 ```crv
 :product[Trail shoes]{sku=TR-42}
 
@@ -818,7 +818,7 @@ Trail shoes come in three sizes.
   <p>Trail shoes come in three sizes.</p>
 </div>
 ```
-:::
+::::
 
 An application can later attach meaning to `product`, `youtube` and `product-card`; a plain processor still keeps their words and attributes.
 

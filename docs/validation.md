@@ -1730,7 +1730,8 @@ doc.crv:3:5: warning indented-code-block Four-space indentation does not make a 
 
 Severity `warning`, on by default. Reports the complete one-line brace block when it is glued to an inline host or a span candidate, including a bracket pair across a soft line break, fails the attribute grammar, and remains text after the braced inline forms are tried. A valid block, a formed braced span, and a brace after a space stay silent. An empty block `{}` is silent only in the attribute run of a span or inline extension, so `*a*{}` and `[l](u){}` are reported. A block with an unmatched quote runs to the last `}` on its line and is reported once: a brace block inside it is not checked again. When the host already has attributes, the message says that this invalid block adds none. There is no automatic fix because the intended attribute spelling is unknown.
 
-```text
+<!-- carve-sample {"lint":"demonstrates inline-attribute-as-text"} -->
+```crv
 A [span]{#café} b.
 ```
 
@@ -2050,7 +2051,8 @@ doc.crv:1:2: hint sigil-after-letter A mention or tag does not start directly af
 
 Severity `hint`, on by default. Reports the full bare slash emphasis span when its content has a soft line break. Braced slash emphasis and single-line emphasis stay silent. There is no automatic fix because either literal slashes or intentional emphasis may be meant.
 
-```text
+<!-- carve-sample {"lint":"demonstrates slash-emphasis-across-lines"} -->
+```crv
 open /help
 and his/ her account
 ```

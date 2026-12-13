@@ -21,7 +21,8 @@ In 0.1 a `%%` line comment ended at the first closer of its frame, so `[a %% b](
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 %%%
 hidden
 %%% visible?
@@ -42,7 +43,8 @@ after
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 a*{#b} c #}
 ```
 ```html
@@ -55,7 +57,8 @@ a*{#b} c #}
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 %%%
 %%%%
 y
@@ -75,7 +78,8 @@ y
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 a	%%
 ```
 ```html
@@ -90,7 +94,8 @@ a	%%
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {%%}![alt](x.png)
 ```
 ```crv
@@ -105,7 +110,8 @@ a	%%
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the comment block.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 - ::: box
   %%%%
 %% j
@@ -130,7 +136,8 @@ a	%%
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Escape the percent run inside the brace comment, `\%%%`: the list boundary is the 0.1 one, but 0.1 started the item text with a line feed, which no 0.2 source writes (U-362).
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 - {% a
    %%%
    z %}
@@ -151,7 +158,8 @@ plain
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Escape the first backtick inside the brace comment, `` \``` ``: the list boundary is the 0.1 one, but 0.1 started the item text with a line feed, which no 0.2 source writes (U-362).
 
 ::: compare no-render
-````text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+````crv
 - {% a
    ```
    z %}
@@ -172,7 +180,8 @@ plain
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The comment line belongs to the item (U-109) and renders nothing, so `- b` is a nested list. With the comment at column 0 the list closes, but a comment line takes its line break with it, so no source writes the leading line feed.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 - a
 
  {%%}
@@ -194,7 +203,8 @@ plain
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The comment counts as nothing, so `#` follows a letter and starts no tag: `<p>a#tag</p>`. A tag glued to a letter has no 0.2 spelling.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 a{%%}#tag
 ```
 ```text
@@ -209,7 +219,8 @@ a{%%}#tag
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {-%% b-}
 ```
 ```text
@@ -222,7 +233,8 @@ a{%%}#tag
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 [^n]: head
 
   %%%
@@ -251,7 +263,8 @@ r[^n]
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {~a %% b~>c~} d
 ```
 ```text
@@ -264,7 +277,8 @@ r[^n]
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 > %%%
 %%
 > %%%
@@ -286,7 +300,8 @@ z
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 - p
   {% a
    %%%
@@ -307,7 +322,8 @@ plain
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 [a %% b](/u) c
 ```
 ```crv
@@ -320,7 +336,8 @@ plain
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 ^[a %% c] d
 ```
 ```crv
@@ -333,7 +350,8 @@ plain
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 {_a %% b_} y
 ```
 ```crv
@@ -346,7 +364,8 @@ plain
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 :foo[a %% c] d
 ```
 ```crv
@@ -359,7 +378,8 @@ plain
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 [%% c] d
 ```
 ```crv
@@ -372,7 +392,8 @@ plain
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 ^[%% c] d
 ```
 ```crv
@@ -385,7 +406,8 @@ plain
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 :f[%%]
 ```
 ```crv
@@ -398,7 +420,8 @@ plain
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 [%% hidden](/u)
 ```
 ```text
@@ -413,7 +436,8 @@ plain
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 /*a %% b*/ y
 ```
 <!-- carve-sample {"lint":"comment-shaped-emphasis hint on the emphasis inside strong that the upgrade writes; the span is meant"} -->
@@ -427,7 +451,8 @@ plain
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {% note %}![a](b.png)
 ```
 ```crv

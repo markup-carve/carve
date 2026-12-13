@@ -78,7 +78,7 @@ A note box sets a tip or a warning apart from the main text.
 | Attributes | `{#id .class key=value}` on the line above a block |
 | Definition | `:: Term` then `: Definition` |
 | Note box | `::: note` |
-| Snippet | `{$ver}: 0.2.0`, then <code v-pre>{{ $ver }}</code> |
+| Snippet | `{$ver}: 0.2.1`, then <code v-pre>{{ $ver }}</code> |
 
 The [cheat sheet](./cheatsheet) lists every construct. [Examples](./examples) show Carve source beside its HTML output. Try any of it in the [playground](./playground).
 

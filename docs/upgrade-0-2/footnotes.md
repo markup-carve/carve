@@ -21,7 +21,8 @@ A footnote body owns only its indented continuation, so an unindented line after
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 Text[^n].
 
 [^n]: first
@@ -45,7 +46,8 @@ Text[^n].
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 a
 [^n]: +
 ```
@@ -62,7 +64,8 @@ a
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 [see this[^1] page](/u)
 
 [^1]: n
@@ -79,7 +82,8 @@ a
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 x[^f
 g]
 [^f g]: n
@@ -97,7 +101,8 @@ g]
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 [^a]: o
 +
  e
@@ -122,7 +127,8 @@ s
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 Text[^a]{.c}{#i}.
 ```
 ```text
@@ -137,7 +143,8 @@ Text[^a]{.c}{#i}.
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 See [^a].
 
 - [^a]: note body
@@ -158,7 +165,8 @@ See [^a].
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 See[^f]
 
 [^f]: {empty}
@@ -177,7 +185,8 @@ See[^f]
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 [^f]: :: t
   : | a |
  ^ cap
@@ -201,7 +210,8 @@ See[^f]
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 :::::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 [^f]: - :::::
        :::::
 
@@ -227,7 +237,8 @@ See[^f]
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 {.a}
 [^f]: note
 
@@ -249,7 +260,8 @@ Visible
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 x[^n]{#i}
 
 ## {#i}
@@ -270,7 +282,8 @@ x[^n]\{\#i}
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-````text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+````crv
 x[^1]
 
 - [^1]: ```
@@ -299,7 +312,8 @@ after
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the changed note ownership and task HTML.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 [^n]: - [ ]  [^f]: x
 
 r[^n] [^f]
@@ -316,7 +330,8 @@ C2-B-046, C2-B-082, and C2-H-032 give the task item ownership of the nested defi
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 :::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 :::
 b[^1]
 
@@ -338,7 +353,8 @@ b[^1]
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 ^[{+[^[g]+}] b+}]
 ```
 ```text

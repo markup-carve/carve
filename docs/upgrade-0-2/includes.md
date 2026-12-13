@@ -21,7 +21,8 @@ An include directive is a block of its own: there is no inline include, and the 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 Some text
 {{ other.crv }}
 ```
@@ -36,7 +37,8 @@ Some text
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. - <span v-pre>\{{</span> e }} ⏎   b keeps the 0.1 HTML only where no resolver is given.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 - {{ e }}
   b
 ```
@@ -54,7 +56,8 @@ Some text
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The directive is text, <code v-pre>&lt;p&gt;{{ a.crv @shift:1 }}&lt;/p&gt;</code>. Escaping the opening brace gives the 0.1 HTML but stops the include from being expanded where a resolver is given.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 {{ a.crv @shift:1 }}
 ```
 ```text
@@ -69,7 +72,8 @@ Some text
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 x {{ a.crv @lines:0 }} y
 ```
 ```crv
@@ -84,7 +88,8 @@ x {{ a.crv \@lines:0 }} y
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Written from the tree: <code v-pre>{{ a.crv @code:js }}</code>, each option after one space in the order of C2-W-058. No 0.2 source keeps the authored spelling.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 {{ a.crv@code:js }}
 ```
 ```text
@@ -99,7 +104,8 @@ x {{ a.crv \@lines:0 }} y
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. An include's own attributes are never written: <code v-pre>&lt;p&gt;{{ a.crv @code:js }}&lt;/p&gt;</code>. The caption of a code include is another matter.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 {.diff}
 {{ a.crv @code:js }}
 ```
@@ -115,7 +121,8 @@ x {{ a.crv \@lines:0 }} y
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Start the selection below the closing `---` line.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 {{ a.crv @lines:3-7 }}
 ```
 ```text
@@ -133,7 +140,8 @@ t: 1
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review references in the selected lines.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 {{ a.crv @region:k }}
 ```
 ```text
@@ -148,7 +156,8 @@ t: 1
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 {{ a.txt @code }}
 ^ cap
 ```

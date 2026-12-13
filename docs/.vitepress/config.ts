@@ -24,7 +24,8 @@ const loadGrammar = (file: string) =>
 const ebnfGrammar = loadGrammar('ebnf.tmLanguage.json')
 const orgGrammar = loadGrammar('org.tmLanguage.json')
 const textileGrammar = loadGrammar('textile.tmLanguage.json')
-const markdownHighlight = carveMarkdown({ languages: [ebnfGrammar, orgGrammar, textileGrammar] })
+const djotGrammar = loadGrammar('djot.tmLanguage.json')
+const markdownHighlight = carveMarkdown({ languages: [ebnfGrammar, orgGrammar, textileGrammar, djotGrammar] })
 const [carveStyling, ...otherTransformers] = markdownHighlight.codeTransformers
 const scopedCarveStyling = {
   ...carveStyling,

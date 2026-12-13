@@ -85,7 +85,7 @@ EDITORIAL (CriticMarkup)
 
 ## Appendix B: Example Document
 
-````carve
+````crv
 ---
 title: Carve Example Document
 author: Jane Writer

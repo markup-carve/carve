@@ -94,7 +94,8 @@ uses `div`.
 
 For this 0.1 input:
 
-```text
+<!-- carve-sample {"lint":"historical 0.1 lazy line is a 0.2 lint finding","fmtSkip":"0.1 input is shown before the 0.2 writer changes it"} -->
+```crv
 - a
   > q
 lazy

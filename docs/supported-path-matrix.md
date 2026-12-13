@@ -32,7 +32,7 @@ The tables below are the 0.1 path matrix, as last committed on October 14, 2026,
 
 The tables were generated on the [`0.1` branch](https://github.com/markup-carve/carve/tree/0.1) by `node scripts/supported-path-matrix.mjs --write`; `main` does not carry that script. Set `CARVE_RS_BIN` to the matching Rust binary when automatic discovery finds another build. Each path checks a marked strong span and an empty input control. `yes` means both commands exit successfully and the target retains the marker with its expected form. `partial` means a command runs but an assertion fails; `no` means a command fails. The inventory, known gaps and focused check counts are audit notes recorded at the pinned commits.
 
-Engine commits: JavaScript `94fd3bb1`, PHP `162f1c69`, Rust `bf67f3c6`. The script checks each engine artifact against the hashes in [the growth data](import-render-growth.json) and refuses other commits until the controls and known gaps are reviewed. The Rust growth measurements used a debug build.
+Engine commits: JavaScript `94fd3bb1`, PHP `162f1c69`, Rust `bf67f3c6`. The script checks each engine artifact against the hashes in [the growth data](https://github.com/markup-carve/carve/blob/main/docs/import-render-growth.json) and refuses other commits until the controls and known gaps are reviewed. The Rust growth measurements used a debug build.
 
 Tracked checkout status: JavaScript `M spec`, PHP `M tests/spec`, Rust `M tests/spec`. Only spec submodule checkouts differ from their pinned gitlinks.
 

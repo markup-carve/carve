@@ -21,7 +21,8 @@ Line-1 frontmatter reads as in 0.1. New in 0.2.0, a typed `---yaml`, `---toml` o
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 --- toml
 a = 1
 ---
@@ -37,7 +38,8 @@ text
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 ---markdown
 a = 1
 ---

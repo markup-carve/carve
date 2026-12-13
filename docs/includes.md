@@ -77,7 +77,8 @@ interrupt a construct of the file that includes it.
 
 ## Directive syntax
 
-```
+<!-- carve-sample {"lint":"placeholder paths have no include targets","fmtSkip":"the lines compare directive spellings"} -->
+```crv
 {{ path }}
 {{ path #section }}
 {{ path @key:value }}
@@ -112,7 +113,8 @@ interrupt a construct of the file that includes it.
   (`C2-B-201`). Each of these lines is one directive, because the `}}` inside
   the quotes belongs to the path or the value:
 
-  ```
+  <!-- carve-sample {"lint":"placeholder paths have no include targets","fmtSkip":"quoted delimiter examples are shown as authored"} -->
+  ```crv
   {{ "a }} more" @shift:1 }}
   {{ ch.crv @cols:"a }} more" }}
   ```
@@ -234,7 +236,7 @@ in the file.
 
 `recipes.crv`:
 
-````
+````crv
 = Pizza
 
 {#dough}

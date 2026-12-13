@@ -21,7 +21,8 @@ The GFM separator row mixed the choice of header row with column alignment. In 0
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 | a | b |
 |---|--:|
 | 1 | 2 |
@@ -37,7 +38,8 @@ The GFM separator row mixed the choice of header row with column alignment. In 0
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 |=< a |=> b |=~ c |
 | 1 | 2 | 3 |
 ```
@@ -52,7 +54,8 @@ The GFM separator row mixed the choice of header row with column alignment. In 0
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 | a | b \|
 ```
 ```crv
@@ -65,7 +68,8 @@ The GFM separator row mixed the choice of header row with column alignment. In 0
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {header-rows=1}
 | a | b |
 | 1 | 2 |
@@ -81,7 +85,8 @@ The GFM separator row mixed the choice of header row with column alignment. In 0
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 {footer-rows=1}
 |= a |= b |
 ```
@@ -99,7 +104,8 @@ The GFM separator row mixed the choice of header row with column alignment. In 0
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 |= a |= b |
 | ^ | 2 |
 | 3 | 4 |
@@ -122,7 +128,8 @@ The GFM separator row mixed the choice of header row with column alignment. In 0
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-````text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+````crv
 {table}
 ```csv
 a,"b
@@ -144,7 +151,8 @@ c,d</th></tr>
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 | a | b
 | c | d
 ```
@@ -159,7 +167,8 @@ c,d</th></tr>
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 | a | b |
 
 ^ Caption
@@ -175,7 +184,8 @@ c,d</th></tr>
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-````text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+````crv
 ```js
 let x = 1
 ```
@@ -195,7 +205,8 @@ let x = 1
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 >
 ^ p
 ```
@@ -213,7 +224,8 @@ let x = 1
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the cell.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 |	|
 ```
 ```html
@@ -232,7 +244,8 @@ let x = 1
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 ||
 +||
 ```
@@ -252,7 +265,8 @@ let x = 1
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 {widths=5}
 |||
 ```
@@ -276,7 +290,8 @@ let x = 1
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 ||	<|
 ```
 ```html
@@ -295,7 +310,8 @@ let x = 1
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 |?v |
 ```
 ```crv
@@ -310,7 +326,8 @@ let x = 1
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 |{#x}|
 ```
 ```html
@@ -329,7 +346,8 @@ let x = 1
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 |=|
 |:-|
 ```
@@ -352,7 +370,8 @@ let x = 1
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 |=||
 ```
 ```html
@@ -371,7 +390,8 @@ let x = 1
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the cell.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 |	---|
 ```
 ```text
@@ -386,7 +406,8 @@ C2-B-171 trims the cell tab, so its HTML text changes.
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 | a `b | c d |
 ```
 ```crv
@@ -401,7 +422,8 @@ C2-B-171 trims the cell tab, so its HTML text changes.
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 $$`x
 ^ p
 ```
@@ -418,7 +440,8 @@ $$`x`
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 |= ^|
 ```
 ```crv
@@ -433,7 +456,8 @@ $$`x`
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 |= A |={>^} < |
 | a | b |
 ```
@@ -450,7 +474,8 @@ $$`x`
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the scope; write a head with header marks in place of `header-rows` (U-058).
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 {body-rows=1 body-header-rows=1}
 | a |
 | b |
@@ -472,7 +497,8 @@ $$`x`
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The caption text starts at its first character that is not a space or a tab, on each line: `- b`, `second`. Escaped spaces give no-break spaces and a tab has no escape, so no spelling keeps the 0.1 text.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 |x|
 ^ a
   - b
@@ -495,7 +521,8 @@ $$`x`
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the cell.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 |=	a|
 | x |
 ```
@@ -518,7 +545,8 @@ $$`x`
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 | a |
 |{.x} ^ |
 ```
@@ -535,7 +563,8 @@ $$`x`
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+```crv
 {aligns="right,,center" valigns="top,middle,bottom" widths="25,50,25"}
 | A | B | C |
 | D | E | F |
@@ -552,7 +581,8 @@ $$`x`
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-```text
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
 ![a](a.png)
 ^ cap one
 continued

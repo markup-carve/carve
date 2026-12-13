@@ -161,6 +161,32 @@ function fences(text, page) {
   return { blocks, lines }
 }
 
+function checkCompareFences(page, lines) {
+  for (let start = 0; start < lines.length; start++) {
+    const open = /^(:{3,}) compare(?: no-render)?$/u.exec(lines[start])
+    if (!open) continue
+    const width = open[1].length
+    let codeFence = null
+    let widest = 0
+    let end = start + 1
+    for (; end < lines.length; end++) {
+      const line = lines[end]
+      if (codeFence) {
+        const close = /^ {0,3}(`+|~+)\s*$/u.exec(line)
+        if (close && close[1][0] === codeFence[0] && close[1].length >= codeFence.length) codeFence = null
+        else widest = Math.max(widest, /^\s*(:*)/u.exec(line)[1].length)
+        continue
+      }
+      const codeOpen = /^ {0,3}(`{3,}|~{3,})/u.exec(line)
+      if (codeOpen) codeFence = codeOpen[1]
+      else if (line === open[1]) break
+    }
+    if (end === lines.length) fail(page, start + 1, 'unclosed compare container')
+    else if (widest >= width) fail(page, start + 1, `compare container needs at least ${widest + 1} colons to keep its code fences intact`)
+    start = end
+  }
+}
+
 function marker(lines, start, name) {
   for (let i = start - 1; i >= 0 && i >= start - 5; i--) {
     const value = lines[i].trim()
@@ -192,6 +218,7 @@ function componentSamples(page, lines) {
 
 for (const page of pages(docs)) {
   const { blocks, lines } = fences(readFileSync(page, 'utf8'), page)
+  checkCompareFences(page, lines)
   for (let i = 0; i < blocks.length; i++) {
     const block = blocks[i]
     if (block.type === 'html') continue

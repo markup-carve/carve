@@ -123,7 +123,7 @@ x{^2^} + y{^2^} = z{^2^}, but x^2^ and "the answer is ^ 42" stay text.
 | ^ | Pear |
 | Value | ^2^ |
 
-![Photo](img.jpg)
+![Photo](examples/p.jpg)
 ^ Figure 1: a caption
 ```
 ```html
@@ -139,7 +139,7 @@ x{^2^} + y{^2^} = z{^2^}, but x^2^ and "the answer is ^ 42" stay text.
   </tbody>
 </table>
 <figure>
-  <img src="img.jpg" alt="Photo">
+  <img src="examples/p.jpg" alt="Photo">
   <figcaption>Figure 1: a caption</figcaption>
 </figure>
 ```
@@ -611,10 +611,10 @@ When does `^` become a caption rather than text? The rules:
 <!-- carve-sample {"lint":"shows unattached-caption","fmtSkip":"fmt escapes the unattached caret"} -->
 ::: compare
 ```crv
-![Photo](img.jpg)
+![Photo](examples/p.jpg)
 ^ This is a caption
 
-![Photo](img.jpg)
+![Photo](examples/p.jpg)
 
 ^ Not a caption: a blank line separates it
 
@@ -625,10 +625,10 @@ When does `^` become a caption rather than text? The rules:
 ```
 ```html
 <figure>
-  <img src="img.jpg" alt="Photo">
+  <img src="examples/p.jpg" alt="Photo">
   <figcaption>This is a caption</figcaption>
 </figure>
-<img src="img.jpg" alt="Photo">
+<img src="examples/p.jpg" alt="Photo">
 <p>^ Not a caption: a blank line separates it</p>
 <table>
   <caption>A table caption
@@ -648,12 +648,12 @@ An image followed by more text is a paragraph, not an image block, so it has no 
 <!-- carve-sample {"lint":"shows unattached-caption","fmtSkip":"fmt escapes the unattached caret"} -->
 ::: compare
 ```crv
-![Photo](img.jpg)
+![Photo](examples/p.jpg)
 Some other text
 ^ Not a caption: the paragraph is more than an image
 ```
 ```html
-<p><img src="img.jpg" alt="Photo">
+<p><img src="examples/p.jpg" alt="Photo">
 Some other text
 ^ Not a caption: the paragraph is more than an image</p>
 ```
@@ -850,9 +850,9 @@ An image line followed by more text is a paragraph. A caption interrupts only a 
 ::: compare
 ```crv
 Text
-![a](u)
+![a](examples/a.jpg)
 
-![a](u)
+![a](examples/a.jpg)
 ^ cap
 
 > q
@@ -863,9 +863,9 @@ Text
 ```
 ```html
 <p>Text
-<img src="u" alt="a"></p>
+<img src="examples/a.jpg" alt="a"></p>
 <figure>
-  <img src="u" alt="a">
+  <img src="examples/a.jpg" alt="a">
   <figcaption>cap</figcaption>
 </figure>
 <blockquote><p>q

@@ -518,7 +518,7 @@ Example:
 
 ::: compare
 ```crv
-![Photo](img.jpg)
+![Photo](examples/p.jpg)
 ^ Figure 1: Caption text
 
 *[HTML]: HyperText Markup Language
@@ -527,7 +527,7 @@ Press [Ctrl+C]{kbd} in HTML.
 ```
 ```html
 <figure>
-  <img src="img.jpg" alt="Photo">
+  <img src="examples/p.jpg" alt="Photo">
   <figcaption>Figure 1: Caption text</figcaption>
 </figure>
 <p>Press <kbd>Ctrl+C</kbd> in <abbr title="HyperText Markup Language">HTML</abbr>.</p>
@@ -681,7 +681,7 @@ x{^2^}
 | Topic | Item |
 | ^ | A |
 
-![Photo](img.jpg)
+![Photo](examples/p.jpg)
 ^ Figure 1
 ```
 ```html
@@ -693,7 +693,7 @@ x{^2^}
   </tbody>
 </table>
 <figure>
-  <img src="img.jpg" alt="Photo">
+  <img src="examples/p.jpg" alt="Photo">
   <figcaption>Figure 1</figcaption>
 </figure>
 ```

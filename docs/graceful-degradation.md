@@ -67,7 +67,7 @@ nothing, since order is the only layout a non-HTML target keeps, but the text
 always survives. Panel letters appear in cross-reference text only; no target
 invents visible `(a)` labels the author did not write.
 
-::: compare
+:::: compare
 ```crv
 ::: figure
 ![First photo](examples/a.jpg)
@@ -91,7 +91,7 @@ invents visible `(a)` labels the author did not write.
   <figcaption>Two photos side by side</figcaption>
 </figure>
 ```
-:::
+::::
 
 `carve render --to markdown` writes the same figure as:
 
@@ -157,7 +157,7 @@ core div. Its quoted title is written as the first child, the same as on any
 div. This is what a reader gets from an engine or site that knows nothing about
 tabs:
 
-::: compare
+::::: compare
 ```crv
 :::: tabs
 ::: tab "Installation"
@@ -181,7 +181,7 @@ tabs:
   </div>
 </div>
 ```
-:::
+:::::
 
 **2. The extension is registered, but no renderer handles it.** The tabs
 matcher claims the div and builds a `carve.tabs` node, but the host registered
@@ -363,7 +363,8 @@ tabs extension could drop the label, leaving panels nobody could tell apart. In
 attribute or a first heading does not name a tab. `carve upgrade` moves a 0.1
 tab label into the quoted title (rewrite `U-412`):
 
-```text
+<!-- carve-sample {"fmtSkip":"historical 0.1 tab source omits the blank line that 0.2 fmt writes"} -->
+```crv
 :::: tabs
 ::: tab [Installation]
 `composer require markup-carve/carve-php`
@@ -380,7 +381,7 @@ A bracket label is still allowed on any div, and the renderer never drops it.
 HTML writes it as `<p class="div-label">` after any title, the Markdown export
 as a bold line, and plain text as a line of its own:
 
-::: compare
+:::: compare
 ```crv
 ::: note [Before you start]
 Back up the database.
@@ -400,7 +401,7 @@ Run the installer.
   <p>Run the installer.</p>
 </div>
 ```
-:::
+::::
 
 ```text
 $ carve render --to markdown labels.crv
