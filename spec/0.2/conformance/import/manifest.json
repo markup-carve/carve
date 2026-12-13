@@ -2004,6 +2004,21 @@
           }
         },
         {
+          "id": "djot-raw-inline-list",
+          "summary": "Raw-only Djot inline paragraphs remain in tight lists",
+          "cases": [
+            "ticket-carve-js-6556"
+          ],
+          "tickets": [
+            "markup-carve/carve-js#6556"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 0
+          }
+        },
+        {
           "id": "djot-raw-block-line-endings",
           "summary": "Cases harvested from import/test/raw-block-line-endings-6183.test.ts",
           "cases": [
