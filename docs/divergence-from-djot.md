@@ -376,7 +376,7 @@ Body
 Djot gives one paragraph. Carve gives the paragraph and an admonition:
 
 <!-- carve-sample {"fmtSkip":"shows the fence line directly under the paragraph line"} -->
-::: compare
+:::: compare
 ```crv
 Paragraph text
 ::: note
@@ -389,7 +389,7 @@ Body
   <p>Body</p>
 </aside>
 ```
-:::
+::::
 
 The other interrupters continue a structure that is already open: a list marker at an open list's column, a description or term mark at an open description list's column, and a caption line below a paragraph that is exactly one image or one display math line (C2-B-015 to C2-B-017). Every other line is a lazy line of the open paragraph, including a heading, a quote, an attribute line, a definition and an include directive (C2-B-024).
 
@@ -552,7 +552,7 @@ after
 Djot ends both `a` and `b` at the single `:::`, so `after` is outside both. Carve closes only `b`; `a` is still open, so `after` belongs to it:
 
 <!-- carve-sample {"lint":"The outer div has no closer.","fmtSkip":"fmt widens the outer fence and adds its closer"} -->
-::: compare
+:::: compare
 ```crv
 ::: a
 ::: b
@@ -568,7 +568,7 @@ after
   <p>after</p>
 </div>
 ```
-:::
+::::
 
 Give each div its own closer. `unclosed-container-fence` reports the one that has none.
 
@@ -582,7 +582,7 @@ The canonical writer gives each div the shortest colon run of at least three tha
 
 **Carve:** a recognized name renders as an `<aside>` with the admonition class, and any other name still renders as a div.
 
-::: compare
+:::: compare
 ```crv
 ::: note
 body
@@ -593,7 +593,7 @@ body
   <p>body</p>
 </aside>
 ```
-:::
+::::
 
 Djot gives `<div class="note"><p>body</p></div>`.
 
