@@ -15,8 +15,9 @@ the 0.1 release tag (`carve-js` 0.1.17, `carve-php` 0.1.18, `carve-rs` 0.1.14,
 - `ported`: the 0.2 test that pins the assertion, `<repo>:<path>::<test name>`,
   or a case id, `<repo>:<path>#<id>`.
 - `removed`: the upgrade-guide line that documents the change,
-  `carve:spec/0.2/UPGRADING.md#U-123`, or `<repo>:<doc>#<text>` for an engine
-  migration guide.
+  `carve:spec/0.2/UPGRADING.md#U-123`, `<repo>:<doc>#<text>` for an engine
+  migration guide, or the 0.2 clause that decides the new output when the
+  assertion pinned a literal, `carve:spec/0.2/syntax-blocks.md#C2-B-024`.
 - `open`: a ticket URL, or one of `not-audited` (no audit yet), `unpinned`
   (holds on 0.2, but no 0.2 test pins it), `undocumented` (changed on purpose,
   no guide line), `unclear` or `unfiled` (a regression without a ticket).
