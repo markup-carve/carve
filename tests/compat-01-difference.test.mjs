@@ -27,7 +27,19 @@ const result = (operation, input, before, after, chain = null) => ({
 })
 
 test('a writer output that differs only in its final line ending cites C2-W-022', () => {
-  assert.equal(explainDifference(result('migrateDjot', 'a', 'a', 'a\n'), engine()), ANCHORS.finalLineEnding)
+  const html = { a: '<p>a</p>', 'a\n': '<p>a</p>' }
+  assert.equal(explainDifference(result('carveToCarve', 'a', 'a', 'a\n'), engine({ html })), ANCHORS.finalLineEnding)
+})
+
+test('a Djot import that does not read as djot.js gets no anchor, even for a final line ending', () => {
+  const html = { 'x\n': '<p>x</p>' }
+  const misread = engine({ html, djot: { src: '<p><em>x</em></p>' } })
+  assert.equal(explainDifference(result('migrateDjot', 'src', 'x', 'x\n'), misread), null)
+})
+
+test('a Djot comparison keeps link destinations', () => {
+  assert.notEqual(htmlShape('<p><a href="/u">x</a></p>'), htmlShape('<p><a href="/v">x</a></p>'))
+  assert.equal(htmlShape('<p><a href="/u_r`d">x</a></p>'), htmlShape('<p><a href="/u_r%60d">x</a></p>'))
 })
 
 test('a blank line that moved inside a tight item cites C2-W-030', () => {

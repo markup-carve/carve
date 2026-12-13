@@ -69,6 +69,15 @@ function sameReading(engine, before, after) {
 const unquoted = (line) => line.replace(/^(?:> ?)*/, '')
 const indent = (line) => line.length - line.trimStart().length
 
+// Both sides render to the same blocks and text under 0.2.
+function sameShape(engine, before, after) {
+  try {
+    return htmlShape(engine.render(before)) === htmlShape(engine.render(after))
+  } catch {
+    return false
+  }
+}
+
 // A blank line, present on one side only, between an item's marker line and a
 // later line at that item's content column: it stands inside a tight item.
 function listBlankLine(before, after) {
@@ -92,8 +101,12 @@ function explainWriter(context, engine) {
     DJOT.has(operation) ? refused(engine, source, { from: 'djot' }) : false
   if (refusal === 'code-line') return ANCHORS.codeLineOpensBlock
   if (refusal) return null
+  const djot = DJOT.has(operation) ? djotReading(engine, source, after) : null
+  if (DJOT.has(operation) && !djot) return null
+  if (!DJOT.has(operation) && !IMPORT_HTML.has(operation) && !sameReading(engine, source, after)) return null
   if (stripFinal(before) === stripFinal(after)) return ANCHORS.finalLineEnding
   if (IMPORT_HTML.has(operation)) {
+    if (!sameShape(engine, before, after)) return null
     const emptied = before.replace(/(^|\n\n)::: footnotes\n\n:::\n\n/, '$1')
     if (emptied !== before && (emptied === after || softBreaks(emptied) === softBreaks(after))) return ANCHORS.emptiedNoteSection
     if (/\n\{loose\}\n\d+\.\{#/.test(before) && !/\{loose\}/.test(after) && /\n\[\^\w+\]: /.test(after)) return ANCHORS.noteKept
@@ -102,7 +115,6 @@ function explainWriter(context, engine) {
     }
     return layoutAnchor(engine, before, after)
   }
-  const djot = DJOT.has(operation) ? djotReading(engine, source, after) : null
   if (djot === 'same') return layoutAnchor(engine, before, after) ?? ANCHORS.djotImport
   if (djot === 'trailing-attribute') return ANCHORS.djotTrailingAttribute
   if (djot === 'detached-attribute') return ANCHORS.djotDetachedAttribute
@@ -130,12 +142,23 @@ export function htmlShape(html, { classes = true } = {}) {
     .replace(/<a\b[^>]*role="doc-(?:noteref|backlink)"[^>]*>[\s\S]*?<\/a>/g, '')
     .replace(/<(\w+)(\s[^>]*?)?(\/?)>/g, (_, name, attrs = '', end) => {
       const classList = /\bclass="([^"]*)"/.exec(attrs)?.[1].split(/\s+/).filter((c) => c && !/^(?:footnote|task)/.test(c)).sort()
-      return classes && classList?.length ? `<${name}.${classList.join('.')}${end}>` : `<${name}${end}>`
+      const target = /\b(?:href|src)="([^"]*)"/.exec(attrs)?.[1]
+      const where = target === undefined ? '' : `@${decodeTarget(target)}`
+      return classes && classList?.length ? `<${name}.${classList.join('.')}${where}${end}>` : `<${name}${where}${end}>`
     })
     .replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replaceAll('&nbsp;', '\u00a0')
     .replace(/[ \t\r\n]+/g, ' ').replace(/ *(<[^>]+>) */g, '$1').trim()
     .replace(/<p>(<img>)<\/p>/g, '$1')
     .replace(/<li><p>((?:(?!<\/?p>).)*)<\/p><\/li>/g, '<li>$1</li>')
+}
+
+function decodeTarget(value) {
+  const text = value.replaceAll('&amp;', '&')
+  try {
+    return decodeURI(text)
+  } catch {
+    return text
+  }
 }
 
 // The writer refused a value of the imported tree: its output cannot stand for
