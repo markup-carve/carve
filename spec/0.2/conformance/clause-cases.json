@@ -137718,8 +137718,7 @@
   "diagnosticsComplete": true
  },
  "from": []
-}
-,
+},
 {
  "clauses": [
   "C2-W-011",
@@ -137731,7 +137730,7 @@
  "options": {},
  "from": [],
  "id": "CC-8139",
- "summary": "empty attributed code keeps its attributes but loses its value beside empty code",
+ "summary": "empty attributed code loses its attributes and value beside empty code",
  "tree": {
   "type": "document",
   "astVersion": "3.0",
@@ -137763,6 +137762,12 @@
     "code": "field-unspellable",
     "channel": "render-loss",
     "severity": "warning",
+    "path": "/children/0/children/0/attrs"
+   },
+   {
+    "code": "field-unspellable",
+    "channel": "render-loss",
+    "severity": "warning",
     "path": "/children/0/children/0/value"
    },
    {
@@ -137787,7 +137792,7 @@
  "options": {},
  "from": [],
  "id": "CC-8140",
- "summary": "empty code after attributed nonempty code survives; the next empty code does not",
+ "summary": "two empty code nodes after attributed nonempty code lose their structure",
  "tree": {
   "type": "document",
   "astVersion": "3.0",
@@ -137819,6 +137824,12 @@
  "expected": {
   "carve": "`a`{.c}``\n",
   "diagnostics": [
+   {
+    "code": "structure-unspellable",
+    "channel": "render-loss",
+    "severity": "warning",
+    "path": "/children/0/children/1"
+   },
    {
     "code": "structure-unspellable",
     "channel": "render-loss",
