@@ -65,8 +65,7 @@ export function matchRow(row, events) {
     const calls = event.calls.length ? event.calls : event.recent.filter((call) => call.output === event.actual)
     for (const call of calls) {
       if (call.output === null || call.input === null || (row.input !== null && !operationHint(row, call))) continue
-      if (row.input !== null && hash(call.input) !== row.input &&
-        (call.originInput === null || hash(call.originInput) !== row.input)) continue
+      if (row.input !== null && hash(call.input) !== row.input) continue
       choices.push({ event, call })
     }
   }
@@ -141,8 +140,14 @@ export function emit(out, data, results) {
     input: call.input, options: call.options, expected: call.output })),
     source: { file: row.file, test: row.test, inputHash: row.input } }))
   writeFileSync(join(out, 'compat-01-recorder-fixtures.json'), `${JSON.stringify(fixtures, null, 2)}\n`)
-  const test = `import { expect, it } from 'vitest'\nimport { render, format, parse } from '@markup-carve/carve'\nimport { importDocument } from '@markup-carve/carve/import'\nimport { toMarkdown, toPlainText, toAnsi } from '@markup-carve/carve/export'\nimport fixtures from './compat-01-recorder-fixtures.json'\n\nfor (const [index, row] of fixtures.entries()) {\n  it(\`compat 0.1 recorder \${index}\`, () => {\n    for (const check of row.checks) {\n      const options = check.options ?? {}\n      const input = check.input\n      let actual\n      switch (check.operation) {\n        case 'carveToHtml': case 'renderHtml': actual = render(input, options); break\n        case 'carveToCarve': case 'renderCarve': actual = format(input, options); break\n        case 'djotToCarve': case 'migrateDjot': actual = importDocument(input, { from: 'djot', ...options }).source; break\n        case 'markdownToCarve': case 'migrateMarkdown': actual = importDocument(input, { from: 'gfm', ...options }).source; break\n        case 'htmlToCarve': case 'migrateHtml': actual = importDocument(input, { from: 'html', ...options }).source; break\n        case 'carveToMarkdown': case 'renderMarkdown': actual = toMarkdown(parse(input), options).output; break\n        case 'carveToPlainText': case 'renderPlainText': actual = toPlainText(parse(input), options).output; break\n        case 'carveToAnsi': case 'renderAnsi': actual = toAnsi(parse(input), options).output; break\n        default: throw new Error(\`unreplayable \${check.operation}\`)\n      }\n      expect(actual).toBe(check.expected)\n    }\n  })\n}\n`
-  writeFileSync(join(out, 'compat-01-recorder.test.ts'), test)
+  if (fixtures.length === 0) {
+    writeFileSync(join(out, 'compat-01-recorder.test.ts'),
+      "import { it } from 'vitest'\nit.skip('compat 0.1 recorder has no exact matches', () => {})\n")
+  }
+  const prelude = `import { expect, it } from 'vitest'\nimport { render, format, parse } from '@markup-carve/carve'\nimport { importDocument } from '@markup-carve/carve/import'\nimport { toMarkdown, toPlainText, toAnsi } from '@markup-carve/carve/export'\nimport fixtures from './compat-01-recorder-fixtures.json'\n\nfunction check(row: (typeof fixtures)[number]) {\n  for (const check of row.checks) {\n    const options = check.options ?? {}\n    const input = check.input\n    let actual\n    switch (check.operation) {\n      case 'carveToHtml': case 'renderHtml': actual = render(input, options); break\n      case 'carveToCarve': case 'renderCarve': actual = format(input, options); break\n      case 'djotToCarve': case 'migrateDjot': actual = importDocument(input, { from: 'djot', ...options }).source; break\n      case 'markdownToCarve': case 'migrateMarkdown': actual = importDocument(input, { from: 'gfm', ...options }).source; break\n      case 'htmlToCarve': case 'migrateHtml': actual = importDocument(input, { from: 'html', ...options }).source; break\n      case 'carveToMarkdown': case 'renderMarkdown': actual = toMarkdown(parse(input), options).output; break\n      case 'carveToPlainText': case 'renderPlainText': actual = toPlainText(parse(input), options).output; break\n      case 'carveToAnsi': case 'renderAnsi': actual = toAnsi(parse(input), options).output; break\n      default: throw new Error(\`unreplayable \${check.operation}\`)\n    }\n    expect(actual).toBe(check.expected)\n  }\n}\n\n`
+  const test = prelude + fixtures.map((_, index) =>
+    `it('compat 0.1 recorder ${index}', () => check(fixtures[${index}]!))\n`).join('')
+  if (fixtures.length) writeFileSync(join(out, 'compat-01-recorder.test.ts'), test)
   const marked = new Map(same.map((result, index) => [KEY(result.row), index]))
   const patched = { ...data, rows: data.rows.map((row) => row.status === 'open' && marked.has(KEY(row)) ?
     { ...row, status: 'ported', ref: `carve-js:test/compat-01-recorder.test.ts::compat 0.1 recorder ${marked.get(KEY(row))}` } : row) }

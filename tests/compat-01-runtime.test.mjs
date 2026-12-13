@@ -7,8 +7,8 @@ import { test } from 'node:test'
 import { emit, matchRow, topFiles } from '../scripts/compat-01-runtime.mjs'
 
 const hash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 16)
-const call = (operation, input, output, originInput = input) =>
-  ({ operation, input, originInput, output, options: null, outputKind: 'string' })
+const call = (operation, input, output) =>
+  ({ operation, input, output, options: null, outputKind: 'string' })
 const event = (file, testName, line, actual, calls) =>
   ({ file, test: testName, line, matcher: 'toBe', actual, actualKind: 'string', assertion: 1,
     calls, recent: calls })
@@ -19,14 +19,13 @@ test('selects the largest open files without counting ported rows', () => {
   assert.deepEqual(topFiles(rows, 1), ['b'])
 })
 
-test('maps a generated source through its format result to the original input hash', () => {
+test('does not infer an original input hash from a formatted string', () => {
   const original = 'a  b\n'
   const formatted = 'a b\n'
   const row = { file: 'test/generated.test.ts', test: 'dynamic: a b [line 1]', input: hash(original) }
   const found = matchRow(row, [event(row.file, 'dynamic: a b', 12, '<p>a b</p>',
-    [call('carveToHtml', formatted, '<p>a b</p>', original)])])
-  assert.equal(found.state, 'mapped')
-  assert.equal(found.calls[0].input, formatted)
+    [call('carveToHtml', formatted, '<p>a b</p>')])])
+  assert.equal(found.state, 'unmapped')
 })
 
 test('a matching hash cannot borrow an assertion from another test', () => {
@@ -59,11 +58,14 @@ test('writes a dry-run fixture and ledger patch only in the output directory', (
   const result = { row, state: 'same', calls: [call('carveToHtml', 'x', '<p>x</p>')] }
   const summary = emit(out, data, [result])
   assert.equal(summary.ledgerCleared, 1)
-  assert.equal(JSON.parse(readFileSync(join(out, 'carve-js.json'))).rows[0].status, 'ported')
+  const patched = JSON.parse(readFileSync(join(out, 'carve-js.json')))
+  assert.equal(patched.rows[0].status, 'ported')
+  assert.ok(readFileSync(join(out, 'compat-01-recorder.test.ts'), 'utf8').includes(
+    `it('${patched.rows[0].ref.split('::')[1]}'`))
   assert.equal(JSON.parse(readFileSync(join(out, 'compat-01-recorder-fixtures.json')))[0].checks[0].expected, '<p>x</p>')
 })
 
-test('a mixed-status duplicate cannot replace an existing ruling', () => {
+test('a duplicate with a removed row cannot replace its ruling', () => {
   const out = mkdtempSync(join(tmpdir(), 'compat01-'))
   const row = { file: 'test/a.test.ts', test: 'a', input: hash('x'), status: 'open', ref: 'unpinned' }
   const removed = { ...row, status: 'removed', ref: 'carve:spec/0.2/UPGRADING.md#U-001' }
@@ -71,4 +73,11 @@ test('a mixed-status duplicate cannot replace an existing ruling', () => {
   const summary = emit(out, data, [{ row, state: 'same', calls: [call('carveToHtml', 'x', '<p>x</p>')] }])
   assert.equal(summary.ledgerCleared, 0)
   assert.deepEqual(JSON.parse(readFileSync(join(out, 'carve-js.json'))).rows, data.rows)
+})
+
+test('an empty proposal still emits a runnable skipped test', () => {
+  const out = mkdtempSync(join(tmpdir(), 'compat01-'))
+  const data = { repo: 'carve-js', tag: '0.1.17', baseline: { open: 0 }, rows: [] }
+  assert.equal(emit(out, data, []).fixtures, 0)
+  assert.match(readFileSync(join(out, 'compat-01-recorder.test.ts'), 'utf8'), /it\.skip\(/)
 })

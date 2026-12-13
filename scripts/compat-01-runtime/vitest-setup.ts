@@ -2,7 +2,6 @@ import { appendFileSync } from 'node:fs'
 import { beforeEach, expect, vi } from 'vitest'
 
 const sourceOf = new WeakMap()
-const sourceOfString = new Map()
 let calls = []
 let recent = []
 let assertion = 0
@@ -11,7 +10,31 @@ const OUTPUTS = new Set(['carveToHtml', 'carveToCarve', 'carveToMarkdown', 'carv
   'renderPlainText', 'renderAnsi', 'migrateDjot', 'migrateMarkdown', 'migrateHtml', 'carveToAstJson'])
 const PROPAGATE = new Set(['parse', 'resolve', 'parseWithSourceLayout', 'parseWithProvenance'])
 
-beforeEach(() => { calls = []; recent = []; assertion = 0; sourceOfString.clear() })
+beforeEach(() => { calls = []; recent = []; assertion = 0 })
+
+function copyOption(value, seen = new WeakSet()) {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return value
+  if (typeof value === 'number' && Number.isFinite(value)) return value
+  if (typeof value !== 'object' || seen.has(value)) throw new Error('non-JSON options')
+  if (!Array.isArray(value) && Object.getPrototypeOf(value) !== Object.prototype) {
+    throw new Error('non-plain options')
+  }
+  seen.add(value)
+  const out = Array.isArray(value) ? [] : {}
+  for (const key of Reflect.ownKeys(value)) {
+    if (typeof key !== 'string') throw new Error('symbol option')
+    const descriptor = Object.getOwnPropertyDescriptor(value, key)
+    if (!descriptor || !('value' in descriptor)) throw new Error('accessor option')
+    out[key] = copyOption(descriptor.value, seen)
+  }
+  seen.delete(value)
+  return out
+}
+
+function snapshotOptions(value) {
+  if (value === undefined) return null
+  try { return copyOption(value) } catch { return { unreplayable: 'non-JSON options' } }
+}
 
 vi.mock('./src/index.js', async (importOriginal) => {
   const original = await importOriginal()
@@ -25,11 +48,8 @@ vi.mock('./src/index.js', async (importOriginal) => {
       if (OUTPUTS.has(operation)) {
         const output = typeof result === 'string' ? result : result !== null && typeof result === 'object' &&
           'value' in result && typeof result.value === 'string' ? result.value : null
-        const originInput = input === null ? null : sourceOfString.get(input) ?? input
-        if (output !== null && originInput !== null) sourceOfString.set(output, originInput)
-        let options = args[1] ?? null
-        try { options = JSON.parse(JSON.stringify(options)) } catch { options = { unreplayable: 'non-JSON options' } }
-        const call = { operation, input, originInput, options, output,
+        const options = snapshotOptions(args[1])
+        const call = { operation, input, options, output,
           outputKind: output === null ? 'non-string' : 'string' }
         calls.push(call)
         recent.push(call)
