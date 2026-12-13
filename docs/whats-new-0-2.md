@@ -12,7 +12,7 @@ Carve 0.2 adds snippets, `=` headings, multi-line headings, terms and definition
 
 - **Paragraphs stay paragraphs.** In 0.1, a wrapped line that started with `#` or `>` could turn into a heading or a quote. In 0.2, a heading, quote or list after paragraph text needs a blank line before it.
 - **Fewer ways to write the same thing.** `---` and `___` breaks and `~~~` fences are gone; of the `+` continuation only a narrow shortcut for attaching a block remains.
-- **A cleaned-up specification.** The specification was rewritten from scratch, shorter and clearer.
+- **A cleaned-up specification.** The specification was rewritten from scratch, with fewer block rules and far fewer exceptions to them.
 - **Safer by default.** Raw HTML is off unless you turn it on.
 - **Faster.** Every engine is 2 to 10 times faster than 0.1 ([benchmarks](https://github.com/markup-carve/carve-bench)).
 
