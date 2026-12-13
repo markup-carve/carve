@@ -183,6 +183,9 @@ function djotReading(engine, source, after) {
 
 const count = (html, tag) => html.split(tag).length - 1
 const tagList = (html) => html.match(/<\/?\w+/g) ?? []
+// The order of block tags, without the paragraph wrapper of an item's first
+// paragraph (tightness): it moves only when a block moved.
+const nesting = (html) => tagList(html.replace(/(<li\b[^>]*>\s*(?:<input[^>]*>\s*)?)<p>([^<]*)<\/p>/g, '$1$2')).join(' ')
 const tags = (html) => tagList(html).filter((tag) => !/^<\/?(?:p|section|ul|ol)$/.test(tag)).sort().join(' ')
 const text = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, '')
 const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -236,7 +239,7 @@ function explainHtml(context, engine) {
   if (dashes.length && /<hr>/.test(before) && (before.match(/<hr>/g) ?? []).length - (after.match(/<hr>/g) ?? []).length ===
     dashes.length && after.includes('—')) return ANCHORS.hyphenRun
   if (tags(before) === tags(after) && text(before) === text(after) &&
-    tagList(before).join(' ') !== tagList(after).join(' ')) return ANCHORS.ownership
+    nesting(before) !== nesting(after)) return ANCHORS.ownership
   return null
 }
 
