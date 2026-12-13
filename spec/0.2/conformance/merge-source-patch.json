@@ -1365,8 +1365,8 @@
       "draftId": "C19",
       "kind": "carve merge",
       "clauses": ["C2-T-065", "C2-W-134"],
-      "scenario": "C12 with `--keep-layout`: a merged valid tree the writer reports as unspellable",
-      "expected": "the writer-refused path of C2-T-065: status 1, no stdout, first stderr line `carve[writer-refused]:`",
+      "scenario": "C12 with `--keep-layout`: a merged valid tree the writer reports as unspellable, for which createSourcePatch returns Unresolved",
+      "expected": "the writer-refused path of C2-T-065: status 1, no stdout, first stderr line `carve[writer-refused]:`. A Ready patch writes the patched OURS at status 0 instead, since no canonical writer output is involved; a zero-edit patch for a merged tree equal to OURS is OURS itself",
       "status": "staged"
     }
   ]
