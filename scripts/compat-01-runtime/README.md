@@ -1,0 +1,25 @@
+# Carve 0.1 runtime recorder
+
+This tool records actual public API outputs while the tagged carve-js 0.1.17 tests run unchanged, replays those calls on the built 0.2.1 public API, and writes a proposed data-driven test and ledger patch. It never writes the live ledger.
+
+## Setup
+
+1. Check out carve-js tag `0.1.17` in a separate worktree, initialize its pinned `spec` submodule, and run `npm ci` in that worktree.
+2. Build the current carve-js `main` checkout with `npm ci` and `npm run build`.
+3. From the carve checkout, run:
+
+```sh
+node scripts/compat-01-runtime.mjs \
+  --old ../carve-js-01 --current ../carve-js \
+  --out ../carve-js/test/_compat-trial20 --top 20
+```
+
+Use a new empty output directory for each run. The tool copies two temporary Vitest files into the tagged worktree; their `_` prefix keeps them out of commits. The test source is not edited. The tagged suite must pass. If it does not, the tool retains the raw capture and exits without proposing a ledger patch.
+
+## Output
+
+`summary.json` reports the number of open rows in the selected files, captured assertions, exact matches, differences, calls that the published API cannot replay, unmapped rows, and recording/replay time. `results.json` includes the old complete output and the 0.2 output for each mapped row. `capture-*.jsonl` holds each observed assertion, its source line, ordinal, value kind, and public calls. The generated `compat-01-recorder-fixtures.json` uses **only recorded 0.1 outputs** as expectations. `compat-01-recorder.test.ts` checks every operation recorded for a row. `carve-js.json` is a proposed ledger patch for rows whose every replay call matches exactly.
+
+A row is unmapped if its file, test name, assertion line or input hash does not identify a unique output, or if it asserts a diagnostic, AST, or internal value rather than a string output. Those rows remain open for separate handling. A `different` result is a measurement, not an automatic ruling: consult the 0.2 upgrade guide and clause cases before labeling it an intended change or a regression.
+
+To measure the CI cost of the proposed test when the output directory is under the current carve-js `test/` directory, run `npx vitest run test/_compat-trial20/compat-01-recorder.test.ts --maxWorkers=4 --minWorkers=4` from that checkout.

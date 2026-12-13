@@ -1,0 +1,183 @@
+// Run tagged carve-js tests unchanged, replay string outputs, and prepare a dry-run ledger patch.
+// node scripts/compat-01-runtime.mjs --old ../carve-js-01 --current ../carve-js --out _trial --top 20
+import { createHash } from 'node:crypto'
+import { spawnSync } from 'node:child_process'
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { DATA_DIR, serializeData } from './compat-01.mjs'
+
+const root = resolve(dirname(new URL(import.meta.url).pathname), '..')
+const hash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 16)
+const KEY = (row) => JSON.stringify([row.file, row.test, row.input])
+
+export function topFiles(rows, count) {
+  const counts = new Map()
+  for (const row of rows) if (row.status === 'open') counts.set(row.file, (counts.get(row.file) ?? 0) + 1)
+  return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, count).map(([file]) => file)
+}
+
+function args(argv) {
+  const out = {}
+  for (let i = 0; i < argv.length; i += 2) out[argv[i]?.replace(/^--/, '')] = argv[i + 1]
+  if (!out.old || !out.current || !out.out) throw new Error('usage: --old <0.1.17 worktree> --current <0.2.1 checkout> --out <directory> [--top 20]')
+  const top = Number(out.top ?? 20)
+  if (!Number.isSafeInteger(top) || top < 1) throw new Error('--top must be a positive integer')
+  return { old: resolve(out.old), current: resolve(out.current), out: resolve(out.out), top }
+}
+
+export function captureFiles(out, files) {
+  return files.filter((file) => file.startsWith('capture-') && file.endsWith('.jsonl')).flatMap((file) =>
+    readFileSync(join(out, file), 'utf8').trim().split('\n').filter(Boolean).map((line) => JSON.parse(line)))
+}
+
+function testStem(row) { return row.test.replace(/ \[line \d+(?:, \.[^\]]+)?\]$/, '') }
+function rowLine(row) { return Number(/\[line (\d+)/.exec(row.test)?.[1] ?? 0) }
+function rowMatcher(row) { return /\[line \d+, \.(\w+)\]/.exec(row.test)?.[1] ?? null }
+function nameMatches(row, event) {
+  const stem = testStem(row)
+  return stem === event.test || event.test.endsWith(stem.replace(/^fixture /, '')) ||
+    event.test.includes(stem) || row.input !== null
+}
+function operationHint(row, call) {
+  const name = row.test.toLowerCase()
+  if (/html/.test(name)) return /html/i.test(call.operation)
+  if (/format|\bfmt\b|idempoten|writer/.test(name)) return /^(carveToCarve|renderCarve)$/.test(call.operation)
+  if (/markdown/.test(name)) return /markdown/i.test(call.operation)
+  if (/djot/.test(name)) return /djot/i.test(call.operation)
+  return true
+}
+
+export function matchRow(row, events) {
+  let choices = []
+  const nonOutputKinds = new Set()
+  for (const event of events) {
+    if (event.file !== row.file || !nameMatches(row, event)) continue
+    const line = rowLine(row)
+    if (row.input === null && line && Math.abs(line - event.line) > 1) continue
+    const matcher = rowMatcher(row)
+    if (matcher && matcher !== event.matcher) continue
+    if (event.actualKind !== 'string') {
+      if (row.input === null) nonOutputKinds.add(event.actualKind)
+      continue
+    }
+    const calls = event.calls.length ? event.calls : event.recent.filter((call) => call.output === event.actual)
+    for (const call of calls) {
+      if (call.output === null || call.input === null || (row.input !== null && !operationHint(row, call))) continue
+      if (row.input !== null && hash(call.input) !== row.input &&
+        (call.originInput === null || hash(call.originInput) !== row.input)) continue
+      choices.push({ event, call })
+    }
+  }
+  // Repeated tests may exercise the same input. Only one distinct 0.1 output and operation is safe.
+  const unique = new Map(choices.map((choice) => [JSON.stringify([choice.call.operation, choice.call.input,
+    choice.call.options, choice.call.output]), choice]))
+  if (unique.size === 0) return { state: 'unmapped', reason: nonOutputKinds.size ?
+    `non-output assertion: ${[...nonOutputKinds].sort().join(', ')}` : 'no matching string assertion' }
+  const found = [...unique.values()]
+  if (new Set(found.map(({ call }) => JSON.stringify([call.input, call.output]))).size !== 1) {
+    return { state: 'unmapped', reason: 'ambiguous calls' }
+  }
+  return { state: 'mapped', calls: found.map(({ call }) => call), event: found[0].event }
+}
+
+function plainOptions(options) {
+  if (options === null) return {}
+  if (typeof options !== 'object' || Array.isArray(options) || options.unreplayable) throw new Error('options cannot be replayed')
+  return options
+}
+
+export async function makeReplayer(current) {
+  const core = await import(pathToFileURL(join(current, 'dist/index.js')).href)
+  const imports = await import(pathToFileURL(join(current, 'dist/import.js')).href)
+  const exports = await import(pathToFileURL(join(current, 'dist/export.js')).href)
+  return (call) => {
+    const { operation, input } = call
+    const options = plainOptions(call.options)
+    switch (operation) {
+      case 'carveToHtml': case 'renderHtml': return core.render(input, options)
+      case 'carveToCarve': case 'renderCarve': return core.format(input, options)
+      case 'djotToCarve': case 'migrateDjot': return imports.importDocument(input, { from: 'djot', ...options }).source
+      case 'markdownToCarve': case 'migrateMarkdown': return imports.importDocument(input, { from: 'gfm', ...options }).source
+      case 'htmlToCarve': case 'migrateHtml': return imports.importDocument(input, { from: 'html', ...options }).source
+      case 'carveToMarkdown': case 'renderMarkdown': return exports.toMarkdown(core.parse(input), options).output
+      case 'carveToPlainText': case 'renderPlainText': return exports.toPlainText(core.parse(input), options).output
+      case 'carveToAnsi': case 'renderAnsi': return exports.toAnsi(core.parse(input), options).output
+      default: throw new Error(`no 0.2 public replay route for ${operation}`)
+    }
+  }
+}
+
+export async function classify(rows, events, replay) {
+  const identities = new Map()
+  for (const row of rows) identities.set(KEY(row), (identities.get(KEY(row)) ?? 0) + 1)
+  const byFile = new Map()
+  for (const event of events) {
+    const list = byFile.get(event.file) ?? []
+    list.push(event)
+    byFile.set(event.file, list)
+  }
+  return rows.map((row) => {
+    if (identities.get(KEY(row)) !== 1) return { row, state: 'unmapped', reason: 'duplicate ledger identity' }
+    const match = matchRow(row, byFile.get(row.file) ?? [])
+    if (match.state !== 'mapped') return { row, state: 'unmapped', reason: match.reason }
+    let after
+    try { after = match.calls.map(replay) } catch (error) {
+      return { row, state: 'not-replayable', reason: String(error), calls: match.calls }
+    }
+    return { row, state: after.every((value, i) => value === match.calls[i].output) ? 'same' : 'different',
+      calls: match.calls, after, assertion: { test: match.event.test, index: match.event.assertion,
+        line: match.event.line, matcher: match.event.matcher } }
+  })
+}
+
+export function emit(out, data, results) {
+  const same = results.filter((result) => result.state === 'same')
+  const fixtures = same.map(({ calls, row }) => ({ checks: calls.map((call) => ({ operation: call.operation,
+    input: call.input, options: call.options, expected: call.output })),
+    source: { file: row.file, test: row.test, inputHash: row.input } }))
+  writeFileSync(join(out, 'compat-01-recorder-fixtures.json'), `${JSON.stringify(fixtures, null, 2)}\n`)
+  const test = `import { expect, it } from 'vitest'\nimport { render, format, parse } from '@markup-carve/carve'\nimport { importDocument } from '@markup-carve/carve/import'\nimport { toMarkdown, toPlainText, toAnsi } from '@markup-carve/carve/export'\nimport fixtures from './compat-01-recorder-fixtures.json'\n\nfor (const [index, row] of fixtures.entries()) {\n  it(\`compat 0.1 recorder \${index}\`, () => {\n    for (const check of row.checks) {\n      const options = check.options ?? {}\n      const input = check.input\n      let actual\n      switch (check.operation) {\n        case 'carveToHtml': case 'renderHtml': actual = render(input, options); break\n        case 'carveToCarve': case 'renderCarve': actual = format(input, options); break\n        case 'djotToCarve': case 'migrateDjot': actual = importDocument(input, { from: 'djot', ...options }).source; break\n        case 'markdownToCarve': case 'migrateMarkdown': actual = importDocument(input, { from: 'gfm', ...options }).source; break\n        case 'htmlToCarve': case 'migrateHtml': actual = importDocument(input, { from: 'html', ...options }).source; break\n        case 'carveToMarkdown': case 'renderMarkdown': actual = toMarkdown(parse(input), options).output; break\n        case 'carveToPlainText': case 'renderPlainText': actual = toPlainText(parse(input), options).output; break\n        case 'carveToAnsi': case 'renderAnsi': actual = toAnsi(parse(input), options).output; break\n        default: throw new Error(\`unreplayable \${check.operation}\`)\n      }\n      expect(actual).toBe(check.expected)\n    }\n  })\n}\n`
+  writeFileSync(join(out, 'compat-01-recorder.test.ts'), test)
+  const marked = new Map(same.map((result, index) => [KEY(result.row), index]))
+  const patched = { ...data, rows: data.rows.map((row) => marked.has(KEY(row)) ?
+    { ...row, status: 'ported', ref: `carve-js:test/compat-01-recorder.test.ts::compat 0.1 recorder ${marked.get(KEY(row))}` } : row) }
+  patched.baseline = { ...data.baseline, open: patched.rows.filter((row) => row.status === 'open').length }
+  writeFileSync(join(out, 'carve-js.json'), serializeData(patched))
+  writeFileSync(join(out, 'results.json'), `${JSON.stringify(results, null, 2)}\n`)
+  return { fixtures: fixtures.length, ledgerCleared: data.rows.filter((row, i) => row.status === 'open' && patched.rows[i].status === 'ported').length }
+}
+
+async function main() {
+  const config = args(process.argv.slice(2))
+  mkdirSync(config.out, { recursive: true })
+  if (readdirSync(config.out).length) throw new Error('output directory must be empty to avoid stale recordings')
+  const oldHead = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: config.old, encoding: 'utf8' })
+  const oldTag = spawnSync('git', ['rev-parse', '0.1.17'], { cwd: config.old, encoding: 'utf8' })
+  if (oldHead.status !== 0 || oldTag.status !== 0 || oldHead.stdout !== oldTag.stdout) {
+    throw new Error('the old checkout must be at tag 0.1.17')
+  }
+  const data = JSON.parse(readFileSync(join(root, DATA_DIR, 'carve-js.json'), 'utf8'))
+  const files = topFiles(data.rows, config.top)
+  copyFileSync(join(root, 'scripts/compat-01-runtime/vitest-config.mjs'), join(config.old, '_compat01-config.mjs'))
+  copyFileSync(join(root, 'scripts/compat-01-runtime/vitest-setup.ts'), join(config.old, '_compat01-setup.ts'))
+  const start = performance.now()
+  const run = spawnSync(join(config.old, 'node_modules/.bin/vitest'), ['run', '--config', '_compat01-config.mjs',
+    '--maxWorkers=4', '--minWorkers=4', ...files], { cwd: config.old, stdio: 'inherit',
+    env: { ...process.env, COMPAT01_CAPTURE: join(config.out, 'capture') } })
+  const captureSeconds = (performance.now() - start) / 1000
+  if (run.status !== 0) throw new Error(`0.1.17 test run failed (${run.status})`)
+  const events = captureFiles(config.out, readdirSync(config.out))
+  const replay = await makeReplayer(config.current)
+  const replayStart = performance.now()
+  const results = await classify(data.rows.filter((row) => row.status === 'open' && files.includes(row.file)), events, replay)
+  const replaySeconds = (performance.now() - replayStart) / 1000
+  const emitted = emit(config.out, data, results)
+  const counts = Object.fromEntries(['same', 'different', 'not-replayable', 'unmapped'].map((state) =>
+    [state, results.filter((result) => result.state === state).length]))
+  writeFileSync(join(config.out, 'summary.json'), `${JSON.stringify({ files, openRows: results.length,
+    assertionsCaptured: events.length, counts, ...emitted, captureSeconds, replaySeconds }, null, 2)}\n`)
+  console.log(JSON.stringify({ counts, ...emitted, captureSeconds, replaySeconds }))
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === new URL(import.meta.url).pathname) await main()
