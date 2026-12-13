@@ -137503,6 +137503,50 @@
   ]
  },
  "from": []
-}
+},
+ {
+  "id": "CC-8128",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-090",
+   "C2-W-097"
+  ],
+  "why": "C2-W-088: A block opener at the start of a line has a line kind: its first character, or the delimiter behind an ordered marker's digits or letters. C2-W-090: The backslash stands before the first ASCII punctuation character of the construct, with two exceptions.",
+  "summary": "continued image alt line starting with ::: keeps its image via an escaped fence (carve#8189)",
+  "kind": "import",
+  "html": "<p><img src=\"u\" alt=\"a\n::: c\"></p>",
+  "options": {},
+  "expected": {
+   "carve": "![a\n\\::: c](u)\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true,
+   "notReported": [
+    "structure-unspellable"
+   ]
+  },
+  "from": []
+ },
+ {
+  "id": "CC-8129",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-090",
+   "C2-W-097"
+  ],
+  "why": "C2-W-088: A block opener at the start of a line has a line kind: its first character, or the delimiter behind an ordered marker's digits or letters. C2-W-090: The backslash stands before the first ASCII punctuation character of the construct, with two exceptions.",
+  "summary": "continued image alt line starting with %%% keeps its image via an escaped fence (carve#8189)",
+  "kind": "import",
+  "html": "<p><img src=\"u\" alt=\"a\n%%% c\"></p>",
+  "options": {},
+  "expected": {
+   "carve": "![a\n\\%%% c](u)\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true,
+   "notReported": [
+    "structure-unspellable"
+   ]
+  },
+  "from": []
+ }
 ]
 }
