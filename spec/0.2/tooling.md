@@ -135,6 +135,25 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 
 **C2-T-061** `smartTypographyTree(document, { locale, extensions }?)` is an opt-in library call over a valid document tree. `locale` is a string, `en` by default, matched as C2-X-075 matches locales. The call checks its input as `validateTree` does, with `extensions` registering the same extension definitions when needed, and returns a fresh tree. It never changes the caller's tree, including its text, attributes, positions and metadata. It replaces the ASCII straight quotes, hyphen runs of at least two characters and three-dot runs in eligible prose text nodes with literal Unicode glyphs. Quotes use the neighboring-character rule of C2-I-104 and the apostrophe rule of C2-I-105; hyphen runs use C2-I-111; dots use C2-I-114. The quote glyphs come from `data/typography-locales.json`; the apostrophe is always `’`. Text inside an inline code or raw node, a code or raw block, math, an autolink, a URL or link destination, and every attribute is unchanged. A URL token beginning `http://`, `https://` or `www.` inside prose text is unchanged through the next whitespace, straight quote or angle bracket. A three-dot run at the end of such a token is sentence punctuation and becomes an ellipsis, except when the URL has a query or fragment marker. The call walks prose slots in headings, captions, notes, tables, lists and other containers by the same rule as paragraphs. It returns literal text nodes, not `smart_punctuation` nodes, and does not change existing `smart_punctuation` nodes. Reapplying it gives an equal tree. Writing or exporting the returned tree reads those literal glyphs even with the render option `smartTypography` off. Unit spacing is unchanged: `45 kW` stays as typed. The result is independent of the render-view transforms of C2-X-053. An annotation-range sidecar belongs to its input tree and must be recalculated by the caller for the returned tree when text offsets change; the call neither accepts nor returns one.
 
+**C2-T-082** An engine offers the tree builders of this table, named in its own casing as C2-X-033 names the render host members. A builder returns the engine's typed node, the node that `decodeTree` gives for the JSON value the table describes: no `pos`, no node `id`, no `attrs` and none of the resolution fields of `data/ast-results.json`. It checks the types of its arguments only; a tree built from it is checked where it is passed to a call that checks trees (C2-A-188). Inline children are a list of inline nodes and strings, or one string; a string stands for a `text` node holding it. The block children of `listItem` are a list of block nodes and strings, or one string; a string stands for a `paragraph` holding one `text` node. `spacing` is `tight` or `loose`, `tight` by default.
+
+| Builder | Takes | Returns |
+|---|---|---|
+| `text` | a string | a `text` node with that `value` |
+| `emphasis` | inline children | an `emphasis` node |
+| `strong` | inline children | a `strong` node |
+| `code` | a string | a `code` node with that `value` |
+| `link` | a URL and inline children | a `link` node with that `href` |
+| `paragraph` | inline children | a `paragraph` node |
+| `heading` | a level from 1 to 6 and inline children | a `heading` node of that `level` |
+| `listItem` | block children | a `list_item` node |
+| `bulletList` | list items, optionally `{ spacing }` | a `list` with the marker `{kind: "bullet", char: "-"}` |
+| `orderedList` | list items, optionally `{ start, spacing }` | a `list` with the marker `{kind: "ordered", style: "1", delimiter: "."}`, with `start` where it is given and not 1 |
+| `table` | rows, each a list of cells holding inline children, optionally `{ header }` | a `table` with one `table_column` per cell of its longest row; with `header: true` the first row is the one row of a `table_head` and its cells have `header: true`, every other row is in a `table_body`, and each cell holds its inline children in one `cell_paragraph` |
+| `codeBlock` | the code text, optionally a language | a `code_block` with that `value`, a line feed appended where the text is not empty and does not end in one, and the language as `syntax` |
+
+**C2-T-083** `conformance/builders.json` holds the shared builder cases. Each case gives the builder calls of the children of a document. An engine builds them into a document of version 3.0 and checks three things: the `children` of the JSON value of `encodeTree` of that document equal the case's `expected.children`, `write` gives `expected.carve` byte for byte with no loss (C2-W-011), and `parse` of `expected.carve` gives the document under the equality of C2-A-161.
+
 ## Commands
 
 **C2-T-007** A command line is `carve [COMMAND] [FLAG...] [FILE...]`, and its commands are the rows of this table. With no command it is `render`.
@@ -432,12 +451,12 @@ The 0.1 commands, flags and reports that this document does not carry over are l
 | Section | Clauses |
 | --- | ---: |
 | Scope | 4 |
-| Library | 31 |
+| Library | 33 |
 | Commands | 6 |
 | Input and output | 9 |
 | Diagnostics and reports | 7 |
 | Command flags | 20 |
 | Exit codes | 4 |
-| **Total** | **81** |
+| **Total** | **83** |
 
-This document holds 81 clauses, none of them an exception. Ids run to C2-T-081.
+This document holds 83 clauses, none of them an exception. Ids run to C2-T-083.

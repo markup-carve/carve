@@ -351,6 +351,7 @@ export default defineConfig({
             { text: 'Command Line', link: '/command-line' },
             { text: 'Streaming Parse (staged)', link: '/streaming-parse' },
             { text: 'Typography for Editor Trees (staged)', link: '/tree-typography' },
+            { text: 'Tree Builders (staged)', link: '/tree-builders' },
             { text: 'Content Profiles', link: '/profiles' },
             { text: 'File Inclusion Rules', link: '/includes' },
             { text: 'Validation', link: '/validation' },
