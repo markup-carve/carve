@@ -96,12 +96,18 @@ export function replayOptions(operation, recorded) {
     return { ...rest, listTable: listTableForBlockCells }
   }
   if (operation === 'markdownToCarve' || operation === 'migrateMarkdown') {
-    const dialect = options.dialect
-    if (dialect && typeof dialect === 'object' && !Array.isArray(dialect) &&
-      Object.keys(dialect).length === 1 && Object.hasOwn(dialect, 'highlight')) {
-      const { dialect: _oldDialect, ...rest } = options
-      return { ...rest, highlight: dialect.highlight }
+    if (!Object.hasOwn(options, 'dialect')) return options
+    const { dialect, ...rest } = options
+    if (dialect === undefined) return rest
+    if (!dialect || typeof dialect !== 'object' || Array.isArray(dialect)) {
+      throw new Error('0.1 Markdown dialect cannot be replayed')
     }
+    const supported = new Set(['highlight', 'superscript', 'math', 'inlineFootnotes', 'abbreviations',
+      'fencedDivs', 'attributes'])
+    if (Object.keys(dialect).some((key) => !supported.has(key))) {
+      throw new Error('0.1 Markdown dialect has an unsupported flag')
+    }
+    return { ...rest, ...dialect }
   }
   return options
 }

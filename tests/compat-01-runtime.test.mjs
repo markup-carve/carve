@@ -72,9 +72,11 @@ test('a tree argument cannot be replayed as source text', () => {
 
 test('translates legacy importer options to the public 0.2 names', () => {
   assert.deepEqual(replayOptions('htmlToCarve', { listTableForBlockCells: true }), { listTable: true })
-  assert.deepEqual(replayOptions('migrateMarkdown', { dialect: { highlight: true } }), { highlight: true })
-  assert.deepEqual(replayOptions('migrateMarkdown', { dialect: { highlight: true, other: true } }),
-    { dialect: { highlight: true, other: true } })
+  const dialect = { highlight: true, superscript: true, math: true, inlineFootnotes: true,
+    abbreviations: false, fencedDivs: true, attributes: true }
+  assert.deepEqual(replayOptions('migrateMarkdown', { dialect }), dialect)
+  assert.throws(() => replayOptions('migrateMarkdown', { dialect: { other: true } }),
+    /unsupported flag/)
   assert.deepEqual(replayOptions('migrateHtml', { mode: 'legacy' }), { mode: 'legacy' })
 })
 

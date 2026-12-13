@@ -4,7 +4,7 @@ This tool records actual public API outputs while the tagged carve-js 0.1.17 tes
 
 ## Setup
 
-1. Check out carve-js tag `0.1.17` in a separate worktree, initialize its pinned `spec` submodule, and run `npm ci` in that worktree.
+1. Check out carve-js tag `0.1.17` in a separate worktree, initialize its pinned `spec` submodule, and run `npm ci` and `npm run build` in that worktree. Its packaging tests need the built distribution.
 2. Build the current carve-js `main` checkout with `npm ci` and `npm run build`.
 3. From the carve checkout, run:
 
@@ -19,6 +19,8 @@ Use a new empty output directory for each run. The tool copies two temporary Vit
 ## Output
 
 `summary.json` reports the selected open rows, captured assertions and calls, call-level and row-level outcomes, and recording/replay time. `call-results.json` replays every captured public call, including calls whose assertions cannot map to a ledger row. `results.json` includes the old complete output and the 0.2 output for each mapped row. `capture-*.jsonl` holds each observed assertion, its source line, ordinal, value kind, and public calls. The generated `compat-01-recorder-fixtures.json` uses **only recorded 0.1 outputs** as expectations. `compat-01-recorder.test.ts` checks every operation recorded for a row. `carve-js.json` is a proposed ledger patch for rows whose every replay call matches exactly.
+
+For replay, the tool translates the old HTML `listTableForBlockCells` option to `listTable` and lifts the seven supported Markdown `dialect` flags to the 0.2 importer options. Generated fixtures keep both the translated options and the recorded 0.1 options. Unknown dialect flags stay not replayable.
 
 When a separate ledger lane adopts the proposal, it copies the generated test and fixture together into `carve-js/test/` and applies the proposed ledger patch in carve. The generated test has literal case names that match every proposed ledger reference. Until both files are copied, the patch is only a dry-run artifact and cannot pass the live reference checker.
 
