@@ -21,6 +21,7 @@ export const ANCHORS = {
   djotCellAttribute: `${SPEC}/UPGRADING.md#Pipe inside an attribute in a table cell`,
   codeLineOpensBlock: `${SPEC}/writer.md#C2-W-016`,
   definitionInContainer: `${SPEC}/syntax-blocks.md#C2-B-081`,
+  djotEntryPoints: `${SPEC}/UPGRADING.md#| \`migrateDjot\` | Use \`importDocument(source, { from: 'djot' })\``,
   tightList: `${SPEC}/syntax-blocks.md#C2-B-062`,
   tightParagraph: `${SPEC}/html.md#C2-H-034`,
   lazyLine: `${SPEC}/syntax-blocks.md#C2-B-024`,
@@ -247,6 +248,9 @@ function explainHtml(context, engine) {
 // recorded 0.1 options to 0.2 ones (the recorder's replayOptions).
 export function explainDifference(result, engine, optionsFor = (_operation, options) => options ?? {}) {
   if (result.state !== 'different' || !result.checks?.length || result.checks.length !== result.after?.length) return null
+  const kind = assertionKind(result)
+  if (kind === 'djot-entry-points') return ANCHORS.djotEntryPoints
+  if (kind !== 'literal') return null
   const anchors = result.checks.map((check, i) => {
     const first = check.chain ? check.chain[0] : check.call
     if (first.inputKind !== 'string' || typeof check.expected !== 'string' || typeof result.after[i] !== 'string') return null
@@ -268,6 +272,24 @@ export function propose(results, engine, optionsFor) {
   return results.filter((result) => result.state === 'different').map((result) => ({
     row: result.row, ref: explainDifference(result, engine, optionsFor),
   }))
+}
+
+const DJOT_ENTRY = new Set(['migrateDjot', 'djotToCarve'])
+
+// What the 0.1 assertion compared against. Only an equality with a literal
+// pins the value whose change a clause can explain; an equality with another
+// engine result (idempotence, a round trip, two entry points) or a fragment
+// check may still hold in 0.2.
+export function assertionKind(result) {
+  const expectation = result.expectation
+  if (!expectation || !['toBe', 'toEqual', 'toStrictEqual'].includes(expectation.matcher)) return 'unknown'
+  const call = result.checks[0].call
+  if (expectation.expectedFrom) {
+    return result.checks.length === 1 && DJOT_ENTRY.has(call.operation) &&
+      DJOT_ENTRY.has(expectation.expectedFrom.operation) && expectation.expectedFrom.operation !== call.operation ?
+      'djot-entry-points' : 'computed'
+  }
+  return result.checks.length === 1 && expectation.expected === result.checks[0].expected ? 'literal' : 'unknown'
 }
 
 function safe(run) {

@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert'
 import { test } from 'node:test'
 import { applyProposals } from '../scripts/compat-01-explain.mjs'
-import { ANCHORS, explainDifference, htmlShape } from '../scripts/compat-01-runtime/difference.mjs'
+import { ANCHORS, assertionKind, explainDifference, htmlShape } from '../scripts/compat-01-runtime/difference.mjs'
 
 // A stand-in for the 0.2 engine: renders by table lookup, so each test states
 // exactly the readings its rule depends on.
@@ -23,6 +23,7 @@ const result = (operation, input, before, after, chain = null) => ({
   checks: [{ call: { operation, input, inputKind: 'string', options: null }, expected: before,
     ...(chain ? { chain } : {}) }],
   after: [after],
+  expectation: { matcher: 'toBe', expected: before, expectedFrom: null },
 })
 
 test('a writer output that differs only in its final line ending cites C2-W-022', () => {
@@ -153,4 +154,20 @@ test('a block attribute dropped between blank lines cites the blank-line entry',
   row.checks[0].call.input = 'p\n\n{.x}\n\nword'
   assert.equal(explainDifference(row, { ...dropped, djotHtml: () => '<p>p</p><p class="x">word</p>' }),
     ANCHORS.djotDetachedAttribute)
+})
+
+test('only an equality with a literal is explained by its output', () => {
+  const literal = result('carveToCarve', 'a', 'a', 'a\n')
+  assert.equal(assertionKind(literal), 'literal')
+  const idempotent = { ...literal, expectation: { matcher: 'toBe', expected: 'a', expectedFrom: { index: 1, operation: 'carveToCarve' } } }
+  assert.equal(explainDifference(idempotent, engine()), null)
+  const fragment = { ...literal, expectation: { matcher: 'toContain', expected: 'a', expectedFrom: null } }
+  assert.equal(explainDifference(fragment, engine()), null)
+  assert.equal(explainDifference({ ...literal, expectation: null }, engine()), null)
+})
+
+test('an equality of the two 0.1 Djot entry points cites their 0.2 replacement', () => {
+  const row = { ...result('migrateDjot', 'src', 'x', 'y\n'),
+    expectation: { matcher: 'toBe', expected: 'x', expectedFrom: { index: 2, operation: 'djotToCarve' } } }
+  assert.equal(explainDifference(row, engine()), ANCHORS.djotEntryPoints)
 })

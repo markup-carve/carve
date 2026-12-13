@@ -27,6 +27,18 @@ function args(argv) {
     files: out.files ? resolve(out.files) : null }
 }
 
+// The matcher argument of each captured assertion, keyed by file, test and assertion index.
+export function expectationFiles(out, files) {
+  const found = new Map()
+  for (const file of files.filter((name) => name.startsWith('expected-') && name.endsWith('.jsonl'))) {
+    for (const line of readFileSync(join(out, file), 'utf8').trim().split('\n').filter(Boolean)) {
+      const entry = JSON.parse(line)
+      found.set(JSON.stringify([entry.file, entry.test, entry.assertion]), entry)
+    }
+  }
+  return found
+}
+
 export function captureFiles(out, files) {
   return files.filter((file) => file.startsWith('capture-') && file.endsWith('.jsonl')).flatMap((file) =>
     readFileSync(join(out, file), 'utf8').trim().split('\n').filter(Boolean).map((line) => JSON.parse(line)))
@@ -496,6 +508,13 @@ async function main() {
     replay, data.rows)
   const replaySeconds = (performance.now() - replayStart) / 1000
   const emitted = emit(config.out, data, results, config.current)
+  const expectations = expectationFiles(config.out, readdirSync(config.out))
+  for (const result of results) {
+    if (!result.assertion) continue
+    result.expectation = expectations.get(JSON.stringify([result.row.file, result.assertion.test,
+      result.assertion.index])) ?? null
+  }
+  writeFileSync(join(config.out, 'results.json'), `${JSON.stringify(results, null, 2)}\n`)
   const { makeEngine, propose } = await import('./compat-01-runtime/difference.mjs')
   const proposals = propose(results, await makeEngine(config.current), replayOptions)
   writeFileSync(join(config.out, 'removed-proposals.json'), `${JSON.stringify(proposals, null, 2)}\n`)
