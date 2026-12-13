@@ -21,6 +21,7 @@ Raw HTML passthrough was a trusted-content default in 0.1: a host that rendered 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ````crv
 ```=html
 <b>x</b>
@@ -37,6 +38,7 @@ Raw HTML passthrough was a trusted-content default in 0.1: a host that rendered 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 a `<b>x</b>`{=html} b
 ```
@@ -50,7 +52,7 @@ a `<b>x</b>`{=html} b
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
 ```crv
 a <b>bold</b> tag
 ```
@@ -68,6 +70,7 @@ a <b>bold</b> tag
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the replacement character.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 c⟨U+007F⟩d
 ```
@@ -84,6 +87,7 @@ c⟨U+007F⟩d
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Rename the attribute.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 [t]{data-carve-raw=html}
 ```
@@ -99,6 +103,7 @@ c⟨U+007F⟩d
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Also on `<tbody>` and `<tr>`, and not on the bare `<img>`, the stanza `<p>` or the footnote `<li>`. Update readers of `data-source-line`.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 | a | b |
 ```
@@ -154,6 +159,7 @@ p
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. `{name}` is the only placeholder; a template that holds any other is refused with `CarveOptionError`, so no link goes to a literal `{user}`. Write `{name}`.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 @alice and #news
 ```

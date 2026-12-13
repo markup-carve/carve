@@ -27,7 +27,7 @@ Most 0.1 flags keep their names. The ones that move: `--json` and `--ast` become
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Each marker-shaped line reports; HTML is unchanged.
 
 ::: compare no-render
-<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
 ```crv
 a
 - b
@@ -43,7 +43,7 @@ a
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Each table-shaped line reports; HTML is unchanged.
 
 ::: compare no-render
-<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
 ```crv
 | a
 | b

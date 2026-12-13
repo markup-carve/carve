@@ -21,7 +21,7 @@ Extensions have explicit source forms in 0.2, such as `:wiki[...]` and `:cite[..
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
 ```crv
 See [Page][].
 ```
@@ -35,7 +35,7 @@ A wiki target needs the explicit `:wiki[Page]` extension form (C2-X-057). A refe
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
-<!-- carve-sample {"lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
 ```crv
 See [Page](#Page).
 ```
@@ -49,6 +49,7 @@ A heading target may be written as `</#Page>` or kept as `[Page](#Page)` (C2-X-0
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 Visit https://example.test.
 ```
@@ -62,6 +63,7 @@ Use `<https://example.test>` for an autolink (C2-X-057); inspect punctuation and
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 See [cite doe, p. 4].
 ```
@@ -75,6 +77,7 @@ A citation uses `:cite[doe]{locator="p. 4"}` and its definition belongs in a nam
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 :::: tabs
 ::: tab [Install]
@@ -96,6 +99,7 @@ Run.
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 :::: tabs
 {label=Install}
@@ -137,6 +141,7 @@ A first heading is content, not a tab label (C2-X-056). Report because changing 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 :::: tabs
 {.install}
@@ -155,6 +160,7 @@ A class alone supplies no quoted title (C2-X-056). Report to choose a title with
 **What to do:** No source edit. Set `mode: 'aria'` on the tabs renderer and check scripts and styles that select the 0.1 ids or classes.
 
 ::::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 :::: tabs
 ::: tab "Install"
@@ -172,6 +178,7 @@ Run.
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 {.custom-tabs}
 :::: tabs
@@ -190,6 +197,7 @@ A per-instance host class is not a standard tabs mode (C2-X-056). Report so the 
 **What to do:** Nothing; keep the source as it is.
 
 ::::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 :::: tabs
 ::: tab "A"
@@ -212,6 +220,7 @@ b
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the host's static HTML processing.
 
 ::::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 :::: tabs
 ::: tab "Install"
@@ -229,6 +238,7 @@ Run.
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 See [[Main Page]].
 ```
@@ -242,6 +252,7 @@ See :wiki[Main Page].
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 See [[Main Page|home]].
 ```
@@ -255,6 +266,7 @@ See :wiki[Main Page|home].
 **What to do:** Only if your 0.1 site registered the `samp` extension: run `carve upgrade --write --registered-extension samp`, which rewrites it as shown. Without that flag the tool leaves the line as it is. In 0.2 the span writes `<samp>` only where the site registers `carve.semanticSpan`; without it the output is `<span samp="">`.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 Type :samp[ls -l].
 ```
@@ -292,6 +304,7 @@ Run it.
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
 ::::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 :::: tabs
 ::: tab "A"
@@ -311,6 +324,7 @@ stray
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 :a_[x]
 ```
@@ -324,6 +338,7 @@ stray
 **What to do:** Only if your 0.1 site registered the semantic span extension, change the line to the span form shown. `carve upgrade --write --registered-extension samp` does it for you: `samp` names the whole 0.1 semantic span extension, so the same flag rewrites `:kbd[...]`, `:abbr[...]` and the others. In 0.2 `kbd`, `abbr` and `time` spans write their elements in core, while `var`, `cite`, `dfn` and `samp` need `carve.semanticSpan` registered.
 
 ::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 Press :kbd[Tab].
 ```

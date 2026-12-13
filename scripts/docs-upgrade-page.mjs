@@ -177,14 +177,9 @@ const sampleMarker = (kind, reason) => `<!-- carve-sample ${JSON.stringify({ [ki
 
 function oldSample(source) {
   const shown = `${visible(source.endsWith('\n') ? source.slice(0, -1) : source)}\n`
-  const options = {}
+  const options = { fmtSkip: '0.1 source is shown before the upgrade rewrite' }
   if (lint(shown).length) options.lint = '0.1 source demonstrates a spelling the 0.2 linter reports'
-  try {
-    if (format(shown) !== shown) options.fmtSkip = '0.1 source is shown before the upgrade rewrite'
-  } catch {
-    options.fmtSkip = '0.1 source is shown before the upgrade rewrite'
-  }
-  return `${Object.keys(options).length ? `<!-- carve-sample ${JSON.stringify(options)} -->\n` : ''}${fenced('crv', source)}`
+  return `<!-- carve-sample ${JSON.stringify(options)} -->\n${fenced('crv', source)}`
 }
 
 // The 0.2 side is the upgrade output as `carve fmt` writes it, checked the way docs:samples:check reads it.
