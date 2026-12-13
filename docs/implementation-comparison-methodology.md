@@ -937,9 +937,11 @@ The PART 12 §3a entries were measured, on `See [getting started][] here.` with 
 defined. All three engines now publish the whole triple - `href`, `ref` and
 `rawRef` - which is what PART 12 §3a asks for:
 
-    carve-js   {"href":"/start","ref":"getting started","rawRef":"[getting started][]"}
-    carve-rs   {"href":"/start","ref":"getting started","rawRef":"[getting started][]"}
-    carve-php  {"href":"/start","ref":"getting started","rawRef":"[getting started][]"}
+```text
+carve-js   {"href":"/start","ref":"getting started","rawRef":"[getting started][]"}
+carve-rs   {"href":"/start","ref":"getting started","rawRef":"[getting started][]"}
+carve-php  {"href":"/start","ref":"getting started","rawRef":"[getting started][]"}
+```
 
 The unresolved form agrees too: `See [missing][] here.` is a `link` node in all
 three, not flattened text. Between them those two lines close what the rows used
