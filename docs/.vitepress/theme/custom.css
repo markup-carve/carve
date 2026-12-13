@@ -236,6 +236,11 @@
   word-break: break-word;
 }
 
+/* carve-css drops the last row's rule; VitePress boxes every cell, so restore it. */
+.vp-doc .carve tbody tr:last-child :is(th, td) {
+  border-block-end: 1px solid var(--vp-c-divider);
+}
+
 .vp-doc th code,
 .vp-doc td code {
   white-space: pre-wrap;
