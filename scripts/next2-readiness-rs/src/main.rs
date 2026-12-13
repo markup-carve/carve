@@ -379,6 +379,51 @@ fn run_boundary(c: &Value, kind: &str) -> Result<Value, Value> {
     })
 }
 
+/// Whether every renderer of the case is a fixed `{ output, trustedRaw }`, which the boundary has no form for.
+/// A mix with standard extensions stays on the boundary path, which reports it unsupported.
+#[cfg(carve_structured_output)]
+fn has_fixed_output(c: &Value) -> bool {
+    // Only a plain render: host transforms, allowed losses and the other boundary-only options are not set here.
+    c["kind"].as_str().is_none_or(|k| k == "render") && c.get("host").is_none()
+        && c["options"].as_object().is_some_and(|o| o.keys().all(|k| !matches!(k.as_str(),
+            "extensions" | "allowLosses" | "codeBlockRenderer" | "rules" | "platforms" | "includes")))
+        && c["options"]["renderers"].as_object().is_some_and(|r| !r.is_empty() && r.values().all(|v| v.get("output").is_some()))
+}
+
+#[cfg(carve_structured_output)]
+struct FixedOutput(Value);
+
+#[cfg(carve_structured_output)]
+impl carve::api::Renderer for FixedOutput {
+    fn render(&self, _: &carve::api::ast::Node, _: &carve::api::RenderContext<'_>) -> Result<carve::api::Output, carve::api::Error> {
+        carve::api::Output::from_value(&self.0)
+    }
+}
+
+/// A supplied tree rendered by a host whose renderers return the fixed output of the case (C2-X-083 to C2-X-086).
+#[cfg(carve_structured_output)]
+fn fixed_output_case(c: &Value) -> Result<Value, carve::api::Error> {
+    use carve::api::{Carve, Channel, Extension, ExtensionDeclaration};
+    let mut host = Carve::new();
+    for (name, choice) in c["options"]["renderers"].as_object().into_iter().flatten() {
+        let version = c["tree"]["extensions"].as_array().into_iter().flatten()
+            .find(|d| d["name"] == name.as_str())
+            .and_then(|d| d["version"].as_str()).unwrap_or("1");
+        host.register_extension(Extension::new(ExtensionDeclaration::new(name.clone(), version))
+            .with_renderer(Channel::Interactive, FixedOutput(choice["output"].clone()))
+            .with_renderer(Channel::BuildTime, FixedOutput(choice["output"].clone()))
+            .with_trusted_raw(choice["trustedRaw"] == true))?;
+    }
+    let mut opts = options(&c["options"], c.get("files"));
+    if let Some(prefix) = c["options"]["idPrefix"].as_str() { opts.id_prefix = prefix.into(); }
+    let r = if c.get("tree").is_some() {
+        host.render_tree_with_diagnostics(&decode_tree(&c["tree"].to_string())?, &opts)?
+    } else {
+        host.render_with_diagnostics(c["input"].as_str().unwrap_or(""), &opts)?
+    };
+    Ok(json!({"html": r.html, "diagnostics": r.diagnostics}))
+}
+
 /// The Markdown, plain-text and ANSI exports (C2-T-003, C2-H-209), through the
 /// boundary's `write` to an export target, which validates the options as the export reads them.
 fn export_case(c: &Value) -> Result<Value, Value> {
@@ -411,6 +456,8 @@ fn run(c: &Value) -> Value {
             || c["expected"].get("suppressed").is_some()
             || unhandled_option
             || c.get("host").is_some()));
+    #[cfg(carve_structured_output)]
+    if has_fixed_output(c) { return fixed_output_case(c).unwrap_or_else(|e| layout_refusal(&e)); }
     if c["options"]["renderers"].as_object().is_some_and(|r| r.values().any(|v| v != "standard")) {
         // Let the JSON boundary accept renderer host options when the pinned engine offers them.
         // Its current renderers option takes only the string "standard".

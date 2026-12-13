@@ -17,6 +17,8 @@ fn main() {
         ("carve_typed_extension_fields", "src/api/writer.rs", "pub extensions: Vec<super::WriterExtension>"),
         // The next 0.2.1 API stage makes the closed host name an enum.
         ("carve_typed_standard_host", "src/api/host.rs", "name: super::StandardExtension,\n"),
+        // carve-rs 0.2.1: a renderer returns output nodes, also read from JSON (carve#7839).
+        ("carve_structured_output", "src/api/extension/output.rs", "pub fn from_value"),
     ] {
         println!("cargo::rustc-check-cfg=cfg({cfg})");
         println!("cargo::rerun-if-changed={}", engine.join(file).display());
