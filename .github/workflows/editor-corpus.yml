@@ -1,0 +1,107 @@
+name: Editor corpus
+
+# Saves, loads and saves again every editor JSON document of tests/editor-corpus through each engine's ProseMirror
+# bridge on that engine's main: the carve-grammars Tiptap kit on carve-js, carve-php and carve-rs (carve#8044).
+# A pull request that changes the corpus or its harness runs it; other pull requests pass at once, so the check can
+# be required. The nightly run catches a bridge change on an engine main.
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '40 4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  round-trip:
+    name: Editor corpus round trip (${{ matrix.engine }})
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [js, php, rs]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ENGINE: ${{ matrix.engine }}
+      ENGINE_DIR: ${{ github.workspace }}/engines/carve-${{ matrix.engine }}
+      CARVE_JS_DIR: ${{ github.workspace }}/engines/carve-js
+      CARVE_PHP_DIR: ${{ github.workspace }}/engines/carve-php
+      CARVE_GRAMMARS_DIR: ${{ github.workspace }}/engines/carve-grammars
+      CARGO_BUILD_JOBS: 4
+      CARGO_TARGET_DIR: ${{ github.workspace }}/.cargo-editor-target
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Does this pull request change the editor corpus
+        id: scope
+        run: |
+          run=true
+          if test "${{ github.event_name }}" = pull_request; then
+            run=false
+            if git diff --name-only HEAD^1 HEAD | grep -qE '^(tests/editor-corpus/|tests/editor-corpus\.test\.mjs$|scripts/editor-corpus|\.github/workflows/editor-corpus\.yml$)'; then run=true; fi
+          fi
+          echo "editor corpus: $run"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        if: steps.scope.outputs.run == 'true'
+        with:
+          repository: markup-carve/carve-${{ matrix.engine }}
+          ref: main
+          path: engines/carve-${{ matrix.engine }}
+          submodules: ${{ matrix.engine == 'js' && 'recursive' || 'false' }}
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        if: steps.scope.outputs.run == 'true' && matrix.engine == 'js'
+        with:
+          repository: markup-carve/carve-grammars
+          ref: main
+          path: engines/carve-grammars
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        if: steps.scope.outputs.run == 'true' && matrix.engine == 'php'
+        with:
+          php-version: '8.4'
+          ini-values: memory_limit=2G
+      - uses: actions/cache@v4
+        if: steps.scope.outputs.run == 'true' && matrix.engine == 'rs'
+        with:
+          path: .cargo-editor-target
+          key: editor-corpus-cargo-${{ hashFiles('scripts/editor-corpus-rs/Cargo.lock', 'engines/carve-rs/Cargo.lock') }}-${{ github.sha }}
+          restore-keys: editor-corpus-cargo-${{ hashFiles('scripts/editor-corpus-rs/Cargo.lock', 'engines/carve-rs/Cargo.lock') }}-
+      - name: Build the bridge
+        if: steps.scope.outputs.run == 'true'
+        run: |
+          case "$ENGINE" in
+            js) (cd "$ENGINE_DIR" && npm ci --no-audit --no-fund && npm run build) ;;
+            php) (cd "$ENGINE_DIR" && composer install --no-interaction --no-progress) ;;
+            rs) cargo build --manifest-path scripts/editor-corpus-rs/Cargo.toml ;;
+          esac
+      - name: Round trip the editor corpus
+        if: steps.scope.outputs.run == 'true'
+        run: |
+          mkdir -p _gates
+          node scripts/editor-corpus.mjs run --engine="$ENGINE" --out=_gates/editor-corpus-run.json
+          node scripts/editor-corpus.mjs check --engine="$ENGINE" --report=_gates/editor-corpus-run.json --markdown=_gates/editor-corpus.md
+      - name: Job summary
+        if: always() && steps.scope.outputs.run == 'true'
+        run: |
+          echo "carve-${ENGINE} main: $(git -C "$ENGINE_DIR" rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          if test "$ENGINE" = js; then echo "carve-grammars main: $(git -C "$CARVE_GRAMMARS_DIR" rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"; fi
+          if test -f _gates/editor-corpus.md; then cat _gates/editor-corpus.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.scope.outputs.run == 'true'
+        with:
+          name: editor-corpus-${{ matrix.engine }}
+          path: _gates/
+          if-no-files-found: warn
