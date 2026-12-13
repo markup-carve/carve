@@ -152,7 +152,7 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 | `table` | rows, each a list of cells holding inline children, optionally `{ header }` | a `table` with one `table_column` per cell of its longest row; with `header: true` the first row is the one row of a `table_head` and its cells have `header: true`, every other row is in a `table_body`, and each cell holds its inline children in one `cell_paragraph` |
 | `codeBlock` | the code text, optionally a language | a `code_block` with that `value`, a line feed appended where the text is not empty and does not end in one, and the language as `syntax` |
 
-**C2-T-083** `conformance/builders.json` holds the shared builder cases. Each case gives the builder calls of the children of a document. An engine builds them and, for a document of version 3.0 holding them, `encodeTree` gives the case's `expected.children` without positions, `write` gives `expected.carve` byte for byte with no loss (C2-W-011), and `parse` of `expected.carve` gives the document under the equality of C2-A-161.
+**C2-T-083** `conformance/builders.json` holds the shared builder cases. Each case gives the builder calls of the children of a document. An engine builds them into a document of version 3.0 and checks three things: the `children` of the JSON value of `encodeTree` of that document equal the case's `expected.children`, `write` gives `expected.carve` byte for byte with no loss (C2-W-011), and `parse` of `expected.carve` gives the document under the equality of C2-A-161.
 
 ## Commands
 
