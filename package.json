@@ -33,9 +33,9 @@
   },
   "devDependencies": {
     "@babel/parser": "^7.29.17",
-    "@markup-carve/carve": "github:markup-carve/carve-js#d5806ede239d5d1872c356132c2c23b39d16367f",
-    "@markup-carve/carve-css": "github:markup-carve/carve-css#b95e688b0659799952b2149ebd94ae3c8cea85c6",
-    "@markup-carve/carve-grammars": "github:markup-carve/carve-grammars#73dd5b500ce3fe225a5f64ba4e24f92f1acff649",
+    "@markup-carve/carve": "0.2.1",
+    "@markup-carve/carve-css": "0.2.0",
+    "@markup-carve/carve-grammars": "0.2.1",
     "@markup-carve/vite-plugin-carve": "git+https://github.com/markup-carve/vite-plugin-carve.git#190ca99bb1cecd98647d0aa468a7f9d4112538b5",
     "@mermaid-lint/cli": "^0.55.1",
     "ajv": "^8.20.0",
@@ -51,7 +51,7 @@
     "@codemirror/search": "^6.7.2",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.43.14",
-    "@markup-carve/carve-lsp": "github:markup-carve/carve-lsp#6ecf0e445846f07a863862e67cd13a1eb299168f",
+    "@markup-carve/carve-lsp": "0.2.0",
     "chart.js": "^4.5.1",
     "mermaid": "^11.15.0"
   },
