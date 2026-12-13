@@ -61,13 +61,13 @@ Djot already spells a table caption `^ Caption`. Carve keeps that spelling and l
 
 ::: compare
 ```crv
-![A red bicycle](bike.png)
-^ The bicycle in 2024
+![Carve logo](logo.svg)
+^ The Carve logo
 ```
 ```html
 <figure>
-  <img src="bike.png" alt="A red bicycle">
-  <figcaption>The bicycle in 2024</figcaption>
+  <img src="logo.svg" alt="Carve logo">
+  <figcaption>The Carve logo</figcaption>
 </figure>
 ```
 :::
