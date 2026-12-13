@@ -49,19 +49,37 @@ test('a second save that differs from the first is a failure', () => {
   assert.deepEqual(judge({ doc: input }, row(input, 'a\n', input, 'b\n'), null), ['second save: got "b\\n" after "a\\n"'])
 })
 
-test('freeze keeps the agreed save or the agreed refusal and leaves disagreement unsettled', () => {
-  const cases = [{ id: 'same', doc: doc(p(text('a'))) }, { id: 'refused', doc: doc(p(text('a'))) }, { id: 'split', doc: doc(p(text('a'))) }]
-  const answer = (id, saved) => ({ id, saved, reloaded: cases[0].doc, saved2: saved, ignored: [] })
-  const runs = [0, 1, 2].map(engine => new Map([
+test('freeze keeps the save or refusal every voting engine agrees on and leaves disagreement unsettled', () => {
+  const input = doc(p(text('a')))
+  const ids = ['same', 'refused', 'split', 'one-refuses', 'listed']
+  const cases = ids.map(id => ({ id, doc: input }))
+  const answer = (id, saved) => ({ id, saved, reloaded: input, saved2: saved, ignored: [] })
+  const refuse = (id, error) => ({ id, stage: 'save', error })
+  const runs = Object.fromEntries(['js', 'php', 'rs'].map((engine, index) => [engine, new Map([
     ['same', answer('same', 'a\n')],
-    ['refused', { id: 'refused', error: engine === 2 ? 'writer carve: structure-unspellable at /x' : 'cannot (structure-unspellable)' }],
-    ['split', answer('split', engine ? 'a\n' : 'b\n')]
-  ]))
-  const { expected, unsettled } = freeze(cases, runs)
+    ['refused', refuse('refused', index === 2 ? 'writer carve: structure-unspellable at /x' : 'cannot (structure-unspellable)')],
+    ['split', answer('split', index ? 'a\n' : 'b\n')],
+    ['one-refuses', index ? answer('one-refuses', 'a\n') : refuse('one-refuses', 'cannot (field-unspellable)')],
+    ['listed', index ? answer('listed', 'a\n') : refuse('listed', 'cannot (field-unspellable)')]
+  ])]))
+  const everywhere = { listed: 'o/r#1', kept: 'o/r#2' }
+  cases.push({ id: 'kept', doc: input })
+  for (const run of Object.values(runs)) run.set('kept', refuse('kept', 'boom'))
+  const previous = { kept: { saved: 'k\n', textLength: 1, marks: {}, ignored: [] } }
+  const { expected, unsettled } = freeze(cases, runs, { js: everywhere, php: { kept: 'o/r#2' }, rs: { kept: 'o/r#2' } }, previous)
+  assert.deepEqual(expected.kept, previous.kept)
   assert.deepEqual(expected.same, { saved: 'a\n', textLength: 1, marks: {}, ignored: [] })
   assert.deepEqual(expected.refused, { refused: ['structure-unspellable'] })
-  assert.deepEqual(unsettled.map(entry => entry.id), ['split'])
-  assert.equal(refusal({ error: 'some other failure' }), null)
+  assert.deepEqual(expected.listed, { saved: 'a\n', textLength: 1, marks: {}, ignored: [] })
+  assert.deepEqual(unsettled.map(entry => entry.id), ['split', 'one-refuses'])
+})
+
+test('only a refused first save matches a frozen refusal', () => {
+  const input = { doc: doc(p(text('a'))) }
+  const frozen = { refused: ['structure-unspellable'] }
+  assert.deepEqual(judge(input, { stage: 'save', error: 'cannot (structure-unspellable)' }, frozen), [])
+  assert.equal(judge(input, { stage: 'save2', error: 'cannot (structure-unspellable)' }, frozen).length, 1)
+  assert.equal(refusal({ stage: 'save', error: 'some other failure' }), null)
 })
 
 test('a failure off the known list fails, a listed one is known, a listed passing one is stale', () => {

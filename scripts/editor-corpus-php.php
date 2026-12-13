@@ -49,6 +49,7 @@ function mapping(?array $json): ?array
 function runCase(array $case): array
 {
     $id = $case['id'];
+    $stage = 'save';
     try {
         $mapping = mapping($case['mapping'] ?? null);
         $save = new ProseMirrorToCarve($mapping);
@@ -57,12 +58,14 @@ function runCase(array $case): array
             static fn ($item): array => ['path' => $item->path, 'type' => $item->nodeType, 'attribute' => $item->attribute],
             $save->ignoredAttributes(),
         );
+        $stage = 'load';
         $reloaded = (new ProseMirrorRenderer($mapping))->renderSource($saved);
+        $stage = 'save2';
         $saved2 = (new ProseMirrorToCarve($mapping))->convert($reloaded);
 
         return ['id' => $id, 'saved' => $saved, 'reloaded' => $reloaded, 'saved2' => $saved2, 'ignored' => $ignored];
     } catch (Throwable $error) {
-        return ['id' => $id, 'error' => $error->getMessage()];
+        return ['id' => $id, 'stage' => $stage, 'error' => $error->getMessage()];
     }
 }
 

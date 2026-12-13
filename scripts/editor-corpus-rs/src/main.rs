@@ -17,11 +17,16 @@ fn save(carve: &Carve, doc: &str, options: &ProseMirrorOptions) -> Result<(Strin
     Ok((carve.write(&import.tree, &WriteOptions::default())?, ignored))
 }
 
-fn round_trip(carve: &Carve, case: &Value) -> Result<Value, Error> {
-    let options = ProseMirrorOptions::from_json(&json!({"mapping": case["mapping"]}))?;
-    let (saved, ignored) = save(carve, &case["doc"].to_string(), &options)?;
-    let loaded = to_prosemirror(&carve.parse(&saved, &ParseOptions::default())?, &options)?.json();
-    let (saved2, _) = save(carve, &loaded, &options)?;
+/// The case's save, load and second save; an error names the step that threw.
+fn round_trip(carve: &Carve, case: &Value) -> Result<Value, (&'static str, Error)> {
+    let options = ProseMirrorOptions::from_json(&json!({"mapping": case["mapping"]})).map_err(|e| ("save", e))?;
+    let (saved, ignored) = save(carve, &case["doc"].to_string(), &options).map_err(|e| ("save", e))?;
+    let loaded = carve
+        .parse(&saved, &ParseOptions::default())
+        .and_then(|tree| to_prosemirror(&tree, &options))
+        .map_err(|e| ("load", e))?
+        .json();
+    let (saved2, _) = save(carve, &loaded, &options).map_err(|e| ("save2", e))?;
     let reloaded: Value = serde_json::from_str(&loaded).unwrap_or(Value::Null);
     Ok(json!({"id": case["id"], "saved": saved, "reloaded": reloaded, "saved2": saved2, "ignored": ignored}))
 }
@@ -37,7 +42,11 @@ fn main() {
         .as_array()
         .expect("a case list")
         .iter()
-        .map(|case| round_trip(&carve, case).unwrap_or_else(|error| json!({"id": case["id"], "error": error.to_string()})))
+        .map(|case| {
+            round_trip(&carve, case).unwrap_or_else(|(stage, error)| {
+                json!({"id": case["id"], "stage": stage, "error": error.to_string()})
+            })
+        })
         .collect();
     println!("{}", Value::Array(rows));
 }

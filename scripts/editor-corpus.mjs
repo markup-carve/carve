@@ -33,7 +33,8 @@ const engines = ['js', 'php', 'rs']
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
 const writeJson = (path, value) => writeFileSync(path, `${JSON.stringify(value, null, 1)}\n`)
 
-// ---- adapters: every one answers { id, saved, reloaded, saved2, ignored } or { id, error } per case ----
+// ---- adapters: every one answers { id, saved, reloaded, saved2, ignored } or { id, stage, error } per case, where
+// stage names the step that threw: save, load or save2 ----
 
 async function runJs(cases) {
   const kitDir = resolve(process.env.CARVE_GRAMMARS_DIR ?? resolve(root, 'engines/carve-grammars'))
@@ -42,15 +43,18 @@ async function runJs(cases) {
   const tree = await import(pathToFileURL(resolve(kitDir, 'tiptap/tree.js')).href)
   const engine = await import(pathToFileURL(resolve(jsDir, 'dist/index.js')).href)
   return cases.map(({ id, doc, mapping }) => {
+    let stage = 'save'
     try {
       const options = { engine, mapping }
       const saved = kit.serializeToCarve(doc, options)
       const { ignored } = tree.proseMirrorToTreeWithOrigins(doc, { mapping })
+      stage = 'load'
       const reloaded = kit.carveToProseMirror(saved, options)
+      stage = 'save2'
       return { id, saved, reloaded, saved2: kit.serializeToCarve(reloaded, options), ignored }
     } catch (error) {
       const codes = Array.isArray(error?.diagnostics) ? ` (${error.diagnostics.map(d => d.code).join(', ')})` : ''
-      return { id, error: `${error?.message ?? error}${codes}` }
+      return { id, stage, error: `${error?.message ?? error}${codes}` }
     }
   })
 }
@@ -149,8 +153,9 @@ const ignoredMap = list => {
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const ignoredOf = row => (row.ignored ?? []).map(({ path, type, attribute }) => ({ path, type, attribute }))
 
-/** The writer diagnostics a refused save names, as each engine spells them in its error; null for any other error. */
+/** The writer diagnostics a refused first save names, as each engine spells them in its error; null otherwise. */
 export function refusal(row) {
+  if (row.stage !== 'save') return null
   const codes = [...new Set(String(row.error ?? '').match(/\b[a-z]+-unspellable\b/g) ?? [])].sort()
   return codes.length ? codes : null
 }
@@ -199,21 +204,25 @@ function markdown({ engine, cases, unexpected, known, stale }) {
 }
 
 /**
- * The frozen expectation of each case from every engine's run: the save the engines agree on, or the refusal they
- * agree on. A case the engines save differently, or that only some of them refuse, stays unsettled.
+ * The frozen expectation of each case from every engine's run: the save every engine agrees on, or the refusal every
+ * engine agrees on. An engine whose case known.json lists under a ticket does not vote; the others must agree. A case
+ * every engine lists keeps its previous expectation. Any other disagreement leaves the case unsettled.
  */
-export function freeze(cases, runs) {
+export function freeze(cases, runs, known = {}, previous = {}) {
   const expected = {}
   const unsettled = []
   for (const input of cases) {
-    const rows = runs.map(byId => byId.get(input.id) ?? { error: 'no adapter answer' })
+    const rows = engines.filter(engine => !known[engine]?.[input.id]).map(engine => runs[engine].get(input.id) ?? { error: 'no adapter answer' })
+    if (!rows.length && previous[input.id]) {
+      expected[input.id] = previous[input.id]
+      continue
+    }
     const refusals = rows.map(refusal)
-    const saves = [...new Set(rows.filter(row => !row.error).map(row => row.saved))]
-    if (refusals.every(codes => codes !== null && same(codes, refusals[0]))) {
+    const saves = [...new Set(rows.map(row => row.error ? undefined : row.saved))]
+    if (rows.length && refusals.every(codes => codes !== null && same(codes, refusals[0]))) {
       expected[input.id] = { refused: refusals[0] }
-    } else if (saves.length === 1) {
-      const saved = rows.find(row => !row.error)
-      expected[input.id] = { saved: saves[0], textLength: textLength(input.doc), marks: markCounts(input.doc), ignored: ignoredOf(saved) }
+    } else if (rows.length && saves.length === 1 && saves[0] !== undefined) {
+      expected[input.id] = { saved: saves[0], textLength: textLength(input.doc), marks: markCounts(input.doc), ignored: ignoredOf(rows[0]) }
     } else {
       unsettled.push({ id: input.id, saves, errors: rows.map(row => row.error ?? null) })
     }
@@ -263,13 +272,14 @@ async function main() {
     return
   }
   if (command === 'freeze') {
-    const runs = String(args.reports ?? '').split(',').filter(Boolean).map(file => new Map(readJson(file).map(row => [row.id, row])))
-    if (runs.length !== engines.length) throw new Error('editor-corpus: freeze needs --reports=<js run>,<php run>,<rs run>')
-    const { expected: frozen, unsettled } = freeze(cases, runs)
+    const files = String(args.reports ?? '').split(',').filter(Boolean)
+    if (files.length !== engines.length) throw new Error('editor-corpus: freeze needs --reports=<js run>,<php run>,<rs run>')
+    const runs = Object.fromEntries(engines.map((engine, index) => [engine, new Map(readJson(files[index]).map(row => [row.id, row]))]))
+    const { expected: frozen, unsettled } = freeze(cases, runs, known, expected)
     for (const { id, saves, errors } of unsettled) console.error(`unsettled ${id}: saves ${JSON.stringify(saves)}, errors ${JSON.stringify(errors)}`)
+    if (unsettled.length) throw new Error(`editor-corpus: ${unsettled.length} cases unsettled; expected.json left as it was`)
     writeJson(expectedFile, frozen)
-    console.log(`editor-corpus: froze ${Object.keys(frozen).length} cases, ${unsettled.length} unsettled`)
-    process.exitCode = unsettled.length ? 1 : 0
+    console.log(`editor-corpus: froze ${Object.keys(frozen).length} cases`)
     return
   }
   throw new Error('editor-corpus: generate | run --engine=e | check --engine=e | known --engine=e --ticket=<t> | freeze --reports=<js>,<php>,<rs>')
