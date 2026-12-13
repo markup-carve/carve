@@ -759,7 +759,9 @@
         "djot/sweep.json"
       ],
       "expectedFails": {
-        "js": [],
+        "js": [
+          "ticket-carve-js-6556"
+        ],
         "php": [
           "shared-cc-2760",
           "shared-cc-3117",
@@ -935,6 +937,7 @@
           "test-djot-ffd3c002e7",
           "ticket-carve-7508",
           "ticket-carve-7827",
+          "ticket-carve-js-6556",
           "ticket-carve-php-6504",
           "ticket-carve-php-6606-note-heading"
         ]
@@ -2001,6 +2004,21 @@
             "js": 0,
             "php": 4,
             "rs": 0
+          }
+        },
+        {
+          "id": "djot-raw-inline-list",
+          "summary": "Raw-only Djot inline paragraphs remain in tight lists",
+          "cases": [
+            "ticket-carve-js-6556"
+          ],
+          "tickets": [
+            "markup-carve/carve-js#6556"
+          ],
+          "fails": {
+            "js": 1,
+            "php": 0,
+            "rs": 1
           }
         },
         {
