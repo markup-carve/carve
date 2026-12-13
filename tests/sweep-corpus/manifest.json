@@ -12,11 +12,11 @@
   },
   "maxInputBytes": 32768,
   "candidates": 147882,
-  "cases": 151398,
+  "cases": 151407,
   "surfaces": {
     "import": 33061,
     "export-ansi": 29565,
-    "export-markdown": 29589,
+    "export-markdown": 29598,
     "export-plain": 29565,
     "format": 29618
   },
@@ -27,9 +27,9 @@
     "split": 9
   },
   "allowed": {
-    "js": 4,
-    "php": 224,
-    "rs": 211
+    "js": 124,
+    "php": 339,
+    "rs": 326
   },
   "pending": {
     "js": [
