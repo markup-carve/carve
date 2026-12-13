@@ -411,6 +411,18 @@
       ]
     },
     {
+      "name": "keep-layout",
+      "commands": [
+        "merge"
+      ],
+      "kind": "switch",
+      "default": false,
+      "help": "Keep the source layout of OURS outside the changed blocks",
+      "clauses": [
+        "C2-T-065"
+      ]
+    },
+    {
       "name": "labels",
       "commands": [
         "render"

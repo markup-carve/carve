@@ -1293,6 +1293,81 @@
       "expectedStatus": 1,
       "expectedStdout": "",
       "expectedStderrCategory": "merge-conflict"
+    },
+    {
+      "id": "CC-8116",
+      "draftId": "C14",
+      "kind": "carve merge",
+      "clauses": ["C2-T-065", "C2-T-066", "C2-T-067"],
+      "scenario": "Base and ours start with a table whose cells are padded, then `middle` and `z`; ours changes `middle`, theirs changes `z`, with `--keep-layout`",
+      "expected": "status 0, empty stderr, stdout reads back to the tree of the plain merge output under C2-A-162, and stdout begins with the padded table rows of ours, which no island of the two changed paragraphs reaches",
+      "status": "staged",
+      "files": {"base.crv": "|= A |= B |\n|  x  |  y |\n\nmiddle\n\nz\n", "ours.crv": "|= A |= B |\n|  x  |  y |\n\nmiddle edited\n\nz\n", "theirs.crv": "|= A |= B |\n|  x  |  y |\n\nmiddle\n\nw\n"},
+      "args": ["merge", "--keep-layout", "base.crv", "ours.crv", "theirs.crv"],
+      "expectedStatus": 0,
+      "expectedStderr": "",
+      "expectedReadbackSource": "|= A |= B |\n| x | y |\n\nmiddle edited\n\nw\n",
+      "expectedStdoutPrefix": "|= A |= B |\n|  x  |  y |\n"
+    },
+    {
+      "id": "CC-8117",
+      "draftId": "C15",
+      "kind": "carve merge",
+      "clauses": ["C2-T-065", "C2-T-066", "C2-T-067"],
+      "scenario": "Ours has padded table cells and a change; theirs equals base, with `--keep-layout`",
+      "expected": "status 0, empty stderr, stdout byte for byte equal to ours: the merged tree equals the snapshot tree, so the patch has no edits",
+      "status": "staged",
+      "files": {"base.crv": "|= A |= B |\n|  x  |  y |\n\na\n", "ours.crv": "|= A |= B |\n|  x  |  y |\n\nb\n", "theirs.crv": "|= A |= B |\n|  x  |  y |\n\na\n"},
+      "args": ["merge", "--keep-layout", "base.crv", "ours.crv", "theirs.crv"],
+      "expectedStatus": 0,
+      "expectedStderr": "",
+      "expectedStdout": "|= A |= B |\n|  x  |  y |\n\nb\n"
+    },
+    {
+      "id": "CC-8118",
+      "draftId": "C16",
+      "kind": "carve merge",
+      "clauses": ["C2-T-065"],
+      "scenario": "Base `a\\n`, ours `b\\n`, theirs `c\\n` with `--keep-layout`",
+      "expected": "the conflict path of C2-T-065 unchanged: status 1, empty stdout, first stderr line `carve[merge-conflict]:`",
+      "status": "staged",
+      "files": {"base.crv": "a\n", "ours.crv": "b\n", "theirs.crv": "c\n"},
+      "args": ["merge", "--keep-layout", "base.crv", "ours.crv", "theirs.crv"],
+      "expectedStatus": 1,
+      "expectedStdout": "",
+      "expectedStderrCategory": "merge-conflict"
+    },
+    {
+      "id": "CC-8119",
+      "draftId": "C17",
+      "kind": "carve merge",
+      "clauses": ["C2-T-040", "C2-T-065"],
+      "scenario": "`--keep-layout` together with `--json`",
+      "expected": "a refused combination: status 2, empty stdout and `carve[usage]:`",
+      "status": "staged",
+      "files": {"base.crv": "a\n", "ours.crv": "a\n", "theirs.crv": "a\n"},
+      "args": ["merge", "--keep-layout", "--json", "base.crv", "ours.crv", "theirs.crv"],
+      "expectedStatus": 2,
+      "expectedStdout": "",
+      "expectedStderrCategory": "usage"
+    },
+    {
+      "id": "CC-8120",
+      "draftId": "C18",
+      "kind": "carve merge",
+      "clauses": ["C2-T-065", "C2-T-066", "C2-T-067"],
+      "scenario": "A successful merge for which the engine's createSourcePatch returns Unresolved and the writer spells the tree, with `--keep-layout`",
+      "expected": "status 0, stdout equal to the plain merge output of the same files, and exactly one line on stderr naming the canonical fallback",
+      "status": "staged"
+    },
+    {
+      "id": "CC-8121",
+      "draftId": "C19",
+      "kind": "carve merge",
+      "clauses": ["C2-T-065", "C2-W-134"],
+      "scenario": "C12 with `--keep-layout`: a merged valid tree the writer reports as unspellable",
+      "expected": "the writer-refused path of C2-T-065: status 1, no stdout, first stderr line `carve[writer-refused]:`",
+      "status": "staged"
     }
   ]
 }
