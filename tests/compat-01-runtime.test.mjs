@@ -4,11 +4,11 @@ import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { emit, matchRow, topFiles } from '../scripts/compat-01-runtime.mjs'
+import { emit, matchRow, replayCalls, topFiles } from '../scripts/compat-01-runtime.mjs'
 
 const hash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 16)
 const call = (operation, input, output) =>
-  ({ operation, input, output, options: null, outputKind: 'string' })
+  ({ operation, input, inputKind: 'string', output, options: null, outputKind: 'string' })
 const event = (file, testName, line, actual, calls) =>
   ({ file, test: testName, line, matcher: 'toBe', actual, actualKind: 'string', assertion: 1,
     calls, recent: calls })
@@ -40,6 +40,32 @@ test('a negated matcher identifies its own assertion', () => {
     matcher: 'toContain' }
   assert.equal(matchRow(row, [other]).state, 'unmapped')
   assert.equal(matchRow(row, [{ ...other, matcher: 'not.toContain' }]).state, 'mapped')
+})
+
+test('an adjacent public call does not stand in for the asserted value', () => {
+  const row = { file: 'test/a.test.ts', test: 'suite > case [line 10, .toBe]', input: null }
+  const astAssertion = event(row.file, 'suite > case', 9, '{"type":"document"}',
+    [call('carveToHtml', 'x', '<p>x</p>')])
+  assert.equal(matchRow(row, [astAssertion]).state, 'unmapped')
+  const htmlAssertion = { ...astAssertion, actual: '<p>x</p>' }
+  assert.equal(matchRow(row, [htmlAssertion]).state, 'mapped')
+})
+
+test('replays every captured call even when no ledger row maps to its assertion', () => {
+  const file = 'test/a.test.ts'
+  const events = [event(file, 'a', 1, 'other', [call('carveToHtml', 'x', '<p>x</p>'),
+    call('htmlToCarve', '<p>x</p>', 'x')])]
+  const results = replayCalls(events, (item) => {
+    if (item.operation === 'htmlToCarve') throw new Error('removed mode option')
+    return '<p>x</p>'
+  })
+  assert.deepEqual(results.map((result) => result.state), ['same', 'not-replayable'])
+})
+
+test('a tree argument cannot be replayed as source text', () => {
+  const treeCall = { ...call('renderCarve', 'x', 'old'), inputKind: 'tree' }
+  const found = replayCalls([event('test/a.test.ts', 'a', 1, 'old', [treeCall])], () => 'old')
+  assert.equal(found[0].state, 'not-replayable')
 })
 
 test('keeps diagnostic assertions and ambiguous outputs open', () => {

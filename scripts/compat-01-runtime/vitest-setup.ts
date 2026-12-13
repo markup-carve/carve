@@ -43,13 +43,14 @@ vi.mock('./src/index.js', async (importOriginal) => {
     return [operation, (...args) => {
       const result = value(...args)
       const first = args[0]
+      const inputKind = typeof first === 'string' ? 'string' : 'tree'
       const input = typeof first === 'string' ? first : first !== null && typeof first === 'object' ? sourceOf.get(first) ?? null : null
       if (result !== null && typeof result === 'object' && input !== null) sourceOf.set(result, input)
       if (OUTPUTS.has(operation)) {
         const output = typeof result === 'string' ? result : result !== null && typeof result === 'object' &&
           'value' in result && typeof result.value === 'string' ? result.value : null
         const options = snapshotOptions(args[1])
-        const call = { operation, input, options, output,
+        const call = { operation, input, inputKind, options, output,
           outputKind: output === null ? 'non-string' : 'string' }
         calls.push(call)
         recent.push(call)

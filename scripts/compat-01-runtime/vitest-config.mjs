@@ -32,5 +32,5 @@ export default defineConfig({
     },
   }],
   test: { include: ['test/**/*.test.ts'], setupFiles: ['test/rule-a-todo.setup.ts', '_compat01-setup.ts'],
-    isolate: false, maxWorkers: 4, minWorkers: 4 },
+    isolate: false, maxWorkers: 4, minWorkers: 4, maxConcurrency: 1 },
 })

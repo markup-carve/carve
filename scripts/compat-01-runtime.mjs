@@ -64,7 +64,8 @@ export function matchRow(row, events) {
     }
     const calls = event.calls.length ? event.calls : event.recent.filter((call) => call.output === event.actual)
     for (const call of calls) {
-      if (call.output === null || call.input === null || (row.input !== null && !operationHint(row, call))) continue
+      if (call.output === null || call.output !== event.actual || call.input === null ||
+        (row.input !== null && !operationHint(row, call))) continue
       if (row.input !== null && hash(call.input) !== row.input) continue
       choices.push({ event, call })
     }
@@ -93,6 +94,7 @@ export async function makeReplayer(current) {
   const exports = await import(pathToFileURL(join(current, 'dist/export.js')).href)
   return (call) => {
     const { operation, input } = call
+    if (call.inputKind === 'tree') throw new Error('0.1 tree input has no equivalent source replay')
     const options = plainOptions(call.options)
     switch (operation) {
       case 'carveToHtml': case 'renderHtml': return core.render(input, options)
@@ -106,6 +108,24 @@ export async function makeReplayer(current) {
       default: throw new Error(`no 0.2 public replay route for ${operation}`)
     }
   }
+}
+
+export function replayCalls(events, replay) {
+  return events.flatMap((event) => event.calls.map((call) => {
+    const identity = { file: event.file, test: event.test, assertion: event.assertion, line: event.line, call }
+    if (call.inputKind === 'tree') {
+      return { ...identity, state: 'not-replayable', reason: '0.1 tree input has no equivalent source replay' }
+    }
+    if (call.output === null || call.input === null) {
+      return { ...identity, state: 'not-replayable', reason: 'no string input or output' }
+    }
+    try {
+      const after = replay(call)
+      return { ...identity, state: after === call.output ? 'same' : 'different', after }
+    } catch (error) {
+      return { ...identity, state: 'not-replayable', reason: String(error) }
+    }
+  }))
 }
 
 export async function classify(rows, events, replay, allRows = rows) {
@@ -166,6 +186,13 @@ async function main() {
   if (oldHead.status !== 0 || oldTag.status !== 0 || oldHead.stdout !== oldTag.stdout) {
     throw new Error('the old checkout must be at tag 0.1.17')
   }
+  const tracked = spawnSync('git', ['status', '--porcelain', '--untracked-files=no', '--ignore-submodules=none'],
+    { cwd: config.old, encoding: 'utf8' })
+  const relevantUntracked = spawnSync('git', ['ls-files', '--others', '--exclude-standard', '--',
+    'src', 'test', 'import', 'public', 'vitest.config.ts'], { cwd: config.old, encoding: 'utf8' })
+  if (tracked.status !== 0 || relevantUntracked.status !== 0 || tracked.stdout || relevantUntracked.stdout) {
+    throw new Error('the tagged 0.1.17 checkout has modified or untracked source, tests, or fixtures')
+  }
   const data = JSON.parse(readFileSync(join(root, DATA_DIR, 'carve-js.json'), 'utf8'))
   const files = topFiles(data.rows, config.top)
   copyFileSync(join(root, 'scripts/compat-01-runtime/vitest-config.mjs'), join(config.old, '_compat01-config.mjs'))
@@ -179,15 +206,20 @@ async function main() {
   const events = captureFiles(config.out, readdirSync(config.out))
   const replay = await makeReplayer(config.current)
   const replayStart = performance.now()
+  const callResults = replayCalls(events, replay)
   const results = await classify(data.rows.filter((row) => row.status === 'open' && files.includes(row.file)), events,
     replay, data.rows)
   const replaySeconds = (performance.now() - replayStart) / 1000
   const emitted = emit(config.out, data, results)
   const counts = Object.fromEntries(['same', 'different', 'not-replayable', 'unmapped'].map((state) =>
     [state, results.filter((result) => result.state === state).length]))
+  const callCounts = Object.fromEntries(['same', 'different', 'not-replayable'].map((state) =>
+    [state, callResults.filter((result) => result.state === state).length]))
+  writeFileSync(join(config.out, 'call-results.json'), `${JSON.stringify(callResults, null, 2)}\n`)
   writeFileSync(join(config.out, 'summary.json'), `${JSON.stringify({ files, openRows: results.length,
-    assertionsCaptured: events.length, counts, ...emitted, captureSeconds, replaySeconds }, null, 2)}\n`)
-  console.log(JSON.stringify({ counts, ...emitted, captureSeconds, replaySeconds }))
+    assertionsCaptured: events.length, callsRecorded: callResults.length, callCounts, counts, ...emitted,
+    captureSeconds, replaySeconds }, null, 2)}\n`)
+  console.log(JSON.stringify({ counts, callCounts, ...emitted, captureSeconds, replaySeconds }))
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === new URL(import.meta.url).pathname) await main()
