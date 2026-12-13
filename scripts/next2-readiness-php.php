@@ -577,7 +577,7 @@ function runCase(array $case): array
         $source = hex2bin(str_replace(' ', '', $case['inputBytes']));
     }
     foreach ($case['options']['renderers'] ?? [] as $renderer) {
-        if ($renderer !== 'standard' && !(is_array($renderer) && (isset($renderer['standard']) || (isset($renderer['output']) && offersOutputNodes())))) {
+        if ($renderer !== 'standard' && !(is_array($renderer) && (isset($renderer['standard']) || (isset($renderer['output']) && offersOutputNodes() && onlyFixedRenderers($case['options']))))) {
             return ['unsupported' => 'standard renderer host options are not offered'];
         }
     }

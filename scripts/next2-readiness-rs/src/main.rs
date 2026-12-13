@@ -379,10 +379,12 @@ fn run_boundary(c: &Value, kind: &str) -> Result<Value, Value> {
     })
 }
 
-/// Whether the case gives a renderer as `{ output, trustedRaw }`, which the boundary has no form for.
+/// Whether every renderer of the case is a fixed `{ output, trustedRaw }`, which the boundary has no form for.
+/// A mix with standard extensions stays on the boundary path, which reports it unsupported.
 #[cfg(carve_structured_output)]
 fn has_fixed_output(c: &Value) -> bool {
-    c["options"]["renderers"].as_object().is_some_and(|r| r.values().any(|v| v.get("output").is_some()))
+    c["options"].get("extensions").is_none()
+        && c["options"]["renderers"].as_object().is_some_and(|r| !r.is_empty() && r.values().all(|v| v.get("output").is_some()))
 }
 
 #[cfg(carve_structured_output)]
@@ -401,10 +403,6 @@ fn fixed_output_case(c: &Value) -> Result<Value, carve::api::Error> {
     use carve::api::{Carve, Channel, Extension, ExtensionDeclaration};
     let mut host = Carve::new();
     for (name, choice) in c["options"]["renderers"].as_object().into_iter().flatten() {
-        if choice.get("output").is_none() {
-            if choice == "standard" { enable_standard(&mut host, name)?; }
-            continue;
-        }
         let version = c["tree"]["extensions"].as_array().into_iter().flatten()
             .find(|d| d["name"] == name.as_str())
             .and_then(|d| d["version"].as_str()).unwrap_or("1");

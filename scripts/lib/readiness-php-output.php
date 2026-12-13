@@ -19,6 +19,15 @@ function offersOutputNodes(): bool
     return interface_exists(OutputNode::class);
 }
 
+/** Every renderer is a fixed output and no extension is named; a mix with standard bundles stays unsupported. */
+function onlyFixedRenderers(array $options): bool
+{
+    $choices = $options['renderers'] ?? [];
+
+    return !isset($options['extensions']) && $choices !== []
+        && array_filter($choices, static fn (mixed $c): bool => !is_array($c) || !isset($c['output'])) === [];
+}
+
 /**
  * conformance/README.md: `{ output, trustedRaw }` is a fixed renderer. The JSON is read inside the renderer call, so a
  * value that is no output node fails that call and the host writes the fallback (C2-X-084, C2-X-050).
