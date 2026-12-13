@@ -174,7 +174,8 @@ A blank line plus indentation, as above, is the usual way to put a block in an i
 
 A `+` alone at the start of a line, directly under a list item or quote, stands for a blank line plus the indentation (or the `>`) the next block would need. The next block then starts at the left edge. A `+` right after the item marker, as in `- +`, works the same way, and the block has to start on the very next line. These four examples use the shortcut:
 
-````text
+<!-- carve-sample {"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
+````crv
 - Step one
 +
 ```sh
@@ -183,20 +184,23 @@ make
 - Step two
 ````
 
-```text
+<!-- carve-sample {"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
+```crv
 > Quote
 +
 More text
 ```
 
-````text
+<!-- carve-sample {"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
+````crv
 - +
 ```sh
 make
 ```
 ````
 
-```text
+<!-- carve-sample {"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
+```crv
 - [ ] +
 Text
 ```
