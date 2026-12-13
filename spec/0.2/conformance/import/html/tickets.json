@@ -2001,6 +2001,122 @@
       "origin": {
         "ticket": "markup-carve/carve#7876"
       }
+    },
+    {
+      "id": "ticket-carve-8177",
+      "format": "html",
+      "input": "<p><a href=\"/d\" data-carve-ref=\"r\" data-carve-ref-attrs=\"{.c lang=de}\" class=\"c\" lang=\"de\">x</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "3.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "href": "/d",
+                  "key": "r",
+                  "namespace": "link",
+                  "refForm": "full"
+                }
+              ]
+            },
+            {
+              "type": "link_reference_definition",
+              "attrs": {
+                "classes": [
+                  "c"
+                ],
+                "keyValues": [
+                  [
+                    "lang",
+                    "de"
+                  ]
+                ]
+              },
+              "href": "/d",
+              "key": "r",
+              "namespace": "link"
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "[x][r]\n\n{.c lang=de}\n[r]: /d\n",
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-A-037",
+        "C2-H-224",
+        "C2-H-225"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#8177"
+      }
+    },
+    {
+      "id": "ticket-carve-8177-repeated-key",
+      "format": "html",
+      "input": "<p><a href=\"/d\" data-carve-ref=\"r\" data-carve-ref-attrs=\"{lang=de lang=fr}\" lang=\"fr\">x</a></p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "3.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "link",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ],
+                  "href": "/d",
+                  "key": "r",
+                  "namespace": "link",
+                  "refForm": "full"
+                }
+              ]
+            },
+            {
+              "type": "link_reference_definition",
+              "attrs": {
+                "keyValues": [
+                  [
+                    "lang",
+                    "fr"
+                  ]
+                ]
+              },
+              "href": "/d",
+              "key": "r",
+              "namespace": "link"
+            }
+          ]
+        },
+        "losses": [],
+        "carve": "[x][r]\n\n{lang=fr}\n[r]: /d\n",
+        "lossesComplete": true
+      },
+      "clauses": [
+        "C2-A-035",
+        "C2-H-225"
+      ],
+      "origin": {
+        "ticket": "markup-carve/carve#8177"
+      }
     }
   ]
 }
