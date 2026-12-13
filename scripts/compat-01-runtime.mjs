@@ -113,13 +113,18 @@ function structuredRoute(call, path) {
   return null
 }
 
-function diagnosticView(value) {
+function diagnosticView(value, source = null, legacyLint = false) {
   if (!Array.isArray(value) || value.some((entry) => !entry || typeof entry !== 'object' ||
-    typeof entry.code !== 'string' || typeof entry.message !== 'string')) {
+    typeof (legacyLint ? entry.rule : entry.code) !== 'string' || typeof entry.message !== 'string')) {
     throw new Error('diagnostics have no documented comparable shape')
   }
-  return value.map((entry) => ({ code: DIAGNOSTIC_CODES.get(entry.code) ?? entry.code,
-    message: entry.message, range: entry.range ?? null }))
+  const offset = (index) => new TextEncoder().encode(source.slice(0, index)).length
+  return value.map((entry) => {
+    const code = legacyLint ? entry.rule : entry.code
+    const range = legacyLint && Number.isSafeInteger(entry.start) && Number.isSafeInteger(entry.end) ?
+      { start: offset(entry.start), end: offset(entry.end) } : entry.range ?? null
+    return { code: DIAGNOSTIC_CODES.get(code) ?? code, message: entry.message, range }
+  })
 }
 
 function structuredChoice(row, event) {
@@ -263,7 +268,7 @@ export function replayOptions(operation, recorded) {
 
 function replayDiagnostics(call, core, imports, exports, options, path) {
   const { operation, input } = call
-  const before = diagnosticView(valueAt(call.result, path))
+  const before = diagnosticView(valueAt(call.result, path), input, operation === 'lintCarve')
   if (operation === 'lintCarve') return { before, after: diagnosticView(core.lint(input, options)) }
   if (operation === 'migrateDjot') {
     return { before, after: diagnosticView(imports.importDocument(input, { from: 'djot', ...options }).diagnostics) }
