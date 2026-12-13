@@ -2078,7 +2078,7 @@
       "severity": "warning",
       "channel": "render-loss",
       "status": "kept",
-      "messages": ["Carve source cannot spell ${what}"],
+      "messages": [{"when": "the writer cannot spell a node or wrapper of the tree", "text": "Carve source cannot spell ${what}"}, {"when": "the Djot importer keeps the text of an unresolved Djot link reference without its link element", "text": "An unresolved Djot reference loses its link element."}, {"when": "the Djot importer keeps the text of an unresolved Djot image reference without its image element", "text": "An unresolved Djot image reference loses its image element."}],
       "message_origin": "engine_0_1",
       "reports": "a node or wrapper the writer could not write (C2-W-011)",
       "clauses": ["C2-W-011", "C2-W-057", "C2-W-104", "C2-W-112"]
