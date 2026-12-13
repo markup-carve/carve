@@ -28,4 +28,13 @@ When a separate ledger lane adopts the proposal, it copies the generated test an
 
 A row is unmapped if its file, test name, assertion line or input hash does not identify a unique result, or if its identity appears more than once anywhere in the ledger. A matching input hash never substitutes for the test name. A nonstring assertion needs provenance from the exact returned public object; a direct scalar assertion needs a statically identified property of `selectIncludeRegion`. Supported structured routes are migrated AST trees, diagnostics through the documented API mapping, and include-region fields. Diagnostics compare code, message and range; retired 0.1 lint codes use the replacements listed in the 0.2 validation guide. A pure string helper built from `trim`, `split`, `join`, `replace`, `replaceAll`, `map(trim)` and `filter(Boolean)` is replayed only when the transform identifies the old asserted value and a unique public call. A formatter-to-renderer call chain is replayed only when the first input has the ledger hash, its output is exactly the second input, and that second output gives the asserted value. Other helpers, snapshots, copied diagnostic arrays and ambiguous calls stay open. Calls whose 0.1 argument is a tree are recorded but cannot be replayed as source text; they stay open for a separate AST migration check. A `different` result is a measurement, not an automatic ruling: consult the 0.2 upgrade guide and clause cases before labeling it an intended change or a regression.
 
+`removed-proposals.json` gives each `different` row its own ledger anchor, or `null`. `difference.mjs` explains a row from its own 0.1 output, its 0.2 output and its input, never from its test name, and checks every rule against the 0.2 engine: a writer output must read as its input does and must not be refused as unspellable, and a Djot import must read as the djot.js 0.3.2 HTML of its input. A row that no rule explains keeps `null` and stays open. To re-explain an existing recording, or to apply the anchors to the live ledger and lower its open baseline, run:
+
+```sh
+node scripts/compat-01-explain.mjs --results ../carve-js/test/_compat-trial20/results.json \
+  --current ../carve-js [--write]
+```
+
+Review a random sample of the proposals against their clauses before applying them.
+
 To measure the CI cost of the proposed test when the output directory is under the current carve-js `test/` directory, run `npx vitest run test/_compat-trial20/compat-01-recorder.test.ts --maxWorkers=4 --minWorkers=4` from that checkout.

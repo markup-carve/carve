@@ -496,6 +496,10 @@ async function main() {
     replay, data.rows)
   const replaySeconds = (performance.now() - replayStart) / 1000
   const emitted = emit(config.out, data, results, config.current)
+  const { makeEngine, propose } = await import('./compat-01-runtime/difference.mjs')
+  const proposals = propose(results, await makeEngine(config.current), replayOptions)
+  writeFileSync(join(config.out, 'removed-proposals.json'), `${JSON.stringify(proposals, null, 2)}\n`)
+  emitted.removedProposals = proposals.filter((proposal) => proposal.ref).length
   const counts = Object.fromEntries(['same', 'different', 'not-replayable', 'unmapped'].map((state) =>
     [state, results.filter((result) => result.state === state).length]))
   const callCounts = Object.fromEntries(['same', 'different', 'not-replayable'].map((state) =>
