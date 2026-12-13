@@ -137698,5 +137698,26 @@
  },
  "from": []
 }
+,
+{
+ "id": "CC-8138",
+ "clauses": [
+  "C2-M-001",
+  "C2-M-015",
+  "C2-W-088",
+  "C2-W-091"
+ ],
+ "why": "C2-M-001: The importer takes a string of HTML and returns a 0.2 document tree, its canonical Carve source and a diagnostics record. C2-M-015: Each line feed in it is a `soft_break`. C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-091: A verified candidate keeps its placed backslashes, even when another backslash would have made one unnecessary; the writer does not prune them.",
+ "summary": "HTML import keeps the soft break and escapes a nested dash after a footnote-shaped label (carve#8204)",
+ "kind": "import",
+ "html": "<p>[^1]: - a\n-</p>",
+ "options": {},
+ "expected": {
+  "carve": "\\[^1]: \\- a\n-\n",
+  "diagnostics": [],
+  "diagnosticsComplete": true
+ },
+ "from": []
+}
 ]
 }
