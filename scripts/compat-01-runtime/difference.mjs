@@ -187,10 +187,13 @@ function droppedKind(source, dropped) {
 function djotReading(engine, source, after) {
   try {
     const [expected, actual] = [engine.djotHtml(source), engine.render(after)]
-    if (htmlShape(expected) === htmlShape(actual)) return 'same'
-    const dropped = (engine.importDocument(source, { from: 'djot' }).diagnostics ?? [])
-      .filter((d) => d.code === 'import-attribute-dropped' && d.foreignType === 'block_attributes')
-    if (dropped.length && htmlShape(expected, { classes: false }) === htmlShape(actual, { classes: false })) {
+    const losses = (engine.importDocument(source, { from: 'djot' }).diagnostics ?? [])
+      .filter((d) => d.code === 'import-attribute-dropped')
+    // An id or another attribute the comparison ignores may be the loss: never call such a row the same.
+    if (!losses.length && htmlShape(expected) === htmlShape(actual)) return 'same'
+    const dropped = losses.filter((d) => d.foreignType === 'block_attributes')
+    if (dropped.length === losses.length && dropped.length &&
+      htmlShape(expected, { classes: false }) === htmlShape(actual, { classes: false })) {
       return droppedKind(source, dropped)
     }
     // djot.js 0.3.2 reads `[x]{a="p|q"}` in a cell as a span; 0.2 follows djot.js main.
@@ -207,6 +210,18 @@ const tagList = (html) => html.match(/<\/?\w+/g) ?? []
 // The order of block tags, without the paragraph wrapper of an item's first
 // paragraph (tightness): it moves only when a block moved.
 const nesting = (html) => tagList(html.replace(/(<li\b[^>]*>\s*(?:<input[^>]*>\s*)?)<p>([^<]*)<\/p>/g, '$1$2')).join(' ')
+// Each opening block tag with its depth, in no order: it changes when a block changed parent, not when
+// siblings only moved.
+function depths(html) {
+  let depth = 0
+  const found = []
+  for (const tag of tagList(html.replace(/(<li\b[^>]*>\s*(?:<input[^>]*>\s*)?)<p>([^<]*)<\/p>/g, '$1$2'))) {
+    if (tag.startsWith('</')) depth--
+    else if (!/^<(?:br|hr|img|input)$/.test(tag)) found.push(`${tag}@${depth++}`)
+    else found.push(`${tag}@${depth}`)
+  }
+  return found.sort().join(' ')
+}
 const tags = (html) => tagList(html).filter((tag) => !/^<\/?(?:p|section|ul|ol)$/.test(tag)).sort().join(' ')
 const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -262,7 +277,7 @@ function explainHtml(context, engine) {
   if (dashes.length && /<hr>/.test(before) && (before.match(/<hr>/g) ?? []).length - (after.match(/<hr>/g) ?? []).length ===
     dashes.length && after.includes('—')) return ANCHORS.hyphenRun
   if (tags(before) === tags(after) && text(before) === text(after) &&
-    nesting(before) !== nesting(after)) return ANCHORS.ownership
+    nesting(before) !== nesting(after) && depths(before) !== depths(after)) return ANCHORS.ownership
   return null
 }
 

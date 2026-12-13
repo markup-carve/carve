@@ -188,3 +188,14 @@ test('an equality of the two 0.1 Djot entry points cites their 0.2 replacement',
   const other = { ...row, expectation: { ...row.expectation, expectedFrom: { ...row.expectation.expectedFrom, input: 'b' } } }
   assert.equal(explainDifference(other, engine()), null)
 })
+
+test('a sibling reorder is not an ownership change', () => {
+  assert.equal(explainDifference(result('carveToHtml', 'src', '<hr><p>x</p>', '<p>x</p><hr>'), engine()), null)
+})
+
+test('a Djot import that reports a dropped attribute never reads as the same', () => {
+  const html = { 'para\n': '<p>para</p>' }
+  const lost = engine({ html, djot: { src: '<p id="foo">para</p>' },
+    diagnostics: [{ code: 'import-attribute-dropped', foreignType: 'id' }] })
+  assert.equal(explainDifference(result('migrateDjot', 'src', '{#foo}\n\npara', 'para\n'), lost), null)
+})
