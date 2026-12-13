@@ -33,11 +33,12 @@ export function captureFiles(out, files) {
 
 function testStem(row) { return row.test.replace(/ \[line \d+(?:, \.[^\]]+)?\]$/, '') }
 function rowLine(row) { return Number(/\[line (\d+)/.exec(row.test)?.[1] ?? 0) }
-function rowMatcher(row) { return /\[line \d+, \.(\w+)\]/.exec(row.test)?.[1] ?? null }
+function rowMatcher(row) { return /\[line \d+, \.(not\.\w+|\w+)\]/.exec(row.test)?.[1] ?? null }
 function nameMatches(row, event) {
   const stem = testStem(row)
-  return stem === event.test || event.test.endsWith(stem.replace(/^fixture /, '')) ||
-    event.test.includes(stem) || row.input !== null
+  return stem === event.test || event.test.endsWith(` > ${stem}`) ||
+    event.test.endsWith(`: ${stem.replace(/^fixture /, '')}`) ||
+    (stem.startsWith('fixture ') && event.test.endsWith(stem.slice(8)))
 }
 function operationHint(row, call) {
   const name = row.test.toLowerCase()
@@ -108,9 +109,9 @@ export async function makeReplayer(current) {
   }
 }
 
-export async function classify(rows, events, replay) {
+export async function classify(rows, events, replay, allRows = rows) {
   const identities = new Map()
-  for (const row of rows) identities.set(KEY(row), (identities.get(KEY(row)) ?? 0) + 1)
+  for (const row of allRows) identities.set(KEY(row), (identities.get(KEY(row)) ?? 0) + 1)
   const byFile = new Map()
   for (const event of events) {
     const list = byFile.get(event.file) ?? []
@@ -132,7 +133,10 @@ export async function classify(rows, events, replay) {
 }
 
 export function emit(out, data, results) {
-  const same = results.filter((result) => result.state === 'same')
+  const identities = new Map()
+  for (const row of data.rows) identities.set(KEY(row), (identities.get(KEY(row)) ?? 0) + 1)
+  const same = results.filter((result) => result.state === 'same' && result.row.status === 'open' &&
+    identities.get(KEY(result.row)) === 1)
   const fixtures = same.map(({ calls, row }) => ({ checks: calls.map((call) => ({ operation: call.operation,
     input: call.input, options: call.options, expected: call.output })),
     source: { file: row.file, test: row.test, inputHash: row.input } }))
@@ -140,7 +144,7 @@ export function emit(out, data, results) {
   const test = `import { expect, it } from 'vitest'\nimport { render, format, parse } from '@markup-carve/carve'\nimport { importDocument } from '@markup-carve/carve/import'\nimport { toMarkdown, toPlainText, toAnsi } from '@markup-carve/carve/export'\nimport fixtures from './compat-01-recorder-fixtures.json'\n\nfor (const [index, row] of fixtures.entries()) {\n  it(\`compat 0.1 recorder \${index}\`, () => {\n    for (const check of row.checks) {\n      const options = check.options ?? {}\n      const input = check.input\n      let actual\n      switch (check.operation) {\n        case 'carveToHtml': case 'renderHtml': actual = render(input, options); break\n        case 'carveToCarve': case 'renderCarve': actual = format(input, options); break\n        case 'djotToCarve': case 'migrateDjot': actual = importDocument(input, { from: 'djot', ...options }).source; break\n        case 'markdownToCarve': case 'migrateMarkdown': actual = importDocument(input, { from: 'gfm', ...options }).source; break\n        case 'htmlToCarve': case 'migrateHtml': actual = importDocument(input, { from: 'html', ...options }).source; break\n        case 'carveToMarkdown': case 'renderMarkdown': actual = toMarkdown(parse(input), options).output; break\n        case 'carveToPlainText': case 'renderPlainText': actual = toPlainText(parse(input), options).output; break\n        case 'carveToAnsi': case 'renderAnsi': actual = toAnsi(parse(input), options).output; break\n        default: throw new Error(\`unreplayable \${check.operation}\`)\n      }\n      expect(actual).toBe(check.expected)\n    }\n  })\n}\n`
   writeFileSync(join(out, 'compat-01-recorder.test.ts'), test)
   const marked = new Map(same.map((result, index) => [KEY(result.row), index]))
-  const patched = { ...data, rows: data.rows.map((row) => marked.has(KEY(row)) ?
+  const patched = { ...data, rows: data.rows.map((row) => row.status === 'open' && marked.has(KEY(row)) ?
     { ...row, status: 'ported', ref: `carve-js:test/compat-01-recorder.test.ts::compat 0.1 recorder ${marked.get(KEY(row))}` } : row) }
   patched.baseline = { ...data.baseline, open: patched.rows.filter((row) => row.status === 'open').length }
   writeFileSync(join(out, 'carve-js.json'), serializeData(patched))
@@ -170,7 +174,8 @@ async function main() {
   const events = captureFiles(config.out, readdirSync(config.out))
   const replay = await makeReplayer(config.current)
   const replayStart = performance.now()
-  const results = await classify(data.rows.filter((row) => row.status === 'open' && files.includes(row.file)), events, replay)
+  const results = await classify(data.rows.filter((row) => row.status === 'open' && files.includes(row.file)), events,
+    replay, data.rows)
   const replaySeconds = (performance.now() - replayStart) / 1000
   const emitted = emit(config.out, data, results)
   const counts = Object.fromEntries(['same', 'different', 'not-replayable', 'unmapped'].map((state) =>

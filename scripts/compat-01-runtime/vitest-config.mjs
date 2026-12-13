@@ -15,7 +15,10 @@ export default defineConfig({
         if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'expect') {
           const line = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1
           const parent = node.parent
-          const matcher = ts.isPropertyAccessExpression(parent) ? parent.name.text : ''
+          let matcher = ts.isPropertyAccessExpression(parent) ? parent.name.text : ''
+          if (matcher === 'not' && ts.isPropertyAccessExpression(parent.parent)) {
+            matcher += `.${parent.parent.name.text}`
+          }
           edits.push({ start: node.expression.getStart(ast), end: node.expression.getEnd(),
             value: `globalThis.__compat01Expect.bind(null, ${JSON.stringify(file)}, ${line}, ${JSON.stringify(matcher)})` })
         }

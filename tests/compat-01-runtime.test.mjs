@@ -22,11 +22,25 @@ test('selects the largest open files without counting ported rows', () => {
 test('maps a generated source through its format result to the original input hash', () => {
   const original = 'a  b\n'
   const formatted = 'a b\n'
-  const row = { file: 'test/generated.test.ts', test: 'keeps HTML [line 1]', input: hash(original) }
+  const row = { file: 'test/generated.test.ts', test: 'dynamic: a b [line 1]', input: hash(original) }
   const found = matchRow(row, [event(row.file, 'dynamic: a b', 12, '<p>a b</p>',
     [call('carveToHtml', formatted, '<p>a b</p>', original)])])
   assert.equal(found.state, 'mapped')
   assert.equal(found.calls[0].input, formatted)
+})
+
+test('a matching hash cannot borrow an assertion from another test', () => {
+  const row = { file: 'test/a.test.ts', test: 'reads HTML', input: hash('x') }
+  const other = event(row.file, 'writes source', 1, '<p>x</p>', [call('carveToHtml', 'x', '<p>x</p>')])
+  assert.equal(matchRow(row, [other]).state, 'unmapped')
+})
+
+test('a negated matcher identifies its own assertion', () => {
+  const row = { file: 'test/a.test.ts', test: 'suite > case [line 9, .not.toContain]', input: null }
+  const other = { ...event(row.file, 'suite > case', 8, 'x', [call('carveToHtml', 'x', 'x')]),
+    matcher: 'toContain' }
+  assert.equal(matchRow(row, [other]).state, 'unmapped')
+  assert.equal(matchRow(row, [{ ...other, matcher: 'not.toContain' }]).state, 'mapped')
 })
 
 test('keeps diagnostic assertions and ambiguous outputs open', () => {
@@ -47,4 +61,14 @@ test('writes a dry-run fixture and ledger patch only in the output directory', (
   assert.equal(summary.ledgerCleared, 1)
   assert.equal(JSON.parse(readFileSync(join(out, 'carve-js.json'))).rows[0].status, 'ported')
   assert.equal(JSON.parse(readFileSync(join(out, 'compat-01-recorder-fixtures.json')))[0].checks[0].expected, '<p>x</p>')
+})
+
+test('a mixed-status duplicate cannot replace an existing ruling', () => {
+  const out = mkdtempSync(join(tmpdir(), 'compat01-'))
+  const row = { file: 'test/a.test.ts', test: 'a', input: hash('x'), status: 'open', ref: 'unpinned' }
+  const removed = { ...row, status: 'removed', ref: 'carve:spec/0.2/UPGRADING.md#U-001' }
+  const data = { repo: 'carve-js', tag: '0.1.17', baseline: { open: 1 }, rows: [row, removed] }
+  const summary = emit(out, data, [{ row, state: 'same', calls: [call('carveToHtml', 'x', '<p>x</p>')] }])
+  assert.equal(summary.ledgerCleared, 0)
+  assert.deepEqual(JSON.parse(readFileSync(join(out, 'carve-js.json'))).rows, data.rows)
 })
