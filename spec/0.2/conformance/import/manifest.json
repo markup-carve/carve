@@ -2245,7 +2245,11 @@
         "gfm/sweep.json"
       ],
       "expectedFails": {
-        "js": [],
+        "js": [
+          "ticket-carve-7851",
+          "ticket-carve-7851-quote",
+          "ticket-carve-7851-strict"
+        ],
         "php": [
           "test-gfm-0011984741",
           "test-gfm-00987a4e56",
@@ -2348,6 +2352,9 @@
           "test-gfm-fe488193ec",
           "ticket-carve-7444",
           "ticket-carve-7444-taken",
+          "ticket-carve-7851",
+          "ticket-carve-7851-quote",
+          "ticket-carve-7851-strict",
           "ticket-carve-js-6147",
           "ticket-carve-php-6524",
           "ticket-carve-php-6534",
@@ -2373,6 +2380,9 @@
           "test-gfm-f84b587fc5",
           "test-gfm-fa3fb96a29",
           "ticket-carve-7444-taken",
+          "ticket-carve-7851",
+          "ticket-carve-7851-quote",
+          "ticket-carve-7851-strict",
           "ticket-carve-php-6585-long-label",
           "ticket-carve-rs-5346",
           "ticket-carve-rs-5348"
@@ -3532,6 +3542,23 @@
             "php": 0,
             "rs": 0
           }
+        },
+        {
+          "id": "gfm-fence-info-metadata",
+          "summary": "carve#7851: the info string after the fence language is dropped without an import-attribute-dropped loss",
+          "cases": [
+            "ticket-carve-7851",
+            "ticket-carve-7851-quote",
+            "ticket-carve-7851-strict"
+          ],
+          "tickets": [
+            "markup-carve/carve#7851"
+          ],
+          "fails": {
+            "js": 3,
+            "php": 3,
+            "rs": 3
+          }
         }
       ],
       "verifiedBaseline": {
@@ -3562,7 +3589,9 @@
         "commonmark/sweep.json"
       ],
       "expectedFails": {
-        "js": [],
+        "js": [
+          "ticket-carve-7851-commonmark"
+        ],
         "php": [
           "test-commonmark-09e13c05f1",
           "test-commonmark-3896038f78",
@@ -3574,11 +3603,13 @@
           "test-commonmark-dadc1b41f5",
           "test-commonmark-e7d97c43d8",
           "test-commonmark-f8e27dca6b",
+          "ticket-carve-7851-commonmark",
           "ticket-carve-rs-5381"
         ],
         "rs": [
           "test-commonmark-3896038f78",
           "test-commonmark-f1072eb0b0",
+          "ticket-carve-7851-commonmark",
           "ticket-carve-rs-5381"
         ]
       },
@@ -3946,6 +3977,21 @@
             "js": 0,
             "php": 2,
             "rs": 0
+          }
+        },
+        {
+          "id": "commonmark-fence-info-metadata",
+          "summary": "carve#7851: the info string after the fence language is dropped without an import-attribute-dropped loss",
+          "cases": [
+            "ticket-carve-7851-commonmark"
+          ],
+          "tickets": [
+            "markup-carve/carve#7851"
+          ],
+          "fails": {
+            "js": 1,
+            "php": 1,
+            "rs": 1
           }
         }
       ],

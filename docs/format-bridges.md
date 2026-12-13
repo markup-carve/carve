@@ -291,6 +291,10 @@ change on the way:
 - A paragraph that holds only one image is written as a block image.
 - A reference link becomes an inline link, because the HTML holds only the
   resolved address.
+- A code fence keeps only its language. Anything after the language in the
+  info string, such as the title in ```` ```js "app.js" ````, is dropped and
+  reported as `import-attribute-dropped` with the range of the dropped text,
+  so `strictLosses` refuses the file (carve#7851).
 
 The library can say, construct by construct, what the tree holds. With the
 option `constructs`, `importDocument` adds a list of the constructs it found in
