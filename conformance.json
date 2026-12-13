@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-13T22:46:08.344Z",
+  "generatedAt": "2026-12-13T23:18:02.575Z",
   "engineHeads": {
-    "carve-js": "e785f69587815e219fb89fd898c053f445d24225",
-    "carve-php": "6c3bf39d623e011391546524bec4c1f89ff5c7b4",
-    "carve-rs": "f554d73119c93575a47d537ec3ea48432b858155"
+    "carve-js": "80f6101e52ed8c0ec919354eeeef3c26d07872d1",
+    "carve-php": "9ab2f9eee4fcfd8c78c4d37941f5380c014b687d",
+    "carve-rs": "00f8a094c2d00d936c842775be4e0b21e3aa4735"
   },
   "areas": [
     "render",
@@ -31,11 +31,11 @@
         "rate": 100
       },
       "import": {
-        "pass": 398,
+        "pass": 399,
         "fail": 6,
         "unsupported": 0,
-        "total": 404,
-        "rate": 98.51
+        "total": 405,
+        "rate": 98.52
       },
       "export": {
         "pass": 16,
@@ -45,10 +45,10 @@
         "rate": 100
       },
       "format": {
-        "pass": 284,
+        "pass": 286,
         "fail": 0,
         "unsupported": 0,
-        "total": 284,
+        "total": 286,
         "rate": 100
       },
       "write": {
@@ -124,11 +124,11 @@
         "rate": 100
       },
       "import": {
-        "pass": 398,
+        "pass": 399,
         "fail": 6,
         "unsupported": 0,
-        "total": 404,
-        "rate": 98.51
+        "total": 405,
+        "rate": 98.52
       },
       "export": {
         "pass": 16,
@@ -138,10 +138,10 @@
         "rate": 100
       },
       "format": {
-        "pass": 283,
+        "pass": 285,
         "fail": 1,
         "unsupported": 0,
-        "total": 284,
+        "total": 286,
         "rate": 99.65
       },
       "write": {
@@ -211,11 +211,11 @@
         "rate": 100
       },
       "import": {
-        "pass": 398,
+        "pass": 399,
         "fail": 6,
         "unsupported": 0,
-        "total": 404,
-        "rate": 98.51
+        "total": 405,
+        "rate": 98.52
       },
       "export": {
         "pass": 16,
@@ -225,10 +225,10 @@
         "rate": 100
       },
       "format": {
-        "pass": 284,
+        "pass": 286,
         "fail": 0,
         "unsupported": 0,
-        "total": 284,
+        "total": 286,
         "rate": 100
       },
       "write": {
