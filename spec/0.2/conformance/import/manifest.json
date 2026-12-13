@@ -23,6 +23,7 @@
           "ticket-carve-7876-brace-strong"
         ],
         "php": [
+          "test-html-018a86c3a7",
           "test-html-027800ddc6",
           "test-html-053e004a45",
           "test-html-0a8c4cdbd9",
@@ -66,6 +67,7 @@
           "ticket-carve-php-6396"
         ],
         "rs": [
+          "test-html-018a86c3a7",
           "ticket-carve-7872",
           "ticket-carve-7872-words",
           "ticket-carve-7876-strong-closer",
@@ -702,6 +704,21 @@
             "js": 0,
             "php": 0,
             "rs": 2
+          }
+        },
+        {
+          "id": "html-cell-align-style",
+          "summary": "HTML import of a cell alignment from any text-align declaration of the cell style, as 0.1 read it",
+          "cases": [
+            "test-html-018a86c3a7"
+          ],
+          "tickets": [
+            "markup-carve/carve#8195"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
           }
         }
       ],
