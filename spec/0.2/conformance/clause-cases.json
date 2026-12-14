@@ -137839,6 +137839,181 @@
   "diagnosticsComplete": true,
   "diagnosticsOrdered": true
  }
-}
+},
+  {
+  "id": "CC-8141",
+  "clauses": [
+   "C2-B-146",
+   "C2-W-088",
+   "C2-W-117"
+  ],
+  "why": "C2-B-146 requires caption content; C2-W-088 escapes text that would read as markup; C2-W-117 reports only unspellable structure.",
+  "summary": "caption leading soft_break followed by '*a* b' (carve-js#6595)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ],
+     "caption": {
+      "type": "caption",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "*a* b"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "> x\n^ \\*a* b\n",
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/0/caption/children/0/children/0"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8142",
+  "clauses": [
+   "C2-B-146",
+   "C2-W-088",
+   "C2-W-117"
+  ],
+  "why": "C2-B-146 requires caption content; C2-W-088 escapes text that would read as markup; C2-W-117 reports only unspellable structure.",
+  "summary": "caption leading soft_break followed by '# x' (carve-js#6595)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ],
+     "caption": {
+      "type": "caption",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "# x"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "> x\n^ \\# x\n",
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/0/caption/children/0/children/0"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8143",
+  "clauses": [
+   "C2-B-146",
+   "C2-W-088",
+   "C2-W-117"
+  ],
+  "why": "C2-B-146 requires caption content; C2-W-088 escapes text that would read as markup; C2-W-117 reports only unspellable structure.",
+  "summary": "caption leading hard_break followed by 'a' (carve-js#6595)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ],
+     "caption": {
+      "type": "caption",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "hard_break"
+         },
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "> x\n^ \\\n  a\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
 ]
 }
