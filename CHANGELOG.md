@@ -10,6 +10,10 @@ Releases before 0.1.6 are archived in
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-14
+
+Carve 0.2.2 clarifies paste and import behavior, strengthens tree and merge contracts, and adds shared cases for writer losses.
+
 ### Fixes
 
 - Djot parser 0.1.37 import cases and BBCode mismatched-closer recovery cases are pinned for the engines (#8174, #8178).
@@ -20,6 +24,12 @@ Releases before 0.1.6 are archived in
 - Lint reports `include-no-resolver` for an include when no resolver is configured, as the corrected conformance case now requires (#8122).
 - A Djot import readiness case pins a raw-only inline code span inside a list item, with held engine results recorded until their imports preserve it (#8155).
 
+- Imported image alt text keeps escaped fence lines (#8196, #8189).
+- HTML table import reads horizontal and vertical alignment from CSS declarations and retires the corresponding engine holds (#8207, #8236, #8195).
+- Writer cases now cover empty attributed code, longer empty runs, captions with breaks, text-separated code, and leading empty text, including their reported loss paths (#8213, #8214, #8226, #8229, #8235, #8239).
+- Formatter and importer fuzz cases pin their corrected outputs (#8211, #8202, #8203, #8204).
+- GFM table note labels with spaces or accents are pinned in the import corpus (#8247).
+
 ### Improvements
 
 - Per-rule lint trigger and near-miss pairs are published as spec data (#8182).
@@ -28,7 +38,10 @@ Releases before 0.1.6 are archived in
 
 - Every command and flag in `data/cli.json` has a one-line `help` text, with `help_for` where a flag means something else on one command. The engines print it in `carve COMMAND --help` (#8147, #8149).
 - `carve import --output` help explains that it writes a file or, with `--directory`, a directory (#8171).
-- The U-256 upgrade sample uses the canonical brace escape for a heading attribute (#8172).
+- The U-256 upgrade sample uses the canonical brace escape for a heading attribute (#8172); U-450 explains arrow and comparison runs changed from 0.1 (#8206).
+- Code fence line options have a defined lint repair, and opt-in HTML alignment classes have a specified import mapping (#8220, #6948, #8224, #7609).
+- Word and Google Docs paste mappings cover nested lists, headings, effective styles, ambiguous emphasis and inherited styles (#8221, #8222, #8225, #8227, #8232, #8234, #6273).
+- Bridge media bundles and section ownership are documented, and the editor JSON host corpus records round trips for each bridge (#8240, #6808, #8187, #8044).
 
 ## [0.2.1] - 2026-12-12
 
