@@ -70,6 +70,16 @@
           "ticket-carve-7876-brace-strong",
           "ticket-carve-php-6396",
           "ticket-carve-6273-word",
+          "ticket-carve-6273-word-heading",
+          "ticket-carve-6273-word-letter",
+          "ticket-carve-6273-word-gap",
+          "ticket-carve-6273-word-comment",
+          "ticket-carve-6273-word-roman",
+          "ticket-carve-6273-word-bookmark",
+          "ticket-carve-6273-word-raw-comment",
+          "ticket-carve-6273-word-parenthesized",
+          "ticket-carve-6273-word-delimiter",
+          "ticket-carve-6273-word-alpha-overflow",
           "ticket-carve-6273-google-docs"
         ],
         "rs": [
@@ -84,6 +94,16 @@
           "ticket-carve-8177",
           "ticket-carve-8177-repeated-key",
           "ticket-carve-6273-word",
+          "ticket-carve-6273-word-heading",
+          "ticket-carve-6273-word-letter",
+          "ticket-carve-6273-word-gap",
+          "ticket-carve-6273-word-comment",
+          "ticket-carve-6273-word-roman",
+          "ticket-carve-6273-word-bookmark",
+          "ticket-carve-6273-word-raw-comment",
+          "ticket-carve-6273-word-parenthesized",
+          "ticket-carve-6273-word-delimiter",
+          "ticket-carve-6273-word-alpha-overflow",
           "ticket-carve-6273-google-docs"
         ]
       },
@@ -743,6 +763,16 @@
           "summary": "Word list and Google Docs formatting carriers",
           "cases": [
             "ticket-carve-6273-word",
+            "ticket-carve-6273-word-heading",
+            "ticket-carve-6273-word-letter",
+            "ticket-carve-6273-word-gap",
+            "ticket-carve-6273-word-comment",
+            "ticket-carve-6273-word-roman",
+            "ticket-carve-6273-word-bookmark",
+            "ticket-carve-6273-word-raw-comment",
+            "ticket-carve-6273-word-parenthesized",
+            "ticket-carve-6273-word-delimiter",
+            "ticket-carve-6273-word-alpha-overflow",
             "ticket-carve-6273-google-docs"
           ],
           "tickets": [
@@ -750,8 +780,8 @@
           ],
           "fails": {
             "js": 0,
-            "php": 2,
-            "rs": 2
+            "php": 12,
+            "rs": 12
           }
         }
       ],
