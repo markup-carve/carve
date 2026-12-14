@@ -2714,7 +2714,7 @@ Reported: `profile-construct-degraded`.
 
 ## The option list
 
-**C2-H-137** These are the 32 options, and there are no others. An application may spell a name by the convention of its language. An option that an engine does not offer is refused, not ignored.
+**C2-H-137** These are the 33 options, and there are no others. An application may spell a name by the convention of its language. An option that an engine does not offer is refused, not ignored.
 
 | Option | Kind | Type | Default | Defined in |
 |---|---|---|---|---|
@@ -2746,12 +2746,13 @@ Reported: `profile-construct-degraded`.
 | `rules` | lint | map from rule id to on or off | the default state of each rule in the catalog | C2-W-109 |
 | `platforms` | lint | list of platform names | empty | C2-W-109 |
 | `upgrade` | lint | boolean | off | C2-W-156 |
+| `alignmentClasses` | import | map from `left`, `center`, `right` to class names | empty | C2-M-121 |
 | `adapter` | import | `generic`, `tiptap`, `prosemirror`, `ckeditor`, `tinymce`, `word` or `google-docs` | `generic` | C2-M-102 |
 | `listTable` | import | boolean | off | C2-M-112 |
 | `maxNodes` | import | nonnegative count | none | C2-M-114 |
 | `maxDepth` | import | nonnegative count | none | C2-M-114 |
 
-Twenty-one are render options, counting `headingIds`, which switches a resolution result that the renderer reads. Two are parse options, two are format options, three are lint options and four, `adapter`, `listTable`, `maxNodes` and `maxDepth`, are options of the HTML importer alone. `rawHtml`, `strictLosses`, `allowLosses`, `maxLosses` and `labels` are read by the HTML importer as well (C2-M-066, C2-M-082, C2-H-204, C2-H-205, C2-M-101), `headingIds` by lint (C2-T-042) and `headingShift` by the Markdown export (C2-H-209). `codeBlockRenderer` takes host code and has no flag; `extensions` and `renderers` take host code as well, and only the standard extensions have a flag, `--extensions` with `--extension-options` (C2-T-010).
+Twenty-one are render options, counting `headingIds`, which switches a resolution result that the renderer reads. Two are parse options, two are format options, three are lint options and five, `alignmentClasses`, `adapter`, `listTable`, `maxNodes` and `maxDepth`, are options of the HTML importer alone. `rawHtml`, `strictLosses`, `allowLosses`, `maxLosses` and `labels` are read by the HTML importer as well (C2-M-066, C2-M-082, C2-H-204, C2-H-205, C2-M-101), `headingIds` by lint (C2-T-042) and `headingShift` by the Markdown export (C2-H-209). `codeBlockRenderer` takes host code and has no flag; `extensions` and `renderers` take host code as well, and only the standard extensions have a flag, `--extensions` with `--extension-options` (C2-T-010).
 
 ## The clauses of PART 10
 

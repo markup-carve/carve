@@ -11,6 +11,16 @@
       "clauses": ["C2-H-137", "C2-M-102"]
     },
     {
+      "name": "alignmentClasses",
+      "kind": "import",
+      "read_by": "import",
+      "type": "map",
+      "keys": "left, center or right",
+      "items": "one Carve class name (C2-I-030)",
+      "default": {},
+      "clauses": ["C2-H-137", "C2-M-121"]
+    },
+    {
       "name": "alignTables",
       "kind": "format",
       "read_by": "format",
