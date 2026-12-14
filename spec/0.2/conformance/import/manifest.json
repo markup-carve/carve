@@ -30,7 +30,6 @@
         "php": [
           "ticket-carve-7609-paragraph",
           "ticket-carve-7609-existing-class",
-          "test-html-018a86c3a7",
           "test-html-027800ddc6",
           "test-html-053e004a45",
           "test-html-0a8c4cdbd9",
@@ -100,7 +99,6 @@
         "rs": [
           "ticket-carve-7609-paragraph",
           "ticket-carve-7609-existing-class",
-          "test-html-018a86c3a7",
           "ticket-carve-7872",
           "ticket-carve-7872-words",
           "ticket-carve-7876-strong-closer",
@@ -781,8 +779,8 @@
           ],
           "fails": {
             "js": 0,
-            "php": 1,
-            "rs": 1
+            "php": 0,
+            "rs": 0
           }
         },
         {

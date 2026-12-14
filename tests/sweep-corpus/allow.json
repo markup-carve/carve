@@ -411,6 +411,7 @@
     "format/pack/plus-01.json/plus-f6e2779cba7c": "carve#6579",
     "format/pack/plus-01.json/plus-f989dcdb0e78": "carve#6579",
     "format/pack/plus-01.json/plus-ffcd137ca45b": "carve#6579",
+    "import/examples.json/html-71/rendered-html": "carve#8195",
     "import/generated/6201/djot-1150676270e5": "carve-rs#5417",
     "import/pack/fences-01.json/fences-38dd296eb7d2/rendered-html": "carve#7983",
     "import/pack/guards-01.json/guards-4fcbc937248d/rendered-html": "carve#7973",

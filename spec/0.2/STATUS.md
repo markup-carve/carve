@@ -1224,8 +1224,7 @@ The maintainer ruling on #8043 (option A) adds twelve tree builders to the Libra
 
 The maintainer ruling on #8195 (option C) reads a table cell's `style` as declarations by the C2-M-041 procedure: a `text-align` or `vertical-align` declaration with a value of its set gives the alignment, as 0.1 read it, and the other declarations stay the `style` key, where 0.1 dropped them (C2-M-040, C2-M-055). CC-2053 now expects the alignment for the markdown-it spelling `text-align:right`; CC-8130 to CC-8135 add a missing semicolon, case and spacing, a mixed style, `!important`, a value outside the set and `vertical-align`. The shared fixture `test-html-018a86c3a7` expects the same reading.
 
-- `carve-js`: fails CC-2053 and CC-8130 to CC-8133 and CC-8135 until carve-js implements #8195; CC-8134 passes.
-- `carve-php` and `carve-rs`: read only the exact render spellings until their ports of #8195, so the same cases fail, and `test-html-018a86c3a7` is an expected failure of both.
+- `carve-js` (carve-js#6592), `carve-php` (carve-php#7451) and `carve-rs` (carve-rs#5972) implement the ruling; `test-html-018a86c3a7` is no expected failure of any engine.
 
 ## Engine gaps from info-string line-option repair (#6948)
 
