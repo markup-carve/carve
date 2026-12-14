@@ -44,9 +44,11 @@
           "pass": {
             "enum": [
               "none",
-              "notes"
+              "notes",
+              "notes-word-paste",
+              "notes-google-docs-paste"
             ],
-            "description": "`none`: the mapping reads the parsed tree as it stands; `notes`: the note pass of C2-M-103 to C2-M-110 runs first."
+            "description": "`none`: the mapping reads the parsed tree as it stands; `notes`: the note pass of C2-M-103 to C2-M-110 runs first; the paste values run that pass and their producer cleanup of C2-M-102."
           },
           "note": {
             "type": "string",
