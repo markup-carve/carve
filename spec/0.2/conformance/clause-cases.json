@@ -139156,6 +139156,171 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+ "clauses": [
+  "C2-W-011",
+  "C2-W-103",
+  "C2-W-112"
+ ],
+ "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-112: For a supplied tree the writer reports `structure-unspellable` for the second span and writes its content into the first. C2-W-103: The position is a byte range in the source, a path into the tree, or both: a finding of the writer on a supplied tree has the path alone.",
+ "kind": "write",
+ "options": {},
+ "from": [],
+ "id": "CC-8161",
+ "summary": "separator text absorbed by empty code reports every original path (carve#8230)",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "code",
+      "value": ""
+     },
+     {
+      "type": "code",
+      "value": ""
+     },
+     {
+      "type": "text",
+      "value": "x"
+     },
+     {
+      "type": "code",
+      "value": ""
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "carve": "``x``\n",
+  "diagnostics": [
+   {
+    "code": "field-unspellable",
+    "channel": "render-loss",
+    "severity": "warning",
+    "path": "/children/0/children/0/value"
+   },
+   {
+    "code": "structure-unspellable",
+    "channel": "render-loss",
+    "severity": "warning",
+    "path": "/children/0/children/1"
+   },
+   {
+    "code": "structure-unspellable",
+    "channel": "render-loss",
+    "severity": "warning",
+    "path": "/children/0/children/2"
+   },
+   {
+    "code": "structure-unspellable",
+    "channel": "render-loss",
+    "severity": "warning",
+    "path": "/children/0/children/3"
+   }
+  ],
+  "diagnosticsComplete": true
  }
+},
+ {
+ "clauses": [
+  "C2-W-011",
+  "C2-W-103",
+  "C2-W-112"
+ ],
+ "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-112: For a supplied tree the writer reports `structure-unspellable` for the second span and writes its content into the first. C2-W-103: The position is a byte range in the source, a path into the tree, or both: a finding of the writer on a supplied tree has the path alone.",
+ "kind": "write",
+ "options": {},
+ "from": [],
+ "id": "CC-8162",
+ "summary": "hard break separates two empty code loss runs (carve#8231)",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "code",
+      "value": "",
+      "attrs": {
+       "classes": [
+        "a"
+       ]
+      }
+     },
+     {
+      "type": "code",
+      "value": ""
+     },
+     {
+      "type": "hard_break"
+     },
+     {
+      "type": "code",
+      "value": "",
+      "attrs": {
+       "classes": [
+        "b"
+       ]
+      }
+     },
+     {
+      "type": "code",
+      "value": ""
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "carve": "``{.a}``\\\n``{.b}``\n",
+  "diagnostics": [
+   {
+    "code": "field-unspellable",
+    "channel": "render-loss",
+    "severity": "warning",
+    "path": "/children/0/children/0/attrs"
+   },
+   {
+    "code": "field-unspellable",
+    "channel": "render-loss",
+    "severity": "warning",
+    "path": "/children/0/children/0/value"
+   },
+   {
+    "code": "structure-unspellable",
+    "channel": "render-loss",
+    "severity": "warning",
+    "path": "/children/0/children/1"
+   },
+   {
+    "code": "field-unspellable",
+    "channel": "render-loss",
+    "severity": "warning",
+    "path": "/children/0/children/3/attrs"
+   },
+   {
+    "code": "field-unspellable",
+    "channel": "render-loss",
+    "severity": "warning",
+    "path": "/children/0/children/3/value"
+   },
+   {
+    "code": "structure-unspellable",
+    "channel": "render-loss",
+    "severity": "warning",
+    "path": "/children/0/children/4"
+   }
+  ],
+  "diagnosticsComplete": true
+ }
+}
 ]
 }
