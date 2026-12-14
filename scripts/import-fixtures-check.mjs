@@ -213,6 +213,11 @@ function assertRatchet(previous, current, expected) {
 }
 export function checkImportFixtures() {
   assertSchema(manifest, 'manifest')
+  for (const [format, group] of Object.entries(manifest.formats)) {
+    if (format !== 'html' && group.options?.includes('alignmentClasses')) {
+      fail(`${format}: alignmentClasses is an HTML-only importer option (C2-M-121)`)
+    }
+  }
   const ids = new Set()
   const coveredRows = new Set()
   const coveredExamples = new Set()
