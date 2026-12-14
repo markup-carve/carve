@@ -70,6 +70,7 @@
           "ticket-carve-7876-brace-strong",
           "ticket-carve-php-6396",
           "ticket-carve-6273-word",
+          "ticket-carve-6273-word-heading",
           "ticket-carve-6273-google-docs"
         ],
         "rs": [
@@ -84,6 +85,7 @@
           "ticket-carve-8177",
           "ticket-carve-8177-repeated-key",
           "ticket-carve-6273-word",
+          "ticket-carve-6273-word-heading",
           "ticket-carve-6273-google-docs"
         ]
       },
@@ -743,6 +745,7 @@
           "summary": "Word list and Google Docs formatting carriers",
           "cases": [
             "ticket-carve-6273-word",
+            "ticket-carve-6273-word-heading",
             "ticket-carve-6273-google-docs"
           ],
           "tickets": [
@@ -750,8 +753,8 @@
           ],
           "fails": {
             "js": 0,
-            "php": 2,
-            "rs": 2
+            "php": 3,
+            "rs": 3
           }
         }
       ],
