@@ -62365,7 +62365,7 @@
    "C2-M-106",
    "C2-M-110"
   ],
-  "why": "C2-M-102: They also remove classes whose names begin with `Mso` and CSS declarations whose names begin with `mso-`.",
+  "why": "C2-M-102: `word` and `google-docs` run the note pass of C2-M-103 to C2-M-110 on the parsed tree before the mapping, the same pass for both",
   "summary": "word reads a filtered Word export note as a footnote",
   "kind": "import",
   "html": "<p>Data<a href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> centre.</p>\n<div><br clear=\"all\">\n<hr align=\"left\" size=\"1\" width=\"33%\">\n<div id=\"ftn1\">\n<p class=\"MsoFootnoteText\"><a href=\"#_ftnref1\" name=\"_ftn1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> NCAS British Atmospheric Data Centre</p>\n</div>\n</div>",
@@ -62375,41 +62375,46 @@
   "expected": {
    "children": [
     {
-     "type": "paragraph",
      "children": [
       {
        "type": "text",
        "value": "Data"
       },
       {
-       "type": "footnote_ref",
        "key": "1",
-       "namespace": "footnote"
+       "namespace": "footnote",
+       "type": "footnote_ref"
       },
       {
        "type": "text",
        "value": " centre."
       }
-     ]
+     ],
+     "type": "paragraph"
     },
     {
-     "type": "footnote",
-     "key": "1",
-     "namespace": "footnote",
      "children": [
       {
-       "type": "paragraph",
+       "attrs": {
+        "classes": [
+         "MsoFootnoteText"
+        ]
+       },
        "children": [
         {
          "type": "text",
          "value": "NCAS British Atmospheric Data Centre"
         }
-       ]
+       ],
+       "type": "paragraph"
       }
-     ]
+     ],
+     "key": "1",
+     "namespace": "footnote",
+     "type": "footnote"
     }
    ],
-   "carve": "Data[^1] centre.\n\n[^1]: NCAS British Atmospheric Data Centre\n",
+   "carve": "Data[^1] centre.\n\n[^1]: {.MsoFootnoteText}\n  NCAS British Atmospheric Data Centre\n",
    "notReported": [
     "import-element-dropped",
     "import-attribute-dropped"
@@ -62424,7 +62429,7 @@
    "C2-M-106",
    "C2-M-110"
   ],
-  "why": "C2-M-102: They also remove classes whose names begin with `Mso` and CSS declarations whose names begin with `mso-`.",
+  "why": "C2-M-102: `word` and `google-docs` run the note pass of C2-M-103 to C2-M-110 on the parsed tree before the mapping, the same pass for both",
   "summary": "word reads a Word Save as Web Page note as a footnote",
   "kind": "import",
   "html": "<p class=MsoNormal>Static typing<a\nstyle='mso-footnote-id:ftn1' href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span\nclass=MsoFootnoteReference><span style='mso-special-character:footnote'><![if !supportFootnotes]><span\nclass=MsoFootnoteReference><span style='font-size:11.0pt'>[1]</span></span><![endif]></span></span></a> matters.</p>\n<div style='mso-element:footnote-list'><![if !supportFootnotes]><br clear=all>\n<hr align=left size=1 width=\"33%\">\n<![endif]>\n<div style='mso-element:footnote' id=ftn1>\n<p class=MsoFootnoteText><a style='mso-footnote-id:ftn1' href=\"#_ftnref1\"\nname=\"_ftn1\" title=\"\"><span class=MsoFootnoteReference><span style='mso-special-character:\nfootnote'><![if !supportFootnotes]><span class=MsoFootnoteReference><span\nstyle='font-size:10.0pt'>[1]</span></span><![endif]></span></span></a>\nStatic Object Orient Languages</p>\n</div>\n</div>",
@@ -62434,41 +62439,51 @@
   "expected": {
    "children": [
     {
-     "type": "paragraph",
+     "attrs": {
+      "classes": [
+       "MsoNormal"
+      ]
+     },
      "children": [
       {
        "type": "text",
        "value": "Static typing"
       },
       {
-       "type": "footnote_ref",
        "key": "1",
-       "namespace": "footnote"
+       "namespace": "footnote",
+       "type": "footnote_ref"
       },
       {
        "type": "text",
        "value": " matters."
       }
-     ]
+     ],
+     "type": "paragraph"
     },
     {
-     "type": "footnote",
-     "key": "1",
-     "namespace": "footnote",
      "children": [
       {
-       "type": "paragraph",
+       "attrs": {
+        "classes": [
+         "MsoFootnoteText"
+        ]
+       },
        "children": [
         {
          "type": "text",
          "value": "Static Object Orient Languages"
         }
-       ]
+       ],
+       "type": "paragraph"
       }
-     ]
+     ],
+     "key": "1",
+     "namespace": "footnote",
+     "type": "footnote"
     }
    ],
-   "carve": "Static typing[^1] matters.\n\n[^1]: Static Object Orient Languages\n",
+   "carve": "{.MsoNormal}\nStatic typing[^1] matters.\n\n[^1]: {.MsoFootnoteText}\n  Static Object Orient Languages\n",
    "diagnostics": [
     "import-element-dropped",
     "import-element-dropped"
