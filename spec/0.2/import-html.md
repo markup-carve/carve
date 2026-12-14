@@ -1976,6 +1976,6 @@ The reference names `_ftn1`, the marker anchor of the note, whose nearest block 
 
 ## Counts
 
-**C2-M-099** This document holds 103 clauses: 102 rules and 1 exception. It holds 69 examples: 46 verified and 23 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 25 loss rows and 7 adapter rows.
+**C2-M-099** This document holds 104 clauses: 103 rules and 1 exception. It holds 69 examples: 46 verified and 23 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 25 loss rows and 7 adapter rows.
 
 The reduction of 17 November 2026 deleted C2-M-073, whose rule other clauses state or give; its id is not reused.

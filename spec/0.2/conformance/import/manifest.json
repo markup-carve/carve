@@ -13,6 +13,8 @@
       ],
       "expectedFails": {
         "js": [
+          "ticket-carve-7609-paragraph",
+          "ticket-carve-7609-existing-class",
           "ticket-carve-7876-strong-closer",
           "ticket-carve-7876-emphasis-strong",
           "ticket-carve-7876-emphasis-strong-lines",
@@ -23,6 +25,8 @@
           "ticket-carve-7876-brace-strong"
         ],
         "php": [
+          "ticket-carve-7609-paragraph",
+          "ticket-carve-7609-existing-class",
           "test-html-018a86c3a7",
           "test-html-027800ddc6",
           "test-html-053e004a45",
@@ -69,6 +73,8 @@
           "ticket-carve-6273-google-docs"
         ],
         "rs": [
+          "ticket-carve-7609-paragraph",
+          "ticket-carve-7609-existing-class",
           "test-html-018a86c3a7",
           "ticket-carve-7872",
           "ticket-carve-7872-words",
@@ -82,6 +88,13 @@
         ]
       },
       "causes": [
+        {
+          "id": "alignment-classes-7609",
+          "summary": "Opt-in HTML alignment classes (carve#7609)",
+          "cases": ["ticket-carve-7609-paragraph", "ticket-carve-7609-existing-class"],
+          "tickets": ["markup-carve/carve#7609"],
+          "fails": {"js": 2, "php": 2, "rs": 2}
+        },
         {
           "id": "html-adapters",
           "summary": "Cases harvested from import/test/adapters.test.ts",
@@ -790,6 +803,7 @@
       "from": "djot",
       "outsideSpec": true,
       "options": [
+        "alignmentClasses",
         "allowLosses",
         "constructs",
         "maxLosses",

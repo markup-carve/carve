@@ -11,6 +11,14 @@
       "clauses": ["C2-H-137", "C2-M-102"]
     },
     {
+      "name": "alignTables",
+      "kind": "format",
+      "read_by": "format",
+      "type": "boolean",
+      "default": false,
+      "clauses": ["C2-H-137", "C2-W-068", "C2-W-118", "C2-W-119"]
+    },
+    {
       "name": "alignmentClasses",
       "kind": "import",
       "read_by": "import",
@@ -19,14 +27,6 @@
       "items": "one Carve class name (C2-I-030)",
       "default": {},
       "clauses": ["C2-H-137", "C2-M-121"]
-    },
-    {
-      "name": "alignTables",
-      "kind": "format",
-      "read_by": "format",
-      "type": "boolean",
-      "default": false,
-      "clauses": ["C2-H-137", "C2-W-068", "C2-W-118", "C2-W-119"]
     },
     {
       "name": "allowLosses",
