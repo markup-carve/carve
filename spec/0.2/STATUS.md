@@ -1226,3 +1226,9 @@ The maintainer ruling on #8195 (option C) reads a table cell's `style` as declar
 
 - `carve-js`: fails CC-2053 and CC-8130 to CC-8133 and CC-8135 until carve-js implements #8195; CC-8134 passes.
 - `carve-php` and `carve-rs`: read only the exact render spellings until their ports of #8195, so the same cases fail, and `test-html-018a86c3a7` is an expected failure of both.
+
+## Engine gaps from info-string line-option repair (#6948)
+
+CC-8144 to CC-8151 pin the `lint --fix` translation of recognized code-fence line options into ordinary attributes. The fix keeps existing attribute values, and an unknown info word remains reported. C2-B-122 still drops these words during ordinary parsing; C2-T-049 applies the catalog fix only when requested.
+
+- `carve-js`, `carve-php` and `carve-rs`: hold CC-8144 to CC-8151 until each engine implements the catalog fix. The carve-js line also includes Markdown and GFM import of the recognized options.

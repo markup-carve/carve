@@ -935,6 +935,7 @@
     },
     {
       "id": "fence-title-syntax",
+      "fix": {"before": "```js {1,3-5} showLineNumbers=42\nconst a = 1;\n```\n", "after": "{.line-numbers data-highlight=1,3-5 data-line-start=42}\n```js\nconst a = 1;\n```\n"},
       "severity": "warning",
       "channel": "parse",
       "status": "kept",
