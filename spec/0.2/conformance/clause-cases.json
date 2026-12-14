@@ -138277,5 +138277,75 @@
    "diagnosticsComplete": true
   }
  }
+,
+ {
+  "id": "CC-8159",
+  "clauses": [
+   "C2-W-011",
+   "C2-W-103",
+   "C2-W-112"
+  ],
+  "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-112: For a supplied tree the writer reports `structure-unspellable` for the second span and writes its content into the first.",
+  "summary": "surviving text between empty code runs has no value loss (carve-rs#5967)",
+  "kind": "write",
+  "options": {},
+  "from": [],
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "a"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": ""
+      },
+      {
+       "type": "text",
+       "value": "x0"
+      },
+      {
+       "type": "code",
+       "value": "{.a}"
+      }
+     ]
+    }
+   ]
+  },
+  "expected": {
+   "carve": "``{.a}``x0`{.a}`\n",
+   "diagnostics": [
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/attrs"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/value"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/1"
+    }
+   ],
+   "diagnosticsComplete": true
+  }
+ }
 ]
 }
