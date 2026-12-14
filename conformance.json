@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-14T01:06:41.918Z",
+  "generatedAt": "2026-12-14T02:26:43.438Z",
   "engineHeads": {
-    "carve-js": "3ac60fca731c3cffcec5e8491caa5365b2776406",
-    "carve-php": "fc8e357d52aaf95be7eebf04d6aca0d5f0e9b5fe",
-    "carve-rs": "6ef8dd04035f4607250503ccb433d8dc28d16ae6"
+    "carve-js": "2b066b77dcff11a20c6eb1594035cf803618430c",
+    "carve-php": "ae20ab51519f85649e0ad37b6c0ac10a8c3d2cc2",
+    "carve-rs": "949c7d4fa31705dd0a3feb5b2409d72af848e0fa"
   },
   "areas": [
     "render",
@@ -52,11 +52,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 191,
-        "fail": 5,
+        "pass": 196,
+        "fail": 0,
         "unsupported": 0,
         "total": 196,
-        "rate": 97.45
+        "rate": 100
       },
       "parse": {
         "pass": 266,
@@ -66,11 +66,11 @@
         "rate": 100
       },
       "cli": {
-        "pass": 246,
-        "fail": 0,
+        "pass": 247,
+        "fail": 7,
         "unsupported": 0,
-        "total": 246,
-        "rate": 100
+        "total": 254,
+        "rate": 97.24
       },
       "lint": {
         "pass": 951,
@@ -101,11 +101,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 186,
-        "fail": 2,
+        "pass": 188,
+        "fail": 0,
         "unsupported": 0,
         "total": 188,
-        "rate": 98.94
+        "rate": 100
       },
       "upgrade": {
         "pass": 3100,
@@ -145,11 +145,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 194,
-        "fail": 2,
+        "pass": 196,
+        "fail": 0,
         "unsupported": 0,
         "total": 196,
-        "rate": 98.98
+        "rate": 100
       },
       "parse": {
         "pass": 266,
@@ -159,11 +159,11 @@
         "rate": 100
       },
       "cli": {
-        "pass": 246,
-        "fail": 0,
+        "pass": 247,
+        "fail": 7,
         "unsupported": 0,
-        "total": 246,
-        "rate": 100
+        "total": 254,
+        "rate": 97.24
       },
       "lint": {
         "pass": 951,
@@ -194,11 +194,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 186,
-        "fail": 2,
+        "pass": 188,
+        "fail": 0,
         "unsupported": 0,
         "total": 188,
-        "rate": 98.94
+        "rate": 100
       },
       "upgrade": null
     },
@@ -246,11 +246,11 @@
         "rate": 100
       },
       "cli": {
-        "pass": 246,
-        "fail": 0,
+        "pass": 247,
+        "fail": 7,
         "unsupported": 0,
-        "total": 246,
-        "rate": 100
+        "total": 254,
+        "rate": 97.24
       },
       "lint": {
         "pass": 951,
