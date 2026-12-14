@@ -77,6 +77,7 @@ There are no import modes in 0.2. Every input is read by the same mapping, and a
 
 | Option | Flag | Use it when |
 | --- | --- | --- |
+| `alignmentClasses` | none | map text alignment to stylesheet classes; pass a map such as `{ right: "align-right" }` to the library. The default is empty. |
 | `adapter` | `--adapter NAME` | the HTML came from an editor: `tiptap`, `prosemirror`, `ckeditor`, `tinymce`, `word` or `google-docs`. `word` and `google-docs` turn exported footnote links into real footnotes. The default is `generic`. |
 | `rawHtml` | `--raw-html` | you want comments, scripts, embeds and other raw HTML kept as raw nodes instead of dropped. Leave it off for untrusted input. |
 | `listTable` | `--list-table` | a table has cells that hold several blocks, and the processor that reads the output has the list-table extension enabled |

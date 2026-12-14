@@ -47,6 +47,7 @@
           "additionalProperties": false
         },
         "adapter": { "type": "string" },
+        "alignmentClasses": { "type": "object", "propertyNames": { "enum": ["left", "center", "right"] }, "additionalProperties": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" } },
         "labels": { "type": "object", "additionalProperties": { "type": "string" } },
         "listTable": { "type": "boolean" },
         "maxLosses": { "type": "number" },

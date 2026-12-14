@@ -1719,6 +1719,8 @@ Reported: `import-element-dropped`.
 
 **C2-M-074** A tree that holds a fact the writer has no spelling for in that place, such as blocks in a table cell, a row span the source cannot express or a `dir`, is returned as it stands. The writer reports it with `field-unspellable` or `structure-unspellable` (C2-W-117), in the same record.
 
+**C2-M-121** The importer reads `alignmentClasses`, an optional map from `left`, `center` and `right` to one class name each. Its default is empty. A key outside those three or a value that is not one class name under C2-I-030 is refused with an option error before import. On a `<p>`, `<div>` or heading, when the map has the effective text alignment, the importer appends its class to the element’s existing classes and does not keep the alignment as an `align` key or a `style` key. When the `style` holds any `text-align` declaration, its effective value is the last one marked important, or else the last one, read as C2-M-041 reads declarations; an unsupported or unmapped effective value makes no class, and the attributes follow C2-M-075 and C2-M-055 unchanged. Only where `style` holds no `text-align` declaration does an `align` attribute of value `left`, `center` or `right` choose the alignment to map. When the effective value is mapped, all `text-align` declarations are removed from `style`, the other declarations remain in their order, and any `align` attribute beside a mapped style is dropped and reported as C2-M-075 reports it. The class is appended even when the element already has that class. On a table cell, C2-M-040 still gives the structural alignment; the map does not replace it. The option changes no render, parse or other import format.
+
 **C2-M-075** On a `<p>`, a `<div>` and a heading element, a `style` that is exactly `text-align: VALUE;`, as a render writes it, with a VALUE that C2-H-015 reads as `left`, `right` or `center`, is the key `align` with the value C2-H-015 reads. An `align` attribute of the same element is then dropped, since the declaration wins in a browser, and reported with `import-attribute-dropped`.
 
 Example 51 (unverified)
@@ -1974,6 +1976,6 @@ The reference names `_ftn1`, the marker anchor of the note, whose nearest block 
 
 ## Counts
 
-**C2-M-099** This document holds 103 clauses: 102 rules and 1 exception. It holds 69 examples: 46 verified and 23 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 25 loss rows and 7 adapter rows.
+**C2-M-099** This document holds 104 clauses: 103 rules and 1 exception. It holds 69 examples: 46 verified and 23 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 25 loss rows and 7 adapter rows.
 
 The reduction of 17 November 2026 deleted C2-M-073, whose rule other clauses state or give; its id is not reused.

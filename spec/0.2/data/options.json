@@ -19,6 +19,16 @@
       "clauses": ["C2-H-137", "C2-W-068", "C2-W-118", "C2-W-119"]
     },
     {
+      "name": "alignmentClasses",
+      "kind": "import",
+      "read_by": "import",
+      "type": "map",
+      "keys": "left, center or right",
+      "items": "one Carve class name (C2-I-030)",
+      "default": {},
+      "clauses": ["C2-H-137", "C2-M-121"]
+    },
+    {
       "name": "allowLosses",
       "kind": "render",
       "read_by": ["import", "render"],
