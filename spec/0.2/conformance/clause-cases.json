@@ -138346,6 +138346,767 @@
    ],
    "diagnosticsComplete": true
   }
+ },
+  {
+  "id": "CC-8152",
+  "clauses": [
+   "C2-W-011",
+   "C2-W-112",
+   "C2-W-103"
+  ],
+  "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-112: For a supplied tree the writer reports `structure-unspellable` for the second span and writes its content into the first.",
+  "summary": "three adjacent empty codes with repeated attributes",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": ""
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "``{.c}``{.c}``\n",
+   "diagnostics": [
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/attrs"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/value"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/1"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/2"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8153",
+  "clauses": [
+   "C2-W-011",
+   "C2-W-112",
+   "C2-W-103"
+  ],
+  "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-112: For a supplied tree the writer reports `structure-unspellable` for the second span and writes its content into the first.",
+  "summary": "distinct empty-code attributes before a bare empty code",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "d"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": ""
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "``{.c}``{.d}``{.c}``\n",
+   "diagnostics": [
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/attrs"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/value"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/1/attrs"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/1/value"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/2"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/3"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8154",
+  "clauses": [
+   "C2-W-011",
+   "C2-W-112",
+   "C2-W-103"
+  ],
+  "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-112: For a supplied tree the writer reports `structure-unspellable` for the second span and writes its content into the first.",
+  "summary": "four attributed empty codes in one paragraph",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": ""
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": ""
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "d"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": ""
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "``{.c}``{.c}``{.d}``{.c}``\n",
+   "diagnostics": [
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/1/attrs"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/1/value"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/2/value"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/3"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/4"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/5"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/6"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8155",
+  "clauses": [
+   "C2-W-011",
+   "C2-W-112",
+   "C2-W-103"
+  ],
+  "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-112: For a supplied tree the writer reports `structure-unspellable` for the second span and writes its content into the first.",
+  "summary": "eight code siblings in a block quote with an empty text sibling",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": ""
+        },
+        {
+         "type": "code",
+         "value": "",
+         "attrs": {
+          "classes": [
+           "c"
+          ]
+         }
+        },
+        {
+         "type": "code",
+         "value": "",
+         "attrs": {
+          "classes": [
+           "d"
+          ]
+         }
+        },
+        {
+         "type": "code",
+         "value": "a",
+         "attrs": {
+          "classes": [
+           "c"
+          ]
+         }
+        },
+        {
+         "type": "text",
+         "value": ""
+        },
+        {
+         "type": "code",
+         "value": "a"
+        },
+        {
+         "type": "code",
+         "value": "a",
+         "attrs": {
+          "classes": [
+           "c"
+          ]
+         }
+        },
+        {
+         "type": "code",
+         "value": "",
+         "attrs": {
+          "classes": [
+           "d"
+          ]
+         }
+        },
+        {
+         "type": "text",
+         "value": ""
+        },
+        {
+         "type": "code",
+         "value": "",
+         "attrs": {
+          "classes": [
+           "c"
+          ]
+         }
+        },
+        {
+         "type": "code",
+         "value": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "> ``{.c}``{.d}`a`{.c}`aa`{.c}``{.d}``{.c}``\n",
+   "diagnostics": [
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/children/1/attrs"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/children/1/value"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/children/5/value"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/children/6/value"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/children/0"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/children/10"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/children/2"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/children/4"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/children/7"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/children/8"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/children/9"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8156",
+  "clauses": [
+   "C2-W-011",
+   "C2-W-112",
+   "C2-W-103"
+  ],
+  "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-112: For a supplied tree the writer reports `structure-unspellable` for the second span and writes its content into the first.",
+  "summary": "attributed code siblings in a heading",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "heading",
+     "level": 2,
+     "children": [
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "d"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": "a",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": ""
+      },
+      {
+       "type": "code",
+       "value": "a",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "d"
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "value": ""
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": ""
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "== ``{.c}``{.d}`a`{.c}`a`{.c}``{.d}``{.c}``\n",
+   "diagnostics": [
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/attrs"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/value"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/5/attrs"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/5/value"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/1"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/3"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/6"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/7"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/8"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8157",
+  "clauses": [
+   "C2-W-011",
+   "C2-W-112",
+   "C2-W-103"
+  ],
+  "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-112: For a supplied tree the writer reports `structure-unspellable` for the second span and writes its content into the first.",
+  "summary": "empty text between attributed code siblings",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "value": ""
+      },
+      {
+       "type": "code",
+       "value": ""
+      },
+      {
+       "type": "text",
+       "value": ""
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "d"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": "",
+       "attrs": {
+        "classes": [
+         "c"
+        ]
+       }
+      },
+      {
+       "type": "code",
+       "value": ""
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "``{.c}````{.c}``{.d}``{.c}``\n",
+   "diagnostics": [
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/attrs"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0/value"
+    },
+    {
+     "code": "field-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/2/value"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/1"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/3"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/4"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/5"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/6"
+    },
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/7"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
