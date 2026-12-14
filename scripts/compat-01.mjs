@@ -24,7 +24,7 @@ const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const DATA_DIR = 'resources/compat/01-assertions'
 export const STATUSES = ['ported', 'removed', 'open']
 export const OPEN_REASONS = ['not-audited', 'unpinned', 'undocumented', 'unclear', 'unfiled']
-export const HARD_FROM = '0.2.2'
+export const HARD_FROM = '0.2.3'
 const TICKET = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(issues|pull)\/\d+$/
 const TARGET = /^([\w.-]+):([^:#]+)(?:::(.+)|#(.+))?$/
 
@@ -41,7 +41,7 @@ function versionKey(version) {
   return m.slice(1, 4).map(Number)
 }
 
-// A prerelease counts as its base version: 0.2.2-rc.1 is already hard.
+// A prerelease counts as its base version: 0.2.3-rc.1 is already hard.
 export function releaseMode(version) {
   const [a, b] = [versionKey(version), versionKey(HARD_FROM)]
   const i = a.findIndex((n, k) => n !== b[k])
