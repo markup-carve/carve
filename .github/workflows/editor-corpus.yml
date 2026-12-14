@@ -6,6 +6,8 @@ name: Editor corpus
 # be required. The nightly run catches a bridge change on an engine main.
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   schedule:
