@@ -2488,17 +2488,13 @@
           "ticket-carve-rs-5348"
         ],
         "rs": [
-          "test-gfm-150963ae40",
           "test-gfm-2db1294593",
           "test-gfm-3bc5e6a15c",
           "test-gfm-48429be288",
           "test-gfm-5882aeeb6c",
           "test-gfm-a33ffae3bf",
-          "test-gfm-b3b3811d5e",
           "test-gfm-c2ea74687d",
           "test-gfm-c5325d1c32",
-          "test-gfm-d254599206",
-          "test-gfm-d2d2c96def",
           "test-gfm-d7b936bd7b",
           "test-gfm-ebb381e9fc",
           "test-gfm-edfd8d8f05",
@@ -3590,7 +3586,7 @@
           "fails": {
             "js": 0,
             "php": 15,
-            "rs": 6
+            "rs": 2
           }
         },
         {
@@ -3617,14 +3613,17 @@
             "ticket-carve-js-6094-lazy-table",
             "ticket-carve-js-6131",
             "ticket-carve-rs-5346",
-            "ticket-carve-rs-5348"
+            "ticket-carve-rs-5348",
+            "ticket-carve-rs-5976",
+            "ticket-carve-rs-5976-accent"
           ],
           "tickets": [
             "markup-carve/carve#7444",
             "markup-carve/carve-js#6094",
             "markup-carve/carve-js#6131",
             "markup-carve/carve-rs#5346",
-            "markup-carve/carve-rs#5348"
+            "markup-carve/carve-rs#5348",
+            "markup-carve/carve-rs#5976"
           ],
           "fails": {
             "js": 0,
