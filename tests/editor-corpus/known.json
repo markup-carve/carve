@@ -1,7 +1,5 @@
 {
  "js": {
-  "doc/image-alone": "markup-carve/carve-grammars#1110",
-  "doc/image-title": "markup-carve/carve-grammars#1110",
   "run/bullet/host-comment-bold": "markup-carve/carve#8186",
   "run/bullet/host-textStyle-bold": "markup-carve/carve#8186",
   "run/callout/host-comment-bold": "markup-carve/carve#8186",
