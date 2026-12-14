@@ -116,6 +116,21 @@ function documents() {
   out['heading-id'] = doc({ type: 'heading', attrs: { level: 1, id: 'intro' }, content: [text('Intro')] })
   out['link-class'] = doc(p(text('go', mark('link', { href: 'https://example.com/c', target: null, rel: null, class: 'btn' }))))
   out['link-mailto'] = doc(p(text('mail', link('mailto:a@example.com'))))
+  // Loaded editor content carries identity and depth. Keep separate equal host spans, source nesting that
+  // differs from schema rank, and edits to only part of a marked run.
+  const loaded = (type, attrs, id, depth) => mark(type, { ...attrs, carve: { $id: id, $depth: depth } })
+  out['host-adjacent-identity'] = doc(p(
+    text('a', loaded('textStyle', { color: 'red' }, 1, 0)),
+    text('b', loaded('textStyle', { color: 'red' }, 2, 0))))
+  out['host-reversed-depth'] = doc(p(text('x',
+    loaded('comment', { thread: '1' }, 1, 0),
+    loaded('textStyle', { color: 'red' }, 2, 1))))
+  out['link-partial-href-edit'] = doc(p(
+    text('a', loaded('link', { href: 'https://a.example' }, 1, 0)),
+    text('b', loaded('link', { href: 'https://b.example' }, 1, 0))))
+  out['host-partial-color-edit'] = doc(p(
+    text('a', loaded('textStyle', { color: 'red' }, 1, 0)),
+    text('b', loaded('textStyle', { color: 'blue' }, 1, 0))))
   out['task-only'] = doc({ type: 'taskList', content: [{ type: 'taskItem', attrs: { checked: false }, content: [p(text('todo'))] }] })
   out['many-paragraphs'] = doc(...Array.from({ length: 12 }, (_, i) => p(text(`Paragraph ${i + 1} `), text('with emphasis', i % 2 ? B : I))))
   return out
