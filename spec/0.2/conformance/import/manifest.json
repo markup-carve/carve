@@ -884,7 +884,6 @@
       "from": "djot",
       "outsideSpec": true,
       "options": [
-        "alignmentClasses",
         "allowLosses",
         "constructs",
         "maxLosses",
