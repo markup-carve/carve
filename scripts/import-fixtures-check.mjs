@@ -75,6 +75,9 @@ function assertCase(entry, format, group, ids, coveredRows, coveredExamples) {
   ids.add(entry.id)
   const formatOptions = new Set(group.options ?? [])
   for (const option of Object.keys(entry.options)) {
+    if (format !== 'html' && option === 'alignmentClasses') {
+      fail(`${entry.id}: alignmentClasses is an HTML-only importer option (C2-M-121)`)
+    }
     if (!options.has(option) && !formatOptions.has(option)) fail(`${entry.id}: unknown option ${option}`)
   }
   if (!entry.expected.tree && !entry.expected.refusal && !group.outsideSpec) fail(`${entry.id}: a specified format needs a tree or a refusal`)
