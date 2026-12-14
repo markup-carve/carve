@@ -71,6 +71,9 @@
           "ticket-carve-php-6396",
           "ticket-carve-6273-word",
           "ticket-carve-6273-word-heading",
+          "ticket-carve-6273-word-letter",
+          "ticket-carve-6273-word-gap",
+          "ticket-carve-6273-word-comment",
           "ticket-carve-6273-google-docs"
         ],
         "rs": [
@@ -86,6 +89,9 @@
           "ticket-carve-8177-repeated-key",
           "ticket-carve-6273-word",
           "ticket-carve-6273-word-heading",
+          "ticket-carve-6273-word-letter",
+          "ticket-carve-6273-word-gap",
+          "ticket-carve-6273-word-comment",
           "ticket-carve-6273-google-docs"
         ]
       },
@@ -746,6 +752,9 @@
           "cases": [
             "ticket-carve-6273-word",
             "ticket-carve-6273-word-heading",
+            "ticket-carve-6273-word-letter",
+            "ticket-carve-6273-word-gap",
+            "ticket-carve-6273-word-comment",
             "ticket-carve-6273-google-docs"
           ],
           "tickets": [
@@ -753,8 +762,8 @@
           ],
           "fails": {
             "js": 0,
-            "php": 3,
-            "rs": 3
+            "php": 6,
+            "rs": 6
           }
         }
       ],
