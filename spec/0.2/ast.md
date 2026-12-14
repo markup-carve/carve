@@ -546,7 +546,7 @@ The comment of a comment-only line belongs to the open leaf, if any, or else to 
 
 **C2-A-130** The contract promises semantic interchange. It does not promise an editable round trip for a foreign format, and it does not promise that source spelling survives in the tree.
 
-A bridge-specific [fidelity table](https://github.com/markup-carve/pandoc-carve/blob/main/docs/fidelity.md) records which DOCX, ODT, EPUB and JATS constructs the Pandoc bridge maps to core nodes, carries as foreign data or reports as losses. The table is non-normative and changes with the bridge and Pandoc versions.
+The Pandoc bridge publishes [measured round-trip results](https://github.com/markup-carve/pandoc-carve/blob/main/docs/roundtrip-0.2.md) for DOCX, ODT, EPUB and JATS. Its planned per-construct fidelity table will record which constructs map to core nodes, are carried as foreign data or are reported as losses. These bridge-specific measurements are non-normative and change with the bridge and Pandoc versions.
 
 **C2-A-131** `document.resources` is a manifest of closed entries with `id`, `mediaType`, `digest` in `sha256:` plus 64 lowercase hex digits, and optional `href` and `size`. `size` is a non-negative integer of bytes. A missing or duplicate referenced id is refused; unknown entry fields are refused rather than kept. This closes the earlier draft open entry shape.
 

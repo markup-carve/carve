@@ -29,7 +29,7 @@ and ProseMirror editors, are separate projects that read and write the 3.0 tree.
 
 For images, a bridge can write a media directory beside its tree JSON file. The media bundle convention in the AST specification names each file by its SHA-256 digest; the resource manifest points to the file, and each image carries both the resource id and a relative `src` path. A bridge reading the bundle checks the digest and byte size. The bytes are outside the tree, and this convention becomes normative once a second producer exists.
 
-DOCX section breaks, per-section page size and orientation, columns and section headers belong to the bridge. It can keep facts it reads in a declared data namespace or report their loss. The root `carve.style.page` describes the first section only. The [pandoc-carve fidelity table](https://github.com/markup-carve/pandoc-carve/blob/main/docs/fidelity.md) records its measured construct mappings and losses for DOCX, ODT, EPUB and JATS.
+DOCX section breaks, per-section page size and orientation, columns and section headers belong to the bridge. It can keep facts it reads in a declared data namespace or report their loss. The root `carve.style.page` describes the first section only. The [pandoc-carve round-trip report](https://github.com/markup-carve/pandoc-carve/blob/main/docs/roundtrip-0.2.md) gives current measured results for DOCX, ODT, EPUB and JATS; a per-construct fidelity table is planned in that bridge.
 
 The [ecosystem page](./ecosystem) lists the bridges. AST 3.0 (Carve 0.2.0 writes 2.0) is a new contract,
 so a bridge written for 0.1 needs a port before it reads 0.2 trees; check each
