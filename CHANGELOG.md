@@ -42,6 +42,8 @@ Carve 0.2.2 clarifies paste and import behavior, strengthens tree and merge cont
 - Code fence line options have a defined lint repair, and opt-in HTML alignment classes have a specified import mapping (#8220, #6948, #8224, #7609).
 - Word and Google Docs paste mappings cover nested lists, headings, effective styles, ambiguous emphasis and inherited styles (#8221, #8222, #8225, #8227, #8232, #8234, #6273).
 - Bridge media bundles and section ownership are documented, and the editor JSON host corpus records round trips for each bridge (#8240, #6808, #8187, #8044).
+- The Playground uses the released 0.2.1 packages, including the Rust WASM engine; site examples and comparison images were repaired (#8153, #8164, #8165, #8223).
+- The docs site has page-specific social metadata and a PNG social card; the cheatsheet highlights the 0.2 `+` samples and the Playground preview keeps table borders.
 
 ## [0.2.1] - 2026-12-12
 
