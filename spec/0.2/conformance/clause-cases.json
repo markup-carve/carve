@@ -139107,6 +139107,55 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+ {
+  "id": "CC-8160",
+  "clauses": [
+   "C2-W-011",
+   "C2-W-017",
+   "C2-W-124"
+  ],
+  "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175). C2-W-017: One blank line stands between two sibling blocks. C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+  "summary": "leading empty text paragraph keeps its source line and leaf loss",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": ""
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "code",
+       "value": "x"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "\n\n\n`x`\n",
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/children/0"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
 ]
 }
