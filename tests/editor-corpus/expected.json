@@ -214,6 +214,39 @@
   },
   "ignored": []
  },
+ "doc/host-adjacent-identity": {
+  "saved": "[a]{.text-style color=red}[b]{.text-style color=red}\n",
+  "textLength": 2,
+  "marks": {
+   "textStyle": 2
+  },
+  "ignored": []
+ },
+ "doc/host-reversed-depth": {
+  "saved": "[[x]{.text-style color=red}]{.comment thread=1}\n",
+  "textLength": 1,
+  "marks": {
+   "comment": 1,
+   "textStyle": 1
+  },
+  "ignored": []
+ },
+ "doc/link-partial-href-edit": {
+  "saved": "[a](https://a.example)[b](https://b.example)\n",
+  "textLength": 2,
+  "marks": {
+   "link": 2
+  },
+  "ignored": []
+ },
+ "doc/host-partial-color-edit": {
+  "saved": "[a]{.text-style color=red}[b]{.text-style color=blue}\n",
+  "textLength": 2,
+  "marks": {
+   "textStyle": 2
+  },
+  "ignored": []
+ },
  "doc/task-only": {
   "saved": "- [ ] todo\n",
   "textLength": 4,
