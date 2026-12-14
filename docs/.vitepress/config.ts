@@ -112,6 +112,20 @@ export default defineConfig({
     },
   },
 
+  // Per page, because a platform keys its card cache on og:url: one shared homepage URL
+  // made every page share one card, and a stale card could not be refreshed.
+  transformHead({ pageData, title, description }) {
+    const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    const url = `${siteUrl(docsBase)}${path}`
+    return [
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { name: 'twitter:title', content: title }],
+      ['meta', { name: 'twitter:description', content: description }],
+    ]
+  },
+
   head: [
     // VitePress signals dark with a `dark` CLASS on <html>. carve-css keys its
     // palette off `data-theme`, with `prefers-color-scheme` as the fallback for
@@ -167,9 +181,6 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${docsBase}logo.svg` }],
     ['meta', { name: 'theme-color', content: '#3c8772' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Carve' }],
-    ['meta', { property: 'og:description', content: 'A markup language for structured documents.' }],
-    ['meta', { property: 'og:url', content: siteUrl(docsBase) }],
     // X, Facebook and LinkedIn ignore an SVG card image; og-image.png is rendered from og-image.svg.
     ['meta', { property: 'og:image', content: `${siteUrl(docsBase)}og-image.png` }],
     ['meta', { property: 'og:image:type', content: 'image/png' }],
@@ -177,8 +188,6 @@ export default defineConfig({
     ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { property: 'og:image:alt', content: 'Carve: a markup language for documents and the web' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: 'Carve' }],
-    ['meta', { name: 'twitter:description', content: 'A markup language for structured documents.' }],
     ['meta', { name: 'twitter:image', content: `${siteUrl(docsBase)}og-image.png` }],
     ['meta', { name: 'twitter:image:alt', content: 'Carve: a markup language for documents and the web' }],
   ],
