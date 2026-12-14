@@ -137847,7 +137847,7 @@
    "C2-W-088",
    "C2-W-117"
   ],
-  "why": "C2-B-146: a caption line requires content. C2-W-088 escapes text that would read as markup; C2-W-117 reports only unspellable structure.",
+  "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape.",
   "summary": "caption leading soft_break followed by '*a* b' (carve-js#6595)",
   "kind": "write",
   "tree": {
@@ -137907,7 +137907,7 @@
    "C2-W-088",
    "C2-W-117"
   ],
-  "why": "C2-B-146: a caption line requires content. C2-W-088 escapes text that would read as markup; C2-W-117 reports only unspellable structure.",
+  "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape.",
   "summary": "caption leading soft_break followed by '# x' (carve-js#6595)",
   "kind": "write",
   "tree": {
@@ -137967,7 +137967,7 @@
    "C2-W-088",
    "C2-W-117"
   ],
-  "why": "C2-B-146: a caption line requires content. C2-W-088 escapes text that would read as markup; C2-W-117 reports only unspellable structure.",
+  "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape.",
   "summary": "caption leading hard_break followed by 'a' (carve-js#6595)",
   "kind": "write",
   "tree": {
