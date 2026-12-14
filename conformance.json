@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-14T08:20:06.638Z",
+  "generatedAt": "2026-12-14T09:04:00.265Z",
   "engineHeads": {
     "carve-js": "67b0fec9b5c492c75034be1bb7781f9e21d1fcd7",
     "carve-php": "1300d81e8f6293982fa86f28169f7d63fb24cdc1",
-    "carve-rs": "553eb0ba91f428e47ab2233350a81404757e9122"
+    "carve-rs": "df77b89940594f4f78c157df53fd397eea839326"
   },
   "areas": [
     "render",
@@ -211,11 +211,11 @@
         "rate": 100
       },
       "import": {
-        "pass": 399,
-        "fail": 6,
+        "pass": 405,
+        "fail": 0,
         "unsupported": 0,
         "total": 405,
-        "rate": 98.52
+        "rate": 100
       },
       "export": {
         "pass": 16,
@@ -232,11 +232,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 204,
-        "fail": 1,
+        "pass": 205,
+        "fail": 0,
         "unsupported": 0,
         "total": 205,
-        "rate": 99.51
+        "rate": 100
       },
       "parse": {
         "pass": 266,
