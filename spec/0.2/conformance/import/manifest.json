@@ -85,6 +85,8 @@
           "ticket-carve-6273-word-css-semicolon",
           "ticket-carve-6273-word-later-roman",
           "ticket-carve-6273-google-docs-duplicate-weight",
+          "ticket-carve-6273-word-nested-roman",
+          "ticket-carve-6273-google-docs-nested-normal",
           "ticket-carve-6273-google-docs"
         ],
         "rs": [
@@ -114,6 +116,8 @@
           "ticket-carve-6273-word-css-semicolon",
           "ticket-carve-6273-word-later-roman",
           "ticket-carve-6273-google-docs-duplicate-weight",
+          "ticket-carve-6273-word-nested-roman",
+          "ticket-carve-6273-google-docs-nested-normal",
           "ticket-carve-6273-google-docs"
         ]
       },
@@ -788,6 +792,8 @@
             "ticket-carve-6273-word-css-semicolon",
             "ticket-carve-6273-word-later-roman",
           "ticket-carve-6273-google-docs-duplicate-weight",
+          "ticket-carve-6273-word-nested-roman",
+          "ticket-carve-6273-google-docs-nested-normal",
           "ticket-carve-6273-google-docs"
           ],
           "tickets": [
@@ -795,8 +801,8 @@
           ],
           "fails": {
             "js": 0,
-            "php": 17,
-            "rs": 17
+            "php": 19,
+            "rs": 19
           }
         }
       ],
