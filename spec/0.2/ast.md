@@ -546,7 +546,26 @@ The comment of a comment-only line belongs to the open leaf, if any, or else to 
 
 **C2-A-130** The contract promises semantic interchange. It does not promise an editable round trip for a foreign format, and it does not promise that source spelling survives in the tree.
 
+A bridge-specific [fidelity table](https://github.com/markup-carve/pandoc-carve/blob/main/docs/fidelity.md) records which DOCX, ODT, EPUB and JATS constructs the Pandoc bridge maps to core nodes, carries as foreign data or reports as losses. The table is non-normative and changes with the bridge and Pandoc versions.
+
 **C2-A-131** `document.resources` is a manifest of closed entries with `id`, `mediaType`, `digest` in `sha256:` plus 64 lowercase hex digits, and optional `href` and `size`. `size` is a non-negative integer of bytes. A missing or duplicate referenced id is refused; unknown entry fields are refused rather than kept. This closes the earlier draft open entry shape.
+
+### Media bundle convention (non-normative)
+
+A bridge can deliver image bytes in a sidecar directory beside the tree file. It writes one file per resource named `sha256-<hex>.<ext>`, using the hex digits of the manifest digest and an extension suitable for the media type. For a tree at `report.json`, an example bundle is `report.json.media/sha256-<hex>.png`. The manifest entry's `href` is the path to that file relative to the tree file. An image referring to that entry carries its `resourceId` and sets `src` to the same relative path, so a renderer that uses `src` can display it without interpreting `resourceId`.
+
+For example, with `<hex>` replaced by the file's actual SHA-256 digest:
+
+```json
+{
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [{"type": "paragraph", "children": [{"type": "image", "alt": "Map", "src": "report.json.media/sha256-<hex>.png", "resourceId": "map"}]}],
+  "resources": [{"id": "map", "mediaType": "image/png", "digest": "sha256:<hex>", "href": "report.json.media/sha256-<hex>.png", "size": 1234}]
+}
+```
+
+A bridge reading the bundle checks the file's digest and size against the manifest and keeps paths within the bundle directory. The tree envelope and schema do not gain a media-bytes field. This convention is non-normative until a second producer exists; it adds no reader requirement to C2-A-131 or C2-A-132.
 
 **C2-A-132** A reader bounds a decoded extension payload to 8 MiB per node, metadata value nesting to 64 levels, resource references to 4096 per tree and fallback nesting to 32 unqualified inline extension nodes, and refuses an excess.
 
@@ -789,6 +808,8 @@ The five facts that C2-B-191 sets when a block closes are tree fields, compared 
 ```
 
 **C2-A-200** Font families, font sizes, colors, borders, floats, columns, section breaks and arbitrary CSS remain outside `carve.style` because no small shared round-trip vocabulary covers them.
+
+DOCX section breaks, per-section page size, orientation, columns and section headers remain the bridge's concern. A bridge that can read them keeps them in its own declared `data` namespace (C2-A-029), or reports their loss (C2-A-129). The root `carve.style.page`, when present, describes the first section's page; it does not represent the later sections. This note does not extend `carve.style`.
 
 **C2-A-201** Font emphasis already expressed by inline nodes stays in those nodes and never enters `carve.style`.
 
