@@ -77,6 +77,9 @@
           "ticket-carve-6273-word-roman",
           "ticket-carve-6273-word-bookmark",
           "ticket-carve-6273-word-raw-comment",
+          "ticket-carve-6273-word-parenthesized",
+          "ticket-carve-6273-word-delimiter",
+          "ticket-carve-6273-word-alpha-overflow",
           "ticket-carve-6273-google-docs"
         ],
         "rs": [
@@ -98,6 +101,9 @@
           "ticket-carve-6273-word-roman",
           "ticket-carve-6273-word-bookmark",
           "ticket-carve-6273-word-raw-comment",
+          "ticket-carve-6273-word-parenthesized",
+          "ticket-carve-6273-word-delimiter",
+          "ticket-carve-6273-word-alpha-overflow",
           "ticket-carve-6273-google-docs"
         ]
       },
@@ -764,6 +770,9 @@
             "ticket-carve-6273-word-roman",
             "ticket-carve-6273-word-bookmark",
             "ticket-carve-6273-word-raw-comment",
+            "ticket-carve-6273-word-parenthesized",
+            "ticket-carve-6273-word-delimiter",
+            "ticket-carve-6273-word-alpha-overflow",
             "ticket-carve-6273-google-docs"
           ],
           "tickets": [
@@ -771,8 +780,8 @@
           ],
           "fails": {
             "js": 0,
-            "php": 9,
-            "rs": 9
+            "php": 12,
+            "rs": 12
           }
         }
       ],
