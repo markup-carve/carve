@@ -284,7 +284,7 @@ The quoted header renders as the admonition's title.
 
 VitePress and Docusaurus accept an unquoted title such as `::: tip Custom Title`. Carve does not take it as a title: the container still opens, `carve lint` reports `fence-title-syntax`, and the words are dropped. Typographic quotation marks such as `“Custom Title”` are not accepted either.
 
-A copied code fence such as `` ```js {1,3} `` loses its line highlights when parsed directly. `carve lint --fix` moves recognized `{1,3-5}`, `showLineNumbers`, `showLineNumbers=42`, `showLineNumbers{42}`, `:line-numbers` and `:line-numbers=42` options to a preceding attribute line, using `data-highlight`, `.line-numbers` and `data-line-start`. Existing attribute keys take precedence; other info words still need manual review. Markdown and GFM import use the same mapping.
+A copied code fence such as `` ```js {1,3} `` loses its line highlights when parsed directly. In engines implementing #6948, `carve lint --fix` moves recognized `{1,3-5}`, `showLineNumbers`, `showLineNumbers=42`, `showLineNumbers{42}`, `:line-numbers` and `:line-numbers=42` options to a preceding attribute line, using `data-highlight`, `.line-numbers` and `data-line-start`. Existing attribute keys take precedence; other info words still need manual review. Those engines also use the mapping on Markdown and GFM import. Check your engine version before relying on the conversion.
 
 ### Attributes
 
