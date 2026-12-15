@@ -139328,7 +139328,7 @@
    "C2-W-085",
    "C2-W-040"
   ],
-  "why": "C2-W-085: The spacing of a fence opener (C2-W-040) and the padding of a table cell (C2-W-062) have no sidecar fact and are written in their canonical form too. C2-W-040: The opener of a code fence is the run, glued to the language word.",
+  "why": "C2-W-085: The spacing of a fence opener (C2-W-040) and the padding of a table cell (C2-W-062) have no sidecar fact and are written in their canonical form too. C2-W-040: The opener of a code fence is the run, glued to the language word",
   "summary": "the writer glues a spaced language word to its fence with a sidecar (carve#8258)",
   "kind": "write",
   "tree": {
