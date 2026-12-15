@@ -1230,4 +1230,4 @@ The maintainer ruling on #8195 (option C) reads a table cell's `style` as declar
 
 CC-8144 to CC-8151 pin the `lint --fix` translation of recognized code-fence line options into ordinary attributes. The fix keeps existing attribute values, and an unknown info word remains reported. C2-B-122 still drops these words during ordinary parsing; C2-T-049 applies the catalog fix only when requested.
 
-- `carve-js`, `carve-php` and `carve-rs`: hold CC-8144 to CC-8151 until each engine implements the catalog fix. The carve-js line also includes Markdown and GFM import of the recognized options.
+- `carve-js` (carve-js#6600), `carve-php` (carve-php#7453) and `carve-rs` (carve-rs#5964) implement the catalog fix and the Markdown and GFM import of the recognized options, released in 0.2.2; CC-8144 to CC-8151 are no expected failure of any engine.
