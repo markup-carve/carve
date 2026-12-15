@@ -139321,6 +139321,193 @@
   ],
   "diagnosticsComplete": true
  }
-}
+},
+ {
+  "id": "CC-8163",
+  "clauses": [
+   "C2-W-085",
+   "C2-W-040"
+  ],
+  "why": "C2-W-085: The spacing of a fence opener (C2-W-040) and the padding of a table cell (C2-W-062) have no sidecar fact and are written in their canonical form too. C2-W-040: The opener of a code fence is the run, glued to the language word",
+  "summary": "the writer glues a spaced language word to its fence with a sidecar (carve#8258)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "code_block",
+     "value": "x = 1\n",
+     "syntax": "python"
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "``` python\nx = 1\n```\n",
+   "lineEndings": "lf",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startOffset": 0,
+     "endOffset": 20,
+     "openerRaw": "```",
+     "closerRaw": "```",
+     "blankLinesBefore": 0,
+     "blankLinesAfter": 0
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "```python\nx = 1\n```\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+ {
+  "id": "CC-8164",
+  "clauses": [
+   "C2-W-085",
+   "C2-W-062"
+  ],
+  "why": "C2-W-085: The spacing of a fence opener (C2-W-040) and the padding of a table cell (C2-W-062) have no sidecar fact and are written in their canonical form too. C2-W-062: A cell is written as its prefix glued to the opening pipe, one space, its content and one space before the next pipe.",
+  "summary": "the writer pads a cell after its attribute block with a sidecar (carve#8258)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "type": "table_column"
+      },
+      {
+       "type": "table_column"
+      }
+     ],
+     "children": [
+      {
+       "type": "table_body",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "A"
+              }
+             ]
+            }
+           ],
+           "attrs": {
+            "classes": [
+             "x"
+            ]
+           }
+          },
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "B"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "c"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "d"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "|{.x}A | B |\n| c | d |\n",
+   "lineEndings": "lf",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startOffset": 0,
+     "endOffset": 22,
+     "sourceFormat": "pipe",
+     "blankLinesBefore": 0,
+     "blankLinesAfter": 0
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "|{.x} A | B |\n| c | d |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
 ]
 }
