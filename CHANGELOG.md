@@ -10,6 +10,16 @@ Releases before 0.1.6 are archived in
 
 ## [Unreleased]
 
+### Fixes
+
+- The import manifest now lists `alignmentClasses` only for HTML import (#8252).
+- The GFM import fixture now preserves the literal pipe in an indented line that resembles a footnote definition inside a paragraph (#8256).
+
+### Improvements
+
+- The playground now runs the 0.2.2 packages, including the Rust WebAssembly engine (#8254).
+- The documentation now identifies 0.2.2 as the first release where `carve lint --fix` converts code fence line options to attributes (#8255).
+
 ## [0.2.2] - 2026-12-14
 
 Carve 0.2.2 clarifies paste and import behavior, strengthens tree and merge contracts, and adds shared cases for writer losses.
