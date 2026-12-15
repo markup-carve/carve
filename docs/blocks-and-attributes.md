@@ -259,7 +259,7 @@ echo "ok";
 ```
 :::
 
-With an engine that implements #6948, `carve lint --fix` moves recognized line options such as `` ```js {1,3} showLineNumbers=42 `` to `{.line-numbers data-highlight=1,3 data-line-start=42}` above the fence. It keeps existing attribute keys and leaves unknown info words for review. The [Markdown migration guide](./migrate-from-markdown) lists the supported spellings.
+Since 0.2.2, `carve lint --fix` moves recognized line options such as `` ```js {1,3} showLineNumbers=42 `` to `{.line-numbers data-highlight=1,3 data-line-start=42}` above the fence. It keeps existing attribute keys and leaves unknown info words for review. The [Markdown migration guide](./migrate-from-markdown) lists the supported spellings.
 
 The fence line takes nothing else. A brace block or a line range after the language, as in `` ```js {1,3} ``, is not Carve syntax. The fence still opens with that language, the extra words are dropped, and `carve lint` reports `fence-title-syntax`:
 
