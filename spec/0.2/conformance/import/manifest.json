@@ -2449,7 +2449,6 @@
           "test-gfm-b965d7c558",
           "test-gfm-bb0a2770d7",
           "test-gfm-be97e5eac7",
-          "test-gfm-c2ea74687d",
           "test-gfm-c5325d1c32",
           "test-gfm-c8b3b96188",
           "test-gfm-c960172cc6",
@@ -2492,7 +2491,6 @@
           "test-gfm-48429be288",
           "test-gfm-5882aeeb6c",
           "test-gfm-a33ffae3bf",
-          "test-gfm-c2ea74687d",
           "test-gfm-c5325d1c32",
           "test-gfm-d7b936bd7b",
           "test-gfm-ebb381e9fc",
@@ -3584,8 +3582,8 @@
           ],
           "fails": {
             "js": 0,
-            "php": 15,
-            "rs": 2
+            "php": 14,
+            "rs": 1
           }
         },
         {
