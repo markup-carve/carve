@@ -140,6 +140,8 @@ The writer reads these facts: `bare`, `fenced`, `hardBreakOpener`, `wraps`, `con
 | table form | pipe table; delimited when it has no rows | kept when the tree allows it |
 | head count of a delimited table | `header-rows` only where the head is not the first row | kept when it equals the head |
 | code fence | backticks, shortest safe length | normalized |
+| spacing of a fence opener | language word glued to the run | no such fact; the default |
+| padding of a table cell | attribute block glued to the pipe, one space on each side of the content | no such fact; the default |
 | heading marker | `=` | normalized to `=` |
 | thematic break | `***` | normalized to `***` |
 | bullet character | from the tree | from the tree |

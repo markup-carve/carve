@@ -192,6 +192,8 @@ A writer that starts from a tree with no sidecar, or with a sidecar that lacks a
 | table form | pipe table, delimited when it has no rows | kept, when the tree allows it |
 | head count of a delimited table | `header-rows` only where the head is not the first row (C2-W-066) | kept, when it equals the head |
 | code fence | backticks, shortest safe length | normalized to the default |
+| spacing of a fence opener | language word glued to the run (C2-W-040) | no such fact; the default |
+| padding of a table cell | prefix glued to the pipe, one space on each side of the content (C2-W-062) | no such fact; the default |
 | heading marker | `=` | normalized to `=` |
 | thematic break | `***` | normalized to `***` |
 | bullet character | from the tree | from the tree |

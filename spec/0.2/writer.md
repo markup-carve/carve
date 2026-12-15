@@ -1016,7 +1016,7 @@ a
 
 **C2-W-084** The writer also takes `rawRef` (C2-W-075) and `optionSpelling` (C2-W-058).
 
-**C2-W-085** The writer reads no other sidecar fact, except the `source` and the byte ranges that the authored-block fallback of C2-W-088 reads. The heading marker, the thematic break, the fence character and length, the frontmatter opener, the marker columns, the continuation style and the counts of blank lines are written in their canonical form whatever the sidecar records. The other facts of the sidecar are for editors and other tools (C2-L-046).
+**C2-W-085** The writer reads no other sidecar fact, except the `source` and the byte ranges that the authored-block fallback of C2-W-088 reads. The heading marker, the thematic break, the fence character and length, the frontmatter opener, the marker columns, the continuation style and the counts of blank lines are written in their canonical form whatever the sidecar records. The spacing of a fence opener (C2-W-040) and the padding of a table cell (C2-W-062) have no sidecar fact and are written in their canonical form too. The other facts of the sidecar are for editors and other tools (C2-L-046).
 
 The heading marker is written in its canonical form whatever the sidecar records (C2-W-085).
 
