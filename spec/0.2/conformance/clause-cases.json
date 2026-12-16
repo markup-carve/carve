@@ -139561,6 +139561,24 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8167",
+   "clauses": [
+    "C2-H-018",
+    "C2-H-034",
+    "C2-M-013",
+    "C2-M-016"
+   ],
+   "why": "C2-H-018: A paragraph otherwise written bare by C2-H-034 or C2-H-040 keeps its `<p>` if its bare content would be a run of only `<img>` elements, whitespace and comments (Exception C2-M-013), or if a following bare block image of the same item would join its run (C2-M-012).",
+   "summary": "a lone CR is HTML whitespace after two images in a tight item (carve#8263)",
+   "kind": "render",
+   "input": "- ![]()![]()\r",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li><p><img src=\"\" alt=\"\"><img src=\"\" alt=\"\">\r</p></li>\n</ul>"
+   },
+   "from": []
   }
 ]
 }
