@@ -19,6 +19,7 @@ Releases before 0.1.6 are archived in
 
 - The playground now runs the 0.2.2 packages, including the Rust WebAssembly engine (#8254).
 - The documentation now identifies 0.2.2 as the first release where `carve lint --fix` converts code fence line options to attributes (#8255).
+- The spec now lists fence spacing and table cell spacing among the canonical spellings (#8258).
 
 ## [0.2.2] - 2026-12-14
 
