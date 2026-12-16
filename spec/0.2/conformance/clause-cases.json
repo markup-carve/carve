@@ -139863,6 +139863,24 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8172",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-106"
+   ],
+   "why": "C2-B-165: A byte-order mark at the start of the source is not content: it is skipped before line 1 is read, whatever line 1 holds",
+   "summary": "a leading byte order mark leaves the fence columns aligned (carve#8273)",
+   "kind": "lint",
+   "input": "﻿```\nabc\n```\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "fence-closer-indented"
+    ]
+   },
+   "from": []
   }
 ]
 }
