@@ -1238,3 +1238,11 @@ The readiness baseline predates the following fixes. The JavaScript engine alrea
 
 - `carve-php` needs CC-8165 for the paragraph role loss after a final carriage return and CC-8167 for HTML whitespace in a tight image run.
 - `carve-rs` needs CC-8166 for an empty abbreviation label, CC-8167 for the same image run and CC-8168 for list interruption at the block depth limit.
+
+## Diagnostic positions (#8272 to #8274)
+
+The readiness baseline predates the diagnostic range corrections.
+
+- `carve-js` needs CC-8171 for the earlier definition, CC-8172 for the initial byte order mark and CC-8173 for a URL list token.
+- `carve-php` needs CC-8169 through CC-8173 for both definition orders, the initial byte order mark and a URL list token.
+- `carve-rs` needs CC-8169 through CC-8172 for both definition orders and the initial byte order mark.

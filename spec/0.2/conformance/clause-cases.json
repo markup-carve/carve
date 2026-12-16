@@ -139881,6 +139881,37 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8173",
+   "clauses": [
+    "C2-H-159",
+    "C2-H-161",
+    "C2-W-138"
+   ],
+   "why": "C2-H-159: each token of an authored attribute of the list `url_list_attributes` (C2-H-161). C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "a denied ping destination points to its token (carve#8274)",
+   "kind": "render",
+   "input": "[a](u){ping=\"ftp:x\"}",
+   "options": {
+    "urlPolicy": {
+     "allow": [
+      "https"
+     ]
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 14,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
