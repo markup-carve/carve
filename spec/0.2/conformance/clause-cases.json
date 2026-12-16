@@ -139543,6 +139543,24 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8166",
+   "clauses": [
+    "C2-B-084",
+    "C2-W-088"
+   ],
+   "why": "C2-B-084: An abbreviation definition starts with one line: `*[label]:` with a label of one or more ASCII letters and digits, a space, and a plain-text expansion that is not empty.",
+   "summary": "an empty bracket pair in strong text cannot open an abbreviation definition (carve#8262)",
+   "kind": "format",
+   "input": "*[]:*\n",
+   "options": {},
+   "expected": {
+    "carve": "*[]:*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
