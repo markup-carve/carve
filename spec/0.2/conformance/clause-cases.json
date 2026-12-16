@@ -139508,6 +139508,91 @@
    "diagnosticsComplete": true
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-8165",
+   "clauses": [
+    "C2-B-010",
+    "C2-B-157",
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-158"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010), so `a` and a CR at the end of the input has no canonical spelling. C2-B-157: the paragraph is promoted when it closes as exactly one block image line (C2-B-197).",
+   "summary": "a final CR after an image loses both the paragraph role and the text value (carve#8261)",
+   "kind": "format",
+   "input": "![]()\r",
+   "options": {},
+   "expected": {
+    "carve": "![]()\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8166",
+   "clauses": [
+    "C2-B-084",
+    "C2-W-088"
+   ],
+   "why": "C2-B-084: An abbreviation definition starts with one line: `*[label]:` with a label of one or more ASCII letters and digits, a space, and a plain-text expansion that is not empty.",
+   "summary": "an empty bracket pair in strong text cannot open an abbreviation definition (carve#8262)",
+   "kind": "format",
+   "input": "*[]:*\n",
+   "options": {},
+   "expected": {
+    "carve": "*[]:*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8167",
+   "clauses": [
+    "C2-H-018",
+    "C2-H-034",
+    "C2-M-013",
+    "C2-M-016"
+   ],
+   "why": "C2-H-018: A paragraph otherwise written bare by C2-H-034 or C2-H-040 keeps its `<p>` if its bare content would be a run of only `<img>` elements, whitespace and comments (Exception C2-M-013), or if a following bare block image of the same item would join its run (C2-M-012).",
+   "summary": "a lone CR is HTML whitespace after two images in a tight item (carve#8263)",
+   "kind": "render",
+   "input": "- ![]()![]()\r",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li><p><img src=\"\" alt=\"\"><img src=\"\" alt=\"\">\r</p></li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8168",
+   "clauses": [
+    "C2-B-190",
+    "C2-B-228"
+   ],
+   "why": "C2-B-190: while 200 are open an opener of one more is text. C2-B-228: A line that is no interrupter stays a lazy line of the paragraph at any column (C2-B-012).",
+   "summary": "a sibling marker at the block depth limit stays in the open task paragraph (carve#8264)",
+   "kind": "parse",
+   "input": "- [ ] > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > x{=  k='x}'  \"}\n- [ ] \n",
+   "options": {},
+   "expected": {"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"children":[{"type":"text","value":"> > > x{=  k="},{"glyph":"‘","kind":"left_single_quote","source":"'","type":"smart_punctuation"},{"type":"text","value":"x}"},{"glyph":"’","kind":"right_single_quote","source":"'","type":"smart_punctuation"},{"type":"text","value":"  "},{"glyph":"“","kind":"left_double_quote","source":"\"","type":"smart_punctuation"},{"type":"text","value":"}"},{"type":"soft_break"},{"type":"text","value":"- [ ]"}],"type":"paragraph"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"type":"block_quote"}],"task":{"mark":" "},"type":"list_item"}],"marker":{"char":"-","kind":"bullet"},"spacing":"tight","type":"list"}]},
+   "from": []
+  }
 ]
 }
