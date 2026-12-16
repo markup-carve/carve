@@ -35,7 +35,7 @@
     "@babel/parser": "^7.29.17",
     "@markup-carve/carve": "0.2.2",
     "@markup-carve/carve-css": "0.2.2",
-    "@markup-carve/carve-grammars": "0.2.5",
+    "@markup-carve/carve-grammars": "0.2.6",
     "@markup-carve/vite-plugin-carve": "0.2.0",
     "@mermaid-lint/cli": "^0.55.1",
     "ajv": "^8.20.0",
