@@ -139508,6 +139508,41 @@
    "diagnosticsComplete": true
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-8165",
+   "clauses": [
+    "C2-B-010",
+    "C2-B-157",
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-158"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010), so `a` and a CR at the end of the input has no canonical spelling. C2-B-157: the paragraph is promoted when it closes as exactly one block image line (C2-B-197).",
+   "summary": "a final CR after an image loses both the paragraph role and the text value (carve#8261)",
+   "kind": "format",
+   "input": "![]()\r",
+   "options": {},
+   "expected": {
+    "carve": "![]()\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
 ]
 }
