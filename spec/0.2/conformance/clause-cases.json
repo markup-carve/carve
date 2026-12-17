@@ -139620,6 +139620,36 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8177",
+   "clauses": [
+    "C2-A-216",
+    "C2-H-082",
+    "C2-W-138"
+   ],
+   "why": "C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
+   "summary": "a denied autolink names its href (carve-js#6627)",
+   "kind": "render",
+   "input": "<javascript:b>\n",
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">javascript:b</a></p>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "path": "/children/0/children/0/href",
+      "line": 1,
+      "column": 2,
+      "endLine": 1,
+      "endColumn": 14,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
