@@ -1264,3 +1264,7 @@ The baseline versions of `carve-js`, `carve-php` and `carve-rs` all start a seco
 ## Engine gaps for comment-shaped emphasis
 
 The baseline versions of `carve-js`, `carve-php` and `carve-rs` report one matching end in CC-1063, CC-8210, CC-8211, CC-8214 and CC-8215. Both ends must match on the same span. CC-8212 and CC-8213 retain the hint.
+
+## Nightly fuzz cases (#8291 through #8295)
+
+- The `carve-rs` baseline loses the bracket kind after a probe in CC-8205 (#8291).

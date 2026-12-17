@@ -140702,6 +140702,24 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8205",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-090"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
+   "summary": "a note across a highlight closer reports the bracket kind throughout the paragraph (carve#8291)",
+   "kind": "format",
+   "input": "[{=^[=}\\]",
+   "options": {},
+   "expected": {
+    "carve": "\\[{=^\\[=}]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
