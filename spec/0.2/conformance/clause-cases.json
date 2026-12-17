@@ -140737,6 +140737,66 @@
     "carve": "{*# Ha*{}/*} /b/\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8207",
+   "clauses": [
+    "C2-B-181",
+    "C2-B-226",
+    "C2-B-209"
+   ],
+   "why": "C2-B-181: An unclosed quote in a delimited table runs to the end of the fence body, and `delimited-table-malformed` reports it with severity error",
+   "summary": "a quote alone starts a record with one empty field (carve#8293)",
+   "kind": "parse",
+   "input": "{table}\n```csv\n\"",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": true,
+            "type": "table_cell"
+           }
+          ],
+          "type": "table_row"
+         }
+        ],
+        "type": "table_head"
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "type": "table"
+     }
+    ],
+    "diagnostics": [
+     {
+      "code": "delimited-table-malformed",
+      "severity": "error",
+      "channel": "parse"
+     },
+     {
+      "code": "unclosed-code-fence",
+      "severity": "error",
+      "channel": "parse"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
