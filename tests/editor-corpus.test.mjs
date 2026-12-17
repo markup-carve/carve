@@ -44,6 +44,12 @@ test('schema defaults, null attributes and ignored attributes are not part of th
   assert.deepEqual(view(doc(table([cell('tableCell', 'a')]))), view(doc(table([{ type: 'tableCell', content: [p(text('a'))] }]))))
 })
 
+test("a figure's image counts as the same in a paragraph and in a carveMedia", () => {
+  const image = { type: 'image', attrs: { src: '/u', alt: 'a' } }
+  const figure = type => doc({ type: 'carveCaptioned', content: [{ type, content: [image] }, { type: 'carveCaption', content: [p(text('C'))] }] })
+  assert.deepEqual(view(figure('carveMedia')), view(figure('paragraph')))
+})
+
 test('a second save that differs from the first is a failure', () => {
   const input = doc(p(text('a')))
   assert.deepEqual(judge({ doc: input }, row(input, 'a\n', input, 'b\n'), null), ['second save: got "b\\n" after "a\\n"'])
