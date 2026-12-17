@@ -17,6 +17,8 @@ Releases before 0.1.6 are archived in
 
 ### Improvements
 
+- HTML round trips preserve frontmatter and later metadata blocks, including their attributes, in inert templates (#7369).
+
 - The playground now runs the 0.2.2 packages, including the Rust WebAssembly engine (#8254).
 - The documentation now identifies 0.2.2 as the first release where `carve lint --fix` converts code fence line options to attributes (#8255).
 - The spec now lists fence spacing and table cell spacing among the canonical spellings (#8258).

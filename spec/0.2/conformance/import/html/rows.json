@@ -6476,6 +6476,39 @@
       }
     },
     {
+      "id": "row-losses-data-carve-frontmatter",
+      "format": "html",
+      "input": "<p>Body.</p>",
+      "options": {},
+      "expected": {
+        "tree": {
+          "type": "document",
+          "astVersion": "3.0",
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Body."
+                }
+              ]
+            }
+          ]
+        },
+        "losses": [],
+        "lossesComplete": true,
+        "carve": "Body.\n"
+      },
+      "clauses": [
+        "C2-H-186",
+        "C2-M-091"
+      ],
+      "origin": {
+        "row": "losses/data-carve-frontmatter"
+      }
+    },
+    {
       "id": "row-losses-data-carve-autolink",
       "format": "html",
       "input": "<p><a href=\"/u\">/u</a></p>",
