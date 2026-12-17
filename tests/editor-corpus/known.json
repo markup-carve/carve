@@ -4,7 +4,6 @@
   "media/block-image": "markup-carve/carve#8301",
   "media/quote": "markup-carve/carve#8301",
   "media/item": "markup-carve/carve#8301",
-  "media/inline": "markup-carve/carve#8301",
   "media/display-math": "markup-carve/carve#8301"
  },
  "php": {},
