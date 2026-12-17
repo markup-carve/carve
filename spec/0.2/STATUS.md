@@ -8,6 +8,10 @@ Carve 0.2.0 was released on 4 December 2026. The text of `spec/0.2/` at tag `0.2
 
 In CC-8291 the pinned JavaScript and PHP writers report the quote and code value when only the strong wrapper disappears. JavaScript also joins the code lines. C2-W-124 requires the wrapper path. See [#8319](https://github.com/markup-carve/carve/issues/8319).
 
+## Engine gaps for interrupted inline content
+
+In CC-8290 the JavaScript writer on the readiness baseline drops the image without a diagnostic. The PHP writer reports the quote and code value. C2-W-124 requires the image path. See [carve-js #6642](https://github.com/markup-carve/carve-js/issues/6642).
+
 ## Engine gaps for hard breaks after text carets
 
 For [#8287](https://github.com/markup-carve/carve/issues/8287), the pinned Rust writer leaves the caret bare in CC-8192, CC-8193 and CC-8194. The pinned JavaScript and PHP writers pass those three cases. All three pinned writers miss the heading continuation in CC-8195. The pinned PHP writer also escapes the attached caption continuation in CC-8196. C2-W-146 requires the escape because the hard break writes a backslash.
