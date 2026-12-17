@@ -787,7 +787,7 @@ Severity `hint`, on by default. Reports an emphasis span whose source starts wit
 
 <!-- carve-sample {"lint":"shows comment-shaped-emphasis"} -->
 ```crv
-*/a*
+*/a/*
 ```
 
 ```txt
