@@ -139791,6 +139791,127 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8169",
+   "clauses": [
+    "C2-B-083",
+    "C2-W-138"
+   ],
+   "why": "C2-B-083: The destination and the title are those of an inline link tail C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "a denied link points to its later definition (carve#8272)",
+   "kind": "render",
+   "input": "[a][r]\n\n[r]: file:x",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 3,
+      "column": 6,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8170",
+   "clauses": [
+    "C2-B-083",
+    "C2-W-138"
+   ],
+   "why": "C2-B-083: The destination and the title are those of an inline link tail C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "a denied image points to its later definition (carve#8272)",
+   "kind": "render",
+   "input": "![a][r]\n\n[r]: file:x",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 3,
+      "column": 6,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8171",
+   "clauses": [
+    "C2-B-083",
+    "C2-W-138"
+   ],
+   "why": "C2-B-083: The destination and the title are those of an inline link tail C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "a denied link points to its earlier definition (carve#8272)",
+   "kind": "render",
+   "input": "[r]: file:x\n\n[a][r]",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 6,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8172",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-106"
+   ],
+   "why": "C2-B-165: A byte-order mark at the start of the source is not content: it is skipped before line 1 is read, whatever line 1 holds",
+   "summary": "a leading byte order mark leaves the fence columns aligned (carve#8273)",
+   "kind": "lint",
+   "input": "﻿```\nabc\n```\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "fence-closer-indented"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8173",
+   "clauses": [
+    "C2-H-159",
+    "C2-H-161",
+    "C2-W-138"
+   ],
+   "why": "C2-H-159: each token of an authored attribute of the list `url_list_attributes` (C2-H-161) C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "a denied ping destination points to its token (carve#8274)",
+   "kind": "render",
+   "input": "[a](u){ping=\"ftp:x\"}",
+   "options": {
+    "urlPolicy": {
+     "allow": [
+      "https"
+     ]
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 14,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
