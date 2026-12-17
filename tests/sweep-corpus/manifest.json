@@ -27,70 +27,18 @@
     "split": 9
   },
   "allowed": {
-    "js": 25,
-    "php": 71,
-    "rs": 78
+    "js": 8,
+    "php": 54,
+    "rs": 61
   },
   "pending": {
     "js": [
       "format/pack/combined-01.json/combined-01937804ff13",
-      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html",
-      "format/clause-cases.json/CC-004",
-      "format/clause-cases.json/CC-020",
-      "format/clause-cases.json/CC-1001",
-      "format/clause-cases.json/CC-1002",
-      "format/clause-cases.json/CC-1003",
-      "format/clause-cases.json/CC-1066",
-      "format/clause-cases.json/CC-603",
-      "format/examples.json/syntax-blocks-112",
-      "format/examples.json/syntax-blocks-233",
-      "format/pack/attributes-01.json/attributes-3a01a12bf671",
-      "format/pack/attributes-01.json/attributes-443e433b5804",
-      "format/pack/attributes-01.json/attributes-66be205227d0",
-      "format/pack/attributes-01.json/attributes-8b839fc5ff06",
-      "format/pack/attributes-01.json/attributes-d0336cf83fdb",
-      "format/pack/attributes-01.json/attributes-d3ca45e01898",
-      "format/pack/attributes-01.json/attributes-f4c64e67af29",
-      "format/pack/roundtrip-01.json/roundtrip-c09a3a8a043a"
+      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
     ],
-    "php": [
-      "format/clause-cases.json/CC-004",
-      "format/clause-cases.json/CC-020",
-      "format/clause-cases.json/CC-1001",
-      "format/clause-cases.json/CC-1002",
-      "format/clause-cases.json/CC-1003",
-      "format/clause-cases.json/CC-1066",
-      "format/clause-cases.json/CC-603",
-      "format/examples.json/syntax-blocks-112",
-      "format/examples.json/syntax-blocks-233",
-      "format/pack/attributes-01.json/attributes-3a01a12bf671",
-      "format/pack/attributes-01.json/attributes-443e433b5804",
-      "format/pack/attributes-01.json/attributes-66be205227d0",
-      "format/pack/attributes-01.json/attributes-8b839fc5ff06",
-      "format/pack/attributes-01.json/attributes-d0336cf83fdb",
-      "format/pack/attributes-01.json/attributes-d3ca45e01898",
-      "format/pack/attributes-01.json/attributes-f4c64e67af29",
-      "format/pack/roundtrip-01.json/roundtrip-c09a3a8a043a"
-    ],
+    "php": [],
     "rs": [
-      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html",
-      "format/clause-cases.json/CC-004",
-      "format/clause-cases.json/CC-020",
-      "format/clause-cases.json/CC-1001",
-      "format/clause-cases.json/CC-1002",
-      "format/clause-cases.json/CC-1003",
-      "format/clause-cases.json/CC-1066",
-      "format/clause-cases.json/CC-603",
-      "format/examples.json/syntax-blocks-112",
-      "format/examples.json/syntax-blocks-233",
-      "format/pack/attributes-01.json/attributes-3a01a12bf671",
-      "format/pack/attributes-01.json/attributes-443e433b5804",
-      "format/pack/attributes-01.json/attributes-66be205227d0",
-      "format/pack/attributes-01.json/attributes-8b839fc5ff06",
-      "format/pack/attributes-01.json/attributes-d0336cf83fdb",
-      "format/pack/attributes-01.json/attributes-d3ca45e01898",
-      "format/pack/attributes-01.json/attributes-f4c64e67af29",
-      "format/pack/roundtrip-01.json/roundtrip-c09a3a8a043a"
+      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
     ]
   },
   "sample": 2000,
@@ -210,6 +158,10 @@
     {
       "ticket": "carve-js#6590",
       "cases": 13
+    },
+    {
+      "ticket": "carve#7275",
+      "cases": 17
     }
   ],
   "added": [
