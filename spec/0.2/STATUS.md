@@ -1246,3 +1246,7 @@ The readiness baseline predates the diagnostic range corrections.
 - `carve-js` needs CC-8171 for the earlier definition, CC-8172 for the initial byte order mark and CC-8173 for a URL list token.
 - `carve-php` needs CC-8169 to CC-8173 for both definition orders, the initial byte order mark and a URL list token.
 - `carve-rs` needs CC-8169 to CC-8172 for both definition orders and the initial byte order mark.
+
+## List interruption at depth 199 (#8268)
+
+The baseline versions of `carve-js`, `carve-php` and `carve-rs` all start a second list in CC-8179. The new list and its item need two slots and only one remains.
