@@ -140637,15 +140637,13 @@
     "C2-W-106"
    ],
    "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
-   "summary": "both emphasis boundaries match",
+   "summary": "strong inside emphasis consumes both stars",
    "kind": "lint",
    "input": "/*both*/\n",
    "options": {},
    "expected": {
-    "diagnostics": [
-     {
-      "code": "comment-shaped-emphasis"
-     }
+    "notReported": [
+     "comment-shaped-emphasis"
     ]
    },
    "from": []
@@ -140656,15 +140654,13 @@
     "C2-W-106"
    ],
    "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
-   "summary": "both strong boundaries match",
+   "summary": "strong around emphasis is not a comment",
    "kind": "lint",
    "input": "*/both/*\n",
    "options": {},
    "expected": {
-    "diagnostics": [
-     {
-      "code": "comment-shaped-emphasis"
-     }
+    "notReported": [
+     "comment-shaped-emphasis"
     ]
    },
    "from": []
@@ -140840,6 +140836,148 @@
       "severity": "error",
       "channel": "parse"
      }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8256",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "literal stars around prose",
+   "kind": "lint",
+   "input": "/* foo */\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-shaped-emphasis"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8257",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "literal stars with extra spaces",
+   "kind": "lint",
+   "input": "/*  a  */\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-shaped-emphasis"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8258",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "unpaired opening slash",
+   "kind": "lint",
+   "input": "/* a\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-shaped-emphasis"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8259",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "unpaired closing slash",
+   "kind": "lint",
+   "input": "a */\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-shaped-emphasis"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8260",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "nested strong in a list",
+   "kind": "lint",
+   "input": "- /*both*/\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-shaped-emphasis"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8261",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "nested strong in a heading",
+   "kind": "lint",
+   "input": "= /*both*/\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-shaped-emphasis"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8262",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "literal stars across a soft break",
+   "kind": "lint",
+   "input": "/* a\nb */\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-shaped-emphasis"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8263",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "upgraded emphasis inside strong with a comment",
+   "kind": "lint",
+   "input": "*/a{% b %}/*\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-shaped-emphasis"
     ]
    },
    "from": []

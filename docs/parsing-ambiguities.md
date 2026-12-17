@@ -354,9 +354,9 @@ Carve 0.2 nests a kind in itself. A closer pairs with the nearest open entry of 
 ```
 :::
 
-The second paragraph has no closer for the first slash, so only `/b/` forms. In the third, the strong span closes first, and the emphasis opener above it on the stack becomes text. Different kinds nest in the order written, and there is no combined token for strong emphasis: `/*both*/` is emphasis around strong text. Lint flags that spelling because it looks like a C comment:
+The second paragraph has no closer for the first slash, so only `/b/` forms. In the third, the strong span closes first, and the emphasis opener above it on the stack becomes text. Different kinds nest in the order written, and there is no combined token for strong emphasis: `/*both*/` is emphasis around strong text. Both spellings below nest formatting. The comment hint requires literal stars inside emphasis, as in `/* foo */`.
 
-<!-- carve-sample {"lint":"shows comment-shaped-emphasis"} -->
+<!-- carve-sample {"lint":"The pinned 0.2.2 linter still flags nested bold italics."} -->
 ::: compare
 ```crv
 /*both*/ and */both/*

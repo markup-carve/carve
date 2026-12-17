@@ -115,7 +115,7 @@ __also bold__
 
 Left in place, the Markdown spellings do not fail loudly. `**bold**` renders with its asterisks, and `_also italic_` stays text with its underscores. `carve lint` reports `markdown-strong-double-star` and `markdown-strikethrough-double-tilde` for the doubled forms.
 
-Bold italic is `/*both*/`. `carve lint` adds a hint there, because the span looks like a C comment; the hint does not fail a check.
+Bold italic is `/*both*/`. The stars form strong text, so the comment hint stays quiet.
 
 The mnemonic: `/` leans like italics, `*` is strong like bold.
 

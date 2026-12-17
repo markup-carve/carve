@@ -72,7 +72,7 @@
     {
       "key": "inline",
       "title": "Emphasis and inline marks",
-      "forYou": "Only `/` and `*` pair on their own in 0.2. Bare `_`, `~` and `=` pairs are text, so underline, strike and highlight need the braced forms `{_x_}`, `{~x~}` and `{=x=}`. Text like `snake_case` and `~/config` stays as you typed it. The `comment-shaped-emphasis` hint requires both ends of the same span, as in `/*both*/` or `*/both/*`. You can keep `*a /b/*` and `/c *d*/` as written.",
+      "forYou": "Only `/` and `*` pair on their own in 0.2. Bare `_`, `~` and `=` pairs are text, so underline, strike and highlight need the braced forms `{_x_}`, `{~x~}` and `{=x=}`. Text like `snake_case` and `~/config` stays as you typed it. The `comment-shaped-emphasis` hint requires literal stars at both edges inside emphasis, as in `/* foo */`. You can keep `/*both*/` and `*/both/*` for bold italics.",
       "todo": "run `carve upgrade --check`, then `--write`: it rewrites bare underline, strike and highlight pairs to the braced forms. Then check the rows marked report below, such as nested or unbalanced delimiters and sigils after a letter.",
       "summary": "Only `/` and `*` pair bare; underline, strike and highlight need the braced forms.",
       "why": "Bare `_`, `~` and `=` pairs collided with prose and identifiers such as `snake_case`, `~/config` and `x =1, y= 2`. In 0.2 only `/` and `*` pair bare; underline, strike and highlight use the braced forms `{_x_}`, `{~x~}` and `{=x=}` ([technical rationale](./technical-rationale#reduce-punctuation-collisions), C2-I-043, C2-I-046).",
@@ -250,6 +250,6 @@
     "U-285": "the 0.1 source has the same finding: the sample is a fragment",
     "U-360": "canonical fmt output that 0.2 lint reports, carve#6585",
     "U-362": "the 0.1 source has the same finding: the sample is a fragment",
-    "U-432": "comment-shaped-emphasis hint on the emphasis inside strong that the upgrade writes; the span is meant"
+    "U-432": "The pinned 0.2.2 linter still reports comment-shaped-emphasis on the upgrade rewrite. The current rule excludes emphasis inside strong."
   }
 }
