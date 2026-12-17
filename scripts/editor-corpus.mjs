@@ -110,8 +110,7 @@ function viewMarks(marks, path, ignored) {
 /** The editor view of a node. Adjacent text with the same marks is one run, as ProseMirror itself merges it. */
 export function view(node, ignored = new Map(), path = '') {
   if (node.type === 'text') return { type: 'text', text: node.text ?? '', marks: viewMarks(node.marks, path, ignored) }
-  // A figure's image or formula stands in a `paragraph` or, from the newer Tiptap kit, in a `carveMedia`.
-  const out = { type: node.type === 'carveMedia' ? 'paragraph' : node.type }
+  const out = { type: node.type }
   const attrs = viewAttrs(node.type, node.attrs, ignored.get(path) ?? new Set())
   if (attrs) out.attrs = attrs
   const marks = viewMarks(node.marks, path, ignored)
@@ -120,6 +119,8 @@ export function view(node, ignored = new Map(), path = '') {
     const content = []
     node.content.forEach((child, index) => {
       const item = view(child, ignored, `${path}/content/${index}`)
+      // A figure's image or formula stands in a `paragraph` or, from the newer Tiptap kit, in a `carveMedia`.
+      if (node.type === 'carveCaptioned' && index === 0 && item.type === 'carveMedia') item.type = 'paragraph'
       const last = content[content.length - 1]
       if (item.type === 'text' && last?.type === 'text' && JSON.stringify(last.marks) === JSON.stringify(item.marks)) last.text += item.text
       else content.push(item)

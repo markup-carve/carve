@@ -48,6 +48,7 @@ test("a figure's image counts as the same in a paragraph and in a carveMedia", (
   const image = { type: 'image', attrs: { src: '/u', alt: 'a' } }
   const figure = type => doc({ type: 'carveCaptioned', content: [{ type, content: [image] }, { type: 'carveCaption', content: [p(text('C'))] }] })
   assert.deepEqual(view(figure('carveMedia')), view(figure('paragraph')))
+  assert.notDeepEqual(view(doc({ type: 'carveMedia', content: [image] })), view(doc(p(image))))
 })
 
 test('a second save that differs from the first is a failure', () => {
