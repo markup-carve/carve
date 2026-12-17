@@ -140797,6 +140797,23 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8208",
+   "clauses": [
+    "C2-B-209",
+    "C2-B-181",
+    "C2-H-056"
+   ],
+   "why": "C2-B-209: The head of a delimited table is its first row unless `header-rows` gives a count (C2-B-210).",
+   "summary": "the empty field of an unclosed quote renders as a column header (carve#8294)",
+   "kind": "render",
+   "input": "{table}\n```csv\n\"",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <thead>\n    <tr><th scope=\"col\"></th></tr>\n  </thead>\n</table>"
+   },
+   "from": []
   }
 ]
 }
