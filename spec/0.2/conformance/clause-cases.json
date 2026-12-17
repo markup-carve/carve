@@ -137660,7 +137660,7 @@
   "C2-W-016",
   "C2-W-117"
  ],
- "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010), so `a` and a CR at the end of the input has no canonical spelling. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+ "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010). A space between the two would keep the CR of a text value, but the writer writes no space at the end of a line (C2-W-022), so `a` and a CR at the end of the input has no canonical spelling. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
  "summary": "a terminal carriage return in a pipe-shaped comment is lost on the comment value (carve#8202)",
  "kind": "format",
  "input": "| %%\r",
@@ -139518,7 +139518,7 @@
     "C2-W-117",
     "C2-W-158"
    ],
-   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010), so `a` and a CR at the end of the input has no canonical spelling. C2-B-157: the paragraph is promoted when it closes as exactly one block image line (C2-B-197).",
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010). A space between the two would keep the CR of a text value, but the writer writes no space at the end of a line (C2-W-022), so `a` and a CR at the end of the input has no canonical spelling. C2-B-157: the paragraph is promoted when it closes as exactly one block image line (C2-B-197).",
    "summary": "a final CR after an image loses both the paragraph role and the text value (carve#8261)",
    "kind": "format",
    "input": "![]()\r",
