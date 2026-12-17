@@ -139965,7 +139965,7 @@
     "C2-H-227",
     "C2-H-187"
    ],
-   "why": "C2-H-227: When the document holds at least one block and every block is `frontmatter`, the importer inserts those nodes in order at the template's place, with their `format`, `value` and `attrs` and without `pos` (C2-A-159).",
+   "why": "C2-H-227: When the document holds at least one block and every block is `frontmatter`, the importer inserts those nodes in order at the template's place, with their `format`, `value`, `attrs` and `lang` and without `pos` (C2-A-159).",
    "summary": "read back leading frontmatter before the body (carve#7369)",
    "kind": "import",
    "html": "<template data-carve-frontmatter>---\ntitle: Doc\n---</template>\n<p>Body.</p>",
@@ -140002,12 +140002,12 @@
    "why": "C2-H-226: With `roundtrip` on, each `frontmatter` child of the document writes one `<template data-carve-frontmatter>` at its place, inside the current heading section when sections are on.",
    "summary": "TOML with a lookup id and attributes",
    "kind": "render",
-   "input": "{#meta .local k=v}\n---toml\nx = 1\n---\n",
+   "input": "{#meta .local :en k=v}\n---toml\nx = 1\n---\n",
    "options": {
     "roundtrip": true
    },
    "expected": {
-    "html": "<template data-carve-frontmatter>{#meta .local k=v}\n---toml\nx = 1\n---</template>",
+    "html": "<template data-carve-frontmatter>{#meta .local :en k=v}\n---toml\nx = 1\n---</template>",
     "diagnostics": [],
     "diagnosticsComplete": true
    },
@@ -140019,10 +140019,10 @@
     "C2-H-227",
     "C2-H-187"
    ],
-   "why": "C2-H-227: When the document holds at least one block and every block is `frontmatter`, the importer inserts those nodes in order at the template's place, with their `format`, `value` and `attrs` and without `pos` (C2-A-159).",
+   "why": "C2-H-227: When the document holds at least one block and every block is `frontmatter`, the importer inserts those nodes in order at the template's place, with their `format`, `value`, `attrs` and `lang` and without `pos` (C2-A-159).",
    "summary": "read back TOML with a lookup id and attributes",
    "kind": "import",
-   "html": "<template data-carve-frontmatter>{#meta .local k=v}\n---toml\nx = 1\n---</template>",
+   "html": "<template data-carve-frontmatter>{#meta .local :en k=v}\n---toml\nx = 1\n---</template>",
    "options": {},
    "expected": {
     "children": [
@@ -140041,10 +140041,11 @@
          "v"
         ]
        ]
-      }
+      },
+      "lang": "en"
      }
     ],
-    "carve": "{#meta .local k=v}\n---toml\nx = 1\n---\n",
+    "carve": "{#meta .local :en k=v}\n---toml\nx = 1\n---\n",
     "diagnostics": [],
     "diagnosticsComplete": true
    },
@@ -140076,7 +140077,7 @@
     "C2-H-227",
     "C2-H-187"
    ],
-   "why": "C2-H-227: When the document holds at least one block and every block is `frontmatter`, the importer inserts those nodes in order at the template's place, with their `format`, `value` and `attrs` and without `pos` (C2-A-159).",
+   "why": "C2-H-227: When the document holds at least one block and every block is `frontmatter`, the importer inserts those nodes in order at the template's place, with their `format`, `value`, `attrs` and `lang` and without `pos` (C2-A-159).",
    "summary": "read back adjacent metadata blocks in a heading section with escaped template text",
    "kind": "import",
    "html": "<section data-carve-generated-id id=\"Chapter\">\n  <h1>Chapter</h1>\n  <template data-carve-frontmatter>---yaml\nk: v\n---</template>\n  <template data-carve-frontmatter>---json\n{\"title\":\"&lt; &amp; &lt;/template&gt;\"}\n---</template>\n  <p>After</p>\n</section>",
@@ -140125,10 +140126,10 @@
     "C2-H-227",
     "C2-H-187"
    ],
-   "why": "C2-H-227: When the document holds at least one block and every block is `frontmatter`, the importer inserts those nodes in order at the template's place, with their `format`, `value` and `attrs` and without `pos` (C2-A-159).",
+   "why": "C2-H-227: When the document holds at least one block and every block is `frontmatter`, the importer inserts those nodes in order at the template's place, with their `format`, `value`, `attrs` and `lang` and without `pos` (C2-A-159).",
    "summary": "two frontmatter nodes from one template between paragraphs",
    "kind": "import",
-   "html": "<p>A</p><template data-carve-frontmatter>{#meta .local k=v}\n---toml\nx = 1\n---\n\n---yaml\nk: v\n---</template><p>B</p>",
+   "html": "<p>A</p><template data-carve-frontmatter>{#meta .local :en k=v}\n---toml\nx = 1\n---\n\n---yaml\nk: v\n---</template><p>B</p>",
    "options": {},
    "expected": {
     "children": [
@@ -140156,7 +140157,8 @@
          "v"
         ]
        ]
-      }
+      },
+      "lang": "en"
      },
      {
       "type": "frontmatter",
@@ -140173,7 +140175,7 @@
       ]
      }
     ],
-    "carve": "A\n\n{#meta .local k=v}\n---toml\nx = 1\n---\n\n---yaml\nk: v\n---\n\nB\n",
+    "carve": "A\n\n{#meta .local :en k=v}\n---toml\nx = 1\n---\n\n---yaml\nk: v\n---\n\nB\n",
     "diagnostics": [],
     "diagnosticsComplete": true
    },
@@ -140187,7 +140189,7 @@
    "why": "C2-H-070: Every frontmatter node, leading or later and whether keyed or unkeyed, renders nothing.",
    "summary": "ordinary HTML omits both leading and later metadata",
    "kind": "render",
-   "input": "---\ntitle: Doc\n---\n\nBody.\n\n{#meta .local k=v}\n---toml\nx = 1\n---\n",
+   "input": "---\ntitle: Doc\n---\n\nBody.\n\n{#meta .local :en k=v}\n---toml\nx = 1\n---\n",
    "options": {},
    "expected": {
     "html": "<p>Body.</p>"
@@ -140214,7 +140216,8 @@
       "line": 1,
       "column": 1
      }
-    ]
+    ],
+    "children": []
    },
    "from": []
   },
@@ -140238,7 +140241,8 @@
       "line": 1,
       "column": 1
      }
-    ]
+    ],
+    "children": []
    },
    "from": []
   },
@@ -140262,7 +140266,8 @@
       "line": 1,
       "column": 1
      }
-    ]
+    ],
+    "children": []
    },
    "from": []
   },
@@ -140285,6 +140290,12 @@
       "severity": "warning",
       "line": 1,
       "column": 13
+     }
+    ],
+    "children": [
+     {
+      "type": "block_quote",
+      "children": []
      }
     ]
    },

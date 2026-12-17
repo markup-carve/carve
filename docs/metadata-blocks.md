@@ -13,7 +13,7 @@ Carve 0.2 has two places for one:
 
 Carve treats both kinds the same way. Use a metadata block when a program needs the data. Text the reader should see belongs in ordinary content.
 
-With [HTML round trips](./html-import-contract#what-a-render-without-roundtrip-loses) enabled, each block travels in a `<template data-carve-frontmatter>`. The template keeps the format, value and attributes in escaped Carve text. Its contents are invisible on the page but readable in the HTML source. Leave `roundtrip` off when the metadata must stay private.
+The 0.2.2 engines omit metadata even with `roundtrip` enabled. The unreleased specification adds a way to preserve it. With [HTML round trips](./html-import-contract#what-a-render-without-roundtrip-loses) enabled, each block travels in a `<template data-carve-frontmatter>`. The template keeps the format, value and attributes in escaped Carve text. Its contents are invisible on the page but readable in the HTML source. Leave `roundtrip` off when the metadata must stay private.
 
 ## Document frontmatter
 

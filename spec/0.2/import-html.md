@@ -345,7 +345,6 @@ The no-break space before `c` is the character U+00A0 in the text (C2-H-195 row 
 
 **C2-M-024** `<h1>` to `<h6>` is a `heading` of that level. `<div role="heading" aria-level="N">` with an integer N above 6 is a heading of level N (C2-H-021), and `role` and `aria-level` are not kept.
 
-| `data-carve-frontmatter` | the frontmatter and later metadata blocks are gone |
 **C2-M-025** The `id` of a heading element is its authored `attrs.id`. Without the carrier `data-carve-generated-id` the importer cannot tell a generated id from an authored one, so every id is authored (C2-M-091).
 
 **C2-M-026** A `<section>` whose first child element is a heading element, with only whitespace before it, is the section a render opens at a heading (C2-H-026), unless it is a footnote section (C2-M-061), which this clause does not read. It gives the heading and then the blocks that follow it in the section; the `<section>` itself gives no node. Its `id` is the heading's id (C2-H-027). Where the heading element carries an `id` of its own that differs, that `id` wins, and the `id` of the `<section>` is dropped and reported with `import-attribute-dropped`.
@@ -1858,6 +1857,7 @@ ab
 | `data-carve-div` | nothing: a plain div reads as a div |
 | `data-carve-explicit-id` | nothing: every id reads as authored |
 | `data-carve-footnote-label` | the key from the note id, the footnote number |
+| `data-carve-frontmatter` | the frontmatter and later metadata blocks are gone |
 | `data-carve-generated-id` | the generated id as an authored `attrs.id` |
 | `data-carve-inline-footnote` | a footnote reference and a footnote definition |
 | `data-carve-label` | no `groupLabel` on the code block |
