@@ -139795,10 +139795,10 @@
   {
    "id": "CC-8169",
    "clauses": [
-    "C2-B-085",
+    "C2-B-083",
     "C2-W-138"
    ],
-   "why": "C2-B-085: For a duplicate label the first definition wins C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "why": "C2-B-083: The destination and the title are those of an inline link tail C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
    "summary": "a denied link points to its later definition (carve#8272)",
    "kind": "render",
    "input": "[a][r]\n\n[r]: file:x",
@@ -139819,10 +139819,10 @@
   {
    "id": "CC-8170",
    "clauses": [
-    "C2-B-085",
+    "C2-B-083",
     "C2-W-138"
    ],
-   "why": "C2-B-085: For a duplicate label the first definition wins C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "why": "C2-B-083: The destination and the title are those of an inline link tail C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
    "summary": "a denied image points to its later definition (carve#8272)",
    "kind": "render",
    "input": "![a][r]\n\n[r]: file:x",
@@ -139843,10 +139843,10 @@
   {
    "id": "CC-8171",
    "clauses": [
-    "C2-B-085",
+    "C2-B-083",
     "C2-W-138"
    ],
-   "why": "C2-B-085: For a duplicate label the first definition wins C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "why": "C2-B-083: The destination and the title are those of an inline link tail C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
    "summary": "a denied link points to its earlier definition (carve#8272)",
    "kind": "render",
    "input": "[r]: file:x\n\n[a][r]",
