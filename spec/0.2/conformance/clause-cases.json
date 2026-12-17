@@ -140702,6 +140702,147 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8205",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-090"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
+   "summary": "a note across a highlight closer reports the bracket kind throughout the paragraph (carve#8291)",
+   "kind": "format",
+   "input": "[{=^[=}\\]",
+   "options": {},
+   "expected": {
+    "carve": "\\[{=^\\[=}]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8206",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-088",
+    "C2-M-044"
+   ],
+   "why": "C2-W-069: Emphasis is written with `/` and strong with `*`.",
+   "summary": "an early strong closer leaves a following emphasis bare (carve#8292)",
+   "kind": "import",
+   "html": "<p><strong># Ha*{}/</strong> <em>b</em></p>",
+   "options": {},
+   "expected": {
+    "carve": "{*# Ha*{}/*} /b/\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8207",
+   "clauses": [
+    "C2-B-181",
+    "C2-B-226",
+    "C2-B-209"
+   ],
+   "why": "C2-B-181: An unclosed quote in a delimited table runs to the end of the fence body, and `delimited-table-malformed` reports it with severity error",
+   "summary": "a quote alone starts a record with one empty field (carve#8293)",
+   "kind": "parse",
+   "input": "{table}\n```csv\n\"",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": true,
+            "type": "table_cell"
+           }
+          ],
+          "type": "table_row"
+         }
+        ],
+        "type": "table_head"
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "type": "table"
+     }
+    ],
+    "diagnostics": [
+     {
+      "code": "delimited-table-malformed",
+      "severity": "error",
+      "channel": "parse"
+     },
+     {
+      "code": "unclosed-code-fence",
+      "severity": "error",
+      "channel": "parse"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8208",
+   "clauses": [
+    "C2-B-209",
+    "C2-B-181",
+    "C2-H-056"
+   ],
+   "why": "C2-B-209: The head of a delimited table is its first row unless `header-rows` gives a count (C2-B-210).",
+   "summary": "the empty field of an unclosed quote renders as a column header (carve#8294)",
+   "kind": "render",
+   "input": "{table}\n```csv\n\"",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <thead>\n    <tr><th scope=\"col\"></th></tr>\n  </thead>\n</table>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8209",
+   "clauses": [
+    "C2-W-066",
+    "C2-B-181",
+    "C2-B-226"
+   ],
+   "why": "C2-W-066: and so is an empty cell that is the only cell of the last row, which an empty line would drop (C2-B-226)",
+   "summary": "an unclosed quote as the last record becomes a quoted empty field (carve#8295)",
+   "kind": "format",
+   "input": "{table}\n```csv\n\"",
+   "options": {},
+   "expected": {
+    "carve": "{table}\n```csv\n\"\"\n```\n",
+    "diagnostics": [
+     {
+      "code": "delimited-table-malformed",
+      "severity": "error",
+      "channel": "parse"
+     },
+     {
+      "code": "unclosed-code-fence",
+      "severity": "error",
+      "channel": "parse"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
