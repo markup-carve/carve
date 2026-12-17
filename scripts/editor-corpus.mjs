@@ -172,7 +172,7 @@ export function judge(input, row, expected) {
   if (row.saved2 !== row.saved) problems.push(`second save: got ${JSON.stringify(row.saved2)} after ${JSON.stringify(row.saved)}`)
   const ignored = ignoredOf(row)
   if (expected && !same(ignored, expected.ignored)) problems.push(`ignored attributes: got ${JSON.stringify(ignored)}, frozen ${JSON.stringify(expected.ignored)}`)
-  const before = view(input.doc, ignoredMap(ignored))
+  const before = view(input.reload ?? input.doc, ignoredMap(ignored))
   const after = view(row.reloaded)
   if (textLength(after) !== textLength(input.doc)) problems.push(`text length: ${textLength(input.doc)} saved, ${textLength(after)} reloaded`)
   if (!same(markCounts(after), markCounts(input.doc))) problems.push(`marks: ${JSON.stringify(markCounts(input.doc))} saved, ${JSON.stringify(markCounts(after))} reloaded`)

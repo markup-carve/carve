@@ -136,10 +136,40 @@ function documents() {
   return out
 }
 
+// An edit can invalidate a loaded block role. Pin the reloaded document too when the
+// source normalizes the edited value or wraps a top-level image in a paragraph (#8301).
+function mediaEdits() {
+  const cases = []
+  const image = alt => ({ type: 'image', attrs: { src: '/u', alt } })
+  const media = (role, atom) => ({ ...p(atom), attrs: { carve: { role } } })
+  const add = (name, block, reload) => cases.push({
+    id: 'media/' + name, doc: doc(block), ...(reload ? { reload: doc(reload) } : {})
+  })
+  const wrapped = image('a\nb')
+  const paragraph = media('image', wrapped)
+  add('standalone', paragraph)
+  add('block-image', wrapped, p(wrapped))
+  add('quote', { type: 'blockquote', content: [paragraph] })
+  add('item', { type: 'bulletList', content: [{ type: 'listItem', content: [paragraph] }] })
+  const inline = atom => p(text('x '), atom, text(' y'))
+  add('inline', inline(image('a \r\n\t\nb')), inline(wrapped))
+  const figure = atom => ({ type: 'carveCaptioned', content: [
+    media('image', atom), { type: 'carveCaption', content: [p(text('C'))] }
+  ] })
+  const table = atom => ({ type: 'table', content: [
+    row(cell('tableHeader', p(text('h')))), row(cell('tableCell', p(atom)))
+  ] })
+  add('caption', figure(wrapped), figure(image('a b')))
+  add('cell', table(wrapped), table(image('a b')))
+  add('display-math', media('math', { type: 'carveMath', attrs: { value: 'a\nb', display: true } }))
+  return cases
+}
+
 export function generate() {
   const cases = []
   const add = (id, d, mapping) => cases.push(mapping ? { id, doc: d, mapping } : { id, doc: d })
   for (const [id, d] of Object.entries(documents())) add(`doc/${id}`, d, hostMapping)
+  cases.push(...mediaEdits())
   const runs = inlineRuns()
   for (const [where, build] of Object.entries(containers())) {
     for (const [name, content] of Object.entries(runs)) {
