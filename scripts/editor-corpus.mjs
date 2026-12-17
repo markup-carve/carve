@@ -119,6 +119,8 @@ export function view(node, ignored = new Map(), path = '') {
     const content = []
     node.content.forEach((child, index) => {
       const item = view(child, ignored, `${path}/content/${index}`)
+      // A figure's image or formula stands in a `paragraph` or, from the newer Tiptap kit, in a `carveMedia`.
+      if (node.type === 'carveCaptioned' && index === 0 && item.type === 'carveMedia') item.type = 'paragraph'
       const last = content[content.length - 1]
       if (item.type === 'text' && last?.type === 'text' && JSON.stringify(last.marks) === JSON.stringify(item.marks)) last.text += item.text
       else content.push(item)
