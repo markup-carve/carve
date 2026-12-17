@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-17T12:02:18.065Z",
+  "generatedAt": "2026-12-17T12:39:31.345Z",
   "engineHeads": {
     "carve-js": "17a9bd224feedf1df13dedb8a43dc7fc896d7e5f",
-    "carve-php": "f4eb58765fc2592ed4d3cf4e795fded2ec2fcf08",
-    "carve-rs": "9265bd6bf038f3d8f399029e3a77fe5970da294d"
+    "carve-php": "567cbbbca40a6f09cf83fbcec8a2c58dc561885a",
+    "carve-rs": "de143e86ef787ce19616e00b05cb25c00f2f8582"
   },
   "areas": [
     "render",
@@ -117,18 +117,18 @@
     },
     "carve-php": {
       "render": {
-        "pass": 963,
-        "fail": 3,
+        "pass": 966,
+        "fail": 0,
         "unsupported": 0,
         "total": 966,
-        "rate": 99.69
+        "rate": 100
       },
       "import": {
-        "pass": 405,
-        "fail": 8,
+        "pass": 413,
+        "fail": 0,
         "unsupported": 0,
         "total": 413,
-        "rate": 98.06
+        "rate": 100
       },
       "export": {
         "pass": 16,
@@ -194,28 +194,28 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 187,
-        "fail": 1,
+        "pass": 188,
+        "fail": 0,
         "unsupported": 0,
         "total": 188,
-        "rate": 99.47
+        "rate": 100
       },
       "upgrade": null
     },
     "carve-rs": {
       "render": {
-        "pass": 963,
-        "fail": 3,
+        "pass": 966,
+        "fail": 0,
         "unsupported": 0,
         "total": 966,
-        "rate": 99.69
+        "rate": 100
       },
       "import": {
-        "pass": 405,
-        "fail": 8,
+        "pass": 413,
+        "fail": 0,
         "unsupported": 0,
         "total": 413,
-        "rate": 98.06
+        "rate": 100
       },
       "export": {
         "pass": 16,
@@ -281,11 +281,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 187,
-        "fail": 1,
+        "pass": 188,
+        "fail": 0,
         "unsupported": 0,
         "total": 188,
-        "rate": 99.47
+        "rate": 100
       },
       "upgrade": null
     }
