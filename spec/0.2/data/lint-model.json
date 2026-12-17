@@ -503,6 +503,14 @@
       ]
     },
     {
+      "name": "glob_slash",
+      "type": "boolean",
+      "means": "A slash occurs inside the strong span outside the protected content of C2-W-107.",
+      "clauses": [
+        "C2-W-107"
+      ]
+    },
+    {
       "name": "has_attrs",
       "type": "boolean",
       "means": "the node has attached attributes in its parsed tree record; false for a node without attrs and for a text run",
@@ -565,7 +573,7 @@
       "name": "template_text",
       "type": "text",
       "base": "start",
-      "means": "The text run with opening braces in balanced double-brace regions and of repeated bare slots in paragraph text replaced by spaces. A slot is a single brace pair around [A-Za-z_][A-Za-z0-9_-]*. Count across soft breaks and intervening inline nodes, excluding attached attributes and verbatim content.",
+      "means": "The text run with opening braces in balanced double-brace regions and of repeated standalone bare slots in paragraph text replaced by spaces. A slot glued to another attribute block is part of the run and is never masked separately. A slot is a single brace pair around [A-Za-z_][A-Za-z0-9_-]*. Count across soft breaks and intervening inline nodes, excluding attached attributes and verbatim content.",
       "clauses": [
         "C2-W-141"
       ]
@@ -9138,12 +9146,7 @@
           {
             "any": [
               {
-                "contains": [
-                  {
-                    "f": "text"
-                  },
-                  "/"
-                ]
+                "f": "glob_slash"
               },
               {
                 "all": [
@@ -17948,7 +17951,21 @@
                             {
                               "slice": [
                                 {
-                                  "f": "text"
+                                  "lookup": {
+                                    "over": "line",
+                                    "key": true,
+                                    "value": true,
+                                    "before": true,
+                                    "from": {
+                                      "add": [
+                                        {
+                                          "match": "d"
+                                        },
+                                        1
+                                      ]
+                                    },
+                                    "field": "raw_body"
+                                  }
                                 },
                                 0,
                                 {
@@ -17957,7 +17974,21 @@
                                       "match": "d"
                                     },
                                     {
-                                      "f": "start"
+                                      "lookup": {
+                                        "over": "line",
+                                        "key": true,
+                                        "value": true,
+                                        "before": true,
+                                        "from": {
+                                          "add": [
+                                            {
+                                              "match": "d"
+                                            },
+                                            1
+                                          ]
+                                        },
+                                        "field": "body_start"
+                                      }
                                     }
                                   ]
                                 }
@@ -18010,7 +18041,7 @@
                                       "value": true,
                                       "after": true,
                                       "from": {
-                                        "f": "end"
+                                        "v": "last_start"
                                       },
                                       "field": "leaf_start"
                                     }

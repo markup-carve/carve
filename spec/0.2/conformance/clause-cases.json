@@ -73304,7 +73304,8 @@
       "channel": "lint",
       "severity": "warning"
      }
-    ]
+    ],
+    "diagnosticsComplete": true
    },
    "from": []
   },
@@ -142683,6 +142684,88 @@
      {
       "code": "unclosed-inline-emphasis"
      }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8286",
+   "clauses": [
+    "C2-W-107",
+    "C2-W-106"
+   ],
+   "why": "Catalog unclosed-inline-emphasis: For slash only, skip a slash immediately after `](` or followed to paragraph end by one ASCII word segment (letters, digits or underscore), optional sentence punctuation and trailing whitespace.",
+   "summary": "A continuation starts with strong text",
+   "kind": "lint",
+   "input": "Use /this\n*phrase* here.\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-inline-emphasis"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8287",
+   "clauses": [
+    "C2-W-107",
+    "C2-W-106"
+   ],
+   "why": "Catalog glob-shaped-strong: Require a slash inside the span or a closing star immediately preceded by a comma or whitespace and followed by a dot and an ASCII letter or digit.",
+   "summary": "A destination is not glob content",
+   "kind": "lint",
+   "input": "*.NET [docs](/guide)*\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "glob-shaped-strong"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8288",
+   "clauses": [
+    "C2-W-107",
+    "C2-W-106"
+   ],
+   "why": "Catalog unattached-inline-attribute: Skip candidates inside balanced double braces. In a paragraph with at least two bare identifier slots, skip each such slot. Classes, IDs and assignments outside double braces still qualify.",
+   "summary": "A glued run remains one finding",
+   "kind": "lint",
+   "input": "x {.foo}{page}{#id} of {pages}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unattached-inline-attribute",
+      "column": 3,
+      "line": 1,
+      "endLine": 1,
+      "endColumn": 20
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8289",
+   "clauses": [
+    "C2-W-107",
+    "C2-W-106"
+   ],
+   "why": "Catalog unclosed-inline-emphasis: For slash only, skip a slash immediately after `](` or followed to paragraph end by one ASCII word segment (letters, digits or underscore), optional sentence punctuation and trailing whitespace.",
+   "summary": "A reference ends before a parenthesized path",
+   "kind": "lint",
+   "input": "[x][y](/health now\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "unclosed-inline-emphasis"
     ]
    },
    "from": []

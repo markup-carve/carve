@@ -1263,7 +1263,7 @@ The baseline versions of `carve-js`, `carve-php` and `carve-rs` all start a seco
 
 ## Engine gaps for lint defaults and contextual checks
 
-The baseline versions of `carve-js`, `carve-php` and `carve-rs` still enable the style checks in CC-8264 to CC-8271. They report comparisons in CC-8272, product names in CC-8274, parenthetical words in CC-785, CC-1477, CC-1478 and CC-8276, equal alignments in CC-2009 and CC-8278, template slots in CC-8279 and CC-8280, and path slashes in CC-964, CC-1739, CC-8283 and CC-8284.
+The baseline versions of `carve-js`, `carve-php` and `carve-rs` still enable the style checks in CC-8264 to CC-8271. They report comparisons in CC-8272, product names in CC-8274, parenthetical words in CC-785, CC-1477, CC-1478 and CC-8276, equal alignments in CC-2009 and CC-8278, template slots in CC-8279 and CC-8280, and path slashes in CC-964, CC-1739, CC-8283, CC-8284 and CC-8289. The baseline engines also report a protected slash in CC-8287 and the second bare slot in CC-8288.
 
 ## Engine gaps for comment-shaped emphasis
 

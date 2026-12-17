@@ -1995,7 +1995,6 @@ Severity `warning`, on by default. Reports each directive with a section and no 
 ```txt
 $ carve lint doc.crv
 doc.crv:1:1: warning reserved-syntax This "{{ #a }}" is reserved and renders as literal text. Write \{{ to keep the text.
-doc.crv:1:2: hint unattached-inline-attribute This attribute block is attached to nothing and renders as text. Glue it to a span, link or code span, or escape the brace.
 ```
 
 ### `semantic-attribute-outside-span`
@@ -2336,12 +2335,12 @@ Severity `hint`, on by default. Reports a valid attribute block, or a run of glu
 
 <!-- carve-sample {"lint":"shows unattached-inline-attribute"} -->
 ```crv
-{{#if}}
+Use {.class} here.
 ```
 
 ```txt
 $ carve lint doc.crv
-doc.crv:1:2: hint unattached-inline-attribute This attribute block is attached to nothing and renders as text. Glue it to a span, link or code span, or escape the brace.
+doc.crv:1:5: hint unattached-inline-attribute This attribute block is attached to nothing and renders as text. Glue it to a span, link or code span, or escape the brace.
 ```
 
 ### `unclosed-braced-comment`
