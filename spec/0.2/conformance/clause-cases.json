@@ -140814,6 +140814,35 @@
     "html": "<table>\n  <thead>\n    <tr><th scope=\"col\"></th></tr>\n  </thead>\n</table>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8209",
+   "clauses": [
+    "C2-W-066",
+    "C2-B-181",
+    "C2-B-226"
+   ],
+   "why": "C2-W-066: and so is an empty cell that is the only cell of the last row, which an empty line would drop (C2-B-226)",
+   "summary": "an unclosed quote as the last record becomes a quoted empty field (carve#8295)",
+   "kind": "format",
+   "input": "{table}\n```csv\n\"",
+   "options": {},
+   "expected": {
+    "carve": "{table}\n```csv\n\"\"\n```\n",
+    "diagnostics": [
+     {
+      "code": "delimited-table-malformed",
+      "severity": "error",
+      "channel": "parse"
+     },
+     {
+      "code": "unclosed-code-fence",
+      "severity": "error",
+      "channel": "parse"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }

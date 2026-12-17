@@ -1271,3 +1271,4 @@ The baseline versions of `carve-js`, `carve-php` and `carve-rs` report one match
 - The `carve-php` baseline braces the emphasis after a strong closes early in CC-8206 (#8292).
 - The `carve-php` baseline drops the empty quoted record from the tree in CC-8207 (#8293).
 - The `carve-php` baseline omits the header row from the rendered table in CC-8208 (#8294).
+- The `carve-php` baseline omits the quoted empty field from the formatted fence in CC-8209 (#8295).
