@@ -31204,6 +31204,8 @@
    },
    "args": [
     "lint",
+    "--rules",
+    "{\"heading-marker-mixed\":\"on\"}",
     "a.crv"
    ],
    "options": {},
@@ -60344,6 +60346,8 @@
    "args": [
     "lint",
     "--strict",
+    "--rules",
+    "{\"heading-marker-mixed\":\"on\"}",
     "a.crv"
    ],
    "options": {},
