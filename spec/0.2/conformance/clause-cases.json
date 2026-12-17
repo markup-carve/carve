@@ -139620,6 +139620,65 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8177",
+   "clauses": [
+    "C2-A-216",
+    "C2-H-082",
+    "C2-W-138"
+   ],
+   "why": "C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
+   "summary": "a denied autolink names its href (carve-js#6627)",
+   "kind": "render",
+   "input": "<javascript:b>\n",
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">javascript:b</a></p>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "path": "/children/0/children/0/href",
+      "line": 1,
+      "column": 2,
+      "endLine": 1,
+      "endColumn": 14,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8178",
+   "clauses": [
+    "C2-W-011",
+    "C2-W-138"
+   ],
+   "why": "C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "a lost final CR in a definition highlights the destination (carve#8276)",
+   "kind": "format",
+   "input": "[k]: u\r",
+   "options": {},
+   "expected": {
+    "carve": "[k]: u\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/href",
+      "line": 1,
+      "column": 6,
+      "endLine": 1,
+      "endColumn": 8,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
