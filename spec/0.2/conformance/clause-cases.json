@@ -139679,6 +139679,40 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8175",
+   "clauses": [
+    "C2-W-125"
+   ],
+   "why": "C2-W-125: Six: where a text character directly behind a node would lengthen that node, it gets the backslash, as a backtick behind a code span and a name character behind a mention or a tag",
+   "summary": "an escaped hyphen keeps the closing underscore out of a tag (carve-js#6620)",
+   "kind": "format",
+   "input": "{_#t\\-_}\n",
+   "options": {},
+   "expected": {
+    "carve": "{_#t\\-_}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8176",
+   "clauses": [
+    "C2-W-125"
+   ],
+   "why": "C2-W-125: Four: where a hyphen run starts with a dash of the tree and ends in text, the first hyphen behind the dash gets it",
+   "summary": "a text hyphen after four en dashes stays separate inside emphasis (carve-js#6620)",
+   "kind": "format",
+   "input": "{/#tag --------\\-/} q\n",
+   "options": {},
+   "expected": {
+    "carve": "{/#tag --------\\-/} q\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
