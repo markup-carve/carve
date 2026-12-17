@@ -139715,7 +139715,8 @@
    "options": {},
    "expected": {
     "carve": "{_#t\\-_}\n",
-    "diagnostics": []
+    "diagnostics": [],
+    "diagnosticsComplete": true
    },
    "from": []
   },
@@ -139786,7 +139787,8 @@
    "options": {},
    "expected": {
     "carve": "{/#tag --------\\-/} q\n",
-    "diagnostics": []
+    "diagnostics": [],
+    "diagnosticsComplete": true
    },
    "from": []
   }
