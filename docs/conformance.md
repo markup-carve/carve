@@ -105,14 +105,14 @@ expectation against the text. Here is a case from `clause-cases.json`:
 ```json
 {
   "id": "CC-004",
-  "clauses": ["C2-B-225", "C2-B-105"],
-  "why": "C2-B-225: Where it is not a space, a valid attribute block there is an attribute block (C2-B-105), and any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
-  "summary": "attribute block glued to div name not applied",
+  "clauses": ["C2-B-254", "C2-B-255"],
+  "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). C2-B-255: They are attributes of the block wherever a rule reads those of its attribute lines",
+  "summary": "attribute block glued to div name applied",
   "input": "::: word{k=v}\ntext\n:::",
   "options": {},
   "expected": {
-    "html": "<div class=\"word\">\n  <p>text</p>\n</div>",
-    "children": [{"type": "div", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "text"}]}], "attrs": {"classes": ["word"]}}]
+    "html": "<div class=\"word\" k=\"v\">\n  <p>text</p>\n</div>",
+    "children": [{"type": "div", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "text"}]}], "attrs": {"classes": ["word"], "keyValues": [["k", "v"]]}}]
   },
   "from": ["js:R4", "php:R4", "rs:R4"]
 }
@@ -120,23 +120,21 @@ expectation against the text. Here is a case from `clause-cases.json`:
 
 The input is this source:
 
-<!-- carve-sample {"lint":"the case input glues an attribute block to a div name, which lint reports","fmtSkip":"fmt drops the glued brace block, which is what the case is about"} -->
-```crv
+```text
 ::: word{k=v}
 text
 :::
 ```
 
 ```html
-<div class="word">
+<div class="word" k="v">
   <p>text</p>
 </div>
 ```
 
-The attribute block glued to the div name is part of the name's further words,
-not attributes, so the div gets the class `word` and no `k`. `carve lint`
-reports the glued block as `fence-opener-fallback`, and `carve fmt` writes the
-opener as `::: word`. `from` names the
+The attribute block that ends the opener belongs to the div, so the div gets the
+class `word` and the key `k`. `carve fmt` writes the block on the line above the
+opener. `from` names the
 engine test files the case was merged from; it is empty for a case written from
 the clauses alone.
 

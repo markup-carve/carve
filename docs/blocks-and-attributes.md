@@ -14,7 +14,7 @@ An attribute block `{…}` adds an id, classes or other HTML attributes to an el
 | Inline element (span, link, emphasis, code span, …) | glued to the end of the element, with no space |
 | List item or table cell | glued to the item marker or the cell pipe |
 
-A block never takes attributes on a line below it or at the end of its own line.
+A block never takes attributes on a line below it. Only a fence line can also hold them at its own end; see [Attributes on a fence line](#fence-line-attributes).
 
 ### Quick reference
 
@@ -219,7 +219,7 @@ A caption continues on lines indented past its `^`. An unindented line below it 
 
 ### Code blocks: line numbers, titles and highlighting {#code-blocks}
 
-A code block takes its attributes on the line above the fence, and they go onto the rendered `<pre>`. The fence line holds only the language, glued to the backticks, then an optional quoted header and an optional bracketed label, in that order.
+A code block takes its attributes on the line above the fence, and they go onto the rendered `<pre>`. The fence line holds the language, glued to the backticks, then an optional quoted header, an optional bracketed label and optional attributes, in that order.
 
 ::: compare
 ````crv
@@ -261,7 +261,7 @@ echo "ok";
 
 Since 0.2.2, `carve lint --fix` moves recognized line options such as `` ```js {1,3} showLineNumbers=42 `` to `{.line-numbers data-highlight=1,3 data-line-start=42}` above the fence. It keeps existing attribute keys and leaves unknown info words for review. The [Markdown migration guide](./migrate-from-markdown) lists the supported spellings.
 
-The fence line takes nothing else. A brace block or a line range after the language, as in `` ```js {1,3} ``, is not Carve syntax. The fence still opens with that language, the extra words are dropped, and `carve lint` reports `fence-title-syntax`:
+The fence line may end with one attribute block, as in `` ```js "app.js" {.line-numbers} ``; see [Attributes on a fence line](#fence-line-attributes). It takes nothing else. A line range after the language, as in `` ```js {1,3} ``, is not Carve syntax. The fence still opens with that language, the extra words are dropped, and `carve lint` reports `fence-title-syntax`:
 
 <!-- carve-sample {"lint":"shows a line range on the fence line","fmtSkip":"fmt drops the invalid fence metadata"} -->
 ::: compare
@@ -276,7 +276,7 @@ const a = 1;
 ```
 :::
 
-The same applies to a header without quotes, or a label before the header. Put attributes on the line above, like any other block.
+The same applies to a header without quotes, or a label before the header.
 
 A code include does not set the start for you. With `@lines:4-5`, write the first selected line yourself:
 
@@ -333,7 +333,7 @@ This is meant for instructional code changes. Use a regular `diff` fence for a c
 
 ### Container fences: titles and labels
 
-A `:::` fence line takes the same two metadata parts as a code fence, after the type word and in the same order: an optional quoted `"header"` and an optional bracketed `[label]`. This is the one-line way to title an admonition:
+A `:::` fence line takes the same parts as a code fence, after the type word and in the same order: an optional quoted `"header"`, an optional bracketed `[label]` and optional [attributes](#fence-line-attributes). This is the one-line way to title an admonition:
 
 :::: compare
 ```crv
@@ -360,7 +360,7 @@ Header and label together: header first, label second.
 
 Two strictness rules:
 
-- The header must use straight double quotes. A bare title (`::: note Custom Title`), typographic quotes or a brace block after the type word are not metadata. The container still opens, the extra words are dropped, and `carve lint` reports `fence-title-syntax` (or `fence-opener-fallback` for a glued brace block such as `::: note{.x}`). A type word may be glued to the colons: `:::note` opens the same admonition as `::: note`, and `carve fmt` writes the spaced form. A title or label glued to the colons (`:::[x]`) opens nothing, and the line stays paragraph text.
+- The header must use straight double quotes. A bare title (`::: note Custom Title`) or a title in typographic quotes is not metadata. The container still opens, the extra words are dropped, and `carve lint` reports `fence-title-syntax`. A type word may be glued to the colons: `:::note` opens the same admonition as `::: note`, and `carve fmt` writes the spaced form. A title or label glued to the colons (`:::[x]`) opens nothing, and the line stays paragraph text.
 - The quoted header is the only thing that produces the visible `<p class="admonition-title">`. A `title` key on the attribute line above is an ordinary HTML `title` attribute (a hover tooltip), as on any block.
 
 <!-- carve-sample {"lint":"shows a title without quotes","fmtSkip":"fmt drops the bare words"} -->
@@ -997,9 +997,31 @@ A description gets `<p>` elements once it holds more than one block. A blank lin
 ```
 :::
 
+### Attributes on a fence line {#fence-line-attributes}
+
+The opening line of a code fence, or of a `:::` container with a name or without one, may also end with an attribute block, as in Pandoc and in the directive syntax of remark:
+
+```text
+::: {.warning}
+A div with the class `warning`.
+:::
+
+::: note "Read first" [Setup] {#start .wide}
+Title, label and attributes, in that order.
+:::
+```
+
+- The block comes last, glued or after a space. Several glued blocks, as in `{.a}{.b}`, count as one. With anything else behind it, it is dropped with that text, and `carve lint` reports `fence-title-syntax`.
+- It merges after an attribute line above the fence: classes add up, and the id and the keys on the fence line win.
+- It sets attributes only. `::: {.warning}` is a plain div with a class; write `::: warning` for the admonition. `` ``` {.python} `` is a code block with a class and no language; write `` ```python ``.
+- `carve fmt` moves the block to the line above, which is the canonical spelling.
+- `:::{.warning}`, with no space and no name, is text. A raw fence (`` ```=html ``) and the sigil forms `::: |`, `::: \` and `::: >` take their attributes only on the line above.
+
+Carve 0.2.2 and earlier open the block, drop the attributes and report them. Use the line above when a document has to work there too.
+
 ## The one outlier: list items {#list-items}
 
-Every block takes its attributes on the line above, and every inline element takes them glued after, with one exception: a list item's attribute block abuts its marker.
+Every block takes its attributes on the line above (a fence line can also hold them itself), and every inline element takes them glued after, with one exception: a list item's attribute block abuts its marker.
 
 An attribute line above a list attaches to the list, not to an item:
 
@@ -1076,6 +1098,6 @@ The glued form is the only way to reach the `<li>` element itself. For a task it
 
 A description mark and a term mark take no glued brace block: `:{.c}` and `::{.c}` are not marks, so the line is text. Attribute a description list from the line above it.
 
-The `:::` type word that picks an admonition or a div, as in `::: note`, is about block type, not attributes; a div takes its attributes on the line above like any block. See [Examples: admonitions](/examples/extensions#admonitions).
+The `:::` type word that picks an admonition or a div, as in `::: note`, is about block type, not attributes; a div takes its attributes on the line above like any block, or at the end of its opener. See [Examples: admonitions](/examples/extensions#admonitions).
 
 **Specification (external):** [attribute lines](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#attribute-lines) (C2-B-090 to C2-B-106), [task items](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#task-items), [tightness](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#tightness), [fences](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#fences-divs-and-comment-blocks), [fence openers and titles](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#the-fence-opener-and-titles), [sigil divs](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#sigil-divs), [captions](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#captions), [tables](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md#tables), [inline attribute blocks](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md#attribute-blocks), [HTML attributes](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md#attributes) (C2-H-009 to C2-H-015), [headings and sections](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md#paragraphs-headings-and-sections), [code and raw content](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md#code-and-raw-content) (C2-H-206, C2-H-211 to C2-H-213), [inline elements](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md#inline-elements) (C2-H-075, C2-H-076), [standard extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md#standard-extension-tabs) (C2-X-039 to C2-X-066).

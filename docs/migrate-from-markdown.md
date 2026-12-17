@@ -140,7 +140,7 @@ def hello():
 
 One space before the language is also accepted, and `carve fmt` removes it. Tilde fences (`~~~`) are not fences in 0.2; convert them to backticks.
 
-The text after the opening backticks has a fixed order: an optional language, then an optional `"title"`, then an optional `[label]`. Markdown metadata such as `js {1,3}` or `js title="x"` still opens a `js` code block, and the extra words are dropped. Move a title into the quoted header, ` ```js "x" `, and attributes onto the line above the fence.
+The text after the opening backticks has a fixed order: an optional language, then an optional `"title"`, then an optional `[label]`, then optional attributes in braces. Markdown metadata such as `js {1,3}` or `js title="x"` still opens a `js` code block, and the extra words are dropped. Move a title into the quoted header, ` ```js "x" `, and other options into attributes.
 
 ## Tables
 
@@ -285,6 +285,8 @@ The quoted header renders as the admonition's title.
 VitePress and Docusaurus accept an unquoted title such as `::: tip Custom Title`. Carve does not take it as a title: the container still opens, `carve lint` reports `fence-title-syntax`, and the words are dropped. Typographic quotation marks such as `“Custom Title”` are not accepted either.
 
 A copied code fence such as `` ```js {1,3} `` loses its line highlights when parsed directly. Since 0.2.2, `carve lint --fix` moves recognized `{1,3-5}`, `showLineNumbers`, `showLineNumbers=42`, `showLineNumbers{42}`, `:line-numbers` and `:line-numbers=42` options to a preceding attribute line, using `data-highlight`, `.line-numbers` and `data-line-start`. Existing attribute keys take precedence; other info words still need manual review. Markdown and GFM import use the same mapping.
+
+Attributes in braces at the end of a fence line, as Pandoc and remark write them, are Carve syntax after 0.2.2: `::: {.card}` and `` ```python {.numberLines} `` keep them. In `` ``` {.python} `` Pandoc reads the class as the language and Carve does not, so write `` ```python ``. See [Attributes on a fence line](./blocks-and-attributes#fence-line-attributes).
 
 ### Attributes
 

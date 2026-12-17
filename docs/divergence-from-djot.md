@@ -530,6 +530,7 @@ Djot makes this item loose and wraps `a` and `c` in `<p>`. Carve 0.1 loosened it
 | `---` on line 1 is a break | it opens frontmatter | C2-B-161. |
 | `~~~` opens a code block | text | C2-B-108. |
 | `` ``` a b `` with spaces in the info is inline code | a code block with language `a`; lint reports the extra words | C2-B-122. |
+| `::: note {.x}` is text, and `` ``` python {.x} `` is inline code | a div and a code block with the class `x` | C2-B-254. |
 | a colon fence shorter than the open div is text | it opens a nested div | C2-B-108. |
 | `:::` closes every open div | it closes the innermost one | C2-B-109. |
 | `::: note` is `<div class="note">` | `<aside class="admonition note">` for `danger`, `example`, `info`, `note`, `quote`, `success`, `tip` and `warning` | C2-H-154. |

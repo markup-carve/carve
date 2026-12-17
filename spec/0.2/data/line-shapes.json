@@ -285,6 +285,15 @@
               {
                 "part": "optional",
                 "sequence": [{ "part": "space", "min": 1 }, { "part": "ref", "ref": "bracket_label" }]
+              },
+              {
+                "part": "optional",
+                "sequence": [
+                  { "part": "optional", "sequence": [{ "part": "space", "min": 1 }] },
+                  { "part": "ref", "ref": "brace_blocks" },
+                  { "part": "trailing_whitespace" },
+                  { "part": "end" }
+                ]
               }
             ],
             [
@@ -296,6 +305,15 @@
               {
                 "part": "optional",
                 "sequence": [{ "part": "space", "min": 1 }, { "part": "ref", "ref": "bracket_label" }]
+              },
+              {
+                "part": "optional",
+                "sequence": [
+                  { "part": "optional", "sequence": [{ "part": "space", "min": 1 }] },
+                  { "part": "ref", "ref": "brace_blocks" },
+                  { "part": "trailing_whitespace" },
+                  { "part": "end" }
+                ]
               }
             ],
             [
@@ -308,11 +326,35 @@
               {
                 "part": "optional",
                 "sequence": [{ "part": "space", "min": 1 }, { "part": "ref", "ref": "bracket_label" }]
+              },
+              {
+                "part": "optional",
+                "sequence": [
+                  { "part": "optional", "sequence": [{ "part": "space", "min": 1 }] },
+                  { "part": "ref", "ref": "brace_blocks" },
+                  { "part": "trailing_whitespace" },
+                  { "part": "end" }
+                ]
               }
             ],
             [
               { "part": "space", "min": 1 },
-              { "part": "ref", "ref": "bracket_label" }
+              { "part": "ref", "ref": "bracket_label" },
+              {
+                "part": "optional",
+                "sequence": [
+                  { "part": "optional", "sequence": [{ "part": "space", "min": 1 }] },
+                  { "part": "ref", "ref": "brace_blocks" },
+                  { "part": "trailing_whitespace" },
+                  { "part": "end" }
+                ]
+              }
+            ],
+            [
+              { "part": "space", "min": 1 },
+              { "part": "ref", "ref": "brace_blocks" },
+              { "part": "trailing_whitespace" },
+              { "part": "end" }
             ],
             [
               { "part": "space", "min": 1 },
@@ -321,7 +363,7 @@
           ]
         }
       ],
-      "clauses": ["C2-B-108", "C2-B-119", "C2-B-122", "C2-B-126", "C2-B-196", "C2-B-189"]
+      "clauses": ["C2-B-108", "C2-B-119", "C2-B-122", "C2-B-126", "C2-B-196", "C2-B-189", "C2-B-254"]
     },
     {
       "name": "leaf_extension",
@@ -435,6 +477,15 @@
               {
                 "part": "optional",
                 "sequence": [{ "part": "space", "min": 1 }, { "part": "ref", "ref": "bracket_label" }]
+              },
+              {
+                "part": "optional",
+                "sequence": [
+                  { "part": "optional", "sequence": [{ "part": "space", "min": 1 }] },
+                  { "part": "ref", "ref": "brace_blocks" },
+                  { "part": "trailing_whitespace" },
+                  { "part": "end" }
+                ]
               }
             ],
             [
@@ -445,15 +496,36 @@
               {
                 "part": "optional",
                 "sequence": [{ "part": "space", "min": 1 }, { "part": "ref", "ref": "bracket_label" }]
+              },
+              {
+                "part": "optional",
+                "sequence": [
+                  { "part": "optional", "sequence": [{ "part": "space", "min": 1 }] },
+                  { "part": "ref", "ref": "brace_blocks" },
+                  { "part": "trailing_whitespace" },
+                  { "part": "end" }
+                ]
               }
             ],
-            [{ "part": "ref", "ref": "bracket_label" }],
+            [
+              { "part": "ref", "ref": "bracket_label" },
+              {
+                "part": "optional",
+                "sequence": [
+                  { "part": "optional", "sequence": [{ "part": "space", "min": 1 }] },
+                  { "part": "ref", "ref": "brace_blocks" },
+                  { "part": "trailing_whitespace" },
+                  { "part": "end" }
+                ]
+              }
+            ],
+            [{ "part": "ref", "ref": "brace_blocks" }, { "part": "trailing_whitespace" }, { "part": "end" }],
             []
           ]
         }
       ],
       "excludes": ["backtick_in_info_string_of_backtick_run"],
-      "clauses": ["C2-B-108", "C2-B-116", "C2-B-117", "C2-B-118", "C2-B-122", "C2-B-189"]
+      "clauses": ["C2-B-108", "C2-B-116", "C2-B-117", "C2-B-118", "C2-B-122", "C2-B-189", "C2-B-254"]
     },
     {
       "name": "attribute_line",
@@ -519,7 +591,7 @@
       "file": "attribute-block.json",
       "min": 1,
       "glued": true,
-      "clauses": ["C2-B-090", "C2-B-093", "C2-B-193"]
+      "clauses": ["C2-B-090", "C2-B-093", "C2-B-193", "C2-B-254"]
     },
     {
       "name": "bracket_label",
