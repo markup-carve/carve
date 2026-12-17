@@ -8,6 +8,12 @@ Carve 0.2.0 was released on 4 December 2026. The text of `spec/0.2/` at tag `0.2
 
 In CC-8291 the pinned JavaScript and PHP writers report the quote and code value when only the strong wrapper disappears. JavaScript also joins the code lines. C2-W-124 requires the wrapper path. See [#8319](https://github.com/markup-carve/carve/issues/8319).
 
+## Engine gaps for interrupted inline content
+
+The three pinned writers leave the row and star run bare in CC-8292 and CC-8293. CC-8294 checks the final line, which stays bare. See [#8321](https://github.com/markup-carve/carve/issues/8321).
+
+In CC-8290 the JavaScript writer on the readiness baseline drops the image without a diagnostic. The PHP writer reports the quote and code value. C2-W-124 requires the image path. See [carve-js #6642](https://github.com/markup-carve/carve-js/issues/6642).
+
 ## Engine gaps for hard breaks after text carets
 
 For [#8287](https://github.com/markup-carve/carve/issues/8287), the pinned Rust writer leaves the caret bare in CC-8192, CC-8193 and CC-8194. The pinned JavaScript and PHP writers pass those three cases. All three pinned writers miss the heading continuation in CC-8195. The pinned PHP writer also escapes the attached caption continuation in CC-8196. C2-W-146 requires the escape because the hard break writes a backslash.
@@ -92,13 +98,13 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `syntax-inline.md` | C2-I | 110 | 344 | 63 | 14 | 135 |
 | `ast.md` | C2-A | 212 | 661 | 76 | 3 | 0 |
 | `html.md` | C2-H | 219 | 973 | 63 | 6 | 87 |
-| `writer.md` | C2-W | 155 | 854 | 74 | 6 | 52 |
+| `writer.md` | C2-W | 155 | 856 | 74 | 6 | 52 |
 | `source-layout.md` | C2-L | 54 | 155 | 8 | 0 | 0 |
 | `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
 | `extensions.md` | C2-X | 87 | 374 | 28 | 0 | 0 |
 | `import-html.md` | C2-M | 104 | 448 | 29 | 1 | 69 |
 | `tooling.md` | C2-T | 83 | 554 | 42 | 0 | 0 |
-| **Total** | | **1,355** | **5,390** | **496** | **40** | **684** |
+| **Total** | | **1,355** | **5,392** | **496** | **40** | **684** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
