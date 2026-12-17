@@ -140720,6 +140720,23 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8206",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-088",
+    "C2-M-044"
+   ],
+   "why": "C2-W-069: Emphasis is written with `/` and strong with `*`.",
+   "summary": "an early strong closer leaves a following emphasis bare (carve#8292)",
+   "kind": "import",
+   "html": "<p><strong># Ha*{}/</strong> <em>b</em></p>",
+   "options": {},
+   "expected": {
+    "carve": "{*# Ha*{}/*} /b/\n"
+   },
+   "from": []
   }
 ]
 }

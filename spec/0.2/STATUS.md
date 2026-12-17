@@ -1268,3 +1268,4 @@ The baseline versions of `carve-js`, `carve-php` and `carve-rs` report one match
 ## Nightly fuzz cases (#8291 through #8295)
 
 - The `carve-rs` baseline loses the bracket kind after a probe in CC-8205 (#8291).
+- The `carve-php` baseline braces the emphasis after a strong closes early in CC-8206 (#8292).
