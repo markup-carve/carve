@@ -562,6 +562,15 @@
       ]
     },
     {
+      "name": "template_text",
+      "type": "text",
+      "base": "start",
+      "means": "The text run with opening braces in balanced double-brace regions and of repeated bare slots in paragraph text replaced by spaces. A slot is a single brace pair around [A-Za-z_][A-Za-z0-9_-]*. Count across soft breaks and intervening inline nodes, excluding attached attributes and verbatim content.",
+      "clauses": [
+        "C2-W-141"
+      ]
+    },
+    {
       "name": "text",
       "type": "text",
       "base": "start",
@@ -718,7 +727,7 @@
     {
       "name": "align_overlap",
       "type": "text",
-      "means": "for a table: the numbers of the columns, from 1 and joined by single spaces, where the column takes a horizontal alignment from `aligns` and the cell of the first head row carries a horizontal alignment mark",
+      "means": "for a table: the numbers of the columns, from 1 and joined by single spaces, where the column takes a horizontal alignment from `aligns` and the last horizontal header mark starting in that column differs from the entry",
       "clauses": [
         "C2-B-213",
         "C2-A-089"
@@ -818,7 +827,7 @@
     {
       "name": "valign_overlap",
       "type": "text",
-      "means": "for a table: the numbers of the columns, as `align_overlap` writes them, where the column takes a vertical alignment from `valigns`, the cell of the first head row carries a vertical alignment mark, and the column is not in `align_overlap`",
+      "means": "for a table: the numbers of the columns, as `align_overlap` writes them, where the column takes a vertical alignment from `valigns`, the last vertical header mark starting in that column differs from the entry, and the column is not in `align_overlap`",
       "clauses": [
         "C2-B-213",
         "C2-A-089"
@@ -2139,11 +2148,25 @@
       "report": [
         {
           "when": {
-            "in": [
+            "all": [
               {
-                "f": "leaf"
+                "in": [
+                  {
+                    "f": "leaf"
+                  },
+                  "text_leaves"
+                ]
               },
-              "text_leaves"
+              {
+                "not": {
+                  "matches": [
+                    {
+                      "f": "text"
+                    },
+                    "^>[0-9]"
+                  ]
+                }
+              }
             ]
           },
           "message": 0,
@@ -9103,11 +9126,79 @@
         "strong"
       ],
       "when": {
-        "matches": [
+        "all": [
           {
-            "f": "text"
+            "matches": [
+              {
+                "f": "text"
+              },
+              "^\\*\\.[\\s\\S]*\\*$"
+            ]
           },
-          "^\\*\\.[\\s\\S]*\\*$"
+          {
+            "any": [
+              {
+                "contains": [
+                  {
+                    "f": "text"
+                  },
+                  "/"
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "matches": [
+                      {
+                        "f": "text"
+                      },
+                      "[,\\s]\\*$"
+                    ]
+                  },
+                  {
+                    "matches": [
+                      {
+                        "slice": [
+                          {
+                            "lookup": {
+                              "over": "line",
+                              "key": true,
+                              "value": true,
+                              "before": true,
+                              "from": {
+                                "f": "end"
+                              },
+                              "field": "text"
+                            }
+                          },
+                          {
+                            "sub": [
+                              {
+                                "f": "end"
+                              },
+                              {
+                                "lookup": {
+                                  "over": "line",
+                                  "key": true,
+                                  "value": true,
+                                  "before": true,
+                                  "from": {
+                                    "f": "end"
+                                  },
+                                  "field": "start"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "^\\.[A-Za-z0-9]"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
         ]
       },
       "report": [
@@ -12303,7 +12394,7 @@
                       }
                     ]
                   },
-                  "[^)\\s]"
+                  "^(?:\\s*(?:[A-Za-z][A-Za-z0-9+.\\-]*:|#)|[^/]*/)"
                 ]
               }
             ]
@@ -16842,7 +16933,7 @@
       "each": {
         "matches": [
           {
-            "f": "text"
+            "f": "template_text"
           },
           "(?:^|[^\\\\])(?:\\\\\\\\)*(?<run>(?<blk>\\{[ \\t]*(?:[^{}\\s\"'\\\\]|\"(?:[^\"\\\\]|\\\\[\\s\\S])*\"|'(?:[^'\\\\]|\\\\[\\s\\S])*'|\\\\[\\s\\S])(?:[^{}\"'\\\\\\n]|\"(?:[^\"\\\\]|\\\\[\\s\\S])*\"|'(?:[^'\\\\]|\\\\[\\s\\S])*'|\\\\[\\s\\S])*\\})(?:\\{[ \\t]*(?:[^{}\\s\"'\\\\]|\"(?:[^\"\\\\]|\\\\[\\s\\S])*\"|'(?:[^'\\\\]|\\\\[\\s\\S])*'|\\\\[\\s\\S])(?:[^{}\"'\\\\\\n]|\"(?:[^\"\\\\]|\\\\[\\s\\S])*\"|'(?:[^'\\\\]|\\\\[\\s\\S])*'|\\\\[\\s\\S])*\\})*)"
         ]
@@ -17813,6 +17904,129 @@
                     0
                   ]
                 }
+              },
+              {
+                "any": [
+                  {
+                    "eq": [
+                      {
+                        "slice": [
+                          {
+                            "f": "text"
+                          },
+                          {
+                            "sub": [
+                              {
+                                "match": "d"
+                              },
+                              {
+                                "f": "start"
+                              }
+                            ]
+                          },
+                          {
+                            "sub": [
+                              {
+                                "match": "d",
+                                "at": "end"
+                              },
+                              {
+                                "f": "start"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "*"
+                    ]
+                  },
+                  {
+                    "not": {
+                      "any": [
+                        {
+                          "matches": [
+                            {
+                              "slice": [
+                                {
+                                  "f": "text"
+                                },
+                                0,
+                                {
+                                  "sub": [
+                                    {
+                                      "match": "d"
+                                    },
+                                    {
+                                      "f": "start"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "\\]\\($"
+                          ]
+                        },
+                        {
+                          "all": [
+                            {
+                              "ge": [
+                                {
+                                  "match": "d"
+                                },
+                                {
+                                  "v": "last_start"
+                                }
+                              ]
+                            },
+                            {
+                              "matches": [
+                                {
+                                  "slice": [
+                                    {
+                                      "v": "last_text"
+                                    },
+                                    {
+                                      "sub": [
+                                        {
+                                          "match": "d"
+                                        },
+                                        {
+                                          "v": "last_start"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "^/[A-Za-z0-9_]+[.!?,;:]*\\s*$"
+                              ]
+                            },
+                            {
+                              "not": {
+                                "eq": [
+                                  {
+                                    "lookup": {
+                                      "over": "line",
+                                      "key": true,
+                                      "value": true,
+                                      "after": true,
+                                      "from": {
+                                        "f": "end"
+                                      },
+                                      "field": "leaf_start"
+                                    }
+                                  },
+                                  {
+                                    "v": "leaf_start"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           },

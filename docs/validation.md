@@ -251,6 +251,14 @@ wrong line. A `carve-lint-disable-next-line` comment with a blank line under it 
 
 Three kinds of rules stay quiet unless you ask for them.
 
+**Style profile.** To check layout and style choices as well, pass this map
+to `rules`. Use any subset to select individual checks. The reserved
+`references-placement-in-container` rule has no core trigger.
+
+```sh
+carve lint --rules '{"block-opener-overindented":"on","fence-closer-indented":"on","figure-group-single-panel":"on","heading-marker-mixed":"on","list-item-block-overindented":"on","plus-attach":"on","slash-emphasis-across-lines":"on","table-column-arity":"on"}' doc.crv
+```
+
 **Opt-in rules.** `emphasis-as-heading`, `non-descriptive-link-text`,
 `duplicate-reference-url` and the `djot-` rules report text that is often
 written on purpose. Turn one on by its id:
@@ -372,7 +380,7 @@ The following 130 lint-channel rows, every row except the two with status `void`
 | `bidi-control-in-source` | warning | on |
 | `blank-reference-label` | warning | upgrade |
 | `block-marker-as-text` | warning | on |
-| `block-opener-overindented` | warning | on |
+| `block-opener-overindented` | warning | off |
 | `block-opener-without-blank-line` | warning | on |
 | `blockquote-marker-without-space` | warning | on |
 | `braced-comment-in-a-template-source` | warning | on |
@@ -426,12 +434,12 @@ The following 130 lint-channel rows, every row except the two with status `void`
 | `empty-include-path` | warning | on |
 | `empty-link-destination` | warning | on |
 | `empty-reference-definition` | warning | on |
-| `fence-closer-indented` | hint | on |
+| `fence-closer-indented` | hint | off |
 | `figure-group-empty` | warning | on |
 | `figure-group-nested` | warning | on |
 | `figure-group-opener-metadata` | warning | on |
 | `figure-group-panel-number` | warning | on |
-| `figure-group-single-panel` | warning | on |
+| `figure-group-single-panel` | warning | off |
 | `footnote-labels-differ-only-in-whitespace` | warning | on |
 | `footnotes-placement-in-container` | warning | on |
 | `frontmatter-crossref` | error | on |
@@ -440,7 +448,7 @@ The following 130 lint-channel rows, every row except the two with status `void`
 | `glob-shaped-strong` | hint | on |
 | `heading-closing-hashes` | warning | on |
 | `heading-level-skip` | warning | on |
-| `heading-marker-mixed` | hint | on |
+| `heading-marker-mixed` | hint | off |
 | `heading-trailing-attribute` | warning | on |
 | `html-comment-renders-as-text` | warning | on |
 | `include-attributes-unused` | warning | on |
@@ -449,7 +457,7 @@ The following 130 lint-channel rows, every row except the two with status `void`
 | `inline-attribute-as-text` | warning | on |
 | `link-definition-indented-line` | hint | on |
 | `link-gap-before-destination` | warning | on |
-| `list-item-block-overindented` | warning | on |
+| `list-item-block-overindented` | warning | off |
 | `list-item-body-below-content-column` | hint | on |
 | `list-marker-below-content-column` | warning | on |
 | `list-marker-without-blank-line` | warning | on |
@@ -461,7 +469,7 @@ The following 130 lint-channel rows, every row except the two with status `void`
 | `ordered-marker-right-aligned` | warning | on |
 | `platform-issue-reference` | warning | platforms |
 | `platform-mention-token` | warning | platforms |
-| `plus-attach` | hint | on |
+| `plus-attach` | hint | off |
 | `plus-refused` | hint | on |
 | `quote-fence-ends-the-quote-above` | warning | on |
 | `region-marker-renders-as-text` | warning | on |
@@ -470,11 +478,11 @@ The following 130 lint-channel rows, every row except the two with status `void`
 | `semantic-attribute-value-ignored` | warning | on |
 | `setext-heading-underline` | warning | on |
 | `sigil-after-letter` | hint | upgrade |
-| `slash-emphasis-across-lines` | hint | on |
+| `slash-emphasis-across-lines` | hint | off |
 | `snippet-definition-id` | warning | on |
 | `snippet-in-heading-id` | warning | on |
 | `table-attribute-invalid` | warning | on |
-| `table-column-arity` | warning | on |
+| `table-column-arity` | warning | off |
 | `table-column-overlap` | warning | on |
 | `table-marker-run-padding` | warning | on |
 | `table-row-attribute-as-cell` | warning | on |
@@ -573,7 +581,7 @@ doc.crv:1:1: warning block-marker-as-text This line begins like an attribute lin
 
 ### `block-opener-overindented`
 
-Severity `warning`, on by default. Reports a block opener that stands past the content column of its owner and still opens there: a quote mark, a colon fence, a code fence or line block, a definition term, a heading, a thematic break or a pipe table row, where the owner is the document (content column 0), a quote, a footnote body, a description or a div; not a list marker, not a `%%%` comment fence, not a table row directly below a row, and never inside a list item, which `list-item-block-overindented` reports; once per opener.
+Severity `warning`, off by default. Reports a block opener that stands past the content column of its owner and still opens there: a quote mark, a colon fence, a code fence or line block, a definition term, a heading, a thematic break or a pipe table row, where the owner is the document (content column 0), a quote, a footnote body, a description or a div; not a list marker, not a `%%%` comment fence, not a table row directly below a row, and never inside a list item, which `list-item-block-overindented` reports; once per opener.
 
 <!-- carve-sample {"lint":"shows block-opener-overindented","fmtSkip":true} -->
 ```crv
@@ -581,7 +589,7 @@ Severity `warning`, on by default. Reports a block opener that stands past the c
 ```
 
 ```txt
-$ carve lint doc.crv
+$ carve lint --rules '{"block-opener-overindented":"on"}' doc.crv
 doc.crv:1:3: warning block-opener-overindented This quote is indented 2 columns past the content column of the document, and it still opens a quote, measured from its own line. Remove the indentation to make the structure explicit, or escape the opener to keep the line as text.
 ```
 
@@ -602,7 +610,7 @@ doc.crv:2:1: warning block-opener-without-blank-line This line looks like a head
 
 ### `blockquote-marker-without-space`
 
-Severity `warning`, on by default. Reports a line of paragraph, heading, cell, term, caption or line of a line block text, or expressly a frontmatter line, whose first character, at column 1 with no indent and no container prefix before it, is `>` followed by a character that is not a space, so `>a`, `>>a` and `>` followed by a tab, which are text; a bare `>` is not reported; once per line.
+Severity `warning`, on by default. Reports a line of paragraph, heading, cell, term, caption or line of a line block text, or expressly a frontmatter line, whose first character, at column 1 with no indent and no container prefix before it, is `>` followed by a character that is not a space, so `>a`, `>>a` and `>` followed by a tab, which are text; a bare `>` is not reported; once per line. In prose, skip a marker immediately followed by an ASCII digit. In frontmatter the digit does not suppress the warning.
 
 <!-- carve-sample {"lint":"shows blockquote-marker-without-space"} -->
 ```crv
@@ -964,13 +972,13 @@ doc.crv:4:3: warning deprecated-cell-alignment The table cell alignment prefix "
 
 ### `plus-attach` and `plus-refused`
 
-Both rules are on by default and have severity `hint`. `plus-attach` reports an effective column-0 plus or marker-line plus and offers the exact plus-free replacement as a fix. `plus-refused` explains why a plus in or directly after an item or quote remains text, for example a blank or indented next line, a prior blank line, or a comment after a marker-line plus. `carve fix` selects `plus-attach` (C2-W-162, C2-W-163).
+Both rules have severity `hint`. Only `plus-refused` is on by default. `plus-attach` reports an effective column-0 plus or marker-line plus and offers the exact plus-free replacement as a fix. `plus-refused` explains why a plus in or directly after an item or quote remains text, for example a blank or indented next line, a prior blank line, or a comment after a marker-line plus. `carve fix` selects `plus-attach` only when enabled (C2-W-162, C2-W-163).
 
 For `plus-attach`, `- +` followed by `Text` reads as `- Text`. For `plus-refused`, `- +` followed by an indented `  Text` keeps `+` as item text; the next line already belongs to the item.
 
 ### `deprecated-continuation-marker`
 
-Severity `warning`, a migration notice, off unless the document declares Carve 0.1 or `--upgrade` is given. Reports only 0.1 plus spellings whose 0.2 reading differs from 0.1. An effective narrow plus receives `plus-attach` instead (C2-W-163).
+Severity `warning`, a migration notice, off unless the document declares Carve 0.1 or `--upgrade` is given. Reports only 0.1 plus spellings whose 0.2 reading differs from 0.1. An effective narrow plus receives `plus-attach` only when enabled (C2-W-163).
 
 <!-- carve-sample {"lint":"shows deprecated-continuation-marker","fmtSkip":true} -->
 ```crv
@@ -1411,7 +1419,7 @@ doc.crv:1:1: warning empty-reference-definition This line is a label and colon w
 
 ### `fence-closer-indented`
 
-Severity `hint`, on by default. Reports the closer of a code fence whose first backtick stands at another source column than the first backtick of its opener, which still closes the block because a closer has no column test; where the opener stands on the marker line of an item, a description or a footnote body, the closer's column is counted inside that container's content as C2-B-027 strips it, so a closer at or left of its content column stands where the opener does and is not reported; an unclosed fence, a div and a comment block are not reported; once per code block, the range runs from the closer's first backtick to the end of its line.
+Severity `hint`, off by default. Reports the closer of a code fence whose first backtick stands at another source column than the first backtick of its opener, which still closes the block because a closer has no column test; where the opener stands on the marker line of an item, a description or a footnote body, the closer's column is counted inside that container's content as C2-B-027 strips it, so a closer at or left of its content column stands where the opener does and is not reported; an unclosed fence, a div and a comment block are not reported; once per code block, the range runs from the closer's first backtick to the end of its line.
 
 <!-- carve-sample {"lint":"shows fence-closer-indented","fmtSkip":true} -->
 ````crv
@@ -1421,7 +1429,7 @@ a
 ````
 
 ```txt
-$ carve lint doc.crv
+$ carve lint --rules '{"fence-closer-indented":"on"}' doc.crv
 doc.crv:3:2: hint fence-closer-indented This line closes the block opened on line 1 although it is indented differently. If it is content, make the outer fence longer.
 ```
 
@@ -1493,7 +1501,7 @@ doc.crv:2:1: warning figure-group-panel-number A "#" placeholder in a panel capt
 
 ### `figure-group-single-panel`
 
-Severity `warning`, on by default. Reports a figure group with exactly one panel, a table or a captioned image, code block, quote or math block among its children.
+Severity `warning`, off by default. Reports a figure group with exactly one panel, a table or a captioned image, code block, quote or math block among its children.
 
 <!-- carve-sample {"lint":"shows figure-group-single-panel"} -->
 ```crv
@@ -1503,7 +1511,7 @@ Severity `warning`, on by default. Reports a figure group with exactly one panel
 ```
 
 ```txt
-$ carve lint doc.crv
+$ carve lint --rules '{"figure-group-single-panel":"on"}' doc.crv
 doc.crv:1:1: warning figure-group-single-panel This "::: figure" group holds a single panel; a plain captioned figure renders the same content without the group wrapper.
 ```
 
@@ -1593,7 +1601,7 @@ doc.crv:1:3: warning github-alert-marker This spelling does not create a GitHub 
 
 ### `glob-shaped-strong`
 
-Severity `hint`, on by default. Reports each bare strong span whose source starts with `*.` and ends with `*`, such as the span in `*.c,*.h`; a braced strong span is not reported.
+Severity `hint`, on by default. Reports each bare strong span whose source starts with `*.` and ends with `*`, such as the span in `*.c,*.h`; a braced strong span is not reported. Require a slash inside the span or a closing star immediately preceded by a comma or whitespace and followed by a dot and an ASCII letter or digit.
 
 <!-- carve-sample {"lint":"shows glob-shaped-strong"} -->
 ```crv
@@ -1636,7 +1644,7 @@ doc.crv:2:1: warning heading-level-skip This heading skips from level 1 to 3; us
 
 ### `heading-marker-mixed`
 
-Severity `hint`, on by default. Reports a document with `=` headings and `#` headings, once; the range is the first heading of the document, from its start to its end, so an attribute line above it is included; a heading counts by the marker that opens it, behind any attribute lines above it.
+Severity `hint`, off by default. Reports a document with `=` headings and `#` headings, once; the range is the first heading of the document, from its start to its end, so an attribute line above it is included; a heading counts by the marker that opens it, behind any attribute lines above it.
 
 <!-- carve-sample {"lint":"shows heading-marker-mixed","fmtSkip":true} -->
 ```crv
@@ -1645,7 +1653,7 @@ Severity `hint`, on by default. Reports a document with `=` headings and `#` hea
 ```
 
 ```txt
-$ carve lint doc.crv
+$ carve lint --rules '{"heading-marker-mixed":"on"}' doc.crv
 doc.crv:1:1: hint heading-marker-mixed This document mixes the two heading markers. carve fmt rewrites the hash to the equals sign.
 ```
 
@@ -1758,11 +1766,11 @@ doc.crv:2:3: hint link-definition-indented-line This indented line is not a titl
 
 ### `link-gap-before-destination`
 
-Severity `warning`, on by default. Reports on each paragraph, table row and heading line, each `[label]` with a non-empty label that is followed by one or more whitespace characters and a parenthesis group `(...)` whose first non-space character is not `)`, matched from left to right without overlap; once per match.
+Severity `warning`, on by default. Reports on each paragraph, table row and heading line, each `[label]` with a non-empty label that is followed by one or more whitespace characters and a parenthesis group `(...)` whose first non-space character is not `)`, matched from left to right without overlap; once per match. The trimmed destination must start with a URI scheme and colon, slash, dot-slash, dot-dot-slash or hash, or contain a slash.
 
 <!-- carve-sample {"lint":"shows link-gap-before-destination"} -->
 ```crv
-[a] (b)
+[a] (/b)
 ```
 
 ```txt
@@ -1772,7 +1780,7 @@ doc.crv:1:1: warning link-gap-before-destination The gap after this label preven
 
 ### `list-item-block-overindented`
 
-Severity `warning`, on by default. Reports a line owned by a list item, including a block opener inside a div in that item, or below an ended item across blank lines only, whose content behind the quote marks starts past the item's content column with a block opener: a heading marker, a quote mark, a code fence, a term mark, a div fence, a block image line, a thematic break, an attribute line or a table row; the list is exhaustive, so an include directive line is no block opener here; once per line, consecutive quote or table lines of one block once, and never a list marker, a comment line, a line of a verbatim body or an escaped opener.
+Severity `warning`, off by default. Reports a line owned by a list item, including a block opener inside a div in that item, or below an ended item across blank lines only, whose content behind the quote marks starts past the item's content column with a block opener: a heading marker, a quote mark, a code fence, a term mark, a div fence, a block image line, a thematic break, an attribute line or a table row; the list is exhaustive, so an include directive line is no block opener here; once per line, consecutive quote or table lines of one block once, and never a list marker, a comment line, a line of a verbatim body or an escaped opener.
 
 <!-- carve-sample {"lint":"shows list-item-block-overindented","fmtSkip":true} -->
 ```crv
@@ -1780,7 +1788,7 @@ Severity `warning`, on by default. Reports a line owned by a list item, includin
 ```
 
 ```txt
-$ carve lint doc.crv
+$ carve lint --rules '{"list-item-block-overindented":"on"}' doc.crv
 doc.crv:1:7: warning list-item-block-overindented This block opener is past the list item's canonical content column 3; it now parses structurally and the formatter will canonicalize it. Dedent it to column 3 for an explicit structural spelling, or escape the opener to preserve the literal meaning used by older readers.
 ```
 
@@ -2049,7 +2057,7 @@ doc.crv:1:2: hint sigil-after-letter A mention or tag does not start directly af
 
 ### `slash-emphasis-across-lines`
 
-Severity `hint`, on by default. Reports the full bare slash emphasis span when its content has a soft line break. Braced slash emphasis and single-line emphasis stay silent. There is no automatic fix because either literal slashes or intentional emphasis may be meant.
+Severity `hint`, off by default. Reports the full bare slash emphasis span when its content has a soft line break. Braced slash emphasis and single-line emphasis stay silent. There is no automatic fix because either literal slashes or intentional emphasis may be meant.
 
 <!-- carve-sample {"lint":"demonstrates slash-emphasis-across-lines"} -->
 ```crv
@@ -2110,7 +2118,7 @@ doc.crv:1:2: warning table-attribute-invalid The value of aligns is not valid, s
 
 ### `table-column-arity`
 
-Severity `warning`, on by default. Reports a table attribute `aligns`, `valigns` or `widths` whose whole comma-separated value is valid under C2-B-211 or C2-B-212 and has fewer entries than the widest row of the table has cells; an invalid list reports only `table-attribute-invalid`; once per key, the range is the key name in the attribute line.
+Severity `warning`, off by default. Reports a table attribute `aligns`, `valigns` or `widths` whose whole comma-separated value is valid under C2-B-211 or C2-B-212 and has fewer entries than the widest row of the table has cells; an invalid list reports only `table-attribute-invalid`; once per key, the range is the key name in the attribute line.
 
 <!-- carve-sample {"lint":"shows table-column-arity"} -->
 ```crv
@@ -2119,13 +2127,13 @@ Severity `warning`, on by default. Reports a table attribute `aligns`, `valigns`
 ```
 
 ```txt
-$ carve lint doc.crv
+$ carve lint --rules '{"table-column-arity":"on"}' doc.crv
 doc.crv:1:2: warning table-column-arity aligns supplies 1 column entries for a 2-column table; the unset tail is valid but may be accidental.
 ```
 
 ### `table-column-overlap`
 
-Severity `warning`, on by default. Reports a table column for which a header cell in the head carries an alignment mark of one axis while the table attribute `aligns` (horizontal axis) or `valigns` (vertical axis) has a valid whole list under C2-B-211 with an entry at that column; an invalid list reports only `table-attribute-invalid`; once per column, the range is the key name, `aligns` where both axes overlap.
+Severity `warning`, on by default. Reports a table column for which a header cell in the head carries an alignment mark of one axis while the table attribute `aligns` (horizontal axis) or `valigns` (vertical axis) has a valid whole list under C2-B-211 with an entry at that column; an invalid list reports only `table-attribute-invalid`; once per column, the range is the key name, `aligns` where both axes overlap. Only differing effective values on the same axis conflict. Compare the last head mark for that axis with the column entry.
 
 <!-- carve-sample {"lint":"shows table-column-overlap"} -->
 ```crv
@@ -2324,7 +2332,7 @@ doc.crv:2:1: warning unattached-caption This caption line is not directly below 
 
 ### `unattached-inline-attribute`
 
-Severity `hint`, on by default. Reports a valid attribute block, or a run of glued ones, in an inline content (a paragraph, heading, term, description or table cell) that is glued to the end of no formed host, so it is printed as written; a line of a line block is such an inline content too, and the text of a caption or a description is that of its paragraphs; `{}`, an escaped brace, a line that holds nothing but blocks (an attribute line), a run at the start of a paragraph or of a line of a line block that `block-marker-as-text` reports and a table cell that `table-row-attribute-as-cell` reports are not reported; once per run, the range is the run.
+Severity `hint`, on by default. Reports a valid attribute block, or a run of glued ones, in an inline content (a paragraph, heading, term, description or table cell) that is glued to the end of no formed host, so it is printed as written; a line of a line block is such an inline content too, and the text of a caption or a description is that of its paragraphs; `{}`, an escaped brace, a line that holds nothing but blocks (an attribute line), a run at the start of a paragraph or of a line of a line block that `block-marker-as-text` reports and a table cell that `table-row-attribute-as-cell` reports are not reported; once per run, the range is the run. Skip candidates inside balanced double braces. In a paragraph with at least two bare identifier slots, skip each such slot. Classes, IDs and assignments outside double braces still qualify.
 
 <!-- carve-sample {"lint":"shows unattached-inline-attribute"} -->
 ```crv
@@ -2353,7 +2361,7 @@ doc.crv:1:5: warning unclosed-braced-comment This braced comment is not closed b
 
 ### `unclosed-inline-emphasis`
 
-Severity `warning`, on by default. Reports a bare `*` or `/` in a paragraph line that stands at the start of the line or after whitespace, `(`, `[` or `{`, that an ASCII letter, digit or `_` follows, that closes no pair, and after which the rest of its paragraph holds no further delimiter of its kind; once per delimiter.
+Severity `warning`, on by default. Reports a bare `*` or `/` in a paragraph line that stands at the start of the line or after whitespace, `(`, `[` or `{`, that an ASCII letter, digit or `_` follows, that closes no pair, and after which the rest of its paragraph holds no further delimiter of its kind; once per delimiter. For slash only, skip a slash immediately after `](` or followed to paragraph end by one ASCII word segment (letters, digits or underscore), optional sentence punctuation and trailing whitespace.
 
 <!-- carve-sample {"lint":"shows unclosed-inline-emphasis"} -->
 ```crv

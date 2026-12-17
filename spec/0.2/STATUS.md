@@ -1261,6 +1261,10 @@ The readiness baseline predates the diagnostic range corrections.
 
 The baseline versions of `carve-js`, `carve-php` and `carve-rs` all start a second list in CC-8179. The new list and its item need two slots and only one remains.
 
+## Engine gaps for lint defaults and contextual checks
+
+The baseline versions of `carve-js`, `carve-php` and `carve-rs` still enable the style checks in CC-8264 to CC-8271. They report comparisons in CC-8272, product names in CC-8274, parenthetical words in CC-785, CC-1477, CC-1478 and CC-8276, equal alignments in CC-2009 and CC-8278, template slots in CC-8279 and CC-8280, and path slashes in CC-964, CC-1739, CC-8283 and CC-8284.
+
 ## Engine gaps for comment-shaped emphasis
 
 The baseline versions of `carve-js`, `carve-php` and `carve-rs` report one matching end in CC-1063, CC-8210, CC-8211, CC-8214 and CC-8215. They also report nested formatting in CC-8212, CC-8213, CC-8260, CC-8261 and CC-8263. Only literal stars at both inner edges of bare emphasis count.

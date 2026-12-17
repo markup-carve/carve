@@ -262,7 +262,7 @@ checkout on Windows does not turn every line into a diff.
 ## Keep openers at the margin
 
 A block opener indented past its container's content column still opens its
-block, measured from its own line, but lint reports it as
+block, measured from its own line, but the style profile reports it as
 `block-opener-overindented`. Djot also accepts an indented opener, so this is
 not a portability issue; it keeps the structure visible:
 
