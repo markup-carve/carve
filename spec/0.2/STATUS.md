@@ -12,6 +12,8 @@ For [#8287](https://github.com/markup-carve/carve/issues/8287), the pinned Rust 
 
 [Carve #7369](https://github.com/markup-carve/carve/issues/7369) adds the frontmatter template under `roundtrip` (C2-H-226, C2-H-227). The pinned JavaScript, PHP and Rust engines predate this carrier. CC-8180 to CC-8191 cover rendering, importing and rejection, with ordinary rendering as a control.
 
+[Carve #8286](https://github.com/markup-carve/carve/issues/8286) extends the same JavaScript, PHP and Rust carrier gap to CC-8197 through CC-8202. These cases cover literal carriage returns that change a value, invalidate the carrier or split a block. CC-8203 and CC-8204 cover the same HTML normalization in a link destination.
+
 ## Freeze candidate history
 
 **Freeze candidate 18.** The 21 November ruling on typed metadata blocks after line 1 (#6324) reopens the 0.2.0 syntax and tree contract before the tag. C2-B-231 to C2-B-233, C2-A-218 and C2-W-152 state the added rules; the conformance rows CC-1581 to CC-1613 pin the cases. The JavaScript prototype is held while the engines port the final contract.
