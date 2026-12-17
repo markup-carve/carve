@@ -110,6 +110,13 @@
       "clauses": ["C2-I-040", "C2-B-193"]
     },
     {
+      "name": "fence_opener",
+      "where": "last_part_of_code_fence_opener_or_named_or_anonymous_div_opener",
+      "otherwise": "further_words",
+      "applies_to": "block_the_opener_opens",
+      "clauses": ["C2-B-254", "C2-B-255"]
+    },
+    {
       "name": "inline_host",
       "where": "glued_to_end_of_formed_host",
       "otherwise": "text",

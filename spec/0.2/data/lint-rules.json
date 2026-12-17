@@ -926,11 +926,11 @@
       "severity": "error",
       "channel": "parse",
       "status": "kept",
-      "messages": [{"when": "a valid attribute block is glued to the language of a code fence or the format of a raw fence", "text": "A code or raw fence carries no inline attributes, so \"${attributes}\" after its language or format is not attached. The block opens without them. Put \"${attributes}\" on its own line directly above \"${opener}\"."}, {"when": "a valid attribute block is glued to an admonition name or any other div name", "text": "A div carries no inline attributes, so \"${attributes}\" after its name is not attached. The block opens without them. Put \"${attributes}\" on its own line directly above \"${opener}\"."}],
+      "messages": [{"when": "a valid attribute block is glued to the format of a raw fence", "text": "A raw fence opener takes no attributes, so \"${attributes}\" after its format is not attached. The block opens without them. Put \"${attributes}\" on its own line directly above \"${opener}\"."}],
       "message_origin": "data_file",
-      "channel_reports": "an attribute block after a fence language, a raw format, or any div name",
-      "change": "severity error for an attribute block after a fence language, a raw format, or any div name",
-      "reports": "a valid attribute block glued to the language word of a code fence, to the format of a raw fence or to a div name, as ```` ```js{.c} ```` or `::: note{.x}`, which the block opens without, once per opener; the range is the attribute block, and a brace block after a space, or one that is no valid attribute block, starts further words that `fence-title-syntax` reports instead (C2-B-105, C2-B-225)",
+      "channel_reports": "an attribute block after a raw format",
+      "change": "severity error for an attribute block after a raw format",
+      "reports": "a valid attribute block glued to the format of a raw fence, as ```` ```=html{.c} ````, which the block opens without, once per opener; the range is the attribute block, and a brace block after a space, or one that is no valid attribute block, starts further words that `fence-title-syntax` reports instead (C2-B-105, C2-B-225)",
       "clauses": ["C2-B-105", "C2-B-225"]
     },
     {
@@ -943,8 +943,8 @@
       "message_notes": ["`${label}` is a space followed by the bracketed label when one is present, and the empty string otherwise.", "`${correctedOpener}` keeps the fence run and any valid type, title and label before the further words, omitting the further words; attributes go on their own line above it.", "`${respaced}` has one space after the fence run and between valid info-string parts, with no tab; where no info-string part is valid it is the fence run alone.", "`${fence}` is the authored fence run; `${type}` is the parsed code-fence language; `${title}` is the authored title text without its surrounding quotes when quoted, otherwise the later text proposed as a title. These values come from the reported opener; if a value is absent, substitute the empty string."],
       "message_origin": "data_file",
       "channel_reports": "an unquoted title or further words in an info string (C2-B-117)",
-      "reports": "the further words of a code fence or div opener, once per opener: what follows the run and the optional language word, raw format, div name or sigil and is not a title in straight double quotes and then a label in brackets, in that order, such as an unquoted or typographically quoted title, a title after the label, a brace block after a space, a character glued to the word that starts no valid attribute block, any text after the format of a raw fence or after a sigil, and the text after a second space or a tab behind a bare backtick run; the range runs from the first character of the further words (the tab itself for a bare-run tab) to the end of the opener line text (C2-B-122, C2-B-117, C2-B-225)",
-      "clauses": ["C2-B-122", "C2-B-117", "C2-B-225"]
+      "reports": "the further words of a code fence or div opener, once per opener: what follows the run and the optional language word, raw format, div name or sigil and is not a title in straight double quotes, then a label in brackets and then, on an opener that takes them, attribute blocks that end the opener, in that order, such as an unquoted or typographically quoted title, a title after the label, a brace block that is not valid or that other text follows, a character glued to the word that starts no such attribute block, any text after the format of a raw fence or after a sigil, and the text after a second space or a tab behind a bare backtick run; the range runs from the first character of the further words (the tab itself for a bare-run tab) to the end of the opener line text (C2-B-122, C2-B-117, C2-B-225)",
+      "clauses": ["C2-B-122", "C2-B-117", "C2-B-225", "C2-B-254"]
     },
     {
       "id": "field-unspellable",

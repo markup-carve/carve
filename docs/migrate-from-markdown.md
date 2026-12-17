@@ -286,6 +286,8 @@ VitePress and Docusaurus accept an unquoted title such as `::: tip Custom Title`
 
 A copied code fence such as `` ```js {1,3} `` loses its line highlights when parsed directly. Since 0.2.2, `carve lint --fix` moves recognized `{1,3-5}`, `showLineNumbers`, `showLineNumbers=42`, `showLineNumbers{42}`, `:line-numbers` and `:line-numbers=42` options to a preceding attribute line, using `data-highlight`, `.line-numbers` and `data-line-start`. Existing attribute keys take precedence; other info words still need manual review. Markdown and GFM import use the same mapping.
 
+Attributes in braces at the end of a fence line, as Pandoc and remark write them, are Carve syntax after 0.2.2: `::: {.card}` and `` ```python {.numberLines} `` keep them. In `` ``` {.python} `` Pandoc reads the class as the language and Carve does not, so write `` ```python ``. See [Attributes on a fence line](./blocks-and-attributes#fence-line-attributes).
+
 ### Attributes
 
 Glue `{#id .class key=value}` to an inline element, and put it on its own line directly **above** a block:

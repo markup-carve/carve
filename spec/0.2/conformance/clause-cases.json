@@ -135,15 +135,15 @@
   {
    "id": "CC-004",
    "clauses": [
-    "C2-B-225",
-    "C2-B-105"
+    "C2-B-254",
+    "C2-B-255"
    ],
-   "why": "C2-B-225: Where it is not a space, a valid attribute block there is an attribute block (C2-B-105), and any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
-   "summary": "attribute block glued to div name not applied",
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). C2-B-255: They are attributes of the block wherever a rule reads those of its attribute lines",
+   "summary": "attribute block glued to div name applied",
    "input": "::: word{k=v}\ntext\n:::",
    "options": {},
    "expected": {
-    "html": "<div class=\"word\">\n  <p>text</p>\n</div>",
+    "html": "<div class=\"word\" k=\"v\">\n  <p>text</p>\n</div>",
     "children": [
      {
       "type": "div",
@@ -161,6 +161,12 @@
       "attrs": {
        "classes": [
         "word"
+       ],
+       "keyValues": [
+        [
+         "k",
+         "v"
+        ]
        ]
       }
      }
@@ -870,17 +876,15 @@
   {
    "id": "CC-020",
    "clauses": [
-    "C2-B-119",
-    "C2-B-122",
-    "C2-B-127",
-    "C2-H-064"
+    "C2-B-254",
+    "C2-B-255"
    ],
-   "why": "C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
-   "summary": "spaced brace block after figure ignored",
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). C2-B-255: They are attributes of the block wherever a rule reads those of its attribute lines",
+   "summary": "spaced brace block after figure is applied and keeps the group",
    "input": "::: figure {#f}\n| x |\n:::",
    "options": {},
    "expected": {
-    "html": "<figure class=\"carve-figure-group\">\n  <figure class=\"carve-figure-panel\">\n    <table>\n      <tbody>\n        <tr><td>x</td></tr>\n      </tbody>\n    </table>\n  </figure>\n</figure>",
+    "html": "<figure id=\"f\" class=\"carve-figure-group\">\n  <figure class=\"carve-figure-panel\">\n    <table>\n      <tbody>\n        <tr><td>x</td></tr>\n      </tbody>\n    </table>\n  </figure>\n</figure>",
     "children": [
      {
       "type": "figure_group",
@@ -920,7 +924,10 @@
          }
         ]
        }
-      ]
+      ],
+      "attrs": {
+       "id": "f"
+      }
      }
     ]
    },
@@ -4816,7 +4823,7 @@
     "C2-B-225",
     "C2-B-122"
    ],
-   "why": "C2-B-225: The first character behind the run that is not one of them ends the run; it is part of no name. Where it is not a space, a valid attribute block there is an attribute block (C2-B-105), and any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
+   "why": "C2-B-225: The first character behind the run that is not one of them ends the run; it is part of no name. ... Any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
    "summary": "div name ends at glued bracket, empty div",
    "input": "::: e[\n:::",
    "options": {},
@@ -6641,7 +6648,7 @@
     "C2-B-122",
     "C2-B-200"
    ],
-   "why": "C2-B-225: The first character behind the run that is not one of them ends the run; it is part of no name. Where it is not a space, a valid attribute block there is an attribute block (C2-B-105), and any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
+   "why": "C2-B-225: The first character behind the run that is not one of them ends the run; it is part of no name. ... Any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
    "summary": "tab after fence language starts further words",
    "input": "- ```s\t\"\"\n***",
    "options": {},
@@ -41984,26 +41991,17 @@
   {
    "id": "CC-603",
    "clauses": [
-    "C2-B-105",
-    "C2-B-225",
-    "C2-W-138"
+    "C2-B-254"
    ],
-   "why": "C2-B-105: An attribute block glued to a div name, a code fence language or a raw fence format does not stop the block from opening, and `fence-opener-fallback` reports it with severity error. C2-B-225: Where it is not a space, a valid attribute block there is an attribute block (C2-B-105) C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
-   "summary": "an attribute block glued to a fence language is reported",
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). C2-B-254: It stands glued to the part before it or after one or more spaces.",
+   "summary": "an attribute block glued to a fence language is not reported",
    "kind": "parse",
    "input": "```js{.c}\nx\n```",
    "options": {},
    "expected": {
-    "diagnostics": [
-     {
-      "code": "fence-opener-fallback",
-      "line": 1,
-      "column": 6,
-      "channel": "parse",
-      "severity": "error",
-      "endLine": 1,
-      "endColumn": 10
-     }
+    "notReported": [
+     "fence-opener-fallback",
+     "fence-title-syntax"
     ]
    },
    "from": []
@@ -42011,17 +42009,17 @@
   {
    "id": "CC-604",
    "clauses": [
-    "C2-B-105",
-    "C2-B-225"
+    "C2-B-090"
    ],
-   "why": "C2-B-105: An attribute block glued to a div name, a code fence language or a raw fence format does not stop the block from opening, and `fence-opener-fallback` reports it with severity error. C2-B-225: Where it is not a space, a valid attribute block there is an attribute block (C2-B-105)",
+   "why": "C2-B-090: An attribute line is one or more glued brace blocks `{...}`, alone on its line, each a valid attribute block (C2-I-028 to C2-I-034).",
    "summary": "the attribute line above a fence is not reported",
    "kind": "parse",
    "input": "{.c}\n```js\nx\n```",
    "options": {},
    "expected": {
     "notReported": [
-     "fence-opener-fallback"
+     "fence-opener-fallback",
+     "fence-title-syntax"
     ]
    },
    "from": []
@@ -51293,24 +51291,17 @@
   {
    "id": "CC-1001",
    "clauses": [
-    "C2-W-106",
-    "C2-B-105",
-    "C2-B-225"
+    "C2-B-254"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-105: An attribute block glued to a div name, a code fence language or a raw fence format does not stop the block from opening, and `fence-opener-fallback` reports it with severity error. C2-B-225: Where it is not a space, a valid attribute block there is an attribute block (C2-B-105), and any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
-   "summary": "an attribute block glued to an admonition name is reported at its brace",
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). C2-B-254: It stands glued to the part before it or after one or more spaces.",
+   "summary": "an attribute block glued to an admonition name is not reported",
    "kind": "parse",
    "input": "::: note{.x}\n:::\n",
    "options": {},
    "expected": {
-    "diagnostics": [
-     {
-      "code": "fence-opener-fallback",
-      "line": 1,
-      "column": 9,
-      "channel": "parse",
-      "severity": "error"
-     }
+    "notReported": [
+     "fence-opener-fallback",
+     "fence-title-syntax"
     ]
    },
    "from": []
@@ -51318,11 +51309,10 @@
   {
    "id": "CC-1002",
    "clauses": [
-    "C2-W-106",
-    "C2-B-225"
+    "C2-B-254"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-225: Where it is not a space, a valid attribute block there is an attribute block (C2-B-105), and any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
-   "summary": "an attribute block after the language and a space is further words, not this code",
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). C2-B-254: It stands glued to the part before it or after one or more spaces.",
+   "summary": "an attribute block after the language and a space is not reported as glued",
    "kind": "parse",
    "input": "```js {.c}\nx\n```\n",
    "options": {},
@@ -51336,24 +51326,16 @@
   {
    "id": "CC-1003",
    "clauses": [
-    "C2-W-106",
-    "C2-B-122",
-    "C2-B-225"
+    "C2-B-254"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them. C2-B-225: Where it is not a space, a valid attribute block there is an attribute block (C2-B-105), and any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
-   "summary": "a brace block after the language and a space is further words, reported at the brace",
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). C2-B-254: It stands glued to the part before it or after one or more spaces.",
+   "summary": "an attribute block after the language and a space is no further words",
    "kind": "parse",
    "input": "```js {.c}\nx\n```\n",
    "options": {},
    "expected": {
-    "diagnostics": [
-     {
-      "code": "fence-title-syntax",
-      "line": 1,
-      "column": 7,
-      "channel": "parse",
-      "severity": "warning"
-     }
+    "notReported": [
+     "fence-title-syntax"
     ]
    },
    "from": []
@@ -51388,7 +51370,7 @@
     "C2-W-106",
     "C2-B-225"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-225: Where it is not a space, a valid attribute block there is an attribute block (C2-B-105), and any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-225: Any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
    "summary": "a brace block glued to a div name that is no valid attribute block starts further words",
    "kind": "parse",
    "input": "::: e{_a} y\n:::\n",
@@ -52957,18 +52939,17 @@
   {
    "id": "CC-1066",
    "clauses": [
-    "C2-W-106"
+    "C2-B-254"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
-   "summary": "a plain div with glued attributes reports the fallback",
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). C2-B-254: It stands glued to the part before it or after one or more spaces.",
+   "summary": "a plain div with glued attributes reports nothing",
    "kind": "parse",
    "input": "::: foo{.x}\nx\n:::\n",
    "options": {},
    "expected": {
-    "diagnostics": [
-     {
-      "code": "fence-opener-fallback"
-     }
+    "notReported": [
+     "fence-opener-fallback",
+     "fence-title-syntax"
     ]
    },
    "from": []
@@ -54175,10 +54156,9 @@
   {
    "id": "CC-1126",
    "clauses": [
-    "C2-B-105",
-    "C2-B-225"
+    "C2-B-105"
    ],
-   "why": "C2-B-105: An attribute block glued to a div name, a code fence language or a raw fence format does not stop the block from opening, and `fence-opener-fallback` reports it with severity error.",
+   "why": "C2-B-105: An attribute block glued to a raw fence format does not stop the block from opening and is not applied, since a raw fence opener takes no attributes (C2-B-254), and `fence-opener-fallback` reports it with severity error.",
    "summary": "glued attribute after raw fence format is reported",
    "kind": "lint",
    "input": "```=html{.x}\nx\n```\n",
@@ -54694,7 +54674,7 @@
     "diagnostics": [
      {
       "code": "fence-opener-fallback",
-      "messageWhen": "a valid attribute block is glued to the language of a code fence or the format of a raw fence"
+      "messageWhen": "a valid attribute block is glued to the format of a raw fence"
      }
     ]
    },
@@ -55157,7 +55137,7 @@
     "C2-B-117",
     "C2-B-225"
    ],
-   "why": "Catalog fence-title-syntax: the further words of a code fence or div opener, once per opener: what follows the run and the optional language word, raw format, div name or sigil and is not a title in straight double quotes and then a label in brackets, in that order, such as an unquoted or typographically quoted title, a title after the label, a brace block after a space, a character glued to the word that starts no valid attribute block, any text after the format of a raw fence or after a sigil, and the text after a second space or a tab behind a bare backtick run; the range runs from the first character of the further words (the tab itself for a bare-run tab) to the end of the opener line text (C2-B-122, C2-B-117, C2-B-225)",
+   "why": "Catalog fence-title-syntax: the further words of a code fence or div opener, once per opener: what follows the run and the optional language word, raw format, div name or sigil and is not a title in straight double quotes, then a label in brackets and then, on an opener that takes them, attribute blocks that end the opener, in that order, such as an unquoted or typographically quoted title, a title after the label, a brace block that is not valid or that other text follows, a character glued to the word that starts no such attribute block, any text after the format of a raw fence or after a sigil, and the text after a second space or a tab behind a bare backtick run; the range runs from the first character of the further words (the tab itself for a bare-run tab) to the end of the opener line text (C2-B-122, C2-B-117, C2-B-225)",
    "summary": "bare code fence tab has a one-byte range",
    "kind": "parse",
    "input": "```\t\nx\n```\n",
@@ -55786,7 +55766,7 @@
    "clauses": [
     "C2-B-122"
    ],
-   "why": "C2-B-122: A raw fence (C2-B-116) and a sigil div (C2-B-196) take no title and no label: what follows the format or the sigil is further words in this sense, is not kept in the tree, and is reported.",
+   "why": "C2-B-122: A raw fence (C2-B-116) and a sigil div (C2-B-196) take no title, no label and no attributes: what follows the format or the sigil is further words in this sense, is not kept in the tree, and is reported.",
    "summary": "a raw fence ignores a title",
    "kind": "render",
    "input": "```=html \"T\"\nx\n```",
@@ -55810,7 +55790,7 @@
    "clauses": [
     "C2-B-122"
    ],
-   "why": "C2-B-122: A raw fence (C2-B-116) and a sigil div (C2-B-196) take no title and no label: what follows the format or the sigil is further words in this sense, is not kept in the tree, and is reported.",
+   "why": "C2-B-122: A raw fence (C2-B-116) and a sigil div (C2-B-196) take no title, no label and no attributes: what follows the format or the sigil is further words in this sense, is not kept in the tree, and is reported.",
    "summary": "a sigil div ignores a title",
    "kind": "render",
    "input": "::: > \"T\"\nx\n:::",
@@ -90228,7 +90208,7 @@
     "C2-H-211",
     "C2-B-122"
    ],
-   "why": "C2-H-211: The info string takes none of them (C2-B-122). C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
+   "why": "C2-H-211: The fence opener takes them only in an attribute block (C2-B-254) C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
    "summary": "a line range in the info string is no line option",
    "kind": "render",
    "input": "```js {1,3}\na\n```\n",
@@ -93073,7 +93053,7 @@
    "C2-H-042",
    "C2-H-157"
   ],
-  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-H-042: A title on its opener is written as its first child, `<p class=\"admonition-title\">`, as in 0.1. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
+  "why": "C2-B-119: A title, a label or the attribute blocks may stand with no name before them, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, `::: {.x}` opens one with the class `x`, and `:::[x]` and `:::{.x}` are text. C2-H-042: A title on its opener is written as its first child, `<p class=\"admonition-title\">`, as in 0.1. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
   "summary": "a quoted title two spaces behind the run, with no name, opens a plain div with a title",
   "kind": "render",
   "input": ":::  \"T\"\nx\n:::\n",
@@ -93161,7 +93141,7 @@
    "C2-H-042",
    "C2-H-157"
   ],
-  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-H-042: A title on its opener is written as its first child, `<p class=\"admonition-title\">`, as in 0.1. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
+  "why": "C2-B-119: A title, a label or the attribute blocks may stand with no name before them, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, `::: {.x}` opens one with the class `x`, and `:::[x]` and `:::{.x}` are text. C2-H-042: A title on its opener is written as its first child, `<p class=\"admonition-title\">`, as in 0.1. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
   "summary": "a quoted title one space behind the run, with no name, opens a plain div with a title",
   "kind": "render",
   "input": "::: \"T\"\nx\n:::\n",
@@ -93200,7 +93180,7 @@
    "C2-H-154",
    "C2-H-157"
   ],
-  "why": "C2-B-119: After the run, a div opener holds an optional name or sigil, an optional quoted title and an optional label in brackets, in that order. C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-H-154: A title on the opener is its first child, `<p class=\"admonition-title\">`, and a label in brackets follows as `<p class=\"div-label\">`. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
+  "why": "C2-B-119: After the run, a div opener holds an optional name or sigil, an optional quoted title, an optional label in brackets and optional attribute blocks (C2-B-254), in that order. C2-B-119: A title, a label or the attribute blocks may stand with no name before them, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, `::: {.x}` opens one with the class `x`, and `:::[x]` and `:::{.x}` are text. C2-H-154: A title on the opener is its first child, `<p class=\"admonition-title\">`, and a label in brackets follows as `<p class=\"div-label\">`. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
   "summary": "a quoted title and a label with no name open a plain div with both paragraphs",
   "kind": "render",
   "input": "::: \"T\" [l]\nx\n:::\n",
@@ -93240,7 +93220,7 @@
    "C2-H-154",
    "C2-H-157"
   ],
-  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-H-154: A title on the opener is its first child, `<p class=\"admonition-title\">`, and a label in brackets follows as `<p class=\"div-label\">`. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
+  "why": "C2-B-119: A title, a label or the attribute blocks may stand with no name before them, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, `::: {.x}` opens one with the class `x`, and `:::[x]` and `:::{.x}` are text. C2-H-154: A title on the opener is its first child, `<p class=\"admonition-title\">`, and a label in brackets follows as `<p class=\"div-label\">`. C2-H-157: A plain div writes its title and its label as an admonition does, and carries no name and no generated id.",
   "summary": "a label with no name opens a plain div with a label paragraph",
   "kind": "render",
   "input": "::: [l]\nx\n:::\n",
@@ -93272,7 +93252,7 @@
   "clauses": [
    "C2-B-119"
   ],
-  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text.",
+  "why": "C2-B-119: A title, a label or the attribute blocks may stand with no name before them, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, `::: {.x}` opens one with the class `x`, and `:::[x]` and `:::{.x}` are text.",
   "summary": "near miss: a label glued to the run makes the line text",
   "kind": "render",
   "input": ":::[x]\n",
@@ -93299,7 +93279,7 @@
    "C2-B-119",
    "C2-I-104"
   ],
-  "why": "C2-B-119: A title or a label may stand with no name before it, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, and `:::[x]` is text. C2-I-104: Opening punctuation is one of `(`, `[`, `{`, `=`, `:`, `“` and `‘`, or a straight quote that opens.",
+  "why": "C2-B-119: A title, a label or the attribute blocks may stand with no name before them, after one or more spaces behind the run as a sigil does: `:::  \"T\"` opens a div with a title, `::: {.x}` opens one with the class `x`, and `:::[x]` and `:::{.x}` are text. C2-I-104: Opening punctuation is one of `(`, `[`, `{`, `=`, `:`, `“` and `‘`, or a straight quote that opens.",
   "summary": "near miss: a quoted title glued to the run makes the line text, with smart quotes",
   "kind": "render",
   "input": ":::\"T\"\n",
@@ -140978,6 +140958,1097 @@
    "expected": {
     "notReported": [
      "comment-shaped-emphasis"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8216",
+   "clauses": [
+    "C2-B-254",
+    "C2-B-255"
+   ],
+   "why": "C2-B-254: With no part before it, it takes the place of the first part: behind one or more spaces on a div opener (C2-B-119), and glued to the run or behind exactly one space on a code fence opener (C2-B-122). C2-B-255: They decide neither the name nor the language of the block",
+   "summary": "an attribute block alone on a div opener (carve#7275)",
+   "input": "::: {.warning}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"warning\">\n  <p>a</p>\n</div>",
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "warning"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8217",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034).",
+   "summary": "an attribute block behind a title and a label (carve#7275)",
+   "input": "::: warning \"Read first\" [up] {#u .wide}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside id=\"u\" class=\"admonition warning wide\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\">Read first</p>\n  <p class=\"div-label\">up</p>\n  <p>a</p>\n</aside>",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "warning",
+      "title": [
+       {
+        "type": "text",
+        "value": "Read first"
+       }
+      ],
+      "groupLabel": "up",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "id": "u",
+       "classes": [
+        "wide"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8218",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: It stands glued to the part before it or after one or more spaces.",
+   "summary": "an attribute block glued to a title (carve#7275)",
+   "input": "::: note \"T\"{.x}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition note x\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\">T</p>\n  <p>a</p>\n</aside>",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "title": [
+       {
+        "type": "text",
+        "value": "T"
+       }
+      ],
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "x"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8219",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: It stands glued to the part before it or after one or more spaces.",
+   "summary": "an attribute block glued to a label (carve#7275)",
+   "input": "::: e [l]{.x}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"e x\">\n  <p class=\"div-label\">l</p>\n  <p>a</p>\n</div>",
+    "children": [
+     {
+      "type": "div",
+      "groupLabel": "l",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "e",
+        "x"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8220",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). C2-B-254: The run is the last part of the opener, and only spaces and tabs may follow it.",
+   "summary": "a run of glued blocks on an opener, behind a name glued to the run, with a trailing tab (carve#7275)",
+   "input": ":::note{.x}{k=v :de}\t\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition note x\" lang=\"de\" k=\"v\" aria-label=\"Note\">\n  <p>a</p>\n</aside>",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "x"
+       ],
+       "keyValues": [
+        [
+         "k",
+         "v"
+        ]
+       ]
+      },
+      "lang": "de"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8221",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034).",
+   "summary": "a title alone and an attribute block (carve#7275)",
+   "input": "::: \"T\" {.x}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"x\">\n  <p class=\"admonition-title\">T</p>\n  <p>a</p>\n</div>",
+    "children": [
+     {
+      "type": "div",
+      "title": [
+       {
+        "type": "text",
+        "value": "T"
+       }
+      ],
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "x"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8222",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034).",
+   "summary": "a brace and a quote inside a quoted value do not end the block (carve#7275)",
+   "input": "::: note {title='a \"}\" b'}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition note\" title=\"a &quot;}&quot; b\" aria-label=\"Note\">\n  <p>a</p>\n</aside>",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "title",
+         "a \"}\" b"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8223",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034).",
+   "summary": "a code fence with title, label and attribute block (carve#7275)",
+   "input": "```python \"setup.py\" [Py] {.numberLines k=v}\nx\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre title=\"setup.py\" class=\"numberLines\" k=\"v\"><code class=\"language-python\">x\n</code></pre>",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "x\n",
+      "syntax": "python",
+      "title": [
+       {
+        "type": "text",
+        "value": "setup.py"
+       }
+      ],
+      "groupLabel": "Py",
+      "attrs": {
+       "classes": [
+        "numberLines"
+       ],
+       "keyValues": [
+        [
+         "k",
+         "v"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8224",
+   "clauses": [
+    "C2-B-254",
+    "C2-B-255"
+   ],
+   "why": "C2-B-254: With no part before it, it takes the place of the first part: behind one or more spaces on a div opener (C2-B-119), and glued to the run or behind exactly one space on a code fence opener (C2-B-122). C2-B-255: They decide neither the name nor the language of the block",
+   "summary": "an attribute block glued to a backtick run gives no language (carve#7275)",
+   "input": "```{.python}\nx\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre class=\"python\"><code>x\n</code></pre>",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "x\n",
+      "attrs": {
+       "classes": [
+        "python"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8225",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: With no part before it, it takes the place of the first part: behind one or more spaces on a div opener (C2-B-119), and glued to the run or behind exactly one space on a code fence opener (C2-B-122).",
+   "summary": "an attribute block one space behind a backtick run (carve#7275)",
+   "input": "``` {.c #i}\nx\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre id=\"i\" class=\"c\"><code>x\n</code></pre>",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "x\n",
+      "attrs": {
+       "id": "i",
+       "classes": [
+        "c"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8226",
+   "clauses": [
+    "C2-B-255"
+   ],
+   "why": "C2-B-255: They are attributes of the block wherever a rule reads those of its attribute lines",
+   "summary": "a title key on the opener wins over the quoted title in HTML (carve#7275)",
+   "input": "```js \"T\" {title=U}\nx\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre title=\"U\"><code class=\"language-js\">x\n</code></pre>",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "x\n",
+      "syntax": "js",
+      "title": [
+       {
+        "type": "text",
+        "value": "T"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "title",
+         "U"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8227",
+   "clauses": [
+    "C2-B-255"
+   ],
+   "why": "C2-B-255: The attribute blocks of an opener merge behind the attribute lines above it, as one more attribute line directly above the opener would (C2-B-102)",
+   "summary": "opener attributes merge behind two attribute lines (carve#7275)",
+   "input": "{#a .x k=1 m=2}\n{.w :en}\n::: note {#b .y K=3 :de}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside id=\"b\" class=\"admonition note x w y\" lang=\"de\" k=\"3\" m=\"2\" aria-label=\"Note\">\n  <p>a</p>\n</aside>",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "id": "b",
+       "classes": [
+        "x",
+        "w",
+        "y"
+       ],
+       "keyValues": [
+        [
+         "k",
+         "3"
+        ],
+        [
+         "m",
+         "2"
+        ]
+       ]
+      },
+      "lang": "de"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8228",
+   "clauses": [
+    "C2-B-255"
+   ],
+   "why": "C2-B-255: They are attributes of the block wherever a rule reads those of its attribute lines",
+   "summary": "a table key on a csv opener makes a delimited table (carve#7275)",
+   "input": "```csv {table header-rows=0}\na,b\n```",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8229",
+   "clauses": [
+    "C2-B-255"
+   ],
+   "why": "C2-B-255: They are attributes of the block wherever a rule reads those of its attribute lines",
+   "summary": "a captioned code fence puts the opener attributes on the figure (carve#7275)",
+   "input": "```js {#f .c}\nx\n```\n^ cap",
+   "options": {},
+   "expected": {
+    "html": "<figure id=\"f\" class=\"c\">\n  <pre><code class=\"language-js\">x\n</code></pre>\n  <figcaption>cap</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "x\n",
+      "syntax": "js",
+      "attrs": {
+       "id": "f",
+       "classes": [
+        "c"
+       ]
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "cap"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8230",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034).",
+   "summary": "an opener with attributes on a marker line (carve#7275)",
+   "input": "- ::: note {.x}\n  a\n  :::",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <aside class=\"admonition note x\" aria-label=\"Note\">\n      <p>a</p>\n    </aside>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "admonition",
+          "kind": "note",
+          "children": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "a"
+             }
+            ]
+           }
+          ],
+          "attrs": {
+           "classes": [
+            "x"
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8231",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034).",
+   "summary": "an opener with attributes in a quote (carve#7275)",
+   "input": "> ::: note {.x}\n> a\n> :::",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <aside class=\"admonition note x\" aria-label=\"Note\">\n    <p>a</p>\n  </aside>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "admonition",
+        "kind": "note",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "x"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8232",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034).",
+   "summary": "an opener with attributes directly below paragraph text (carve#7275)",
+   "input": "t\n::: note {.x}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<p>t</p>\n<aside class=\"admonition note x\" aria-label=\"Note\">\n  <p>a</p>\n</aside>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "t"
+       }
+      ]
+     },
+     {
+      "type": "admonition",
+      "kind": "note",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "x"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8233",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034).",
+   "summary": "an attribute block on a directive opener (carve#7275)",
+   "input": "::: toc {depth=2}\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"toc\" depth=\"2\">\n\n</div>",
+    "children": [
+     {
+      "type": "directive",
+      "kind": "toc",
+      "children": [],
+      "attrs": {
+       "keyValues": [
+        [
+         "depth",
+         "2"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8234",
+   "clauses": [
+    "C2-B-119"
+   ],
+   "why": "C2-B-119: `::: {.x}` opens one with the class `x`, and `:::[x]` and `:::{.x}` are text.",
+   "summary": "an attribute block glued to a colon run is text (carve#7275)",
+   "kind": "render",
+   "input": ":::{.x} a",
+   "options": {},
+   "expected": {
+    "html": "<p>:::{.x} a</p>",
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8235",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "summary": "a label behind an attribute block makes both further words (carve#7275)",
+   "kind": "render",
+   "input": "```js {.x} [l]\nx\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre><code class=\"language-js\">x\n</code></pre>",
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 7,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8236",
+   "clauses": [
+    "C2-B-225",
+    "C2-B-254"
+   ],
+   "why": "C2-B-225: Where it is not a space, the attribute blocks that end the opener may start there (C2-B-254) C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "summary": "text behind a glued attribute block makes both further words (carve#7275)",
+   "kind": "render",
+   "input": "::: note{.x} y\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>a</p>\n</aside>",
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 9,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8237",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "summary": "two attribute blocks with a space between are no run (carve#7275)",
+   "kind": "render",
+   "input": "::: note {.x} {.y}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>a</p>\n</aside>",
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 10,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8238",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "summary": "a glued block that is not valid spoils the run (carve#7275)",
+   "kind": "render",
+   "input": "```js {.x}{_a}\nx\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre><code class=\"language-js\">x\n</code></pre>",
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 7,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8239",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "summary": "an empty block on an opener is further words (carve#7275)",
+   "kind": "render",
+   "input": "::: note {}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>a</p>\n</aside>",
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 10,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8240",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: It stands glued to the part before it or after one or more spaces. C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "summary": "a tab does not separate an attribute block (carve#7275)",
+   "kind": "render",
+   "input": "::: note\t{.x}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>a</p>\n</aside>",
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 9,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8241",
+   "clauses": [
+    "C2-B-122"
+   ],
+   "why": "C2-B-122: A raw fence (C2-B-116) and a sigil div (C2-B-196) take no title, no label and no attributes: what follows the format or the sigil is further words in this sense, is not kept in the tree, and is reported.",
+   "summary": "a sigil div takes no attribute block (carve#7275)",
+   "kind": "render",
+   "input": "::: | {.x}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>a</p>\n</div>",
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 7,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8242",
+   "clauses": [
+    "C2-B-122"
+   ],
+   "why": "C2-B-122: A raw fence (C2-B-116) and a sigil div (C2-B-196) take no title, no label and no attributes: what follows the format or the sigil is further words in this sense, is not kept in the tree, and is reported.",
+   "summary": "a raw fence takes no attribute block behind a space (carve#7275)",
+   "kind": "render",
+   "input": "```=html {.x}\na\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre><code class=\"language-html\">a\n</code></pre>",
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 10,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8243",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: With no part before it, it takes the place of the first part: behind one or more spaces on a div opener (C2-B-119), and glued to the run or behind exactly one space on a code fence opener (C2-B-122). C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "summary": "a second space behind a backtick run leaves an attribute block further words (carve#7275)",
+   "kind": "render",
+   "input": "```  {.x}\na\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre><code>a\n</code></pre>",
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 6,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8244",
+   "clauses": [
+    "C2-B-118"
+   ],
+   "why": "C2-B-118: A backtick run whose info string holds a backtick is not an opener.",
+   "summary": "a backtick in an attribute value leaves no opener (carve#7275)",
+   "kind": "render",
+   "input": "```js {k=\"`\"}\na",
+   "options": {},
+   "expected": {
+    "html": "<p>```js {k=\"`\"}\na</p>",
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8245",
+   "clauses": [
+    "C2-W-047"
+   ],
+   "why": "C2-W-047: Glued blocks, consecutive attribute lines and the attribute blocks of a fence opener in the source are merged into it (C2-B-093, C2-B-102, C2-B-255), so `carve fmt` moves the attributes of an opener to the line above.",
+   "summary": "fmt merges opener attributes into the line above (carve#7275)",
+   "kind": "format",
+   "input": "{#a .x}\n::: warning \"T\" [l]{#b .y k=v}\na\n:::",
+   "options": {},
+   "expected": {
+    "carve": "{#b .x .y k=v}\n::: warning \"T\" [l]\na\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8246",
+   "clauses": [
+    "C2-W-047"
+   ],
+   "why": "C2-W-047: Glued blocks, consecutive attribute lines and the attribute blocks of a fence opener in the source are merged into it (C2-B-093, C2-B-102, C2-B-255), so `carve fmt` moves the attributes of an opener to the line above.",
+   "summary": "fmt writes the attributes of a code fence opener above it (carve#7275)",
+   "kind": "format",
+   "input": "```python {.numberLines}\nx\n```",
+   "options": {},
+   "expected": {
+    "carve": "{.numberLines}\n```python\nx\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8247",
+   "clauses": [
+    "C2-W-047"
+   ],
+   "why": "C2-W-047: Glued blocks, consecutive attribute lines and the attribute blocks of a fence opener in the source are merged into it (C2-B-093, C2-B-102, C2-B-255), so `carve fmt` moves the attributes of an opener to the line above.",
+   "summary": "fmt adds the blank line an attribute line needs below paragraph text (carve#7275)",
+   "kind": "format",
+   "input": "- t\n  ::: e {.x}\n  a\n  :::\n- u",
+   "options": {},
+   "expected": {
+    "carve": "- t\n\n  {.x}\n  ::: e\n  a\n  :::\n- u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8248",
+   "clauses": [
+    "C2-W-047"
+   ],
+   "why": "C2-W-047: Glued blocks, consecutive attribute lines and the attribute blocks of a fence opener in the source are merged into it (C2-B-093, C2-B-102, C2-B-255), so `carve fmt` moves the attributes of an opener to the line above.",
+   "summary": "fmt writes a class on an unnamed opener as the name (carve#7275)",
+   "kind": "format",
+   "input": "::: {.card .x}\na\n:::",
+   "options": {},
+   "expected": {
+    "carve": "{.x}\n::: card\na\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8249",
+   "clauses": [
+    "C2-B-254",
+    "C2-W-148"
+   ],
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). C2-W-148: A block takes the blocks of its attribute lines (C2-B-090, C2-B-091) and those of its fence opener (C2-B-254)",
+   "summary": "no finding on openers that end with an attribute block (carve#7275)",
+   "kind": "lint",
+   "input": "::: note{.x}\na\n:::\n\n```js \"T\" {.c}\nx\n```\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8250",
+   "clauses": [
+    "C2-W-148"
+   ],
+   "why": "C2-W-148: A block takes the blocks of its attribute lines (C2-B-090, C2-B-091) and those of its fence opener (C2-B-254)",
+   "summary": "an attribute rule reads a part on a fence opener and ranges over its key (carve#7275)",
+   "kind": "lint",
+   "input": "::: note {kbd=x}\na\n:::\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "semantic-attribute-outside-span",
+      "line": 1,
+      "column": 11,
+      "endLine": 1,
+      "endColumn": 14
+     }
     ]
    },
    "from": []

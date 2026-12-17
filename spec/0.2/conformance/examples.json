@@ -17119,7 +17119,7 @@
    "input": "```js {.x}\ncode\n```",
    "options": {},
    "expected": {
-    "html": "<pre><code class=\"language-js\">code\n</code></pre>",
+    "html": "<pre class=\"x\"><code class=\"language-js\">code\n</code></pre>",
     "tree": {
      "type": "document",
      "astVersion": "3.0",
@@ -17128,6 +17128,11 @@
        "type": "code_block",
        "value": "code\n",
        "syntax": "js",
+       "attrs": {
+        "classes": [
+         "x"
+        ]
+       },
        "pos": {
         "startLine": 1,
         "endLine": 3,
@@ -17145,8 +17150,8 @@
      ]
     }
    },
-   "status": "verified",
-   "reason": "the HTML was produced by the 0.1 reference engine, because the 0.2 rule equals 0.1 behavior for that input (conventions of the document)"
+   "status": "unverified",
+   "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
   },
   {
    "id": "syntax-blocks-279",
@@ -18072,7 +18077,9 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
@@ -18120,7 +18127,9 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
@@ -18182,7 +18191,9 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
@@ -18288,7 +18299,9 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
@@ -18376,7 +18389,9 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
@@ -18459,7 +18474,9 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
@@ -18522,7 +18539,9 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
@@ -18570,14 +18589,16 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
    "input": "::: glossary>\nq\n:::\n\n```js}\ncode\n```\n\n```=html~\n<b>x</b>\n```\n\n::: note{.x}\nn\n:::",
    "options": {},
    "expected": {
-    "html": "<div class=\"glossary\">\n  <p>q</p>\n</div>\n<pre><code class=\"language-js\">code\n</code></pre>\n<pre><code class=\"language-html\">&lt;b&gt;x&lt;/b&gt;\n</code></pre>\n<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>n</p>\n</aside>",
+    "html": "<div class=\"glossary\">\n  <p>q</p>\n</div>\n<pre><code class=\"language-js\">code\n</code></pre>\n<pre><code class=\"language-html\">&lt;b&gt;x&lt;/b&gt;\n</code></pre>\n<aside class=\"admonition note x\" aria-label=\"Note\">\n  <p>n</p>\n</aside>",
     "tree": {
      "type": "document",
      "astVersion": "3.0",
@@ -18677,6 +18698,11 @@
          }
         }
        ],
+       "attrs": {
+        "classes": [
+         "x"
+        ]
+       },
        "pos": {
         "startLine": 13,
         "endLine": 15,
@@ -18709,7 +18735,9 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
@@ -18790,7 +18818,9 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
@@ -18891,7 +18921,9 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
@@ -18938,7 +18970,9 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
@@ -19089,7 +19123,9 @@
     "C2-B-120",
     "C2-B-121",
     "C2-B-122",
-    "C2-B-225"
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
    ],
    "clauseScope": "section",
    "kind": "render",
@@ -19183,6 +19219,326 @@
       "referenceResolution",
       "tableAlignment"
      ]
+    },
+    "diagnostics": [
+     "fence-title-syntax"
+    ]
+   },
+   "status": "unverified",
+   "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
+  },
+  {
+   "id": "syntax-blocks-298",
+   "document": "syntax-blocks.md",
+   "number": 298,
+   "section": "The fence opener and titles",
+   "clauses": [
+    "C2-B-117",
+    "C2-B-118",
+    "C2-B-119",
+    "C2-B-120",
+    "C2-B-121",
+    "C2-B-122",
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
+   ],
+   "clauseScope": "section",
+   "kind": "render",
+   "input": "{#a .intro data-v=1}\n::: warning \"Read first\" [upgrade] {#up .wide data-v=2}\nBody\n:::\n\n```python \"setup.py\" {.numberLines}\nx = 1\n```",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition warning intro wide\" aria-labelledby=\"adm-1\" id=\"up\" data-v=\"2\">\n  <p class=\"admonition-title\" id=\"adm-1\">Read first</p>\n  <p class=\"div-label\">upgrade</p>\n  <p>Body</p>\n</aside>\n<pre title=\"setup.py\" class=\"numberLines\"><code class=\"language-python\">x = 1\n</code></pre>",
+    "tree": {
+     "astVersion": "3.0",
+     "children": [
+      {
+       "attrs": {
+        "id": "up",
+        "classes": [
+         "intro",
+         "wide"
+        ],
+        "keyValues": [
+         [
+          "data-v",
+          "2"
+         ]
+        ]
+       },
+       "children": [
+        {
+         "children": [
+          {
+           "pos": {
+            "endColumn": 5,
+            "endLine": 3,
+            "endOffset": 81,
+            "startColumn": 1,
+            "startLine": 3,
+            "startOffset": 77
+           },
+           "type": "text",
+           "value": "Body"
+          }
+         ],
+         "pos": {
+          "endColumn": 5,
+          "endLine": 3,
+          "endOffset": 81,
+          "startColumn": 1,
+          "startLine": 3,
+          "startOffset": 77
+         },
+         "type": "paragraph"
+        }
+       ],
+       "groupLabel": "upgrade",
+       "kind": "warning",
+       "title": [
+        {
+         "pos": {
+          "endColumn": 24,
+          "endLine": 2,
+          "endOffset": 44,
+          "startColumn": 14,
+          "startLine": 2,
+          "startOffset": 34
+         },
+         "type": "text",
+         "value": "Read first"
+        }
+       ],
+       "type": "admonition",
+       "pos": {
+        "endColumn": 4,
+        "endLine": 4,
+        "endOffset": 85,
+        "startColumn": 1,
+        "startLine": 1,
+        "startOffset": 0
+       }
+      },
+      {
+       "syntax": "python",
+       "title": [
+        {
+         "pos": {
+          "endColumn": 20,
+          "endLine": 6,
+          "endOffset": 106,
+          "startColumn": 12,
+          "startLine": 6,
+          "startOffset": 98
+         },
+         "type": "text",
+         "value": "setup.py"
+        }
+       ],
+       "type": "code_block",
+       "value": "x = 1\n",
+       "attrs": {
+        "classes": [
+         "numberLines"
+        ]
+       },
+       "pos": {
+        "endColumn": 4,
+        "endLine": 8,
+        "endOffset": 132,
+        "startColumn": 1,
+        "startLine": 6,
+        "startOffset": 87
+       }
+      }
+     ],
+     "srcByteLength": 132,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ],
+     "type": "document"
+    }
+   },
+   "status": "unverified",
+   "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
+  },
+  {
+   "id": "syntax-blocks-299",
+   "document": "syntax-blocks.md",
+   "number": 299,
+   "section": "The fence opener and titles",
+   "clauses": [
+    "C2-B-117",
+    "C2-B-118",
+    "C2-B-119",
+    "C2-B-120",
+    "C2-B-121",
+    "C2-B-122",
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
+   ],
+   "clauseScope": "section",
+   "kind": "render",
+   "input": "::: {.warning}\na\n:::\n\n:::{.warning} b",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"warning\">\n  <p>a</p>\n</div>\n<p>:::{.warning} b</p>",
+    "tree": {
+     "astVersion": "3.0",
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "pos": {
+            "endColumn": 2,
+            "endLine": 2,
+            "endOffset": 16,
+            "startColumn": 1,
+            "startLine": 2,
+            "startOffset": 15
+           },
+           "type": "text",
+           "value": "a"
+          }
+         ],
+         "pos": {
+          "endColumn": 2,
+          "endLine": 2,
+          "endOffset": 16,
+          "startColumn": 1,
+          "startLine": 2,
+          "startOffset": 15
+         },
+         "type": "paragraph"
+        }
+       ],
+       "type": "div",
+       "attrs": {
+        "classes": [
+         "warning"
+        ]
+       },
+       "pos": {
+        "endColumn": 4,
+        "endLine": 3,
+        "endOffset": 20,
+        "startColumn": 1,
+        "startLine": 1,
+        "startOffset": 0
+       }
+      },
+      {
+       "children": [
+        {
+         "pos": {
+          "endColumn": 16,
+          "endLine": 5,
+          "endOffset": 37,
+          "startColumn": 1,
+          "startLine": 5,
+          "startOffset": 22
+         },
+         "type": "text",
+         "value": ":::{.warning} b"
+        }
+       ],
+       "pos": {
+        "endColumn": 16,
+        "endLine": 5,
+        "endOffset": 37,
+        "startColumn": 1,
+        "startLine": 5,
+        "startOffset": 22
+       },
+       "type": "paragraph"
+      }
+     ],
+     "srcByteLength": 37,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ],
+     "type": "document"
+    }
+   },
+   "status": "unverified",
+   "reason": "the HTML was written by hand from the clauses and has not been run through any engine (conventions of the document)"
+  },
+  {
+   "id": "syntax-blocks-300",
+   "document": "syntax-blocks.md",
+   "number": 300,
+   "section": "The fence opener and titles",
+   "clauses": [
+    "C2-B-117",
+    "C2-B-118",
+    "C2-B-119",
+    "C2-B-120",
+    "C2-B-121",
+    "C2-B-122",
+    "C2-B-225",
+    "C2-B-254",
+    "C2-B-255"
+   ],
+   "clauseScope": "section",
+   "kind": "render",
+   "input": "::: note {.x} \"T\"\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>a</p>\n</aside>",
+    "tree": {
+     "astVersion": "3.0",
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "pos": {
+            "endColumn": 2,
+            "endLine": 2,
+            "endOffset": 19,
+            "startColumn": 1,
+            "startLine": 2,
+            "startOffset": 18
+           },
+           "type": "text",
+           "value": "a"
+          }
+         ],
+         "pos": {
+          "endColumn": 2,
+          "endLine": 2,
+          "endOffset": 19,
+          "startColumn": 1,
+          "startLine": 2,
+          "startOffset": 18
+         },
+         "type": "paragraph"
+        }
+       ],
+       "kind": "note",
+       "pos": {
+        "endColumn": 4,
+        "endLine": 3,
+        "endOffset": 23,
+        "startColumn": 1,
+        "startLine": 1,
+        "startOffset": 0
+       },
+       "type": "admonition"
+      }
+     ],
+     "srcByteLength": 23,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ],
+     "type": "document"
     },
     "diagnostics": [
      "fence-title-syntax"

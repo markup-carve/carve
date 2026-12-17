@@ -40,7 +40,7 @@ The extension percent-encodes the sanitized SVG into a `data:image/svg+xml` URL 
 
 The browser sandboxes an SVG loaded through `<img>`: no script runs, no external resource is fetched, and the image cannot touch the surrounding page. This holds whatever the sanitizer lets through, which makes the sandbox the strong boundary for untrusted input.
 
-Put the attributes on the line above the fence, because a fence opener carries no attributes of its own:
+Put the attributes on the line above the fence:
 
 - `alt` supplies the image's alternative text. Without it the image writes `alt=""`, which marks it as decorative, even when the SVG has a `<title>`.
 - An id, classes and other attributes are written on the `<img>`.

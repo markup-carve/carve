@@ -261,7 +261,7 @@
           "where": { "type": "string", "description": "Where the block stands." },
           "spelling": { "type": "string", "description": "What the block looks like." },
           "valid": { "type": "string", "description": "Where the spelling is valid." },
-          "otherwise": { "enum": ["text"] },
+          "otherwise": { "enum": ["text", "further_words"] },
           "applies_to": { "type": "string", "description": "What the block attaches to." },
           "closes": { "type": "string", "description": "Where the block must close." },
           "not_after": {
