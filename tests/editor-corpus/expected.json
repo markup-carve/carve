@@ -7667,5 +7667,53 @@
    "bold": 4
   },
   "ignored": []
+ },
+ "media/standalone": {
+  "saved": "![a\nb](/u)\n",
+  "textLength": 0,
+  "marks": {},
+  "ignored": []
+ },
+ "media/block-image": {
+  "saved": "![a\nb](/u)\n",
+  "textLength": 0,
+  "marks": {},
+  "ignored": []
+ },
+ "media/quote": {
+  "saved": "> ![a\n> b](/u)\n",
+  "textLength": 0,
+  "marks": {},
+  "ignored": []
+ },
+ "media/item": {
+  "saved": "- ![a\n  b](/u)\n",
+  "textLength": 0,
+  "marks": {},
+  "ignored": []
+ },
+ "media/inline": {
+  "saved": "x ![a\nb](/u) y\n",
+  "textLength": 4,
+  "marks": {},
+  "ignored": []
+ },
+ "media/caption": {
+  "saved": "![a b](/u)\n^ C\n",
+  "textLength": 1,
+  "marks": {},
+  "ignored": []
+ },
+ "media/cell": {
+  "saved": "|= h |\n| ![a b](/u) |\n",
+  "textLength": 1,
+  "marks": {},
+  "ignored": []
+ },
+ "media/display-math": {
+  "saved": "$$`a\nb`\n",
+  "textLength": 0,
+  "marks": {},
+  "ignored": []
  }
 }
