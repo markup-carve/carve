@@ -140,7 +140,7 @@ def hello():
 
 One space before the language is also accepted, and `carve fmt` removes it. Tilde fences (`~~~`) are not fences in 0.2; convert them to backticks.
 
-The text after the opening backticks has a fixed order: an optional language, then an optional `"title"`, then an optional `[label]`. Markdown metadata such as `js {1,3}` or `js title="x"` still opens a `js` code block, and the extra words are dropped. Move a title into the quoted header, ` ```js "x" `, and attributes onto the line above the fence.
+The text after the opening backticks has a fixed order: an optional language, then an optional `"title"`, then an optional `[label]`, then optional attributes in braces. Markdown metadata such as `js {1,3}` or `js title="x"` still opens a `js` code block, and the extra words are dropped. Move a title into the quoted header, ` ```js "x" `, and other options into attributes.
 
 ## Tables
 

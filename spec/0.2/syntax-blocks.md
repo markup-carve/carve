@@ -2750,7 +2750,7 @@ The language part, as in `{:en}`, sets the node's `lang` and is not a key (C2-A-
 
 **C2-B-104** When a brace block or a merged run of them holds several ids, the last id written wins.
 
-**C2-B-105** An attribute block glued to a raw fence format does not stop the block from opening and is not applied, since a raw fence opener takes no attributes (C2-B-254), and `fence-opener-fallback` reports it with severity error.
+**C2-B-105** An attribute block, or a run of glued ones, behind a raw fence format and glued to it does not stop the block from opening and is not applied, since a raw fence opener takes no attributes (C2-B-254), and `fence-opener-fallback` reports it with severity error.
 
 **C2-B-106** The attributes of a link definition, from its attribute line and from the block at the end of its line, merged in that order as glued blocks are (C2-B-093), are merged into every link and image that uses it, and the link's own values win. A block on its tail line (C2-B-083) is the block at the end of its line.
 
@@ -3452,7 +3452,7 @@ after
 
 **C2-B-121** The label in brackets is metadata for a group extension, such as the tab label of a code group. On a code fence it renders nothing in the core; on a div, an admonition and a directive the core writes it as a label paragraph (C2-H-154). It is a string in the tree (C2-A-187).
 
-**C2-B-122** An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them. A raw fence (C2-B-116) and a sigil div (C2-B-196) take no title, no label and no attributes: what follows the format or the sigil is further words in this sense, is not kept in the tree, and is reported. The 0.1 engine read such a line as text. A second space behind the backtick run leaves the opener with no language (the empty option of `code_fence_opener` in `data/line-shapes.json`), so what follows is further words: ```` ```  b ```` opens a code block with no language and `b` is reported.
+**C2-B-122** An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them. A raw fence (C2-B-116) and a sigil div (C2-B-196) take no title, no label and no attributes: what follows the format or the sigil is further words in this sense, is not kept in the tree, and is reported. Where a valid attribute block is glued to the format, C2-B-105 reports that block and this clause reports nothing. The 0.1 engine read such a line as text. A second space behind the backtick run leaves the opener with no language (the empty option of `code_fence_opener` in `data/line-shapes.json`), so what follows is further words: ```` ```  b ```` opens a code block with no language and `b` is reported.
 
 Only spaces separate the parts of an opener (`code_fence_opener` and `div_opener` in `data/line-shapes.json`, C2-B-117, C2-B-119): behind a tab the quoted title is further words, reported and not kept (C2-B-122).
 
@@ -3756,7 +3756,7 @@ y
 
 Reported: `fence-title-syntax`.
 
-**C2-B-254** The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). The run is the last part of the opener, and only spaces and tabs may follow it. It stands glued to the part before it or after one or more spaces. With no part before it, it takes the place of the first part: behind one or more spaces on a div opener (C2-B-119), and glued to the run or behind exactly one space on a code fence opener (C2-B-122). Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied: `::: note {.x} "T"` opens the admonition with neither class nor title, and `::: note {.x} {.y}` gives it no class, since the two blocks are not glued.
+**C2-B-254** The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). The run is the last part of the opener, and only spaces and tabs may follow it. It stands glued to the part before it or after one or more spaces. With no part before it, it takes the place of the first part: behind one or more spaces on a div opener (C2-B-119), and glued to the run or behind exactly one space on a code fence opener (C2-B-122). Where a part of the opener could start, a brace that opens no such run starts further words (C2-B-122), and nothing behind it is applied: `::: note {.x} "T"` opens the admonition with neither class nor title, and `::: note {.x} {.y}` gives it no class, since the two blocks are not glued.
 
 **C2-B-255** The attribute blocks of an opener merge behind the attribute lines above it, as one more attribute line directly above the opener would (C2-B-102): the classes of the lines stand first, and where both give an id, a language or a key, the opener's value is kept (C2-B-104, C2-A-035). They are attributes of the block wherever a rule reads those of its attribute lines, so `::: figure {#f}` opens a figure group (C2-B-127) and ```` ```csv {table} ```` a delimited table (C2-B-180). They decide neither the name nor the language of the block: `::: {.warning}` opens a plain div with the class `warning` and no admonition, and ```` ``` {.python} ```` a code block with no language.
 
@@ -3778,7 +3778,7 @@ x = 1
 ````
 
 ```html
-<aside class="admonition warning intro wide" aria-labelledby="adm-1" id="up" data-v="2">
+<aside id="up" class="admonition warning intro wide" data-v="2" aria-labelledby="adm-1">
   <p class="admonition-title" id="adm-1">Read first</p>
   <p class="div-label">upgrade</p>
   <p>Body</p>

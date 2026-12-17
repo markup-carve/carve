@@ -14,7 +14,7 @@ An attribute block `{…}` adds an id, classes or other HTML attributes to an el
 | Inline element (span, link, emphasis, code span, …) | glued to the end of the element, with no space |
 | List item or table cell | glued to the item marker or the cell pipe |
 
-A block never takes attributes on a line below it or at the end of its own line.
+A block never takes attributes on a line below it. Only a fence line can also hold them at its own end; see [Attributes on a fence line](#fence-line-attributes).
 
 ### Quick reference
 
@@ -219,7 +219,7 @@ A caption continues on lines indented past its `^`. An unindented line below it 
 
 ### Code blocks: line numbers, titles and highlighting {#code-blocks}
 
-A code block takes its attributes on the line above the fence, and they go onto the rendered `<pre>`. The fence line holds only the language, glued to the backticks, then an optional quoted header and an optional bracketed label, in that order.
+A code block takes its attributes on the line above the fence, and they go onto the rendered `<pre>`. The fence line holds the language, glued to the backticks, then an optional quoted header, an optional bracketed label and optional attributes, in that order.
 
 ::: compare
 ````crv
@@ -333,7 +333,7 @@ This is meant for instructional code changes. Use a regular `diff` fence for a c
 
 ### Container fences: titles and labels
 
-A `:::` fence line takes the same two metadata parts as a code fence, after the type word and in the same order: an optional quoted `"header"` and an optional bracketed `[label]`. This is the one-line way to title an admonition:
+A `:::` fence line takes the same parts as a code fence, after the type word and in the same order: an optional quoted `"header"`, an optional bracketed `[label]` and optional [attributes](#fence-line-attributes). This is the one-line way to title an admonition:
 
 :::: compare
 ```crv
@@ -1011,7 +1011,7 @@ Title, label and attributes, in that order.
 :::
 ```
 
-- The block comes last, glued or after a space. With other text behind it, it is dropped with that text, and `carve lint` reports `fence-title-syntax`.
+- The block comes last, glued or after a space. Several glued blocks, as in `{.a}{.b}`, count as one. With anything else behind it, it is dropped with that text, and `carve lint` reports `fence-title-syntax`.
 - It merges after an attribute line above the fence: classes add up, and the id and the keys on the fence line win.
 - It sets attributes only. `::: {.warning}` is a plain div with a class; write `::: warning` for the admonition. `` ``` {.python} `` is a code block with a class and no language; write `` ```python ``.
 - `carve fmt` moves the block to the line above, which is the canonical spelling.

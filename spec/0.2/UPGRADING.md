@@ -778,7 +778,7 @@ A ruling of 1 December adds a one-line block form for extensions, the counterpar
 
 ### Ruling of 17 December 2026: attributes on fence openers
 
-The opener of a code fence, and of a div with a name or with none, may end with an attribute block (C2-B-254). It merges behind the attribute lines above (C2-B-255), and `carve fmt` writes it as the attribute line above (C2-W-047). 0.1 and 0.2.0 to 0.2.2 opened the block, dropped the attributes and reported them, so only a document with such a finding changes its output.
+The opener of a code fence, and of a div with a name or with none, may end with an attribute block (C2-B-254). It merges behind the attribute lines above (C2-B-255), and `carve fmt` writes it as the attribute line above (C2-W-047). The engines up to 0.2.2 opened the block, dropped the attributes and reported them, so a 0.2 document without such a finding keeps its output. 0.1 did the same behind a name or a language and read `::: {.x}` as text (U-278).
 
 | You write | 0.1 and up to 0.2.2 | Now |
 | --- | --- | --- |

@@ -2307,7 +2307,7 @@
       "group": "differences that stay",
       "from": "```\tjs\nx\n```\n",
       "to": "``\tjs\nx``\n```\n",
-      "meaning02": "<pre><code>x\n</code></pre> A backtick run of three or more opens a code fence whatever follows it (C2-B-108, C2-B-122); a tab or a second space behind the run or a character outside the language word is reported, and so is a brace block unless it is a valid attribute block that ends the line, which is applied (C2-B-254). 0.1 read the line as paragraph text with an unclosed code span, and the closer line as an empty code block. A two-backtick span closed at the end of the paragraph keeps the 0.1 HTML.",
+      "meaning02": "<pre><code>x\n</code></pre> A backtick run of three or more opens a code fence whatever follows it (C2-B-108, C2-B-122); a tab or a second space behind the run or a character outside the language word is reported, and so is a brace block that C2-B-254 does not apply. 0.1 read the line as paragraph text with an unclosed code span, and the closer line as an empty code block. A two-backtick span closed at the end of the paragraph keeps the 0.1 HTML.",
       "toolEntry": "U-278",
       "silent": true
     },

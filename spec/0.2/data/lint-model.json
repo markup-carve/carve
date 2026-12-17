@@ -312,7 +312,7 @@
     {
       "name": "attributed",
       "type": "boolean",
-      "means": "the block has an attached attribute block, so its source starts at the attribute line",
+      "means": "the block took an attribute line, so its source starts at that line; attributes on its fence opener alone do not count (C2-B-254)",
       "clauses": [
         "C2-B-090"
       ]

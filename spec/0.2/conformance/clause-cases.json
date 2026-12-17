@@ -54000,7 +54000,7 @@
     "diagnostics": [
      {
       "code": "fence-title-syntax",
-      "messageWhen": "further words after a raw format, div name (including a tab before later words) or sigil, a title after a label, a spaced brace block, or a character glued to a type that is no valid attribute block"
+      "messageWhen": "further words after a raw format, div name (including a tab before later words) or sigil, a title after a label, a spaced brace block, an attribute block that does not end the opener, or a character glued to a type that is no valid attribute block"
      }
     ]
    },
@@ -54158,7 +54158,7 @@
    "clauses": [
     "C2-B-105"
    ],
-   "why": "C2-B-105: An attribute block glued to a raw fence format does not stop the block from opening and is not applied, since a raw fence opener takes no attributes (C2-B-254), and `fence-opener-fallback` reports it with severity error.",
+   "why": "C2-B-105: An attribute block, or a run of glued ones, behind a raw fence format and glued to it does not stop the block from opening and is not applied, since a raw fence opener takes no attributes (C2-B-254), and `fence-opener-fallback` reports it with severity error.",
    "summary": "glued attribute after raw fence format is reported",
    "kind": "lint",
    "input": "```=html{.x}\nx\n```\n",
@@ -54168,7 +54168,8 @@
      {
       "code": "fence-opener-fallback"
      }
-    ]
+    ],
+    "diagnosticsComplete": true
    },
    "from": []
   },
@@ -54733,7 +54734,7 @@
     "diagnostics": [
      {
       "code": "fence-title-syntax",
-      "messageWhen": "further words after a raw format, div name (including a tab before later words) or sigil, a title after a label, a spaced brace block, or a character glued to a type that is no valid attribute block"
+      "messageWhen": "further words after a raw format, div name (including a tab before later words) or sigil, a title after a label, a spaced brace block, an attribute block that does not end the opener, or a character glued to a type that is no valid attribute block"
      }
     ]
    },
@@ -55137,7 +55138,7 @@
     "C2-B-117",
     "C2-B-225"
    ],
-   "why": "Catalog fence-title-syntax: the further words of a code fence or div opener, once per opener: what follows the run and the optional language word, raw format, div name or sigil and is not a title in straight double quotes, then a label in brackets and then, on an opener that takes them, attribute blocks that end the opener, in that order, such as an unquoted or typographically quoted title, a title after the label, a brace block that is not valid or that other text follows, a character glued to the word that starts no such attribute block, any text after the format of a raw fence or after a sigil, and the text after a second space or a tab behind a bare backtick run; the range runs from the first character of the further words (the tab itself for a bare-run tab) to the end of the opener line text (C2-B-122, C2-B-117, C2-B-225)",
+   "why": "Catalog fence-title-syntax: the further words of a code fence or div opener, once per opener: what follows the run and the optional language word, raw format, div name or sigil and is not a title in straight double quotes, then a label in brackets and then, on an opener that takes them, attribute blocks that end the opener, in that order, such as an unquoted or typographically quoted title, a title after the label, a brace block that is not valid or that other text follows, a character glued to the word that starts no such attribute block, any text after the format of a raw fence, unless `fence-opener-fallback` reports a block glued to it, or after a sigil, and the text after a second space or a tab behind a bare backtick run; the range runs from the first character of the further words (the tab itself for a bare-run tab) to the end of the opener line text (C2-B-122, C2-B-117, C2-B-225)",
    "summary": "bare code fence tab has a one-byte range",
    "kind": "parse",
    "input": "```\t\nx\n```\n",
@@ -141717,7 +141718,7 @@
    "clauses": [
     "C2-B-254"
    ],
-   "why": "C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "why": "C2-B-254: Where a part of the opener could start, a brace that opens no such run starts further words (C2-B-122), and nothing behind it is applied",
    "summary": "a label behind an attribute block makes both further words (carve#7275)",
    "kind": "render",
    "input": "```js {.x} [l]\nx\n```",
@@ -141742,7 +141743,7 @@
     "C2-B-225",
     "C2-B-254"
    ],
-   "why": "C2-B-225: Where it is not a space, the attribute blocks that end the opener may start there (C2-B-254) C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "why": "C2-B-225: Where it is not a space, the attribute blocks that end the opener may start there (C2-B-254) C2-B-254: Where a part of the opener could start, a brace that opens no such run starts further words (C2-B-122), and nothing behind it is applied",
    "summary": "text behind a glued attribute block makes both further words (carve#7275)",
    "kind": "render",
    "input": "::: note{.x} y\na\n:::",
@@ -141766,7 +141767,7 @@
    "clauses": [
     "C2-B-254"
    ],
-   "why": "C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "why": "C2-B-254: Where a part of the opener could start, a brace that opens no such run starts further words (C2-B-122), and nothing behind it is applied",
    "summary": "two attribute blocks with a space between are no run (carve#7275)",
    "kind": "render",
    "input": "::: note {.x} {.y}\na\n:::",
@@ -141790,7 +141791,7 @@
    "clauses": [
     "C2-B-254"
    ],
-   "why": "C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "why": "C2-B-254: Where a part of the opener could start, a brace that opens no such run starts further words (C2-B-122), and nothing behind it is applied",
    "summary": "a glued block that is not valid spoils the run (carve#7275)",
    "kind": "render",
    "input": "```js {.x}{_a}\nx\n```",
@@ -141814,7 +141815,7 @@
    "clauses": [
     "C2-B-254"
    ],
-   "why": "C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "why": "C2-B-254: Where a part of the opener could start, a brace that opens no such run starts further words (C2-B-122), and nothing behind it is applied",
    "summary": "an empty block on an opener is further words (carve#7275)",
    "kind": "render",
    "input": "::: note {}\na\n:::",
@@ -141838,7 +141839,7 @@
    "clauses": [
     "C2-B-254"
    ],
-   "why": "C2-B-254: It stands glued to the part before it or after one or more spaces. C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "why": "C2-B-254: It stands glued to the part before it or after one or more spaces. C2-B-254: Where a part of the opener could start, a brace that opens no such run starts further words (C2-B-122), and nothing behind it is applied",
    "summary": "a tab does not separate an attribute block (carve#7275)",
    "kind": "render",
    "input": "::: note\t{.x}\na\n:::",
@@ -141849,7 +141850,7 @@
      {
       "code": "fence-title-syntax",
       "line": 1,
-      "column": 9,
+      "column": 10,
       "channel": "parse",
       "severity": "warning"
      }
@@ -141910,7 +141911,7 @@
    "clauses": [
     "C2-B-254"
    ],
-   "why": "C2-B-254: With no part before it, it takes the place of the first part: behind one or more spaces on a div opener (C2-B-119), and glued to the run or behind exactly one space on a code fence opener (C2-B-122). C2-B-254: Braces anywhere else on the opener, and a run that holds a block that is not valid, start further words (C2-B-122), and no block of them is applied",
+   "why": "C2-B-254: With no part before it, it takes the place of the first part: behind one or more spaces on a div opener (C2-B-119), and glued to the run or behind exactly one space on a code fence opener (C2-B-122). C2-B-254: Where a part of the opener could start, a brace that opens no such run starts further words (C2-B-122), and nothing behind it is applied",
    "summary": "a second space behind a backtick run leaves an attribute block further words (carve#7275)",
    "kind": "render",
    "input": "```  {.x}\na\n```",
@@ -142048,6 +142049,147 @@
       "column": 11,
       "endLine": 1,
       "endColumn": 14
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8251",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: The opener of a code fence, and of a div that is no sigil div (C2-B-196), may end with one attribute block or a run of glued ones (C2-B-093), each a valid attribute block (C2-I-028 to C2-I-034). C2-B-254: Where a part of the opener could start, a brace that opens no such run starts further words (C2-B-122), and nothing behind it is applied",
+   "summary": "braces inside a title and a label are their content (carve#7275)",
+   "input": "::: note \"Use {x}\" [a{b}] {.c}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition note c\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\">Use {x}</p>\n  <p class=\"div-label\">a{b}</p>\n  <p>a</p>\n</aside>",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "title": [
+       {
+        "type": "text",
+        "value": "Use {x}"
+       }
+      ],
+      "groupLabel": "a{b}",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "c"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8252",
+   "clauses": [
+    "C2-B-105",
+    "C2-B-122"
+   ],
+   "why": "C2-B-105: An attribute block, or a run of glued ones, behind a raw fence format and glued to it does not stop the block from opening and is not applied, since a raw fence opener takes no attributes (C2-B-254), and `fence-opener-fallback` reports it with severity error. C2-B-122: Where a valid attribute block is glued to the format, C2-B-105 reports that block and this clause reports nothing.",
+   "summary": "a block glued to a raw format with text behind it gives one finding (carve#7275)",
+   "kind": "render",
+   "input": "```=html{.x} y\na\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre><code class=\"language-html\">a\n</code></pre>",
+    "diagnostics": [
+     {
+      "code": "fence-opener-fallback",
+      "line": 1,
+      "column": 9,
+      "endLine": 1,
+      "endColumn": 13,
+      "channel": "parse",
+      "severity": "error"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8253",
+   "clauses": [
+    "C2-B-254"
+   ],
+   "why": "C2-B-254: Where a part of the opener could start, a brace that opens no such run starts further words (C2-B-122), and nothing behind it is applied",
+   "summary": "text behind an attribute block glued to a label is further words with it (carve#7275)",
+   "kind": "lint",
+   "input": "```[L]{.x} y\na\n```",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 7,
+      "channel": "parse",
+      "severity": "warning",
+      "messageWhen": "further words after a raw format, div name (including a tab before later words) or sigil, a title after a label, a spaced brace block, an attribute block that does not end the opener, or a character glued to a type that is no valid attribute block"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8254",
+   "clauses": [
+    "C2-W-047"
+   ],
+   "why": "C2-W-047: Glued blocks, consecutive attribute lines and the attribute blocks of a fence opener in the source are merged into it (C2-B-093, C2-B-102, C2-B-255), so `carve fmt` moves the attributes of an opener to the line above.",
+   "summary": "fmt keeps the attributes of an opener that starts an item on the marker line (carve#7275)",
+   "kind": "format",
+   "input": "- ::: note {.x}\n  a\n  :::",
+   "options": {},
+   "expected": {
+    "carve": "- {.x}\n  ::: note\n  a\n  :::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8255",
+   "clauses": [
+    "C2-B-254",
+    "C2-B-255"
+   ],
+   "why": "C2-B-254: With no part before it, it takes the place of the first part: behind one or more spaces on a div opener (C2-B-119), and glued to the run or behind exactly one space on a code fence opener (C2-B-122). C2-B-255: They decide neither the name nor the language of the block",
+   "summary": "a bare key glued to a backtick run is an attribute and no language (carve#7275)",
+   "input": "```{r}\nx\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre r=\"\"><code>x\n</code></pre>",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "x\n",
+      "attrs": {
+       "keyValues": [
+        [
+         "r",
+         ""
+        ]
+       ]
+      }
      }
     ]
    },
