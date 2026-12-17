@@ -111,7 +111,11 @@
     },
     {
       "rule": "block-opener-overindented",
-      "options": {},
+      "options": {
+        "rules": {
+          "block-opener-overindented": "on"
+        }
+      },
       "trigger": {
         "case": "CC-871",
         "input": ":: t\n: d\n\n    > b\n",
@@ -1339,7 +1343,11 @@
     },
     {
       "rule": "fence-closer-indented",
-      "options": {},
+      "options": {
+        "rules": {
+          "fence-closer-indented": "on"
+        }
+      },
       "trigger": {
         "case": "CC-747",
         "input": "```\na\n ```\n",
@@ -1444,7 +1452,11 @@
     },
     {
       "rule": "figure-group-single-panel",
-      "options": {},
+      "options": {
+        "rules": {
+          "figure-group-single-panel": "on"
+        }
+      },
       "trigger": {
         "case": "CC-757",
         "input": "::: figure\n![a](a.png)\n^ A\n:::\n",
@@ -1633,7 +1645,11 @@
     },
     {
       "rule": "heading-marker-mixed",
-      "options": {},
+      "options": {
+        "rules": {
+          "heading-marker-mixed": "on"
+        }
+      },
       "trigger": {
         "case": "CC-773",
         "input": "= a\n# b\n",
@@ -1830,26 +1846,26 @@
       "rule": "link-gap-before-destination",
       "options": {},
       "trigger": {
-        "case": "CC-785",
-        "input": "[a] (b)\n",
+        "case": "CC-1081",
+        "input": "[a]: /u\n\n[a] (/v)\n",
         "findings": [
           {
-            "code": "link-gap-before-destination",
-            "line": 1,
-            "column": 1,
-            "channel": "lint",
-            "severity": "warning"
+            "code": "link-gap-before-destination"
           }
         ]
       },
       "nearMiss": {
-        "case": "CC-786",
-        "input": "[a](b)\n"
+        "case": "CC-785",
+        "input": "[a] (b)\n"
       }
     },
     {
       "rule": "list-item-block-overindented",
-      "options": {},
+      "options": {
+        "rules": {
+          "list-item-block-overindented": "on"
+        }
+      },
       "trigger": {
         "case": "CC-948",
         "input": "- a\n\n   > b\n",
@@ -2113,7 +2129,11 @@
     },
     {
       "rule": "plus-attach",
-      "options": {},
+      "options": {
+        "rules": {
+          "plus-attach": "on"
+        }
+      },
       "trigger": {
         "case": "CC-3259",
         "input": "- +\ntext\n",
@@ -2319,7 +2339,11 @@
     },
     {
       "rule": "slash-emphasis-across-lines",
-      "options": {},
+      "options": {
+        "rules": {
+          "slash-emphasis-across-lines": "on"
+        }
+      },
       "trigger": {
         "case": "CC-3061",
         "input": "open /help\nand his/ her account\n",
@@ -2407,7 +2431,11 @@
     },
     {
       "rule": "table-column-arity",
-      "options": {},
+      "options": {
+        "rules": {
+          "table-column-arity": "on"
+        }
+      },
       "trigger": {
         "case": "CC-821",
         "input": "{aligns=left}\n| a | b |\n",

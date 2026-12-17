@@ -68,7 +68,7 @@
       "severity": "warning",
       "channel": "lint",
       "status": "kept",
-      "default": "on",
+      "default": "off",
       "messages": [
         "This ${kind} is indented ${past} ${columns} past the content column of ${owner}, and it still opens a ${kind}, measured from its own line. Remove the indentation to make the structure explicit, or escape the opener to keep the line as text."
       ],
@@ -102,7 +102,7 @@
       "messages": [{"when": "the line is paragraph, heading, cell, term, caption or line-block text outside frontmatter", "text": "A blockquote marker must be bare `>` or followed by a space. This line is literal text; write `> ${text}` to quote it."}, {"when": "the line is inside frontmatter", "text": "This line is frontmatter content, not a blockquote. Close frontmatter before a quote and write `> ${text}`."}],
       "message_origin": "data_file",
       "range": "the line from its `>` to its last character that is not a space or a tab, for both messages",
-      "reports": "a line of paragraph, heading, cell, term, caption or line of a line block text, or expressly a frontmatter line, whose first character, at column 1 with no indent and no container prefix before it, is `>` followed by a character that is not a space, so `>a`, `>>a` and `>` followed by a tab, which are text; a bare `>` is not reported; once per line (C2-B-031)",
+      "reports": "a line of paragraph, heading, cell, term, caption or line of a line block text, or expressly a frontmatter line, whose first character, at column 1 with no indent and no container prefix before it, is `>` followed by a character that is not a space, so `>a`, `>>a` and `>` followed by a tab, which are text; a bare `>` is not reported; once per line (C2-B-031). In prose, skip a marker immediately followed by an ASCII digit. In frontmatter the digit does not suppress the warning.",
       "clauses": ["C2-B-031"]
     },
     {
@@ -913,7 +913,7 @@
       "severity": "hint",
       "channel": "lint",
       "status": "new",
-      "default": "on",
+      "default": "off",
       "messages": [
         "This line closes the block opened on line ${line} although it is indented differently. If it is content, make the outer fence longer."
       ],
@@ -1013,7 +1013,7 @@
       "severity": "warning",
       "channel": "lint",
       "status": "kept",
-      "default": "on",
+      "default": "off",
       "messages": [
         "This \"::: figure\" group holds a single panel; a plain captioned figure renders the same content without the group wrapper."
       ],
@@ -1096,7 +1096,7 @@
       "default": "on",
       "messages": ["This strong span looks like a file glob; escape the asterisk if you meant a glob."],
       "message_origin": "engine_0_1",
-      "reports": "each bare strong span whose source starts with `*.` and ends with `*`, such as the span in `*.c,*.h`; a braced strong span is not reported (C2-I-046, C2-I-047, C2-I-048)",
+      "reports": "each bare strong span whose source starts with `*.` and ends with `*`, such as the span in `*.c,*.h`; a braced strong span is not reported (C2-I-046, C2-I-047, C2-I-048). Require a slash inside the span or a closing star immediately preceded by a comma or whitespace and followed by a dot and an ASCII letter or digit.",
       "clauses": ["C2-I-046", "C2-I-047", "C2-I-048"]
     },
     {
@@ -1127,7 +1127,7 @@
       "severity": "hint",
       "channel": "lint",
       "status": "new",
-      "default": "on",
+      "default": "off",
       "messages": ["This document mixes the two heading markers. carve fmt rewrites the hash to the equals sign."],
       "message_origin": "design",
       "reports": "a document with `=` headings and `#` headings, once; the range is the first heading of the document, from its start to its end, so an attribute line above it is included; a heading counts by the marker that opens it, behind any attribute lines above it",
@@ -1592,7 +1592,7 @@
       "default": "on",
       "messages": ["The gap after this label prevents the parenthesized destination from attaching; write `](` with no space for an inline link. A defined shortcut reference can still resolve the label."],
       "message_origin": "engine_0_1",
-      "reports": "on each paragraph, table row and heading line, each `[label]` with a non-empty label that is followed by one or more whitespace characters and a parenthesis group `(...)` whose first non-space character is not `)`, matched from left to right without overlap; once per match (C2-I-066, C2-I-069)",
+      "reports": "on each paragraph, table row and heading line, each `[label]` with a non-empty label that is followed by one or more whitespace characters and a parenthesis group `(...)` whose first non-space character is not `)`, matched from left to right without overlap; once per match (C2-I-066, C2-I-069). The trimmed destination must start with a URI scheme and colon, slash, dot-slash, dot-dot-slash or hash, or contain a slash.",
       "clauses": ["C2-I-066", "C2-I-069"]
     },
     {
@@ -1600,7 +1600,7 @@
       "severity": "warning",
       "channel": "lint",
       "status": "kept",
-      "default": "on",
+      "default": "off",
       "messages": [
         "This block opener is past the list item's canonical content column ${contentColumn}; it now parses structurally and the formatter will canonicalize it. Dedent it to column ${contentColumn} for an explicit structural spelling, or escape the opener to preserve the literal meaning used by older readers."
       ],
@@ -1787,7 +1787,7 @@
       "severity": "hint",
       "channel": "lint",
       "status": "new",
-      "default": "on",
+      "default": "off",
       "fix": {
         "before": "- +\ntext\n",
         "after": "- text\n"
@@ -1875,7 +1875,7 @@
       "severity": "warning",
       "channel": "lint",
       "status": "void",
-      "default": "on",
+      "default": "off",
       "messages": [
         "This \"::: references\" marker is inside a container and does not place the reference list. Move it to document level, or remove it if no placement is needed."
       ],
@@ -1973,7 +1973,7 @@
       "severity": "hint",
       "channel": "lint",
       "status": "new",
-      "default": "on",
+      "default": "off",
       "messages": [
         "This emphasis runs across a line break. If the slashes are text, escape one (`\\/`); if the emphasis is meant, write `{/ /}`."
       ],
@@ -2102,7 +2102,7 @@
       "severity": "warning",
       "channel": "lint",
       "status": "kept",
-      "default": "on",
+      "default": "off",
       "messages": [
         "${key} supplies ${count} column entries for a ${widest}-column table; the unset tail is valid but may be accidental."
       ],
@@ -2120,7 +2120,7 @@
         "Column ${n} supplies the same alignment axis both in the table and in a table attribute; the in-table marker wins."
       ],
       "message_origin": "engine_0_1",
-      "reports": "a table column for which a header cell in the head carries an alignment mark of one axis while the table attribute `aligns` (horizontal axis) or `valigns` (vertical axis) has a valid whole list under C2-B-211 with an entry at that column; an invalid list reports only `table-attribute-invalid`; once per column, the range is the key name, `aligns` where both axes overlap (C2-B-211, C2-B-213, C2-B-182)",
+      "reports": "a table column for which a header cell in the head carries an alignment mark of one axis while the table attribute `aligns` (horizontal axis) or `valigns` (vertical axis) has a valid whole list under C2-B-211 with an entry at that column; an invalid list reports only `table-attribute-invalid`; once per column, the range is the key name, `aligns` where both axes overlap (C2-B-211, C2-B-213, C2-B-182). Only differing effective values on the same axis conflict. Compare the last head mark for that axis with the column entry.",
       "clauses": ["C2-B-213", "C2-B-182", "C2-B-211"]
     },
     {
@@ -2313,7 +2313,7 @@
         "This attribute block is attached to nothing and renders as text. Glue it to a span, link or code span, or escape the brace."
       ],
       "message_origin": "design",
-      "reports": "a valid attribute block, or a run of glued ones, in an inline content (a paragraph, heading, term, description or table cell) that is glued to the end of no formed host (C2-I-036), so it is printed as written (C2-I-035); a line of a line block is such an inline content too, and the text of a caption or a description is that of its paragraphs; `{}`, an escaped brace, a line that holds nothing but blocks (an attribute line), a run at the start of a paragraph or of a line of a line block that `block-marker-as-text` reports and a table cell that `table-row-attribute-as-cell` reports are not reported; once per run, the range is the run (C2-I-028, C2-I-035, C2-I-036)",
+      "reports": "a valid attribute block, or a run of glued ones, in an inline content (a paragraph, heading, term, description or table cell) that is glued to the end of no formed host (C2-I-036), so it is printed as written (C2-I-035); a line of a line block is such an inline content too, and the text of a caption or a description is that of its paragraphs; `{}`, an escaped brace, a line that holds nothing but blocks (an attribute line), a run at the start of a paragraph or of a line of a line block that `block-marker-as-text` reports and a table cell that `table-row-attribute-as-cell` reports are not reported; once per run, the range is the run (C2-I-028, C2-I-035, C2-I-036). Skip candidates inside balanced double braces. In a paragraph with at least two bare identifier slots, skip each such slot. Classes, IDs and assignments outside double braces still qualify.",
       "clauses": ["C2-I-028", "C2-I-035", "C2-I-036"]
     },
     {
@@ -2391,7 +2391,7 @@
       "messages": ["This ${span} opener is unclosed in its paragraph; add a closer."],
       "message_origin": "engine_0_1",
       "message_notes": ["`${span}` is `strong` for `*` and `emphasis` for `/`."],
-      "reports": "a bare `*` or `/` in a paragraph line that stands at the start of the line or after whitespace, `(`, `[` or `{`, that an ASCII letter, digit or `_` follows, that closes no pair, and after which the rest of its paragraph holds no further delimiter of its kind; once per delimiter (C2-I-046, C2-I-047, C2-I-051)",
+      "reports": "a bare `*` or `/` in a paragraph line that stands at the start of the line or after whitespace, `(`, `[` or `{`, that an ASCII letter, digit or `_` follows, that closes no pair, and after which the rest of its paragraph holds no further delimiter of its kind; once per delimiter (C2-I-046, C2-I-047, C2-I-051). For slash only, skip a slash immediately after `](` or followed to paragraph end by one ASCII word segment (letters, digits or underscore), optional sentence punctuation and trailing whitespace.",
       "clauses": ["C2-I-046", "C2-I-047", "C2-I-051"]
     },
     {
