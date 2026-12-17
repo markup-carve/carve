@@ -142845,7 +142845,7 @@
     "C2-W-124"
    ],
    "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
-   "summary": "a table interrupts the image after a surviving multiline code span in a quote (carve-js#6642)",
+   "summary": "a blank line interrupts the image after a surviving multiline code span in a quote (carve-js#6642)",
    "kind": "write",
    "tree": {
     "type": "document",
@@ -142864,7 +142864,7 @@
          {
           "type": "image",
           "src": "u",
-          "alt": "a\n| q |\nb"
+          "alt": "a\n\nb"
          }
         ]
        }
@@ -142874,7 +142874,7 @@
    },
    "options": {},
    "expected": {
-    "carve": "> `c\n> | d`![a\n> | q |\n> b](u)\n",
+    "carve": "> `c\n> | d`![a\n>\n> b](u)\n",
     "diagnostics": [
      {
       "code": "structure-unspellable",
