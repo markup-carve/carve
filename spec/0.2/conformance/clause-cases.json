@@ -140300,6 +140300,91 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8192",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again.",
+   "summary": "a hard break alone after a text caret counts as content with a final newline (#8287)",
+   "kind": "format",
+   "input": "^ \\\n",
+   "options": {},
+   "expected": {
+    "carve": "\\^ \\\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8193",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again.",
+   "summary": "a hard break alone after a text caret counts as content at end of input (#8287)",
+   "kind": "format",
+   "input": "^ \\",
+   "options": {},
+   "expected": {
+    "carve": "\\^ \\\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8194",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again.",
+   "summary": "a hard break alone after a text caret counts as content before another line (#8287)",
+   "kind": "format",
+   "input": "^ \\\nb\n",
+   "options": {},
+   "expected": {
+    "carve": "\\^ \\\nb\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8195",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again.",
+   "summary": "a heading continuation in a hard-break div counts the written backslash as content (#8287)",
+   "kind": "format",
+   "input": "::: \\\n= a\n  ^ \\\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: \\\n= a\n  \\^ \\\n:::\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8196",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again.",
+   "summary": "a continuation inside an attached caption is outside unattached-caption (#8287)",
+   "kind": "format",
+   "input": "![x](u)\n^ abc\n  ^ \\\n",
+   "options": {},
+   "expected": {
+    "carve": "![x](u)\n^ abc\n  ^ \\\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
   }
 ]
 }

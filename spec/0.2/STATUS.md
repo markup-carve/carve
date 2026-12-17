@@ -4,6 +4,10 @@ Carve 0.2.0 was released on 4 December 2026. The text of `spec/0.2/` at tag `0.2
 
 **Ruling of 5-6 December 2026, maintainer, [carve#7679](https://github.com/markup-carve/carve/issues/7679).** A narrow column-0 plus form attaches the next block to a list item or quote. C2-B-240 to C2-B-253 define the reading and its plus-free equivalent. C2-W-161 to C2-W-163 define writer escapes, lint and fix; C2-L-025, C2-L-028 and C2-L-052 keep authored positions and layout. The 0.1 upgrade rewrites remain in force.
 
+## Engine gaps for hard breaks after text carets
+
+For [#8287](https://github.com/markup-carve/carve/issues/8287), the pinned Rust writer leaves the caret bare in CC-8192, CC-8193 and CC-8194. The pinned JavaScript and PHP writers pass those three cases. All three pinned writers miss the heading continuation in CC-8195. The pinned PHP writer also escapes the attached caption continuation in CC-8196. C2-W-146 requires the escape because the hard break writes a backslash.
+
 ## Engine gaps from the frontmatter ruling of 17 December 2026
 
 [Carve #7369](https://github.com/markup-carve/carve/issues/7369) adds the frontmatter template under `roundtrip` (C2-H-226, C2-H-227). The pinned JavaScript, PHP and Rust engines predate this carrier. CC-8180 to CC-8191 cover rendering, importing and rejection, with ordinary rendering as a control.
