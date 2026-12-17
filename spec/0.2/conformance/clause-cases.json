@@ -142886,6 +142886,111 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8292",
+   "clauses": [
+    "C2-W-097"
+   ],
+   "why": "C2-W-097: A later line of alt text that would open a table row, a thematic break or a fence takes a backslash before its first punctuation character (C2-W-090, C2-W-092).",
+   "summary": "escape a table row after multiline code in a quote (carve#8321)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "code",
+          "value": "c\n| d"
+         },
+         {
+          "type": "image",
+          "src": "u",
+          "alt": "a\n| q |\nb"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> `c\n> | d`![a\n> \\| q |\n> b](u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8293",
+   "clauses": [
+    "C2-W-097"
+   ],
+   "why": "C2-W-097: A later line of alt text that would open a table row, a thematic break or a fence takes a backslash before its first punctuation character (C2-W-090, C2-W-092).",
+   "summary": "escape a thematic break inside image alt text (carve#8321)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "u",
+        "alt": "a\n***\nb"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "![a\n\\***\nb](u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8294",
+   "clauses": [
+    "C2-W-097"
+   ],
+   "why": "C2-W-097: A later line of alt text that would open a table row, a thematic break or a fence takes a backslash before its first punctuation character (C2-W-090, C2-W-092).",
+   "summary": "keep the last alt line bare before the image closer (carve#8321)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "u",
+        "alt": "a\n| q |"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "![a\n| q |](u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }

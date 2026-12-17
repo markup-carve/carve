@@ -10,6 +10,8 @@ In CC-8291 the pinned JavaScript and PHP writers report the quote and code value
 
 ## Engine gaps for interrupted inline content
 
+The three pinned writers leave the row and star run bare in CC-8292 and CC-8293. CC-8294 checks the final line, which stays bare. See [#8321](https://github.com/markup-carve/carve/issues/8321).
+
 In CC-8290 the JavaScript writer on the readiness baseline drops the image without a diagnostic. The PHP writer reports the quote and code value. C2-W-124 requires the image path. See [carve-js #6642](https://github.com/markup-carve/carve-js/issues/6642).
 
 ## Engine gaps for hard breaks after text carets
