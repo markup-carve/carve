@@ -1597,7 +1597,7 @@ a`<!--z-->`{=html}
 
 The first comment has no inline content beside it before the block element, so it is a raw block; the second stands in the run of `a` and is a raw span of that paragraph.
 
-**C2-M-066** The importer reads the option `rawHtml` of C2-H-137, whose default is off. With it off, every comment, every element of the treatment `raw` and every `data-carve-raw` span (C2-H-186) is dropped with its content and attributes, and each is reported with one `import-element-dropped` entry whose `foreignType` is its tag name or `#comment` (C2-M-081). Such an import loses every comment, every script and style, every embedded object, media element, canvas, image map and form control of `elements`, every `<svg>`, `<noscript>` and `<template>` that is no abbreviation template (C2-H-187), and every `<input>` that is no task box. The tree then holds no raw node, so neither the written source nor a later render with any setting carries raw content of the input. With the option on, the raw nodes of C2-M-065 are kept and are not reported, since each holds its element whole. Whether raw HTML then reaches the output is decided where the tree is rendered: with `rawHtml` off, which is the default, a raw block renders as a code block and a raw span as its escaped text (C2-H-050, C2-H-051), and the profile `article` refuses both (C2-H-129). Raw content in the tree is data and not a grant (C2-H-189).
+**C2-M-066** The importer reads the option `rawHtml` of C2-H-137, whose default is off. With it off, every comment, every element of the treatment `raw` and every `data-carve-raw` span (C2-H-186) is dropped with its content and attributes, and each is reported with one `import-element-dropped` entry whose `foreignType` is its tag name or `#comment` (C2-M-081). Such an import loses every comment, every script and style, every embedded object, media element, canvas, image map and form control of `elements`, every `<svg>`, `<noscript>` and `<template>` that is no accepted carrier template (C2-H-187, C2-H-217, C2-H-227), and every `<input>` that is no task box. The tree then holds no raw node, so neither the written source nor a later render with any setting carries raw content of the input. With the option on, the raw nodes of C2-M-065 are kept and are not reported, since each holds its element whole. Whether raw HTML then reaches the output is decided where the tree is rendered: with `rawHtml` off, which is the default, a raw block renders as a code block and a raw span as its escaped text (C2-H-050, C2-H-051), and the profile `article` refuses both (C2-H-129). Raw content in the tree is data and not a grant (C2-H-189).
 
 **C2-M-067** A reserved name of C2-H-115 is removed from an element before the element is serialized as raw content, as C2-H-186 requires.
 
@@ -1857,6 +1857,7 @@ ab
 | `data-carve-div` | nothing: a plain div reads as a div |
 | `data-carve-explicit-id` | nothing: every id reads as authored |
 | `data-carve-footnote-label` | the key from the note id, the footnote number |
+| `data-carve-frontmatter` | the frontmatter and later metadata blocks are gone |
 | `data-carve-generated-id` | the generated id as an authored `attrs.id` |
 | `data-carve-inline-footnote` | a footnote reference and a footnote definition |
 | `data-carve-label` | no `groupLabel` on the code block |
@@ -1976,6 +1977,6 @@ The reference names `_ftn1`, the marker anchor of the note, whose nearest block 
 
 ## Counts
 
-**C2-M-099** This document holds 104 clauses: 103 rules and 1 exception. It holds 69 examples: 46 verified and 23 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 25 loss rows and 7 adapter rows.
+**C2-M-099** This document holds 104 clauses: 103 rules and 1 exception. It holds 69 examples: 46 verified and 23 unverified. `data/import-html.json` holds 118 element rows, 11 attribute rows, 10 conventions, 7 codes, 26 loss rows and 7 adapter rows.
 
 The reduction of 17 November 2026 deleted C2-M-073, whose rule other clauses state or give; its id is not reused.

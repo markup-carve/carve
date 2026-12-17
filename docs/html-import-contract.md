@@ -84,6 +84,8 @@ Changed in 0.2: 0.1 had two calls, `htmlToAst` and `htmlToCarve`, and a stated i
 
 A render of Carve with the `roundtrip` option writes reserved `data-carve-*` attributes, called carriers, on the elements whose Carve meaning HTML cannot show: a generated heading id, a reference link, an autolink, a list's tightness, a footnote label, and others. The importer reads a carrier where it stands and never keeps it as an attribute. An element without a carrier is read by the ordinary mapping, so one input can mix both, element by element.
 
+In the unreleased specification after 0.2.2, a `<template data-carve-frontmatter>` holds a complete [metadata block](./metadata-blocks) as escaped Carve text. The importer accepts it at the document root or directly inside a heading section. It reads the text as Carve and restores all the blocks in place if there is at least one and all are frontmatter. Markup or a mix of block types invalidates the carrier.
+
 This is a heading with a generated id, a reference link and an autolink, rendered with `roundtrip`:
 
 ```html
@@ -1589,6 +1591,7 @@ For Carve HTML rendered without `roundtrip` and not changed afterwards, the same
 | `data-carve-div` | nothing: a plain div reads as a div |
 | `data-carve-explicit-id` | nothing: every id reads as authored |
 | `data-carve-footnote-label` | the key from the note id, the footnote number |
+| `data-carve-frontmatter` | the frontmatter and later metadata blocks are gone |
 | `data-carve-generated-id` | the generated id as an authored id |
 | `data-carve-inline-footnote` | a footnote reference and a footnote definition |
 | `data-carve-label` | no group label on the code block |
