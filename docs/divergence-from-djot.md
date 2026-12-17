@@ -69,7 +69,7 @@ With `--rules` turning them on by id, the `djot-` hints report items 2, 5, 6 and
 ```
 :::
 
-`/*both*/` is bold italic too, and the hint `comment-shaped-emphasis` points out that it looks like a C comment.
+`/*both*/` is bold italic too. The stars form strong text. The `comment-shaped-emphasis` hint applies when both stars remain literal, as in `/* foo */`.
 
 **Why.** The slash in `/italic/` leans, and the comma and caret in the braced forms suggest down and up. Only `/` and `*` work bare, so `_`, `~` and `=` in prose, file names and identifiers are always text. In 0.1 Carve also took bare `_x_`, `~x~` and `=x=`; 0.2 requires the braces for underline, strikethrough and highlight, the same way Djot requires them for insert, delete and mark. These choices break source compatibility with Djot, so a port must rewrite emphasis, subscript and superscript.
 

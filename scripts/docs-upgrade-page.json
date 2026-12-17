@@ -250,6 +250,6 @@
     "U-285": "the 0.1 source has the same finding: the sample is a fragment",
     "U-360": "canonical fmt output that 0.2 lint reports, carve#6585",
     "U-362": "the 0.1 source has the same finding: the sample is a fragment",
-    "U-432": "The upgrade nests emphasis inside strong. This spelling no longer triggers the comment-shaped-emphasis hint."
+    "U-432": "The pinned 0.2.2 linter still reports comment-shaped-emphasis on the upgrade rewrite. The current rule excludes emphasis inside strong."
   }
 }
