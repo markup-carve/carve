@@ -783,11 +783,11 @@ doc.crv:2:1: hint comment-line-in-line-block A line comment is text inside a lin
 
 ### `comment-shaped-emphasis`
 
-Severity `hint`, on by default. Reports an emphasis span whose source starts with `/*` and ends with `*/`, or a strong span whose source starts with `*/` and ends with `/*`, as `/* foo */`; braced forms are not reported; once per span, at hint severity.
+Severity `hint`, on by default. Reports a literal star at both inner edges of an emphasis span, as in `/* foo */`. The first and last direct children must be text starting and ending respectively with `*`. Strong and braced spans are excluded; once per span, at hint severity.
 
 <!-- carve-sample {"lint":"shows comment-shaped-emphasis"} -->
 ```crv
-*/a/*
+/* foo */
 ```
 
 ```txt

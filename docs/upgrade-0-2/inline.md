@@ -7,7 +7,7 @@ description: "Upgrading from 0.1: Only / and * pair bare; underline, strike and 
 # Emphasis and inline marks {#inline}
 
 ::: info What changes for you
-Only `/` and `*` pair on their own in 0.2. Bare `_`, `~` and `=` pairs are text, so underline, strike and highlight need the braced forms `{_x_}`, `{~x~}` and `{=x=}`. Text like `snake_case` and `~/config` stays as you typed it. The `comment-shaped-emphasis` hint requires both ends of the same span, as in `/*both*/` or `*/both/*`. You can keep `*a /b/*` and `/c *d*/` as written.
+Only `/` and `*` pair on their own in 0.2. Bare `_`, `~` and `=` pairs are text, so underline, strike and highlight need the braced forms `{_x_}`, `{~x~}` and `{=x=}`. Text like `snake_case` and `~/config` stays as you typed it. The `comment-shaped-emphasis` hint requires literal stars at both edges inside emphasis, as in `/* foo */`. You can keep `/*both*/` and `*/both/*` for bold italics.
 
 **What to do:** Run `carve upgrade --check`, then `--write`: it rewrites bare underline, strike and highlight pairs to the braced forms. Then check the rows marked report below, such as nested or unbalanced delimiters and sigils after a letter.
 :::

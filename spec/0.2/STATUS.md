@@ -1263,7 +1263,7 @@ The baseline versions of `carve-js`, `carve-php` and `carve-rs` all start a seco
 
 ## Engine gaps for comment-shaped emphasis
 
-The baseline versions of `carve-js`, `carve-php` and `carve-rs` report one matching end in CC-1063, CC-8210, CC-8211, CC-8214 and CC-8215. Both ends must match on the same span. CC-8212 and CC-8213 retain the hint.
+The baseline versions of `carve-js`, `carve-php` and `carve-rs` report one matching end in CC-1063, CC-8210, CC-8211, CC-8214 and CC-8215. They also report nested formatting in CC-8212, CC-8213, CC-8260, CC-8261 and CC-8263. Only literal stars at both inner edges of bare emphasis count.
 
 ## Engine gaps in nightly fuzz cases (#8291 through #8295)
 
