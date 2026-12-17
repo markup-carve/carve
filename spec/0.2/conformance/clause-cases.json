@@ -52901,15 +52901,13 @@
     "C2-W-106"
    ],
    "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
-   "summary": "a strong span starts with a comment-shaped delimiter",
+   "summary": "a strong opener alone does not suggest a comment",
    "kind": "lint",
    "input": "*/a*\n",
    "options": {},
    "expected": {
-    "diagnostics": [
-     {
-      "code": "comment-shaped-emphasis"
-     }
+    "notReported": [
+     "comment-shaped-emphasis"
     ]
    },
    "from": []
@@ -140596,6 +140594,112 @@
     "carve": "[x](/u%0Ab)\n",
     "diagnostics": [],
     "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8210",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "strong with only a comment-shaped end",
+   "kind": "lint",
+   "input": "*a /b/*\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-shaped-emphasis"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8211",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "emphasis with only a comment-shaped end",
+   "kind": "lint",
+   "input": "/c *d*/\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-shaped-emphasis"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8212",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "both emphasis boundaries match",
+   "kind": "lint",
+   "input": "/*both*/\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-shaped-emphasis"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8213",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "both strong boundaries match",
+   "kind": "lint",
+   "input": "*/both/*\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-shaped-emphasis"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8214",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "emphasis with only a comment-shaped start",
+   "kind": "lint",
+   "input": "/*a/\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-shaped-emphasis"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8215",
+   "clauses": [
+    "C2-W-106"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`.",
+   "summary": "matching ends on separate spans do not combine",
+   "kind": "lint",
+   "input": "*/a* /c *d*/\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-shaped-emphasis"
+    ]
    },
    "from": []
   }

@@ -1260,3 +1260,7 @@ The readiness baseline predates the diagnostic range corrections.
 ## List interruption at depth 199 (#8268)
 
 The baseline versions of `carve-js`, `carve-php` and `carve-rs` all start a second list in CC-8179. The new list and its item need two slots and only one remains.
+
+## Engine gaps for comment-shaped emphasis
+
+The baseline versions of `carve-js`, `carve-php` and `carve-rs` report one matching end in CC-1063, CC-8210, CC-8211, CC-8214 and CC-8215. Both ends must match on the same span. CC-8212 and CC-8213 retain the hint.
