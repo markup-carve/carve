@@ -139650,6 +139650,35 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8178",
+   "clauses": [
+    "C2-W-011",
+    "C2-W-138"
+   ],
+   "why": "C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "a lost final CR in a definition highlights the destination (carve#8276)",
+   "kind": "format",
+   "input": "[k]: u\r",
+   "options": {},
+   "expected": {
+    "carve": "[k]: u\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/href",
+      "line": 1,
+      "column": 6,
+      "endLine": 1,
+      "endColumn": 8,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
