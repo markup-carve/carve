@@ -10,18 +10,27 @@ Releases before 0.1.6 are archived in
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-18
+
+Carve 0.2.3 makes style warnings opt-in, defines how code fences carry attributes, and preserves metadata through HTML round trips.
+
 ### Fixes
 
-- The import manifest now lists `alignmentClasses` only for HTML import (#8252).
-- The GFM import fixture now preserves the literal pipe in an indented line that resembles a footnote definition inside a paragraph (#8256).
+- The comment hint now requires matching delimiters and literal stars inside emphasis (#8298, #8305).
+- A hard break counts as content after a text caret. The spec also clarifies which escapes work in image descriptions and when a blank line triggers a diagnostic (#8288, #8318).
+- Shared cases check the exact source ranges for unsafe destinations and fence warnings, including files with a byte order mark or a null character (#8277, #8278, #8280, #8281).
+- Writer cases cover image losses, adjacent images, strong text, tag and dash boundaries, escaped brackets, and the paths reported when formatting or shortcut links disappear around code (#8267, #8279, #8300, #8320, #8322).
+- List cases check how a change of bullet interacts with the nesting limit (#8283).
+- The import manifest lists `alignmentClasses` only for HTML. Import examples cover literal pipes in indented GFM text, Djot task continuations, and empty quoted table records (#8252, #8256, #7930, #8284, #8300).
 
 ### Improvements
 
-- HTML round trips preserve frontmatter and later metadata blocks, including their attributes, in inert templates (#7369).
-
-- The playground now runs the 0.2.2 packages, including the Rust WebAssembly engine (#8254).
-- The documentation now identifies 0.2.2 as the first release where `carve lint --fix` converts code fence line options to attributes (#8255).
-- The spec now lists fence spacing and table cell spacing among the canonical spellings (#8258).
+- Style lint rules now require explicit opt-in. Six warnings use narrower criteria to avoid flagging ambiguous text (#8308, #8312).
+- Code fence openers accept attributes. The spec defines where the title appears in HTML and how formatters space fences and table cells (#8304, #8310, #8311, #8314, #8259).
+- HTML round trips preserve frontmatter and later metadata blocks, including their attributes, in inert templates. The spec explains where carriage returns can be lost (#8285, #8289, #8297).
+- Editor examples check that multiline image descriptions and display math survive saving and reloading, and accept either supported figure image representation (#8306, #8309, #8313, #8315, #8317).
+- The playground uses the 0.2.2 packages, including the Rust WebAssembly engine, and grammar package 0.2.6 (#8254, #8270).
+- The guides explain how to enable the JavaScript Git drivers and identify 0.2.2 as the first release where `carve lint --fix` converts fence line options to attributes (#8303, #8255).
 
 ## [0.2.2] - 2026-12-14
 
