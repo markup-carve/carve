@@ -1312,3 +1312,7 @@ C2-B-254 and C2-B-255 give the opener of a code fence and of a div without a sig
 ## Engine gaps for stanza code across line boundaries
 
 The JavaScript and Rust readiness baselines miss the exact diagnostic list in CC-8305 and CC-8306. Each line has its own inline children, so only the code node is lost. See [#8334](https://github.com/markup-carve/carve/issues/8334).
+
+## Engine gaps for stanza lines in containers
+
+The JavaScript, PHP and Rust readiness baselines omit container prefixes on continuation lines in CC-8307 through CC-8309. Quotes need a bare mark on blank lines and items need their content column on nonblank lines. See [#8338](https://github.com/markup-carve/carve/issues/8338).
