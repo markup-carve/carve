@@ -143139,6 +143139,92 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8302",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "when the final CR joins the line ending, the definition description loses its only text without losing the document (carve-js#6656)",
+   "kind": "format",
+   "input": ":: x\n: \r",
+   "options": {},
+   "expected": {
+    "carve": ":: x\n: \r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8303",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "when the final CR joins the line ending, the empty heading reads back as a paragraph (carve-php#7546)",
+   "kind": "format",
+   "input": "= \r",
+   "options": {},
+   "expected": {
+    "carve": "= \r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8304",
+   "clauses": [
+    "C2-W-011",
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-158"
+   ],
+   "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175).",
+   "summary": "when the final CR joins the line ending, a literal checkbox loses the task field and the text value (carve-php#7547)",
+   "kind": "format",
+   "input": "- [ ] \r",
+   "options": {},
+   "expected": {
+    "carve": "- [ ] \r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/task",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
 ]
 }
