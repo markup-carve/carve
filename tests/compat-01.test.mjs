@@ -95,9 +95,10 @@ test('the committed data has no broken repo-local reference and keeps its baseli
   assert.ok(summary.some((s) => s.file === 'carve-js.json'))
 })
 
-test('--release ratchets through 0.2.2 and is hard from 0.2.3', () => {
-  for (const v of ['0.1.14', '0.2.0-rc.1', '0.2.0', 'v0.2.0', '0.2.1', 'v0.2.1', '0.2.2-rc.1', '0.2.2', 'v0.2.2']) assert.equal(releaseMode(v), 'ratchet', v)
-  for (const v of ['0.2.3-rc.1', '0.2.3', '0.3.0', '1.0.0']) assert.equal(releaseMode(v), 'hard', v)
+test('--release ratchets through 0.2.3 and is hard from 0.2.4', () => {
+  for (const v of ['0.1.14', '0.2.0-rc.1', '0.2.0', 'v0.2.0', '0.2.1', 'v0.2.1', '0.2.2-rc.1', '0.2.2', 'v0.2.2',
+    '0.2.3-rc.1', '0.2.3', 'v0.2.3']) assert.equal(releaseMode(v), 'ratchet', v)
+  for (const v of ['0.2.4-rc.1', '0.2.4', 'v0.2.4', '0.3.0', '1.0.0']) assert.equal(releaseMode(v), 'hard', v)
   assert.throws(() => releaseMode('next'), /not a version/)
 })
 
@@ -122,8 +123,8 @@ test('a ratchet release passes open rows under the baseline and checks rows sinc
 
 test('a hard release fails on any open row', () => {
   const { root, engines } = fixture([row('open', 'unclear')])
-  const hard = releaseOptions({ root, version: '0.2.3' })
-  assert.deepEqual(hard, { version: '0.2.3', mode: 'hard', release: true, base: null })
+  const hard = releaseOptions({ root, version: '0.2.4' })
+  assert.deepEqual(hard, { version: '0.2.4', mode: 'hard', release: true, base: null })
   assert.match(checkCompat({ root, engines, ...hard }).errors[0], /1 open rows block a release/)
 })
 
