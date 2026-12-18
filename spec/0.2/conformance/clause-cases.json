@@ -143307,6 +143307,38 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8300",
+   "clauses": [
+    "C2-M-003",
+    "C2-M-022",
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: Where that line would open a block (C2-B-014 to C2-B-019), or would be a comment-only line because it starts with `%%` after its spaces and tabs (C2-B-137, C2-B-138), no spelling keeps the value, and the writer refuses it with `field-unspellable`.",
+   "summary": "an imported code span replaces only the break before a comment line (carve#8333, carve#7991)",
+   "kind": "import",
+   "html": "<p><code>\r%% not a comment\r</code>\r</p>",
+   "options": {},
+   "expected": {
+    "carve": "` %% not a comment\n`\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "severity": "hint",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
