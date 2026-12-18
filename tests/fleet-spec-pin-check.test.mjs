@@ -65,3 +65,14 @@ for (const [name, path, record] of formats) {
     assert.equal(check('HEAD').status, 0)
   })
 }
+
+test('one checkout cannot stand in for all three engines', () => {
+  const dir = engine(mkdtempSync(join(tmpdir(), 'duplicate-')), 'JS', 'spec')
+  const result = spawnSync(process.execPath, [script, '--ref', 'HEAD'], {
+    cwd: root,
+    encoding: 'utf8',
+    env: { ...process.env, CARVE_JS_DIR: dir, CARVE_PHP_DIR: dir, CARVE_RS_DIR: dir },
+  })
+  assert.equal(result.status, 1)
+  assert.match(result.stdout, /duplicate engine checkout/)
+})

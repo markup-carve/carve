@@ -77,10 +77,16 @@ function spec(args) {
 // no longer has, and three stale refs that happen to match would approve a
 // release the live fleet does not support. That is collected in `fetchFailed`
 // below and reported as a finding.
+function fetchBranch(dir, branch, deepen = false) {
+  const destination = `+refs/heads/${branch}:refs/remotes/origin/${branch}`
+  const options = deepen ? ['--unshallow'] : []
+  execFileSync('git', ['-C', dir, 'fetch', '--quiet', ...options, 'origin', destination], { stdio: 'ignore' })
+}
+
 const fetchFailed = []
 if (doFetch) {
   try {
-    execFileSync('git', ['-C', repoRoot, 'fetch', '--quiet', 'origin', SPEC_BRANCH], { stdio: 'ignore' })
+    fetchBranch(repoRoot, SPEC_BRANCH, spec(['rev-parse', '--is-shallow-repository']) === 'true')
   } catch {
     console.error(`  ! could not fetch origin/${SPEC_BRANCH} here - distances are measured against whatever is local, and may understate`)
   }
@@ -107,8 +113,13 @@ if (!tip) {
   process.exit(2)
 }
 
+const historyHint = spec(['rev-parse', '--is-shallow-repository']) === 'true'
+  ? 'shallow spec history may be incomplete, fetch full history'
+  : 'verify the spec commit and its ancestry'
+
 const describe = (sha) => {
   try {
+    if (spec(['cat-file', '-t', sha]) !== 'commit') return null
     const [date, subject] = spec(['log', '-1', '--format=%cs%x00%s', sha]).split('\0')
     return { date, subject }
   } catch {
@@ -140,10 +151,7 @@ function readPin({ name, dir }) {
     return { sha, path }
   }
 
-  const modules = index && !entry('.gitmodules')
-    ? readFileSync(join(dir, '.gitmodules'), 'utf8')
-    : blob('.gitmodules')
-  const path = specSubmodulePath(modules)
+  const path = specSubmodulePath(blob('.gitmodules'))
   const sha = entry(path).match(/^160000 (?:commit )?([0-9a-f]{40})(?: 0)?\t/)?.[1]
   if (!sha) throw new Error(`no submodule gitlink at '${path}'`)
   return { sha, path }
@@ -173,6 +181,8 @@ function specSubmodulePath(modules) {
   throw new Error('no submodule in .gitmodules points at markup-carve/carve')
 }
 
+const checkoutRoots = new Set()
+
 function pinOf(engine) {
   if (!existsSync(engine.dir)) {
     return new Error(`no checkout at ${engine.dir} (set ${engine.name.replace('-', '_').toUpperCase()}_DIR)`)
@@ -181,12 +191,15 @@ function pinOf(engine) {
   const at = worktree ? 'the index' : ref
   if (doFetch) {
     try {
-      execFileSync('git', ['-C', engine.dir, 'fetch', '--quiet', 'origin', 'main'], { stdio: 'ignore' })
+      fetchBranch(engine.dir, 'main')
     } catch {
       fetchFailed.push(engine.name)
     }
   }
   try {
+    const root = execFileSync('git', ['-C', engine.dir, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()
+    if (checkoutRoots.has(root)) return new Error(`duplicate engine checkout at ${root}`)
+    checkoutRoots.add(root)
     return readPin(engine)
   } catch (error) {
     return new Error(`${at} unreadable in ${engine.dir}: ${String(error.message).split('\n')[0]}`)
@@ -270,7 +283,7 @@ for (const m of measured) {
   }
   const info = describe(m.pin.sha)
   if (!info) {
-    say(`  [FAIL] ${pad(m.name, width)}  ${short(m.pin.sha)}  not a commit in this repository - fetch, or fix the pin`)
+    say(`  [FAIL] ${pad(m.name, width)}  ${short(m.pin.sha)}  not a commit in this repository - ${historyHint}`)
     failed += 1
     continue
   }
@@ -289,7 +302,7 @@ for (const m of measured) {
     }
   })()
   if (!onMain) {
-    say(`  [FAIL] ${pad(m.name, width)}  ${short(m.pin.sha)}  NOT reachable from ${tipRef} - run scripts/check-spec-pin-ancestry.sh there`)
+    say(`  [FAIL] ${pad(m.name, width)}  ${short(m.pin.sha)}  NOT reachable from ${tipRef} - ${historyHint}`)
     failed += 1
     continue
   }
