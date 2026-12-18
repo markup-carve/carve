@@ -143197,7 +143197,8 @@
    "clauses": [
     "C2-W-011",
     "C2-W-016",
-    "C2-W-117"
+    "C2-W-117",
+    "C2-W-158"
    ],
    "why": "C2-W-011: A Carve writer reports every supplied node or field that source cannot spell with `structure-unspellable` or `field-unspellable`, naming its JSON path (C2-A-175).",
    "summary": "when the final CR joins the line ending, a literal checkbox loses the task field and the text value (carve-php#7547)",
@@ -143220,7 +143221,8 @@
       "severity": "warning"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   }
