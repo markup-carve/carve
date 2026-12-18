@@ -143339,6 +143339,62 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8305",
+   "clauses": [
+    "C2-B-123",
+    "C2-A-069",
+    "C2-B-024",
+    "C2-B-135",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "stanza code with a percent-prefixed body line keeps its breaks and reports only the code node (carve#8334)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><code>a\n%% c\nb</code></p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n`a\n%% c\nb`\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8306",
+   "clauses": [
+    "C2-B-123",
+    "C2-A-069",
+    "C2-B-024",
+    "C2-B-135",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "stanza code with one line feed keeps its breaks and reports only the code node (carve#8334)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><code>a\nb</code></p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n`a\nb`\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
