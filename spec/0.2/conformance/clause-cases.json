@@ -143251,6 +143251,62 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8298",
+   "clauses": [
+    "C2-W-154",
+    "C2-W-033",
+    "C2-W-002",
+    "C2-W-003"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+   "summary": "escaping a caption lead keeps the typed paragraph outside the list (carve#8330, carve#8332)",
+   "kind": "format",
+   "input": "- ```\n---l\n^ A",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  ```\n---l\n\\^ A\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8299",
+   "clauses": [
+    "C2-W-154",
+    "C2-W-033",
+    "C2-W-002",
+    "C2-W-003"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+   "summary": "closing the item fence keeps the typed paragraph at column zero (carve#8331)",
+   "kind": "format",
+   "input": "- ```\n---l\n^",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  ```\n---l\n^\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8301",
+   "clauses": [
+    "C2-W-154",
+    "C2-W-033",
+    "C2-W-002",
+    "C2-W-003"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+   "summary": "a typed paragraph after the closed item fence is stable on the second pass (carve#8331)",
+   "kind": "format",
+   "input": "- ```\n  ```\n---l\n^\n",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  ```\n---l\n^\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
