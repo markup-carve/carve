@@ -143225,6 +143225,120 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8297",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "the final CR joins the line ending and the footnote loses its only text node (carve#8329)",
+   "kind": "format",
+   "input": "[^n]: \r",
+   "options": {},
+   "expected": {
+    "carve": "[^n]: \r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8298",
+   "clauses": [
+    "C2-W-154",
+    "C2-W-033",
+    "C2-W-002",
+    "C2-W-003"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+   "summary": "escaping a caption lead keeps the typed paragraph outside the list (carve#8330, carve#8332)",
+   "kind": "format",
+   "input": "- ```\n---l\n^ A",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  ```\n---l\n\\^ A\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8299",
+   "clauses": [
+    "C2-W-154",
+    "C2-W-033",
+    "C2-W-002",
+    "C2-W-003"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+   "summary": "closing the item fence keeps the typed paragraph at column zero (carve#8331)",
+   "kind": "format",
+   "input": "- ```\n---l\n^",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  ```\n---l\n^\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8301",
+   "clauses": [
+    "C2-W-154",
+    "C2-W-033",
+    "C2-W-002",
+    "C2-W-003"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+   "summary": "a typed paragraph after the closed item fence is stable on the second pass (carve#8331)",
+   "kind": "format",
+   "input": "- ```\n  ```\n---l\n^\n",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  ```\n---l\n^\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8300",
+   "clauses": [
+    "C2-M-003",
+    "C2-M-022",
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: Where that line would open a block (C2-B-014 to C2-B-019), or would be a comment-only line because it starts with `%%` after its spaces and tabs (C2-B-137, C2-B-138), no spelling keeps the value, and the writer refuses it with `field-unspellable`.",
+   "summary": "an imported code span replaces only the break before a comment line (carve#8333, carve#7991)",
+   "kind": "import",
+   "html": "<p><code>\r%% not a comment\r</code>\r</p>",
+   "options": {},
+   "expected": {
+    "carve": "` %% not a comment\n`\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "severity": "hint",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
