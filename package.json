@@ -8,6 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "fleet:pin": "node scripts/fleet-spec-pin-check.mjs",
     "spec2:data": "node scripts/spec2-data-check.mjs && npm run import:fixtures:check",
     "spec2:unicode": "node scripts/spec2-unicode.mjs --check",
     "spec2:status": "node scripts/spec2-status-counts.mjs --check",

@@ -294,19 +294,16 @@ other two refuse and refused one they accept. All three pin jobs were green, and
 correctly so: reachability is a per-repo property, agreement is a fleet property,
 and no per-repo gate can see it.
 
-`pre-tag-check.sh` step 9 compares the `spec` (carve-js) and `tests/spec`
-(carve-rs, carve-php) gitlinks across all three at `origin/main` and names each
-repo, its pin and the distance between them. For the spec tag, pin divergence
-alone is reported as `INFO` (with `--report-divergence`), since every engine
-merge during a cut would otherwise refuse it; an unreadable engine, a failed
-fetch or a bad exemption still fails, and `PRE_TAG_FLEET=strict` gates the
-divergence too. Run from an engine repo it gates as before, and each engine's
-release guard also requires its pin to be a published spec tag. Run it on its
-own with:
+The fleet checker reads the carve-js gitlink at `spec`, the carve-php record
+at `spec/PINNED` and the carve-rs SHA at `spec-data/SOURCE_COMMIT`. It also
+reads older submodule pins using each engine's `.gitmodules`. By default it
+compares the three commits and reports their distances from spec main.
+Use `--report-divergence` to make disagreement informational. An unreadable
+engine, a failed engine fetch or a bad exemption still fails the check.
 
 ```sh
 npm run fleet:pin                  # the three engines at origin/main
-npm run fleet:pin -- --ref worktree  # as they are checked out
+npm run fleet:pin -- --ref worktree  # staged pins in the three indexes
 ```
 
 A missing engine checkout fails rather than skipping - a fleet verdict computed
