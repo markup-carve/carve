@@ -1305,6 +1305,6 @@ C2-B-254 and C2-B-255 give the opener of a code fence and of a div without a sig
 
 ## Engine gaps in the December 18 nightly cases (#8329 through #8333)
 
-- The `carve-php` baseline reports a value loss where the marker loses its text node in CC-8297 (#8329).
-- The `carve-php` baseline can indent the paragraph after a list fence during repair in CC-8298, CC-8299 and CC-8301 (#8330, #8331, #8332).
-- The `carve-rs` baseline leaves a comment-only line inside the written code span in CC-8300 (#8333).
+- In CC-8297 (#8329), the `carve-php` baseline reports a value loss where the marker loses its text node. The `carve-js` and `carve-rs` baselines report extra diagnostics.
+- The December 18 `carve-php` main indents the paragraph after a list fence during repair in CC-8298 and CC-8301 (#8330, #8331, #8332). CC-8299 covers the first pass.
+- The `carve-js`, `carve-php` and `carve-rs` baselines miss the nearest spelling of the imported code span in CC-8300 (#8333).
