@@ -143225,6 +143225,32 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8297",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "the final CR joins the line ending and the footnote loses its only text node (carve#8329)",
+   "kind": "format",
+   "input": "[^n]: \r",
+   "options": {},
+   "expected": {
+    "carve": "[^n]: \r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
