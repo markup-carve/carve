@@ -1298,3 +1298,7 @@ C2-B-254 and C2-B-255 give the opener of a code fence and of a div without a sig
 - The baseline versions of `carve-js`, `carve-php` and `carve-rs` drop and report the attributes in CC-004, CC-020, CC-603, CC-1001, CC-1003, CC-1066, CC-8216 to CC-8233, CC-8245 to CC-8248, CC-8250, CC-8251, CC-8254 and CC-8255, the lint case CC-8249 and the block examples 112, 233, 298 and 299.
 - They report `::: note{.x} y` in CC-8236 as `fence-opener-fallback`, and CC-1151 with the message that also named the language of a code fence.
 - The `carve-rs` baseline adds a `fence-title-syntax` finding for the text behind the block in CC-8252.
+
+## Engine gaps for final carriage returns
+
+- CC-8302, CC-8303 and CC-8304 check the baseline writers when a line ending absorbs the only text in a description, heading or task. The current fixes are carve-js#6657 and carve-php#7548.
