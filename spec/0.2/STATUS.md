@@ -1302,3 +1302,9 @@ C2-B-254 and C2-B-255 give the opener of a code fence and of a div without a sig
 ## Engine gaps for final carriage returns
 
 - CC-8302, CC-8303 and CC-8304 check the baseline writers when a line ending absorbs the only text in a description, heading or task. The current fixes are carve-js#6657 and carve-php#7548.
+
+## Engine gaps in the December 18 nightly cases (#8329 through #8333)
+
+- The `carve-php` baseline reports a value loss where the marker loses its text node in CC-8297 (#8329).
+- The `carve-php` baseline can indent the paragraph after a list fence during repair in CC-8298, CC-8299 and CC-8301 (#8330, #8331, #8332).
+- The `carve-rs` baseline leaves a comment-only line inside the written code span in CC-8300 (#8333).
