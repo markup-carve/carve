@@ -1,12 +1,20 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 
 const git = (dir, ...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8' }).trim()
-const pin = git('.', 'rev-parse', '--verify', 'HEAD')
+const root = mkdtempSync(join(tmpdir(), 'fleet-spec-'))
+const script = 'scripts/fleet-spec-pin-check.mjs'
+git(root, 'init', '-q', '-b', 'main')
+mkdirSync(join(root, 'scripts'))
+copyFileSync(script, join(root, script))
+git(root, 'add', script)
+git(root, '-c', 'user.name=fixture', '-c', 'user.email=fixture@invalid', 'commit', '-qm', 'spec')
+const pin = git(root, 'rev-parse', 'HEAD')
+git(root, 'update-ref', 'refs/remotes/origin/main', pin)
 const formats = [
   ['JS', 'spec'],
   ['PHP', 'tests/spec'],
@@ -34,13 +42,13 @@ function engine(root, name, path, record) {
 
 for (const [name, path, record] of formats) {
   test(`${name} reads ${path} at a revision and from the index`, () => {
-    const root = mkdtempSync(join(tmpdir(), 'fleet-pin-'))
-    const env = { ...process.env, SPEC_DEFAULT_BRANCH: 'HEAD', FLEET_PIN_EXEMPT_FILE: join(root, 'exempt') }
+    const fleet = mkdtempSync(join(tmpdir(), 'fleet-pin-'))
+    const env = { ...process.env, SPEC_DEFAULT_BRANCH: 'main', FLEET_PIN_EXEMPT_FILE: join(root, 'exempt') }
     for (const [id, legacy] of formats.slice(0, 3)) {
-      env[`CARVE_${id}_DIR`] = engine(root, id, id === name ? path : legacy, id === name ? record : undefined)
+      env[`CARVE_${id}_DIR`] = engine(fleet, id, id === name ? path : legacy, id === name ? record : undefined)
     }
-    const check = ref => spawnSync(process.execPath, ['scripts/fleet-spec-pin-check.mjs', '--ref', ref],
-      { env, encoding: 'utf8' })
+    const check = ref => spawnSync(process.execPath, [script, '--ref', ref],
+      { cwd: root, env, encoding: 'utf8' })
     for (const ref of ['HEAD', 'worktree']) {
       const result = check(ref)
       assert.equal(result.status, 0, result.stdout + result.stderr)

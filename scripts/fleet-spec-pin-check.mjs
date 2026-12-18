@@ -375,5 +375,5 @@ if (failed > 0) {
   process.exit(1)
 }
 say(reportDivergence
-  ? 'FLEET SPEC PIN CHECK PASSED - every engine was read; pin divergence, if any, is reported above.'
+  ? 'FLEET SPEC PIN CHECK PASSED - every engine was read; see above for reported divergence.'
   : 'FLEET SPEC PIN CHECK PASSED - every judged engine pins the same spec commit.')
