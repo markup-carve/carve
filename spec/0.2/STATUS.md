@@ -1316,3 +1316,7 @@ The JavaScript and Rust readiness baselines miss the exact diagnostic list in CC
 ## Engine gaps for stanza lines in containers
 
 The JavaScript, PHP and Rust readiness baselines omit container prefixes on continuation lines in CC-8307 through CC-8309. Quotes need a bare mark on blank lines and items need their content column on nonblank lines. See [#8338](https://github.com/markup-carve/carve/issues/8338).
+
+## Engine gaps for math across stanza lines
+
+In CC-8310 and CC-8311 the PHP baseline drops continuation prefixes. The JavaScript and Rust baselines can report a wrapper instead of the math span. See [#8341](https://github.com/markup-carve/carve/issues/8341).
