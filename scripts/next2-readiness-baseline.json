@@ -6,6 +6,8 @@
     "rs": "9c4e1f1e1b1f18a226c212ea991823ad3fcc6723"
   },
   "cases": {
+    "clauses/cli/CC-8312": "01977ede99b73aea",
+    "clauses/cli/CC-8313": "505485d290b3d4ac",
     "clauses/render/CC-001": "9472afcc6dd08244",
     "clauses/render/CC-002": "9050de3f06aff068",
     "clauses/render/CC-003": "362e8975385bcf6e",
@@ -4152,12 +4154,16 @@
   },
   "caseFailures": {
     "js": {
+      "clauses/cli/CC-8312": "fail",
+      "clauses/cli/CC-8313": "fail",
       "clauses/import/CC-3573": "fail",
       "clauses/parse/CC-557": "fail",
       "clauses/parse/CC-629": "fail",
       "clauses/lint/CC-2336": "fail"
     },
     "php": {
+      "clauses/cli/CC-8312": "fail",
+      "clauses/cli/CC-8313": "fail",
       "clauses/import/CC-2660": "fail",
       "clauses/import/CC-2661": "fail",
       "clauses/import/CC-2662": "fail",
@@ -4182,6 +4188,8 @@
       "clauses/lint/CC-2336": "fail"
     },
     "rs": {
+      "clauses/cli/CC-8312": "fail",
+      "clauses/cli/CC-8313": "fail",
       "clauses/import/CC-2660": "fail",
       "clauses/import/CC-2661": "fail",
       "clauses/import/CC-2662": "fail",
