@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-19T07:58:44.139Z",
+  "generatedAt": "2026-12-19T11:06:05.120Z",
   "engineHeads": {
     "carve-js": "ce589864b182815f9bb5d27fb3569df784d6ca05",
     "carve-php": "371d42084978e2b537799ee4eb2327c7cd66c5f5",
-    "carve-rs": "a1a83d53948f04151feebc321c3dc224afd11865"
+    "carve-rs": "ce64f6a24125fe513c342f11d3853f6c4d47784a"
   },
   "areas": [
     "render",
@@ -246,11 +246,11 @@
         "rate": 100
       },
       "cli": {
-        "pass": 254,
-        "fail": 2,
+        "pass": 256,
+        "fail": 0,
         "unsupported": 0,
         "total": 256,
-        "rate": 99.22
+        "rate": 100
       },
       "lint": {
         "pass": 996,
