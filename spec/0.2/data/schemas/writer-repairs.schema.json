@@ -8,7 +8,8 @@
     "clauses",
     "procedure",
     "repairs",
-    "repair_fallback"
+    "repair_fallback",
+    "positions"
   ],
   "properties": {
     "$schema": {
@@ -20,7 +21,7 @@
       "minItems": 1,
       "items": {
         "type": "string",
-        "pattern": "^C2-[ABHILNW]-[0-9]{3}$"
+        "pattern": "^C2-[ABHILNWX]-[0-9]{3}$"
       }
     },
     "procedure": {
@@ -172,6 +173,254 @@
         },
         "verify": {
           "const": "parse_complete_candidate_once"
+        }
+      }
+    },
+    "positions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spelling", "ownership", "rescue", "lint", "probes", "certificates", "recovery"],
+      "properties": {
+        "spelling": {
+          "description": "Literal writer spellings. The snippet sigil follows the opening brace in definitions and the space in inline uses. Name ranges are inclusive ASCII.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["snippet_sigil", "snippet_name_first", "snippet_name_rest_extra", "heading_mark", "output_quote", "label_padding_before", "email_label_separator", "qualified_name_separator", "clauses"],
+          "properties": {
+            "snippet_sigil": { "const": "$" },
+            "snippet_name_first": { "const": ["0-9", "A-Z", "_", "a-z"] },
+            "snippet_name_rest_extra": { "const": ["-"] },
+            "heading_mark": { "const": "=" },
+            "output_quote": { "const": "\"" },
+            "label_padding_before": {
+              "const": {
+                "reference": ["@", "^"],
+                "definition": ["^"]
+              }
+            },
+            "email_label_separator": { "const": "." },
+            "qualified_name_separator": { "const": "." },
+            "clauses": {"$ref": "#/properties/clauses"}
+          }
+        },
+        "ownership": {
+          "description": "Node types are candidates. For trailing code run ownership also check the attribute guard. Source adjacency, actual escape state, the enclosing repair and reader verification still apply. Only a potential opener contributes a run owner. The ordinary hyphen and glued escape offsets come from the opener catalog. When the second hyphen starts a tree dash, use the offset from the beginning of the run here.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["glued_target_on_tree", "hyphen_offset_when_second_starts_tree_dash", "run_owner", "code_run_edges", "transparent_neighbor", "closer_chain", "key_from_content", "reference_restore", "line_target", "behind_marker", "clauses"],
+          "properties": {
+            "glued_target_on_tree": { "const": "escape_prefix" },
+            "hyphen_offset_when_second_starts_tree_dash": { "const": 0 },
+            "run_owner": { "const": "unescaped_first_unit_of_run" },
+            "code_run_edges": {
+              "const": {
+                "starts_with_run": ["code", "raw_inline"],
+                "ends_with_run": ["code", "literal_inline", "math"],
+                "end_requires_no_attributes": true
+              }
+            },
+            "transparent_neighbor": { "const": "braced_comment" },
+            "closer_chain": {
+              "const": {
+                "scope": "direct_text_children",
+                "skip_nested_owners": true,
+                "stop_at": "same_mark_opener_in_failed_parse",
+                "skip_glued_empty_pair": true
+              }
+            },
+            "key_from_content": { "const": ["collapsed", "shortcut"] },
+            "reference_restore": { "const": ["all_together", "each_in_document_order_with_earlier_choices"] },
+            "line_target": { "const": "first_character_or_ordered_delimiter" },
+            "behind_marker": { "const": "individual_escape_without_line_kind" },
+            "clauses": {"$ref": "#/properties/clauses"}
+          }
+        },
+        "rescue": {
+          "description": "Lookahead and placement within the existing rescue passes and ordered repairs. The quote is the canonical output quote.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["apparent_value", "depth", "attribute_brace_order", "split_dash", "quote_before_run", "clauses"],
+          "properties": {
+            "apparent_value": {
+              "const": {
+                "after": "attribute_key",
+                "optional_blanks_around": "key_value_separator",
+                "quote": "output_quote",
+                "escape_if_before_closing_quote": "opening_brace",
+                "keep_inner_escapes": true
+              }
+            },
+            "depth": {
+              "const": {
+                "from": "bulk",
+                "escape": "brackets_beyond_inline_cap"
+              }
+            },
+            "attribute_brace_order": { "const": ["glued_before_node", "last_inside_before_own_attributes", "nearest_before_node"] },
+            "split_dash": { "const": "first_text_hyphen_after_tree_dash" },
+            "quote_before_run": { "const": "bracket_else_second_unit" },
+            "clauses": {"$ref": "#/properties/clauses"}
+          }
+        },
+        "lint": {
+          "description": "Rules tested after verification and eligible line starts for the caption check.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pair_rules", "caption_rule", "caption_scan", "clauses"],
+          "properties": {
+            "pair_rules": { "const": ["deprecated-bare-highlight", "deprecated-bare-strike", "deprecated-bare-underline", "markdown-strikethrough-double-tilde", "markdown-strong-double-star"] },
+            "caption_rule": { "const": "unattached-caption" },
+            "caption_scan": {
+              "const": {
+                "first_line": ["line", "paragraph"],
+                "continuation_only": ["definition_term", "heading"],
+                "inside_caption_skip_initial_paragraph_mark": true,
+                "inside_caption_hard_break_counts_as_content": false
+              }
+            },
+            "clauses": {"$ref": "#/properties/clauses"}
+          }
+        },
+        "probes": {
+          "description": "Optional conservative filters for incomplete input under C2-W-010. Names select parser rows or AST types. They neither accept syntax nor authorize an escape without the enclosing procedure.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["use", "brace", "bracket", "edge", "line", "include_option", "clauses"],
+          "properties": {
+            "use": { "const": "optional_candidate_filters_only" },
+            "brace": {
+              "const": {
+                "at_depth_cap": ["emphasis", "highlight", "strong", "underline"],
+                "unclosed_before_comment": ["delete", "emphasis", "highlight", "strong"],
+                "empty_pair_run": 2,
+                "exclude_after_code": "raw_inline",
+                "key_rest_extra": [".", ":"],
+                "class_or_id_next_excludes": ["whitespace", "opening_brace", "closing_brace"]
+              }
+            },
+            "bracket": {
+              "const": {
+                "crossing_openers": ["attribute_block", "autolink", "code_span", "inline_extension", "math_inline", "plain_pair"],
+                "alt_with_bracket": ["attribute_block", "autolink", "code_span", "inline_footnote", "link_tail"],
+                "alt_adjacent_pair": "close_then_open",
+                "chain_openers": ["image", "inline_footnote", "link", "span"],
+                "nested_barriers": ["inline_extension", "inline_footnote", "link", "span"]
+              }
+            },
+            "edge": {
+              "const": {
+                "quote_retry_neighbors": ["-", "/"],
+                "braced_dash_offset": 2,
+                "defer_in_group_after_name": "_",
+                "pair_substitute": {"edge": "=", "stand_in": "!"},
+                "reuse_authored_ticks": "emphasis",
+                "keep_lengthening_tick_if": "reported_tick_opener",
+                "drop_lengthening_escape_if": "reported_inside_owner",
+                "delete_requires": "only_braced_openers_inside"
+              }
+            },
+            "line": {
+              "const": {
+                "partial_fence": {"repeat": 2, "rows": ["code_fence_opener", "comment_block_opener"]},
+                "ordered_prefix": ["0-9", "A-Z", "a-z"],
+                "metadata_extra": ["+"],
+                "open_unfenced": ["definition_description", "definition_list", "footnote", "list", "list_item"],
+                "comment_below": ["definition_term", "heading", "paragraph", "table"],
+                "also_if_captioned": true,
+                "unfenced_quote_takes_comment": true,
+                "open_container_check": "last_child"
+              }
+            },
+            "include_option": {
+              "const": {
+                "stored_quote": "output_quote",
+                "quote_if_first": ["\"", "'"],
+                "quote_if_contains": ["\t", " ", "@", "}"],
+                "quote_empty": true
+              }
+            },
+            "clauses": {"$ref": "#/properties/clauses"}
+          }
+        },
+        "certificates": {
+          "description": "Optional preconditions for fast paths. These filters alone never prove readback. A bracket forest has only spans below its paragraph and text below spans.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["use", "quote_escapes_only", "plain_text_reject", "ascii_alphanumeric_neighbors", "ascii_alphanumeric_neighbors_with_optional_space", "legacy_pair_triggers", "legacy_slash", "bracket_forest", "clauses"],
+          "properties": {
+            "use": { "const": "optional_candidate_filters_only" },
+            "quote_escapes_only": { "const": "output_quote" },
+            "plain_text_reject": { "const": "{}[]`^\\/*~%#|<>!\r\n" },
+            "ascii_alphanumeric_neighbors": { "const": ["_"] },
+            "ascii_alphanumeric_neighbors_with_optional_space": { "const": ["+", "="] },
+            "legacy_pair_triggers": { "const": "\\{_*~" },
+            "legacy_slash": {
+              "const": {
+                "not_after": ":",
+                "first": "ascii_letter",
+                "rest_exclude": ["\n", "/"],
+                "rest_max": 80
+              }
+            },
+            "bracket_forest": {
+              "const": {
+                "root": "single_paragraph",
+                "owners": ["span"],
+                "leaf": "opening_bracket_then_space",
+                "attributes": "nonempty_key_values_with_unique_valid_keys",
+                "key_chars": ["-", "0-9", "a-z"],
+                "excluded_keys": ["class", "dir", "id", "lang"],
+                "value_chars": ["\n", " ", "0-9", "A-Z", "a-z"]
+              }
+            },
+            "clauses": {"$ref": "#/properties/clauses"}
+          }
+        },
+        "recovery": {
+          "description": "Source-backed predicates. Quote prefixes and plain title suffixes are optional lookahead hints. The applicable readback and sidecar checks still decide restoration.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["authored", "reference", "quote_prefix", "table_fragments", "extension", "clauses"],
+          "properties": {
+            "authored": {
+              "const": {
+                "requires": ["source", "byte_range"],
+                "order": ["failed_leaves", "remaining_changed_leaves"],
+                "verify": "whole_output"
+              }
+            },
+            "reference": {
+              "const": {
+                "requires": ["key", "rawRef"],
+                "match": ["content", "key", "refForm"]
+              }
+            },
+            "quote_prefix": {
+              "const": {
+                "max": "authored_quote_depth",
+                "optional_blanks_after_each": 1
+              }
+            },
+            "table_fragments": {
+              "const": {
+                "count": "one_wrap_per_nonempty_continuation_fragment",
+                "line": "one_through_continuation_lines",
+                "column": "zero_through_colspan_minus_one",
+                "content_order": ["row", "col", "line"],
+                "without_fact": "one_line"
+              }
+            },
+            "extension": {
+              "const": {
+                "block_source": "claimable_name",
+                "div_title": "single_line_read_whole_between_quotes",
+                "fence_title": "quoted_text",
+                "plain_title_word_suffix": ["!", ",", ".", ":", "?"],
+                "core_readback": "canonical_content"
+              }
+            },
+            "clauses": {"$ref": "#/properties/clauses"}
+          }
         }
       }
     }
