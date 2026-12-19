@@ -143588,6 +143588,114 @@
     "stderrCategory": null
    },
    "from": []
+  },
+  {
+   "id": "CC-8314",
+   "clauses": [
+    "C2-B-232",
+    "C2-B-113",
+    "C2-B-111"
+   ],
+   "why": "C2-B-232: After line 1, a typed opener of C2-B-164 at column 0 opens a top-level metadata block when a blank line stands directly above it, or when one or more pending top-level attribute lines stand directly above it.",
+   "summary": "A held blank separates metadata from an unclosed item fence (#8347, #8348)",
+   "input": "- ```\n\n---l",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <pre><code></code></pre>\n  </li>\n</ul>",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "type": "code_block",
+          "value": ""
+         }
+        ],
+        "type": "list_item"
+       }
+      ],
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "spacing": "tight",
+      "type": "list"
+     },
+     {
+      "format": "l",
+      "type": "frontmatter",
+      "value": ""
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8315",
+   "clauses": [
+    "C2-W-052",
+    "C2-W-033",
+    "C2-B-232"
+   ],
+   "why": "C2-W-052: Every other frontmatter block names its format glued to the opener",
+   "summary": "Close the item fence and keep the typed metadata separate (#8349)",
+   "kind": "format",
+   "input": "- ```\n\n---l",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  ```\n\n---l\n---\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8316",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125",
+    "C2-I-049"
+   ],
+   "why": "C2-W-088: Keep it if it reads back as the tree.",
+   "summary": "The text slash joins the emphasis closer and the brace stays literal (#8350)",
+   "kind": "format",
+   "input": "/{\\//}/",
+   "options": {},
+   "expected": {
+    "carve": "/{\\//}/\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8317",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-236"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
+   "summary": "A snippet definition opener reports the brace line kind across the paragraph (#8351)",
+   "kind": "format",
+   "input": " {$r}: B\n{er}: {{ $inner }}",
+   "options": {},
+   "expected": {
+    "carve": "\\{$r}: B\n\\{er}: {{ $inner }}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8318",
+   "clauses": [
+    "C2-W-154",
+    "C2-B-232"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+   "summary": "Without a held blank a typed paragraph follows the closed comment fence directly (#8349)",
+   "kind": "format",
+   "input": "- %%%\n---l",
+   "options": {},
+   "expected": {
+    "carve": "- %%%\n  %%%\n---l\n"
+   },
+   "from": []
   }
 ]
 }
