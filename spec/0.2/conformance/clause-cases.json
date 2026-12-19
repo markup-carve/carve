@@ -143696,6 +143696,96 @@
     "carve": "- %%%\n  %%%\n---l\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8319",
+   "clauses": [
+    "C2-W-097",
+    "C2-A-175",
+    "C2-W-117"
+   ],
+   "why": "C2-W-097: A backslash in text is written as two when the next character is ASCII punctuation or a space, or when it ends the line (C2-I-010 to C2-I-012).",
+   "summary": "Keep a single backslash before a letter through nested small caps and report each wrapper (#8356).",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "text",
+          "value": "a\\"
+         },
+         {
+          "type": "small_caps",
+          "children": [
+           {
+            "type": "text",
+            "value": "a\\"
+           },
+           {
+            "type": "small_caps",
+            "children": [
+             {
+              "type": "text",
+              "value": "a\\"
+             },
+             {
+              "type": "small_caps",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\\a\\a\\b\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "severity": "warning",
+      "channel": "render-loss",
+      "path": "/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "severity": "warning",
+      "channel": "render-loss",
+      "path": "/children/0/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "severity": "warning",
+      "channel": "render-loss",
+      "path": "/children/0/children/0/children/1/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "severity": "warning",
+      "channel": "render-loss",
+      "path": "/children/0/children/0/children/1/children/1/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
