@@ -143834,6 +143834,40 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8322",
+   "clauses": [
+    "C2-N-073",
+    "C2-N-074",
+    "C2-N-091",
+    "C2-N-093"
+   ],
+   "why": "C2-N-073: The caption of the include keeps its position. C2-N-074: The caption of an expanded include is skipped by every resolution walk and is not written C2-N-091: Snippets are expanded in one pass over the render view, after includes and before ordinary resolution and document transforms (C2-X-053). C2-N-093: A use is not expanded when no definition carries its name (`snippet-unresolved`)",
+   "summary": "a missing snippet in a code include caption reports once at the authored use (#8361)",
+   "kind": "render",
+   "input": "{{ file.js @code:js }}\n^ {{ $missing }}\n",
+   "files": {
+    "file.js": {
+     "text": "x\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <pre><code class=\"language-js\">x\n</code></pre>\n  <figcaption>{{ $missing }}</figcaption>\n</figure>",
+    "diagnostics": [
+     {
+      "code": "snippet-unresolved",
+      "line": 2,
+      "column": 3,
+      "endLine": 2,
+      "endColumn": 17,
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
