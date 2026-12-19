@@ -143664,6 +143664,22 @@
     "carve": "/{\\//}/\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8317",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-236"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
+   "summary": "A snippet definition opener reports the brace line kind across the paragraph (#8351)",
+   "kind": "format",
+   "input": " {$r}: B\n{er}: {{ $inner }}",
+   "options": {},
+   "expected": {
+    "carve": "\\{$r}: B\n\\{er}: {{ $inner }}\n"
+   },
+   "from": []
   }
 ]
 }
