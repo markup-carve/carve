@@ -1328,3 +1328,7 @@ The PHP and Rust readiness baselines miss the metadata block after an unclosed i
 ## Engine gaps for backslashes before nested small caps
 
 In CC-8319 (#8356), the PHP baseline doubles the backslashes before letters. The JavaScript and Rust readiness baselines reject this supplied tree with CarveTreeError.
+
+## Engine gaps for deeply nested snippet copies
+
+In CC-8321 ([#8359](https://github.com/markup-carve/carve/issues/8359)), the JavaScript baseline can overflow the call stack. The Rust baseline truncates the nested spans and loses the innermost text.
