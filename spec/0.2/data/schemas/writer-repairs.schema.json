@@ -204,7 +204,7 @@
           }
         },
         "ownership": {
-          "description": "The repair scope and stopping conditions. Only a potential opener contributes a run owner. The ordinary hyphen and glued escape offsets come from the opener catalog. When the second hyphen starts a tree dash, use the offset from the beginning of the run here.",
+          "description": "Node types are candidates. For trailing code run ownership also check the attribute guard. Source adjacency, actual escape state, the enclosing repair and reader verification still apply. Only a potential opener contributes a run owner. The ordinary hyphen and glued escape offsets come from the opener catalog. When the second hyphen starts a tree dash, use the offset from the beginning of the run here.",
           "type": "object",
           "additionalProperties": false,
           "required": ["glued_target_on_tree", "hyphen_offset_when_second_starts_tree_dash", "run_owner", "code_run_edges", "transparent_neighbor", "closer_chain", "key_from_content", "reference_restore", "line_target", "behind_marker", "clauses"],
@@ -215,7 +215,8 @@
             "code_run_edges": {
               "const": {
                 "starts_with_run": ["code", "raw_inline"],
-                "ends_with_run": ["code", "literal_inline", "math"]
+                "ends_with_run": ["code", "literal_inline", "math"],
+                "end_requires_no_attributes": true
               }
             },
             "transparent_neighbor": { "const": "braced_comment" },

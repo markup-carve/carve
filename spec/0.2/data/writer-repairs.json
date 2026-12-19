@@ -178,7 +178,7 @@
       "glued_target_on_tree": "escape_prefix",
       "hyphen_offset_when_second_starts_tree_dash": 0,
       "run_owner": "unescaped_first_unit_of_run",
-      "code_run_edges": { "starts_with_run": ["code", "raw_inline"], "ends_with_run": ["code", "literal_inline", "math"] },
+      "code_run_edges": { "starts_with_run": ["code", "raw_inline"], "ends_with_run": ["code", "literal_inline", "math"], "end_requires_no_attributes": true },
       "transparent_neighbor": "braced_comment",
       "closer_chain": {
         "scope": "direct_text_children",
@@ -190,7 +190,7 @@
       "reference_restore": ["all_together", "each_in_document_order_with_earlier_choices"],
       "line_target": "first_character_or_ordered_delimiter",
       "behind_marker": "individual_escape_without_line_kind",
-      "clauses": ["C2-I-014", "C2-I-018", "C2-I-019", "C2-I-026", "C2-I-061", "C2-I-072", "C2-W-075", "C2-W-088", "C2-W-090", "C2-W-125"]
+      "clauses": ["C2-I-014", "C2-I-018", "C2-I-019", "C2-I-026", "C2-I-061", "C2-I-072", "C2-W-075", "C2-W-076", "C2-W-088", "C2-W-090", "C2-W-125"]
     },
     "rescue": {
       "apparent_value": {
