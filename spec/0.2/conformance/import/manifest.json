@@ -3616,6 +3616,22 @@
           }
         },
         {
+          "id": "gfm-list-colon-openers",
+          "summary": "Literal term and div openers at the start of GFM list items",
+          "cases": [
+            "ticket-carve-js-6663",
+            "ticket-carve-js-6663-term"
+          ],
+          "tickets": [
+            "markup-carve/carve-js#6663"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 0
+          }
+        },
+        {
           "id": "gfm-table-note-labels",
           "summary": "GFM table cells: escaped-pipe note and reference labels and their definitions",
           "cases": [
