@@ -143647,6 +143647,23 @@
     "carve": "- ```\n  ```\n\n---l\n---\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8316",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125",
+    "C2-I-049"
+   ],
+   "why": "C2-W-088: Keep it if it reads back as the tree.",
+   "summary": "The text slash joins the emphasis closer and the brace stays literal (#8350)",
+   "kind": "format",
+   "input": "/{\\//}/",
+   "options": {},
+   "expected": {
+    "carve": "/{\\//}/\n"
+   },
+   "from": []
   }
 ]
 }
