@@ -143680,6 +143680,22 @@
     "carve": "\\{$r}: B\n\\{er}: {{ $inner }}\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8318",
+   "clauses": [
+    "C2-W-154",
+    "C2-B-232"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+   "summary": "Without a held blank a typed paragraph follows the closed comment fence directly (#8349)",
+   "kind": "format",
+   "input": "- %%%\n---l",
+   "options": {},
+   "expected": {
+    "carve": "- %%%\n  %%%\n---l\n"
+   },
+   "from": []
   }
 ]
 }
