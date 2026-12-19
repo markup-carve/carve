@@ -143787,6 +143787,31 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8320",
+   "clauses": [
+    "C2-N-073",
+    "C2-N-074",
+    "C2-N-091"
+   ],
+   "why": "C2-N-073: When the include is expanded, its child carries the same caption, and the child is captioned as an authored code block or table is (C2-H-062). C2-N-074: the copy in its child is numbered, resolved and written. C2-N-091: Snippets are expanded in one pass over the render view, after includes and before ordinary resolution and document transforms (C2-X-053).",
+   "summary": "a code include caption expands a snippet from another file and resolves its heading reference (carve-js#6674)",
+   "kind": "render",
+   "input": "{{ c.crv }}\n\n# A\n\n{{ file.js @code:js }}\n^ Listing #: {{ $s }}\n",
+   "files": {
+    "c.crv": {
+     "text": "{$s}: See </#A>.\n"
+    },
+    "file.js": {
+     "text": "x\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<section id=\"A\">\n  <h1>A</h1>\n  <figure>\n    <pre><code class=\"language-js\">x\n</code></pre>\n    <figcaption>Listing 1: See <a href=\"#A\">A</a>.</figcaption>\n  </figure>\n</section>"
+   },
+   "from": []
   }
 ]
 }
