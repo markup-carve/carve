@@ -204,12 +204,13 @@
           }
         },
         "ownership": {
-          "description": "The repair scope and stopping conditions. Only a potential opener contributes a run owner. The hyphen and glued escape offsets still come from the opener catalog.",
+          "description": "The repair scope and stopping conditions. Only a potential opener contributes a run owner. The ordinary hyphen and glued escape offsets come from the opener catalog. When the second hyphen starts a tree dash, use the offset from the beginning of the run here.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["glued_target_on_tree", "run_owner", "code_run_edges", "transparent_neighbor", "closer_chain", "key_from_content", "reference_restore", "line_target", "behind_marker", "clauses"],
+          "required": ["glued_target_on_tree", "hyphen_offset_when_second_starts_tree_dash", "run_owner", "code_run_edges", "transparent_neighbor", "closer_chain", "key_from_content", "reference_restore", "line_target", "behind_marker", "clauses"],
           "properties": {
             "glued_target_on_tree": { "const": "escape_prefix" },
+            "hyphen_offset_when_second_starts_tree_dash": { "const": 0 },
             "run_owner": { "const": "unescaped_first_unit_of_run" },
             "code_run_edges": {
               "const": {

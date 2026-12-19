@@ -176,6 +176,7 @@
     },
     "ownership": {
       "glued_target_on_tree": "escape_prefix",
+      "hyphen_offset_when_second_starts_tree_dash": 0,
       "run_owner": "unescaped_first_unit_of_run",
       "code_run_edges": { "starts_with_run": ["code", "raw_inline"], "ends_with_run": ["code", "literal_inline", "math"] },
       "transparent_neighbor": "braced_comment",
