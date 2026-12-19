@@ -1320,3 +1320,7 @@ The JavaScript, PHP and Rust readiness baselines omit container prefixes on cont
 ## Engine gaps for math across stanza lines
 
 In CC-8310 and CC-8311 the PHP baseline drops continuation prefixes. The JavaScript and Rust baselines can report a wrapper instead of the math span. See [#8341](https://github.com/markup-carve/carve/issues/8341).
+
+## Engine gaps for held blanks and writer escapes
+
+The PHP and Rust readiness baselines miss the metadata block after an unclosed item fence in CC-8314 and CC-8315 (#8347, #8348, #8349). All three baselines miss the delimiter repair in CC-8316 (#8350). The PHP baseline misses the second line escape in CC-8317 (#8351) and the paragraph boundary after a comment fence in CC-8318 (#8349).
