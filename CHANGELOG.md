@@ -21,6 +21,7 @@ Carve 0.2.3 makes style warnings opt-in, defines how code fences carry attribute
 - Shared cases check the exact source ranges for unsafe destinations and fence warnings, including files with a byte order mark or a null character (#8277, #8278, #8280, #8281).
 - Writer cases cover image losses, adjacent images, strong text, tag and dash boundaries, escaped brackets, and the paths reported when formatting or shortcut links disappear around code (#8267, #8279, #8300, #8320, #8322).
 - List cases check how a change of bullet interacts with the nesting limit (#8283).
+- Import and writer cases pin the losses and reports for final carriage returns in descriptions, headings and tasks, list markers, typed paragraph boundaries, code across stanza lines, stanza continuations in quotes and items, and multiline stanza math (#8335, #8336, #8339, #8340, #8342).
 - The import manifest lists `alignmentClasses` only for HTML. Import examples cover literal pipes in indented GFM text, Djot task continuations, and empty quoted table records (#8252, #8256, #7930, #8284, #8300).
 
 ### Improvements
