@@ -1327,4 +1327,4 @@ The PHP and Rust readiness baselines miss the metadata block after an unclosed i
 
 ## Engine gaps for backslashes before nested small caps
 
-In CC-8319 (#8356), the PHP baseline doubles the backslashes before letters. The Rust baseline reports only one of the four lost wrappers.
+In CC-8319 (#8356), the PHP baseline doubles the backslashes before letters. The JavaScript and Rust readiness baselines reject this supplied tree with CarveTreeError.
