@@ -143542,6 +143542,52 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8312",
+   "clauses": [
+    "C2-T-049",
+    "C2-H-211",
+    "C2-B-122"
+   ],
+   "why": "C2-T-049: This fix may insert the attribute line before the reported range; its replacement construct is the same code block with the translated attributes.",
+   "summary": "Fence option repair preserves keys across stacked code attributes (carve#8344)",
+   "kind": "cli",
+   "args": [
+    "lint",
+    "--fix"
+   ],
+   "stdin": "{data-highlight=2}\n{.x}\n```js {1} showLineNumbers\na\nb\n```\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "{data-highlight=2}\n{.x .line-numbers}\n```js\na\nb\n```\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8313",
+   "clauses": [
+    "C2-T-049",
+    "C2-H-211",
+    "C2-B-122"
+   ],
+   "why": "C2-T-049: This fix may insert the attribute line before the reported range; its replacement construct is the same code block with the translated attributes.",
+   "summary": "Fence option repair continues a bare-dot item under the new attribute line (carve#8344)",
+   "kind": "cli",
+   "args": [
+    "lint",
+    "--fix"
+   ],
+   "stdin": ". ```js showLineNumbers\n  a\n  ```\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": ". {.line-numbers}\n  ```js\n  a\n  ```\n",
+    "stderrCategory": null
+   },
+   "from": []
   }
 ]
 }
