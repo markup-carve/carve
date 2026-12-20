@@ -12,8 +12,8 @@ Releases before 0.1.6 are archived in
 
 ### Improvements
 
-- Import cases cover literal colon runs in GFM list items and preserve blank code lines and line breaks in HTML imports (#8345, #8374).
-- Formatting cases cover stacked fence attributes, list continuations starting with a lone dot, blank lines inside fences, adjacent delimiters and escaped snippet lines (#8346, #8353).
+- Import cases cover literal colon runs in GFM list items (#8345). HTML import cases pin the diagnostic reported when a blank line or a competing line break splits inline code (#8374).
+- Lint repair cases keep stacked fence attributes and a list continuation that starts with a lone dot (#8346). Formatting cases cover the blank line that ends an unclosed item fence before metadata, adjacent delimiters and escaped snippet lines (#8353).
 - Shared writer rules and examples specify how to preserve trailing backslashes in nested small caps, table cell escapes and links when writing a document back to Carve (#8354, #8357, #8371).
 - Snippet examples show how code include captions expand, where to report a refused expansion once and how deeply nested copies render in full (#8358, #8362, #8360).
 
