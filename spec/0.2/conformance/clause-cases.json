@@ -144025,6 +144025,23 @@
     "carve": "\\[a]: /url\n“Title”\nSee [a].\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8327",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-069",
+    "C2-I-049"
+   ],
+   "why": "C2-W-088: A block that reads back keeps its canonical spelling otherwise (C2-W-005, C2-W-035).",
+   "summary": "Emphasis reading through another pair retains the authored escape on fallback (carve#8370)",
+   "kind": "format",
+   "input": "/{\\//}/https://example.com/?search=\\](uri)](https://example.com/?search=%5D(uri))\n",
+   "options": {},
+   "expected": {
+    "carve": "/{\\//}/https://example.com/?search=\\](uri)](https://example.com/?search=%5D(uri))\n"
+   },
+   "from": []
   }
 ]
 }
