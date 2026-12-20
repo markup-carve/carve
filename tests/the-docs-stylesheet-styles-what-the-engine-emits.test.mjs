@@ -2,9 +2,9 @@
 // a tab set, a highlight and an uncaptioned block image.
 //
 // Measurement limits, stated because a weak assertion dressed up as proof is
-// worse than a disclosed gap. jsdom (reached indirectly, through
-// @mermaid-lint/cli, the same way tests/import-roundtrip-ratchets.check-helper
-// reaches it) resolves selector matching and the cascade, so the tab ladder is
+// worse than a disclosed gap. jsdom (a direct devDependency; it used to arrive
+// transitively through @mermaid-lint/cli, which stopped depending on it by
+// 0.84) resolves selector matching and the cascade, so the tab ladder is
 // measured for real. It does NOT resolve var(), so the highlight's ink is
 // checked for being declared and distinct from its surroundings rather than for
 // a contrast ratio. It has no layout, so "two block images do not share a line"
