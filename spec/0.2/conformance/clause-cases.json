@@ -143967,6 +143967,22 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8324",
+   "clauses": [
+    "C2-W-146",
+    "C2-B-223"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "A wrapped cell retains the highlight escape after a tag (carve#8367)",
+   "kind": "format",
+   "input": "|#d=k=|\n+b|\n",
+   "options": {},
+   "expected": {
+    "carve": "| #d\\=k= |\n+ b |\n"
+   },
+   "from": []
   }
 ]
 }
