@@ -144009,6 +144009,22 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8326",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-094"
+   ],
+   "why": "C2-W-088: First write it bare and parse the whole block group in its document context, including the document's link definitions.",
+   "summary": "A definition made by trial text does not resolve a later shortcut (carve#8369)",
+   "kind": "import",
+   "html": "<p>[a]: /url\r  “Title”\r\rSee [a].\r</p>\n",
+   "options": {},
+   "expected": {
+    "carve": "\\[a]: /url\n“Title”\nSee [a].\n"
+   },
+   "from": []
   }
 ]
 }
