@@ -144079,6 +144079,32 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8329",
+   "clauses": [
+    "C2-M-022",
+    "C2-W-117",
+    "C2-W-016"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a joined code continuation keeps the earlier break when the following break opens a table (carve#8373)",
+   "kind": "import",
+   "html": "<p><code>a\n|x\n y|\nz</code></p>",
+   "options": {},
+   "expected": {
+    "carve": "`a\n|x  y| z`\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
