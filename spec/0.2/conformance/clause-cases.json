@@ -144001,12 +144001,23 @@
     "carve": "a\\[^n]\n\\[^n]: x\n`   y   `\n—yaml\nk: v\n—\n",
     "diagnostics": [
      {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     },
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     },
+     {
       "code": "field-unspellable",
       "path": "/children/0/children/4/value",
       "channel": "render-loss",
       "severity": "warning"
      }
-    ]
+    ],
+    "diagnosticsComplete": true
    },
    "from": []
   },
