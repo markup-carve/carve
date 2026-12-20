@@ -440,7 +440,6 @@ plain
 ```crv
 /*a %% b*/ y
 ```
-<!-- carve-sample {"lint":"The pinned 0.2.2 linter still reports comment-shaped-emphasis on the upgrade rewrite. The current rule excludes emphasis inside strong."} -->
 ```crv
 */a{% b %}/* y
 ```

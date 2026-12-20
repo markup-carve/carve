@@ -230,8 +230,6 @@
   },
   "samples": {
     "U-445": "the attribute block is intentionally literal text after both brackets are escaped at the old shared depth cap",
-    "U-068": "the 0.1 source has the same finding: the sample is a fragment",
-    "U-070": "The bundled linter still flags a single matching end. The current rule requires both ends.",
     "U-106": "the 0.1 source has the same finding: the sample is a fragment",
     "U-108": "the 0.1 source is reported too (table-shaped-paragraph)",
     "U-111": "the 0.1 source has the same finding: the sample is a fragment",
@@ -249,7 +247,6 @@
     "U-280": "the 0.1 source has the same finding: the sample is a fragment",
     "U-285": "the 0.1 source has the same finding: the sample is a fragment",
     "U-360": "canonical fmt output that 0.2 lint reports, carve#6585",
-    "U-362": "the 0.1 source has the same finding: the sample is a fragment",
-    "U-432": "The pinned 0.2.2 linter still reports comment-shaped-emphasis on the upgrade rewrite. The current rule excludes emphasis inside strong."
+    "U-362": "the 0.1 source has the same finding: the sample is a fragment"
   }
 }

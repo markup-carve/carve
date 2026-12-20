@@ -161,7 +161,7 @@ is never the default; attach an explicit `{#id}` to pin any specific anchor.
 
 ### 4.2 Inline Formatting
 
-<!-- carve-sample {"lint":"historical 0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"historical 0.1 source is shown before migration"} -->
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
 ```crv
 This is /italic/ text.
 This is *bold* text.
@@ -1225,7 +1225,7 @@ A `:::` opener with **no type word** (bare `:::` or an attributes-only
 the opener's attributes (no class added). This is the no-class case the
 two tiers above don't cover.
 
-<!-- carve-sample {"lint":"historical 0.1 source demonstrates a spelling the 0.2 linter reports","fmtSkip":"historical 0.1 source is shown before migration"} -->
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
 ```crv
 :::
 A plain box.

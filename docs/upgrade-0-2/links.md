@@ -99,7 +99,7 @@ HTML here.
 **What to do:** Nothing; keep the source as it is.
 
 ::: compare no-render
-<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 See [^n](/u).
 
@@ -307,7 +307,7 @@ C2-H-095 and C2-H-096 render a resolved cross-reference with the heading plain t
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the title; joining it onto one line gives a link whose title holds a space instead of the line break.
 
 ::: compare no-render
-<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 [a](/u "t
 u")

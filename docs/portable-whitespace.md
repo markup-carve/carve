@@ -266,7 +266,7 @@ block, measured from its own line, but the style profile reports it as
 `block-opener-overindented`. Djot also accepts an indented opener, so this is
 not a portability issue; it keeps the structure visible:
 
-<!-- carve-sample {"lint":"the heading is indented on purpose","fmtSkip":"fmt removes the indent this sample shows"} -->
+<!-- carve-sample {"rules":{"block-opener-overindented":"on"},"lint":"the heading is indented on purpose","fmtSkip":"fmt removes the indent this sample shows"} -->
 ::: compare
 ```crv
   = H

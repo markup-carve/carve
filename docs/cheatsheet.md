@@ -168,13 +168,13 @@ B.  need two spaces
 - step two
 ```
 
-A blank line plus indentation, as above, is the usual way to put a block in an item. A `+` line is a shortcut for it; `carve fmt` and `carve fix` write the blank-line form.
+A blank line plus indentation, as above, is the usual way to put a block in an item. A `+` line is a shortcut for it; `carve fmt` writes the blank-line form, and so does `carve fix` when `plus-attach` is on.
 
 ### Attaching a block with `+`
 
 A `+` alone at the start of a line, directly under a list item or quote, stands for a blank line plus the indentation (or the `>`) the next block would need. The next block then starts at the left edge. A `+` right after the item marker, as in `- +`, works the same way, and the block has to start on the very next line. These four examples use the shortcut:
 
-<!-- carve-sample {"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
+<!-- carve-sample {"rules":{"plus-attach":"on"},"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
 ````crv
 - Step one
 +
@@ -184,14 +184,14 @@ make
 - Step two
 ````
 
-<!-- carve-sample {"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
+<!-- carve-sample {"rules":{"plus-attach":"on"},"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
 ```crv
 > Quote
 +
 More text
 ```
 
-<!-- carve-sample {"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
+<!-- carve-sample {"rules":{"plus-attach":"on"},"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
 ````crv
 - +
 ```sh
@@ -199,7 +199,7 @@ make
 ```
 ````
 
-<!-- carve-sample {"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
+<!-- carve-sample {"rules":{"plus-attach":"on"},"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
 ```crv
 - [ ] +
 Text

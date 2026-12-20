@@ -21,7 +21,7 @@ Blank lines and indentation decide the shape of a list in 0.2. The broad 0.1 `+`
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 - step one
 +
@@ -41,7 +41,7 @@ Blank lines and indentation decide the shape of a list in 0.2. The broad 0.1 `+`
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. `- a`, a blank line, `  second`, `- b` keeps `second` in the item, but as `<p>second</p>` where 0.1 wrote it bare (U-019).
 
 ::: compare no-render
-<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 - a
 +

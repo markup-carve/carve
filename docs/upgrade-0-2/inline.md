@@ -63,11 +63,10 @@ a {=marked=} word and x {=1, y=} 2
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ```crv
 /*bold italic*/ and */bold italic/*
 ```
-<!-- carve-sample {"lint":"the 0.1 source has the same finding: the sample is a fragment"} -->
 ```crv
 */bold italic/* and */bold italic/*
 ```
@@ -96,7 +95,6 @@ a {=marked=} word and x {=1, y=} 2
 ```crv
 *bold {/note*/} more*
 ```
-<!-- carve-sample {"lint":"The bundled linter still flags a single matching end. The current rule requires both ends."} -->
 ```crv
 {*bold /note*/ more*}
 ```
