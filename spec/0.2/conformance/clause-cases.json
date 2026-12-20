@@ -143868,6 +143868,105 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8323",
+   "clauses": [
+    "C2-A-151",
+    "C2-A-154"
+   ],
+   "why": "C2-A-151: A span ends directly after the last source character the construct owns.",
+   "summary": "Trailing blanks leave the lazy comment inside the line block and its list (carve#8366)",
+   "kind": "parse",
+   "input": "- ::: |\n }\n%%\n\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "pos": {
+               "endColumn": 3,
+               "endLine": 2,
+               "endOffset": 10,
+               "startColumn": 2,
+               "startLine": 2,
+               "startOffset": 9
+              },
+              "type": "text",
+              "value": "}"
+             },
+             {
+              "form": "line",
+              "pos": {
+               "endColumn": 3,
+               "endLine": 3,
+               "endOffset": 13,
+               "startColumn": 1,
+               "startLine": 3,
+               "startOffset": 11
+              },
+              "type": "comment",
+              "value": ""
+             }
+            ],
+            "pos": {
+             "endColumn": 3,
+             "endLine": 3,
+             "endOffset": 13,
+             "startColumn": 2,
+             "startLine": 2,
+             "startOffset": 9
+            },
+            "type": "line"
+           }
+          ],
+          "pos": {
+           "endColumn": 3,
+           "endLine": 3,
+           "endOffset": 13,
+           "startColumn": 3,
+           "startLine": 1,
+           "startOffset": 2
+          },
+          "type": "line_block"
+         }
+        ],
+        "pos": {
+         "endColumn": 3,
+         "endLine": 3,
+         "endOffset": 13,
+         "startColumn": 1,
+         "startLine": 1,
+         "startOffset": 0
+        },
+        "type": "list_item"
+       }
+      ],
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "pos": {
+       "endColumn": 3,
+       "endLine": 3,
+       "endOffset": 13,
+       "startColumn": 1,
+       "startLine": 1,
+       "startOffset": 0
+      },
+      "spacing": "tight",
+      "type": "list"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
