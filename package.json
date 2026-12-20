@@ -38,9 +38,10 @@
     "@markup-carve/carve-css": "0.2.2",
     "@markup-carve/carve-grammars": "0.2.9",
     "@markup-carve/vite-plugin-carve": "0.2.1",
-    "@mermaid-lint/cli": "^0.55.1",
+    "@mermaid-lint/cli": "^0.84.0",
     "ajv": "^8.20.0",
     "commonmark": "^0.31.2",
+    "jsdom": "^26.1.0",
     "markdown-it-container": "^4.0.0",
     "shiki": "^2.5.0",
     "vitepress": "^1.5.0"
