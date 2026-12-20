@@ -144053,6 +144053,32 @@
     "carve": "/{\\//}/https://example.com/?search=\\](uri)](https://example.com/?search=%5D(uri))\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8328",
+   "clauses": [
+    "C2-M-022",
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "a blank continuation ends the paragraph and loses the code node (carve#8372)",
+   "kind": "import",
+   "html": "<p><code>a\n\nb</code></p>",
+   "options": {},
+   "expected": {
+    "carve": "`a\n\nb`\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
