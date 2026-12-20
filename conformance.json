@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T11:17:04.886Z",
+  "generatedAt": "2026-12-20T13:09:30.534Z",
   "engineHeads": {
     "carve-js": "9a2e71204f82098901a4ddbc7d7a4d6c49c623ea",
-    "carve-php": "b705f0af52e7d2320998d094a95eae9f7ae38e13",
-    "carve-rs": "cad3fe37903f66e97c3a660141ee61c893056d6b"
+    "carve-php": "88d6a35203d528bea41a29eac9090d3aefa7cb0a",
+    "carve-rs": "d0ebebf6e54957e0ec414d3d5fddf8dc070d22a0"
   },
   "areas": [
     "render",
@@ -31,10 +31,10 @@
         "rate": 100
       },
       "import": {
-        "pass": 426,
+        "pass": 428,
         "fail": 0,
         "unsupported": 0,
-        "total": 426,
+        "total": 428,
         "rate": 100
       },
       "export": {
@@ -45,10 +45,10 @@
         "rate": 100
       },
       "format": {
-        "pass": 312,
+        "pass": 314,
         "fail": 0,
         "unsupported": 0,
-        "total": 312,
+        "total": 314,
         "rate": 100
       },
       "write": {
@@ -59,10 +59,10 @@
         "rate": 100
       },
       "parse": {
-        "pass": 269,
+        "pass": 270,
         "fail": 0,
         "unsupported": 0,
-        "total": 269,
+        "total": 270,
         "rate": 100
       },
       "cli": {
@@ -124,10 +124,10 @@
         "rate": 100
       },
       "import": {
-        "pass": 426,
+        "pass": 428,
         "fail": 0,
         "unsupported": 0,
-        "total": 426,
+        "total": 428,
         "rate": 100
       },
       "export": {
@@ -138,10 +138,10 @@
         "rate": 100
       },
       "format": {
-        "pass": 312,
+        "pass": 314,
         "fail": 0,
         "unsupported": 0,
-        "total": 312,
+        "total": 314,
         "rate": 100
       },
       "write": {
@@ -152,10 +152,10 @@
         "rate": 99.54
       },
       "parse": {
-        "pass": 269,
+        "pass": 270,
         "fail": 0,
         "unsupported": 0,
-        "total": 269,
+        "total": 270,
         "rate": 100
       },
       "cli": {
@@ -211,10 +211,10 @@
         "rate": 100
       },
       "import": {
-        "pass": 426,
+        "pass": 428,
         "fail": 0,
         "unsupported": 0,
-        "total": 426,
+        "total": 428,
         "rate": 100
       },
       "export": {
@@ -225,10 +225,10 @@
         "rate": 100
       },
       "format": {
-        "pass": 312,
+        "pass": 314,
         "fail": 0,
         "unsupported": 0,
-        "total": 312,
+        "total": 314,
         "rate": 100
       },
       "write": {
@@ -239,10 +239,10 @@
         "rate": 99.54
       },
       "parse": {
-        "pass": 269,
+        "pass": 270,
         "fail": 0,
         "unsupported": 0,
-        "total": 269,
+        "total": 270,
         "rate": 100
       },
       "cli": {
