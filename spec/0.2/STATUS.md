@@ -1332,3 +1332,7 @@ In CC-8319 (#8356), the PHP baseline doubles the backslashes before letters. The
 ## Engine gaps for deeply nested snippet copies
 
 In CC-8321 ([#8359](https://github.com/markup-carve/carve/issues/8359)), the JavaScript baseline can overflow the call stack. The Rust baseline truncates the nested spans and loses the innermost text.
+
+## Engine gaps for lazy comments and writer readback
+
+The PHP baseline ends the list before the lazy comment in CC-8323 (#8366). All three readiness baselines retain unreadable code breaks in CC-8325 (#8368) and change the authored emphasis spelling in CC-8327 (#8370).
