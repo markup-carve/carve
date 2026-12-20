@@ -10,6 +10,13 @@ Releases before 0.1.6 are archived in
 
 ## [Unreleased]
 
+### Improvements
+
+- Import cases cover literal colon runs in GFM list items and preserve blank code lines and line breaks in HTML imports (#8345, #8374).
+- Formatting cases cover stacked fence attributes, list continuations starting with a lone dot, blank lines inside fences, adjacent delimiters and escaped snippet lines (#8346, #8353).
+- Shared writer rules and examples specify how to preserve trailing backslashes in nested small caps, table cell escapes and links when writing a document back to Carve (#8354, #8357, #8371).
+- Snippet examples show how code include captions expand, where to report a refused expansion once and how deeply nested copies render in full (#8358, #8362, #8360).
+
 ## [0.2.3] - 2026-12-18
 
 Carve 0.2.3 makes style warnings opt-in, defines how code fences carry attributes, and preserves metadata through HTML round trips.
