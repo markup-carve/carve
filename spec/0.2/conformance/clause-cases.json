@@ -143983,6 +143983,32 @@
     "carve": "| #d\\=k= |\n+ b |\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8325",
+   "clauses": [
+    "C2-W-117",
+    "C2-M-003",
+    "C2-M-022",
+    "C2-I-002"
+   ],
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "Only breaks that strip whitespace in the imported code become spaces (carve#8368)",
+   "kind": "import",
+   "html": "<p>a[^n]\r\r[^n]: x\r\r  <code>\r  y\r  </code>\r—yaml\rk: v\r—\r</p>\n",
+   "options": {},
+   "expected": {
+    "carve": "a\\[^n]\n\\[^n]: x\n`   y   `\n—yaml\nk: v\n—\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/4/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
