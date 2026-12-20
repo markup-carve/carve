@@ -4,7 +4,7 @@ export function keepBlockAttributes(from, to) {
   for (const name of from.getAttributeNames()) {
     const value = from.getAttribute(name)
     if (name === 'class') {
-      for (const cls of value.split(/\s+/).filter(Boolean)) to.classList.add(cls)
+      for (const cls of from.classList) to.classList.add(cls)
     } else if (name === 'style') {
       const own = to.getAttribute('style')
       to.setAttribute('style', own ? `${own};${value}` : value)

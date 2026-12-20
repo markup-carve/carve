@@ -897,7 +897,8 @@ function decorateCodeBlocks(): void {
   const root = outputEl.value
   if (!root) return
   for (const pre of Array.from(root.querySelectorAll<HTMLElement>('pre'))) {
-    if (pre.dataset.pill) continue
+    // A fence may author data-pill, and highlighting copies attributes: check for the pill itself.
+    if (pre.querySelector(':scope > .code-pill')) continue
     const code = pre.querySelector('code')
     let lang = pre.dataset.lang ?? ''
     if (!lang && code) {
@@ -905,7 +906,7 @@ function decorateCodeBlocks(): void {
       lang = cls ? cls.slice('language-'.length) : ''
     }
     if (!lang || lang === 'mermaid') continue
-    pre.dataset.pill = '1'
+    pre.dataset.pill ??= '1'
     const pill = document.createElement('div')
     pill.className = 'code-pill'
     const label = document.createElement('span')

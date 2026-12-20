@@ -12,6 +12,7 @@ function element(attributes) {
     hasAttribute: (name) => attrs.has(name),
     setAttribute: (name, value) => attrs.set(name, value),
     classList: {
+      *[Symbol.iterator]() { yield* (attrs.get('class') ?? '').split(' ').filter(Boolean) },
       add: (cls) => {
         const list = (attrs.get('class') ?? '').split(/\s+/).filter(Boolean)
         if (!list.includes(cls)) attrs.set('class', [...list, cls].join(' '))
