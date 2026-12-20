@@ -12,6 +12,7 @@ import { render, parse, lint, format, fix, fixEdits, encodeTree, VERSION } from 
 import { WASM_VERSION } from '../../carve-wasm/version.js'
 import { applyByteEdits, byteToUtf16, type ByteEdit } from '../editor/offsets'
 import { isDiffPre } from '../../diff-fences.js'
+import { keepBlockAttributes } from '../../block-attributes.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { ansiToHtml } from '../../ansi-html.js'
 // @ts-expect-error - local ESM helper without TS resolution context
@@ -857,8 +858,8 @@ async function highlightCode(): Promise<void> {
       const shikiPre = tmp.firstElementChild
       if (shikiPre instanceof HTMLElement) {
         shikiPre.dataset.lang = lang
-        // Keep the block's scroll anchor on the highlighted replacement.
-        if (pre.dataset.sourceLine) shikiPre.dataset.sourceLine = pre.dataset.sourceLine
+        // Keeps the fence's id, classes and attributes, and the scroll anchor data-source-line.
+        keepBlockAttributes(pre, shikiPre)
         pre.replaceWith(shikiPre)
       }
     } catch {
@@ -896,7 +897,8 @@ function decorateCodeBlocks(): void {
   const root = outputEl.value
   if (!root) return
   for (const pre of Array.from(root.querySelectorAll<HTMLElement>('pre'))) {
-    if (pre.dataset.pill) continue
+    // A fence may author data-pill, and highlighting copies attributes: check for the pill itself.
+    if (pre.querySelector(':scope > .code-pill')) continue
     const code = pre.querySelector('code')
     let lang = pre.dataset.lang ?? ''
     if (!lang && code) {
@@ -904,7 +906,7 @@ function decorateCodeBlocks(): void {
       lang = cls ? cls.slice('language-'.length) : ''
     }
     if (!lang || lang === 'mermaid') continue
-    pre.dataset.pill = '1'
+    pre.dataset.pill ??= '1'
     const pill = document.createElement('div')
     pill.className = 'code-pill'
     const label = document.createElement('span')
