@@ -12,6 +12,7 @@ import { render, parse, lint, format, fix, fixEdits, encodeTree, VERSION } from 
 import { WASM_VERSION } from '../../carve-wasm/version.js'
 import { applyByteEdits, byteToUtf16, type ByteEdit } from '../editor/offsets'
 import { isDiffPre } from '../../diff-fences.js'
+import { keepBlockAttributes } from '../../block-attributes.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { ansiToHtml } from '../../ansi-html.js'
 // @ts-expect-error - local ESM helper without TS resolution context
@@ -857,8 +858,8 @@ async function highlightCode(): Promise<void> {
       const shikiPre = tmp.firstElementChild
       if (shikiPre instanceof HTMLElement) {
         shikiPre.dataset.lang = lang
-        // Keep the block's scroll anchor on the highlighted replacement.
-        if (pre.dataset.sourceLine) shikiPre.dataset.sourceLine = pre.dataset.sourceLine
+        // Keeps the fence's id, classes and attributes, and the scroll anchor data-source-line.
+        keepBlockAttributes(pre, shikiPre)
         pre.replaceWith(shikiPre)
       }
     } catch {
