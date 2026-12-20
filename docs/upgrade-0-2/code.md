@@ -39,7 +39,7 @@ a
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
 ::: compare no-render
-<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ````crv
 ```
 code
@@ -60,7 +60,7 @@ after
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Four spaces for the tab keep the 0.1 code text, but 0.1 made the one-item list loose, `<li><p>item</p>`, and a one-item list is tight in 0.2.
 
 ::: compare no-render
-<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
 ````crv
 - item
 

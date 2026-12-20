@@ -26,3 +26,18 @@ test('a broken sample under a skip marker fails the gate', () => {
   assert.equal(result.status, 1)
   assert.match(result.stderr, /page\.md:4: fmt --check: source is not canonical/)
 })
+
+function checkMarked(marker, sample) {
+  const docs = mkdtempSync(join(tmpdir(), 'docs-samples-check-'))
+  writeFileSync(join(docs, 'page.md'), `# Page\n\n${marker}\n\`\`\`\`carve\n${sample}\`\`\`\`\n`)
+  return spawnSync(process.execPath, ['scripts/docs-samples-check.mjs', '--docs', docs], { encoding: 'utf8' })
+}
+
+test('a lint demonstration of an opt-in rule needs that rule switched on', () => {
+  const sample = '{aligns=left}\n| a | b |\n'
+  const off = checkMarked('<!-- carve-sample {"lint":"shows table-column-arity"} -->', sample)
+  assert.equal(off.status, 1)
+  assert.match(off.stderr, /page\.md:4: marked as a lint demonstration but has no finding/)
+  const on = checkMarked('<!-- carve-sample {"rules":{"table-column-arity":"on"},"lint":"shows table-column-arity"} -->', sample)
+  assert.equal(on.status, 0, on.stderr)
+})

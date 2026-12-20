@@ -583,7 +583,7 @@ doc.crv:1:1: warning block-marker-as-text This line begins like an attribute lin
 
 Severity `warning`, off by default. Reports a block opener that stands past the content column of its owner and still opens there: a quote mark, a colon fence, a code fence or line block, a definition term, a heading, a thematic break or a pipe table row, where the owner is the document (content column 0), a quote, a footnote body, a description or a div; not a list marker, not a `%%%` comment fence, not a table row directly below a row, and never inside a list item, which `list-item-block-overindented` reports; once per opener.
 
-<!-- carve-sample {"lint":"shows block-opener-overindented","fmtSkip":true} -->
+<!-- carve-sample {"rules":{"block-opener-overindented":"on"},"lint":"shows block-opener-overindented","fmtSkip":true} -->
 ```crv
   > a
 ```
@@ -1421,7 +1421,7 @@ doc.crv:1:1: warning empty-reference-definition This line is a label and colon w
 
 Severity `hint`, off by default. Reports the closer of a code fence whose first backtick stands at another source column than the first backtick of its opener, which still closes the block because a closer has no column test; where the opener stands on the marker line of an item, a description or a footnote body, the closer's column is counted inside that container's content as C2-B-027 strips it, so a closer at or left of its content column stands where the opener does and is not reported; an unclosed fence, a div and a comment block are not reported; once per code block, the range runs from the closer's first backtick to the end of its line.
 
-<!-- carve-sample {"lint":"shows fence-closer-indented","fmtSkip":true} -->
+<!-- carve-sample {"rules":{"fence-closer-indented":"on"},"lint":"shows fence-closer-indented","fmtSkip":true} -->
 ````crv
 ```
 a
@@ -1503,7 +1503,7 @@ doc.crv:2:1: warning figure-group-panel-number A "#" placeholder in a panel capt
 
 Severity `warning`, off by default. Reports a figure group with exactly one panel, a table or a captioned image, code block, quote or math block among its children.
 
-<!-- carve-sample {"lint":"shows figure-group-single-panel"} -->
+<!-- carve-sample {"rules":{"figure-group-single-panel":"on"},"lint":"shows figure-group-single-panel"} -->
 ```crv
 ::: figure
 | a |
@@ -1646,7 +1646,7 @@ doc.crv:2:1: warning heading-level-skip This heading skips from level 1 to 3; us
 
 Severity `hint`, off by default. Reports a document with `=` headings and `#` headings, once; the range is the first heading of the document, from its start to its end, so an attribute line above it is included; a heading counts by the marker that opens it, behind any attribute lines above it.
 
-<!-- carve-sample {"lint":"shows heading-marker-mixed","fmtSkip":true} -->
+<!-- carve-sample {"rules":{"heading-marker-mixed":"on"},"lint":"shows heading-marker-mixed","fmtSkip":true} -->
 ```crv
 = a
 # b
@@ -1782,7 +1782,7 @@ doc.crv:1:1: warning link-gap-before-destination The gap after this label preven
 
 Severity `warning`, off by default. Reports a line owned by a list item, including a block opener inside a div in that item, or below an ended item across blank lines only, whose content behind the quote marks starts past the item's content column with a block opener: a heading marker, a quote mark, a code fence, a term mark, a div fence, a block image line, a thematic break, an attribute line or a table row; the list is exhaustive, so an include directive line is no block opener here; once per line, consecutive quote or table lines of one block once, and never a list marker, a comment line, a line of a verbatim body or an escaped opener.
 
-<!-- carve-sample {"lint":"shows list-item-block-overindented","fmtSkip":true} -->
+<!-- carve-sample {"rules":{"list-item-block-overindented":"on"},"lint":"shows list-item-block-overindented","fmtSkip":true} -->
 ```crv
 - [ ] # h
 ```
@@ -2058,7 +2058,7 @@ doc.crv:1:2: hint sigil-after-letter A mention or tag does not start directly af
 
 Severity `hint`, off by default. Reports the full bare slash emphasis span when its content has a soft line break. Braced slash emphasis and single-line emphasis stay silent. There is no automatic fix because either literal slashes or intentional emphasis may be meant.
 
-<!-- carve-sample {"lint":"demonstrates slash-emphasis-across-lines"} -->
+<!-- carve-sample {"rules":{"slash-emphasis-across-lines":"on"},"lint":"demonstrates slash-emphasis-across-lines"} -->
 ```crv
 open /help
 and his/ her account
@@ -2119,7 +2119,7 @@ doc.crv:1:2: warning table-attribute-invalid The value of aligns is not valid, s
 
 Severity `warning`, off by default. Reports a table attribute `aligns`, `valigns` or `widths` whose whole comma-separated value is valid under C2-B-211 or C2-B-212 and has fewer entries than the widest row of the table has cells; an invalid list reports only `table-attribute-invalid`; once per key, the range is the key name in the attribute line.
 
-<!-- carve-sample {"lint":"shows table-column-arity"} -->
+<!-- carve-sample {"rules":{"table-column-arity":"on"},"lint":"shows table-column-arity"} -->
 ```crv
 {aligns=left}
 | a | b |

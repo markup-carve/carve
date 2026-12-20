@@ -2,6 +2,7 @@
 // Lints and fmt-checks every crv/carve fence and component .crv in docs/.
 // A marker comment directly above a sample adjusts the check:
 //   <!-- carve-sample {"lint":"reason"} -->      must have a lint finding
+//   <!-- carve-sample {"rules":{"id":"on"}} -->  lint with these rules switched, as `carve lint --rules`
 //   <!-- carve-sample {"includes":"name"} -->    include root other than "default"
 //   <!-- carve-example {"extensions":["mermaid"]} -->  render the shown HTML with these standard extensions
 // Includes resolve against tests/fixtures/docs-samples-includes/<name>.
@@ -75,6 +76,7 @@ function checkSample(page, line, source, options = {}) {
     return
   }
   const includeFlags = ['--includes', '--include-root', includeRoot]
+  const ruleFlags = options.rules ? ['--rules', JSON.stringify(options.rules)] : []
   if (options.extensions && (options.includes || source.includes('{{'))) {
     fail(page, line, 'extension samples cannot use includes')
     return
@@ -82,7 +84,7 @@ function checkSample(page, line, source, options = {}) {
   // The generated pages use this same pinned 0.2 engine. Keep the CLI for file-backed includes.
   if (!options.includes && !source.includes('{{')) {
     try {
-      const findings = lintSource(source)
+      const findings = lintSource(source, options.rules ? { rules: options.rules } : {})
       if (findings.length && !options.lint) fail(page, line, `lint: ${findings.map((entry) => `${entry.code}: ${entry.message}`).join('; ')}`)
       if (!findings.length && options.lint) fail(page, line, 'marked as a lint demonstration but has no finding')
       if (!options.fmtSkip && format(source) !== source) fail(page, line, 'fmt --check: source is not canonical')
@@ -97,7 +99,7 @@ function checkSample(page, line, source, options = {}) {
   }
   // Lint must report every parse finding of the expansion (C2-N-085), but the pinned lint drops
   // those of included files and unresolved targets, so the diagnostics command supplies them.
-  const lint = run(['lint', '--json', ...includeFlags], source)
+  const lint = run(['lint', '--json', ...ruleFlags, ...includeFlags], source)
   const parse = run(['diagnostics', '--json', ...includeFlags], source)
   if (lint.status === null || (!lint.output && lint.status !== 0)) {
     fail(page, line, `lint command failed: ${lint.error.trim()}`)

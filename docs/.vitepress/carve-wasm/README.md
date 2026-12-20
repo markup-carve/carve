@@ -18,9 +18,9 @@ entry so existing Playground imports stay stable. The Playground calls
 
 ## Provenance
 
-This copy was built from the published carve-wasm `v0.2.2` tag at
-`f136b885e1c9d8f174d7f3512bac26e90b0a96f2`, with no local source patches.
-The source checkout pins the published `carve-lang` 0.2.2 crate. The
+This copy was built from the published carve-wasm `v0.2.3` tag at
+`25e70003064b4b02b67bd8f5f4f591f954ab97c8`, with no local source patches.
+The source checkout pins the published `carve-lang` 0.2.3 crate. The
 binding reports its package version through `version()`.
 
 The sync script remaps source paths in panic locations, so the binary contains

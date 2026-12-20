@@ -356,7 +356,6 @@ Carve 0.2 nests a kind in itself. A closer pairs with the nearest open entry of 
 
 The second paragraph has no closer for the first slash, so only `/b/` forms. In the third, the strong span closes first, and the emphasis opener above it on the stack becomes text. Different kinds nest in the order written, and there is no combined token for strong emphasis: `/*both*/` is emphasis around strong text. Both spellings below nest formatting. The comment hint requires literal stars inside emphasis, as in `/* foo */`.
 
-<!-- carve-sample {"lint":"The pinned 0.2.2 linter still flags nested bold italics."} -->
 ::: compare
 ```crv
 /*both*/ and */both/*
@@ -663,7 +662,7 @@ Some other text
 
 `+` is not a Carve bullet (unlike Markdown and Djot). Carve bullets are `-` and `*`. In 0.2 a lone `+` at document column 0 directly under a list item or quote can attach the next block (C2-B-240 to C2-B-253). A line that starts with `+` and ends with a pipe directly below a table row is a table continuation row. Other plus lines are text.
 
-<!-- carve-sample {"lint":"shows a plus attachment or a refused plus","fmtSkip":"formatter expands plus attachment to indentation"} -->
+<!-- carve-sample {"rules":{"plus-attach":"on"},"lint":"shows a plus attachment or a refused plus","fmtSkip":"formatter expands plus attachment to indentation"} -->
 ::: compare
 ```crv
 - item
