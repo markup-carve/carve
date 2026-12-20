@@ -1336,3 +1336,7 @@ In CC-8321 ([#8359](https://github.com/markup-carve/carve/issues/8359)), the Jav
 ## Engine gaps for lazy comments and writer readback
 
 The PHP baseline ends the list before the lazy comment in CC-8323 (#8366). All three readiness baselines retain unreadable code breaks in CC-8325 (#8368) and change the authored emphasis spelling in CC-8327 (#8370).
+
+## Engine gaps for imported code continuations
+
+The PHP readiness baseline misses the structural loss at the code node in CC-8328 (#8372). All three readiness baselines write different source from the expected spelling in CC-8329 (#8373).
