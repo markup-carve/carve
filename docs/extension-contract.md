@@ -521,7 +521,7 @@ Rendering the details tree above without the extension (`npx carve render --from
 </div>
 ```
 
-With `"required": true` in the declaration, the same command stops with `carve[ast-json-invalid]: /extensions/0: an unknown required extension`.
+With `"required": true` in the declaration, the command exits with status 2 and the category `ast-json-invalid`. The JavaScript CLI prints `carve[ast-json-invalid]: /extensions/0: an unknown required extension`.
 
 ### Writing back
 
