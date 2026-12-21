@@ -15,6 +15,8 @@ import { renderMathIn } from '../render-math.js'
 import upgradeAnchors from './upgrade-anchors.json'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { renderDiagramsIn } from '../render-diagrams.js'
+// @ts-expect-error - local ESM helper without TS resolution context
+import { installInstantScrollForReducedMotion } from '../reduced-motion-scroll.js'
 
 /**
  * Upgrade `::: compare` blocks into "Carve source + output tabs (HTML / Rendered)".
@@ -147,6 +149,9 @@ export default {
     // upgrade `::: compare` example blocks with the live "Rendered" output tab.
     // Covers static, build-time-rendered Carve content (e.g. the dogfood `.crv`).
     if (typeof window !== 'undefined') {
+      // VitePress animates the scroll to a clicked heading anchor without
+      // checking the reader's reduced-motion setting.
+      installInstantScrollForReducedMotion(window)
       const run = (): void => {
         requestAnimationFrame(() => {
           enhanceCompareBlocks(document.body)
