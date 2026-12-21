@@ -4,10 +4,11 @@ import { test } from 'node:test'
 
 const model = JSON.parse(readFileSync(new URL('../spec/0.2/data/lint-model.json', import.meta.url), 'utf8'))
 const [frontmatter, stamp] = model.rules.filter(row => row.id === 'carve-version-unsupported')
-const trigger = row => new RegExp(row.when.all.at(-1).matches[1])
-const declaration = trigger(frontmatter)
-const fallback = trigger(stamp)
-const declared = new RegExp(stamp.when.all[2].not.ge[0].lookup.key.all.at(-1).matches[1])
+const trigger = condition => new RegExp(condition.all.find(test => test.matches).matches[1])
+const declaration = trigger(frontmatter.when)
+const fallback = trigger(stamp.when)
+const lookup = stamp.when.all[2].not.ge[0].lookup.key
+const declared = trigger(lookup)
 
 test('version tokens retain content outside the Carve separators (#8447)', () => {
   for (const char of ['\uFEFF', '\f', '\u0085', '\u00A0', '\r']) {
@@ -32,5 +33,22 @@ test('line endings and horizontal padding stay outside a declaration', () => {
     assert.ok(declared.test(block('0.2')))
     assert.equal(declaration.exec(block(' 9.9'))?.groups.v, '9.9')
     assert.equal(declaration.exec(block('next\t'))?.groups.v, 'next')
+  }
+})
+
+test('the end anchor before a final LF cannot turn its CR into a token (#8447)', () => {
+  // The unclosed block ends before the last blank line. Multiline mode reproduces
+  // the PCRE end anchor between its last CR and LF on these two-line subjects.
+  for (const [condition, pattern, field, token] of [
+    [frontmatter.when, declaration, 'end', '0.2'],
+    [lookup, declared, 'item.end', ''],
+  ]) {
+    const text = `---\r\ncarve:${token}\r\n`
+    assert.equal(pattern.test(text), false)
+    const pcreEnd = new RegExp(pattern, 'dm')
+    const offset = source => pcreEnd.exec(source).indices.groups.eof[0]
+    assert.equal(offset(text), text.length - 1)
+    assert.equal(offset(text.slice(0, -1)), text.length - 1)
+    assert.deepEqual(condition.all.at(-1), { not: { lt: [{ match: 'eof' }, { f: field }] } })
   }
 })
