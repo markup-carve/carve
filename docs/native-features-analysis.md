@@ -256,7 +256,7 @@ numbered with the other footnotes.
 ## Why other features remain optional
 
 These djot-php extensions informed Carve's split between document syntax and
-application behavior. Most of them now have a counterpart in the provisional
+application behavior. Most of them now have a counterpart in the
 0.2 standard catalog: an extension a host registers, whose source stays
 readable core Carve for a reader without it. The [extensions
 page](./extensions.md) lists what a processor provides today.

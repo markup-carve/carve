@@ -1,6 +1,6 @@
 {
   "kind": "extensions",
-  "description": "The standard extension corpus of Carve 0.2: each standard extension in default use, with its host options, in a list item and a block quote, with literal code text and with escaped user text. Reported by the readiness runner in its own section; it does not gate Engine ready. See README.md, \"Extensions\".",
+  "description": "The standard extension corpus of Carve 0.2: each standard extension in default use, with its host options, in a list item and a block quote, with literal code text and with escaped user text. The readiness runner reports these cases in their own section and counts them toward Engine ready. See README.md, \"Extensions\".",
   "cases": [
     {
       "id": "EXT-001",

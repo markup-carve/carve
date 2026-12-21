@@ -12,7 +12,7 @@ In 0.1, PART 0 of the grammar stated ownership as one procedure of steps S1 to S
 
 0.2 has no PART 0 and no step ids. The headings below keep the 0.1 step names so that older notes still map, but each step now cites C2-B clauses. Three changes matter most:
 
-- One paragraph rule. An open paragraph takes every nonblank line that is not one of six interrupters, at any column. In 0.1 each block kind had its own answer to whether it interrupted a paragraph.
+- One paragraph rule. An open paragraph takes nonblank lines at any column unless an interrupter, a region marker or the end of its container closes it. In 0.1 each block kind had its own answer to whether it interrupted a paragraph.
 - A lone column-0 `+` directly under a list item or quote can attach the next block (C2-B-240 to C2-B-253). The broader 0.1 form for definitions and footnotes is gone. Canonical output indents the block to its owner's content column.
 - Attribute lines and footnote definitions no longer interrupt a paragraph. They are lazy lines of it (C2-B-024).
 
@@ -96,11 +96,13 @@ An open paragraph takes every line that is not blank, whatever its indent or pre
 - a fence line of backticks, colons or percent signs (C2-B-014);
 - a list marker that continues an open list or opens a nested one under the list rules (C2-B-015);
 - a description or term mark at an open description list's column, or a definition line at column 0 while a definition is open (C2-B-016);
-- a caption line below a paragraph that is exactly one block image line or one display math line (C2-B-017, C2-B-018);
+- a caption below a single block image or display math line, or an outside caption that closes a quote and captions it (C2-B-017, C2-B-018);
 - a table row (C2-B-019);
 - a thematic break, `***` (C2-B-200).
 
-List and description interrupters count only on a line that carries the quote mark of every quote the list sits in (C2-B-020). Everything else is a lazy line: a heading, a quote, an attribute line, a definition, an include directive and a `%%` comment that is no region marker (C2-B-024). The test is the same at every depth and in every family. A fold closes nothing.
+List and description interrupters count only on a line that carries the quote mark of every quote the list sits in (C2-B-020). Everything else is a lazy line: a heading, a quote, an attribute line, a definition, an include directive and a `%%` comment that is no region marker (C2-B-024). A region marker ends the paragraph (C2-B-137).
+
+An open stanza in a line block also takes lazy lines. For example, after `- ::: |` and an indented first line, a plain line at the left margin continues the stanza inside the item. A heading, quote, attribute line or definition in that position ends the stanza (C2-B-024).
 
 <!-- carve-sample {"fmtSkip":"shows a lazy line as authored; fmt adds the quote mark"} -->
 ::: compare

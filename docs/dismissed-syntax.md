@@ -372,7 +372,7 @@ This is {+added+} and {-removed-} text, and {-old-}{+new+}.
 
 **0.2 reversal:** this idea was dismissed for 0.1 and adopted in 0.2. In 0.2
 `=` starts a heading next to `#`, with `=` as level 1, `==` as level 2 and so
-on, and lint reports a document that mixes both. The 0.1 reasoning is kept
+on. The optional `heading-marker-mixed` rule reports a mix. The 0.1 reasoning is kept
 below; the notes after it say which arguments 0.2 removed.
 
 **Proposed (AsciiDoc-style prefix):**

@@ -57,7 +57,7 @@ The overview below is chronological. Later comparison tables group related synta
 **Notes on the Carve column:**
 
 - **Bare delimiters:** only `/` and `*` pair without braces. Underline, strikethrough and highlight are always braced, so `_`, `~` and `=` in prose and identifiers stay text. Carve 0.1 also accepted bare `_text_`, `~text~` and `=text=`; 0.2 dropped them.
-- **Headings:** `=` is level 1, `==` level 2 and so on, as in AsciiDoc. `#` through `######` still work; lint reports a document that mixes both.
+- **Headings:** `=` is level 1, `==` level 2 and so on, as in AsciiDoc. `#` through `######` still work; the optional `heading-marker-mixed` rule flags a mix.
 - **Tables:** a GFM separator row such as `|---|` is a data row in Carve 0.2. Header cells start with `|=`, and alignment is a brace prefix such as `|={>}`.
 
 ::: compare

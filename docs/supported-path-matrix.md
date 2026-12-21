@@ -11,6 +11,7 @@ The Carve 0.2 command line has one specified render target, HTML, and two specif
 | Carve source | `carve render` | HTML |
 | 3.0 AST JSON (Carve 0.2.0: 2.0) | `carve render --from-ast` | HTML |
 | Carve source | `carve ast` | 3.0 tree JSON |
+| Carve source | `carve ast --view render` | Resolved render view for inspection |
 | Carve source | `carve fmt` | Canonical Carve source |
 | 3.0 AST JSON | `carve fmt --from-ast` | Canonical Carve source, with reported losses |
 | Carve source with includes | `carve flatten` | One canonical Carve document with every include expanded |
@@ -22,9 +23,9 @@ The Carve 0.2 command line has one specified render target, HTML, and two specif
 
 ## Paths outside the specification
 
-The 0.2 specification does not require Djot or PDF routes. Every engine offers Markdown, plain text and ANSI export (`carve render --to markdown`, `--to plain`, `--to ansi`), but their output, options and export-only loss codes are engine behavior outside the specification. The one exception is `headingShift`, which the Markdown export reads and the plain-text and ANSI exports refuse.
+The 0.2 specification does not require Djot or PDF routes. Every engine offers Markdown, plain text and ANSI export (`carve render --to markdown`, `--to plain`, `--to ansi`), but their output, options and export-only loss codes are engine behavior outside the specification. The shared rules cover [table preservation assessment](./table-preservation) and `headingShift`, which the Markdown export reads and the plain-text and ANSI exports refuse.
 
-The JavaScript reference engine also imports Markdown, GFM and Djot (`carve import --from markdown`, `gfm` or `djot`) and ships `carve upgrade` for 0.1 documents. Their behavior is outside the specified path inventory. A target or bridge owned by another application should report any fields it cannot carry. See [format conversion](./format-bridges) and [Upgrading from 0.1](./upgrade-0-2).
+All three engines import Markdown, GFM and Djot (`carve import --from markdown`, `gfm` or `djot`). PHP needs optional dependencies. The JavaScript reference engine also ships `carve upgrade` for 0.1 documents. Their behavior is outside the specified path inventory. A target or bridge owned by another application should report any fields it cannot carry. See [format conversion](./format-bridges) and [Upgrading from 0.1](./upgrade-0-2).
 
 ## Measured on 0.1 engines
 

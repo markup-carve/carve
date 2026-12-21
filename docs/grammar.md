@@ -7,9 +7,8 @@ description: Where to find the 0.2 syntax and processing rules.
 
 The Carve 0.2 specification is a set of documents of numbered clauses, plus
 JSON tables and schemas for the rules that have the shape of a table. It lives
-in `spec/0.2/` on the `main` branch of this repository and is released as
-0.2.0. The status page records the release, provisional parts and freeze candidate
-history.
+in `spec/0.2/` on the `main` branch of this repository and first shipped in
+0.2.0. The status page records the release and freeze candidate history.
 
 0.2 has no single formal grammar. The 0.1 specification was a layered EBNF
 grammar (`resources/spec/*.ebnf`, concatenated into `resources/grammar.ebnf`),
@@ -42,9 +41,9 @@ engine can load or generate code from.
 | `tooling.md` | `C2-T-` | The library calls and command line every engine offers, flags, exit codes and reports |
 | `extensions.md` | `C2-X-` | Extension registration, transforms and the standard extensions |
 
-The extension mechanism is provisional and may still change within 0.2.x. The
-other documents are normative at tag `0.2.0`; their text changes only by
-a ruling recorded with its reason.
+A frozen clause changes only by a ruling recorded with its reason. The
+extension interface has been frozen since 0.2.1. A 0.2.x release may add
+standard extensions or host options.
 
 Beside them, `UPGRADING.md` maps every 0.1 behavior to its 0.2 counterpart for
 authors, integrators and tree consumers. `STATUS.md` records the release,

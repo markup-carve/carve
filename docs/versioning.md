@@ -8,7 +8,7 @@ This page explains which version numbers Carve uses, what each one covers, and h
 
 ## Status of 0.2
 
-Carve 0.2 is the current version. The specification and the JavaScript, PHP and Rust engines released 0.2.0 together, and 0.2.1 is now available. The 0.2 status file in the specification records the freeze candidates and the rulings that produced the text. A frozen clause changes only by a ruling recorded with its reason. The extension mechanism is still labeled provisional and may change in a 0.2.x release; the other parts of the specification are frozen subject to such rulings.
+Carve 0.2 is the current version. The specification and the JavaScript, PHP and Rust engines released 0.2.0 together. The 0.2 status file in the specification records the freeze candidates and the rulings that produced the text. A frozen clause changes only by a ruling recorded with its reason. The extension interface has been frozen since 0.2.1. A 0.2.x release may add standard extensions or host options.
 
 A 0.2.x release may change what `carve fmt` writes for the same input, while the writer's escape procedure is rebuilt. Two things hold in every 0.2.x release: the output parses to the same tree, and `fmt` is idempotent, unless it reports a loss or refuses the input. If you run `carve fmt --check` in CI, pin the engine version and expect to reformat after an upgrade. The [command line upgrade page](./upgrade-0-2/cli) has the details.
 

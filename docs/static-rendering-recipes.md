@@ -38,13 +38,14 @@ digraph { parse -> render }
 
 the command line can register the two extensions, but not their build
 functions, which are host code. Both blocks fall back to source, and the strict
-render fails:
+render fails. The PHP CLI prints the following diagnostics. The wording of
+the first line and the location details can vary by engine.
 
 ```text
 $ carve render --mode static --strict-losses --extensions '["carve.fencedRender.dot","carve.mathBlock"]' document.crv > document.html
-carve[render-loss]: document.crv: 2 render losses under --strict-losses
-document.crv:3:1: warning extension-fallback-rendered Rendered the fallback of the extension "carve.fencedRender.dot", which has no matching renderer
-document.crv:7:1: warning extension-fallback-rendered Rendered the fallback of the extension "carve.mathBlock", which has no matching renderer
+carve[render-loss]: rendering lost content
+document.crv:3:1: error extension-fallback-rendered Rendered the fallback of the extension "carve.fencedRender.dot", which has no matching renderer
+document.crv:7:1: error extension-fallback-rendered Rendered the fallback of the extension "carve.mathBlock", which has no matching renderer
 ```
 
 The exit status is 1 and `document.html` is empty. To accept source fallbacks,

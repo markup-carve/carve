@@ -843,7 +843,7 @@ Text
 ```
 :::
 
-An image line followed by more text is a paragraph. A caption interrupts only a paragraph that is one image line. A quoted line ends in an open paragraph, so an unquoted list marker below it folds into the quote. A heading ends at the newline, so a list marker below it starts a list:
+An image followed by ordinary text stays in a paragraph. A caption can interrupt a paragraph consisting of a single image or display math line. A caption outside a quote can also close and caption the quote. In the example below, the unquoted list marker folds into the quoted paragraph. The marker below the heading starts a list because it is level with the heading marker.
 
 <!-- carve-sample {"lint":"shows a list marker folding into a quote","fmtSkip":"keeps the lazy line unquoted"} -->
 ::: compare
@@ -957,7 +957,7 @@ continued on an indented line</h1>
 ```
 :::
 
-Only a paragraph takes unindented lazy lines, also when it stands behind a list, description, footnote or quote marker. Below a term, an unindented line closes the description list:
+A paragraph can take an unindented line even inside a list item, description, footnote or quote. An open stanza in a line block can also take lazy lines, with [some exceptions](./ownership-procedure#s4-lazy). A term needs indentation to continue, so the unindented text below starts a paragraph outside the description list.
 
 <!-- carve-sample {"fmtSkip":"shows lazy lines; fmt indents or quotes them"} -->
 ::: compare
@@ -985,7 +985,7 @@ lazy</li>
 ```
 :::
 
-A link definition takes a title or attribute block on the indented line below it, and an abbreviation definition takes indented expansion lines. A fenced block is the exception to all of this: its body runs to the closing fence or the end of its container. After a blank line, only a list item, a description or a footnote goes on, and only with blocks indented to its content.
+A link definition can take a title and an attribute block on the next indented line, or a title on one indented line and the attributes on the next. An abbreviation definition takes indented expansion lines. A fenced block runs to its closing fence or the end of its container.
 
 ## Removed in 0.2
 
@@ -993,7 +993,7 @@ These 0.1 ambiguities no longer exist:
 
 - **Bare `_`, `~` and `=` delimiters.** Only `/` and `*` are bare delimiters (C2-I-046); underline, strike and highlight are always braced, `{_u_}`, `{~s~}`, `{=h=}`. `npx carve upgrade` adds the braces.
 - **A caption after a blank line.** A caption must stand directly below its block (C2-B-149); after a blank line it is text and `unattached-caption` reports it. `npx carve upgrade` removes the blank line.
-- **The broad 0.1 `+` continuation marker.** Only the narrow column-0 forms of C2-B-240 to C2-B-253 returned. `npx carve upgrade` still replaces 0.1 spellings with blank lines and indentation.
+- **The broad 0.1 `+` continuation marker.** The narrower rules cover a standalone `+` at column 0 and a `+` on an item marker line, even in a nested list (C2-B-240 to C2-B-253). `npx carve upgrade` still replaces 0.1 spellings with blank lines and indentation.
 - **Headings, quotes, attribute lines and definitions interrupting a paragraph.** They are lazy lines (C2-B-024). `npx carve upgrade` adds the blank line.
 - **Nothing folds into a heading.** A heading takes indented lines below it as a label (C2-B-234).
 - **Invalid bare same-kind nesting.** A kind nests in itself (C2-I-051).

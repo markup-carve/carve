@@ -119,9 +119,9 @@ A paragraph runs until a blank line.
 Lines join with a space.
 ```
 
-Headings are `=` to `======`, followed by one space. `#` to `######` also make headings, but a document should use one marker: `carve lint` reports a mix, and `carve fmt` rewrites `#` to `=`. Put attributes for a heading on the line above it, `{#id .class}`. A thematic break is `***`; `---` and `___` are not breaks.
+Headings are `=` to `======`, followed by one space. `#` to `######` also make headings, and `carve fmt` rewrites `#` to `=`. To flag mixed markers, enable `heading-marker-mixed` in the [style profile](./validation#rules-off-by-default). Put attributes for a heading on the line above it, `{#id .class}`. A thematic break is `***`; `---` and `___` are not breaks.
 
-Most blocks need a blank line between them. Only a fence line, a table row, a `***` break, a caption after an image or display math, and a marker that continues an open list end a paragraph without one. Put a blank line above a heading, a quote, a description list or an attribute line that follows paragraph text.
+Most blocks need a blank line between them. A fence line, a table row or a `***` break can interrupt a paragraph. Captions, list markers and definitions have [additional rules](./ownership-procedure#s4-lazy). Put a blank line above a heading, a quote, a description list or an attribute line that follows paragraph text.
 
 ### Lists
 
@@ -172,7 +172,7 @@ A blank line plus indentation, as above, is the usual way to put a block in an i
 
 ### Attaching a block with `+`
 
-A `+` alone at the start of a line, directly under a list item or quote, stands for a blank line plus the indentation (or the `>`) the next block would need. The next block then starts at the left edge. A `+` right after the item marker, as in `- +`, works the same way, and the block has to start on the very next line. These four examples use the shortcut:
+A `+` alone at the start of a line, directly under a list item or quote, stands for a blank line plus the indentation (or the `>`) the next block would need. The next block then starts at the left edge. A `+` on the item marker line, as in `- +`, joins the very next line to the marker without adding a blank line. That line must start at the left edge and cannot be a sibling marker, an attribute line or a comment. These four examples use the shortcut:
 
 <!-- carve-sample {"rules":{"plus-attach":"on"},"lint":"plus-attach: the sample shows the + shortcut that lint and fmt rewrite to the blank-line form","fmtSkip":"fmt writes the blank-line form, which is what this sample is not"} -->
 ````crv

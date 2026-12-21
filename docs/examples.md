@@ -10,7 +10,7 @@ These examples start with the [0.2 specification cases](https://github.com/marku
 | Page | Contents |
 |---|---|
 | [Core](/examples/core) | 0.2 core block and inline syntax. |
-| [Extensions](/examples/extensions) | The provisional tabs extension and its core fallback. |
+| [Extensions](/examples/extensions) | The standard tabs extension and its core fallback. |
 | [Processor options](/examples/processor-options) | Profiles, heading IDs, sections, typography, and raw HTML. |
 | [Edge cases](/examples/edge-cases/) | Literal and incomplete syntax from the 0.2 cases. |
 

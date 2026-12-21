@@ -45,7 +45,7 @@ The rest of this page goes through each case with its HTML output.
 A block starts on its own line and is separated from its neighbors by structure: a blank line, a marker or a fence.
 
 - Paragraph
-- Heading: `= …` to `====== …`. `# …` to `###### …` works too, but prefer `=`: `carve fmt` rewrites `#` headings to `=`, and `carve lint` reports a document that mixes both.
+- Heading: `= …` to `====== …`. `# …` to `###### …` works too, but prefer `=`: `carve fmt` rewrites `#` headings to `=`, and the optional `heading-marker-mixed` rule reports a mix.
 - Block quote: `> …`, or the same block fenced as `::: >`
 - List: bullet `-` or `*`, ordered `1.`, `1)`, letters and Roman numerals, task items such as `- [ ]`, and their list items
 - Description list: a term line `:: …` and a description line `: …`

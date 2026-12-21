@@ -14,7 +14,7 @@ The code on this page uses the JavaScript reference engine, `@markup-carve/carve
 npm install @markup-carve/carve
 ```
 
-The 0.2 extension interface is provisional and may change in a 0.2.x release, so pin the engine revision you build against.
+The extension interface has been frozen since 0.2.1. A 0.2.x release may add standard extensions or host options.
 
 The author writes any of these. The type rides on the hyphenated fence language (`qr-wifi`, `qr-sms`, and so on); a bare `qr` is a URL:
 
@@ -211,7 +211,7 @@ MECARD:N:Doe,Jane;TEL:+15550100;;
 
 ## Step 3: the encoder (string to SVG)
 
-Use a real QR library for the symbol itself. It takes the final payload string unchanged and picks an error-correction level and symbol version large enough for the data, which matters for vCard payloads. In JavaScript, [`qrcode`](https://www.npmjs.com/package/qrcode) does this with `QRCode.toString(text, { type: 'svg' })`. A renderer must return a string, so when your library encodes asynchronously, as that call does without a callback, encode the payloads before rendering and look them up in the renderer.
+Use a real QR library for the symbol itself. It takes the final payload string unchanged and picks an error-correction level and symbol version large enough for the data, which matters for vCard payloads. In JavaScript, [`qrcode`](https://www.npmjs.com/package/qrcode) does this with `QRCode.toString(text, { type: 'svg' })`. The renderer returns structured output synchronously. If your library encodes asynchronously, as that call does without a callback, encode the payloads before rendering and look them up in the renderer.
 
 Keep the encoder a one-function seam, `encode(payload) -> string`, passed in by the host. The extension then never depends on a specific library, and a test can pass a stand-in.
 

@@ -617,7 +617,7 @@ mapping defines the path back into a tree, including losses. Markdown, plain
 text and ANSI writers are outside the 0.2 specification; every engine still
 offers them as engine behavior. [Includes](./includes) and
 [extensions](./extensions) have explicit boundaries so a host can decide what
-it permits. The extension interface remains provisional for Carve 0.2.0.
+it permits. The extension interface has been frozen since 0.2.1.
 
 ### Make claims testable
 
@@ -751,8 +751,8 @@ The split is local and mechanical:
 - inline boundary `#name` is a tag
 
 0.2 adds `=` as the canonical heading marker next to `#`. The split above still
-holds for `#`; `carve fmt` writes headings with `=`, and lint reports a document
-that mixes both markers as `heading-marker-mixed`.
+holds for `#`; `carve fmt` writes headings with `=`, and the optional
+`heading-marker-mixed` rule reports a document that mixes both markers.
 
 Again, the language is trying to preserve a simple parser contract while
 matching modern writing conventions.

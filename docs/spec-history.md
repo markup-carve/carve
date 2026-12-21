@@ -22,7 +22,7 @@ Carve 0.2 is a new specification, developed on `main`. Its status page records t
 | HTML import | `C2-M` | Import mapping |
 | Tooling | `C2-T` | Library calls and CLI |
 
-Tooling became the tenth document in candidate 7. Later candidates recorded review corrections, restored 0.1 behaviors where no change was intended, and added case evidence. Candidate 14 records measured include and table corrections, catalog findings and engine differences. The [upgrade guide](./upgrade-0-2) tracks 0.1 to 0.2 changes. The extension mechanism remains provisional; the other documents are frozen subject to recorded rulings. The [conformance corpus](./conformance) holds examples, clause cases and refused trees for these clauses.
+Tooling became the tenth document in candidate 7. Later candidates recorded review corrections, restored 0.1 behaviors where no change was intended, and added case evidence. Candidate 14 records measured include and table corrections, catalog findings and engine differences. The [upgrade guide](./upgrade-0-2) tracks 0.1 to 0.2 changes. The extension mechanism was frozen in 0.2.1. The standard catalog remains open to new extensions and host options. The [conformance corpus](./conformance) holds examples, clause cases and refused trees for these clauses.
 
 ## Earlier 0.1 decisions
 

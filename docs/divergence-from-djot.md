@@ -604,7 +604,7 @@ Djot gives `<div class="note"><p>body</p></div>`.
 
 **Djot:** a block marker accepts any whitespace as its separator, so `>` followed by a tab and `q` is a quote.
 
-**Carve:** the quote mark is `>` followed by a space or the end of the line (C2-B-031), and a list marker needs one space (C2-B-033). A tab does not count, so the same line is paragraph text. Leading indent before an opener behaves as in Djot, and `carve lint` reports it as `block-opener-overindented`.
+**Carve:** the quote mark is `>` followed by a space or the end of the line (C2-B-031), and a list marker needs one space (C2-B-033). A tab does not count, so the same line is paragraph text. Leading indent before an opener behaves as in Djot. The optional `block-opener-overindented` rule flags it.
 
 ```text
 >⟨tab⟩q
@@ -819,7 +819,7 @@ Press [Tab]{kbd} and see [this]{featured}.
 1. Run `carve lint --upgrade` on the Djot file, with the `djot-` rules turned on by id in `--rules` (for example `djot-superscript-caret`, `djot-subscript-tilde`, `djot-subscript-tilde-braced`, `djot-plus-bullet` and `djot-heading-continuation`). `--upgrade` reports bare `_x_` and `~x~` and the removed thematic-break spellings; the `djot-` rules report `^x^`, `{~x~}`, `+` bullets and folded headings. `carve fix` rewrites the ones that have one replacement. The reference engine also offers `carve import --from djot`, which is outside the specification.
 2. Rewrite emphasis: `_italic_` to `/italic/`, `~sub~` to `{,sub,}`, `^sup^` to `{^sup^}`. Djot strong `*...*` stays. Check every `{~x~}`, which is strikethrough in Carve.
 3. Replace `---` breaks with `***`, and check line 1.
-4. Rewrite definition lists as `::` and `:`, and indent every line that continues a term, a caption or a heading. Only a paragraph takes unindented lines; every other block but a fenced one continues only on lines indented past its marker.
+4. Rewrite definition lists as `::` and `:`, and indent every line that continues a term, a caption or a heading. Paragraphs and open stanzas in line blocks can take unindented [lazy lines](./ownership-procedure#s4-lazy).
 5. Move attributes off bare words into spans, and remove blank lines between an attribute line and its block. Rename attribute keys that start with a digit (`{12=v}`); digit-leading classes and ids such as `{.123}` still work.
 6. Check the admonition and directive names of item 8; no migration notice reports them.
 7. Escape `#` and `@` before words that are not tags or mentions.
