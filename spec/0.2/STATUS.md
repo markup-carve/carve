@@ -1362,3 +1362,7 @@ The PHP readiness baseline writes `data-carve-div` alongside `data-source-line` 
 ## Quote layout after profile degradation
 
 The PHP readiness baseline counts the empty div in CC-8345 even after the comment profile drops it ([carve-php#7585](https://github.com/markup-carve/carve-php/issues/7585)). C2-H-006 counts only visible children.
+
+## A literal angle before an em dash
+
+The JavaScript, PHP and Rust readiness baselines miss the escape before the angle in CC-8346 ([carve-php#7586](https://github.com/markup-carve/carve-php/issues/7586)). The escape preserves the text and the following smart punctuation.

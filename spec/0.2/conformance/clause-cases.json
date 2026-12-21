@@ -144414,6 +144414,23 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8346",
+   "clauses": [
+    "C2-W-090",
+    "C2-W-095",
+    "C2-I-115"
+   ],
+   "why": "C2-W-090: The unit of an escape is the opener: where a construct opens on a run of characters, the escape is placed so that the whole run reads as text.",
+   "summary": "Keep the literal angle before an em dash so the pair cannot become a long arrow (carve-php#7586).",
+   "kind": "format",
+   "input": "\\<---\n",
+   "options": {},
+   "expected": {
+    "carve": "\\<---\n"
+   },
+   "from": []
   }
 ]
 }
