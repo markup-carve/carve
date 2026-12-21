@@ -201,3 +201,10 @@ test('an engineLocal case that does not pass counts as engine-local, and a pass 
   assert.equal(settle(local, { status: 'pass', fields: [] }).status, 'pass')
   assert.equal(settle(base, { status: 'fail', fields: [] }).status, 'fail')
 })
+
+test('engine gap sections recognize import IDs with an engine before the ticket number', () => {
+  const ids = listedGaps('## Engine gaps for imported text\n\nSee `import-gfm-escaped-title-definition-rs5387` and `import-gfm-angle-autolink-template-7476`.')
+  assert.ok(isListed(ids, { id: 'import-gfm-escaped-title-definition-rs5387' }))
+  assert.ok(isListed(ids, { id: 'import-gfm-angle-autolink-template-7476' }))
+  assert.ok(!isListed(ids, { id: 'import-gfm-escaped-title-definition-5387' }))
+})

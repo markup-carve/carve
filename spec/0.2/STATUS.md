@@ -1343,4 +1343,6 @@ The PHP readiness baseline misses the structural loss at the code node in CC-832
 
 ## Engine gaps for literal text reported by lint
 
-The JavaScript, PHP and Rust readiness baselines predate the writer ruling in [#8355](https://github.com/markup-carve/carve/issues/8355). It changes the escapes in CC-1662, CC-2632, CC-2745, CC-2905, CC-3095, CC-3105, CC-3313, CC-3441, CC-3502 and CC-8326. The Markdown and GFM angle template examples and the GFM escaped title definition also use the new slash spelling.
+The JavaScript, PHP and Rust readiness baselines predate the writer ruling in [#8355](https://github.com/markup-carve/carve/issues/8355). It changes the escapes in CC-1662, CC-2632, CC-2745, CC-2905, CC-3095, CC-3105, CC-3313, CC-3441, CC-3502 and CC-8326. The same slash escape applies to `import-markdown-angle-autolink-template-7476`, `import-gfm-angle-autolink-template-7476` and `import-gfm-escaped-title-definition-rs5387`.
+
+CC-8330, CC-8331, CC-8332, CC-8333 and CC-8334 cover the five reported text shapes. CC-8335, CC-8336, CC-8337 and CC-8338 cover retrying a failed round, competing pairs and an escaped attribute prefix. The three readiness baselines still use the earlier spellings.

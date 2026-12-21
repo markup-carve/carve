@@ -144105,6 +144105,159 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8330",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "A literal HTML tag keeps its opening angle escaped (carve#8355)",
+   "kind": "format",
+   "input": "\\<u\\>\n",
+   "options": {},
+   "expected": {
+    "carve": "\\<u>\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8331",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "An unclosed strong opener before digits stays escaped (carve#8355)",
+   "kind": "format",
+   "input": "\\*2024\n",
+   "options": {},
+   "expected": {
+    "carve": "\\*2024\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8332",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "A text marker before attributes keeps its escape (carve#8355)",
+   "kind": "format",
+   "input": "\\~\\{v\\}\n",
+   "options": {},
+   "expected": {
+    "carve": "\\~{v}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8333",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "A literal block marker keeps its opening brace escaped (carve#8355)",
+   "kind": "format",
+   "input": "\\{v\\}\\%%\n",
+   "options": {},
+   "expected": {
+    "carve": "\\{v}%%\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8334",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "A table-shaped paragraph in a list keeps its first pipe escaped (carve#8355)",
+   "kind": "format",
+   "input": "- \\|..\\%%\n",
+   "options": {},
+   "expected": {
+    "carve": "- \\|..%%\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8335",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "A failed later tag keeps the caret and first tag from the successful round (carve#8355)",
+   "kind": "format",
+   "input": "^ test <b> {k=\"<i>\"}\n",
+   "options": {},
+   "expected": {
+    "carve": "\\^ test \\<b> {k=\"<i>\"}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8336",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "A valid attribute line leaves independent tags and competing tilde pairs eligible (carve#8355)",
+   "kind": "format",
+   "input": "~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a end~ ~~a~~ <i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i>\n{k=x}\n",
+   "options": {},
+   "expected": {
+    "carve": "\\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a end~ \\~\\~a~~ \\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\n{k=x}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8337",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "Unclosed emphasis in separate runs survives competing tilde pairs (carve#8355)",
+   "kind": "format",
+   "input": "~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a end~~ x ~ [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b\n",
+   "options": {},
+   "expected": {
+    "carve": "\\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a end~~ x ~ [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8338",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "An escaped initial underscore removes the block marker prefix (carve#8355)",
+   "kind": "format",
+   "input": "<b>\n{_=a_}\n",
+   "options": {},
+   "expected": {
+    "carve": "\\<b>\n{\\_=a_}\n"
+   },
+   "from": []
   }
 ]
 }
