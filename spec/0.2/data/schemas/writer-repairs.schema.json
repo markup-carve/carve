@@ -266,9 +266,13 @@
           "description": "Rules tested after verification and eligible line starts for the caption check.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["pair_rules", "caption_rule", "caption_scan", "clauses"],
+          "required": ["pair_rules", "text_start_rules", "caption_rule", "caption_scan", "clauses"],
           "properties": {
             "pair_rules": { "const": ["deprecated-bare-highlight", "deprecated-bare-strike", "deprecated-bare-underline", "markdown-strikethrough-double-tilde", "markdown-strong-double-star"] },
+            "text_start_rules": {
+              "description": "Escape the first mark only when it is written text. A formed closer in case 2 of emphasis-marker-before-attributes is excluded.",
+              "const": ["bare-html-tag", "block-marker-as-text", "emphasis-marker-before-attributes", "table-shaped-paragraph", "unclosed-inline-emphasis"]
+            },
             "caption_rule": { "const": "unattached-caption" },
             "caption_scan": {
               "const": {

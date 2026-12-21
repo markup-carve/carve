@@ -208,6 +208,7 @@
     },
     "lint": {
       "pair_rules": ["deprecated-bare-highlight", "deprecated-bare-strike", "deprecated-bare-underline", "markdown-strikethrough-double-tilde", "markdown-strong-double-star"],
+      "text_start_rules": ["bare-html-tag", "block-marker-as-text", "emphasis-marker-before-attributes", "table-shaped-paragraph", "unclosed-inline-emphasis"],
       "caption_rule": "unattached-caption",
       "caption_scan": {
         "first_line": ["line", "paragraph"],
@@ -215,7 +216,7 @@
         "inside_caption_skip_initial_paragraph_mark": true,
         "inside_caption_hard_break_counts_as_content": false
       },
-      "clauses": ["C2-W-092", "C2-W-146"]
+      "clauses": ["C2-W-090", "C2-W-092", "C2-W-107", "C2-W-108", "C2-W-146"]
     },
     "probes": {
       "use": "optional_candidate_filters_only",

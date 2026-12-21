@@ -20,7 +20,6 @@
           "ticket-carve-7876-emphasis-strong-lines",
           "ticket-carve-7876-tag-brace",
           "ticket-carve-7876-tag-brace-lines",
-          "ticket-carve-7876-content-brace",
           "ticket-carve-7876-strong-slash",
           "ticket-carve-7876-brace-strong",
           "ticket-carve-8233-link-normal",
@@ -94,7 +93,10 @@
           "ticket-carve-6273-google-docs",
           "ticket-carve-8233-link-normal",
           "ticket-carve-8233-nested-italic",
-          "ticket-carve-8233-normal-style"
+          "ticket-carve-8233-normal-style",
+          "row-losses-data-carve-raw",
+          "sweep-35",
+          "test-html-f774f02cca"
         ],
         "rs": [
           "ticket-carve-7609-paragraph",
@@ -129,10 +131,31 @@
           "ticket-carve-6273-google-docs",
           "ticket-carve-8233-link-normal",
           "ticket-carve-8233-nested-italic",
-          "ticket-carve-8233-normal-style"
+          "ticket-carve-8233-normal-style",
+          "row-losses-data-carve-raw",
+          "sweep-35",
+          "test-html-f774f02cca",
+          "ticket-carve-7876-content-brace"
         ]
       },
       "causes": [
+        {
+          "id": "html-writer-lint-8355",
+          "summary": "Canonical escapes on reported text (carve#8355)",
+          "cases": [
+            "row-losses-data-carve-raw",
+            "sweep-35",
+            "test-html-f774f02cca"
+          ],
+          "tickets": [
+            "markup-carve/carve#8355"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 3
+          }
+        },
         {
           "id": "alignment-classes-7609",
           "summary": "Opt-in HTML alignment classes (carve#7609)",
@@ -747,9 +770,9 @@
             "markup-carve/carve#7900"
           ],
           "fails": {
-            "js": 8,
+            "js": 7,
             "php": 5,
-            "rs": 3
+            "rs": 4
           }
         },
         {
@@ -860,7 +883,25 @@
           "ticket-carve-7833-quote-in-emphasis",
           "ticket-carve-7833-strict",
           "ticket-carve-7833-style-host",
-          "ticket-carve-7833-two-inline-hosts"
+          "ticket-carve-7833-two-inline-hosts",
+          "cc-3244",
+          "cc-3244-misnested",
+          "cc-3245",
+          "row-policy-stray-closer",
+          "row-tags-noparse",
+          "test-bbcode-0466127fc5",
+          "test-bbcode-0723eaf938",
+          "test-bbcode-1528277eb2",
+          "test-bbcode-36197294cb",
+          "test-bbcode-3b536c2abf",
+          "test-bbcode-406f224cc1",
+          "test-bbcode-9b1fe81157",
+          "test-bbcode-bc3f37f208",
+          "test-bbcode-bc40bf4c88",
+          "test-bbcode-bf7e116a03",
+          "test-bbcode-fa1ca777d6",
+          "ticket-carve-7706-row",
+          "ticket-carve-7706-table"
         ],
         "rs": [
           "test-bbcode-ad97b70dc2",
@@ -873,7 +914,25 @@
           "ticket-carve-7833-quote-in-emphasis",
           "ticket-carve-7833-strict-allowed",
           "ticket-carve-7833-style-host",
-          "ticket-carve-7833-two-inline-hosts"
+          "ticket-carve-7833-two-inline-hosts",
+          "cc-3244",
+          "cc-3244-misnested",
+          "cc-3245",
+          "row-policy-stray-closer",
+          "row-tags-noparse",
+          "test-bbcode-0466127fc5",
+          "test-bbcode-0723eaf938",
+          "test-bbcode-1528277eb2",
+          "test-bbcode-36197294cb",
+          "test-bbcode-3b536c2abf",
+          "test-bbcode-406f224cc1",
+          "test-bbcode-9b1fe81157",
+          "test-bbcode-bc3f37f208",
+          "test-bbcode-bc40bf4c88",
+          "test-bbcode-bf7e116a03",
+          "test-bbcode-fa1ca777d6",
+          "ticket-carve-7706-row",
+          "ticket-carve-7706-table"
         ]
       },
       "verifiedBaseline": {
@@ -1060,7 +1119,35 @@
           "ticket-carve-php-6606-symbol-heading",
           "ticket-carve-rs-5390",
           "ticket-carve-rs-5700",
-          "ticket-carve-rs-5700-marker-at-fence"
+          "ticket-carve-rs-5700-marker-at-fence",
+          "test-djot-053c691095",
+          "test-djot-0a198013c1",
+          "test-djot-0f6ca3eb6a",
+          "test-djot-14f716a221",
+          "test-djot-1c3ba474c5",
+          "test-djot-1e8f06f0b1",
+          "test-djot-3be5c297b1",
+          "test-djot-3c63da94ab",
+          "test-djot-48282d0856",
+          "test-djot-58e564f49d",
+          "test-djot-5cd132fa1e",
+          "test-djot-60a15ca3fa",
+          "test-djot-63b68c0728",
+          "test-djot-654703c69d",
+          "test-djot-6fb19aee82",
+          "test-djot-7c1742a16f",
+          "test-djot-7ca12329e4",
+          "test-djot-a0cee91076",
+          "test-djot-ab9bd3e261",
+          "test-djot-afac35b67c",
+          "test-djot-bda091242e",
+          "test-djot-be73f45f53",
+          "test-djot-c1ae2331a9",
+          "test-djot-cac70403d6",
+          "test-djot-ce0be89b4e",
+          "test-djot-dfd740d9c4",
+          "test-djot-e8b21299c4",
+          "test-djot-f043e20491"
         ],
         "rs": [
           "test-djot-37d51a0574",
@@ -1072,10 +1159,85 @@
           "ticket-carve-7827",
           "ticket-carve-js-6556",
           "ticket-carve-php-6504",
-          "ticket-carve-php-6606-note-heading"
+          "ticket-carve-php-6606-note-heading",
+          "test-djot-053c691095",
+          "test-djot-0a198013c1",
+          "test-djot-0f6ca3eb6a",
+          "test-djot-14f716a221",
+          "test-djot-1c3ba474c5",
+          "test-djot-1e8f06f0b1",
+          "test-djot-3be5c297b1",
+          "test-djot-3c63da94ab",
+          "test-djot-48282d0856",
+          "test-djot-58e564f49d",
+          "test-djot-5cd132fa1e",
+          "test-djot-60a15ca3fa",
+          "test-djot-63b68c0728",
+          "test-djot-654703c69d",
+          "test-djot-6fb19aee82",
+          "test-djot-78ce58dd80",
+          "test-djot-7c1742a16f",
+          "test-djot-7ca12329e4",
+          "test-djot-9f8db23c5b",
+          "test-djot-a0cee91076",
+          "test-djot-ab9bd3e261",
+          "test-djot-afac35b67c",
+          "test-djot-bda091242e",
+          "test-djot-be73f45f53",
+          "test-djot-c1ae2331a9",
+          "test-djot-cac70403d6",
+          "test-djot-ce0be89b4e",
+          "test-djot-d20c02cafe",
+          "test-djot-dfd740d9c4",
+          "test-djot-e8b21299c4",
+          "test-djot-f043e20491",
+          "ticket-carve-js-6190",
+          "ticket-carve-php-6503"
         ]
       },
       "causes": [
+        {
+          "id": "djot-writer-lint-8355",
+          "summary": "Canonical escapes on reported text (carve#8355)",
+          "cases": [
+            "test-djot-053c691095",
+            "test-djot-0a198013c1",
+            "test-djot-0f6ca3eb6a",
+            "test-djot-14f716a221",
+            "test-djot-1c3ba474c5",
+            "test-djot-1e8f06f0b1",
+            "test-djot-3be5c297b1",
+            "test-djot-3c63da94ab",
+            "test-djot-48282d0856",
+            "test-djot-58e564f49d",
+            "test-djot-5cd132fa1e",
+            "test-djot-60a15ca3fa",
+            "test-djot-63b68c0728",
+            "test-djot-654703c69d",
+            "test-djot-6fb19aee82",
+            "test-djot-7c1742a16f",
+            "test-djot-7ca12329e4",
+            "test-djot-a0cee91076",
+            "test-djot-ab9bd3e261",
+            "test-djot-afac35b67c",
+            "test-djot-bda091242e",
+            "test-djot-be73f45f53",
+            "test-djot-c1ae2331a9",
+            "test-djot-cac70403d6",
+            "test-djot-ce0be89b4e",
+            "test-djot-dfd740d9c4",
+            "test-djot-e8b21299c4",
+            "test-djot-f043e20491"
+          ],
+          "tickets": [
+            "markup-carve/carve#8355"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 28,
+            "rs": 28
+          }
+        },
         {
           "id": "djot-attribute-groups",
           "summary": "Djot attribute groups: empty, wrapped, CRLF-wrapped, quoted or repeated ids and keys",
@@ -1102,7 +1264,7 @@
           "fails": {
             "js": 0,
             "php": 5,
-            "rs": 0
+            "rs": 1
           }
         },
         {
@@ -1134,7 +1296,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 0
+            "rs": 1
           }
         },
         {
@@ -1245,7 +1407,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 1
+            "rs": 2
           }
         },
         {
@@ -1659,7 +1821,7 @@
           "fails": {
             "js": 0,
             "php": 25,
-            "rs": 0
+            "rs": 1
           }
         },
         {
@@ -2320,7 +2482,7 @@
           "fails": {
             "js": 0,
             "php": 27,
-            "rs": 0
+            "rs": 1
           }
         },
         {
@@ -2498,7 +2660,32 @@
           "ticket-carve-php-6534",
           "ticket-carve-php-6585-long-label",
           "ticket-carve-php-6626",
-          "ticket-carve-rs-5348"
+          "ticket-carve-rs-5348",
+          "shared-import-gfm-angle-autolink-template-7476",
+          "sweep-gfm-568c925963",
+          "sweep-gfm-5b08103d81",
+          "test-gfm-037674cf64",
+          "test-gfm-03ae25a03c",
+          "test-gfm-06ee1e898a",
+          "test-gfm-0d8604c21a",
+          "test-gfm-261a04a0aa",
+          "test-gfm-2d87979049",
+          "test-gfm-31ca899e85",
+          "test-gfm-4128bdc892",
+          "test-gfm-4af873f101",
+          "test-gfm-6cca711275",
+          "test-gfm-77574f9c94",
+          "test-gfm-7955a4d300",
+          "test-gfm-8db8231cc0",
+          "test-gfm-96a1848ddc",
+          "test-gfm-9c46b9abbc",
+          "test-gfm-ac3d7045a8",
+          "test-gfm-b61f4c82a7",
+          "test-gfm-c8e03c8472",
+          "test-gfm-ce950ec423",
+          "test-gfm-e742748ce1",
+          "test-gfm-f18500f6c5",
+          "test-gfm-f2fa2d0126"
         ],
         "rs": [
           "test-gfm-2db1294593",
@@ -2515,10 +2702,76 @@
           "ticket-carve-7444-taken",
           "ticket-carve-php-6585-long-label",
           "ticket-carve-rs-5346",
-          "ticket-carve-rs-5348"
+          "ticket-carve-rs-5348",
+          "shared-import-gfm-angle-autolink-template-7476",
+          "sweep-gfm-568c925963",
+          "sweep-gfm-5b08103d81",
+          "test-gfm-037674cf64",
+          "test-gfm-03ae25a03c",
+          "test-gfm-06ee1e898a",
+          "test-gfm-0d8604c21a",
+          "test-gfm-261a04a0aa",
+          "test-gfm-2a2aa43676",
+          "test-gfm-2d87979049",
+          "test-gfm-31ca899e85",
+          "test-gfm-32d39bd311",
+          "test-gfm-4128bdc892",
+          "test-gfm-4af873f101",
+          "test-gfm-6556f18a42",
+          "test-gfm-6cca711275",
+          "test-gfm-77574f9c94",
+          "test-gfm-7955a4d300",
+          "test-gfm-8db8231cc0",
+          "test-gfm-96a1848ddc",
+          "test-gfm-9c46b9abbc",
+          "test-gfm-ac1ad91f1f",
+          "test-gfm-ac3d7045a8",
+          "test-gfm-b61f4c82a7",
+          "test-gfm-c8e03c8472",
+          "test-gfm-ce950ec423",
+          "test-gfm-e742748ce1",
+          "test-gfm-f18500f6c5",
+          "test-gfm-f2fa2d0126",
+          "ticket-carve-php-6626"
         ]
       },
       "causes": [
+        {
+          "id": "gfm-writer-lint-8355",
+          "summary": "Canonical escapes on reported text (carve#8355)",
+          "cases": [
+            "shared-import-gfm-angle-autolink-template-7476",
+            "sweep-gfm-568c925963",
+            "sweep-gfm-5b08103d81",
+            "test-gfm-037674cf64",
+            "test-gfm-03ae25a03c",
+            "test-gfm-06ee1e898a",
+            "test-gfm-261a04a0aa",
+            "test-gfm-2d87979049",
+            "test-gfm-31ca899e85",
+            "test-gfm-4128bdc892",
+            "test-gfm-4af873f101",
+            "test-gfm-6cca711275",
+            "test-gfm-7955a4d300",
+            "test-gfm-8db8231cc0",
+            "test-gfm-96a1848ddc",
+            "test-gfm-9c46b9abbc",
+            "test-gfm-ac3d7045a8",
+            "test-gfm-b61f4c82a7",
+            "test-gfm-c8e03c8472",
+            "test-gfm-e742748ce1",
+            "test-gfm-f18500f6c5",
+            "test-gfm-f2fa2d0126"
+          ],
+          "tickets": [
+            "markup-carve/carve#8355"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 22,
+            "rs": 22
+          }
+        },
         {
           "id": "gfm",
           "summary": "Cases harvested from import/test/gfm-7070.test.ts",
@@ -2768,7 +3021,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 0
+            "rs": 1
           }
         },
         {
@@ -2983,7 +3236,7 @@
           "fails": {
             "js": 0,
             "php": 3,
-            "rs": 0
+            "rs": 3
           }
         },
         {
@@ -3531,7 +3784,7 @@
           "fails": {
             "js": 0,
             "php": 5,
-            "rs": 1
+            "rs": 2
           }
         },
         {
@@ -3568,8 +3821,8 @@
           "tickets": [],
           "fails": {
             "js": 0,
-            "php": 0,
-            "rs": 0
+            "php": 3,
+            "rs": 3
           }
         },
         {
@@ -3733,15 +3986,42 @@
           "test-commonmark-dadc1b41f5",
           "test-commonmark-e7d97c43d8",
           "test-commonmark-f8e27dca6b",
-          "ticket-carve-rs-5381"
+          "ticket-carve-rs-5381",
+          "shared-import-markdown-angle-autolink-template-7476",
+          "test-commonmark-3ced2076f3",
+          "test-commonmark-879172c835",
+          "ticket-carve-rs-5377"
         ],
         "rs": [
           "test-commonmark-3896038f78",
           "test-commonmark-f1072eb0b0",
-          "ticket-carve-rs-5381"
+          "ticket-carve-rs-5381",
+          "shared-import-markdown-angle-autolink-template-7476",
+          "test-commonmark-3ced2076f3",
+          "test-commonmark-47697409d9",
+          "test-commonmark-7f9beff535",
+          "test-commonmark-879172c835",
+          "ticket-carve-rs-5377"
         ]
       },
       "causes": [
+        {
+          "id": "commonmark-writer-lint-8355",
+          "summary": "Canonical escapes on reported text (carve#8355)",
+          "cases": [
+            "shared-import-markdown-angle-autolink-template-7476",
+            "test-commonmark-3ced2076f3",
+            "test-commonmark-879172c835"
+          ],
+          "tickets": [
+            "markup-carve/carve#8355"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 3,
+            "rs": 3
+          }
+        },
         {
           "id": "commonmark-authored-destinations",
           "summary": "Cases harvested from import/test/authored-destinations-7461.test.ts",
@@ -3767,7 +4047,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 0
+            "rs": 2
           }
         },
         {
@@ -3820,8 +4100,8 @@
           ],
           "fails": {
             "js": 0,
-            "php": 1,
-            "rs": 1
+            "php": 2,
+            "rs": 2
           }
         },
         {

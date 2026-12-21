@@ -177,7 +177,7 @@
    "input": "<https://a.b/{id}>\n",
    "options": {},
    "expected": {
-    "carve": "[https://a.b/{id}](https://a.b/{id})\n"
+    "carve": "[https://a.b\\/{id}](https://a.b/{id})\n"
    }
   },
   {
@@ -213,7 +213,7 @@
    "input": "<https://a.b/{id}>\n",
    "options": {},
    "expected": {
-    "carve": "[https://a.b/{id}](https://a.b/{id})\n"
+    "carve": "[https://a.b\\/{id}](https://a.b/{id})\n"
    }
   },
   {
@@ -1745,7 +1745,7 @@
    "input": "[t]: /u \"C:\\dir\\\"\n\n[t]\n",
    "options": {},
    "expected": {
-    "carve": "\\[t]: /u \\\"C:\\dir\\\"\n\n[t]\n"
+    "carve": "\\[t]: \\/u \\\"C:\\dir\\\"\n\n[t]\n"
    }
   },
   {

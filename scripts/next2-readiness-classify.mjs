@@ -135,7 +135,7 @@ export function listedGaps(markdown) {
       return range.join(' ')
     })
     for (const match of text.matchAll(/\b(?:CC|C2-[A-Z])-\d+\b/g)) ids.add(match[0])
-    for (const match of text.matchAll(/`([a-z]+(?:-[a-z]+)*-\d+)`/g)) ids.add(match[1])
+    for (const match of text.matchAll(/`([a-z]+(?:-[a-z]+)*-(?:js|php|rs)?\d+)`/g)) ids.add(match[1])
   }
   return ids
 }

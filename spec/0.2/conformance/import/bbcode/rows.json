@@ -586,7 +586,7 @@
           ],
           "type": "document"
         },
-        "carve": "[i]x[/i]\n",
+        "carve": "[i]x[\\/i]\n",
         "losses": [],
         "lossesComplete": true
       },
@@ -1445,7 +1445,7 @@
           ],
           "type": "document"
         },
-        "carve": "x[/quote] y[/i]\n",
+        "carve": "x[/quote] y[\\/i]\n",
         "losses": [],
         "lossesComplete": true
       },

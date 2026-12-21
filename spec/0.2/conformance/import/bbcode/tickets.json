@@ -215,7 +215,7 @@
             }
           ]
         },
-        "carve": "\\[table]\\[tr]\\[td]x\\[/td]\\[/tr]\n",
+        "carve": "\\[table]\\[tr]\\[td]x\\[/td]\\[\\/tr]\n",
         "losses": [],
         "lossesComplete": true
       },
@@ -247,7 +247,7 @@
             }
           ]
         },
-        "carve": "x[tr]y[/tr]\n",
+        "carve": "x[tr]y[\\/tr]\n",
         "losses": [],
         "lossesComplete": true
       },
