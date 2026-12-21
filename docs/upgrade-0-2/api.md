@@ -14,22 +14,20 @@ This page is for code that calls a Carve engine. The JavaScript, PHP and Rust en
 
 ## JavaScript API {#api}
 
-0.2 replaces the one large 0.1 package API with the functions of the `carve-js` package root, and each stage (parse, resolve, render) has its own call.
+Import the JavaScript API from `@markup-carve/carve`. The current tree format is AST 3.0. Carve 0.2.0 used AST 2.0.
 
-Move `carveToHtml` callers to `render`, and consumers of old report objects to `renderWithDiagnostics`. `parse` returns a resolved 2.0 tree, and `parseWithDiagnostics` also returns findings; no separate public `resolve` call exists. `render` accepts source or a 2.0 tree for HTML. Pass only 0.2 options. Compare site CSS and scripts against the 0.2 section, list and table HTML.
+Move `carveToHtml` callers to `render` and consumers of old report objects to `renderWithDiagnostics`. `parse` returns a resolved 3.0 tree. Use `parseWithDiagnostics` to get findings too. Pass source or a current tree to `render`. Migrate stored 1.x and 2.x trees with `migrateTree` before decoding them.
 
-The upgrade guide of the specification, linked at the end of this page, has the full replacement table in its section JavaScript API; the HTML and selector changes are in its section HTML and page selectors, and Markdown import in its section Markdown import is GFM import.
+See the [JavaScript API migration table](https://github.com/markup-carve/carve-js/blob/main/docs/api.md) for individual calls. Compare site CSS and scripts against the 0.2 section, list and table HTML.
 
 ## PHP API {#api-php}
 
-0.2 replaces 0.1 in the same Composer package and namespace, `MarkupCarve\Carve`, and the 0.1 classes are gone. The configured `CarveConverter` object gives way to static calls on `MarkupCarve\Carve\Carve` that each take one validated options array.
+The Composer package and namespace stay the same. Replace the configured `CarveConverter` with static calls on `MarkupCarve\Carve\Carve` or a configured `CarveEngine`.
 
-Move `$converter->convert($source)` to `Carve::render($source, $options)` and keep the options array where you kept the converter. The command line stays `vendor/bin/carve` with the 0.2 commands. The call-by-call table is [Moving a PHP host from Carve 0.1 to 0.2](https://github.com/markup-carve/carve-php/blob/main/docs/migration-0.1.md) in carve-php; the summary is in PHP API. From carve-php 0.2.1 the options are a typed `MarkupCarve\Carve\Options` object instead of an array; [Moving a PHP host from 0.2.0 to the typed API](https://github.com/markup-carve/carve-php/blob/main/docs/migration.md) maps each array key to its named argument.
+Move `$converter->convert($source)` to `Carve::render($source, $options)`. Since carve-php 0.2.1, pass a typed `MarkupCarve\Carve\Options` object. The command line stays `vendor/bin/carve` with the 0.2 commands. See [Migrating from 0.1](https://github.com/markup-carve/carve-php/blob/main/docs/migration-0.1.md) for individual calls and [Migrating from 0.2.0](https://github.com/markup-carve/carve-php/blob/main/docs/migration.md) for the named arguments that replace array keys.
 
 ## Rust API {#api-rust}
 
 The `carve` crate drops its 0.1 engine, and the 0.2 calls live in `carve::api`. The 0.2 `carve` command replaces the 0.1 one.
 
-Move `to_html` to `api::render`, `parse` to `api::parse`, `to_json` to `api::parse` then `api::encode_tree`, and `carve::Options::new()` to `api::Options::default()`. `merge_ast` maps to the typed `mergeTree` contract in 0.2.x; `decision_trace` remains removed. The call-by-call table is [Migrating from 0.1](https://github.com/markup-carve/carve-rs/blob/main/README.md#migrating-from-01) in the carve-rs README; the summary is in Rust API.
-
-**Specification (external):** [JavaScript API](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#javascript-api); [HTML and page selectors](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#html-and-page-selectors); [Markdown import is GFM import](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#markdown-import-is-gfm-import); [PHP API](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#php-api); [Rust API](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#rust-api).
+Move `to_html` to `api::render` with `api::RenderOptions::default()`. Replace `parse` with `api::parse` using `api::ParseOptions::default()`. To replace `to_json`, pass the parsed tree to `api::encode_tree`. Use `api::merge_tree` for three-way merges. See [Migrating from 0.1](https://github.com/markup-carve/carve-rs/blob/main/docs/migrating-from-0.1.md) for individual calls.
