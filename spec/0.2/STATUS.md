@@ -1380,3 +1380,7 @@ The following differences were observed on the pinned engine revisions. They inc
 - JavaScript differs on CC-8347, CC-8348, CC-8349, CC-8350, CC-8352, CC-8353, CC-8354, CC-8355, CC-8356, CC-8357, CC-8358, CC-8359, CC-8361, CC-8363, CC-8364, CC-8365, CC-8366, CC-8367, CC-8368, CC-8369, CC-8370, CC-8371, CC-8375, CC-8376, CC-8377, CC-8380, CC-8381, CC-8382.
 - PHP differs on CC-8353, CC-8354, CC-8356, CC-8357, CC-8358, CC-8359, CC-8361, CC-8363, CC-8364, CC-8365, CC-8366, CC-8367, CC-8368, CC-8375, CC-8376, CC-8377, CC-8381, CC-8382.
 - Rust differs on CC-8349, CC-8353, CC-8354, CC-8355, CC-8356, CC-8357, CC-8358, CC-8359, CC-8361, CC-8364, CC-8365, CC-8366, CC-8367, CC-8368, CC-8369, CC-8370, CC-8371, CC-8374, CC-8375, CC-8376, CC-8377, CC-8381, CC-8382.
+
+## Engine gaps for version tokens
+
+The JavaScript and PHP readiness baselines miss the warning on a retained byte order mark in CC-8383. All three miss it on a form feed in CC-8384 ([#8447](https://github.com/markup-carve/carve/issues/8447)).
