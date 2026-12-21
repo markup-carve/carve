@@ -12,7 +12,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { installInstantScrollForReducedMotion } from '../docs/.vitepress/reduced-motion-scroll.js'
+import { installInstantScrollForReducedMotion } from '../docs/.vitepress/theme/reduced-motion-scroll.ts'
 
 function fakeWindow({ reduce }) {
   const win = {

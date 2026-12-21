@@ -15,8 +15,7 @@ import { renderMathIn } from '../render-math.js'
 import upgradeAnchors from './upgrade-anchors.json'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { renderDiagramsIn } from '../render-diagrams.js'
-// @ts-expect-error - local ESM helper without TS resolution context
-import { installInstantScrollForReducedMotion } from '../reduced-motion-scroll.js'
+import { installInstantScrollForReducedMotion } from './reduced-motion-scroll'
 
 /**
  * Upgrade `::: compare` blocks into "Carve source + output tabs (HTML / Rendered)".

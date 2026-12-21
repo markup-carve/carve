@@ -15,13 +15,15 @@
 
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 
-export function installInstantScrollForReducedMotion(win) {
-  const scrollTo = win.scrollTo.bind(win)
-  win.scrollTo = (...args) => {
-    const options = args[0]
+type ScrollWindow = Pick<Window, 'scrollTo' | 'matchMedia'>
+
+export function installInstantScrollForReducedMotion(win: ScrollWindow): void {
+  const scrollTo = win.scrollTo.bind(win) as (...args: unknown[]) => void
+  win.scrollTo = ((...args: unknown[]) => {
+    const options = args[0] as ScrollToOptions | null | undefined
     if (
-      options !== null &&
       typeof options === 'object' &&
+      options !== null &&
       options.behavior === 'smooth' &&
       win.matchMedia(REDUCED_MOTION).matches
     ) {
@@ -29,5 +31,5 @@ export function installInstantScrollForReducedMotion(win) {
       return
     }
     scrollTo(...args)
-  }
+  }) as Window['scrollTo']
 }
