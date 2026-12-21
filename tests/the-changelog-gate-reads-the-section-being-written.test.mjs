@@ -111,7 +111,7 @@ test('the drift workflow checks out the tags the gate resolves against', () => {
 })
 
 test('a red measurement still reaches the reporter', () => {
-  // The verdict step is the only consumer of a scheduled run. Under the default
+  // The verdict step is the only consumer of a drift run. Under the default
   // `if: success()` a failing measurement would skip it, which is the
   // check-with-no-reader shape the workflow exists to avoid.
   const step = workflow.slice(workflow.indexOf('- name: File the verdict'))

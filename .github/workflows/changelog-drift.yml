@@ -1,18 +1,8 @@
 name: Changelog drift
 
-# `changelog-completeness` ran in ONE place: release-gate.yml, on tag push. By
-# then the release is being cut, so the gate blocks the tag instead of prompting
-# the work, and nothing between a merge and the tag asked the question. Measured
-# on carve#2238: the pending 0.1.7 section covered 30 of 63 merges since 0.1.6,
-# and none of the 18 that had moved shipped source. Second time in two releases.
-#
-# SCHEDULED rather than per-pull-request, deliberately. Only the release-cutting
-# change writes a section, and a gate asking each pull request "does the
-# CHANGELOG mention you" would put every one of them in conflict with every
-# other over the same few lines - the reason `.changelog-exempt` says exemptions
-# stop being the answer from 0.1.7 on is that the entry belongs in the section,
-# and the section belongs to the cut. So this asks once a day, of `main`, and
-# files where the backlog already looks.
+# Manual only: dispatch it while preparing a release. CHANGELOG.md is written by
+# the release-cutting change, so a daily run only filed tickets about a section
+# nobody was writing yet. release.yml still blocks a tag on an incomplete one.
 #
 # The reporter is ast-conformance.yml's, kept deliberately: one tracking issue,
 # opened by the first failing measurement, edited by every later one, closed by
@@ -24,9 +14,6 @@ name: Changelog drift
 # could not file, keeps the run RED.
 
 on:
-  schedule:
-    # 06:00 UTC, after the 04:00 conformance run, so a morning reader finds both.
-    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -81,7 +68,7 @@ jobs:
           fi
           exit "$status"
 
-      # THE READER. A scheduled job reports into a run nobody is obliged to open,
+      # THE READER. A job like this reports into a run nobody is obliged to open,
       # `main` shows green push CI while it is red, and that is the whole shape
       # carve#755 catalogues. So the run files its own verdict as a ticket.
       #

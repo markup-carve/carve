@@ -19,9 +19,9 @@
  * AND IT ASKS IT BEFORE THE TAG. It runs from `release-gate.yml` on tag push,
  * which blocks the tag rather than prompting the work, and a run with no
  * version used to read the section that had already shipped - green by
- * construction. `changelog-drift.yml` now runs it daily against the unreleased
- * part of the file and files one tracking issue, so the gap costs somebody a
- * ticket within a day instead of surfacing on cut day (carve#2238). It is NOT
+ * construction. `changelog-drift.yml`, dispatched by hand during release prep,
+ * runs it against the unreleased part of the file and files one tracking issue
+ * (carve#2238). It is NOT
  * a per-pull-request gate: only the release-cutting change writes the section,
  * and a gate demanding an entry per pull request would put every one of them in
  * conflict with every other.
