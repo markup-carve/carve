@@ -1340,3 +1340,7 @@ The PHP baseline ends the list before the lazy comment in CC-8323 (#8366). All t
 ## Engine gaps for imported code continuations
 
 The PHP readiness baseline misses the structural loss at the code node in CC-8328 (#8372). All three readiness baselines write different source from the expected spelling in CC-8329 (#8373).
+
+## Engine gaps for literal text reported by lint
+
+The JavaScript, PHP and Rust readiness baselines predate the writer ruling in [#8355](https://github.com/markup-carve/carve/issues/8355). It changes the escapes in CC-1662, CC-2632, CC-2745, CC-2905, CC-3095, CC-3105, CC-3313, CC-3441, CC-3502 and CC-8326. The Markdown and GFM angle template examples and the GFM escaped title definition also use the new slash spelling.

@@ -1858,7 +1858,7 @@
           ]
         },
         "losses": [],
-        "carve": "/\\_a_\\{t=“/”{.c} b*{t=c/}\n/\\_a_\\{t=“/”{.c} b*{t=c/}\n",
+        "carve": "/\\_a_\\{t=“/”{.c} b\\*{t=c/}\n/\\_a_\\{t=“/”{.c} b\\*{t=c/}\n",
         "lossesComplete": true
       },
       "clauses": [

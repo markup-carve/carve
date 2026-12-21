@@ -69716,7 +69716,7 @@
   "input": "é- [a]: /u\n:  >=\n](u)# ^}:x *é=}---2) \\---$\nb\n",
   "options": {},
   "expected": {
-   "carve": "é- [a]: /u\n:  >=\n](u)# ^}:x *é=}---2) \\---$\nb\n"
+   "carve": "é- [a]: \\/u\n:  >=\n](u)# ^}:x *é=}---2) \\---$\nb\n"
   },
   "from": []
  },
@@ -102211,7 +102211,7 @@
   },
   "options": {},
   "expected": {
-   "carve": "{_*a*{t=_} b/\\{t=c_}} b/{t=c_}\n"
+   "carve": "{_*a*{t=_} b/\\{t=c_}} b\\/{t=c_}\n"
   },
   "from": []
  },
@@ -105683,7 +105683,7 @@
    "input": "{*a *\"x\"*}\n~s~\n[r]: /i.png\n",
    "options": {},
    "expected": {
-    "carve": "{*a *\"x\"*}\n\\~s~\n[r]: /i.png\n"
+    "carve": "{*a *\"x\"*}\n\\~s~\n[r]: \\/i.png\n"
    },
    "from": []
   },
@@ -110849,7 +110849,7 @@
    "options": {},
    "expected": {
     "status": 0,
-    "stdout": "[r]: /u v\n",
+    "stdout": "[r]: \\/u v\n",
     "stderrCategory": null
    },
    "engineLocal": "Djot import is outside the core specification under C2-T-003; the ticket Expected applies to engines that offer this importer.",
@@ -114739,7 +114739,7 @@
   },
   "options": {},
   "expected": {
-   "carve": "\\[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\\[\\[\\[x \\[[t](/v)]|\n| x |\\[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\\[\\[a\n",
+   "carve": "\\[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\\[\\[\\[x \\[[t](/v)]|\n\\| x |\\[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\\[\\[a\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },
@@ -114949,7 +114949,7 @@
    },
    "options": {},
    "expected": {
-    "carve": "{k=\\\"\\{\"} {q=\\\"\\{\"}\n",
+    "carve": "\\{k=\\\"\\{\"} {q=\\\"\\{\"}\n",
     "diagnostics": [],
     "diagnosticsComplete": true
    },
@@ -118734,7 +118734,7 @@
   "input": "- \\[a]: /u\n  \\::::\n  [^1]: x\n  v\n",
   "options": {},
   "expected": {
-   "carve": "- [a]: /u\n  \\::::\n  [^1]: x\n  v\n",
+   "carve": "- [a]: \\/u\n  \\::::\n  [^1]: x\n  v\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },
@@ -126297,7 +126297,7 @@
   },
   "options": {},
   "expected": {
-   "carve": "/\\_a_\\{t=“/”{.c} b*{t=c/}\n/\\_a_\\{t=“/”{.c} b*{t=c/}\n",
+   "carve": "/\\_a_\\{t=“/”{.c} b\\*{t=c/}\n/\\_a_\\{t=“/”{.c} b\\*{t=c/}\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },
@@ -127950,12 +127950,12 @@
    "C2-W-088"
   ],
   "why": "C2-I-035: One that attaches to nothing is printed as written: nothing inside it is transformed, smart quotes included. C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
-  "summary": "an unclosed brace line below an escaped colon fence stays bare (carve-js#6440)",
+  "summary": "an unclosed brace line below an escaped colon fence keeps its block marker escape (carve-js#6440, carve#8355)",
   "kind": "format",
   "input": "x\n\\:::\n\\{.c\n",
   "options": {},
   "expected": {
-   "carve": "x\n\\:::\n{.c\n",
+   "carve": "x\n\\:::\n\\{.c\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },
@@ -144033,7 +144033,7 @@
    "html": "<p>[a]: /url\r  “Title”\r\rSee [a].\r</p>\n",
    "options": {},
    "expected": {
-    "carve": "\\[a]: /url\n“Title”\nSee [a].\n"
+    "carve": "\\[a]: \\/url\n“Title”\nSee [a].\n"
    },
    "from": []
   },

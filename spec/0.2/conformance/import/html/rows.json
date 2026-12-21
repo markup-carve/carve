@@ -6974,7 +6974,7 @@
         },
         "losses": [],
         "lossesComplete": true,
-        "carve": "<b>x</b>\n"
+        "carve": "\\<b>x\\</b>\n"
       },
       "clauses": [
         "C2-H-186",

@@ -1032,7 +1032,7 @@
           ],
           "type": "document"
         },
-        "carve": "[/b] [b]x\n",
+        "carve": "[\\/b] [b]x\n",
         "losses": [],
         "lossesComplete": true
       },
@@ -1116,7 +1116,7 @@
           ],
           "type": "document"
         },
-        "carve": "{*x[i]y*}z[/i]\n",
+        "carve": "{*x[i]y*}z[\\/i]\n",
         "losses": [],
         "lossesComplete": true
       },
@@ -1151,7 +1151,7 @@
           ],
           "type": "document"
         },
-        "carve": "[b]x[/b]\n",
+        "carve": "[b]x[\\/b]\n",
         "losses": [],
         "lossesComplete": true
       },

@@ -1779,7 +1779,7 @@
         },
         "losses": [],
         "lossesComplete": true,
-        "carve": "/Title/\n[a]: /u\n[b]: /u\n[here](/u)\n"
+        "carve": "/Title/\n[a]: /u\n[b]: \\/u\n[here](/u)\n"
       },
       "clauses": [
         "C2-M-023"
