@@ -1350,3 +1350,7 @@ CC-8330, CC-8331, CC-8332, CC-8333 and CC-8334 cover the five reported text shap
 ## Engine gaps for authored caption paragraphs
 
 The JavaScript and PHP readiness baselines skip the authored paragraph of the table caption in CC-8339 ([#8383](https://github.com/markup-carve/carve/issues/8383)). Removing the escape merges a literal hyphen with a long arrow.
+
+## Engine gaps for other authored inline content
+
+The JavaScript and Rust readiness baselines miss the inline title (CC-8340), leaf extension label (CC-8341), stanza line (CC-8342) and snippet value (CC-8343) in [#8387](https://github.com/markup-carve/carve/issues/8387). PHP already preserves the extension label and misses the other three.

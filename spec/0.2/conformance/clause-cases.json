@@ -144275,6 +144275,74 @@
     "carve": "| a |\n^ \\---->\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8340",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-002",
+    "C2-I-115"
+   ],
+   "why": "C2-W-088: Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree.",
+   "summary": "Restore the inline title to keep a literal hyphen before a long arrow (#8387).",
+   "kind": "format",
+   "input": "::: warning \"\\---->\"\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: warning \"\\---->\"\nx\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8341",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-002",
+    "C2-I-115"
+   ],
+   "why": "C2-W-088: Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree.",
+   "summary": "Restore the leaf extension label to keep a literal hyphen before a long arrow (#8387).",
+   "kind": "format",
+   "input": "::a[\\---->]\n",
+   "options": {},
+   "expected": {
+    "carve": "::a[\\---->]\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8342",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-002",
+    "C2-I-115"
+   ],
+   "why": "C2-W-088: Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree.",
+   "summary": "Restore the stanza line to keep a literal hyphen before a long arrow (#8387).",
+   "kind": "format",
+   "input": "::: |\n\\---->\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n\\---->\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8343",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-002",
+    "C2-I-115"
+   ],
+   "why": "C2-W-088: Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree.",
+   "summary": "Restore the snippet value to keep a literal hyphen before a long arrow (#8387).",
+   "kind": "format",
+   "input": "{$a}: \\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "{$a}: \\---->\n"
+   },
+   "from": []
   }
 ]
 }
