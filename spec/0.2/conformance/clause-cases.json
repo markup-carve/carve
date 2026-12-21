@@ -145704,6 +145704,23 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8389",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+   "summary": "The equals sign of a comparison before the text run opens no pair, so the highlight behind it is escaped (carve-php#7563)",
+   "kind": "format",
+   "input": "x >=x =y= z\n",
+   "options": {},
+   "expected": {
+    "carve": "x >=x \\=y= z\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
