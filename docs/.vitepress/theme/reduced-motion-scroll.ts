@@ -17,19 +17,21 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 
 type ScrollWindow = Pick<Window, 'scrollTo' | 'matchMedia'>
 
+// The two ways `window.scrollTo` can be called.
+type ScrollArgs = [options?: ScrollToOptions] | [x: number, y: number]
+
 export function installInstantScrollForReducedMotion(win: ScrollWindow): void {
-  const scrollTo = win.scrollTo.bind(win) as (...args: unknown[]) => void
-  win.scrollTo = ((...args: unknown[]) => {
-    const options = args[0] as ScrollToOptions | null | undefined
-    if (
-      typeof options === 'object' &&
-      options !== null &&
-      options.behavior === 'smooth' &&
-      win.matchMedia(REDUCED_MOTION).matches
-    ) {
+  const scrollTo = win.scrollTo.bind(win)
+  win.scrollTo = (...args: ScrollArgs): void => {
+    if (args.length === 2) {
+      scrollTo(...args)
+      return
+    }
+    const [options] = args
+    if (options?.behavior === 'smooth' && win.matchMedia(REDUCED_MOTION).matches) {
       scrollTo({ ...options, behavior: 'instant' })
       return
     }
     scrollTo(...args)
-  }) as Window['scrollTo']
+  }
 }
