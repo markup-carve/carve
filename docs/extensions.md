@@ -22,7 +22,7 @@ For the API rules used to implement an extension, read the [extension contract](
 | **Processor feature** | Your site or tool supplies file access, as with `{{ path }}` includes. Check that processor's settings. | Off without a file resolver |
 | **Application extension** | A particular implementation, site or tool supplies it, through the same extension interface. Check that application. | Off |
 
-These are availability groups, not quality levels. "Optional" means that a document has a useful fallback when the feature is not enabled. The standard extensions and the extension interface itself are provisional in Carve 0.2: they may change in a 0.2.x release, so pin the engine revision you build against.
+These are availability groups, not quality levels. "Optional" means that a document has a useful fallback when the feature is not enabled. The extension interface has been frozen since 0.2.1. A 0.2.x release may add standard extensions or host options.
 
 ## Standard extensions
 

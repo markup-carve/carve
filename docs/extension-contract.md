@@ -1,12 +1,12 @@
 ---
-description: What a host implements for the provisional Carve 0.2 extension interface.
+description: What a host implements for the Carve 0.2 extension interface.
 ---
 
 # Extension contract
 
 This page is for people who build Carve hosts, engines and extensions. It explains what an extension may claim, what it must put in the tree, how a host renders and writes extension nodes, and how each standard extension behaves. The reader-facing overview is [Optional features and extensions](/extensions); a runnable inline example is in [Write an extension](/extension-tutorial).
 
-The extension interface and the standard extension catalog are provisional in Carve 0.2. The core syntax is frozen; the extension clauses may still change in a 0.2.x release. Pin the specification revision and the engine version you build against.
+The extension interface has been frozen since 0.2.1. A 0.2.x release may add standard extensions or host options. Pin the specification revision and the engine version you build against.
 
 Every HTML sample on this page is real output of the pinned `carve-js` engine. Where a sample needs a standard extension, the line between the source and the output names the `npx carve render` flags that produce it, so you can run it yourself.
 
@@ -21,7 +21,7 @@ Carve 0.2 has three kinds of behavior:
 | Kind | What it is | Default | Who defines it |
 | --- | --- | --- | --- |
 | Core | the syntax and HTML of the core specification | always on | the specification |
-| Standard extension | a named, versioned behavior from the standard catalog, such as `carve.tabs` | off; a host registers it | the specification catalog (provisional) |
+| Standard extension | a named, versioned behavior from the standard catalog, such as `carve.tabs` | off; a host registers it | the standard extension catalog |
 | Host extension | a behavior a host defines under its own qualified name, such as `org.example.aside` | off; only that host has it | the host |
 
 The 0.1 names Tier 1, Tier 2 and Tier 3 are gone. In 0.1 a tier said which engines shipped a feature. In 0.2 the line is simpler: core behavior is the same everywhere, and every extension, standard or not, is something a host turns on.
@@ -30,7 +30,7 @@ An extension never adds syntax. It claims a node that core parsing already built
 
 ### Standard catalog (quick reference) {#feature-tiers-quick-reference}
 
-These are the standard extensions of the provisional catalog. "Claims" is the core node the matcher takes. "Transform" means the extension has no matcher and changes the document or the core renderer instead. `npx carve render --extensions '["NAME"]'` registers any of them with its standard renderer.
+These are the standard extensions in the catalog. "Claims" is the core node the matcher takes. "Transform" means the extension has no matcher and changes the document or the core renderer instead. `npx carve render --extensions '["NAME"]'` registers any of them with its standard renderer.
 
 | Extension | Claims | What it writes |
 | --- | --- | --- |
@@ -693,7 +693,7 @@ With `--extensions '["carve.details","carve.wiki"]'`:
 
 The standard extensions have their own case file in the specification repository, `spec/0.2/conformance/extensions.json`: each case gives an input, the extensions and renderer options it registers, and the expected HTML. The readiness runner reports it in a section of its own, and it does not gate core conformance. A host extension has no shared cases; it is tested by its host.
 
-Because the catalog is provisional, a case can change in a 0.2.x release. The interface clauses (registration, transformation, rendering, writing) are on the same provisional footing.
+The corpus can grow as the catalog adds extensions or host options. Registration, transformation, rendering and writing follow the interface frozen in 0.2.1.
 
 ## 4. Citations
 

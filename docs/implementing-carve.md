@@ -6,7 +6,7 @@ description: A reading and test path for a Carve 0.2 implementation.
 
 Carve is designed to be re-implementable. The role of a block line depends only on that line, the open blocks and a few facts about the lines directly above it, so a block parser reads the source in one forward pass and never waits for a later line except for a pending attribute line or a pending plus form. Document-wide references resolve in a later pass, so a use can precede its definition. A shared conformance corpus gives reviewed inputs and expected output for every engine. This page is the starting point for writing a new parser, an editor integration or a framework plugin, and for getting it adopted into the [markup-carve](https://github.com/markup-carve) organization.
 
-The 0.2 specification is released as 0.2.0; its status page names what is frozen, what is provisional and what is open. The extension interface is provisional and not frozen with the core. Do not use the 0.1 aggregate EBNF or its `scripts/spec` model as a 0.2 oracle: both describe 0.1 syntax.
+The 0.2 status page records the freeze and subsequent rulings. The extension interface has been frozen since 0.2.1. A 0.2.x release may add standard extensions or host options. Do not use the 0.1 aggregate EBNF or its `scripts/spec` model as a 0.2 oracle: both describe 0.1 syntax.
 
 ## The spec surface
 
@@ -15,7 +15,7 @@ Everything normative lives in the `spec/0.2/` directory of the [carve](https://g
 1. **Block syntax** and **inline syntax** to build the parser. Start block parsing with the [container ownership](./ownership-procedure) page, which reads the ownership clauses as one procedure.
 2. **AST 3.0** (Carve 0.2.0 writes 2.0) and its JSON schema. Keep author spelling out of the tree, in the separate **source-layout sidecar** ([source layout](./ast-source-layout)).
 3. **HTML** for resolution and rendering, then **writer** for canonical source, formatting and diagnostics.
-4. **Includes**, **HTML import** and the **tooling** contract. Read **extensions** when implementing its provisional interface ([extension contract](./extension-contract)).
+4. **Includes**, **HTML import** and the **tooling** contract. Read **extensions** when implementing the interface ([extension contract](./extension-contract)).
 
 Non-normative pages that help along the way:
 
@@ -29,7 +29,7 @@ Non-normative pages that help along the way:
 The bar to call something **a Carve implementation** is the core: it parses and renders the native syntax correctly against the shared corpus.
 
 - **Core (required).** Native blocks and inlines: headings, paragraphs, lists, quotes, fenced code, tables, frontmatter, captions, divs and admonitions, the inline delimiters (`/emphasis/`, `*strong*`, braced `{_underline_}`, `{~strike~}`, `{=highlight=}`, `{^sup^}`, `{,sub,}`, `{+insert+}`, `{-delete-}`), links, images and attributes. The tooling chapter defines the library calls and the command line every engine offers.
-- **Extensions and adapters (optional).** The extension registry, `:name[content]` and named-div handlers, and host-specific adapters. The extension interface is provisional, so an implementation may omit it and still claim the core.
+- **Extensions and adapters (optional).** The extension registry, `:name[content]` and named-div handlers, and host-specific adapters. Document which extensions your implementation supports.
 
 A partial tool (highlighting only, an editor grammar, a one-way converter) is still welcome in the ecosystem. It is listed on the [Ecosystem](./ecosystem) page with an accurate status tag rather than claimed as a full implementation.
 

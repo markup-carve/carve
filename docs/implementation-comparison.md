@@ -25,7 +25,7 @@ Start with [Get Started](./get-started) for installation examples. The [ecosyste
 
 | Need | Current path |
 |---|---|
-| Parse, render, format or lint 0.2 | Carve 0.2.0 and its `carve` command |
+| Parse, render, format or lint 0.2 | The latest 0.2.x release of your engine and its `carve` command |
 | Implement another language | Pin the [0.2 spec](./grammar) and run its [shared corpus](./conformance) |
 | Migrate 0.1 documents | Read [Upgrading from 0.1](./upgrade-0-2) and test the reference engine's `upgrade` command |
 | Read the older 0.1 documentation | Use the [0.1 site](https://markup-carve.github.io/carve/0.1/) |
@@ -55,7 +55,7 @@ For importing, the common 0.2 contract is HTML and BBCode import. All three engi
 
 ## Optional features
 
-Standard extensions are designed to behave the same in every engine when enabled, but registration uses each language's normal API style. In 0.2 the extension mechanism is provisional: its interfaces may still change in a 0.2.x release. Application extensions may exist in only one ecosystem. Check [Optional features and extensions](./extensions) before assuming that a host-specific feature is portable.
+Standard extensions are designed to behave the same in every engine when enabled, but registration uses each language's normal API style. The extension interface has been frozen since 0.2.1. A 0.2.x release may add standard extensions or host options. Application extensions may exist in only one ecosystem. Check [Optional features and extensions](./extensions) before assuming that a host-specific feature is portable.
 
 ## Compatibility expectations
 

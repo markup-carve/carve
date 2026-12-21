@@ -126,7 +126,7 @@ name, it says so.
   new source syntax. An inline extension claims a form such as `:name[content]`;
   a block extension claims a div or a code block, such as `::: tabs`. If no
   extension handles the name, the content stays an ordinary span or div. The
-  extension interface is still provisional in 0.2; see
+  extension interface has been frozen since 0.2.1. See
   [extensions](./extensions).
 - **Standard extension**: an extension the specification names and gives a
   standard renderer, such as `carve.tabs`, `carve.cite` or `carve.toc`. A host

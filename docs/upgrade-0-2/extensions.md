@@ -12,7 +12,7 @@ Extensions have explicit source forms in 0.2, such as `:wiki[...]` and `:cite[..
 **What to do:** Run `carve upgrade --check`, then `--write`. If your 0.1 site registered the wikilinks or `samp` extension, add `--registered-extension wikilinks` or `--registered-extension samp`. Then check the rows marked report below, such as wiki-style references, autolinks, citations and tab groups.
 :::
 
-0.2 gives extensions explicit source forms such as `:wiki[...]` and `:cite[...]`, and tab groups a contract with `selected` and static output, in place of host extensions that read core syntax. The leaf form `::name[label]` alone on a line is a block in 0.2. In 0.1 its first colon stayed text and the rest was an inline extension, so inspect existing lines before upgrading. An unclaimed leaf still keeps its label in a `<div class="ext-NAME">`. The extension mechanism is still provisional.
+0.2 gives extensions explicit source forms such as `:wiki[...]` and `:cite[...]`, and tab groups a contract with `selected` and static output, in place of host extensions that read core syntax. The leaf form `::name[label]` alone on a line is a block in 0.2. In 0.1 its first colon stayed text and the rest was an inline extension, so inspect existing lines before upgrading. An unclaimed leaf still keeps its label in a `<div class="ext-NAME">`. The extension interface has been frozen since 0.2.1. A 0.2.x release may add standard extensions or host options.
 
 <small>Spec: C2-B-238, C2-H-218</small>
 

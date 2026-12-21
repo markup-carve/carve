@@ -144,7 +144,7 @@ Measured at 08:44 UTC with `npm --prefix scripts run readiness:next2 -- --write-
 ## What is frozen
 
 - The syntax: `syntax-blocks.md` and `syntax-inline.md`.
-- Tree contract 2.0: `ast.md` with its schema.
+- Tree contract 3.0 since 0.2.1 (2.0 in 0.2.0), defined in `ast.md` and its schema.
 - HTML rendering and URL policy: `html.md` with `data/url-policy.json`.
 - The canonical writer and `carve fmt`: `writer.md`.
 - Lint ids, triggers, severities and meanings: `writer.md` with `data/lint-rules.json`.
@@ -152,7 +152,7 @@ Measured at 08:44 UTC with `npm --prefix scripts run readiness:next2 -- --write-
 - Includes: `includes.md`.
 - HTML import: `import-html.md`.
 - The extension mechanism, as of 0.2.1: `extensions.md` (registration, matchers, transforms, the node fields and slots, resolution, the render host and the structured renderer output of C2-X-033 to C2-X-087, and the source record). The standard extension catalog stays open: a 0.2.x release may add an extension or a host option to it.
-- Tooling, library calls and command line behavior: `tooling.md` with `data/cli.json`; C2-T-063 to C2-T-069 restore typed tree merge and version 2 source patches. The 80 new cases in `conformance/merge-source-patch.json` are staged until the engine ports adopt them.
+- Tooling, library calls and command line behavior: `tooling.md` with `data/cli.json`; C2-T-063 to C2-T-069 restore typed tree merge and version 2 source patches. The 81 cases in `conformance/merge-source-patch.json` are staged until the engine ports adopt them.
 
 ## What is not frozen
 

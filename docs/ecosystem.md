@@ -127,7 +127,7 @@ carve-js and carve-rs have no bridge of their own. On the 0.1 line their `prosem
 
 ## Extensions
 
-Opt-in extensions outside the core. The 0.2 extension interface is provisional, and in 0.2 an extension claims an existing core form instead of adding syntax (see [Optional features and extensions](./extensions)).
+Opt-in extensions outside the core. In 0.2 an extension claims an existing core form instead of adding syntax (see [Optional features and extensions](./extensions)).
 
 | Project | Target | Notes |
 |---|---|---|
