@@ -10,8 +10,15 @@ Releases before 0.1.6 are archived in
 
 ## [Unreleased]
 
+### Fixes
+
+- The version and tag lint rules use Carve separators, and the writer escape sample no longer expects a superseded spelling (#8462).
+
 ### Improvements
 
+- The author, CLI and migration guides match Carve 0.2: lazy stanza lines, multiline link definitions, caption ownership, nested continuation markers, and which lint rules are opt-in (#8395).
+- Writer cases specify the escape for a literal mark that a default lint rule reports, the highlight pair behind a comparison sign, and the authored fallback for captions, inline titles, labels, lines and snippets (#8376, #8465, #8402).
+- Round-trip and readiness cases cover divs, visible quote children, writer boundaries, diagnostic locations, caption marks and writer readback (#8414, #8419).
 - Import cases cover literal colon runs in GFM list items (#8345). HTML import cases pin the diagnostic reported when a blank line or a competing line break splits inline code (#8374).
 - Lint repair cases keep stacked fence attributes and a list continuation that starts with a lone dot (#8346). Formatting cases cover the blank line that ends an unclosed item fence before metadata, adjacent delimiters and escaped snippet lines (#8353).
 - Shared writer rules and examples specify how to preserve trailing backslashes in nested small caps, table cell escapes and links when writing a document back to Carve (#8354, #8357, #8371).
