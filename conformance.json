@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T17:48:52.732Z",
+  "generatedAt": "2026-12-21T22:50:40.405Z",
   "engineHeads": {
-    "carve-js": "ccfc7abe9db9da36630a6d99410d4ee731b84491",
-    "carve-php": "8da92df6b10a2efe9f6de2029acfd5c4757bc7e3",
-    "carve-rs": "e566795e839191e99bcd3d6b7eae8a260d0dc8d9"
+    "carve-js": "db23b7ad1eb9ff767c4b62fb22d9a3edf67b57bb",
+    "carve-php": "3f5adc8c08746d6fc4dfab8ce03ce8540ea77575",
+    "carve-rs": "ecfc3a9580c3a23936a34a76dd7551d58e7fa7f2"
   },
   "areas": [
     "render",
@@ -45,11 +45,11 @@
         "rate": 100
       },
       "format": {
-        "pass": 326,
+        "pass": 327,
         "fail": 15,
         "unsupported": 0,
-        "total": 341,
-        "rate": 95.6
+        "total": 342,
+        "rate": 95.61
       },
       "write": {
         "pass": 219,
@@ -138,11 +138,11 @@
         "rate": 100
       },
       "format": {
-        "pass": 333,
+        "pass": 334,
         "fail": 8,
         "unsupported": 0,
-        "total": 341,
-        "rate": 97.65
+        "total": 342,
+        "rate": 97.66
       },
       "write": {
         "pass": 220,
@@ -166,11 +166,11 @@
         "rate": 100
       },
       "lint": {
-        "pass": 1004,
-        "fail": 11,
+        "pass": 1006,
+        "fail": 9,
         "unsupported": 0,
         "total": 1015,
-        "rate": 98.92
+        "rate": 99.11
       },
       "tree": {
         "pass": 865,
@@ -194,11 +194,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 180,
-        "fail": 8,
+        "pass": 182,
+        "fail": 6,
         "unsupported": 0,
         "total": 188,
-        "rate": 95.74
+        "rate": 96.81
       },
       "upgrade": null
     },
@@ -225,11 +225,11 @@
         "rate": 100
       },
       "format": {
-        "pass": 330,
+        "pass": 331,
         "fail": 11,
         "unsupported": 0,
-        "total": 341,
-        "rate": 96.77
+        "total": 342,
+        "rate": 96.78
       },
       "write": {
         "pass": 224,
