@@ -1366,3 +1366,7 @@ The PHP readiness baseline counts the empty div in CC-8345 even after the commen
 ## A literal angle before an em dash
 
 The JavaScript, PHP and Rust readiness baselines miss the escape before the angle in CC-8346 ([carve-php#7586](https://github.com/markup-carve/carve-php/issues/7586)). The escape preserves the text and the following smart punctuation.
+
+## Parentheses after an inline note
+
+The PHP readiness baseline escapes a parenthesis after the note in CC-8379 ([carve-php#7588](https://github.com/markup-carve/carve-php/issues/7588)). Its internal brackets are balanced, so the parenthesis opens no link tail.

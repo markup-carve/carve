@@ -144431,6 +144431,23 @@
     "carve": "\\<---\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8379",
+   "clauses": [
+    "C2-W-094",
+    "C2-I-089",
+    "C2-W-088"
+   ],
+   "why": "C2-W-094: A bracket is tested for forming a construct: a pair followed by a link tail, by `[label]` or `[]`, or by a brace block; `![`; `^[`; `[^`; and a bracket pair whose label would resolve as a reference.",
+   "summary": "A balanced bracket pair inside an inline note cannot take a link tail after the note (carve-php#7588).",
+   "kind": "format",
+   "input": "^[[\\|]]()\n",
+   "options": {},
+   "expected": {
+    "carve": "^[[|]]()\n"
+   },
+   "from": []
   }
 ]
 }
