@@ -5,6 +5,15 @@ import { BUILDERS_PATH, caseProblems, MODEL } from '../scripts/spec2-builders.mj
 
 const file = JSON.parse(readFileSync(BUILDERS_PATH, 'utf8'))
 
+test('table width follows the longest row even beyond the argument limit of a single call (C2-T-082)', () => {
+  const rows = Array(150_000).fill(['x'])
+  rows[rows.length - 1] = ['y', 'z']
+  const table = MODEL.table(rows, { header: true })
+  assert.equal(table.columns.length, 2)
+  assert.equal(table.children[0].children.length, 1)
+  assert.equal(table.children[1].children.length, rows.length - 1)
+})
+
 test('builders.json cases match the model of C2-T-082 and read back (C2-T-083)', () => {
   const failures = file.cases.flatMap((entry) => caseProblems(entry).map((problem) => `${entry.id}: ${problem}`))
   assert.deepEqual(failures, [])
