@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T10:42:32.407Z",
+  "generatedAt": "2026-12-21T12:14:06.067Z",
   "engineHeads": {
     "carve-js": "ccfc7abe9db9da36630a6d99410d4ee731b84491",
-    "carve-php": "b468d7ab4eeef01374a7641c37efe22447a571e2",
+    "carve-php": "0d98eb07f5c83ba39c3edd9d4232a645d247ad46",
     "carve-rs": "c310cf049a28fbae40e45ab8dd0345a71ac62352"
   },
   "areas": [
@@ -24,10 +24,10 @@
   "engines": {
     "carve-js": {
       "render": {
-        "pass": 1007,
+        "pass": 1009,
         "fail": 0,
         "unsupported": 0,
-        "total": 1007,
+        "total": 1009,
         "rate": 100
       },
       "import": {
@@ -45,10 +45,10 @@
         "rate": 100
       },
       "format": {
-        "pass": 323,
+        "pass": 325,
         "fail": 5,
         "unsupported": 0,
-        "total": 328,
+        "total": 330,
         "rate": 98.48
       },
       "write": {
@@ -117,11 +117,11 @@
     },
     "carve-php": {
       "render": {
-        "pass": 1007,
-        "fail": 0,
+        "pass": 1008,
+        "fail": 1,
         "unsupported": 0,
-        "total": 1007,
-        "rate": 100
+        "total": 1009,
+        "rate": 99.9
       },
       "import": {
         "pass": 430,
@@ -139,10 +139,10 @@
       },
       "format": {
         "pass": 324,
-        "fail": 4,
+        "fail": 6,
         "unsupported": 0,
-        "total": 328,
-        "rate": 98.78
+        "total": 330,
+        "rate": 98.18
       },
       "write": {
         "pass": 218,
@@ -204,10 +204,10 @@
     },
     "carve-rs": {
       "render": {
-        "pass": 1007,
+        "pass": 1009,
         "fail": 0,
         "unsupported": 0,
-        "total": 1007,
+        "total": 1009,
         "rate": 100
       },
       "import": {
@@ -225,11 +225,11 @@
         "rate": 100
       },
       "format": {
-        "pass": 311,
+        "pass": 313,
         "fail": 17,
         "unsupported": 0,
-        "total": 328,
-        "rate": 94.82
+        "total": 330,
+        "rate": 94.85
       },
       "write": {
         "pass": 215,
