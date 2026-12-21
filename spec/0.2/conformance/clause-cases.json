@@ -144448,6 +144448,967 @@
     "carve": "^[[|]]()\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8347",
+   "clauses": [
+    "C2-B-111",
+    "C2-W-138"
+   ],
+   "why": "C2-B-111: An unclosed code fence, div or comment block ends with its container and never turns back into text, and `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error.",
+   "summary": "Unclosed claimed code retains its range (carve-js#6682)",
+   "kind": "lint",
+   "input": "```mermaid",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.mermaid"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-code-fence",
+      "severity": "error",
+      "channel": "parse",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 11
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8348",
+   "clauses": [
+    "C2-X-082",
+    "C2-W-107"
+   ],
+   "why": "C2-X-082: So the caption takes its number (C2-H-149), a cross-reference to the id of the node resolves (C2-H-095), and in a figure group the node is a panel (C2-A-084).",
+   "summary": "Lint sees the claimed caption paragraph (carve-js#6683)",
+   "kind": "lint",
+   "input": "```mermaid\n```\n^ g *d",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.mermaid"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-inline-emphasis",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 3,
+      "column": 5,
+      "endLine": 3,
+      "endColumn": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8349",
+   "clauses": [
+    "C2-H-172",
+    "C2-B-122"
+   ],
+   "why": "C2-H-172: The bidirectional controls U+202A to U+202E and U+2066 to U+2069 are never written between tags: not in text, not in code, and not in text the renderer makes, as a title paragraph, a label paragraph, the text of a cross-reference (C2-H-096) and a degraded form (C2-H-165).",
+   "summary": "Discarded fence syntax contains no code value (carve-js#6684)",
+   "kind": "lint",
+   "input": "```‮",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-code-fence",
+      "severity": "error",
+      "channel": "parse",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 5
+     },
+     {
+      "code": "fence-title-syntax",
+      "severity": "warning",
+      "channel": "parse",
+      "line": 1,
+      "column": 4,
+      "endLine": 1,
+      "endColumn": 5
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8350",
+   "clauses": [
+    "C2-B-182",
+    "C2-B-171",
+    "C2-I-028"
+   ],
+   "why": "C2-B-182: A part may follow the marks directly, with no space between: `|{>.c} a |` is right with the class `c`, and `|{>^.c} a |` right and top with the class `c`.",
+   "summary": "Cell alignment excludes a trailing tab (carve-js#6686)",
+   "kind": "render",
+   "input": "|{>\t}|",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>{&gt;\t}</td></tr>\n  </tbody>\n</table>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8351",
+   "clauses": [
+    "C2-B-240",
+    "C2-W-163"
+   ],
+   "why": "C2-W-163: `plus-refused` reports a plus refused by C2-B-242 or C2-B-244 in or directly after a list item or quote, with the reason.",
+   "summary": "An indented plus outside a quote receives no refusal (carve-js#6687)",
+   "kind": "lint",
+   "input": ">\n +",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8352",
+   "clauses": [
+    "C2-N-020",
+    "C2-N-086",
+    "C2-B-232"
+   ],
+   "why": "C2-N-020: A selection starting at line 1 may open leading frontmatter (C2-B-161); a selection starting later may open typed metadata blocks under C2-B-232, using the selected lines as its document and their original file coordinates for `pos`.",
+   "summary": "A later line selection cannot open frontmatter (carve-js#6688)",
+   "kind": "lint",
+   "input": "{{ a @lines:2-2 }}",
+   "files": {
+    "a": {
+     "text": "a\n---"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8353",
+   "clauses": [
+    "C2-W-138",
+    "C2-W-139",
+    "C2-W-107"
+   ],
+   "why": "C2-W-138: The range of an entry is the source span of the construct that the catalog row of its code names, in `reports` or `channel_reports`, unless that row states a `range` or names a range in `reports`, or the clause of the rule names another place, as C2-W-137 and C2-M-081 do.",
+   "summary": "An inner attribute closer ends the outer warning (carve#8384)",
+   "kind": "lint",
+   "input": "[]{[]{a}}",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "inline-attribute-as-text",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 1,
+      "column": 3,
+      "endLine": 1,
+      "endColumn": 9
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8354",
+   "clauses": [
+    "C2-B-109",
+    "C2-W-138"
+   ],
+   "why": "C2-B-109: The closer of a code fence or a div has the opener's character and at least its length, on a line owned by the same container, with no further column test.",
+   "summary": "A short closer crosses a claimed tab (carve#8385)",
+   "kind": "lint",
+   "input": ":::tabs\n::::tab \"a\"\n:::",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-container-fence",
+      "severity": "error",
+      "channel": "parse",
+      "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 12
+     },
+     {
+      "code": "colon-fence-length-mismatch",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 3,
+      "column": 1,
+      "endLine": 3,
+      "endColumn": 4
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8355",
+   "clauses": [
+    "C2-T-026",
+    "C2-H-130",
+    "C2-T-025",
+    "C2-T-029"
+   ],
+   "why": "C2-T-026: With `--strict-losses` and a loss, `render` writes no HTML for that file and the file ends with status 1 and the category `render-loss` (C2-H-130).",
+   "summary": "A retained strict loss has error severity (carve#8386)",
+   "kind": "cli",
+   "args": [
+    "render",
+    "--strict-losses",
+    "a.crv"
+   ],
+   "files": {
+    "a.crv": {
+     "text": "`c`{=latex}"
+    }
+   },
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "render-loss",
+    "stderrDiagnostics": [
+     {
+      "file": "a.crv",
+      "severity": "error",
+      "code": "raw-format-dropped"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8356",
+   "clauses": [
+    "C2-X-032"
+   ],
+   "why": "C2-X-032: Resolution visits one view of an extension node: its `children` and named slots when a renderer is registered in the selected mode's channel (C2-X-033, C2-X-052) for its name and version or for an extension node whose slots hold it, and the profile admits the node (C2-H-163), and its fallback otherwise.",
+   "summary": "Only the active fallback resolves reference links (carve#8388)",
+   "kind": "parse",
+   "input": ":::details\n[k]\n:::\n[k]: u",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [],
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "link",
+           "key": "k",
+           "namespace": "link",
+           "refForm": "shortcut",
+           "children": [
+            {
+             "type": "text",
+             "value": "k"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "link",
+          "key": "k",
+          "namespace": "link",
+          "refForm": "shortcut",
+          "children": [
+           {
+            "type": "text",
+            "value": "k"
+           }
+          ],
+          "href": "u"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "details",
+       "body": "[k]\n"
+      }
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "k",
+      "namespace": "link",
+      "href": "u"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8357",
+   "clauses": [
+    "C2-N-074",
+    "C2-H-165",
+    "C2-H-096"
+   ],
+   "why": "C2-N-074: The caption of an unexpanded include is numbered where it stands and written after the directive's paragraph as one more paragraph, as C2-H-165 writes the caption of a degraded block.",
+   "summary": "An unexpanded include keeps cross-reference text (carve#8390)",
+   "kind": "render",
+   "input": "{{ b @code }}\n^ </#a>",
+   "options": {},
+   "expected": {
+    "html": "<p>{{ b @code }}</p>\n<p>&lt;/#a&gt;</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8358",
+   "clauses": [
+    "C2-X-082",
+    "C2-A-084",
+    "C2-B-207",
+    "C2-H-066"
+   ],
+   "why": "C2-X-082: So the caption takes its number (C2-H-149), a cross-reference to the id of the node resolves (C2-H-095), and in a figure group the node is a panel (C2-A-084).",
+   "summary": "A captioned extension is a figure panel (carve#8391)",
+   "kind": "lint",
+   "input": ":::figure\n```img\n```\n^ #\n:::",
+   "options": {
+    "extensions": [
+     "carve.imgFence.img"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "figure-group-panel-number",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 2,
+      "column": 1,
+      "endLine": 4,
+      "endColumn": 4
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8359",
+   "clauses": [
+    "C2-H-172",
+    "C2-W-107"
+   ],
+   "why": "C2-H-172: The bidirectional controls U+202A to U+202E and U+2066 to U+2069 are never written between tags: not in text, not in code, and not in text the renderer makes, as a title paragraph, a label paragraph, the text of a cross-reference (C2-H-096) and a degraded form (C2-H-165).",
+   "summary": "An inline attribute is outside the code value (carve#8392)",
+   "kind": "lint",
+   "input": "`a`{k=\"‮\"}",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8360",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "An interior byte order mark is a nonspace neighbor (carve#8393)",
+   "kind": "lint",
+   "input": "/a﻿",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-inline-emphasis",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 2
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8361",
+   "clauses": [
+    "C2-B-081",
+    "C2-W-138"
+   ],
+   "why": "C2-B-081: A definition stands at column 0 outside every container, so a definition-shaped line inside a container is text, and `definition-in-container` reports it.",
+   "summary": "A claimed body remains inside its div (carve#8396)",
+   "kind": "lint",
+   "input": ":::details\n[k]: u\n:::",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "definition-in-container",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 5
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8362",
+   "clauses": [
+    "C2-B-032",
+    "C2-W-163"
+   ],
+   "why": "C2-B-032: A quote owns a line only when the line carries its mark or is a lazy line, so a blank line without the mark ends the quote, and two quotes separated by a blank line are two quotes.",
+   "summary": "An unmarked blank line ends the quote before a plus (carve#8400)",
+   "kind": "lint",
+   "input": ">\n\n+",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8363",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-107",
+    "C2-W-139"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "An interior byte order mark cannot complete a colon fence (carve#8401)",
+   "kind": "lint",
+   "input": ":::﻿",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "block-marker-as-text",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 5
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8364",
+   "clauses": [
+    "C2-B-113",
+    "C2-A-151",
+    "C2-B-111",
+    "C2-W-138"
+   ],
+   "why": "C2-B-113: Blank lines at the end of an unclosed code fence, comment block or line block are not part of its body, so a trailing blank line never changes the tree.",
+   "summary": "An unclosed comment excludes trailing blanks in a line block (carve#8403)",
+   "kind": "parse",
+   "input": "::: |\n%%%\n\n:::",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "comment",
+        "form": "block",
+        "value": "",
+        "pos": {
+         "startLine": 2,
+         "endLine": 2,
+         "startColumn": 1,
+         "endColumn": 4,
+         "startOffset": 6,
+         "endOffset": 9
+        }
+       }
+      ],
+      "pos": {
+       "startLine": 1,
+       "endLine": 4,
+       "startColumn": 1,
+       "endColumn": 4,
+       "startOffset": 0,
+       "endOffset": 14
+      }
+     }
+    ],
+    "diagnostics": [
+     {
+      "code": "unclosed-comment-fence",
+      "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 4
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8365",
+   "clauses": [
+    "C2-B-240",
+    "C2-B-242",
+    "C2-W-163"
+   ],
+   "why": "C2-B-240: A standalone plus is `+` at document column 0 followed only by spaces and tabs.",
+   "summary": "An intervening div refuses a plus in a list item (carve#8407)",
+   "kind": "lint",
+   "input": "- :::\n x\n+",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-container-fence",
+      "severity": "error",
+      "channel": "parse",
+      "line": 1,
+      "column": 3,
+      "endLine": 3,
+      "endColumn": 2
+     },
+     {
+      "code": "plus-refused",
+      "severity": "hint",
+      "channel": "lint",
+      "line": 3,
+      "column": 1,
+      "endLine": 3,
+      "endColumn": 2
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8366",
+   "clauses": [
+    "C2-B-109",
+    "C2-W-138"
+   ],
+   "why": "C2-B-109: The closer of a code fence or a div has the opener's character and at least its length, on a line owned by the same container, with no further column test.",
+   "summary": "An unmatched shorter run inside a claimed div still warns (carve#8385)",
+   "kind": "lint",
+   "input": "::::details\n:::",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-container-fence",
+      "severity": "error",
+      "channel": "parse",
+      "line": 1,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 4
+     },
+     {
+      "code": "colon-fence-length-mismatch",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 4
+     },
+     {
+      "code": "unclosed-container-fence",
+      "severity": "error",
+      "channel": "parse",
+      "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 4
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8367",
+   "clauses": [
+    "C2-W-140",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where the backslashes of a round keep the tree from reading back, the round is taken back and the text keeps its form before it.",
+   "summary": "Rollback includes tags when a highlight escape exposes an autolink (carve#8380)",
+   "kind": "format",
+   "input": "<z><a><b> {k=(=x<x:y>}\n<z> end=<a>",
+   "options": {},
+   "expected": {
+    "carve": "\\<z>\\<a><b> {k=(=x<x:y>}\n\\<z> end=\\<a>\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8368",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where the backslashes of a round keep the tree from reading back, the round is taken back and the text keeps its form before it.",
+   "summary": "Core lint escapes survive a block extension loss (carve#8381)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "org.x.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "_x_ <b>"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "extensions": [
+     {
+      "name": "org.x.box",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\_x_ \\<b>\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8369",
+   "clauses": [
+    "C2-B-165",
+    "C2-I-047",
+    "C2-I-048",
+    "C2-W-069",
+    "C2-W-088"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`.",
+   "summary": "A content byte order mark leaves a bare strong pair (carve#8394)",
+   "kind": "format",
+   "input": "\n﻿*a*:",
+   "options": {},
+   "expected": {
+    "carve": "\n﻿*a*:\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8370",
+   "clauses": [
+    "C2-W-075",
+    "C2-B-161"
+   ],
+   "why": "C2-W-075: A reference is written with the verbatim text the sidecar records (C2-L-022), including its authored backslashes and without spaces and tabs at the end of a line of it (C2-W-022), when reading that text gives the node the tree holds: the same content, the same `key` and the same form (C2-L-006).",
+   "summary": "Keep the reference spelling below an initial blank (carve#8397)",
+   "kind": "format",
+   "input": " ---\n[][\nx]",
+   "options": {},
+   "expected": {
+    "carve": "\n---\n[][\nx]\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8371",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-154",
+    "C2-W-131"
+   ],
+   "why": "C2-W-154: A top-level paragraph whose first line would read as a typed opener, as an em dash node with the source `---` followed by a format name does, cannot be kept by an escape, since a backslash would turn the dash into text (C2-W-152).",
+   "summary": "A terminal carriage return loses the text field only (carve#8398)",
+   "kind": "format",
+   "input": "---x\r",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8372",
+   "clauses": [
+    "C2-I-047",
+    "C2-I-051",
+    "C2-W-069",
+    "C2-W-088"
+   ],
+   "why": "C2-I-047: A delimiter can open when the character before it is not a word character and the character after it is not whitespace.",
+   "summary": "A delimiter can open after a code span (carve#8404)",
+   "kind": "format",
+   "input": "*`a`\\*x*",
+   "options": {},
+   "expected": {
+    "carve": "{*`a`*x*}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8373",
+   "clauses": [
+    "C2-W-094",
+    "C2-W-125",
+    "C2-W-088"
+   ],
+   "why": "C2-W-094: A bracket is tested for forming a construct: a pair followed by a link tail, by `[label]` or `[]`, or by a brace block; `![`; `^[`; `[^`; and a bracket pair whose label would resolve as a reference.",
+   "summary": "A lone caret label stays bare in an unfinished note (carve#8405)",
+   "kind": "format",
+   "input": "^[[^]()",
+   "options": {},
+   "expected": {
+    "carve": "^[[^]()\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8374",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125",
+    "C2-W-091"
+   ],
+   "why": "C2-W-125: A node of the tree may fail to form in the bare parse of C2-W-088 because text that opens nothing there keeps the node from forming or ends it early.",
+   "summary": "Bulk bracket repair preserves the inline note (carve#8406)",
+   "kind": "format",
+   "input": "^[[[]()]\\[]",
+   "options": {},
+   "expected": {
+    "carve": "^[\\[[]()\\]\\[]\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8375",
+   "clauses": [
+    "C2-W-140",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where the backslashes of a round keep the tree from reading back, the round is taken back and the text keeps its form before it.",
+   "summary": "A failed round exposes a brace before later underscore escapes (carve#8380)",
+   "kind": "format",
+   "input": "<z> _a _b {k=<b>{_.x_}",
+   "options": {},
+   "expected": {
+    "carve": "\\<z> \\_a _b {k=<b>{_.x_}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8376",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where the backslashes of a round keep the tree from reading back, the round is taken back and the text keeps its form before it.",
+   "summary": "Core lint escapes survive an inline extension loss (carve#8381)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "org.x.box",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "_x_ <b>"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "extensions": [
+     {
+      "name": "org.x.box",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\_x_ \\<b>\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8377",
+   "clauses": [
+    "C2-W-112",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where the backslashes of a round keep the tree from reading back, the round is taken back and the text keeps its form before it.",
+   "summary": "Adjacent code joins without losing surrounding escapes (carve#8381)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "_x_ <b> "
+       },
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\_x_ \\<b> `ab`\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8378",
+   "clauses": [
+    "C2-W-075",
+    "C2-B-161"
+   ],
+   "why": "C2-W-075: A reference is written with the verbatim text the sidecar records (C2-L-022), including its authored backslashes and without spaces and tabs at the end of a line of it (C2-W-022), when reading that text gives the node the tree holds: the same content, the same `key` and the same form (C2-L-006).",
+   "summary": "Keep the reference spelling below a table in a div (carve#8397)",
+   "kind": "format",
+   "input": ":::\n||\n---\n[][ x]\n:::",
+   "options": {},
+   "expected": {
+    "carve": ":::\n| |\n\n---\n[][ x]\n:::\n"
+   },
+   "from": []
   }
 ]
 }
