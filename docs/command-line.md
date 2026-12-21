@@ -10,7 +10,7 @@ The most common job is turning a Carve file into HTML:
 carve render page.crv > page.html
 ```
 
-`carve page.crv` without a command does the same, because `render` is the default command. For commands that read a stream, omit the file or pass `-` to read standard input. The `merge` command needs three file paths. For each command's full flag list, run `carve COMMAND --help`. `carve COMMAND --version` prints the installed engine version. A switch such as `--sections` can be turned off with `--no-sections`; flags that take values accept either `--name value` or `--name=value`.
+`carve page.crv` without a command does the same, because `render` is the default command. For commands that read a stream, omit the file or pass `-` to read standard input. The `merge` command needs three file paths. For command-specific help, run `carve COMMAND --help`. `carve COMMAND --version` prints the installed engine version. A switch such as `--sections` can be turned off with `--no-sections`; flags that take values accept either `--name value` or `--name=value`.
 
 ## Choose a command
 
@@ -21,7 +21,7 @@ carve render page.crv > page.html
 | `fmt` | The source rewritten in Carve's standard layout; `--check` compares without writing and `--write` replaces files |
 | `lint` | Authoring and migration findings; `--json` writes a report and `--fix` applies available fixes |
 | `diagnostics` | Parse findings without the lint rules |
-| `import` | Carve source from HTML or BBCode; `--from` is required |
+| `import` | Carve source from HTML, BBCode, Markdown, GFM or Djot. Supply the format with `--from`. |
 | `flatten` | Carve source with file includes expanded |
 | `fix` | The same lint fixes as `lint --fix` |
 | `merge` | Two edited copies of a document merged with their common base: `carve merge BASE OURS THEIRS`; a conflict exits with status 1, and `--keep-layout` keeps the spelling of `ours` outside the changed blocks ([Three-way tree merge](./tree-merge#command-line)) |
@@ -48,7 +48,7 @@ carve import --from gfm README.md > README.crv
 
 Without `--from`, the command stops with a usage error and status 2. HTML import accepts `--adapter` (default `generic`), `--list-table` and `--raw-html` (both off by default). BBCode refuses these flags.
 
-All three engines offer `--math` for Markdown and GFM. To convert a folder, use `carve import --from gfm --directory SOURCE --output TARGET`. JavaScript and PHP also offer `--highlight`. JavaScript adds `--superscript` and PHP adds `--abbreviations`. See [Format conversion](./format-bridges) for library options.
+All three engines offer `--math` for Markdown and GFM. To convert a folder, use `carve import --from gfm --directory SOURCE --output TARGET`. JavaScript and PHP also offer `--highlight` and `--superscript`. PHP adds `--abbreviations`. The PHP importer accepts `--superscript` even though its `import --help` omits it. See [Format conversion](./format-bridges) for library options.
 
 ## Turn on features and profiles
 
@@ -91,7 +91,7 @@ Use these flags to control HTML output and heading ids.
 | `--soft-break newline`, `space` or `br` | `newline` | Render a soft line break as a line feed, a space or `<br>`. |
 | `--raw-html` / `--no-raw-html` | off | Let explicit raw HTML through or keep it escaped. |
 
-Use JSON objects for `--labels` (generated text), `--symbols` (symbol replacements), `--social` (mention and tag links) and `--url-policy` (allowed or denied URL schemes). By default the renderer uses English labels, no custom symbols or social links, and the [standard URL policy](./security). PHP also offers `--xhtml` and `--strip-authored-style`.
+Use JSON objects for `--labels` (generated text), `--symbols` (symbol replacements), `--social` (mention and tag links) and `--url-policy` (allowed or denied URL schemes). By default the renderer uses English labels, no custom symbols or social links, and the [standard URL policy](./security). PHP also offers `--xhtml` and `--strip-authored-style`. Its `--option NAME=JSON` syntax lets you set a named option, for example `carve render --option sections=false page.crv`. The PHP import command has its own flags and rejects `--option`.
 
 For example, `carve render --no-sections --source-lines page.crv` writes source lines on paragraphs and headings without section wrappers. The [static rendering recipes](./static-rendering-recipes) explain heading shifts and soft breaks; [Security](./security) explains raw HTML and URL policy.
 
