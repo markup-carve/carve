@@ -243,11 +243,11 @@ names every merge that moved shipped source and is cited nowhere:
   approval and tag creation. `.github/workflows/release-gate.yml` runs the
   changelog completeness check again on the tag; that later check reports a
   failure but cannot hold the release back. Run it yourself any time with
-  `npm run changelog:check`, and `.github/workflows/changelog-drift.yml` runs
-  the same bare invocation daily against `main`, filing one tracking issue while
-  the pending section is behind. That run stays green on a finding, since the
-  issue is the report, and goes red only when the gate cannot judge. That is the only thing that asks between a merge
-  and a tag; per-pull-request is deliberately not where this lives, since only
+  `npm run changelog:check`, or dispatch `.github/workflows/changelog-drift.yml`
+  against `main` while preparing a release. It runs the same bare invocation and
+  files one tracking issue while the pending section is behind. That run stays
+  green on a finding, since the issue is the report, and goes red only when the
+  gate cannot judge. Nothing asks on a schedule or per pull request, since only
   the release-cutting change writes a section.
 
 What counts as shipped source differs per repository: `src/` in an engine, and
