@@ -52,7 +52,7 @@
       "input": "{\\#a#} {#z}\n",
       "options": {},
       "expected": {
-        "carve": "\\{\\#a\\#} \\{\\#z}\n",
+        "carve": "\\{\\#a#} {\\#z}\n",
         "diagnostics": [],
         "diagnosticsComplete": true
       }
