@@ -38,7 +38,7 @@ export const MODEL = {
   table: (rows, options = {}) => {
     const head = options.header === true && rows.length > 0 ? [rows[0]] : []
     const body = rows.slice(head.length)
-    const width = Math.max(0, ...rows.map((cells) => cells.length))
+    const width = rows.reduce((widest, cells) => Math.max(widest, cells.length), 0)
     return {
       type: 'table',
       columns: Array.from({ length: width }, () => ({ type: 'table_column' })),
