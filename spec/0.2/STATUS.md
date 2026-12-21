@@ -1380,3 +1380,5 @@ The JavaScript readiness baseline may differ on CC-8347, CC-8348, CC-8349, CC-83
 The PHP readiness baseline may differ on CC-8353, CC-8354, CC-8357, CC-8358, CC-8360, CC-8361, CC-8363, CC-8364, CC-8366, CC-8367, CC-8368, CC-8375.
 
 The Rust readiness baseline may differ on CC-8355, CC-8356, CC-8359, CC-8362, CC-8364, CC-8365, CC-8367, CC-8368, CC-8369, CC-8370, CC-8371, CC-8372, CC-8373, CC-8374, CC-8375, CC-8376, CC-8377.
+
+The JavaScript baseline also differs on CC-8380 through CC-8382. The PHP baseline differs on the backslash in CC-8381 (carve#8412) and the extra diagnostic in CC-8382 (carve#8417).
