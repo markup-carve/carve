@@ -1358,3 +1358,7 @@ The JavaScript and Rust readiness baselines miss the inline title (CC-8340), lea
 ## Divs with source lines
 
 The PHP readiness baseline writes `data-carve-div` alongside `data-source-line` in CC-8344 ([carve-php#7583](https://github.com/markup-carve/carve-php/issues/7583)). C2-H-114 reserves the carrier for a div with no other written attributes.
+
+## Quote layout after profile degradation
+
+The PHP readiness baseline counts the empty div in CC-8345 even after the comment profile drops it ([carve-php#7585](https://github.com/markup-carve/carve-php/issues/7585)). C2-H-006 counts only visible children.

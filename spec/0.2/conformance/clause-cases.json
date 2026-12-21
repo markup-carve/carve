@@ -144377,6 +144377,43 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8345",
+   "clauses": [
+    "C2-H-006",
+    "C2-H-165"
+   ],
+   "why": "C2-H-006: A quote whose only visible child is one paragraph without a caption is written on one line: `<blockquote><p>q</p></blockquote>`.",
+   "summary": "A div degraded to nothing leaves one visible paragraph in the quote (carve-php#7585).",
+   "input": "> x\n> :::\n> :::\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote><p>x</p></blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       },
+       {
+        "type": "div",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
