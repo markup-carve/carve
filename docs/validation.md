@@ -64,6 +64,7 @@ The flags of `carve lint`:
 | Flag | Effect |
 | --- | --- |
 | `--json` | writes a JSON report instead of lines (see below) |
+| `--llms` | groups findings across files by code, with clauses, a fix hint and up to eight locations per group. Shows at most 20 groups and reports omissions. Incompatible with `--json` and `--fix`. The exit status stays the same. |
 | `--rules '{"rule-id":"on"}'` | turns single rules on or off; a rule that is off by default is turned on by its id |
 | `--upgrade` | turns on the migration notices (see [Migration notices](#migration-notices)) |
 | `--platforms '["github"]'` | selects the platform rules (see [Platform autolink rules](#platform-autolink-rules)) |
@@ -1495,7 +1496,6 @@ Severity `warning`, on by default. Reports each panel of a figure group whose ca
 
 ```txt
 $ carve lint doc.crv
-doc.crv:1:1: warning figure-group-single-panel This "::: figure" group holds a single panel; a plain captioned figure renders the same content without the group wrapper.
 doc.crv:2:1: warning figure-group-panel-number A "#" placeholder in a panel caption stays literal: panels are not numbering units, the group caption carries the number (and panel ids resolve with its letter).
 ```
 
@@ -1714,8 +1714,8 @@ Severity `hint`, on by default. Reports `lines` on a delimited table include.
 
 ```txt
 $ carve lint doc.crv
-doc.crv:2:20: hint include-lines-table-rows-hint @lines counts physical lines. Use @rows to select records of this table.
 doc.crv:1:1: warning include-not-found Include "t.csv" was not expanded: the file does not exist.
+doc.crv:2:20: hint include-lines-table-rows-hint @lines counts physical lines. Use @rows to select records of this table.
 ```
 
 ### `indented-code-block`
@@ -1744,6 +1744,7 @@ A [span]{#café} b.
 ```
 
 ```txt
+$ carve lint doc.crv
 doc.crv:1:9: warning inline-attribute-as-text This brace block follows a span but is not a valid attribute block, so it renders as text and a span gets no attributes. Check the id, class and key spelling: names are ASCII letters, digits, _ and -.
 ```
 
@@ -1776,6 +1777,7 @@ Severity `warning`, on by default. Reports on each paragraph, table row and head
 ```txt
 $ carve lint doc.crv
 doc.crv:1:1: warning link-gap-before-destination The gap after this label prevents the parenthesized destination from attaching; write `](` with no space for an inline link. A defined shortcut reference can still resolve the label.
+doc.crv:1:6: warning unclosed-inline-emphasis This emphasis opener is unclosed in its paragraph; add a closer.
 ```
 
 ### `list-item-block-overindented`
@@ -2065,6 +2067,7 @@ and his/ her account
 ```
 
 ```txt
+$ carve lint --rules '{"slash-emphasis-across-lines":"on"}' doc.crv
 doc.crv:1:6: hint slash-emphasis-across-lines This emphasis runs across a line break. If the slashes are text, escape one (`\/`); if the emphasis is meant, write `{/ /}`.
 ```
 

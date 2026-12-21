@@ -51,7 +51,7 @@ The 0.2 specification requires HTML, canonical Carve source and AST 3.0. Every e
 
 If an output cannot express a Carve feature, the renderer follows the [graceful-degradation rules](./graceful-degradation) and reports the loss where the API provides diagnostics.
 
-For importing, the common 0.2 contract is HTML and BBCode import. The JavaScript reference engine also offers Markdown, GFM and Djot importers outside the specification. For DOCX, LaTeX, Typst, EPUB and other publishing formats, use a tool described in [Format conversion](./format-bridges).
+For importing, the common 0.2 contract is HTML and BBCode import. All three engines also import Markdown, GFM and Djot outside the specification. PHP requires optional packages for these formats. For DOCX, LaTeX, Typst, EPUB and other publishing formats, use a tool described in [Format conversion](./format-bridges).
 
 ## Optional features
 

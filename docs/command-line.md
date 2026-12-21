@@ -10,14 +10,14 @@ The most common job is turning a Carve file into HTML:
 carve render page.crv > page.html
 ```
 
-`carve page.crv` without a command does the same, because `render` is the default command. The `carve` command reads standard input when you omit a file or pass `-`. For each command's full flag list, run `carve COMMAND --help`. `carve COMMAND --version` prints the installed engine version. A switch such as `--sections` can be turned off with `--no-sections`; flags that take values accept either `--name value` or `--name=value`.
+`carve page.crv` without a command does the same, because `render` is the default command. For commands that read a stream, omit the file or pass `-` to read standard input. The `merge` command needs three file paths. For each command's full flag list, run `carve COMMAND --help`. `carve COMMAND --version` prints the installed engine version. A switch such as `--sections` can be turned off with `--no-sections`; flags that take values accept either `--name value` or `--name=value`.
 
 ## Choose a command
 
 | Command | Result |
 |---|---|
 | `render` | HTML, the default when you give no command |
-| `ast` | The parsed document tree as JSON, in tree format 3.0 (Carve 0.2.0 writes 2.0); `--positions` includes source ranges (on by default), `--no-positions` omits them and `--envelope` adds storage metadata |
+| `ast` | The parsed document tree as JSON, in tree format 3.0 (Carve 0.2.0 writes 2.0); `--positions` includes source ranges (on by default), `--no-positions` omits them and `--envelope` adds storage metadata to the parsed tree |
 | `fmt` | The source rewritten in Carve's standard layout; `--check` compares without writing and `--write` replaces files |
 | `lint` | Authoring and migration findings; `--json` writes a report and `--fix` applies available fixes |
 | `diagnostics` | Parse findings without the lint rules |
@@ -29,16 +29,26 @@ carve render page.crv > page.html
 
 The JavaScript reference engine also supplies `upgrade` for 0.1 source and `diff`, which compares two parsed documents. See [Upgrading from 0.1](./upgrade-0-2#tool) for the rewrite workflow, [HTML import](./html-import) for importer options, and [Validation](./validation) for lint rules and diagnostics.
 
+## Inspect or reuse a tree
+
+Use `carve ast --view parsed` (the default) for the authored tree. Use `carve ast --view render` to see the resolved tree after include and snippet expansion, before extension transforms and HTML rendering. A copied snippet records its origin in this view. The render view is for inspection only. Combining it with `--envelope` is a usage error.
+
+To read a stored tree instead of source, use `carve render --from-ast` or `carve fmt --from-ast`. Neither expands includes. For source files, `fmt --normalize` chooses a standard spelling where the formatter would preserve a layout choice. It cannot be combined with `--from-ast`. Use `--align-tables` to pad columns and `--diff` to preview changes. Choose at most one of `--diff`, `--check` and `--write`.
+
 ## Import another format
 
-`import` needs `--from` to know what it reads. `html` and `bbcode` work in every engine; the JavaScript reference engine also reads `markdown`, `gfm` and `djot`:
+`import` needs `--from` to know what it reads. The specification covers `html` and `bbcode`. All three engines also read `markdown`, `gfm` and `djot`. For PHP, install `league/commonmark` for Markdown and GFM or `php-collective/djot` for Djot.
+
+For example, convert an HTML page or a GFM README with these commands.
 
 ```sh
 carve import --from html page.html > page.crv
 carve import --from gfm README.md > README.crv
 ```
 
-Without `--from`, the command stops with a usage error and status 2.
+Without `--from`, the command stops with a usage error and status 2. HTML import accepts `--adapter` (default `generic`), `--list-table` and `--raw-html` (both off by default). BBCode refuses these flags.
+
+All three engines offer `--math` for Markdown and GFM. To convert a folder, use `carve import --from gfm --directory SOURCE --output TARGET`. JavaScript and PHP also offer `--highlight`. JavaScript adds `--superscript` and PHP adds `--abbreviations`. See [Format conversion](./format-bridges) for library options.
 
 ## Turn on features and profiles
 
@@ -67,16 +77,21 @@ carve render -o page.html page.crv
 
 ## Rendering controls
 
-These flags change HTML output without changing the source or its parsed tree:
+Use these flags to control HTML output and heading ids.
 
 | Flag | Default | Effect |
 |---|---|---|
 | `--sections` / `--no-sections` | on | Wrap top-level headings and their following blocks in nested `<section>` elements. |
 | `--smart-typography` / `--no-smart-typography` | on | Render smart punctuation as glyphs or keep its source spelling. |
 | `--source-lines` / `--no-source-lines` | off | Add `data-source-line` to eligible block elements. |
+| `--heading-ids MODE` | `keep-case` | Choose how to generate heading ids. Use the same mode for `lint` to check fragment links. |
+| `--id-prefix TEXT` | empty | Prefix HTML ids and references to them when combining documents on one page. |
+| `--roundtrip` | off | Add [HTML carriers](./html-import-contract) for reimport. The round-trip guarantee requires an empty id prefix. |
 | `--heading-shift N` | 0 | Move heading levels down by 0 to 5 for a page with its own title. |
 | `--soft-break newline`, `space` or `br` | `newline` | Render a soft line break as a line feed, a space or `<br>`. |
 | `--raw-html` / `--no-raw-html` | off | Let explicit raw HTML through or keep it escaped. |
+
+Use JSON objects for `--labels` (generated text), `--symbols` (symbol replacements), `--social` (mention and tag links) and `--url-policy` (allowed or denied URL schemes). By default the renderer uses English labels, no custom symbols or social links, and the [standard URL policy](./security). PHP also offers `--xhtml` and `--strip-authored-style`.
 
 For example, `carve render --no-sections --source-lines page.crv` writes source lines on paragraphs and headings without section wrappers. The [static rendering recipes](./static-rendering-recipes) explain heading shifts and soft breaks; [Security](./security) explains raw HTML and URL policy.
 
@@ -90,11 +105,15 @@ The Rust engine also keeps a shortcut for this, `render --quote-locale LOCALE`. 
 
 ## Other output formats
 
-`carve render --to markdown`, `--to plain` and `--to ansi` write Markdown, plain text or colored terminal text instead of HTML. Each engine offers them, but their exact output is up to the engine and not fixed by the 0.2 specification. For ANSI output, the reference engine's `carve render --to ansi --no-color` leaves out terminal styling. The JavaScript `toAnsi` library call takes `{ useColors: false }` for the same result.
+`carve render --to markdown`, `--to plain` and `--to ansi` write Markdown, plain text or colored terminal text instead of HTML. Each engine chooses the exact output. The shared rules cover [table preservation](./table-preservation) and heading shifts. Markdown accepts `--heading-shift` and caps the result at level 6. Plain text and ANSI refuse this flag. For ANSI output, `carve render --to ansi --no-color` leaves out terminal styling. The JavaScript `toAnsi` library call takes `{ useColors: false }` for the same result.
 
 ## Files, reports and status
 
-`render`, `ast`, `lint` and `diagnostics` expand includes when a resolver and root are available. `--no-includes` turns expansion off; `--include-root PATH` supplies the root. The root must name an existing directory: an empty value, a file or a missing path is refused with status 2 (`usage`) before any document is read, even when the document has no include. Before 0.2.1 the JavaScript and PHP engines accepted some of these values; a script that passed one now fails up front. On `render`, `ast` and `diagnostics`, `--report-includes PATH` records the files read. `--report-losses PATH` writes render or import losses, and `--strict` makes reported findings fail a `render` or `lint` run.
+`render`, `ast`, `lint` and `diagnostics` expand includes when a resolver and root are available. `--no-includes` turns expansion off; `--include-root PATH` supplies the root. The root must name an existing directory: an empty value, a file or a missing path is refused with status 2 (`usage`) before any document is read, even when the document has no include. Before 0.2.1 the JavaScript and PHP engines accepted some of these values; a script that passed one now fails up front. On `render`, `ast` and `diagnostics`, `--report-includes PATH` records the files read.
+
+For rendering and importing, `--report-losses PATH` writes a loss report. Repeat `--allow-loss CODE` to exclude accepted losses. Each file retains up to `--max-render-losses N` entries (default 100) and counts the rest. Use `--strict-losses` to fail on an unallowed loss and withhold that file's output. With `render --strict`, a reported entry sets status 1 and the command still writes the HTML.
+
+For [lint](./validation), use `--llms` for a summary by rule or `--json` for a full report. Select rules with `--rules`, enable migration notices with `--upgrade`, choose platform checks with `--platforms` and omit findings for a file with `--ignore FILE`.
 
 Status 0 means the command succeeded, 1 means a document failed a check or reported a required finding, and 2 means usage or input prevented the command from proceeding. A `lint` hint alone leaves status 0; `lint --strict` makes hints fail too. `fmt --check` returns 1 when output would change. For automation, check the status and use the JSON report rather than matching message text.
 

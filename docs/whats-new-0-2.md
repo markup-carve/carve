@@ -45,7 +45,7 @@ Snippets work across included files, and lint reports unknown, unused and duplic
 
 ### `=` headings
 
-`=` now starts a heading, next to `#`: `=` is level 1, `==` level 2 and so on. Lint reports a document that mixes both.
+`=` now starts a heading, next to `#`: `=` is level 1, `==` level 2 and so on. Enable the `heading-marker-mixed` lint rule to flag a mix.
 
 ### Text that spans lines
 
@@ -85,7 +85,7 @@ runs onto a second line</caption>
 
 In 0.1 a heading and a term ended at the line break, and the next line became a paragraph. Captions already continued in 0.1, also on unindented lines; in 0.2 a caption line needs the indent like the other labels.
 
-Definitions and references can span lines too. A link definition takes its title and attributes on the indented next line, an abbreviation expansion continues over indented lines, and a reference label may wrap. `carve fmt` joins each definition back onto one line and moves the link's attributes to an attribute line above it.
+Definitions and references can span lines too. A link definition can put its title and attributes together on the next indented line or on two consecutive indented lines, title first. An abbreviation expansion continues over indented lines, and a reference label may wrap. `carve fmt` joins each definition back onto one line and moves the link's attributes to an attribute line above it.
 
 <!-- carve-sample {"fmtSkip":"shows the multi-line forms that fmt joins onto one line"} -->
 ```crv

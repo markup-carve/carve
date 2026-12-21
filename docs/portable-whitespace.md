@@ -87,9 +87,9 @@ has to be read by Djot too.
 
 ## Indent the lines that continue a block
 
-Only a paragraph takes unindented lines. Every other block continues only on
-lines indented past its marker, so indent the second line of a heading, a
-caption or a term past its marker:
+Paragraphs and open stanzas in line blocks can take unindented lines
+([lazy lines](./ownership-procedure#s4-lazy)). To continue a heading,
+caption or description term, indent each following line past its marker:
 
 ::: compare
 ```crv

@@ -751,8 +751,8 @@ The split is local and mechanical:
 - inline boundary `#name` is a tag
 
 0.2 adds `=` as the canonical heading marker next to `#`. The split above still
-holds for `#`; `carve fmt` writes headings with `=`, and lint reports a document
-that mixes both markers as `heading-marker-mixed`.
+holds for `#`; `carve fmt` writes headings with `=`, and the optional
+`heading-marker-mixed` rule reports a document that mixes both markers.
 
 Again, the language is trying to preserve a simple parser contract while
 matching modern writing conventions.
