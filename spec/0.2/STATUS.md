@@ -1373,12 +1373,10 @@ The PHP readiness baseline escapes a parenthesis after the note in CC-8379 ([car
 
 ## Engine gaps for source diagnostics and writer readback
 
-The JavaScript baseline predates the fixes in [carve-js#6689](https://github.com/markup-carve/carve-js/pull/6689) and the companion writer changes. CC-8351 checks the stable result for one document. The JavaScript test also checks reuse after formatting another document.
+The readiness baseline predates [carve-js#6689](https://github.com/markup-carve/carve-js/pull/6689) and [carve-js#6690](https://github.com/markup-carve/carve-js/pull/6690). CC-8351 checks one document. The JavaScript test also checks reuse after formatting another document.
 
-The JavaScript readiness baseline may differ on CC-8347, CC-8348, CC-8349, CC-8350, CC-8352, CC-8353, CC-8354, CC-8355, CC-8356, CC-8357, CC-8358, CC-8359, CC-8360, CC-8361, CC-8362, CC-8363, CC-8364, CC-8365, CC-8366, CC-8367, CC-8368, CC-8369, CC-8370, CC-8371, CC-8372, CC-8373, CC-8374, CC-8376, CC-8377, CC-8378.
+The following differences were observed on the pinned engine revisions. They include supplied trees that older readers reject before reaching the writer.
 
-The PHP readiness baseline may differ on CC-8353, CC-8354, CC-8357, CC-8358, CC-8360, CC-8361, CC-8363, CC-8364, CC-8366, CC-8367, CC-8368, CC-8375.
-
-The Rust readiness baseline may differ on CC-8355, CC-8356, CC-8359, CC-8362, CC-8364, CC-8365, CC-8367, CC-8368, CC-8369, CC-8370, CC-8371, CC-8372, CC-8373, CC-8374, CC-8375, CC-8376, CC-8377.
-
-The JavaScript baseline also differs on CC-8380 through CC-8382. The PHP baseline differs on the backslash in CC-8381 (carve#8412) and the extra diagnostic in CC-8382 (carve#8417).
+- JavaScript differs on CC-8347, CC-8348, CC-8349, CC-8350, CC-8352, CC-8353, CC-8354, CC-8355, CC-8356, CC-8357, CC-8358, CC-8359, CC-8361, CC-8363, CC-8364, CC-8365, CC-8366, CC-8367, CC-8368, CC-8369, CC-8370, CC-8371, CC-8375, CC-8376, CC-8377, CC-8380, CC-8381, CC-8382.
+- PHP differs on CC-8353, CC-8354, CC-8356, CC-8357, CC-8358, CC-8359, CC-8361, CC-8363, CC-8364, CC-8365, CC-8366, CC-8367, CC-8368, CC-8375, CC-8376, CC-8377, CC-8381, CC-8382.
+- Rust differs on CC-8349, CC-8353, CC-8354, CC-8355, CC-8356, CC-8357, CC-8358, CC-8359, CC-8361, CC-8364, CC-8365, CC-8366, CC-8367, CC-8368, CC-8369, CC-8370, CC-8371, CC-8374, CC-8375, CC-8376, CC-8377, CC-8381, CC-8382.
