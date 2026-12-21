@@ -145630,6 +145630,80 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8385",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139",
+    "C2-I-073"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A byte order mark after a tag name does not separate attributes (carve#8448)",
+   "kind": "lint",
+   "input": "<a\ufeff>",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8386",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139",
+    "C2-I-073",
+    "C2-W-146"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A byte order mark after a tag name leaves the angle unescaped (carve#8448)",
+   "kind": "format",
+   "input": "<a\ufeff>",
+   "options": {},
+   "expected": {
+    "carve": "<a\ufeff>\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8387",
+   "clauses": [
+    "C2-W-139",
+    "C2-I-073"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A form feed after a tag name does not separate attributes (carve#8448)",
+   "kind": "lint",
+   "input": "<a\f>",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8388",
+   "clauses": [
+    "C2-W-139",
+    "C2-I-073",
+    "C2-W-146"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A form feed after a tag name leaves the angle unescaped (carve#8448)",
+   "kind": "format",
+   "input": "<a\f>",
+   "options": {},
+   "expected": {
+    "carve": "<a\f>\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }

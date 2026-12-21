@@ -1384,3 +1384,7 @@ The following differences were observed on the pinned engine revisions. They inc
 ## Engine gaps for version tokens
 
 The JavaScript and PHP readiness baselines miss the warning on a retained byte order mark in CC-8383. All three miss it on a form feed in CC-8384 ([#8447](https://github.com/markup-carve/carve/issues/8447)).
+
+## Engine gaps for tag name separators
+
+The JavaScript and PHP readiness baselines report a bare HTML tag for CC-8385 and CC-8387. Rust reports one only for CC-8387. All three baselines pass the related format cases CC-8386 and CC-8388 because the baselines predate the writer changes for [#8355](https://github.com/markup-carve/carve/issues/8355). The current engine work is tracked in [#8448](https://github.com/markup-carve/carve/issues/8448).
