@@ -1354,3 +1354,19 @@ The JavaScript and PHP readiness baselines skip the authored paragraph of the ta
 ## Engine gaps for other authored inline content
 
 The JavaScript and Rust readiness baselines miss the inline title (CC-8340), leaf extension label (CC-8341), stanza line (CC-8342) and snippet value (CC-8343) in [#8387](https://github.com/markup-carve/carve/issues/8387). PHP already preserves the extension label and misses the other three.
+
+## Divs with source lines
+
+The PHP readiness baseline writes `data-carve-div` alongside `data-source-line` in CC-8344 ([carve-php#7583](https://github.com/markup-carve/carve-php/issues/7583)). C2-H-114 reserves the carrier for a div with no other written attributes.
+
+## Quote layout after profile degradation
+
+The PHP readiness baseline counts the empty div in CC-8345 even after the comment profile drops it ([carve-php#7585](https://github.com/markup-carve/carve-php/issues/7585)). C2-H-006 counts only visible children.
+
+## A literal angle before an em dash
+
+The JavaScript, PHP and Rust readiness baselines miss the escape before the angle in CC-8346 ([carve-php#7586](https://github.com/markup-carve/carve-php/issues/7586)). The escape preserves the text and the following smart punctuation.
+
+## Parentheses after an inline note
+
+The PHP readiness baseline escapes a parenthesis after the note in CC-8379 ([carve-php#7588](https://github.com/markup-carve/carve-php/issues/7588)). Its internal brackets are balanced, so the parenthesis opens no link tail.
