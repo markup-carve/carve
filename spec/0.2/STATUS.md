@@ -1354,3 +1354,7 @@ The JavaScript and PHP readiness baselines skip the authored paragraph of the ta
 ## Engine gaps for other authored inline content
 
 The JavaScript and Rust readiness baselines miss the inline title (CC-8340), leaf extension label (CC-8341), stanza line (CC-8342) and snippet value (CC-8343) in [#8387](https://github.com/markup-carve/carve/issues/8387). PHP already preserves the extension label and misses the other three.
+
+## Divs with source lines
+
+The PHP readiness baseline writes `data-carve-div` alongside `data-source-line` in CC-8344 ([carve-php#7583](https://github.com/markup-carve/carve-php/issues/7583)). C2-H-114 reserves the carrier for a div with no other written attributes.
