@@ -930,6 +930,27 @@
       ]
     },
     {
+      "name": "option",
+      "commands": [
+        "ast",
+        "diagnostics",
+        "flatten",
+        "fmt",
+        "lint",
+        "migrate-ast",
+        "render"
+      ],
+      "kind": "option",
+      "repeatable": true,
+      "engines": [
+        "carve-php"
+      ],
+      "help": "Set an option by its library name; repeatable",
+      "clauses": [
+        "C2-T-003"
+      ]
+    },
+    {
       "name": "quote-locale",
       "commands": [
         "render"
@@ -965,7 +986,8 @@
       ],
       "kind": "switch",
       "engines": [
-        "carve-js"
+        "carve-js",
+        "carve-php"
       ],
       "help": "Read ^text^ in Markdown as a superscript",
       "clauses": [

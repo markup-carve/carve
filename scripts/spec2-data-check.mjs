@@ -659,14 +659,14 @@ for (const list of ['commands', 'flags', 'engine_flags']) for (const row of cli[
 }
 // The Value and Meaning cells of each flag table against its row: kind, values, default, repeatable, short form and option.
 const tick = String.fromCharCode(96)
-const valueCell = row => {
+const kindCell = row => {
   if (row.kind === 'switch') return row.default === true ? 'switch, on' : 'switch'
   if (row.kind === 'enum') return row.values.map(value => tick + value + tick).join(', ')
   if (row.kind === 'json') return 'JSON'
   if (row.kind === 'count') return `count, ${row.default ?? optionRowsByName.get(row.option)?.default}`
-  if (row.kind === 'code' || row.kind === 'file') return row.repeatable ? `${row.kind}, repeatable` : row.kind
   return row.kind
 }
+const valueCell = row => row.repeatable ? `${kindCell(row)}, repeatable` : kindCell(row)
 for (const cell of flagCells) {
   const row = (cli.flags ?? []).find(entry => entry.name === cell.flag)
   if (!row) continue
