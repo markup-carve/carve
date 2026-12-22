@@ -146178,6 +146178,114 @@
     "html": "<ul>\n  <li>a\n    <blockquote>\n      <div class=\"line-block\">\n        <p>first<br>\nlazy<br>\nsecond</p>\n      </div>\n    </blockquote>\n  </li>\n</ul>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8445",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "the import escapes a slash before a word and an interior byte order mark (carve#8483)",
+   "kind": "import",
+   "html": "<p>/a﻿</p>",
+   "options": {},
+   "expected": {
+    "carve": "\\/a﻿\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8446",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "fmt escapes a colon run before an interior byte order mark (carve#8484)",
+   "kind": "format",
+   "input": ":::﻿",
+   "options": {},
+   "expected": {
+    "carve": "\\:::﻿\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8447",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "fmt escapes a slash before a word and an interior byte order mark (carve#8485)",
+   "kind": "format",
+   "input": "/a﻿",
+   "options": {},
+   "expected": {
+    "carve": "\\/a﻿\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8448",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-084"
+   ],
+   "why": "C2-W-088: A construct that opens on a node's own opener is that node, even when it ends elsewhere: C2-W-125 repairs the missing node.",
+   "summary": "a strong that reads as an abbreviation definition takes one backslash, and the bracket behind it stays bare (carve#8486)",
+   "kind": "format",
+   "input": "*[e]\\: x*[de]: /guide\n",
+   "options": {},
+   "expected": {
+    "carve": "*\\[e]: x*[de]: /guide\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8449",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-084"
+   ],
+   "why": "C2-W-088: A construct that opens on a node's own opener is that node, even when it ends elsewhere: C2-W-125 repairs the missing node.",
+   "summary": "a period behind a strong that reads as an abbreviation definition stays bare (carve#8486)",
+   "kind": "format",
+   "input": "*[e]\\: x*.\n",
+   "options": {},
+   "expected": {
+    "carve": "*\\[e]: x*.\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8450",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-084"
+   ],
+   "why": "C2-W-088: A construct that opens on a node's own opener is that node, even when it ends elsewhere: C2-W-125 repairs the missing node.",
+   "summary": "the repair of a strong that reads as an abbreviation definition gives no kind, so a bracket on the next line stays bare (carve#8486)",
+   "kind": "format",
+   "input": "*[e]\\: x*\n[i]\n",
+   "options": {},
+   "expected": {
+    "carve": "*\\[e]: x*\n[i]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
