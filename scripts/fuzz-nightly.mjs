@@ -11,7 +11,7 @@
  *
  * A crash, a hang, an internal error that is not a Carve refusal, and time that grows faster than linear
  * (`--timing`) are reported per engine. Every finding is reduced while it holds and grouped by a cause
- * signature. The engines are compared with each other, not with the spec model, so a 2-of-3 split is a lead, not a verdict.
+ * signature. The engines are compared with each other, not with the specification, so a 2-of-3 split is a lead, not a verdict.
  *
  *   node scripts/fuzz-nightly.mjs --seed=20261121 --budget-minutes=20 --report=/tmp/fuzz-nightly.json
  *   node scripts/fuzz-nightly.mjs --timing --report=/tmp/fuzz-nightly-timing.json

@@ -41,7 +41,7 @@ export function issueBody(f, run) {
     ? Object.entries(groupOutputs(f.outputs)).map(([names, value]) => `**${names}**:\n\n${fence(typeof value === 'string' ? value : JSON.stringify(value, null, 1), '')}`).join('\n\n')
     : `**${f.pattern}** (${f.call ?? 'any call'}):\n\n${fence(String(f.detail ?? '').slice(-1500), '')}`
   return [
-    `The 0.2 nightly fuzz differential (\`.github/workflows/nightly-fuzz.yml\` on \`main\`) found ${WHAT[f.target] ?? f.target} split as \`${f.pattern}\`. The run compares the three engines only, so a 2-of-3 split is a lead: triage checks the spec model (\`scripts/spec\`) and the clauses, then adds the Expected section.`,
+    `The 0.2 nightly fuzz differential (\`.github/workflows/nightly-fuzz.yml\` on \`main\`) found ${WHAT[f.target] ?? f.target} split as \`${f.pattern}\`. The run compares the three engines only, so a 2-of-3 split is a lead: triage reads the 0.2 clauses and conformance cases in \`spec/0.2/\`, then adds the Expected section.`,
     '',
     fence(input, f.target === 'import' ? 'html' : 'carve'),
     '',
