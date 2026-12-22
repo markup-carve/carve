@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-22T18:46:40.888Z",
+  "generatedAt": "2026-12-22T19:42:13.959Z",
   "engineHeads": {
-    "carve-js": "1aa234251092e1ea92a0d6917c89b57f5e55ec12",
-    "carve-php": "7c4a7232b2769f8d780c3885246cd0eea4d1ff79",
-    "carve-rs": "e795e2b62bbf37cf21e45cb43559dcca12d46f64"
+    "carve-js": "d2304cb19ac5cc49c2691953b08a456d345b2d0f",
+    "carve-php": "29278d9bcc067e89ddaab1f56623bc8972f572aa",
+    "carve-rs": "f6aa6aa0864caaae002497e50cc58d8bafd2f297"
   },
   "areas": [
     "render",
@@ -25,10 +25,10 @@
     "carve-js": {
       "render": {
         "pass": 1039,
-        "fail": 10,
+        "fail": 13,
         "unsupported": 0,
-        "total": 1049,
-        "rate": 99.05
+        "total": 1052,
+        "rate": 98.76
       },
       "import": {
         "pass": 437,
@@ -59,11 +59,11 @@
         "rate": 95.36
       },
       "parse": {
-        "pass": 277,
-        "fail": 0,
+        "pass": 278,
+        "fail": 4,
         "unsupported": 0,
-        "total": 277,
-        "rate": 100
+        "total": 282,
+        "rate": 98.58
       },
       "cli": {
         "pass": 258,
@@ -101,11 +101,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 184,
-        "fail": 4,
+        "pass": 182,
+        "fail": 6,
         "unsupported": 0,
         "total": 188,
-        "rate": 97.87
+        "rate": 96.81
       },
       "upgrade": {
         "pass": 3100,
@@ -118,17 +118,17 @@
     "carve-php": {
       "render": {
         "pass": 1046,
-        "fail": 3,
+        "fail": 6,
         "unsupported": 0,
-        "total": 1049,
-        "rate": 99.71
+        "total": 1052,
+        "rate": 99.43
       },
       "import": {
-        "pass": 437,
-        "fail": 2,
+        "pass": 439,
+        "fail": 0,
         "unsupported": 0,
         "total": 439,
-        "rate": 99.54
+        "rate": 100
       },
       "export": {
         "pass": 16,
@@ -138,25 +138,25 @@
         "rate": 100
       },
       "format": {
-        "pass": 360,
-        "fail": 5,
+        "pass": 363,
+        "fail": 2,
         "unsupported": 0,
         "total": 365,
-        "rate": 98.63
+        "rate": 99.45
       },
       "write": {
-        "pass": 233,
-        "fail": 4,
+        "pass": 235,
+        "fail": 2,
         "unsupported": 0,
         "total": 237,
-        "rate": 98.31
+        "rate": 99.16
       },
       "parse": {
-        "pass": 276,
-        "fail": 1,
+        "pass": 277,
+        "fail": 5,
         "unsupported": 0,
-        "total": 277,
-        "rate": 99.64
+        "total": 282,
+        "rate": 98.23
       },
       "cli": {
         "pass": 258,
@@ -194,21 +194,21 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 186,
-        "fail": 2,
+        "pass": 184,
+        "fail": 4,
         "unsupported": 0,
         "total": 188,
-        "rate": 98.94
+        "rate": 97.87
       },
       "upgrade": null
     },
     "carve-rs": {
       "render": {
         "pass": 1042,
-        "fail": 7,
+        "fail": 10,
         "unsupported": 0,
-        "total": 1049,
-        "rate": 99.33
+        "total": 1052,
+        "rate": 99.05
       },
       "import": {
         "pass": 435,
@@ -232,18 +232,18 @@
         "rate": 98.9
       },
       "write": {
-        "pass": 223,
-        "fail": 14,
+        "pass": 235,
+        "fail": 2,
         "unsupported": 0,
         "total": 237,
-        "rate": 94.09
+        "rate": 99.16
       },
       "parse": {
-        "pass": 273,
-        "fail": 4,
+        "pass": 277,
+        "fail": 5,
         "unsupported": 0,
-        "total": 277,
-        "rate": 98.56
+        "total": 282,
+        "rate": 98.23
       },
       "cli": {
         "pass": 258,
@@ -281,11 +281,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 184,
-        "fail": 4,
+        "pass": 183,
+        "fail": 5,
         "unsupported": 0,
         "total": 188,
-        "rate": 97.87
+        "rate": 97.34
       },
       "upgrade": null
     }
