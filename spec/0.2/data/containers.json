@@ -7,11 +7,11 @@
       "opened_by": ["code_fence_opener"],
       "continues": "until_closer",
       "closed_by": "code_fence_closer",
-      "closes_on": ["closer", "container_end"],
+      "closes_on": ["closer", "plus_left_of_content_column", "container_end"],
       "body": "opaque",
       "strip": "opener_indent",
       "unclosed_report": "unclosed-code-fence",
-      "clauses": ["C2-B-007", "C2-B-029", "C2-B-109", "C2-B-110", "C2-B-111", "C2-B-112", "C2-B-113", "C2-B-135"]
+      "clauses": ["C2-B-007", "C2-B-029", "C2-B-109", "C2-B-110", "C2-B-111", "C2-B-112", "C2-B-113", "C2-B-135", "C2-B-256"]
     },
     {
       "name": "comment_block",
@@ -19,11 +19,11 @@
       "opened_by": ["comment_block_opener"],
       "continues": "until_closer",
       "closed_by": "comment_block_closer",
-      "closes_on": ["closer", "container_end"],
+      "closes_on": ["closer", "plus_left_of_content_column", "container_end"],
       "body": "opaque",
       "strip": "opener_indent",
       "unclosed_report": "unclosed-comment-fence",
-      "clauses": ["C2-B-029", "C2-B-109", "C2-B-110", "C2-B-111", "C2-B-112", "C2-B-113", "C2-B-135", "C2-B-195"]
+      "clauses": ["C2-B-029", "C2-B-109", "C2-B-110", "C2-B-111", "C2-B-112", "C2-B-113", "C2-B-135", "C2-B-195", "C2-B-256"]
     },
     {
       "name": "description",
@@ -206,11 +206,11 @@
       "opened_by": ["code_fence_opener"],
       "continues": "until_closer",
       "closed_by": "code_fence_closer",
-      "closes_on": ["closer", "container_end"],
+      "closes_on": ["closer", "plus_left_of_content_column", "container_end"],
       "body": "opaque",
       "strip": "opener_indent",
       "unclosed_report": "unclosed-code-fence",
-      "clauses": ["C2-B-029", "C2-B-109", "C2-B-110", "C2-B-111", "C2-B-116", "C2-B-135"]
+      "clauses": ["C2-B-029", "C2-B-109", "C2-B-110", "C2-B-111", "C2-B-116", "C2-B-135", "C2-B-256"]
     }
   ]
 }

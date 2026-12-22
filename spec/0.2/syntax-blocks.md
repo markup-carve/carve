@@ -1739,7 +1739,7 @@ Example 57 (generated)
 
 **C2-B-253** A `+` produced in `D'`, including one on a merged marker line, is escaped as `\+` if it would otherwise take effect under C2-B-240 to C2-B-244. It remains text. After removing `pos`, `segments` and `srcByteLength` from both trees, `parse(D)` and `parse(D')` agree on every remaining field, including resolution fields and `paragraph.role`.
 
-**C2-B-256** An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column (C2-B-029). The body ends unclosed (C2-B-111), and the plus then reads as the blank line of C2-B-245. `D'` writes two lines for the plus line, each with its terminator: `P` followed by a run of the opener's character and length, which closes the body, and then `B`. A body whose opener stands at the content column or right of it goes on below the plus. So `- a`, a blank line, ` ``` `, `+` and `x` give an empty code block and the paragraph `x`, and with the fence at column 2 the code holds an empty line and `x`.
+**C2-B-256** An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column (C2-B-029). The body ends unclosed (C2-B-111), and the plus then reads as the blank line of C2-B-245. `D'` writes two lines for the plus line, each with its terminator: `P` followed by a run of the opener's character and length, which closes the body, and then `B`. A body whose opener stands at the content column or right of it goes on below the plus. So below `- a` and a blank line, a fence at column 1 followed by `+` and `x` gives an empty code block and the paragraph `x`. With the fence at column 2 the code holds an empty line and `x`.
 
 ## Tightness
 
@@ -3215,7 +3215,7 @@ after
 
 **C2-B-110** The closer of a code fence and of a comment block is a bare run: a run followed by other text is content of the body.
 
-**C2-B-111** An unclosed code fence, div or comment block ends with its container and never turns back into text, and `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error.
+**C2-B-111** An unclosed code fence, div or comment block ends with its container and never turns back into text, and `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error. A standalone plus can end a code fence or comment block before its container ends (C2-B-256).
 
 **C2-B-112** The body of a code fence is code and the body of a comment block is hidden: neither is read for blocks or inline content.
 
