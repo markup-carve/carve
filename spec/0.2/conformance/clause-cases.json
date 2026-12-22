@@ -23980,10 +23980,13 @@
      },
      {
       "code": "profile-construct-degraded",
+      "path": "/children/0/fallback/0",
       "channel": "render-loss",
       "severity": "warning"
      }
-    ]
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -147195,6 +147198,254 @@
      {
       "code": "field-unspellable",
       "path": "/children/0/children/1/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8430",
+   "clauses": [
+    "C2-H-205",
+    "C2-X-036"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written. C2-X-036: The render reports what they change in the copy it writes: the `children` and slots that a matching renderer writes, and otherwise the fallback, also after a renderer failure (C2-X-050). The other copy gives no entry and counts for neither `maxLosses` nor `strictLosses`.",
+   "summary": "carve#8415: a details without its renderer reports its fallback first, then the raw inline inside that fallback",
+   "kind": "render",
+   "input": "::: details \"Test\"\n`<b>hi</b>`{=html}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ],
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p><strong>Test</strong></p>\n<p>&lt;b&gt;hi&lt;/b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/fallback/1/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8431",
+   "clauses": [
+    "C2-H-205",
+    "C2-X-036"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written. C2-X-036: The render reports what they change in the copy it writes: the `children` and slots that a matching renderer writes, and otherwise the fallback, also after a renderer failure (C2-X-050). The other copy gives no entry and counts for neither `maxLosses` nor `strictLosses`.",
+   "summary": "carve#8415: maxLosses keeps the entry of the extension and counts one entry inside its fallback",
+   "kind": "render",
+   "input": "::: details \"Test\"\n`<b>hi</b>`{=html}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ],
+    "profile": "article",
+    "maxLosses": 1
+   },
+   "expected": {
+    "html": "<p><strong>Test</strong></p>\n<p>&lt;b&gt;hi&lt;/b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true,
+    "suppressed": 1
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8432",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written.",
+   "summary": "carve#8415: a denied destination before a degraded raw inline is reported first",
+   "kind": "render",
+   "input": "![a](javascript:x)\n\n`<i>`{=html}\n",
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<img src=\"\" alt=\"a\">\n<p>&lt;i&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "path": "/children/0/children/0/src",
+      "channel": "render-loss"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/1/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8433",
+   "clauses": [
+    "C2-H-205",
+    "C2-X-036"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written. C2-X-036: The render reports what they change in the copy it writes: the `children` and slots that a matching renderer writes, and otherwise the fallback, also after a renderer failure (C2-X-050). The other copy gives no entry and counts for neither `maxLosses` nor `strictLosses`.",
+   "summary": "carve#8415: an inline spoiler without its renderer names the raw inline in its fallback",
+   "kind": "render",
+   "input": ":spoiler[a `<b>`{=html}]\n",
+   "options": {
+    "extensions": [
+     "carve.spoiler"
+    ],
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p>a &lt;b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/children/0/fallback/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8434",
+   "clauses": [
+    "C2-H-205",
+    "C2-H-092"
+   ],
+   "why": "C2-H-205: A note that is not written (C2-H-092) gives no entry for its body. C2-H-092: A footnote definition that no reference uses is not written.",
+   "summary": "carve#8415: the body of a note without a reference gives no entry",
+   "kind": "render",
+   "input": "a\n\n[^n]: `<b>`{=html}\n",
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p>a</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8435",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written.",
+   "summary": "carve#8415: a raw inline in a note is reported where the notes are written, behind one in a later paragraph",
+   "kind": "render",
+   "input": "a[^n]\n\n[^n]: `<b>`{=html}\n\n`<i>`{=html}\n",
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<p>&lt;i&gt;</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>&lt;b&gt;<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/2/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/1/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8436",
+   "clauses": [
+    "C2-X-036",
+    "C2-H-165"
+   ],
+   "why": "C2-X-036: An extension node that the profile refuses is reported once, at the node (C2-H-165).",
+   "summary": "carve#8415: an extension that the profile refuses gives one entry and none inside it",
+   "kind": "render",
+   "input": "::: details \"Test\"\n`<b>hi</b>`{=html}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ],
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>Test</p>\n<p>&lt;b&gt;hi&lt;/b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8437",
+   "clauses": [
+    "C2-H-205",
+    "C2-X-036"
+   ],
+   "why": "C2-X-036: The render reports what they change in the copy it writes: the `children` and slots that a matching renderer writes, and otherwise the fallback, also after a renderer failure (C2-X-050). The other copy gives no entry and counts for neither `maxLosses` nor `strictLosses`. C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written.",
+   "summary": "carve#8415: a details with its renderer reports the raw inline in its body and not the one in its fallback",
+   "kind": "render",
+   "input": "::: details \"Test\"\n`<b>hi</b>`{=html}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ],
+    "renderers": {
+     "carve.details": "standard"
+    },
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<details>\n  <summary>Test</summary>\n  <p>&lt;b&gt;hi&lt;/b&gt;</p>\n</details>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/slots/body/0/children/0",
       "channel": "render-loss"
      }
     ],
