@@ -1402,3 +1402,7 @@ Measured on engine main for [#8499](https://github.com/markup-carve/carve/issues
 - carve-js differs on CC-8494 and CC-8495.
 - carve-php differs on CC-8493 and CC-8495.
 - carve-rs differs on CC-8491, CC-8492, CC-8496 and CC-8497.
+
+## Engine gaps for joined cells, claimed openers and writer whitespace
+
+CC-8514 to CC-8526 pin the tickets [#8420](https://github.com/markup-carve/carve/issues/8420), [#8433](https://github.com/markup-carve/carve/issues/8433), [#8439](https://github.com/markup-carve/carve/issues/8439), [#8445](https://github.com/markup-carve/carve/issues/8445) and [#8491](https://github.com/markup-carve/carve/issues/8491). Each ticket lists the engines that still differ. carve-js changes with [carve-js#6730](https://github.com/markup-carve/carve-js/pull/6730).
