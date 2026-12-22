@@ -146286,6 +146286,178 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8451",
+   "clauses": [
+    "C2-W-161",
+    "C2-W-088"
+   ],
+   "why": "C2-W-161: A candidate and an authored-source fallback of C2-W-088 both have to read back without such a form.",
+   "summary": "a plus form below lazy lines goes where the footnote label is not ASCII (carve-js#6705)",
+   "kind": "format",
+   "input": "[^é]: *a \\---->\n{*\n- (*\n\n  - +\nx\n",
+   "options": {},
+   "expected": {
+    "carve": "[^é]: *a \\---->\n{*\n- (*\n\n  - x\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8452",
+   "clauses": [
+    "C2-W-161",
+    "C2-W-088"
+   ],
+   "why": "C2-W-161: A candidate and an authored-source fallback of C2-W-088 both have to read back without such a form.",
+   "summary": "a plus form below lazy lines goes where an image spans two lines (carve-js#6705)",
+   "kind": "format",
+   "input": "[^a]: *a \\----> ![b\nc](u)\n{*\n- (*\n\n  - +\nx\n",
+   "options": {},
+   "expected": {
+    "carve": "[^a]: *a \\----> ![b\nc](u)\n{*\n- (*\n\n  - x\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8453",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: where that parse shows a bare pair's own delimiter in its content pairing, or its content reading on past it, write that pair braced and parse the bare text again, and take that parse as the bare parse where it reads back or still reports a kind or asks for a form; otherwise the pair stays unbraced and the first parse stands.",
+   "summary": "a pair with an escaped hyphen at a line start inside it stays unbraced (carve-js#6705)",
+   "kind": "format",
+   "input": "[^a]: *a\n  \\- b*\n\n  | a\\|b |\n",
+   "options": {},
+   "expected": {
+    "carve": "[^a]: *a\n  \\- b*\n\n  | a\\|b |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8454",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "a text pair in a pending note takes both backslashes before a collapsed caret label (carve-js#6703)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[[]"
+       },
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "^"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "[^]"
+       },
+       {
+        "type": "link",
+        "key": "^",
+        "namespace": "link",
+        "refForm": "collapsed",
+        "children": [
+         {
+          "type": "text",
+          "value": "^"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "^[[]*^*\\[^\\][^][]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8455",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "an empty text pair behind a caret span takes both backslashes before a collapsed caret label (carve-js#6703)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^["
+       },
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "span",
+          "children": [
+           {
+            "type": "text",
+            "value": "^"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": "[]["
+         },
+         {
+          "type": "link",
+          "key": "^",
+          "namespace": "link",
+          "refForm": "collapsed",
+          "children": [
+           {
+            "type": "text",
+            "value": "^"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "^[*[\\^]{}\\[\\]\\[[^][]*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
