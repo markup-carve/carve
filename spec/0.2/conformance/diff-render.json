@@ -371,6 +371,15 @@
       "after": "# a\n  b\n",
       "options": {},
       "expected": {"html": "<del class=\"carve-diff\">\n  <p>a</p>\n</del>\n<section id=\"a-b\">\n  <ins class=\"carve-diff\">\n    <h1>a\nb</h1>\n  </ins>\n</section>"}
+    },
+    {
+      "id": "DR-042",
+      "summary": "a changed heading shifted below level six keeps its element and its section",
+      "clauses": ["C2-H-220", "C2-H-208", "C2-H-021"],
+      "before": "====== Old\n\nbody\n",
+      "after": "====== New\n\nbody\n",
+      "options": {"headingShift": 1},
+      "expected": {"html": "<section id=\"New\">\n  <div role=\"heading\" aria-level=\"7\"><del class=\"carve-diff\">Old</del><ins class=\"carve-diff\">New</ins></div>\n  <p>body</p>\n</section>"}
     }
   ]
 }
