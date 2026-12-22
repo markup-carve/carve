@@ -399,7 +399,7 @@ function hostTransforms(host) {
 }
 const parseOptions = options => Object.fromEntries(Object.entries(options).filter(([key]) => ['includes', 'extensions', 'headingIds', 'positions'].includes(key)))
 const lintOptions = options => Object.fromEntries(Object.entries(options).filter(([key]) => ['includes', 'extensions', 'rules', 'platforms', 'headingIds'].includes(key)))
-// A catalog extension adds `renderers` and `transforms` for rendering; lint refuses both (C2-H-137) unless the case gave them.
+// A catalog extension adds `renderers` and `transforms` for rendering; parse and lint refuse both (C2-H-137) unless the case gave them.
 const withoutBundleKeys = (options, given = {}) => Object.fromEntries(Object.entries(options)
   .filter(([key]) => !['renderers', 'transforms'].includes(key) || key in given))
 function jsRun(c) {
@@ -474,7 +474,7 @@ function jsRunCase(c) {
       return { carve: r.source, diagnostics: r.diagnostics, ...(kind === 'write-example' ? { ...(c.expected.html !== undefined ? { html: js.render(input, parseOptions(options)) } : {}), tree: js.parse(input, parseOptions(options)) } : {}) }
     }
     if (kind === 'layout') { const r = js.parseWithLayout(input, options); return { tree: (r.tree ?? r.document), layout: r.layout, diagnostics: r.diagnostics } }
-    if (kind === 'parse') { const r = js.parseWithDiagnostics(input, options); return { tree: (r.tree ?? r.document), diagnostics: r.diagnostics, suppressed: r.suppressedDiagnostics } }
+    if (kind === 'parse') { const r = js.parseWithDiagnostics(input, withoutBundleKeys(options, c.options)); return { tree: (r.tree ?? r.document), diagnostics: r.diagnostics, suppressed: r.suppressedDiagnostics } }
     if (kind === 'view') {
       if (typeof js.renderView !== 'function') return { unsupported: 'renderView is not offered' }
       return { tree: js.renderView(c.tree ?? input, options) }

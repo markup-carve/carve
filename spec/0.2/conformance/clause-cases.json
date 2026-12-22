@@ -146505,6 +146505,206 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8416",
+   "clauses": [
+    "C2-X-057"
+   ],
+   "why": "C2-X-057: The fallback is always one `text` node whose value is the display text, also where that text is empty: `:wiki[]` and `:wiki[Page|]` both have the fallback `[{\"type\": \"text\", \"value\": \"\"}]`.",
+   "summary": "carve#8408: an empty wiki has one empty text node as its fallback",
+   "kind": "parse",
+   "input": ":wiki[]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": ""
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": ""
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": ""
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8417",
+   "clauses": [
+    "C2-X-057"
+   ],
+   "why": "C2-X-057: The fallback is always one `text` node whose value is the display text, also where that text is empty: `:wiki[]` and `:wiki[Page|]` both have the fallback `[{\"type\": \"text\", \"value\": \"\"}]`.",
+   "summary": "carve#8408: a wiki with an empty display text keeps its target and one empty text node",
+   "kind": "parse",
+   "input": ":wiki[a|]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": ""
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a|"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8418",
+   "clauses": [
+    "C2-X-057"
+   ],
+   "why": "C2-X-057: The fallback is always one `text` node whose value is the display text, also where that text is empty: `:wiki[]` and `:wiki[Page|]` both have the fallback `[{\"type\": \"text\", \"value\": \"\"}]`.",
+   "summary": "carve#8408: a wiki of a lone separator has an empty target and one empty text node",
+   "kind": "parse",
+   "input": ":wiki[|]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": ""
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": ""
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "|"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8419",
+   "clauses": [
+    "C2-X-049",
+    "C2-X-057"
+   ],
+   "why": "C2-X-049: A writer with a source record that does not parse and transform back to an equal extension node writes the fallback and reports `structure-unspellable`. C2-X-057: The fallback is always one `text` node whose value is the display text, also where that text is empty: `:wiki[]` and `:wiki[Page|]` both have the fallback `[{\"type\": \"text\", \"value\": \"\"}]`.",
+   "summary": "carve#8408: a supplied wiki with an empty fallback list does not read back and is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a|"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "carve": "x\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
