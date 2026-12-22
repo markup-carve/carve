@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-22T02:52:41.746Z",
+  "generatedAt": "2026-12-22T03:20:07.032Z",
   "engineHeads": {
     "carve-js": "c8949b9716453c6b3c1e5a1bee42f3b2773259d6",
-    "carve-php": "720157c29b2b5a538979e27dfed12625bb1de72c",
+    "carve-php": "63c0873fdfff9d4ff3cc82673a0ecfb88a4b75ef",
     "carve-rs": "057d3afc67e1be606250387354d8f00ce8763d85"
   },
   "areas": [
@@ -24,10 +24,10 @@
   "engines": {
     "carve-js": {
       "render": {
-        "pass": 1013,
+        "pass": 1015,
         "fail": 2,
         "unsupported": 0,
-        "total": 1015,
+        "total": 1017,
         "rate": 99.8
       },
       "import": {
@@ -59,11 +59,11 @@
         "rate": 97.77
       },
       "parse": {
-        "pass": 270,
+        "pass": 271,
         "fail": 2,
         "unsupported": 0,
-        "total": 272,
-        "rate": 99.26
+        "total": 273,
+        "rate": 99.27
       },
       "cli": {
         "pass": 256,
@@ -117,10 +117,10 @@
     },
     "carve-php": {
       "render": {
-        "pass": 1014,
+        "pass": 1016,
         "fail": 1,
         "unsupported": 0,
-        "total": 1015,
+        "total": 1017,
         "rate": 99.9
       },
       "import": {
@@ -152,10 +152,10 @@
         "rate": 98.21
       },
       "parse": {
-        "pass": 271,
+        "pass": 272,
         "fail": 1,
         "unsupported": 0,
-        "total": 272,
+        "total": 273,
         "rate": 99.63
       },
       "cli": {
@@ -204,10 +204,10 @@
     },
     "carve-rs": {
       "render": {
-        "pass": 1013,
+        "pass": 1015,
         "fail": 2,
         "unsupported": 0,
-        "total": 1015,
+        "total": 1017,
         "rate": 99.8
       },
       "import": {
@@ -239,11 +239,11 @@
         "rate": 100
       },
       "parse": {
-        "pass": 270,
+        "pass": 271,
         "fail": 2,
         "unsupported": 0,
-        "total": 272,
-        "rate": 99.26
+        "total": 273,
+        "rate": 99.27
       },
       "cli": {
         "pass": 256,
