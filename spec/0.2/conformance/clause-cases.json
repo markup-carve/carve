@@ -147485,6 +147485,328 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8459",
+   "clauses": [
+    "C2-B-137",
+    "C2-B-249"
+   ],
+   "why": "C2-B-137: So whatever its indent it closes no container, no heading and no table, a pending attribute line waits across it, it adds nothing to a count of blank lines, and it separates no caption from its block. C2-B-249: Comment-only lines after a captionable target closes belong to the region while that target remains eligible for a caption. A member line whose virtual reading places it in the target or its descendant also belongs to the region.",
+   "summary": "a comment line below an attached table keeps its caption (carve#8471)",
+   "kind": "render",
+   "input": "- +\n| a |\n%% c\n^ cap\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <table>\n      <caption>cap</caption>\n      <tbody>\n        <tr><td>a</td></tr>\n      </tbody>\n    </table>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8460",
+   "clauses": [
+    "C2-B-137",
+    "C2-B-249"
+   ],
+   "why": "C2-B-137: So whatever its indent it closes no container, no heading and no table, a pending attribute line waits across it, it adds nothing to a count of blank lines, and it separates no caption from its block. C2-B-249: Comment-only lines after a captionable target closes belong to the region while that target remains eligible for a caption. A member line whose virtual reading places it in the target or its descendant also belongs to the region.",
+   "summary": "a comment line below an attached term keeps its description (carve#8471)",
+   "kind": "render",
+   "input": "- +\n:: x\n%% c\n: y\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <dl>\n      <dt>x</dt>\n      <dd>y</dd>\n    </dl>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8461",
+   "clauses": [
+    "C2-B-137"
+   ],
+   "why": "C2-B-137: So whatever its indent it closes no container, no heading and no table, a pending attribute line waits across it, it adds nothing to a count of blank lines, and it separates no caption from its block.",
+   "summary": "a comment line that closes a quote with its open fence keeps the caption (carve#8474)",
+   "kind": "render",
+   "input": "> ```\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <blockquote>\n    <pre><code></code></pre>\n  </blockquote>\n  <figcaption>c</figcaption>\n</figure>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8462",
+   "clauses": [
+    "C2-B-252"
+   ],
+   "why": "C2-B-252: Prepend `P` to every other nonblank region line and replace each blank region line's content with `B`; keep their terminators.",
+   "summary": "a line of only spaces in an attached fence is an empty code line (carve#8476)",
+   "kind": "render",
+   "input": "- a\n+\n```\n    \nx\n```\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <pre><code>\nx\n</code></pre>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8464",
+   "clauses": [
+    "C2-B-052",
+    "C2-B-250"
+   ],
+   "why": "C2-B-052: Three or more blank lines before a marker at the list's column end the list, and that marker starts a new one. C2-B-250: Every other line ends the region: a blank line outside an open body, a sibling block in the host, or a line that closes the target without belonging to it.",
+   "summary": "a term after three blank lines ends the region of the description list above (carve#8478)",
+   "kind": "render",
+   "input": "- +\n:: x\n: ```\n\n\n\n:: y\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <dl>\n      <dt>x</dt>\n      <dd>\n        <pre><code></code></pre>\n      </dd>\n    </dl>\n  </li>\n</ul>\n<dl>\n  <dt>y</dt>\n</dl>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8465",
+   "clauses": [
+    "C2-B-052",
+    "C2-B-250"
+   ],
+   "why": "C2-B-052: Three or more blank lines before a marker at the list's column end the list, and that marker starts a new one. C2-B-250: Every other line ends the region: a blank line outside an open body, a sibling block in the host, or a line that closes the target without belonging to it.",
+   "summary": "a marker after three blank lines ends the region of the ordered list above (carve#8478)",
+   "kind": "render",
+   "input": "- +\n1. ```\n\n\n\n2. y\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <ol>\n      <li>\n        <pre><code></code></pre>\n      </li>\n    </ol>\n  </li>\n</ul>\n<ol start=\"2\">\n  <li>y</li>\n</ol>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8466",
+   "clauses": [
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`.",
+   "summary": "a bracket in a code span closes no pair before a label with a comment (carve#8481)",
+   "kind": "lint",
+   "input": "[`]`][k %% b]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 1,
+      "column": 8,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8467",
+   "clauses": [
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`.",
+   "summary": "an image whose alt text runs on to the comment has no label (carve#8481)",
+   "kind": "lint",
+   "input": "![a `][` %% b]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8468",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-087"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-087: Where the label is none (C2-I-079), the `[` is text and opens no bracket pair, so a link tail behind it forms nothing.",
+   "summary": "an empty caret label opens no pair before a label with a comment (carve#8481)",
+   "kind": "lint",
+   "input": "[[^][ %%]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 1,
+      "column": 6,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8469",
+   "clauses": [
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`.",
+   "summary": "an opening bracket inside a label with a comment is label text (carve#8467)",
+   "kind": "lint",
+   "input": "[][[ %%]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 1,
+      "column": 5,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8470",
+   "clauses": [
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`.",
+   "summary": "a comment behind a complete reference stands in no label (carve#8467)",
+   "kind": "lint",
+   "input": "[x][][ %%]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8471",
+   "clauses": [
+    "C2-B-249"
+   ],
+   "why": "C2-B-249: A member line whose virtual reading places it in the target or its descendant also belongs to the region.",
+   "summary": "a lazy line of an attached line block keeps its own space (carve#8475)",
+   "kind": "render",
+   "input": "- +\n> ::: |\n> q\n : i\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <blockquote>\n      <div class=\"line-block\">\n        <p>q<br>\n&nbsp;: i</p>\n      </div>\n    </blockquote>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8472",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: the first `maxLosses` of them in the order they occur stay",
+   "summary": "a hidden block behind a denied link in a quote is reported after it (carve#8477)",
+   "kind": "render",
+   "input": "> [x](javascript:a)\n>\n> :::\n> :::\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote><p>x</p></blockquote>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 7,
+      "channel": "render-loss",
+      "severity": "error"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "line": 3,
+      "column": 3,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8473",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: the first `maxLosses` of them in the order they occur stay",
+   "summary": "a hidden block behind a denied link in an item is reported after it (carve#8477)",
+   "kind": "render",
+   "input": "- [x](javascript:a)\n\n  %%%\n  c\n  %%%\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<ul>\n  <li>x</li>\n</ul>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 7,
+      "channel": "render-loss",
+      "severity": "error"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "line": 3,
+      "column": 3,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8474",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-079"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-079: A label whose key is empty after folding, one that holds only spaces, tabs or a line break, is no label: the brackets are text.",
+   "summary": "a pair of only spaces can carry the label behind it (carve#8481)",
+   "kind": "lint",
+   "input": "[x][ ][k %% b]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 1,
+      "column": 9,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8475",
+   "clauses": [
+    "C2-W-091"
+   ],
+   "why": "C2-W-091: A verified candidate keeps its placed backslashes, even when another backslash would have made one unnecessary; the writer does not prune them.",
+   "summary": "a reported link opener inside a bracket run keeps its escape behind a strong that holds a bracket (carve#8468)",
+   "kind": "format",
+   "input": "*\\[*\\[\\[x][]\n",
+   "options": {},
+   "expected": {
+    "carve": "*\\[*\\[\\[x]\\[]\n"
+   },
+   "from": []
   }
 ]
 }

@@ -919,6 +919,18 @@
         "C2-B-252"
       ],
       "why": "stacked-plus: the first plus takes effect; inside its region the second `+` reads as `  +`, text of the target paragraph, so plus forms never stack (C2-B-242, C2-B-252)."
+    },
+    {
+      "id": "EQ-81",
+      "input": "- a\n+\n```\n    \nx\n```\n",
+      "equivalentInput": "- a\n\n  ```\n\n  x\n  ```\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-252",
+        "C2-B-253"
+      ],
+      "why": "blank-fence-line: a region line of only spaces in an open fence is the prefix without trailing spaces, so the code line is empty (carve#8476)."
     }
   ]
 }
