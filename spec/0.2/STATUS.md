@@ -4,6 +4,8 @@ Carve 0.2.0 was released on 4 December 2026. The text of `spec/0.2/` at tag `0.2
 
 **Ruling of 5-6 December 2026, maintainer, [carve#7679](https://github.com/markup-carve/carve/issues/7679).** A narrow column-0 plus form attaches the next block to a list item or quote. C2-B-240 to C2-B-253 define the reading and its plus-free equivalent. C2-W-161 to C2-W-163 define writer escapes, lint and fix; C2-L-025, C2-L-028 and C2-L-052 keep authored positions and layout. The 0.1 upgrade rewrites remain in force.
 
+**Ruling of 22 December 2026, maintainer, [carve#8476](https://github.com/markup-carve/carve/issues/8476).** A plus ends a code fence or comment block that opened left of its item's content column (C2-B-256). Read on, every line of the body would hold prefix spaces that stand nowhere in the source.
+
 ## Engine gaps for unread shortcuts
 
 The pinned JavaScript and Rust writers reject the supplied AST version in CC-8295 and CC-8296. The pinned PHP writer escapes both brackets and omits the loss. C2-W-124 places it at the missing link in [carve-js#6647](https://github.com/markup-carve/carve-js/issues/6647) and [carve-php#7539](https://github.com/markup-carve/carve-php/issues/7539).
@@ -98,7 +100,7 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 
 | Document | Prefix | Clauses | Rules | Exceptions | Labeled | Examples |
 |---|---|---|---|---|---|---|
-| `syntax-blocks.md` | C2-B | 234 | 694 | 88 | 8 | 300 |
+| `syntax-blocks.md` | C2-B | 235 | 700 | 88 | 8 | 300 |
 | `syntax-inline.md` | C2-I | 110 | 344 | 63 | 14 | 135 |
 | `ast.md` | C2-A | 212 | 661 | 76 | 3 | 0 |
 | `html.md` | C2-H | 219 | 976 | 63 | 6 | 87 |
@@ -108,7 +110,7 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `extensions.md` | C2-X | 87 | 380 | 29 | 0 | 0 |
 | `import-html.md` | C2-M | 104 | 448 | 29 | 1 | 69 |
 | `tooling.md` | C2-T | 83 | 554 | 42 | 0 | 0 |
-| **Total** | | **1,355** | **5,411** | **497** | **40** | **684** |
+| **Total** | | **1,356** | **5,417** | **497** | **40** | **684** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 

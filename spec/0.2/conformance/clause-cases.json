@@ -148291,6 +148291,51 @@
     "carve": "*\\{\\**} c\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8498",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column",
+   "summary": "a second plus ends a fence that stands left of the content of its item (carve#8476)",
+   "kind": "render",
+   "input": "> a\n+\n- ***\n%% x\n ```\n+\nx\n",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <p>a</p>\n  <ul>\n    <li>\n      <hr>\n      <pre><code></code></pre>\n      <p>x</p>\n    </li>\n  </ul>\n</blockquote>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8499",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column",
+   "summary": "a plus ends a fence with a line of code that stands left of the content of its item (carve#8476)",
+   "kind": "render",
+   "input": "- a\n\n ```\n y\n+\nx\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <pre><code>y\n</code></pre>\n    <p>x</p>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8500",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column",
+   "summary": "a plus ends a comment block that stands left of the content of its item (carve#8476)",
+   "kind": "render",
+   "input": "1. a\n\n  %%%%\n+\nx\n",
+   "options": {},
+   "expected": {
+    "html": "<ol>\n  <li>a\n    <p>x</p>\n  </li>\n</ol>"
+   },
+   "from": []
   }
 ]
 }
