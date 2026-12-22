@@ -145721,6 +145721,88 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8390",
+   "clauses": [
+    "C2-B-236",
+    "C2-I-028"
+   ],
+   "why": "C2-B-236: The marker is `{$`, a snippet name, optionally one or more spaces and the parts of an attribute block (C2-I-028), `}`. C2-I-028: A valid attribute block holds one or more parts.",
+   "summary": "near miss: a space after the snippet name with no attribute part makes no definition, so the line is text (carve-rs#6074)",
+   "kind": "render",
+   "input": "{$v }: x\n",
+   "options": {},
+   "expected": {
+    "html": "<p>{$v }: x</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "{$v }: x"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8391",
+   "clauses": [
+    "C2-B-236",
+    "C2-I-028"
+   ],
+   "why": "C2-B-236: The marker ends with any number of attribute blocks glued to it, and `:`. C2-I-028: A valid attribute block holds one or more parts.",
+   "summary": "near miss: an empty block glued to a snippet marker makes no definition, so the line is text and the use stays unresolved (carve-rs#6074)",
+   "kind": "render",
+   "input": "{$v}{}: x\n\nA {{ $v }}.\n",
+   "options": {},
+   "expected": {
+    "html": "<p>{$v}{}: x</p>\n<p>A {{ $v }}.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8392",
+   "clauses": [
+    "C2-H-165",
+    "C2-X-032"
+   ],
+   "why": "C2-X-032: A node the profile degrades is resolved in its fallback, which its degraded form writes (C2-H-165).",
+   "summary": "a tabs extension outside the comment profile writes the title and body of its fallback (carve-rs#6075)",
+   "kind": "render",
+   "input": ":::: tabs\n::: tab \"One\"\nBody\n:::\n::::\n",
+   "options": {
+    "profile": "comment",
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "html": "<p>One</p>\n<p>Body</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8393",
+   "clauses": [
+    "C2-H-006",
+    "C2-H-165"
+   ],
+   "why": "C2-H-006: A quote whose only visible child is one paragraph without a caption is written on one line: `<blockquote><p>q</p></blockquote>`.",
+   "summary": "an empty code block that the profile degrades leaves its caption as the one visible paragraph of the quote (carve-rs#6127)",
+   "kind": "render",
+   "input": "> ```js\n> \n> ```\n> ^ Cap\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote><p>Cap</p></blockquote>"
+   },
+   "from": []
   }
 ]
 }
