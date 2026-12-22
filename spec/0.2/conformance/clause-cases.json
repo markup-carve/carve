@@ -149695,6 +149695,276 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8545",
+   "clauses": [
+    "C2-A-082",
+    "C2-B-138"
+   ],
+   "why": "C2-A-082: below a quote a child of the quote's open leaf or of the quote. C2-B-138: The comment of a comment-only line, and a comment that stands alone after a marker or a quote mark, is a child of the open leaf when one is open, and otherwise a comment node of the innermost open container, whatever the line's indent.",
+   "summary": "the comment that closes a quote with its open fence is the last child of the captioned quote (carve#8511)",
+   "input": "> ```\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <blockquote>\n    <pre><code></code></pre>\n  </blockquote>\n  <figcaption>c</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "code_block",
+        "value": ""
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "k"
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "c"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8546",
+   "clauses": [
+    "C2-A-082",
+    "C2-B-138"
+   ],
+   "why": "C2-A-082: below a quote a child of the quote's open leaf or of the quote. C2-B-138: The comment of a comment-only line, and a comment that stands alone after a marker or a quote mark, is a child of the open leaf when one is open, and otherwise a comment node of the innermost open container, whatever the line's indent.",
+   "summary": "the comment between a closed quote fence and its caption is the last child of the quote (carve#8511)",
+   "input": "::: >\nx\n:::\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <blockquote><p>x</p></blockquote>\n  <figcaption>c</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "k"
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "c"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8547",
+   "clauses": [
+    "C2-W-059",
+    "C2-A-082"
+   ],
+   "why": "C2-W-059: A comment-only line is written at the column of the leaf or container that holds its node (C2-B-138).",
+   "summary": "the comment above the caption of a quote is written in the quote (carve#8511)",
+   "kind": "format",
+   "input": "> ```\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "carve": "> ```\n> ```\n> %% k\n^ c\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8548",
+   "clauses": [
+    "C2-B-246",
+    "C2-B-251"
+   ],
+   "why": "C2-B-246: Classify each prospective region line using the continuation prefix of C2-B-251 and the current parse state. The target is the first block opened there. Leading attribute and comment-only lines belong to the region",
+   "summary": "a line of only a quote mark opens a quote as the target of a plus region (carve-js#6740)",
+   "input": "> a\n+\n%% z\n> \n> b\n",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <p>a</p>\n  <blockquote><p>b</p></blockquote>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "z"
+       },
+       {
+        "type": "block_quote",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8549",
+   "clauses": [
+    "C2-A-144",
+    "C2-A-154"
+   ],
+   "why": "C2-A-144: A child lies inside its parent: its `startOffset` is not before the parent's and its `endOffset` is not after it.",
+   "summary": "an unclosed div ends at the caption of its code block, not at the comment before it (carve-js#6740)",
+   "input": ":::\n```\nx\n```\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "html": "<div>\n  <figure>\n    <pre><code>x\n</code></pre>\n    <figcaption>c</figcaption>\n  </figure>\n</div>",
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "code_block",
+        "value": "x\n",
+        "pos": {
+         "startLine": 2,
+         "endLine": 6,
+         "startColumn": 1,
+         "endColumn": 4,
+         "startOffset": 4,
+         "endOffset": 22
+        },
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "c",
+             "pos": {
+              "startLine": 6,
+              "endLine": 6,
+              "startColumn": 3,
+              "endColumn": 4,
+              "startOffset": 21,
+              "endOffset": 22
+             }
+            }
+           ],
+           "pos": {
+            "startLine": 6,
+            "endLine": 6,
+            "startColumn": 3,
+            "endColumn": 4,
+            "startOffset": 21,
+            "endOffset": 22
+           }
+          }
+         ],
+         "pos": {
+          "startLine": 6,
+          "endLine": 6,
+          "startColumn": 1,
+          "endColumn": 4,
+          "startOffset": 19,
+          "endOffset": 22
+         }
+        }
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "k",
+        "pos": {
+         "startLine": 5,
+         "endLine": 5,
+         "startColumn": 1,
+         "endColumn": 5,
+         "startOffset": 14,
+         "endOffset": 18
+        }
+       }
+      ],
+      "pos": {
+       "startLine": 1,
+       "endLine": 6,
+       "startColumn": 1,
+       "endColumn": 4,
+       "startOffset": 0,
+       "endOffset": 22
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8557",
+   "clauses": [
+    "C2-A-082",
+    "C2-B-138"
+   ],
+   "why": "C2-A-082: below a quote a child of the quote's open leaf or of the quote. C2-B-138: The comment of a comment-only line, and a comment that stands alone after a marker or a quote mark, is a child of the open leaf when one is open, and otherwise a comment node of the innermost open container, whatever the line's indent.",
+   "summary": "below a quote fence that ends in a list the comment keeps its place between the closer and the caption (carve-js#6740)",
+   "kind": "format",
+   "input": "::: >\n- x\n:::\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "carve": "::: >\n- x\n:::\n%% k\n^ c\n"
+   },
+   "from": []
   }
 ]
 }

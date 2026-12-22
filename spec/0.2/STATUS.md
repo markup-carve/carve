@@ -1414,3 +1414,7 @@ CC-8514 to CC-8526 pin the tickets [#8420](https://github.com/markup-carve/carve
 ## Engine gaps for joined text losses, extension languages and joining characters
 
 CC-8527 to CC-8541 pin the tickets [#8434](https://github.com/markup-carve/carve/issues/8434), [#8438](https://github.com/markup-carve/carve/issues/8438), [#8450](https://github.com/markup-carve/carve/issues/8450), [#8453](https://github.com/markup-carve/carve/issues/8453), [#8460](https://github.com/markup-carve/carve/issues/8460), [#8461](https://github.com/markup-carve/carve/issues/8461), [#8463](https://github.com/markup-carve/carve/issues/8463) and [#8464](https://github.com/markup-carve/carve/issues/8464). Each ticket lists the engines that still differ. carve-js changes with [carve-js#6737](https://github.com/markup-carve/carve-js/pull/6737).
+
+## Engine gaps for the comment above the caption of a quote
+
+CC-8545 to CC-8547 pin [#8511](https://github.com/markup-carve/carve/issues/8511), which lists the engines that still differ. CC-8557 pins the comment below a quote fence that ends in a list, where carve-rs refuses to format ([carve-rs#6162](https://github.com/markup-carve/carve-rs/issues/6162)). CC-8548 pins a plus region whose target opens at a bare quote mark, and CC-8549 the end of an unclosed div around a captioned code block. carve-js changes with [carve-js#6740](https://github.com/markup-carve/carve-js/pull/6740).
