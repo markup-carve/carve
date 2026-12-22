@@ -148312,7 +148312,6 @@
   {
    "id": "CC-8502",
    "clauses": [
-    "C2-B-165",
     "C2-W-139"
    ],
    "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
