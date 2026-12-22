@@ -146085,6 +146085,54 @@
    "from": []
   },
   {
+   "id": "CC-8456",
+   "clauses": [
+    "C2-W-125",
+    "C2-W-075"
+   ],
+   "why": "C2-W-125: Six: where a text character directly behind a node would lengthen that node, it gets the backslash",
+   "summary": "A mark behind a collapsed reference takes no backslash, as it cannot lengthen the reference (carve-rs#6126)",
+   "kind": "format",
+   "input": "^[\\[[^[]][]!\n",
+   "options": {},
+   "expected": {
+    "carve": "^[\\[[^[]][]!\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8457",
+   "clauses": [
+    "C2-W-125",
+    "C2-W-088"
+   ],
+   "why": "C2-W-125: Six: where a text character directly behind a node would lengthen that node, it gets the backslash",
+   "summary": "Text behind a run of two dashes leaves a literal inline-note opener bare (carve-rs#6140)",
+   "kind": "format",
+   "input": "^[a ----\\>\n",
+   "options": {},
+   "expected": {
+    "carve": "^[a ----\\>\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8458",
+   "clauses": [
+    "C2-I-115",
+    "C2-I-117"
+   ],
+   "why": "C2-I-115: Only replaced runs take part in the match: `->`, `<-` and `=>` take no characters, so `->=` holds the text `-` and the sign for `>=`.",
+   "summary": "A comparison sign forms behind `<-` (carve-rs#6145)",
+   "kind": "render",
+   "input": "a <->= b\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a &lt;-≥ b</p>"
+   },
+   "from": []
+  },
+  {
    "id": "CC-8413",
    "clauses": [
     "C2-W-125",
