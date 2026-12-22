@@ -148382,6 +148382,360 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8514",
+   "clauses": [
+    "C2-W-138",
+    "C2-T-020",
+    "C2-B-122"
+   ],
+   "why": "C2-W-138: An entry of a run on source carries that range, in the render-loss channel too, and its path, where it has one, names the node that holds the construct.",
+   "summary": "a finding on the opener of a block that an extension claims names that block (carve#8420)",
+   "kind": "lint",
+   "input": ":::details!\n:::",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "channel": "parse",
+      "severity": "warning",
+      "path": "/children/0",
+      "line": 1,
+      "column": 11,
+      "endLine": 1,
+      "endColumn": 12,
+      "range": {
+       "startOffset": 10,
+       "endOffset": 11
+      },
+      "messageWhen": "further words after a raw format, div name (including a tab before later words) or sigil, a title after a label, a spaced brace block, an attribute block that does not end the opener, or a character glued to a type that is no valid attribute block"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8515",
+   "clauses": [
+    "C2-W-157",
+    "C2-W-140",
+    "C2-A-158"
+   ],
+   "why": "C2-W-157: A line record names the leaf block of the line: the block with inline content that holds it, which for a caption is the paragraph inside it (C2-A-081), a verbatim leaf, or the `table_row` of a line of a pipe table.",
+   "summary": "a tag in a cell that a continuation row joined is reported at its row (carve#8433)",
+   "kind": "lint",
+   "input": "|<x>|\n+x|",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "bare-html-tag",
+      "channel": "lint",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0",
+      "line": 1,
+      "column": 2,
+      "endLine": 1,
+      "endColumn": 5,
+      "range": {
+       "startOffset": 1,
+       "endOffset": 4
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8516",
+   "clauses": [
+    "C2-W-157",
+    "C2-W-140",
+    "C2-A-158"
+   ],
+   "why": "C2-W-157: A line record names the leaf block of the line: the block with inline content that holds it, which for a caption is the paragraph inside it (C2-A-081), a verbatim leaf, or the `table_row` of a line of a pipe table.",
+   "summary": "a tag in the second cell of a joined row is reported at its row (carve#8433)",
+   "kind": "lint",
+   "input": "||<x>|\n+|x|",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "bare-html-tag",
+      "channel": "lint",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0",
+      "line": 1,
+      "column": 3,
+      "endLine": 1,
+      "endColumn": 6,
+      "range": {
+       "startOffset": 2,
+       "endOffset": 5
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8517",
+   "clauses": [
+    "C2-W-157",
+    "C2-W-140",
+    "C2-A-158"
+   ],
+   "why": "C2-W-157: A line record names the leaf block of the line: the block with inline content that holds it, which for a caption is the paragraph inside it (C2-A-081), a verbatim leaf, or the `table_row` of a line of a pipe table.",
+   "summary": "a double star pair in a joined cell is reported at its source, on the cell paragraph (carve#8433)",
+   "kind": "lint",
+   "input": "|**x**|\n+x|",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-strong-double-star",
+      "channel": "lint",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0",
+      "line": 1,
+      "column": 2,
+      "endLine": 1,
+      "endColumn": 7,
+      "range": {
+       "startOffset": 1,
+       "endOffset": 6
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8518",
+   "clauses": [
+    "C2-W-146",
+    "C2-A-158"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "the writer escapes a reported tag in a joined cell (carve#8433)",
+   "kind": "format",
+   "input": "|<x>|\n+x|",
+   "options": {},
+   "expected": {
+    "carve": "| \\<x> |\n+ x |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8519",
+   "clauses": [
+    "C2-W-146",
+    "C2-A-158"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "the writer escapes a reported tag in the second cell of a joined row (carve#8433)",
+   "kind": "format",
+   "input": "||<x>|\n+|x|",
+   "options": {},
+   "expected": {
+    "carve": "| | \\<x> |\n+ | x |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8520",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-022",
+    "C2-W-117",
+    "C2-W-158"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010).",
+   "summary": "a no-break space before a final CR is lost with the CR (carve#8439)",
+   "kind": "format",
+   "input": "\\ \r",
+   "options": {},
+   "expected": {
+    "carve": " \n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8521",
+   "clauses": [
+    "C2-B-010",
+    "C2-W-016",
+    "C2-W-022",
+    "C2-W-117"
+   ],
+   "why": "C2-B-010: A line ends at LF, a CR directly before that LF is not part of the line, and a lone CR is not a line end.",
+   "summary": "a no-break space before a CR and a CRLF is lost with that CR (carve#8439)",
+   "kind": "format",
+   "input": "\\ \r\r\n",
+   "options": {},
+   "expected": {
+    "carve": " \n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8522",
+   "clauses": [
+    "C2-B-236",
+    "C2-W-138"
+   ],
+   "why": "C2-B-236: The value is the rest of the line after that space and holds a character other than a space or a tab; it is read once as the inline content of that one line (C2-I-002), and the line below never continues it.",
+   "summary": "a form feed is the value of a snippet definition with an id (carve#8445)",
+   "kind": "lint",
+   "input": "{$v #i}: \f",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "snippet-definition-id",
+      "channel": "lint",
+      "severity": "warning",
+      "path": "/children/0",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 9,
+      "range": {
+       "startOffset": 0,
+       "endOffset": 8
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8523",
+   "clauses": [
+    "C2-B-236",
+    "C2-W-138"
+   ],
+   "why": "C2-B-236: The value is the rest of the line after that space and holds a character other than a space or a tab; it is read once as the inline content of that one line (C2-I-002), and the line below never continues it.",
+   "summary": "a vertical tab is the value of a snippet definition with an id (carve#8445)",
+   "kind": "lint",
+   "input": "{$v #i}: \u000b",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "snippet-definition-id",
+      "channel": "lint",
+      "severity": "warning",
+      "path": "/children/0",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 9,
+      "range": {
+       "startOffset": 0,
+       "endOffset": 8
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8524",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "a slash before a word and an em space takes a backslash, as lint reports it (carve#8491)",
+   "kind": "format",
+   "input": "/a ",
+   "options": {},
+   "expected": {
+    "carve": "\\/a \n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8525",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "a slash behind an em space stays bare, as lint reports nothing (carve#8491)",
+   "kind": "format",
+   "input": "x /a b",
+   "options": {},
+   "expected": {
+    "carve": "x /a b\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8526",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "a colon run before a no-break space takes a backslash, as lint reports it (carve#8491)",
+   "kind": "format",
+   "input": "::: ",
+   "options": {},
+   "expected": {
+    "carve": "\\::: \n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
