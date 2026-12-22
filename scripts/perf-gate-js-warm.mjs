@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Render WARM, then SOURCE if given, in one process, printing the last output.
-// The gate subtracts a WARM-only run from a WARM + SOURCE run, so startup,
-// module compilation and first-call work cancel and one warm call remains.
+// Render WARM, then each SOURCE, in one process, printing the last output.
+// The gate subtracts a WARM-only run from a WARM + SOURCE... run, so startup,
+// module compilation and first-call work cancel and the warm calls remain.
 import { pathToFileURL } from 'node:url'
 
-const [, , cliPath, warmPath, inputPath] = process.argv
-if (!cliPath || !warmPath) throw new Error('usage: perf-gate-js-warm CLI WARM [SOURCE]')
+const [, , cliPath, warmPath, ...inputPaths] = process.argv
+if (!cliPath || !warmPath) throw new Error('usage: perf-gate-js-warm CLI WARM [SOURCE...]')
 const { main } = await import(pathToFileURL(cliPath).href)
 if (typeof main !== 'function') throw new Error(`${cliPath} does not export main`)
 
@@ -15,7 +15,7 @@ process.stdout.write = chunk => {
   output += chunk
   return true
 }
-for (const path of inputPath ? [warmPath, inputPath] : [warmPath]) {
+for (const path of [warmPath, ...inputPaths]) {
   output = ''
   process.argv = [process.execPath, cliPath, path]
   const status = main()

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Instruction-count gate for the long construct families shared with nightly fuzz.
 // Each engine receives a file path. PHP and Rust subtract process startup
-// measured on an empty file. JS reports one warm call instead (jsWarmCell):
+// measured on an empty file. JS reports a warm call instead (jsWarmCell):
 // its startup is ~1G instructions and varies by millions, and JIT tier-up
 // makes a call's cost depend on how often the code ran before.
 import { spawnSync } from 'node:child_process'
@@ -16,6 +16,16 @@ export const SIZES = [2048, 8192, 32768]
 export const GROWTH_LIMIT = 4.8
 export const OPERATION = 'render'
 export const JS_COLD_SIGNAL = 50_000_000
+// Two JS runs of ~700M instructions can differ by ~0.5M for reasons other than
+// the calls, and one collection costs ~8M. A cell repeats its call until the
+// calls add up to JS_CELL_SIGNAL, and reports the average.
+export const JS_CELL_SIGNAL = 250_000_000
+export const JS_CELL_MAX_CALLS = 64
+export function jsCellCalls(largestInstructions, size) {
+  const estimate = largestInstructions * size / SIZES.at(-1)
+  if (estimate <= 0) return JS_CELL_MAX_CALLS
+  return Math.min(JS_CELL_MAX_CALLS, Math.max(1, Math.ceil(JS_CELL_SIGNAL / estimate)))
+}
 // --predictable makes V8 single-threaded and deterministic (otherwise a run
 // varies by ~5M instructions). --jitless keeps tier-up from moving a call's
 // cost by up to 2x with call count and code layout; interpreted counts track
@@ -138,18 +148,28 @@ function option(name, fallback) {
   return arg ? arg.slice(name.length + 3) : fallback
 }
 
-// One warm JS call: render the family's smallest document, then the cell's
-// document, and subtract a run that renders only the smallest document. That
-// run is the same for every size, so it is measured once per family.
-function jsWarmCell(run, warm, file, counter, directory) {
+// The average warm JS call: render the family's smallest document, then the
+// cell's document `calls` times, and subtract a run that renders only the
+// smallest document. That run is the same for every size, so it is measured
+// once per family.
+function jsWarmCell(run, warm, file, calls, counter, directory) {
   run.warmOnly ??= measure(run.command, warm, counter, directory).instructions
-  const after = measure(run.command, warm, counter, directory, [file])
-  return { instructions: after.instructions - run.warmOnly, output: after.output }
+  const after = measure(run.command, warm, counter, directory, Array(calls).fill(file))
+  return { instructions: Math.round((after.instructions - run.warmOnly) / calls), output: after.output }
+}
+
+// Both versions of a family use the same call counts, taken from one call of
+// main on the largest document. A run that fails is reported by its own cell.
+function jsFamilyCalls(run, files, counter, directory) {
+  let largest = Infinity
+  try { largest = jsWarmCell(run, files[SIZES[0]], files[SIZES.at(-1)], 1, counter, directory).instructions }
+  catch {}
+  return Object.fromEntries(SIZES.map(size => [size, jsCellCalls(largest, size)]))
 }
 
 function measureCell(run, files, size, counter, directory) {
   const file = files[size]
-  if (run.engine === 'js') return jsWarmCell(run, files[SIZES[0]], file, counter, directory)
+  if (run.engine === 'js') return jsWarmCell(run, files[SIZES[0]], file, run.calls[size], counter, directory)
   const raw = measure(run.command, file, counter, directory)
   return { instructions: workInstructions(raw.instructions, run.baseline), rawInstructions: raw.instructions, output: raw.output }
 }
@@ -230,7 +250,8 @@ async function main() {
       report.limits.releaseRatioByEngine[engine] = releaseRatio
       const runs = Object.fromEntries(['main', 'release'].map(version =>
         [version, { engine, command: commands[engine][version], baseline: baselines[`${engine}.${version}`] }]))
-      const row = { family, engine, bytes: {}, main: {}, mainAdjusted: {}, mainRaw: {}, release: {}, releaseParse: {}, accounting: {}, limit: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [] }
+      if (engine === 'js') runs.release.calls = runs.main.calls = jsFamilyCalls(runs.main, files, counter, directory)
+      const row = { family, engine, bytes: {}, calls: runs.main.calls, main: {}, mainAdjusted: {}, mainRaw: {}, release: {}, releaseParse: {}, accounting: {}, limit: {}, ratio: {}, sameOutput: {}, failures: [], baselineUnavailable: [] }
       for (const size of SIZES) {
         row.bytes[size] = Buffer.byteLength(readFileSync(files[size]))
         if (engine === 'php') {
