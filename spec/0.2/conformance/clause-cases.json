@@ -148975,11 +148975,12 @@
   {
    "id": "CC-8529",
    "clauses": [
-    "C2-X-027"
+    "C2-A-037",
+    "C2-X-024"
    ],
-   "why": "C2-X-027: writes the extension node's attributes in the core attribute form.",
-   "summary": "the empty language of a claimed inline extension is written behind it (carve#8434)",
-   "kind": "format",
+   "why": "C2-X-024: plus the core node's attributes on the extension node.",
+   "summary": "the empty language of a claimed inline extension stands on the extension node (carve#8434)",
+   "kind": "parse",
    "input": ":wiki[x]{:}\n",
    "options": {
     "extensions": [
@@ -148987,7 +148988,34 @@
     ]
    },
    "expected": {
-    "carve": ":wiki[x]{:}\n"
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "children": [],
+        "props": {
+         "target": "x"
+        },
+        "fallback": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "x"
+        },
+        "lang": ""
+       }
+      ]
+     }
+    ]
    },
    "from": []
   },
