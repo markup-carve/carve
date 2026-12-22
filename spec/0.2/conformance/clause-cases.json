@@ -149965,6 +149965,46 @@
     "carve": "::: >\n- x\n:::\n%% k\n^ c\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8558",
+   "clauses": [
+    "C2-I-032",
+    "C2-I-035",
+    "C2-W-088",
+    "C2-W-125"
+   ],
+   "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash",
+   "summary": "a brace that swallows a code span behind a dash takes the backslash (carve#8435)",
+   "kind": "format",
+   "input": "--{k=\\[`}`",
+   "options": {},
+   "expected": {
+    "carve": "--\\{k=[`}`\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8559",
+   "clauses": [
+    "C2-I-032",
+    "C2-I-035",
+    "C2-W-088",
+    "C2-W-125"
+   ],
+   "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash",
+   "summary": "a brace that swallows a code span behind an ellipsis takes the backslash (carve#8435)",
+   "kind": "format",
+   "input": "...{k=\\*`}`",
+   "options": {},
+   "expected": {
+    "carve": "...\\{k=*`}`\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
