@@ -146402,6 +146402,60 @@
    "from": []
   },
   {
+   "id": "CC-8511",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-084"
+   ],
+   "why": "C2-W-088: A construct that opens on a node's own opener is that node, even when it ends elsewhere: C2-W-125 repairs the missing node.",
+   "summary": "a strong of a code span that reads as an abbreviation definition takes one backslash and no braces (carve-rs#6143)",
+   "kind": "format",
+   "input": "*[e]\\: `c`*\n",
+   "options": {},
+   "expected": {
+    "carve": "*\\[e]: `c`*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8512",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-084"
+   ],
+   "why": "C2-W-088: A construct that opens on a node's own opener is that node, even when it ends elsewhere: C2-W-125 repairs the missing node.",
+   "summary": "a strong across two lines that reads as an abbreviation definition takes one backslash and no braces (carve-rs#6143)",
+   "kind": "format",
+   "input": "*[e]\\: x\ny*\n",
+   "options": {},
+   "expected": {
+    "carve": "*\\[e]: x\ny*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8513",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-084"
+   ],
+   "why": "C2-W-088: A construct that opens on a node's own opener is that node, even when it ends elsewhere: C2-W-125 repairs the missing node.",
+   "summary": "a link definition on the line behind a strong that reads as an abbreviation definition takes its own backslash (carve-rs#6143)",
+   "kind": "format",
+   "input": "*[e]\\: x*\n[i]: b\n",
+   "options": {},
+   "expected": {
+    "carve": "*\\[e]: x*\n\\[i]: b\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
    "id": "CC-8451",
    "clauses": [
     "C2-W-161",
