@@ -34,7 +34,22 @@
   "pending": {
     "js": [
       "format/pack/combined-01.json/combined-01937804ff13",
-      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
+      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html",
+      "format/pack/guards-01.json/guards-204ff6c33b47",
+      "format/pack/guards-01.json/guards-4a7b1e167c89",
+      "format/pack/guards-01.json/guards-780fad1838c4",
+      "format/pack/guards-01.json/guards-7f3160204efd",
+      "format/pack/guards-01.json/guards-93de5c4712a5",
+      "format/pack/guards-01.json/guards-d95f6be0d58e",
+      "format/pack/guards-01.json/guards-e53b08bc818d",
+      "format/pack/inline-01.json/inline-419601d8ce55",
+      "format/pack/inline-01.json/inline-695a45823252",
+      "format/pack/inline-01.json/inline-942c657582d4",
+      "format/pack/inline-01.json/inline-c53f5239a1dc",
+      "format/pack/inline-01.json/inline-e6745c45c974",
+      "import/pack/guards-01.json/guards-204ff6c33b47/rendered-html",
+      "import/pack/inline-01.json/inline-419601d8ce55/rendered-html",
+      "import/pack/inline-01.json/inline-942c657582d4/rendered-html"
     ],
     "php": [],
     "rs": [
