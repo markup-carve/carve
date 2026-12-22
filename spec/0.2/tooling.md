@@ -411,9 +411,10 @@ These flags are outside this specification (C2-T-003): an engine that offers one
 | `--directory` | path | `import` | `carve-js`, `carve-php`, `carve-rs` | imports a Markdown directory into the directory of `--output` (C2-M-100) |
 | `--highlight` | switch | `import` | `carve-js`, `carve-php` | reads `==text==` as a highlight on `--from markdown` and `gfm` |
 | `--math` | switch | `import` | `carve-js`, `carve-php`, `carve-rs` | reads dollar math on `--from markdown` and `gfm` |
+| `--option` | option, repeatable | `ast`, `diagnostics`, `flatten`, `fmt`, `lint`, `migrate-ast`, `render` | `carve-php` | sets the option `NAME` of the library to a JSON value, written `NAME=JSON`; a name given twice takes its last value |
 | `--quote-locale` | string | `render` | `carve-rs` | registers `carve.smartQuotes` with that `locale` (C2-X-075) |
 | `--strip-authored-style` | switch | `render` | `carve-php` | omits authored `style` attributes from the HTML |
-| `--superscript` | switch | `import` | `carve-js` | reads `^text^` as a superscript on `--from markdown` and `gfm` |
+| `--superscript` | switch | `import` | `carve-js`, `carve-php` | reads `^text^` as a superscript on `--from markdown` and `gfm` |
 | `--to` | `html`, `markdown`, `plain`, `ansi` | `render` | `carve-js`, `carve-php`, `carve-rs` | the output: HTML, or the Markdown, plain-text or ANSI export |
 | `--xhtml` | switch | `render` | `carve-php` | writes void elements in XHTML form; `-x` is the same |
 

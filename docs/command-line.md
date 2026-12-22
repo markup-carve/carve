@@ -48,7 +48,7 @@ carve import --from gfm README.md > README.crv
 
 Without `--from`, the command stops with a usage error and status 2. HTML import accepts `--adapter` (default `generic`), `--list-table` and `--raw-html` (both off by default). BBCode refuses these flags.
 
-All three engines offer `--math` for Markdown and GFM. To convert a folder, use `carve import --from gfm --directory SOURCE --output TARGET`. JavaScript and PHP also offer `--highlight` and `--superscript`. PHP adds `--abbreviations`. The PHP importer accepts `--superscript` even though its `import --help` omits it. See [Format conversion](./format-bridges) for library options.
+All three engines offer `--math` for Markdown and GFM. To convert a folder, use `carve import --from gfm --directory SOURCE --output TARGET`. JavaScript and PHP also offer `--highlight` and `--superscript`. PHP adds `--abbreviations`. See [Format conversion](./format-bridges) for library options.
 
 ## Turn on features and profiles
 
@@ -91,7 +91,7 @@ Use these flags to control HTML output and heading ids.
 | `--soft-break newline`, `space` or `br` | `newline` | Render a soft line break as a line feed, a space or `<br>`. |
 | `--raw-html` / `--no-raw-html` | off | Let explicit raw HTML through or keep it escaped. |
 
-Use JSON objects for `--labels` (generated text), `--symbols` (symbol replacements), `--social` (mention and tag links) and `--url-policy` (allowed or denied URL schemes). By default the renderer uses English labels, no custom symbols or social links, and the [standard URL policy](./security). PHP also offers `--xhtml` and `--strip-authored-style`. Its `--option NAME=JSON` syntax lets you set a named option, for example `carve render --option sections=false page.crv`. The PHP import command has its own flags and rejects `--option`.
+Use JSON objects for `--labels` (generated text), `--symbols` (symbol replacements), `--social` (mention and tag links) and `--url-policy` (allowed or denied URL schemes). By default the renderer uses English labels, no custom symbols or social links, and the [standard URL policy](./security). PHP also offers `--xhtml` and `--strip-authored-style`. Its `--option NAME=JSON` syntax lets you set a named option, for example `carve render --option sections=false page.crv`. The PHP `import` and `merge` commands reject `--option`.
 
 For example, `carve render --no-sections --source-lines page.crv` writes source lines on paragraphs and headings without section wrappers. The [static rendering recipes](./static-rendering-recipes) explain heading shifts and soft breaks; [Security](./security) explains raw HTML and URL policy.
 

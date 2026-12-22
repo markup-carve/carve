@@ -310,9 +310,14 @@
               "switch",
               "enum",
               "path",
-              "string"
+              "string",
+              "option"
             ],
-            "description": "As for a row of `flags`."
+            "description": "As for a row of `flags`; `option`: one `NAME=JSON` pair, the name of a library option and its JSON value."
+          },
+          "repeatable": {
+            "const": true,
+            "description": "The flag may be given more than once. For an `option` flag, a name given twice takes its last value."
           },
           "values": {
             "type": "array",
