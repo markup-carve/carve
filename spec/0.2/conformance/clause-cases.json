@@ -145785,6 +145785,74 @@
     "html": "<p>One</p>\n<p>Body</p>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8394",
+   "clauses": [
+    "C2-B-249"
+   ],
+   "why": "C2-B-249: A member line whose virtual reading places it in the target or its descendant also belongs to the region.",
+   "summary": "a description line stays with its term in a description list attached by a marker-line plus (carve-php#7581)",
+   "kind": "render",
+   "input": "- +\n:: x\n: y\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <dl>\n      <dt>x</dt>\n      <dd>y</dd>\n    </dl>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8395",
+   "clauses": [
+    "C2-B-004",
+    "C2-B-154"
+   ],
+   "why": "C2-B-004: A leading tab advances the column to the next multiple of 4, for counting only: the bytes are kept as written, also in code. C2-B-154: A heading holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "a line at the column of a heading behind a space and a tab does not continue the heading (carve-php#7612)",
+   "kind": "render",
+   "input": "- \t= a\n\tb\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <h1 id=\"a\">a</h1>\n    <p>b</p>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8396",
+   "clauses": [
+    "C2-B-029",
+    "C2-B-004"
+   ],
+   "why": "C2-B-029: The content of a fence, the body of a code fence or a comment block, is stripped by at most the indent of its opener, also where the comment block stands in a line block (C2-B-123). C2-B-004: A leading tab advances the column to the next multiple of 4, for counting only: the bytes are kept as written, also in code.",
+   "summary": "a comment block behind a space and a tab strips its opener column from the body through the tab (carve-php#7612)",
+   "kind": "parse",
+   "input": "- \t%%%\n\ta\n\t%%%\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "form": "block",
+          "type": "comment",
+          "value": "a"
+         }
+        ],
+        "type": "list_item"
+       }
+      ],
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "spacing": "tight",
+      "type": "list"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
