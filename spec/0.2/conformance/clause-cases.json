@@ -148738,6 +148738,168 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8501",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A byte order mark behind a colon is no caption gap (carve#8452)",
+   "kind": "lint",
+   "input": "||\n:﻿a",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8502",
+   "clauses": [
+    "C2-W-139"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A next line character behind a colon is no caption gap (carve#8452)",
+   "kind": "lint",
+   "input": "||\n:a",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8503",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A byte order mark between a caption word and its colon is no gap (carve#8452)",
+   "kind": "lint",
+   "input": "||\nTable﻿:",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8504",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A tab behind a colon is a caption gap, and a byte order mark behind it is text (carve#8452)",
+   "kind": "lint",
+   "input": "||\n:\t﻿",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "caption-looking-paragraph",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 2
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8505",
+   "clauses": [
+    "C2-B-175",
+    "C2-I-075",
+    "C2-W-107"
+   ],
+   "why": "C2-B-175: A continuation row starts with `+` and ends with a pipe and trailing spaces and tabs, directly below a row or a continuation row. C2-I-075: Resolution reads the definition values later. C2-W-107: A source shape counts only where the parse reads it as the construct a catalog row names.",
+   "summary": "A reference in a continuation row resolves, so neither it nor its definition is reported (carve#8454)",
+   "kind": "lint",
+   "input": "||\n+[x]|\n[x]: u\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8506",
+   "clauses": [
+    "C2-B-175",
+    "C2-I-075",
+    "C2-W-107"
+   ],
+   "why": "C2-B-175: A continuation row starts with `+` and ends with a pipe and trailing spaces and tabs, directly below a row or a continuation row. C2-I-075: Resolution reads the definition values later. C2-W-107: A source shape counts only where the parse reads it as the construct a catalog row names.",
+   "summary": "A reference in the first line of a joined cell resolves in every reference form (carve#8454)",
+   "kind": "lint",
+   "input": "|a [v] [w][] [t][x] ![y]|\n+b|\n\n[v]: u\n\n[w]: u\n\n[x]: u\n\n[y]: u\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8507",
+   "clauses": [
+    "C2-B-175",
+    "C2-B-184"
+   ],
+   "why": "C2-B-175: A continuation row starts with `+` and ends with a pipe and trailing spaces and tabs, directly below a row or a continuation row. C2-B-184: The cell holds the nodes of its fragments in order, with one space of text between two fragments",
+   "summary": "Footnotes in joined cells are numbered cell by cell (carve#8454)",
+   "kind": "render",
+   "input": "|a|b[^y]|\n+[^x]|c^[z]|\n\n[^x]: u\n\n[^y]: v\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a <a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></td><td>b<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a> c<a id=\"fnref3\" href=\"#fn3\" role=\"doc-noteref\"><sup>3</sup></a></td></tr>\n  </tbody>\n</table>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>u<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>v<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn3\">\n      <p>z<a href=\"#fnref3\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8508",
+   "clauses": [
+    "C2-N-061",
+    "C2-N-086"
+   ],
+   "why": "C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning. C2-N-086: Every Carve include that the expansion accepted is linted with every rule and with the options of the top-level document, over the source the expansion parsed",
+   "summary": "A section that is not found reports nothing from inside its file (carve#8389)",
+   "kind": "lint",
+   "input": "{{ a#i }}",
+   "files": {
+    "a": {
+     "text": "```"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-section",
+      "severity": "warning",
+      "channel": "parse",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 10,
+      "path": "/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }

@@ -6,6 +6,10 @@ Carve 0.2.0 was released on 4 December 2026. The text of `spec/0.2/` at tag `0.2
 
 **Ruling of 22 December 2026, maintainer, [carve#8476](https://github.com/markup-carve/carve/issues/8476).** A plus ends a code fence or comment block that opened left of its item's content column (C2-B-256). Read on, every line of the body would hold prefix spaces that stand nowhere in the source.
 
+## Engine gaps for lint gaps and joined table rows
+
+For [#8452](https://github.com/markup-carve/carve/issues/8452), the pinned JavaScript and PHP linters read the byte order mark as a gap in CC-8501, CC-8503 and CC-8504, and the pinned Rust linter reports the next line character in CC-8502. The pinned PHP engine does not resolve references and footnotes in a row that a continuation row joined, see CC-8505 to CC-8507 and [#8454](https://github.com/markup-carve/carve/issues/8454). It also reports the findings of a file whose section lookup failed in CC-8508, see [#8389](https://github.com/markup-carve/carve/issues/8389).
+
 ## Engine gaps for unread shortcuts
 
 The pinned JavaScript and Rust writers reject the supplied AST version in CC-8295 and CC-8296. The pinned PHP writer escapes both brackets and omits the loss. C2-W-124 places it at the missing link in [carve-js#6647](https://github.com/markup-carve/carve-js/issues/6647) and [carve-php#7539](https://github.com/markup-carve/carve-php/issues/7539).
