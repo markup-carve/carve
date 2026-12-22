@@ -148949,7 +148949,48 @@
     ]
    },
    "expected": {
-    "html": "<figure lang=\"fr\">\n  <pre><code class=\"language-math\">x\n</code></pre>\n  <figcaption>c</figcaption>\n</figure>"
+    "html": "<figure lang=\"fr\">\n  <pre><code class=\"language-math\">x\n</code></pre>\n  <figcaption>c</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.mathBlock",
+      "version": "1",
+      "children": [],
+      "payload": [
+       {
+        "format": "application/x-tex",
+        "value": "x\n"
+       }
+      ],
+      "fallback": [
+       {
+        "type": "code_block",
+        "value": "x\n",
+        "syntax": "math",
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "c"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "source": {
+       "form": "fence",
+       "name": "math",
+       "body": "x\n"
+      },
+      "lang": "fr"
+     }
+    ]
    },
    "from": []
   },
@@ -148959,7 +149000,7 @@
     "C2-X-027"
    ],
    "why": "C2-X-027: writes the extension node's attributes in the core attribute form.",
-   "summary": "the empty language of a claimed fence is written above it (carve#8434)",
+   "summary": "the empty language of a claimed fence is written above it without a loss (carve#8434)",
    "kind": "format",
    "input": "{:}\n```math\n```\n^ x\n",
    "options": {
@@ -148968,7 +149009,9 @@
     ]
    },
    "expected": {
-    "carve": "{:}\n```math\n```\n^ x\n"
+    "carve": "{:}\n```math\n```\n^ x\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
    },
    "from": []
   },
