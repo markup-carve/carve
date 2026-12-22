@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, openSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
-import { JS_NODE_FLAGS } from '../scripts/perf-gate.mjs'
+import { JS_CELL_MAX_CALLS, JS_NODE_FLAGS, jsCellCalls } from '../scripts/perf-gate.mjs'
 
 const harness = resolve('scripts/perf-gate-js-warm.mjs')
 const directory = mkdtempSync(join(tmpdir(), 'perf-gate-js-warm-'))
@@ -54,4 +54,19 @@ test('the warm harness fails when the output cannot be written', { skip: !exists
   })
   assert.notEqual(result.status, 0)
   assert.match(result.stderr, /ENOSPC/)
+})
+
+test('the warm harness renders every document it is given', () => {
+  const counting = join(directory, 'counting.mjs')
+  writeFileSync(counting, 'let calls = 0\nexport function main() { process.stdout.write(`${++calls}`); return 0 }\n')
+  const files = ['warm', 'cell', 'cell', 'cell'].map(file => join(directory, file))
+  assert.equal(spawnSync('node', [...JS_NODE_FLAGS, harness, counting, ...files], { encoding: 'utf8' }).stdout, '4')
+})
+
+test('cheap cells repeat the call until the gate can resolve it', () => {
+  assert.equal(jsCellCalls(1_056_000_000, 32768), 1)
+  assert.equal(jsCellCalls(585_000_000, 8192), 2)
+  assert.equal(jsCellCalls(585_000_000, 2048), 7)
+  for (const cost of [5_600_000, 0, -100_000]) assert.equal(jsCellCalls(cost, 2048), JS_CELL_MAX_CALLS)
+  assert.equal(jsCellCalls(Infinity, 2048), 1)
 })
