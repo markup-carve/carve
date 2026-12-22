@@ -147998,6 +147998,299 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8482",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored paragraph keeps its leading pipe bare (carve#8490)",
+   "kind": "format",
+   "input": "| a\n\\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "| a\n\\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8483",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored heading keeps the leading pipe of its second line bare (carve#8490)",
+   "kind": "format",
+   "input": "= x\n  | \\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "= x\n  | \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8484",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored line of a line block keeps its leading pipe bare (carve#8490)",
+   "kind": "format",
+   "input": "::: |\n| \\---->\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n| \\---->\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8485",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored caption keeps the leading pipe of its second line bare (carve#8490)",
+   "kind": "format",
+   "input": "| a |\n^ x\n  | \\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "| a |\n^ x\n  | \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8486",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "an authored backslash before the leading pipe of a restored paragraph stays (carve#8490)",
+   "kind": "format",
+   "input": "\\| \\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "\\| \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8487",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "lint reports the leading pipe of a line block line that fmt keeps (carve#8490)",
+   "kind": "lint",
+   "input": "::: |\n| \\---->\n:::\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-shaped-paragraph",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8488",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "lint reports the leading pipe of a caption line that fmt keeps (carve#8490)",
+   "kind": "lint",
+   "input": "| a |\n^ x\n  | \\---->\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-shaped-paragraph",
+      "line": 3,
+      "column": 3,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8489",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored caret line without a final line feed keeps its caret bare (carve#8421)",
+   "kind": "format",
+   "input": "^ \\---->",
+   "options": {},
+   "expected": {
+    "carve": "^ \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8490",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored caret line before an escaped equals-sign arrow keeps its caret bare (carve#8421)",
+   "kind": "format",
+   "input": "^ \\====>\n",
+   "options": {},
+   "expected": {
+    "carve": "^ \\====>\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8491",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-069",
+    "C2-W-125"
+   ],
+   "why": "C2-W-088: where that parse shows a bare pair's own delimiter in its content pairing, or its content reading on past it, write that pair braced and parse the bare text again, and take that parse as the bare parse where it reads back or still reports a kind or asks for a form",
+   "summary": "an emphasis of a brace and two slashes is braced (carve#8499)",
+   "kind": "import",
+   "html": "<p><em>{//</em></p>",
+   "options": {},
+   "expected": {
+    "carve": "{/\\{///}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8492",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-069",
+    "C2-W-125"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "the brace behind a braced emphasis that holds a braced opener takes no backslash (carve#8499)",
+   "kind": "import",
+   "html": "<p><em>{/ x</em>}</p>",
+   "options": {},
+   "expected": {
+    "carve": "{/\\{/ x/}}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8493",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-125",
+    "C2-I-048"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written",
+   "summary": "an emphasis of a braced opener before a word character is braced and escapes only the brace (carve#8499)",
+   "kind": "import",
+   "html": "<p><em>{/</em>x</p>",
+   "options": {},
+   "expected": {
+    "carve": "{/\\{//}x\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8494",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-069",
+    "C2-W-125"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "the slash behind an emphasis of two braced openers takes no backslash (carve#8499)",
+   "kind": "import",
+   "html": "<p><em>{/{/</em>/}</p>",
+   "options": {},
+   "expected": {
+    "carve": "{/\\{/\\{//}/}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8495",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-069",
+    "C2-W-125"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "the brace behind an emphasis of two braced openers takes no backslash (carve#8499)",
+   "kind": "import",
+   "html": "<p><em>{/{/</em>}/ A</p>",
+   "options": {},
+   "expected": {
+    "carve": "{/\\{/\\{//}}/ A\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8496",
+   "clauses": [
+    "C2-W-125",
+    "C2-W-088",
+    "C2-I-049"
+   ],
+   "why": "C2-W-125: So does the last character of the content of a bare emphasis or strong where it is the pair's own delimiter and forms a run with the closer (C2-I-049)",
+   "summary": "a content slash that forms a run with a bare closer takes the backslash (carve#8499)",
+   "kind": "import",
+   "html": "<p><em>{/</em>} c</p>",
+   "options": {},
+   "expected": {
+    "carve": "/\\{\\//} c\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8497",
+   "clauses": [
+    "C2-W-125",
+    "C2-W-088",
+    "C2-I-049"
+   ],
+   "why": "C2-W-125: So does the last character of the content of a bare emphasis or strong where it is the pair's own delimiter and forms a run with the closer (C2-I-049)",
+   "summary": "a content star that forms a run with a bare closer takes the backslash (carve#8499)",
+   "kind": "import",
+   "html": "<p><strong>{*</strong>} c</p>",
+   "options": {},
+   "expected": {
+    "carve": "*\\{\\**} c\n"
+   },
+   "from": []
   }
 ]
 }
