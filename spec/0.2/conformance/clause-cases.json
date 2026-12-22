@@ -147998,6 +147998,180 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8482",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored paragraph keeps its leading pipe bare (carve#8490)",
+   "kind": "format",
+   "input": "| a\n\\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "| a\n\\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8483",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored heading keeps the leading pipe of its second line bare (carve#8490)",
+   "kind": "format",
+   "input": "= x\n  | \\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "= x\n  | \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8484",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored line of a line block keeps its leading pipe bare (carve#8490)",
+   "kind": "format",
+   "input": "::: |\n| \\---->\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n| \\---->\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8485",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored caption keeps the leading pipe of its second line bare (carve#8490)",
+   "kind": "format",
+   "input": "| a |\n^ x\n  | \\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "| a |\n^ x\n  | \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8486",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "an authored backslash before the leading pipe of a restored paragraph stays (carve#8490)",
+   "kind": "format",
+   "input": "\\| \\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "\\| \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8487",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "lint reports the leading pipe of a line block line that fmt keeps (carve#8490)",
+   "kind": "lint",
+   "input": "::: |\n| \\---->\n:::\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-shaped-paragraph",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8488",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "lint reports the leading pipe of a caption line that fmt keeps (carve#8490)",
+   "kind": "lint",
+   "input": "| a |\n^ x\n  | \\---->\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-shaped-paragraph",
+      "line": 3,
+      "column": 3,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8489",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored caret line without a final line feed keeps its caret bare (carve#8421)",
+   "kind": "format",
+   "input": "^ \\---->",
+   "options": {},
+   "expected": {
+    "carve": "^ \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8490",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored caret line before an escaped equals-sign arrow keeps its caret bare (carve#8421)",
+   "kind": "format",
+   "input": "^ \\====>\n",
+   "options": {},
+   "expected": {
+    "carve": "^ \\====>\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
