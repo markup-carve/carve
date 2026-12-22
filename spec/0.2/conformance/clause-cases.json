@@ -23980,10 +23980,13 @@
      },
      {
       "code": "profile-construct-degraded",
+      "path": "/children/0/fallback/0",
       "channel": "render-loss",
       "severity": "warning"
      }
-    ]
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -136671,7 +136674,7 @@
    "C2-W-159",
    "C2-W-117"
   ],
-  "why": "C2-W-159: A snippet definition is written at column 0 at its place among the children of the document, on one line: C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+  "why": "C2-W-159: A snippet definition is written at column 0 at its place among the children of the document, on one line: C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
   "summary": "a snippet text language is lost as a field, while the definition and text survive",
   "kind": "write",
   "tree": {
@@ -136698,11 +136701,11 @@
   },
   "options": {},
   "expected": {
-   "carve": "{$x}: Hello{:de}\n\n{{ $x }}\n",
+   "carve": "{$x}: Hello\n\n{{ $x }}\n",
    "diagnostics": [
     {
      "code": "field-unspellable",
-     "path": "/children/0/children/0/value"
+     "path": "/children/0/children/0/lang"
     }
    ],
    "diagnosticsComplete": true
@@ -146503,6 +146506,983 @@
     "carve": "^[*[\\^]{}\\[\\]\\[[^][]*\n",
     "diagnostics": [],
     "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8416",
+   "clauses": [
+    "C2-X-057"
+   ],
+   "why": "C2-X-057: The fallback is always one `text` node whose value is the display text, also where that text is empty: `:wiki[]` and `:wiki[Page|]` both have the fallback `[{\"type\": \"text\", \"value\": \"\"}]`.",
+   "summary": "carve#8408: an empty wiki has one empty text node as its fallback",
+   "kind": "parse",
+   "input": ":wiki[]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": ""
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": ""
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": ""
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8417",
+   "clauses": [
+    "C2-X-057"
+   ],
+   "why": "C2-X-057: The fallback is always one `text` node whose value is the display text, also where that text is empty: `:wiki[]` and `:wiki[Page|]` both have the fallback `[{\"type\": \"text\", \"value\": \"\"}]`.",
+   "summary": "carve#8408: a wiki with an empty display text keeps its target and one empty text node",
+   "kind": "parse",
+   "input": ":wiki[a|]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": ""
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a|"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8418",
+   "clauses": [
+    "C2-X-057"
+   ],
+   "why": "C2-X-057: The fallback is always one `text` node whose value is the display text, also where that text is empty: `:wiki[]` and `:wiki[Page|]` both have the fallback `[{\"type\": \"text\", \"value\": \"\"}]`.",
+   "summary": "carve#8408: a wiki of a lone separator has an empty target and one empty text node",
+   "kind": "parse",
+   "input": ":wiki[|]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": ""
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": ""
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "|"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8419",
+   "clauses": [
+    "C2-X-049",
+    "C2-X-057"
+   ],
+   "why": "C2-X-049: A writer with a source record that does not parse and transform back to an equal extension node writes the fallback and reports `structure-unspellable`. C2-X-057: The fallback is always one `text` node whose value is the display text, also where that text is empty: `:wiki[]` and `:wiki[Page|]` both have the fallback `[{\"type\": \"text\", \"value\": \"\"}]`.",
+   "summary": "carve#8408: a supplied wiki with an empty fallback list does not read back and is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a|"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "carve": "x\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8420",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the class of a text before a code span is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       },
+       {
+        "type": "code",
+        "value": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a`x`\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8421",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the class of a text before a strong is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       },
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a{*b*}\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8422",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the class of a text before a text is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       },
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "ab\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8423",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the class of the second of two texts is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       },
+       {
+        "type": "text",
+        "value": "a",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "ba\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8424",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the classes of two texts is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       },
+       {
+        "type": "text",
+        "value": "b",
+        "attrs": {
+         "classes": [
+          "m"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "ab\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8425",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the language of a text before a code span is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "lang": "de"
+       },
+       {
+        "type": "code",
+        "value": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a`x`\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/lang",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8426",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the class and the language of one text is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "lang": "de",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       },
+       {
+        "type": "code",
+        "value": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a`x`\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/lang",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8427",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the direction of a text behind a text is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "text",
+        "value": "b",
+        "dir": "rtl"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "ab\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/dir",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8428",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036",
+    "C2-W-151"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph. C2-W-151: the writer drops them and reports no loss, and a text node that holds only them is dropped with them.",
+   "summary": "carve#8413: the class of a dropped final space is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "text",
+        "value": " ",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8429",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the class of a no-break space is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "non_breaking_space",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       },
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\\ b\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8430",
+   "clauses": [
+    "C2-H-205",
+    "C2-X-036"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written. C2-X-036: The render reports what they change in the copy it writes: the `children` and slots that a matching renderer writes, and otherwise the fallback, also after a renderer failure (C2-X-050). The other copy gives no entry and counts for neither `maxLosses` nor `strictLosses`.",
+   "summary": "carve#8415: a details without its renderer reports its fallback first, then the raw inline inside that fallback",
+   "kind": "render",
+   "input": "::: details \"Test\"\n`<b>hi</b>`{=html}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ],
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p><strong>Test</strong></p>\n<p>&lt;b&gt;hi&lt;/b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/fallback/1/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8431",
+   "clauses": [
+    "C2-H-205",
+    "C2-X-036"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written. C2-X-036: The render reports what they change in the copy it writes: the `children` and slots that a matching renderer writes, and otherwise the fallback, also after a renderer failure (C2-X-050). The other copy gives no entry and counts for neither `maxLosses` nor `strictLosses`.",
+   "summary": "carve#8415: maxLosses keeps the entry of the extension and counts one entry inside its fallback",
+   "kind": "render",
+   "input": "::: details \"Test\"\n`<b>hi</b>`{=html}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ],
+    "profile": "article",
+    "maxLosses": 1
+   },
+   "expected": {
+    "html": "<p><strong>Test</strong></p>\n<p>&lt;b&gt;hi&lt;/b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true,
+    "suppressed": 1
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8432",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written.",
+   "summary": "carve#8415: a denied destination before a degraded raw inline is reported first",
+   "kind": "render",
+   "input": "![a](javascript:x)\n\n`<i>`{=html}\n",
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<img src=\"\" alt=\"a\">\n<p>&lt;i&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "channel": "render-loss"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/1/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8433",
+   "clauses": [
+    "C2-H-205",
+    "C2-X-036"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written. C2-X-036: The render reports what they change in the copy it writes: the `children` and slots that a matching renderer writes, and otherwise the fallback, also after a renderer failure (C2-X-050). The other copy gives no entry and counts for neither `maxLosses` nor `strictLosses`.",
+   "summary": "carve#8415: an inline spoiler without its renderer names the raw inline in its fallback",
+   "kind": "render",
+   "input": ":spoiler[a `<b>`{=html}]\n",
+   "options": {
+    "extensions": [
+     "carve.spoiler"
+    ],
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p>a &lt;b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/children/0/fallback/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8434",
+   "clauses": [
+    "C2-H-205",
+    "C2-H-092"
+   ],
+   "why": "C2-H-205: A note that is not written (C2-H-092) gives no entry for its body. C2-H-092: A footnote definition that no reference uses is not written.",
+   "summary": "carve#8415: the body of a note without a reference gives no entry",
+   "kind": "render",
+   "input": "a\n\n[^n]: `<b>`{=html}\n",
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p>a</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8435",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written.",
+   "summary": "carve#8415: a raw inline in a note is reported where the notes are written, behind one in a later paragraph",
+   "kind": "render",
+   "input": "a[^n]\n\n[^n]: `<b>`{=html}\n\n`<i>`{=html}\n",
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<p>&lt;i&gt;</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>&lt;b&gt;<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/2/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/1/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8436",
+   "clauses": [
+    "C2-X-036",
+    "C2-H-165"
+   ],
+   "why": "C2-X-036: An extension node that the profile refuses is reported once, at the node (C2-H-165).",
+   "summary": "carve#8415: an extension that the profile refuses gives one entry and none inside it",
+   "kind": "render",
+   "input": "::: details \"Test\"\n`<b>hi</b>`{=html}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ],
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>Test</p>\n<p>&lt;b&gt;hi&lt;/b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8437",
+   "clauses": [
+    "C2-H-205",
+    "C2-X-036"
+   ],
+   "why": "C2-X-036: The render reports what they change in the copy it writes: the `children` and slots that a matching renderer writes, and otherwise the fallback, also after a renderer failure (C2-X-050). The other copy gives no entry and counts for neither `maxLosses` nor `strictLosses`. C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written.",
+   "summary": "carve#8415: a details with its renderer reports the raw inline in its body and not the one in its fallback",
+   "kind": "render",
+   "input": "::: details \"Test\"\n`<b>hi</b>`{=html}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ],
+    "renderers": {
+     "carve.details": "standard"
+    },
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<details>\n  <summary>Test</summary>\n  <p>&lt;b&gt;hi&lt;/b&gt;</p>\n</details>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/slots/body/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8438",
+   "clauses": [
+    "C2-X-036",
+    "C2-X-082"
+   ],
+   "why": "C2-X-036: The caption of a claimed code block, which the host writes from the fallback in either case (C2-X-082), is part of the copy it writes.",
+   "summary": "carve#8415: a diagram with its renderer reports the raw inline in the caption that the host writes from the fallback",
+   "kind": "render",
+   "input": "```mermaid\ng\n```\n^ a `<b>`{=html}\n",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.mermaid"
+    ],
+    "renderers": {
+     "carve.fencedRender.mermaid": "standard"
+    },
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">g</pre>\n  <figcaption>a &lt;b&gt;</figcaption>\n</figure>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/fallback/0/caption/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   }
