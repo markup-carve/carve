@@ -146032,6 +146032,120 @@
     "carve": "<=\\===>]\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8402",
+   "clauses": [
+    "C2-H-006",
+    "C2-H-165"
+   ],
+   "why": "C2-H-006: A quote whose only visible child is one paragraph without a caption is written on one line: `<blockquote><p>q</p></blockquote>`. C2-H-165: A block that carries a caption writes it after its degraded form, as one more paragraph of its plain text ... A node that leaves no text is dropped.",
+   "summary": "an empty captioned code block degrades to its caption, and the quote is written on one line (carve-rs#6129)",
+   "kind": "render",
+   "input": "> ```js\n> \n> ```\n> ^ Cap\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote><p>Cap</p></blockquote>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8403",
+   "clauses": [
+    "C2-H-006",
+    "C2-H-165"
+   ],
+   "why": "C2-H-006: A quote whose only visible child is one paragraph without a caption is written on one line: `<blockquote><p>q</p></blockquote>`. C2-H-165: A block that carries a caption writes it after its degraded form, as one more paragraph of its plain text ... A node that leaves no text is dropped.",
+   "summary": "a captioned image whose caption holds only a comment degrades to one paragraph in the quote (carve-rs#6129)",
+   "kind": "render",
+   "input": "> ![a](x.png)\n> ^ {%c%}\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote><p>[img: a]</p></blockquote>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8404",
+   "clauses": [
+    "C2-N-077",
+    "C2-H-165"
+   ],
+   "why": "C2-N-077: Under `comment` and `minimal`, whose allow lists do not name `include`, the include is outside the profile, expanded or not, and is written in its degraded form, the source text of its directive (C2-H-165) C2-H-165: A node that leaves no text is dropped.",
+   "summary": "a captioned include in a list item is written in its degraded form (carve-rs#6129)",
+   "kind": "render",
+   "input": "- {{ f @code }}\n  ^ {%c%}\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<ul>\n  <li>{{ f @code }}</li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8405",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-205"
+   ],
+   "why": "C2-H-165: A node that leaves no text is dropped. C2-H-205: the first `maxLosses` of them in the order they occur stay",
+   "summary": "a paragraph of one comment behind a degraded captioned block is dropped from the quote and still reported (carve-rs#6129)",
+   "kind": "render",
+   "input": "> ```js\n> \n> ```\n> ^ Cap\n> \n> {%z%}\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote><p>Cap</p></blockquote>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 3,
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "line": 6,
+      "column": 3,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8406",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-077"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`.",
+   "summary": "a comment in the reference label behind an image alt text of one caret is reported (carve-rs#6125)",
+   "kind": "lint",
+   "input": "![^][ %%]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 1,
+      "column": 6,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
