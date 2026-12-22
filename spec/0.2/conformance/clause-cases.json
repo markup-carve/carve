@@ -147453,6 +147453,39 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8438",
+   "clauses": [
+    "C2-X-036",
+    "C2-X-082"
+   ],
+   "why": "C2-X-036: The caption of a claimed code block, which the host writes from the fallback in either case (C2-X-082), is part of the copy it writes.",
+   "summary": "carve#8415: a diagram with its renderer reports the raw inline in the caption that the host writes from the fallback",
+   "kind": "render",
+   "input": "```mermaid\ng\n```\n^ a `<b>`{=html}\n",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.mermaid"
+    ],
+    "renderers": {
+     "carve.fencedRender.mermaid": "standard"
+    },
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">g</pre>\n  <figcaption>a &lt;b&gt;</figcaption>\n</figure>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/fallback/0/caption/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
 ]
 }
