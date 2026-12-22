@@ -140842,6 +140842,23 @@
    "from": []
   },
   {
+   "id": "CC-8480",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-088",
+    "C2-W-125"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "the text behind an emphasis that read on past its closer takes no backslash (carve#8487)",
+   "kind": "import",
+   "html": "<p><em>{/</em>}/\n= A</p>",
+   "options": {},
+   "expected": {
+    "carve": "{/\\{//}}/\n= A\n"
+   },
+   "from": []
+  },
+  {
    "id": "CC-8207",
    "clauses": [
     "C2-B-181",
