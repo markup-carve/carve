@@ -2945,7 +2945,7 @@
               {
                 "f": "body"
               },
-              "^(?:\\*?\\s*(?:Caption|Table|Tabelle|Figure|Image)(?:\\s+\\d+)?\\s*:|:\\s+\\S)",
+              "^(?:\\*?[ \\t]*(?:Caption|Table|Tabelle|Figure|Image)(?:[ \\t]+\\d+)?[ \\t]*:|:[ \\t]+[^ \\t])",
               "i"
             ]
           }

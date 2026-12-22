@@ -681,7 +681,7 @@ doc.crv:1:1: warning broken-fragment-link Link to "#nope" matches no id in this 
 
 ### `caption-looking-paragraph`
 
-Severity `warning`, on by default. Reports a paragraph line whose text, after container prefixes and indent, matches case-insensitively `^(?:\*?\s*(?:Caption|Table|Tabelle|Figure|Image)(?:\s+\d+)?\s*:|:\s+\S)`; the optional number needs whitespace before its digits, so `Caption 2:` matches and `Caption2:` does not; a match reports when a pipe table row starts one or two lines above or below it or one of the two lines above holds `![`; once per line, the range is the first character of the matched line.
+Severity `warning`, on by default. Reports a paragraph line whose text, after container prefixes and indent, matches case-insensitively `^(?:\*?[ \t]*(?:Caption|Table|Tabelle|Figure|Image)(?:[ \t]+\d+)?[ \t]*:|:[ \t]+[^ \t])`; the optional number needs a space or a tab before its digits, so `Caption 2:` matches and `Caption2:` does not; a match reports when a pipe table row starts one or two lines above or below it or one of the two lines above holds `![`; once per line, the range is the first character of the matched line.
 
 <!-- carve-sample {"lint":"shows caption-looking-paragraph","fmtSkip":true} -->
 ```crv
