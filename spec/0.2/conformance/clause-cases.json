@@ -147290,7 +147290,6 @@
     "diagnostics": [
      {
       "code": "destination-denied",
-      "path": "/children/0/children/0/src",
       "channel": "render-loss"
      },
      {
