@@ -931,6 +931,45 @@
         "C2-B-253"
       ],
       "why": "blank-fence-line: a region line of only spaces in an open fence is the prefix without trailing spaces, so the code line is empty (carve#8476)."
+    },
+    {
+      "id": "EQ-82",
+      "input": "- a\n\n ```\n+\nx\n",
+      "equivalentInput": "- a\n\n ```\n  ```\n\n  x\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-252",
+        "C2-B-253",
+        "C2-B-256"
+      ],
+      "why": "left-fence-ended: the plus ends a fence that opened left of the content column, so its closer stands above the blank line (C2-B-256, carve#8476)."
+    },
+    {
+      "id": "EQ-83",
+      "input": "1. a\n\n  %%%%\n+\nx\n",
+      "equivalentInput": "1. a\n\n  %%%%\n   %%%%\n\n   x\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-252",
+        "C2-B-253",
+        "C2-B-256"
+      ],
+      "why": "left-comment-ended: the closer of an ended comment block has the length of its opener (C2-B-256, carve#8476)."
+    },
+    {
+      "id": "EQ-84",
+      "input": "- a\n\n  ```\n+\nx\n",
+      "equivalentInput": "- a\n\n  ```\n\n  x\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-252",
+        "C2-B-253",
+        "C2-B-256"
+      ],
+      "why": "fence-at-content: a fence at the content column goes on below the plus (C2-B-256, carve#8476)."
     }
   ]
 }
