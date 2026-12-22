@@ -147889,6 +147889,115 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8476",
+   "clauses": [
+    "C2-B-253",
+    "C2-W-162"
+   ],
+   "why": "C2-B-253: A `+` produced in `D'`, including one on a merged marker line, is escaped as `\\+` if it would otherwise take effect under C2-B-240 to C2-B-244.",
+   "summary": "The plus-attach fix leaves a marker with a plus in attached code unescaped (carve-rs#6134)",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--rules",
+    "{\"plus-attach\":\"on\"}"
+   ],
+   "stdin": "> a\n+\n```\n- +\nb\n```\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "> a\n>\n> ```\n> - +\n> b\n> ```\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8477",
+   "clauses": [
+    "C2-X-032",
+    "C2-W-107"
+   ],
+   "why": "C2-X-032: Resolution visits one view of an extension node",
+   "summary": "A cross-reference in an index entry resolves to the heading id after the claims (carve-rs#6135)",
+   "kind": "lint",
+   "input": "= A :term[B]\n\n</#A> :index[</#A>]\n",
+   "options": {
+    "extensions": [
+     "carve.term",
+     "carve.indexTerm"
+    ]
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8478",
+   "clauses": [
+    "C2-X-032",
+    "C2-W-107"
+   ],
+   "why": "C2-X-032: Resolution visits one view of an extension node",
+   "summary": "A cross-reference to the heading id before the claims is reported inside and outside an index entry (carve-rs#6135)",
+   "kind": "lint",
+   "input": "= A :term[B]\n\n</#A-B> :index[</#A-B>]\n",
+   "options": {
+    "extensions": [
+     "carve.term",
+     "carve.indexTerm"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "broken-crossref",
+      "line": 3,
+      "column": 1
+     },
+     {
+      "code": "broken-crossref",
+      "line": 3,
+      "column": 16
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8479",
+   "clauses": [
+    "C2-X-057",
+    "C2-W-107"
+   ],
+   "why": "C2-X-057: In `:wiki[Page|Display]` the content before the first `|` is the target and the content after it the display text",
+   "summary": "Link text from a wiki label in an index entry is the display text (carve-rs#6136)",
+   "kind": "lint",
+   "input": ":index[[:wiki[X|here]](u)]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki",
+     "carve.indexTerm"
+    ],
+    "rules": {
+     "non-descriptive-link-text": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "non-descriptive-link-text",
+      "line": 1,
+      "column": 8
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
