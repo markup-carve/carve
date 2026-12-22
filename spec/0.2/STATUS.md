@@ -1418,3 +1418,7 @@ CC-8527 to CC-8541 pin the tickets [#8434](https://github.com/markup-carve/carve
 ## Engine gaps for the comment above the caption of a quote
 
 CC-8545 to CC-8547 pin [#8511](https://github.com/markup-carve/carve/issues/8511), which lists the engines that still differ. CC-8557 pins the comment below a quote fence that ends in a list, where carve-rs refuses to format ([carve-rs#6162](https://github.com/markup-carve/carve-rs/issues/6162)). CC-8548 pins a plus region whose target opens at a bare quote mark, and CC-8549 the end of an unclosed div around a captioned code block. carve-js changes with [carve-js#6740](https://github.com/markup-carve/carve-js/pull/6740).
+
+## Engine gap for a brace that swallows a code span
+
+CC-8558 and CC-8559 pin [#8435](https://github.com/markup-carve/carve/issues/8435). The ticket lists the engines that still differ. carve-rs changes with [carve-rs#6164](https://github.com/markup-carve/carve-rs/pull/6164).
