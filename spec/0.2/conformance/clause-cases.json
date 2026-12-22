@@ -146146,6 +146146,38 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8414",
+   "clauses": [
+    "C2-B-071",
+    "C2-B-250"
+   ],
+   "why": "C2-B-071: Directly below a term the same holds for a line that is not indented past the term mark (C2-B-234). C2-B-250: Every other line ends the region: a blank line outside an open body, a sibling block in the host, or a line that closes the target without belonging to it.",
+   "summary": "a line below an attached term closes the description list and ends the region (carve-js#6701, carve-js#6702)",
+   "kind": "render",
+   "input": "- +\n:: x\nlazy\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <dl>\n      <dt>x</dt>\n    </dl>\n  </li>\n</ul>\n<p>lazy</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8415",
+   "clauses": [
+    "C2-B-024",
+    "C2-B-249"
+   ],
+   "why": "C2-B-024: An open stanza of a line block takes lazy lines as an open paragraph does, as in 0.1, except a heading, a quote, an attribute line and a definition, which end the stanza: `- ::: |`, `  a`, `b` is one stanza of two lines in the item. C2-B-249: A member line whose virtual reading places it in the target or its descendant also belongs to the region.",
+   "summary": "a lazy line of an attached line block keeps the region open to the closing fence (carve#8475)",
+   "kind": "render",
+   "input": "- a\n+\n> ::: |\n> first\nlazy\n> second\n> :::\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <blockquote>\n      <div class=\"line-block\">\n        <p>first<br>\nlazy<br>\nsecond</p>\n      </div>\n    </blockquote>\n  </li>\n</ul>"
+   },
+   "from": []
   }
 ]
 }
