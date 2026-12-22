@@ -145903,6 +145903,135 @@
     "carve": "^ \\---->\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8407",
+   "clauses": [
+    "C2-B-010",
+    "C2-B-241"
+   ],
+   "why": "C2-B-010: A line ends at LF, a CR directly before that LF is not part of the line, and a lone CR is not a line end.",
+   "summary": "A lone carriage return at the end of the source is content of the line below a plus (carve-js#6694)",
+   "kind": "render",
+   "input": "- +\n\r",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\r</li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8408",
+   "clauses": [
+    "C2-A-039",
+    "C2-L-011"
+   ],
+   "why": "C2-A-039: For a duplicate id the first node in document order wins, and the producer reports each later one with the rule `duplicate-id`, whatever the node type.",
+   "summary": "An id in an inline note stands before the same id behind the note (carve-js#6696)",
+   "kind": "lint",
+   "input": "^[[]{#a}][]{#a}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "duplicate-id",
+      "line": 1,
+      "column": 13
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8409",
+   "clauses": [
+    "C2-A-039",
+    "C2-L-011"
+   ],
+   "why": "C2-A-039: For a duplicate id the first node in document order wins, and the producer reports each later one with the rule `duplicate-id`, whatever the node type.",
+   "summary": "An id in an unused footnote definition stands before the same id in a later paragraph (carve-js#6696)",
+   "kind": "lint",
+   "input": "[^n]: []{#a}\n\n[]{#a}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unused-footnote-definition",
+      "line": 1,
+      "column": 1
+     },
+     {
+      "code": "duplicate-id",
+      "line": 3,
+      "column": 4
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8410",
+   "clauses": [
+    "C2-H-024",
+    "C2-A-039"
+   ],
+   "why": "C2-H-024: a reference to that id resolves to the first node that carries it.",
+   "summary": "A cross-reference takes the heading in a footnote body that stands before the heading of the document body (carve-rs#6139)",
+   "kind": "render",
+   "input": "[^n]: {#a}\n  # First\n\n{#a}\n# Second\n\n[^n] </#a>\n",
+   "options": {},
+   "expected": {
+    "html": "<section id=\"a\">\n  <h1>Second</h1>\n  <p><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> <a href=\"#a\">First</a></p>\n</section>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <h1 id=\"a\">First</h1>\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8411",
+   "clauses": [
+    "C2-W-075",
+    "C2-B-081"
+   ],
+   "why": "C2-B-081: A definition stands at column 0 outside every container, so a definition-shaped line inside a container is text",
+   "summary": "A definition shape in a quote keeps the authored label of a reference behind it (carve-js#6693)",
+   "kind": "format",
+   "input": "> [^x]: [][ a]\n",
+   "options": {},
+   "expected": {
+    "carve": "> [^x]: [][ a]\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8412",
+   "clauses": [
+    "C2-W-125",
+    "C2-W-088"
+   ],
+   "why": "C2-W-125: Six: where a text character directly behind a node would lengthen that node, it gets the backslash",
+   "summary": "Only the first text sign behind a comparison sign takes a backslash (carve-js#6695)",
+   "kind": "format",
+   "input": "<=\\===\\]\n",
+   "options": {},
+   "expected": {
+    "carve": "<=\\===]\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8413",
+   "clauses": [
+    "C2-W-125",
+    "C2-W-088"
+   ],
+   "why": "C2-W-125: Six: where a text character directly behind a node would lengthen that node, it gets the backslash",
+   "summary": "An arrow behind the escaped sign leaves the bracket bare (carve-rs#6140)",
+   "kind": "format",
+   "input": "<=\\===>\\]\n",
+   "options": {},
+   "expected": {
+    "carve": "<=\\===>]\n"
+   },
+   "from": []
   }
 ]
 }
