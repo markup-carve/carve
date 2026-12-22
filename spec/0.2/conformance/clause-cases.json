@@ -148352,7 +148352,7 @@
    "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
    "summary": "A tab behind a colon is a caption gap, and a byte order mark behind it is text (carve#8452)",
    "kind": "lint",
-   "input": "||\n:\t﻿a",
+   "input": "||\n:\t﻿",
    "options": {},
    "expected": {
     "diagnostics": [
@@ -148398,7 +148398,7 @@
    "why": "C2-B-175: A continuation row starts with `+` and ends with a pipe and trailing spaces and tabs, directly below a row or a continuation row. C2-I-075: Resolution reads the definition values later. C2-W-107: A source shape counts only where the parse reads it as the construct a catalog row names.",
    "summary": "A reference in the first line of a joined cell resolves in every reference form (carve#8454)",
    "kind": "lint",
-   "input": "|a [x] [x][] [y][x] ![x]|\n+b|\n\n[x]: u\n",
+   "input": "|a [v] [w][] [t][x] ![y]|\n+b|\n\n[v]: u\n\n[w]: u\n\n[x]: u\n\n[y]: u\n",
    "options": {},
    "expected": {
     "diagnostics": [],
