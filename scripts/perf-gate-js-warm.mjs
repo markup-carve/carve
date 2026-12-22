@@ -25,4 +25,7 @@ process.stdout.write = write
 // Returning would let V8 run a pending garbage collection before the process
 // ends. A pipe takes a large output in one step only when it blocks.
 process.stdout._handle?.setBlocking?.(true)
-write(output, () => process.exit())
+write(output, error => {
+  if (error) throw error
+  process.exit()
+})
