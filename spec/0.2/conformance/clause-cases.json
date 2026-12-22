@@ -148932,6 +148932,566 @@
     "html": "<p>a\r</p>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8527",
+   "clauses": [
+    "C2-A-037",
+    "C2-X-024"
+   ],
+   "why": "C2-X-024: Where the fallback is the claimed core node, it is that node without these attributes, which the extension node holds, so the fallback HTML of C2-X-035 writes each of them once.",
+   "summary": "the language of a claimed fence stands on its figure once (carve#8434)",
+   "kind": "render",
+   "input": "{:fr}\n```math\nx\n```\n^ c\n",
+   "options": {
+    "extensions": [
+     "carve.mathBlock"
+    ]
+   },
+   "expected": {
+    "html": "<figure lang=\"fr\">\n  <pre><code class=\"language-math\">x\n</code></pre>\n  <figcaption>c</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.mathBlock",
+      "version": "1",
+      "children": [],
+      "payload": [
+       {
+        "format": "application/x-tex",
+        "value": "x\n"
+       }
+      ],
+      "fallback": [
+       {
+        "type": "code_block",
+        "value": "x\n",
+        "syntax": "math",
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "c"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "source": {
+       "form": "fence",
+       "name": "math",
+       "body": "x\n"
+      },
+      "lang": "fr"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8528",
+   "clauses": [
+    "C2-X-027"
+   ],
+   "why": "C2-X-027: writes the extension node's attributes in the core attribute form.",
+   "summary": "the empty language of a claimed fence is written above it without a loss (carve#8434)",
+   "kind": "format",
+   "input": "{:}\n```math\n```\n^ x\n",
+   "options": {
+    "extensions": [
+     "carve.mathBlock"
+    ]
+   },
+   "expected": {
+    "carve": "{:}\n```math\n```\n^ x\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8529",
+   "clauses": [
+    "C2-A-037",
+    "C2-X-024"
+   ],
+   "why": "C2-X-024: plus the core node's attributes on the extension node.",
+   "summary": "the empty language of a claimed inline extension stands on the extension node (carve#8434)",
+   "kind": "parse",
+   "input": ":wiki[x]{:}\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "children": [],
+        "props": {
+         "target": "x"
+        },
+        "fallback": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "x"
+        },
+        "lang": ""
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8530",
+   "clauses": [
+    "C2-X-027"
+   ],
+   "why": "C2-X-027: writes the extension node's attributes in the core attribute form.",
+   "summary": "the empty language of a claimed div is written above it (carve#8434)",
+   "kind": "format",
+   "input": "{:}\n::: details\n\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "carve": "{:}\n::: details\n\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8531",
+   "clauses": [
+    "C2-H-139"
+   ],
+   "why": "C2-H-139: every other value stands bare.",
+   "summary": "U+FEFF in a value of an unresolved reference stands bare (carve#8438)",
+   "kind": "render",
+   "input": "[][a]{k=﻿}",
+   "options": {},
+   "expected": {
+    "html": "<p>[][a]{k=﻿}</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8532",
+   "clauses": [
+    "C2-H-139"
+   ],
+   "why": "C2-H-139: every other value stands bare.",
+   "summary": "a lone carriage return in a value of an unresolved reference stands bare (carve#8438)",
+   "kind": "render",
+   "input": "[][a]{k=\r}",
+   "options": {},
+   "expected": {
+    "html": "<p>[][a]{k=\r}</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8533",
+   "clauses": [
+    "C2-H-174"
+   ],
+   "why": "C2-H-174: If that text is empty or consists only of whitespace, the name is the `labels.task` string, whose English default is `Task`.",
+   "summary": "U+FEFF is no whitespace and names its task (carve#8450)",
+   "kind": "render",
+   "input": "- [ ] ﻿",
+   "options": {},
+   "expected": {
+    "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"﻿\"> ﻿</li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8534",
+   "clauses": [
+    "C2-I-026",
+    "C2-I-050"
+   ],
+   "why": "C2-I-026: the characters on its two sides are tested as if they were glued, for delimiter conditions (C2-I-047) C2-I-050: a bare delimiter, or the mark of a braced opener or of a comment opener, that is followed by a combining mark (category Mn, Mc or Me), a variation selector or a zero-width joiner is text.",
+   "summary": "a joining character behind an empty braced comment keeps a bare closer as text (carve#8453)",
+   "kind": "render",
+   "input": "*x*{%%}́",
+   "options": {},
+   "expected": {
+    "html": "<p>*x*́</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8535",
+   "clauses": [
+    "C2-I-026",
+    "C2-I-050"
+   ],
+   "why": "C2-I-026: the characters on its two sides are tested as if they were glued, for delimiter conditions (C2-I-047) C2-I-050: a bare delimiter, or the mark of a braced opener or of a comment opener, that is followed by a combining mark (category Mn, Mc or Me), a variation selector or a zero-width joiner is text.",
+   "summary": "a joining character behind an empty braced comment keeps a bare opener as text (carve#8453)",
+   "kind": "render",
+   "input": "*{%%}́x*",
+   "options": {},
+   "expected": {
+    "html": "<p>*́x*</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8536",
+   "clauses": [
+    "C2-I-026",
+    "C2-I-050"
+   ],
+   "why": "C2-I-026: the characters on its two sides are tested as if they were glued, for delimiter conditions (C2-I-047) C2-I-050: a bare delimiter, or the mark of a braced opener or of a comment opener, that is followed by a combining mark (category Mn, Mc or Me), a variation selector or a zero-width joiner is text.",
+   "summary": "the test of a joining character looks through several braced comments (carve#8453)",
+   "kind": "render",
+   "input": "*x*{%a%}{%b%}́",
+   "options": {},
+   "expected": {
+    "html": "<p>*x*́</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8537",
+   "clauses": [
+    "C2-X-023",
+    "C2-X-049"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`",
+   "summary": "the source of an extension is written beside an unrelated matcher (carve#8460)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "ex.empty",
+        "version": "1",
+        "children": [],
+        "fallback": [],
+        "source": {
+         "form": "inline",
+         "name": "empty",
+         "body": "ok"
+        }
+       }
+      ]
+     }
+    ],
+    "extensions": [
+     {
+      "name": "ex.empty",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "carve": ":empty[ok]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8538",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a carriage return behind a trimmed blank is lost at its own text (carve#8461)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a\r\nb"
+         },
+         {
+          "type": "text",
+          "value": " c\r "
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "note"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\na\r\nb c\r\n:::\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/1/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/2",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8539",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "each text of a lossy group that a line comment or a line end changes is reported (carve#8461)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "text",
+          "value": "foo"
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "hi"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "text",
+        "value": " y"
+       },
+       {
+        "type": "text",
+        "value": "\nz"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "afoo %% hix y\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/children/1/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/4/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8540",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a flattened small_caps reports its comment and its text (carve#8463)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "note"
+         },
+         {
+          "type": "text",
+          "value": "xy\nz"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "%% notexy\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/1/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8541",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text behind raw citations that open a comment is reported (carve#8464)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "citation_group",
+        "raw": "abc",
+        "children": []
+       },
+       {
+        "type": "citation_group",
+        "raw": " %% ](u)",
+        "children": []
+       },
+       {
+        "type": "text",
+        "value": "xy\nz"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "aabc %% ](u)xy\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
 ]
 }

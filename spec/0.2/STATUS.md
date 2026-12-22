@@ -1410,3 +1410,7 @@ Measured on engine main for [#8499](https://github.com/markup-carve/carve/issues
 ## Engine gaps for joined cells, claimed openers and writer whitespace
 
 CC-8514 to CC-8526 pin the tickets [#8420](https://github.com/markup-carve/carve/issues/8420), [#8433](https://github.com/markup-carve/carve/issues/8433), [#8439](https://github.com/markup-carve/carve/issues/8439), [#8445](https://github.com/markup-carve/carve/issues/8445) and [#8491](https://github.com/markup-carve/carve/issues/8491). Each ticket lists the engines that still differ. carve-js changes with [carve-js#6730](https://github.com/markup-carve/carve-js/pull/6730).
+
+## Engine gaps for joined text losses, extension languages and joining characters
+
+CC-8527 to CC-8541 pin the tickets [#8434](https://github.com/markup-carve/carve/issues/8434), [#8438](https://github.com/markup-carve/carve/issues/8438), [#8450](https://github.com/markup-carve/carve/issues/8450), [#8453](https://github.com/markup-carve/carve/issues/8453), [#8460](https://github.com/markup-carve/carve/issues/8460), [#8461](https://github.com/markup-carve/carve/issues/8461), [#8463](https://github.com/markup-carve/carve/issues/8463) and [#8464](https://github.com/markup-carve/carve/issues/8464). Each ticket lists the engines that still differ. carve-js changes with [carve-js#6737](https://github.com/markup-carve/carve-js/pull/6737).
