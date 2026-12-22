@@ -145721,6 +145721,70 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8390",
+   "clauses": [
+    "C2-B-236",
+    "C2-I-028"
+   ],
+   "why": "C2-B-236: The marker is `{$`, a snippet name, optionally one or more spaces and the parts of an attribute block (C2-I-028), `}`, then any number of attribute blocks glued to it, and `:`. C2-I-028: A valid attribute block is `{`, optional spaces, one or more parts separated by spaces, optional spaces and `}`, all on one line.",
+   "summary": "near miss: a space after the snippet name with no attribute part makes no definition, so the line is text (carve-rs#6074)",
+   "kind": "render",
+   "input": "{$v }: x\n",
+   "options": {},
+   "expected": {
+    "html": "<p>{$v }: x</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "{$v }: x"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8391",
+   "clauses": [
+    "C2-B-236",
+    "C2-I-028"
+   ],
+   "why": "C2-B-236: The marker is `{$`, a snippet name, optionally one or more spaces and the parts of an attribute block (C2-I-028), `}`, then any number of attribute blocks glued to it, and `:`. C2-I-028: A valid attribute block is `{`, optional spaces, one or more parts separated by spaces, optional spaces and `}`, all on one line.",
+   "summary": "near miss: an empty block glued to a snippet marker makes no definition, so the line is text and the use stays unresolved (carve-rs#6074)",
+   "kind": "render",
+   "input": "{$v}{}: x\n\nA {{ $v }}.\n",
+   "options": {},
+   "expected": {
+    "html": "<p>{$v}{}: x</p>\n<p>A {{ $v }}.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8392",
+   "clauses": [
+    "C2-H-165",
+    "C2-X-032"
+   ],
+   "why": "C2-H-165: Any other block that holds blocks is written as those blocks in their degraded forms, in order, and any other leaf block as one paragraph of its plain text: a description list gives one paragraph for each term and the degraded blocks of each description, and a block extension the blocks of its fallback. C2-X-032: So a node the profile degrades is resolved in its fallback, which its degraded form writes (C2-H-165).",
+   "summary": "a tabs extension outside the comment profile writes the title and body of its fallback (carve-rs#6075)",
+   "kind": "render",
+   "input": ":::: tabs\n::: tab \"One\"\nBody\n:::\n::::\n",
+   "options": {
+    "profile": "comment",
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "html": "<p>One</p>\n<p>Body</p>"
+   },
+   "from": []
   }
 ]
 }
