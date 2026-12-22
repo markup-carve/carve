@@ -148900,6 +148900,38 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8543",
+   "clauses": [
+    "C2-B-010",
+    "C2-B-236"
+   ],
+   "why": "C2-B-010: A line ends at LF, a CR directly before that LF is not part of the line, and a lone CR is not a line end.",
+   "summary": "A lone carriage return at the end of the source is the value of a snippet definition (carve#8446)",
+   "kind": "render",
+   "input": "{$v}: \r",
+   "options": {},
+   "expected": {
+    "html": ""
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8544",
+   "clauses": [
+    "C2-B-010",
+    "C2-B-237"
+   ],
+   "why": "C2-B-010: A line ends at LF, a CR directly before that LF is not part of the line, and a lone CR is not a line end.",
+   "summary": "A lone carriage return behind a snippet use makes the use inline (carve-rs#6156)",
+   "kind": "render",
+   "input": "{$v}: a\n\n{{ $v }}\r",
+   "options": {},
+   "expected": {
+    "html": "<p>a\r</p>"
+   },
+   "from": []
   }
 ]
 }
