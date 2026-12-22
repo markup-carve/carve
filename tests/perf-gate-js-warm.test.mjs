@@ -32,3 +32,18 @@ test('the warm harness fails when a call fails', () => {
   assert.notEqual(failed.status, 0)
   assert.match(failed.stderr, /CLI exited 1/)
 })
+
+test('the warm harness ends once the whole output is written', () => {
+  const pending = join(directory, 'pending.mjs')
+  writeFileSync(pending, [
+    'export function main() {',
+    "  setImmediate(() => process.stderr.write('ran after the output'))",
+    "  process.stdout.write('x'.repeat(1 << 20))",
+    '  return 0',
+    '}',
+  ].join('\n'))
+  const result = spawnSync('node', [...JS_NODE_FLAGS, harness, pending, join(directory, 'warm')], { encoding: 'utf8', maxBuffer: 4 << 20 })
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.length, 1 << 20)
+  assert.equal(result.stderr, '')
+})

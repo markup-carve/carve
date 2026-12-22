@@ -22,4 +22,7 @@ for (const path of inputPath ? [warmPath, inputPath] : [warmPath]) {
   if (status !== 0) throw new Error(`CLI exited ${status} on ${path}`)
 }
 process.stdout.write = write
-write(output)
+// Returning would let V8 run a pending garbage collection before the process
+// ends. A pipe takes a large output in one step only when it blocks.
+process.stdout._handle?.setBlocking?.(true)
+write(output, () => process.exit())
