@@ -51,6 +51,7 @@
                 "line_after_blank_below_term_that_is_no_mark",
                 "interrupter_below_term_text",
                 "closer",
+                "plus_left_of_content_column",
                 "container_end",
                 "document_end"
               ]

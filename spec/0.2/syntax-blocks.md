@@ -1735,9 +1735,11 @@ Example 57 (generated)
 
 **C2-B-251** Build the host's continuation prefix through every open ancestor from outside in (C2-B-008). Start at column 0. For a quote, emit `> ` and reset the column; for an item, description or footnote body, emit spaces to its content column (C2-B-025, C2-B-027). A div and list wrapper emit nothing. A task box does not widen an item's content column (C2-B-027). The prefix contains no tabs. Thus `- a` gives two spaces, `10. a` gives four, `> - a` gives `>   `, and a quote in a footnote keeps the footnote's indentation before `> `. Tabs in a region line use stops from the virtual line's start (C2-B-004, C2-B-005).
 
-**C2-B-252** Construct the plus-free form `D'` with the host prefix `P` of C2-B-251 and `B`, which is `P` without trailing spaces and tabs. Replace an effective standalone plus line's content with `B`. For a marker-line plus, merge all bytes before its `+` with the target's first physical line, keep that target line's terminator and drop the marker line's terminator. Prepend `P` to every other nonblank region line and replace each blank region line's content with `B`; keep their terminators. `- +` / `text` becomes `- text`, and `> a` / `+` / `> b` becomes `> a` / `>` / `> > b`.
+**C2-B-252** Construct the plus-free form `D'` with the host prefix `P` of C2-B-251 and `B`, which is `P` without trailing spaces and tabs. Replace an effective standalone plus line's content with `B`, below a closer where the plus ends a body (C2-B-256). For a marker-line plus, merge all bytes before its `+` with the target's first physical line, keep that target line's terminator and drop the marker line's terminator. Prepend `P` to every other nonblank region line and replace each blank region line's content with `B`; keep their terminators. `- +` / `text` becomes `- text`, and `> a` / `+` / `> b` becomes `> a` / `>` / `> > b`.
 
 **C2-B-253** A `+` produced in `D'`, including one on a merged marker line, is escaped as `\+` if it would otherwise take effect under C2-B-240 to C2-B-244. It remains text. After removing `pos`, `segments` and `srcByteLength` from both trees, `parse(D)` and `parse(D')` agree on every remaining field, including resolution fields and `paragraph.role`.
+
+**C2-B-256** An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column (C2-B-029). The body ends unclosed (C2-B-111), and the plus then reads as the blank line of C2-B-245. `D'` writes two lines for the plus line, each with its terminator: `P` followed by a run of the opener's character and length, which closes the body, and then `B`. A body whose opener stands at the content column or right of it goes on below the plus. So below `- a` and a blank line, a fence at column 1 followed by `+` and `x` gives an empty code block and the paragraph `x`. With the fence at column 2 the code holds an empty line and `x`.
 
 ## Tightness
 
@@ -3213,7 +3215,7 @@ after
 
 **C2-B-110** The closer of a code fence and of a comment block is a bare run: a run followed by other text is content of the body.
 
-**C2-B-111** An unclosed code fence, div or comment block ends with its container and never turns back into text, and `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error.
+**C2-B-111** An unclosed code fence, div or comment block ends with its container and never turns back into text, and `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error. A standalone plus can end a code fence or comment block before its container ends (C2-B-256).
 
 **C2-B-112** The body of a code fence is code and the body of a comment block is hidden: neither is read for blocks or inline content.
 
@@ -7122,7 +7124,7 @@ Budget: at most 25 exceptions. Every normative statement of the chapter has a cl
 | Task items | 3 | 0 | 1 | 5 |
 | Siblings, adjacency and the three-blank-line boundary | 7 | 1 | 6 | 1 |
 | Nested lists and the marker line | 5 | 0 | 5 | 1 |
-| Attaching a block with plus | 14 | 0 | 0 | 0 |
+| Attaching a block with plus | 15 | 0 | 0 | 0 |
 | Tightness | 3 | 0 | 2 | 3 |
 | Description lists | 14 | 0 | 12 | 5 |
 | Definitions | 9 | 0 | 7 | 12 |
@@ -7139,9 +7141,9 @@ Budget: at most 25 exceptions. Every normative statement of the chapter has a cl
 | Tables | 35 | 0 | 22 | 21 |
 | The fallback rule | 2 | 0 | 3 | 1 |
 | Facts set at close | 1 | 0 | 2 | 0 |
-| **Total** | **234** | **8** | **169** | **131** |
+| **Total** | **235** | **8** | **169** | **131** |
 
-The chapter has 234 clauses, and 8 exceptions against a budget of 25. The clause count includes the exceptions. Clause ids are stable: a clause added after id 191 takes the next free number and stands at the end of its section, so ids are not in document order from there on. Freeze candidate 4 deleted C2-B-006, C2-B-023, C2-B-047, C2-B-056, C2-B-134, C2-B-139, C2-B-142, C2-B-143 and C2-B-177, and freeze candidate 5 deleted C2-B-086, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-B-002, C2-B-063, C2-B-064, C2-B-094, C2-B-099, C2-B-103, C2-B-114, C2-B-129, C2-B-144 and C2-B-150, whose rule other clauses state or give; their ids are not reused.
+The chapter has 235 clauses, and 8 exceptions against a budget of 25. The clause count includes the exceptions. Clause ids are stable: a clause added after id 191 takes the next free number and stands at the end of its section, so ids are not in document order from there on. Freeze candidate 4 deleted C2-B-006, C2-B-023, C2-B-047, C2-B-056, C2-B-134, C2-B-139, C2-B-142, C2-B-143 and C2-B-177, and freeze candidate 5 deleted C2-B-086, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-B-002, C2-B-063, C2-B-064, C2-B-094, C2-B-099, C2-B-103, C2-B-114, C2-B-129, C2-B-144 and C2-B-150, whose rule other clauses state or give; their ids are not reused.
 
 ## Not covered
 

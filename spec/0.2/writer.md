@@ -1408,8 +1408,8 @@ The ids and the messages are copied from the 0.1 reference engine (`src/lint.ts`
 | `table-width-total` | `The specified table column widths total more than 100%.` | unchanged |
 | `thematic-break-spelling` | `This line of "${raw}" is text in Carve 0.2. Write "***" for a thematic break.` | new trigger: a run of hyphens or underscores alone on a line, which is text in 0.2; migration notice (C2-W-156) |
 | `unattached-block-attribute` | `This attribute line reaches no block: a blank line or the end of its container follows, so the line is text (C2-B-192). Move it directly above the block it describes, or delete it.` | new message text; also an attribute line separated from its block by a blank line |
-| `unclosed-code-fence` | `The ${marker} fence opened here has no closing fence; ${ending}. Add a closing ${marker} where the code should stop.` `${ending}` is "it runs to the end of the document", "a continuation marker on line ${line} ends it" or "it ends at the end of its container on line ${line}". | severity error; the block ends with its container (C2-B-111) |
-| `unclosed-comment-fence` | `The ${opener} comment fence opened here has no closing fence and hides everything to the end of its container (or: the document). Add a closing ${opener} where the comment should stop.` | severity error; the block ends with its container (C2-B-111) |
+| `unclosed-code-fence` | `The ${marker} fence opened here has no closing fence; ${ending}. Add a closing ${marker} where the code should stop.` `${ending}` is "it runs to the end of the document", "a continuation marker on line ${line} ends it" or "it ends at the end of its container on line ${line}". | severity error; the block ends with its container (C2-B-111) or at a plus (C2-B-256) |
+| `unclosed-comment-fence` | `The ${opener} comment fence opened here has no closing fence and hides everything to the end of its container (or: the document). Add a closing ${opener} where the comment should stop.` or, where a plus ends the block (C2-B-256), `The ${opener} comment fence opened here has no closing fence; a continuation marker on line ${line} ends it. Add a closing ${opener} where the comment should stop.` | severity error; the block ends with its container (C2-B-111) or at a plus (C2-B-256) |
 | `unclosed-container-fence` | `This ${width}-colon ${kind} has no closer; it runs to the end of its container. Add a bare fence of ${width} colons to close it.`<br>`This ${width}-colon container has no closer; add a bare fence of ${width} colons to close it.` | severity error; the block ends with its container (C2-B-111) |
 | `unclosed-inline-emphasis` | `This ${span} opener is unclosed in its paragraph; add a closer.` `${span}` is `strong` for `*` and `emphasis` for `/`. | unchanged |
 | `unresolved-footnote` | `Footnote reference [^${id}] has no matching definition; it renders as literal text.` | unchanged |
@@ -1530,8 +1530,8 @@ A glued attribute run is no finding: glued blocks merge (C2-B-093), `fmt` writes
 |---|---|---|---|
 | `unclosed-frontmatter` | parse | error | frontmatter with no closer (C2-B-163) |
 | `delimited-table-malformed` | parse | error | an unclosed quote in a delimited table (C2-B-181) |
-| `unclosed-code-fence` | parse | error | a code fence that runs to the end of its container (C2-B-111) |
-| `unclosed-comment-fence` | parse | error | a comment block that runs to the end of its container (C2-B-111) |
+| `unclosed-code-fence` | parse | error | a code fence that runs to the end of its container (C2-B-111) or to a plus (C2-B-256) |
+| `unclosed-comment-fence` | parse | error | a comment block that runs to the end of its container (C2-B-111) or to a plus (C2-B-256) |
 | `unclosed-container-fence` | parse | error | a div that runs to the end of its container (C2-B-111, C2-B-125) |
 | `fence-opener-fallback` | parse | error | a valid attribute block glued to a raw fence format |
 | `fence-title-syntax` | parse | warning | an unquoted title or further words in an info string (C2-B-117) |

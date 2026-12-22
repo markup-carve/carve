@@ -2338,25 +2338,25 @@
         "The ${marker} fence opened here has no closing fence; ${ending}. Add a closing ${marker} where the code should stop."
       ],
       "message_notes": [
-        "`${ending}` is \"it runs to the end of the document\" or \"it ends at the end of its container on line ${line}\"."
+        "`${ending}` is \"it runs to the end of the document\", \"a continuation marker on line ${line} ends it\" (C2-B-256) or \"it ends at the end of its container on line ${line}\"."
       ],
       "message_origin": "data_file",
-      "channel_reports": "a code fence that runs to the end of its container (C2-B-111)",
-      "change": "severity error; the block ends with its container (C2-B-111)",
-      "reports": "a code fence, a raw fence included, that has no closing fence before its container ends, so it ends with its container or with the document, once per fence; the range is the block (C2-B-111)",
-      "clauses": ["C2-B-111"]
+      "channel_reports": "a code fence that runs to the end of its container (C2-B-111) or to a plus (C2-B-256)",
+      "change": "severity error; the block ends with its container (C2-B-111) or at a plus (C2-B-256)",
+      "reports": "a code fence, a raw fence included, that has no closing fence before its container ends, so it ends with its container, at a plus (C2-B-256) or with the document, once per fence; the range is the block (C2-B-111)",
+      "clauses": ["C2-B-111", "C2-B-256"]
     },
     {
       "id": "unclosed-comment-fence",
       "severity": "error",
       "channel": "parse",
       "status": "kept",
-      "messages": [{"when": "every finding of this code", "text": "The ${opener} comment fence opened here has no closing fence and hides everything to the end of its container (or: the document). Add a closing ${opener} where the comment should stop."}],
+      "messages": [{"when": "no plus ends the block", "text": "The ${opener} comment fence opened here has no closing fence and hides everything to the end of its container (or: the document). Add a closing ${opener} where the comment should stop."}, {"when": "a plus on line `${line}` ends the block (C2-B-256)", "text": "The ${opener} comment fence opened here has no closing fence; a continuation marker on line ${line} ends it. Add a closing ${opener} where the comment should stop."}],
       "message_origin": "engine_0_1",
-      "channel_reports": "a comment block that runs to the end of its container (C2-B-111)",
-      "change": "severity error; the block ends with its container (C2-B-111)",
-      "reports": "a comment block, opened by a run of three or more percent signs, that has no closing run before its container ends, so it ends with its container or with the document, once per block; the range is the block (C2-B-111)",
-      "clauses": ["C2-B-111"]
+      "channel_reports": "a comment block that runs to the end of its container (C2-B-111) or to a plus (C2-B-256)",
+      "change": "severity error; the block ends with its container (C2-B-111) or at a plus (C2-B-256)",
+      "reports": "a comment block, opened by a run of three or more percent signs, that has no closing run before its container ends, so it ends with its container, at a plus (C2-B-256) or with the document, once per block; the range is the block (C2-B-111)",
+      "clauses": ["C2-B-111", "C2-B-256"]
     },
     {
       "id": "unclosed-container-fence",

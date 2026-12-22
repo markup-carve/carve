@@ -55290,10 +55290,9 @@
   {
    "id": "CC-1175",
    "clauses": [
-    "C2-B-111",
-    "C2-W-106"
+    "C2-B-111"
    ],
-   "why": "Catalog unclosed-comment-fence: a comment block, opened by a run of three or more percent signs, that has no closing run before its container ends, so it ends with its container or with the document, once per block; the range is the block (C2-B-111) C2-W-106: A row may express that same message as one variant whose `when` is `every finding of this code`; it applies to every finding.",
+   "why": "Catalog unclosed-comment-fence: a comment block, opened by a run of three or more percent signs, that has no closing run before its container ends, so it ends with its container, at a plus (C2-B-256) or with the document, once per block; the range is the block (C2-B-111)",
    "summary": "unclosed nested comment uses catalog message",
    "kind": "parse",
    "input": "> x\n%%%\ny\n",
@@ -55306,7 +55305,7 @@
       "column": 1,
       "endLine": 3,
       "endColumn": 2,
-      "messageWhen": "every finding of this code"
+      "messageWhen": "no plus ends the block"
      }
     ]
    },
@@ -100247,7 +100246,7 @@
      "C2-W-107",
      "C2-B-111"
    ],
-   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog unclosed-code-fence: a code fence, a raw fence included, that has no closing fence before its container ends, so it ends with its container or with the document, once per fence; the range is the block (C2-B-111)",
+   "why": "C2-W-107: Lint is computed by a lint call from the parsed document: its tokens, tree and source ranges assigned by the parse. Catalog unclosed-code-fence: a code fence, a raw fence included, that has no closing fence before its container ends, so it ends with its container, at a plus (C2-B-256) or with the document, once per fence; the range is the block (C2-B-111)",
    "summary": "0.2 authoring document errors/E01-unclosed-fence.crv: unclosed-code-fence",
    "kind": "lint",
    "input": "# Bericht\n\nEinleitung mit Umlauten: Fußzeile, Prüfstand.\n\nBeispiel:\n\n```php\n$x = 1;\n\n## Nächster Abschnitt\n\nText danach.\n",
@@ -148289,6 +148288,98 @@
    "options": {},
    "expected": {
     "carve": "*\\{\\**} c\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8498",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column",
+   "summary": "a second plus ends a fence that stands left of the content of its item (carve#8476)",
+   "kind": "render",
+   "input": "> a\n+\n- ***\n%% x\n ```\n+\nx\n",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <p>a</p>\n  <ul>\n    <li>\n      <hr>\n      <pre><code></code></pre>\n      <p>x</p>\n    </li>\n  </ul>\n</blockquote>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8499",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column",
+   "summary": "a plus ends a fence with a line of code that stands left of the content of its item (carve#8476)",
+   "kind": "render",
+   "input": "- a\n\n ```\n y\n+\nx\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <pre><code>y\n</code></pre>\n    <p>x</p>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8500",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column",
+   "summary": "a plus ends a comment block that stands left of the content of its item (carve#8476)",
+   "kind": "render",
+   "input": "1. a\n\n  %%%%\n+\nx\n",
+   "options": {},
+   "expected": {
+    "html": "<ol>\n  <li>a\n    <p>x</p>\n  </li>\n</ol>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8509",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: The body ends unclosed (C2-B-111), and the plus then reads as the blank line of C2-B-245.",
+   "summary": "a fence that a plus ends is reported as unclosed, and its range ends above the plus (carve#8476)",
+   "kind": "parse",
+   "input": "- a\n\n ```\n y\n+\nx\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-code-fence",
+      "line": 3,
+      "column": 2,
+      "endLine": 4,
+      "endColumn": 3
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8510",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: The body ends unclosed (C2-B-111), and the plus then reads as the blank line of C2-B-245.",
+   "summary": "a comment block that a plus ends is reported with the message for a plus (carve#8476)",
+   "kind": "parse",
+   "input": "- a\n\n %%%\n+\nx\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-comment-fence",
+      "line": 3,
+      "column": 2,
+      "endLine": 3,
+      "endColumn": 5,
+      "messageWhen": "a plus on line `${line}` ends the block (C2-B-256)"
+     }
+    ]
    },
    "from": []
   }
