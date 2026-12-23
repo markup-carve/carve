@@ -153218,6 +153218,79 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8660",
+   "clauses": [
+    "C2-I-024",
+    "C2-I-074"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "many comments behind open images leave the image above them as it is (#8563)",
+   "kind": "render",
+   "input": "x ^[![a [^x %% [b] c] d](u)]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\n[z](v)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x <a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>\nx ![\nx ![\nx ![\nx ![\nx ![\nx ![\nx ![\nx ![\nx ![\n<a href=\"v\">z</a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p><img src=\"u\" alt=\"a [^x %% [b] c] d\"><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8661",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link.",
+   "summary": "percent signs stay in the alt text of an image with a caret bracket behind an unclosed note (#8559)",
+   "kind": "render",
+   "input": "^[![[^] %% ](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>^[<img src=\"u\" alt=\"[^] %% \"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8662",
+   "clauses": [
+    "C2-B-256",
+    "C2-B-123"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column C2-B-123: The body of a line block is one leaf that recognizes only prefixes, the closer and a comment block (C2-B-108)",
+   "summary": "a plus ends a comment block that stands in a line block left of the content of its item (#8525)",
+   "kind": "render",
+   "input": "- ::: |\n %%%\n+\nx\n  :::\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <div class=\"line-block\">\n      <p>x</p>\n    </div>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8663",
+   "clauses": [
+    "C2-B-256",
+    "C2-B-123"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column C2-B-123: The body of a line block is one leaf that recognizes only prefixes, the closer and a comment block (C2-B-108)",
+   "summary": "a comment block in a line block that a plus ends is reported with the message for a plus (#8525)",
+   "kind": "parse",
+   "input": "- ::: |\n %%%\n+\nx\n  :::\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-comment-fence",
+      "line": 2,
+      "column": 2,
+      "endLine": 2,
+      "endColumn": 5,
+      "messageWhen": "a plus on line `${line}` ends the block (C2-B-256)"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
