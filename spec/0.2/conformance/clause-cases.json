@@ -150700,6 +150700,182 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8573",
+   "clauses": [
+    "C2-I-035",
+    "C2-W-088",
+    "C2-W-125"
+   ],
+   "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash",
+   "summary": "a brace that swallows a tag takes the backslash beside a strong (carve#8440)",
+   "kind": "format",
+   "input": "\\{#a}*x*",
+   "options": {},
+   "expected": {
+    "carve": "\\{#a}*x*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8574",
+   "clauses": [
+    "C2-W-075",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: The written text is tested with it in the same test: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again.",
+   "summary": "a collapsed label that holds a brace keeps the escape of a caret before it (carve#8441)",
+   "kind": "format",
+   "input": "^ ^[\\][^[{,]][]",
+   "options": {},
+   "expected": {
+    "carve": "\\^ ^[\\][^[{,]][]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8575",
+   "clauses": [
+    "C2-W-075",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: The same test includes `bare-html-tag`, `unclosed-inline-emphasis`, `emphasis-marker-before-attributes` (case 1), `block-marker-as-text` and `table-shaped-paragraph`.",
+   "summary": "a collapsed label that holds a brace keeps the escape of a pipe before it (carve#8441)",
+   "kind": "format",
+   "input": "|^[\\][^[{,]][]",
+   "options": {},
+   "expected": {
+    "carve": "\\|^[\\][^[{,]][]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8576",
+   "clauses": [
+    "C2-B-010",
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-158"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010).",
+   "summary": "two lines of one CR lose both values (carve#8428)",
+   "kind": "format",
+   "input": "\r\r\n\r",
+   "options": {},
+   "expected": {
+    "carve": "\r\n\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8577",
+   "clauses": [
+    "C2-B-010",
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010).",
+   "summary": "a first line of one CR leaves the lines below it whole (carve#8428)",
+   "kind": "format",
+   "input": "\r\r\na\nb",
+   "options": {},
+   "expected": {
+    "carve": "\r\na\nb\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8578",
+   "clauses": [
+    "C2-B-010",
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-088"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010).",
+   "summary": "a quoted paragraph of one CR leaves the paragraph below it whole (carve#8428)",
+   "kind": "format",
+   "input": "> \r\r\n>\n> !hello",
+   "options": {},
+   "expected": {
+    "carve": "> \r\n>\n> !hello\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8579",
+   "clauses": [
+    "C2-B-010",
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010).",
+   "summary": "a CR in a later item is lost beside the marker text of the first item (carve#8428)",
+   "kind": "format",
+   "input": "- \r\r\n-\n- z\r",
+   "options": {},
+   "expected": {
+    "carve": "- \r\n  -\n- z\r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
 ]
 }
