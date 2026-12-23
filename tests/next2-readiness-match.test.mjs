@@ -1,6 +1,6 @@
 import { test } from 'node:test'
-import { deepStrictEqual } from 'node:assert/strict'
-import { diagnosticLinesMatch, positionsAsExpected } from '../scripts/next2-readiness-match.mjs'
+import { equal, deepStrictEqual } from 'node:assert/strict'
+import { diagnosticLinesMatch, fileSource, positionsAsExpected } from '../scripts/next2-readiness-match.mjs'
 
 test('geometry is compared only on nodes whose expected entry states pos', () => {
   const expected = [{ type: 'paragraph', children: [{ type: 'text', value: 'x', pos: { startOffset: 1 } }] }]
@@ -32,4 +32,10 @@ test('CLI diagnostic lists have exact length and order with partial field matchi
   deepStrictEqual(diagnosticLinesMatch([], []), true)
   deepStrictEqual(diagnosticLinesMatch(undefined, []), false)
   deepStrictEqual(diagnosticLinesMatch([a], [{ code: 'a', message: 'wrong' }]), false)
+})
+
+test('a finding in an included file is placed in every form a fixture gives the file', () => {
+  for (const file of ['[x]\n', { text: '[x]\n' }, { bytes: '5b 78 5d 0a' }]) equal(String(fileSource(file)), '[x]\n')
+  equal(fileSource({ error: 'not-found' }), undefined)
+  equal(fileSource(undefined), undefined)
 })

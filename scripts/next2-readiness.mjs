@@ -10,7 +10,7 @@ import { caseKey, caseFingerprint, classify, settle, classifyUpgrade, groupDiges
 import { catalogRole, forbiddenCatalogReports } from './next2-readiness-catalog.mjs'
 import { verifyPreparedHeads } from './next2-readiness-heads.mjs'
 import { extensionFailures, extensionGate, extensionReport } from './next2-readiness-extensions.mjs'
-import { diagnosticLinesMatch, positionsAsExpected } from './next2-readiness-match.mjs'
+import { diagnosticLinesMatch, fileSource, positionsAsExpected } from './next2-readiness-match.mjs'
 import { runWriterEscapeDivergence } from './writer-escape-divergence.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -122,7 +122,7 @@ function sourceOf(c) { return c.inputBytes ? Buffer.from(c.inputBytes.replaceAll
 function resolver(files) {
   return request => {
     const file = files[request.path]
-    return file ? file.error ? { error: file.error } : { text: typeof file === 'string' ? file : file.text ?? Buffer.from(file.bytes.replaceAll(' ', ''), 'hex'), id: request.path } : { error: 'not-found' }
+    return file ? file.error ? { error: file.error } : { text: fileSource(file), id: request.path } : { error: 'not-found' }
   }
 }
 function point(source, offset) {
@@ -151,7 +151,7 @@ function diagMatches(d, wanted, c) {
   if (d.code !== wanted.code) return false
   for (const key of ['channel', 'severity', 'path', 'file']) if (wanted[key] !== undefined && d[key] !== wanted[key]) return false
   for (const key of ['foreignType', 'range']) if (wanted[key] !== undefined && !same(d[key], wanted[key])) return false
-  const source = d.file ? c.files?.[d.file]?.text : (c.html ?? sourceOf(c))
+  const source = d.file ? fileSource(c.files?.[d.file]) : (c.html ?? sourceOf(c))
   const place = diagPlace(d, source)
   for (const key of ['line', 'column', 'endLine', 'endColumn']) if (wanted[key] !== undefined && place[key] !== wanted[key]) return false
   // The message is engine text (C2-T-020); a case compares it only through messageWhen.
@@ -637,7 +637,7 @@ for (const [engine, rows] of Object.entries(results)) catalog[engine] = rules.ma
   const rangeUses = uses.filter(u => ['line', 'column', 'endLine', 'endColumn'].some(k => u.wanted[k] !== undefined))
   const matchingRange = u => u.actual?.diagnostics?.some(d => {
     if (d.code !== u.wanted.code) return false
-    const source = d.file ? u.c.files?.[d.file]?.text : (u.c.html ?? sourceOf(u.c))
+    const source = d.file ? fileSource(u.c.files?.[d.file]) : (u.c.html ?? sourceOf(u.c))
     const place = diagPlace(d, source)
     return ['line', 'column', 'endLine', 'endColumn'].every(k => u.wanted[k] === undefined || place[k] === u.wanted[k])
   })
@@ -660,7 +660,7 @@ for (const engine of Object.keys(outputs)) {
     idPercent: percent(probes.filter(p => p.actual?.diagnostics?.some(d => d.code === p.wanted.code)).length, probes.length),
     rangePercent: percent(ranges.filter(p => p.actual?.diagnostics?.some(d => {
       if (d.code !== p.wanted.code) return false
-      const source = d.file ? p.c.files?.[d.file]?.text : (p.c.html ?? sourceOf(p.c))
+      const source = d.file ? fileSource(p.c.files?.[d.file]) : (p.c.html ?? sourceOf(p.c))
       const place = diagPlace(d, source)
       return ['line', 'column', 'endLine', 'endColumn'].every(k => p.wanted[k] === undefined || place[k] === p.wanted[k])
     })).length, ranges.length),
