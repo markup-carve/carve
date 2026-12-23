@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T19:04:28.241Z",
+  "generatedAt": "2026-12-23T20:01:12.050Z",
   "engineHeads": {
-    "carve-js": "1f4752bd0449425921f24481a4dca4a95b94456d",
-    "carve-php": "d6d09b712a1bd1d45266bbc00d1773a8d4f79ba1",
+    "carve-js": "7acef64dd56cb5fd0583e92dd409afb4b700dbe6",
+    "carve-php": "41200621e823965c4db3ea9f002990202e7f1938",
     "carve-rs": "a503659a4d380b2b305f11099710ba2dde107d8a"
   },
   "areas": [
@@ -24,11 +24,11 @@
   "engines": {
     "carve-js": {
       "render": {
-        "pass": 1087,
-        "fail": 3,
+        "pass": 1090,
+        "fail": 0,
         "unsupported": 0,
         "total": 1090,
-        "rate": 99.72
+        "rate": 100
       },
       "import": {
         "pass": 447,
@@ -95,10 +95,10 @@
       },
       "extensions": {
         "pass": 164,
-        "fail": 0,
+        "fail": 2,
         "unsupported": 0,
-        "total": 164,
-        "rate": 100
+        "total": 166,
+        "rate": 98.8
       },
       "catalog": {
         "pass": 188,
@@ -138,18 +138,18 @@
         "rate": 100
       },
       "format": {
-        "pass": 408,
-        "fail": 8,
+        "pass": 415,
+        "fail": 1,
         "unsupported": 0,
         "total": 416,
-        "rate": 98.08
+        "rate": 99.76
       },
       "write": {
-        "pass": 269,
-        "fail": 5,
+        "pass": 273,
+        "fail": 1,
         "unsupported": 0,
         "total": 274,
-        "rate": 98.18
+        "rate": 99.64
       },
       "parse": {
         "pass": 288,
@@ -188,10 +188,10 @@
       },
       "extensions": {
         "pass": 164,
-        "fail": 0,
+        "fail": 2,
         "unsupported": 0,
-        "total": 164,
-        "rate": 100
+        "total": 166,
+        "rate": 98.8
       },
       "catalog": {
         "pass": 187,
@@ -274,10 +274,10 @@
         "rate": 100
       },
       "extensions": {
-        "pass": 164,
+        "pass": 166,
         "fail": 0,
         "unsupported": 0,
-        "total": 164,
+        "total": 166,
         "rate": 100
       },
       "catalog": {
