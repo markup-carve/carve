@@ -1,0 +1,75 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-547",
+   "clauses": [
+    "C2-T-017",
+    "C2-T-040"
+   ],
+   "why": "C2-T-017: A failure of status 2 stops the run at its file; what earlier files wrote stays written. C2-T-040: The failure categories, their status and the library error each comes from are the rows of this table.",
+   "summary": "a missing second file stops the run after the first output",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    },
+    "b.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "render",
+    "a.crv",
+    "missing.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "<p>a</p>\n",
+    "stderrCategory": "input-unreadable"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-548",
+   "clauses": [
+    "C2-T-017",
+    "C2-T-031"
+   ],
+   "why": "C2-T-017: Otherwise the status of a run is the highest status of its files. C2-T-031: ends a file with status 1 when an entry has the severity `warning` or `error`",
+   "summary": "a lint run of a warning file and a clean file ends with 1",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a **b** c\n"
+    },
+    "b.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "lint",
+    "a.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdoutDiagnostics": [
+     {
+      "code": "markdown-strong-double-star",
+      "file": "a.crv",
+      "line": 1,
+      "column": 3,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

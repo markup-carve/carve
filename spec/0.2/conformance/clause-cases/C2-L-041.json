@@ -1,0 +1,129 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-412",
+   "clauses": [
+    "C2-L-041"
+   ],
+   "why": "C2-L-041: one blank line between blocks where the tree's `spacing` does not say otherwise, content indented to the content column",
+   "summary": "blocks are separated by one blank line and item content is indented",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "c"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n\n- b\n\n  c\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-413",
+   "clauses": [
+    "C2-L-041"
+   ],
+   "why": "C2-L-041: a bare `---` for YAML frontmatter",
+   "summary": "yaml frontmatter is written with the bare opener",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "x: 1\n"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "---\nx: 1\n---\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-414",
+   "clauses": [
+    "C2-L-041"
+   ],
+   "why": "C2-L-041: double quotes for a title.",
+   "summary": "a link title is written in double quotes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "u",
+        "tooltip": "t",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "[a](u \"t\")\n"
+   },
+   "from": []
+  }
+ ]
+}

@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { readClauseCases } from './clause-cases.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '..')
@@ -301,7 +302,7 @@ async function main() {
   const seed = Number(args.seed)
   const count = Number(args.count)
   const modes = args.modes.split(',')
-  const authoring = args.authoring ? JSON.parse(readFileSync(resolve(root, 'spec/0.2/conformance/clause-cases.json'), 'utf8')).cases
+  const authoring = args.authoring ? readClauseCases()
     .filter((c) => c.kind === 'lint' && c.summary.startsWith('0.2 authoring document ')) : null
   if (authoring && authoring.length !== 34) throw Error(`expected 34 authoring cases, found ${authoring.length}`)
   const sources = authoring ? authoring.map((c) => c.input) : args.cases ? JSON.parse(readFileSync(args.cases, 'utf8')) : generate(seed, count)

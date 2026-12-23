@@ -1,0 +1,22 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1043",
+   "clauses": [
+    "C2-W-034",
+    "C2-W-017"
+   ],
+   "why": "C2-W-034: A marker that follows another block is a sibling block, and one blank line stands before it (C2-W-017): `a` directly above `%% #endregion` is written with a blank line between, as the tree is the same with or without it.",
+   "summary": "a region marker below a paragraph is written after a blank line",
+   "kind": "format",
+   "input": "a\n%% #endregion x\n",
+   "options": {},
+   "expected": {
+    "carve": "a\n\n%% #endregion x\n"
+   },
+   "from": []
+  }
+ ]
+}

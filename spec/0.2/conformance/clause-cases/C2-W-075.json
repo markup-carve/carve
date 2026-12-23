@@ -1,0 +1,239 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1183",
+   "clauses": [
+    "C2-W-075"
+   ],
+   "why": "C2-W-075: A reference is written with the verbatim text the sidecar records (C2-L-022), including its authored backslashes",
+   "summary": "recorded reference keeps authored backslash",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "link",
+        "key": "a",
+        "namespace": "link",
+        "refForm": "full",
+        "children": [
+         {
+          "type": "text",
+          "value": "{*"
+         }
+        ]
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "]"
+       }
+      ]
+     }
+    ]
+   },
+   "layout": {
+    "version": 2,
+    "encoding": "utf-8",
+    "source": "x[\\{*][a] %% ]",
+    "lineEndings": "none",
+    "bom": false,
+    "nodes": [
+     {
+      "path": "/children/0",
+      "startOffset": 0,
+      "endOffset": 14
+     },
+     {
+      "path": "/children/0/children/1",
+      "startOffset": 1,
+      "endOffset": 9,
+      "rawRef": "[\\{*][a]"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "x[\\{*][a] %% ]\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1184",
+   "clauses": [
+    "C2-W-075",
+    "C2-W-088"
+   ],
+   "why": "C2-W-075: Otherwise it is written from the tree C2-W-088: This bare parse reads every reference from the tree, including one whose sidecar records a verbatim spelling.",
+   "summary": "unrecorded reference uses escape procedure",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "link",
+        "key": "a",
+        "namespace": "link",
+        "refForm": "full",
+        "children": [
+         {
+          "type": "text",
+          "value": "{*"
+         }
+        ]
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "]"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "x[{*][a] %% ]\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2323",
+   "clauses": [
+    "C2-W-075",
+    "C2-W-088"
+   ],
+   "why": "C2-W-075: A key difference seen only in a temporary C2-W-088 form is not a loss by itself. C2-W-088: Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree.",
+   "summary": "122 lines of collapsed references past the depth cap: no output of the rounds reads back, so the paragraph is written as authored and the output is the input",
+   "kind": "format",
+   "input": "[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n",
+   "options": {},
+   "expected": {
+    "carve": "[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2324",
+   "clauses": [
+    "C2-W-075",
+    "C2-W-088"
+   ],
+   "why": "C2-W-075: A key difference seen only in a temporary C2-W-088 form is not a loss by itself.",
+   "summary": "121 lines of collapsed references past the depth cap: the rounds brace the emphasis on lines 115, 116 and 119, the references take their verbatim text, and the output reads back with no loss",
+   "kind": "format",
+   "input": "[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n",
+   "options": {},
+   "expected": {
+    "carve": "[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]{*[x]: /u\n[a {*[a][]*}[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*}[x]: /u\n[a *[a][]*[x]: /u\n[a *[a][]*[x]: /u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8370",
+   "clauses": [
+    "C2-W-075",
+    "C2-B-161"
+   ],
+   "why": "C2-W-075: A reference is written with the verbatim text the sidecar records (C2-L-022), including its authored backslashes and without spaces and tabs at the end of a line of it (C2-W-022), when reading that text gives the node the tree holds: the same content, the same `key` and the same form (C2-L-006).",
+   "summary": "Keep the reference spelling below an initial blank (carve#8397)",
+   "kind": "format",
+   "input": " ---\n[][\nx]",
+   "options": {},
+   "expected": {
+    "carve": "\n---\n[][\nx]\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8378",
+   "clauses": [
+    "C2-W-075",
+    "C2-B-161"
+   ],
+   "why": "C2-W-075: A reference is written with the verbatim text the sidecar records (C2-L-022), including its authored backslashes and without spaces and tabs at the end of a line of it (C2-W-022), when reading that text gives the node the tree holds: the same content, the same `key` and the same form (C2-L-006).",
+   "summary": "Keep the reference spelling below a table in a div (carve#8397)",
+   "kind": "format",
+   "input": ":::\n||\n---\n[][ x]\n:::",
+   "options": {},
+   "expected": {
+    "carve": ":::\n| |\n\n---\n[][ x]\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8411",
+   "clauses": [
+    "C2-W-075",
+    "C2-B-081"
+   ],
+   "why": "C2-B-081: A definition stands at column 0 outside every container, so a definition-shaped line inside a container is text",
+   "summary": "A definition shape in a quote keeps the authored label of a reference behind it (carve-js#6693)",
+   "kind": "format",
+   "input": "> [^x]: [][ a]\n",
+   "options": {},
+   "expected": {
+    "carve": "> [^x]: [][ a]\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8574",
+   "clauses": [
+    "C2-W-075",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: The written text is tested with it in the same test: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again.",
+   "summary": "a collapsed label that holds a brace keeps the escape of a caret before it (carve#8441)",
+   "kind": "format",
+   "input": "^ ^[\\][^[{,]][]",
+   "options": {},
+   "expected": {
+    "carve": "\\^ ^[\\][^[{,]][]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8575",
+   "clauses": [
+    "C2-W-075",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: The same test includes `bare-html-tag`, `unclosed-inline-emphasis`, `emphasis-marker-before-attributes` (case 1), `block-marker-as-text` and `table-shaped-paragraph`.",
+   "summary": "a collapsed label that holds a brace keeps the escape of a pipe before it (carve#8441)",
+   "kind": "format",
+   "input": "|^[\\][^[{,]][]",
+   "options": {},
+   "expected": {
+    "carve": "\\|^[\\][^[{,]][]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

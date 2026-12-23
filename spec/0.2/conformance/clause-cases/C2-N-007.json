@@ -1,0 +1,65 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1375",
+   "clauses": [
+    "C2-N-007",
+    "C2-N-061"
+   ],
+   "why": "C2-N-007: It returns either the text of the target and an id for it, or one error cause: `not-found`, `outside-root`, `unreadable` or `non-text`. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "summary": "a resolver outside-root result reports its include cause",
+   "kind": "parse",
+   "input": "{{ remote.crv }}\n",
+   "files": {
+    "remote.crv": {
+     "error": "outside-root"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-outside-root",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1376",
+   "clauses": [
+    "C2-N-007",
+    "C2-N-013",
+    "C2-N-061"
+   ],
+   "why": "C2-N-007: It returns either the text of the target and an id for it, or one error cause: `not-found`, `outside-root`, `unreadable` or `non-text`. C2-N-013: Inside the root, a missing target is `not-found` and a file that cannot be read is `unreadable`. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "summary": "a resolver unreadable result reports its include cause",
+   "kind": "parse",
+   "input": "{{ unreadable.crv }}\n",
+   "files": {
+    "unreadable.crv": {
+     "error": "unreadable"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-unreadable",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

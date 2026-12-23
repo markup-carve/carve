@@ -1,0 +1,1426 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-474",
+   "clauses": [
+    "C2-X-031"
+   ],
+   "why": "C2-X-031: A reader refuses a `source.body` longer than 8 MiB in UTF-8 bytes and a qualified extension nesting depth greater than 32 through slots or children.",
+   "summary": "33 qualified extension nodes nested through slots are refused at the innermost",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       }
+      ],
+      "slots": {
+       "s": [
+        {
+         "type": "block_extension",
+         "name": "ex.box",
+         "version": "1",
+         "children": [],
+         "fallback": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "f"
+            }
+           ]
+          }
+         ],
+         "slots": {
+          "s": [
+           {
+            "type": "block_extension",
+            "name": "ex.box",
+            "version": "1",
+            "children": [],
+            "fallback": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "f"
+               }
+              ]
+             }
+            ],
+            "slots": {
+             "s": [
+              {
+               "type": "block_extension",
+               "name": "ex.box",
+               "version": "1",
+               "children": [],
+               "fallback": [
+                {
+                 "type": "paragraph",
+                 "children": [
+                  {
+                   "type": "text",
+                   "value": "f"
+                  }
+                 ]
+                }
+               ],
+               "slots": {
+                "s": [
+                 {
+                  "type": "block_extension",
+                  "name": "ex.box",
+                  "version": "1",
+                  "children": [],
+                  "fallback": [
+                   {
+                    "type": "paragraph",
+                    "children": [
+                     {
+                      "type": "text",
+                      "value": "f"
+                     }
+                    ]
+                   }
+                  ],
+                  "slots": {
+                   "s": [
+                    {
+                     "type": "block_extension",
+                     "name": "ex.box",
+                     "version": "1",
+                     "children": [],
+                     "fallback": [
+                      {
+                       "type": "paragraph",
+                       "children": [
+                        {
+                         "type": "text",
+                         "value": "f"
+                        }
+                       ]
+                      }
+                     ],
+                     "slots": {
+                      "s": [
+                       {
+                        "type": "block_extension",
+                        "name": "ex.box",
+                        "version": "1",
+                        "children": [],
+                        "fallback": [
+                         {
+                          "type": "paragraph",
+                          "children": [
+                           {
+                            "type": "text",
+                            "value": "f"
+                           }
+                          ]
+                         }
+                        ],
+                        "slots": {
+                         "s": [
+                          {
+                           "type": "block_extension",
+                           "name": "ex.box",
+                           "version": "1",
+                           "children": [],
+                           "fallback": [
+                            {
+                             "type": "paragraph",
+                             "children": [
+                              {
+                               "type": "text",
+                               "value": "f"
+                              }
+                             ]
+                            }
+                           ],
+                           "slots": {
+                            "s": [
+                             {
+                              "type": "block_extension",
+                              "name": "ex.box",
+                              "version": "1",
+                              "children": [],
+                              "fallback": [
+                               {
+                                "type": "paragraph",
+                                "children": [
+                                 {
+                                  "type": "text",
+                                  "value": "f"
+                                 }
+                                ]
+                               }
+                              ],
+                              "slots": {
+                               "s": [
+                                {
+                                 "type": "block_extension",
+                                 "name": "ex.box",
+                                 "version": "1",
+                                 "children": [],
+                                 "fallback": [
+                                  {
+                                   "type": "paragraph",
+                                   "children": [
+                                    {
+                                     "type": "text",
+                                     "value": "f"
+                                    }
+                                   ]
+                                  }
+                                 ],
+                                 "slots": {
+                                  "s": [
+                                   {
+                                    "type": "block_extension",
+                                    "name": "ex.box",
+                                    "version": "1",
+                                    "children": [],
+                                    "fallback": [
+                                     {
+                                      "type": "paragraph",
+                                      "children": [
+                                       {
+                                        "type": "text",
+                                        "value": "f"
+                                       }
+                                      ]
+                                     }
+                                    ],
+                                    "slots": {
+                                     "s": [
+                                      {
+                                       "type": "block_extension",
+                                       "name": "ex.box",
+                                       "version": "1",
+                                       "children": [],
+                                       "fallback": [
+                                        {
+                                         "type": "paragraph",
+                                         "children": [
+                                          {
+                                           "type": "text",
+                                           "value": "f"
+                                          }
+                                         ]
+                                        }
+                                       ],
+                                       "slots": {
+                                        "s": [
+                                         {
+                                          "type": "block_extension",
+                                          "name": "ex.box",
+                                          "version": "1",
+                                          "children": [],
+                                          "fallback": [
+                                           {
+                                            "type": "paragraph",
+                                            "children": [
+                                             {
+                                              "type": "text",
+                                              "value": "f"
+                                             }
+                                            ]
+                                           }
+                                          ],
+                                          "slots": {
+                                           "s": [
+                                            {
+                                             "type": "block_extension",
+                                             "name": "ex.box",
+                                             "version": "1",
+                                             "children": [],
+                                             "fallback": [
+                                              {
+                                               "type": "paragraph",
+                                               "children": [
+                                                {
+                                                 "type": "text",
+                                                 "value": "f"
+                                                }
+                                               ]
+                                              }
+                                             ],
+                                             "slots": {
+                                              "s": [
+                                               {
+                                                "type": "block_extension",
+                                                "name": "ex.box",
+                                                "version": "1",
+                                                "children": [],
+                                                "fallback": [
+                                                 {
+                                                  "type": "paragraph",
+                                                  "children": [
+                                                   {
+                                                    "type": "text",
+                                                    "value": "f"
+                                                   }
+                                                  ]
+                                                 }
+                                                ],
+                                                "slots": {
+                                                 "s": [
+                                                  {
+                                                   "type": "block_extension",
+                                                   "name": "ex.box",
+                                                   "version": "1",
+                                                   "children": [],
+                                                   "fallback": [
+                                                    {
+                                                     "type": "paragraph",
+                                                     "children": [
+                                                      {
+                                                       "type": "text",
+                                                       "value": "f"
+                                                      }
+                                                     ]
+                                                    }
+                                                   ],
+                                                   "slots": {
+                                                    "s": [
+                                                     {
+                                                      "type": "block_extension",
+                                                      "name": "ex.box",
+                                                      "version": "1",
+                                                      "children": [],
+                                                      "fallback": [
+                                                       {
+                                                        "type": "paragraph",
+                                                        "children": [
+                                                         {
+                                                          "type": "text",
+                                                          "value": "f"
+                                                         }
+                                                        ]
+                                                       }
+                                                      ],
+                                                      "slots": {
+                                                       "s": [
+                                                        {
+                                                         "type": "block_extension",
+                                                         "name": "ex.box",
+                                                         "version": "1",
+                                                         "children": [],
+                                                         "fallback": [
+                                                          {
+                                                           "type": "paragraph",
+                                                           "children": [
+                                                            {
+                                                             "type": "text",
+                                                             "value": "f"
+                                                            }
+                                                           ]
+                                                          }
+                                                         ],
+                                                         "slots": {
+                                                          "s": [
+                                                           {
+                                                            "type": "block_extension",
+                                                            "name": "ex.box",
+                                                            "version": "1",
+                                                            "children": [],
+                                                            "fallback": [
+                                                             {
+                                                              "type": "paragraph",
+                                                              "children": [
+                                                               {
+                                                                "type": "text",
+                                                                "value": "f"
+                                                               }
+                                                              ]
+                                                             }
+                                                            ],
+                                                            "slots": {
+                                                             "s": [
+                                                              {
+                                                               "type": "block_extension",
+                                                               "name": "ex.box",
+                                                               "version": "1",
+                                                               "children": [],
+                                                               "fallback": [
+                                                                {
+                                                                 "type": "paragraph",
+                                                                 "children": [
+                                                                  {
+                                                                   "type": "text",
+                                                                   "value": "f"
+                                                                  }
+                                                                 ]
+                                                                }
+                                                               ],
+                                                               "slots": {
+                                                                "s": [
+                                                                 {
+                                                                  "type": "block_extension",
+                                                                  "name": "ex.box",
+                                                                  "version": "1",
+                                                                  "children": [],
+                                                                  "fallback": [
+                                                                   {
+                                                                    "type": "paragraph",
+                                                                    "children": [
+                                                                     {
+                                                                      "type": "text",
+                                                                      "value": "f"
+                                                                     }
+                                                                    ]
+                                                                   }
+                                                                  ],
+                                                                  "slots": {
+                                                                   "s": [
+                                                                    {
+                                                                     "type": "block_extension",
+                                                                     "name": "ex.box",
+                                                                     "version": "1",
+                                                                     "children": [],
+                                                                     "fallback": [
+                                                                      {
+                                                                       "type": "paragraph",
+                                                                       "children": [
+                                                                        {
+                                                                         "type": "text",
+                                                                         "value": "f"
+                                                                        }
+                                                                       ]
+                                                                      }
+                                                                     ],
+                                                                     "slots": {
+                                                                      "s": [
+                                                                       {
+                                                                        "type": "block_extension",
+                                                                        "name": "ex.box",
+                                                                        "version": "1",
+                                                                        "children": [],
+                                                                        "fallback": [
+                                                                         {
+                                                                          "type": "paragraph",
+                                                                          "children": [
+                                                                           {
+                                                                            "type": "text",
+                                                                            "value": "f"
+                                                                           }
+                                                                          ]
+                                                                         }
+                                                                        ],
+                                                                        "slots": {
+                                                                         "s": [
+                                                                          {
+                                                                           "type": "block_extension",
+                                                                           "name": "ex.box",
+                                                                           "version": "1",
+                                                                           "children": [],
+                                                                           "fallback": [
+                                                                            {
+                                                                             "type": "paragraph",
+                                                                             "children": [
+                                                                              {
+                                                                               "type": "text",
+                                                                               "value": "f"
+                                                                              }
+                                                                             ]
+                                                                            }
+                                                                           ],
+                                                                           "slots": {
+                                                                            "s": [
+                                                                             {
+                                                                              "type": "block_extension",
+                                                                              "name": "ex.box",
+                                                                              "version": "1",
+                                                                              "children": [],
+                                                                              "fallback": [
+                                                                               {
+                                                                                "type": "paragraph",
+                                                                                "children": [
+                                                                                 {
+                                                                                  "type": "text",
+                                                                                  "value": "f"
+                                                                                 }
+                                                                                ]
+                                                                               }
+                                                                              ],
+                                                                              "slots": {
+                                                                               "s": [
+                                                                                {
+                                                                                 "type": "block_extension",
+                                                                                 "name": "ex.box",
+                                                                                 "version": "1",
+                                                                                 "children": [],
+                                                                                 "fallback": [
+                                                                                  {
+                                                                                   "type": "paragraph",
+                                                                                   "children": [
+                                                                                    {
+                                                                                     "type": "text",
+                                                                                     "value": "f"
+                                                                                    }
+                                                                                   ]
+                                                                                  }
+                                                                                 ],
+                                                                                 "slots": {
+                                                                                  "s": [
+                                                                                   {
+                                                                                    "type": "block_extension",
+                                                                                    "name": "ex.box",
+                                                                                    "version": "1",
+                                                                                    "children": [],
+                                                                                    "fallback": [
+                                                                                     {
+                                                                                      "type": "paragraph",
+                                                                                      "children": [
+                                                                                       {
+                                                                                        "type": "text",
+                                                                                        "value": "f"
+                                                                                       }
+                                                                                      ]
+                                                                                     }
+                                                                                    ],
+                                                                                    "slots": {
+                                                                                     "s": [
+                                                                                      {
+                                                                                       "type": "block_extension",
+                                                                                       "name": "ex.box",
+                                                                                       "version": "1",
+                                                                                       "children": [],
+                                                                                       "fallback": [
+                                                                                        {
+                                                                                         "type": "paragraph",
+                                                                                         "children": [
+                                                                                          {
+                                                                                           "type": "text",
+                                                                                           "value": "f"
+                                                                                          }
+                                                                                         ]
+                                                                                        }
+                                                                                       ],
+                                                                                       "slots": {
+                                                                                        "s": [
+                                                                                         {
+                                                                                          "type": "block_extension",
+                                                                                          "name": "ex.box",
+                                                                                          "version": "1",
+                                                                                          "children": [],
+                                                                                          "fallback": [
+                                                                                           {
+                                                                                            "type": "paragraph",
+                                                                                            "children": [
+                                                                                             {
+                                                                                              "type": "text",
+                                                                                              "value": "f"
+                                                                                             }
+                                                                                            ]
+                                                                                           }
+                                                                                          ],
+                                                                                          "slots": {
+                                                                                           "s": [
+                                                                                            {
+                                                                                             "type": "block_extension",
+                                                                                             "name": "ex.box",
+                                                                                             "version": "1",
+                                                                                             "children": [],
+                                                                                             "fallback": [
+                                                                                              {
+                                                                                               "type": "paragraph",
+                                                                                               "children": [
+                                                                                                {
+                                                                                                 "type": "text",
+                                                                                                 "value": "f"
+                                                                                                }
+                                                                                               ]
+                                                                                              }
+                                                                                             ],
+                                                                                             "slots": {
+                                                                                              "s": [
+                                                                                               {
+                                                                                                "type": "block_extension",
+                                                                                                "name": "ex.box",
+                                                                                                "version": "1",
+                                                                                                "children": [],
+                                                                                                "fallback": [
+                                                                                                 {
+                                                                                                  "type": "paragraph",
+                                                                                                  "children": [
+                                                                                                   {
+                                                                                                    "type": "text",
+                                                                                                    "value": "f"
+                                                                                                   }
+                                                                                                  ]
+                                                                                                 }
+                                                                                                ],
+                                                                                                "slots": {
+                                                                                                 "s": [
+                                                                                                  {
+                                                                                                   "type": "block_extension",
+                                                                                                   "name": "ex.box",
+                                                                                                   "version": "1",
+                                                                                                   "children": [],
+                                                                                                   "fallback": [
+                                                                                                    {
+                                                                                                     "type": "paragraph",
+                                                                                                     "children": [
+                                                                                                      {
+                                                                                                       "type": "text",
+                                                                                                       "value": "f"
+                                                                                                      }
+                                                                                                     ]
+                                                                                                    }
+                                                                                                   ],
+                                                                                                   "slots": {
+                                                                                                    "s": [
+                                                                                                     {
+                                                                                                      "type": "block_extension",
+                                                                                                      "name": "ex.box",
+                                                                                                      "version": "1",
+                                                                                                      "children": [],
+                                                                                                      "fallback": [
+                                                                                                       {
+                                                                                                        "type": "paragraph",
+                                                                                                        "children": [
+                                                                                                         {
+                                                                                                          "type": "text",
+                                                                                                          "value": "f"
+                                                                                                         }
+                                                                                                        ]
+                                                                                                       }
+                                                                                                      ]
+                                                                                                     }
+                                                                                                    ]
+                                                                                                   }
+                                                                                                  }
+                                                                                                 ]
+                                                                                                }
+                                                                                               }
+                                                                                              ]
+                                                                                             }
+                                                                                            }
+                                                                                           ]
+                                                                                          }
+                                                                                         }
+                                                                                        ]
+                                                                                       }
+                                                                                      }
+                                                                                     ]
+                                                                                    }
+                                                                                   }
+                                                                                  ]
+                                                                                 }
+                                                                                }
+                                                                               ]
+                                                                              }
+                                                                             }
+                                                                            ]
+                                                                           }
+                                                                          }
+                                                                         ]
+                                                                        }
+                                                                       }
+                                                                      ]
+                                                                     }
+                                                                    }
+                                                                   ]
+                                                                  }
+                                                                 }
+                                                                ]
+                                                               }
+                                                              }
+                                                             ]
+                                                            }
+                                                           }
+                                                          ]
+                                                         }
+                                                        }
+                                                       ]
+                                                      }
+                                                     }
+                                                    ]
+                                                   }
+                                                  }
+                                                 ]
+                                                }
+                                               }
+                                              ]
+                                             }
+                                            }
+                                           ]
+                                          }
+                                         }
+                                        ]
+                                       }
+                                      }
+                                     ]
+                                    }
+                                   }
+                                  ]
+                                 }
+                                }
+                               ]
+                              }
+                             }
+                            ]
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      ]
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0/slots/s/0"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-475",
+   "clauses": [
+    "C2-X-031"
+   ],
+   "why": "C2-X-031: A reader refuses a `source.body` longer than 8 MiB in UTF-8 bytes and a qualified extension nesting depth greater than 32 through slots or children.",
+   "summary": "32 qualified extension nodes nested through slots are accepted",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       }
+      ],
+      "slots": {
+       "s": [
+        {
+         "type": "block_extension",
+         "name": "ex.box",
+         "version": "1",
+         "children": [],
+         "fallback": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "f"
+            }
+           ]
+          }
+         ],
+         "slots": {
+          "s": [
+           {
+            "type": "block_extension",
+            "name": "ex.box",
+            "version": "1",
+            "children": [],
+            "fallback": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "f"
+               }
+              ]
+             }
+            ],
+            "slots": {
+             "s": [
+              {
+               "type": "block_extension",
+               "name": "ex.box",
+               "version": "1",
+               "children": [],
+               "fallback": [
+                {
+                 "type": "paragraph",
+                 "children": [
+                  {
+                   "type": "text",
+                   "value": "f"
+                  }
+                 ]
+                }
+               ],
+               "slots": {
+                "s": [
+                 {
+                  "type": "block_extension",
+                  "name": "ex.box",
+                  "version": "1",
+                  "children": [],
+                  "fallback": [
+                   {
+                    "type": "paragraph",
+                    "children": [
+                     {
+                      "type": "text",
+                      "value": "f"
+                     }
+                    ]
+                   }
+                  ],
+                  "slots": {
+                   "s": [
+                    {
+                     "type": "block_extension",
+                     "name": "ex.box",
+                     "version": "1",
+                     "children": [],
+                     "fallback": [
+                      {
+                       "type": "paragraph",
+                       "children": [
+                        {
+                         "type": "text",
+                         "value": "f"
+                        }
+                       ]
+                      }
+                     ],
+                     "slots": {
+                      "s": [
+                       {
+                        "type": "block_extension",
+                        "name": "ex.box",
+                        "version": "1",
+                        "children": [],
+                        "fallback": [
+                         {
+                          "type": "paragraph",
+                          "children": [
+                           {
+                            "type": "text",
+                            "value": "f"
+                           }
+                          ]
+                         }
+                        ],
+                        "slots": {
+                         "s": [
+                          {
+                           "type": "block_extension",
+                           "name": "ex.box",
+                           "version": "1",
+                           "children": [],
+                           "fallback": [
+                            {
+                             "type": "paragraph",
+                             "children": [
+                              {
+                               "type": "text",
+                               "value": "f"
+                              }
+                             ]
+                            }
+                           ],
+                           "slots": {
+                            "s": [
+                             {
+                              "type": "block_extension",
+                              "name": "ex.box",
+                              "version": "1",
+                              "children": [],
+                              "fallback": [
+                               {
+                                "type": "paragraph",
+                                "children": [
+                                 {
+                                  "type": "text",
+                                  "value": "f"
+                                 }
+                                ]
+                               }
+                              ],
+                              "slots": {
+                               "s": [
+                                {
+                                 "type": "block_extension",
+                                 "name": "ex.box",
+                                 "version": "1",
+                                 "children": [],
+                                 "fallback": [
+                                  {
+                                   "type": "paragraph",
+                                   "children": [
+                                    {
+                                     "type": "text",
+                                     "value": "f"
+                                    }
+                                   ]
+                                  }
+                                 ],
+                                 "slots": {
+                                  "s": [
+                                   {
+                                    "type": "block_extension",
+                                    "name": "ex.box",
+                                    "version": "1",
+                                    "children": [],
+                                    "fallback": [
+                                     {
+                                      "type": "paragraph",
+                                      "children": [
+                                       {
+                                        "type": "text",
+                                        "value": "f"
+                                       }
+                                      ]
+                                     }
+                                    ],
+                                    "slots": {
+                                     "s": [
+                                      {
+                                       "type": "block_extension",
+                                       "name": "ex.box",
+                                       "version": "1",
+                                       "children": [],
+                                       "fallback": [
+                                        {
+                                         "type": "paragraph",
+                                         "children": [
+                                          {
+                                           "type": "text",
+                                           "value": "f"
+                                          }
+                                         ]
+                                        }
+                                       ],
+                                       "slots": {
+                                        "s": [
+                                         {
+                                          "type": "block_extension",
+                                          "name": "ex.box",
+                                          "version": "1",
+                                          "children": [],
+                                          "fallback": [
+                                           {
+                                            "type": "paragraph",
+                                            "children": [
+                                             {
+                                              "type": "text",
+                                              "value": "f"
+                                             }
+                                            ]
+                                           }
+                                          ],
+                                          "slots": {
+                                           "s": [
+                                            {
+                                             "type": "block_extension",
+                                             "name": "ex.box",
+                                             "version": "1",
+                                             "children": [],
+                                             "fallback": [
+                                              {
+                                               "type": "paragraph",
+                                               "children": [
+                                                {
+                                                 "type": "text",
+                                                 "value": "f"
+                                                }
+                                               ]
+                                              }
+                                             ],
+                                             "slots": {
+                                              "s": [
+                                               {
+                                                "type": "block_extension",
+                                                "name": "ex.box",
+                                                "version": "1",
+                                                "children": [],
+                                                "fallback": [
+                                                 {
+                                                  "type": "paragraph",
+                                                  "children": [
+                                                   {
+                                                    "type": "text",
+                                                    "value": "f"
+                                                   }
+                                                  ]
+                                                 }
+                                                ],
+                                                "slots": {
+                                                 "s": [
+                                                  {
+                                                   "type": "block_extension",
+                                                   "name": "ex.box",
+                                                   "version": "1",
+                                                   "children": [],
+                                                   "fallback": [
+                                                    {
+                                                     "type": "paragraph",
+                                                     "children": [
+                                                      {
+                                                       "type": "text",
+                                                       "value": "f"
+                                                      }
+                                                     ]
+                                                    }
+                                                   ],
+                                                   "slots": {
+                                                    "s": [
+                                                     {
+                                                      "type": "block_extension",
+                                                      "name": "ex.box",
+                                                      "version": "1",
+                                                      "children": [],
+                                                      "fallback": [
+                                                       {
+                                                        "type": "paragraph",
+                                                        "children": [
+                                                         {
+                                                          "type": "text",
+                                                          "value": "f"
+                                                         }
+                                                        ]
+                                                       }
+                                                      ],
+                                                      "slots": {
+                                                       "s": [
+                                                        {
+                                                         "type": "block_extension",
+                                                         "name": "ex.box",
+                                                         "version": "1",
+                                                         "children": [],
+                                                         "fallback": [
+                                                          {
+                                                           "type": "paragraph",
+                                                           "children": [
+                                                            {
+                                                             "type": "text",
+                                                             "value": "f"
+                                                            }
+                                                           ]
+                                                          }
+                                                         ],
+                                                         "slots": {
+                                                          "s": [
+                                                           {
+                                                            "type": "block_extension",
+                                                            "name": "ex.box",
+                                                            "version": "1",
+                                                            "children": [],
+                                                            "fallback": [
+                                                             {
+                                                              "type": "paragraph",
+                                                              "children": [
+                                                               {
+                                                                "type": "text",
+                                                                "value": "f"
+                                                               }
+                                                              ]
+                                                             }
+                                                            ],
+                                                            "slots": {
+                                                             "s": [
+                                                              {
+                                                               "type": "block_extension",
+                                                               "name": "ex.box",
+                                                               "version": "1",
+                                                               "children": [],
+                                                               "fallback": [
+                                                                {
+                                                                 "type": "paragraph",
+                                                                 "children": [
+                                                                  {
+                                                                   "type": "text",
+                                                                   "value": "f"
+                                                                  }
+                                                                 ]
+                                                                }
+                                                               ],
+                                                               "slots": {
+                                                                "s": [
+                                                                 {
+                                                                  "type": "block_extension",
+                                                                  "name": "ex.box",
+                                                                  "version": "1",
+                                                                  "children": [],
+                                                                  "fallback": [
+                                                                   {
+                                                                    "type": "paragraph",
+                                                                    "children": [
+                                                                     {
+                                                                      "type": "text",
+                                                                      "value": "f"
+                                                                     }
+                                                                    ]
+                                                                   }
+                                                                  ],
+                                                                  "slots": {
+                                                                   "s": [
+                                                                    {
+                                                                     "type": "block_extension",
+                                                                     "name": "ex.box",
+                                                                     "version": "1",
+                                                                     "children": [],
+                                                                     "fallback": [
+                                                                      {
+                                                                       "type": "paragraph",
+                                                                       "children": [
+                                                                        {
+                                                                         "type": "text",
+                                                                         "value": "f"
+                                                                        }
+                                                                       ]
+                                                                      }
+                                                                     ],
+                                                                     "slots": {
+                                                                      "s": [
+                                                                       {
+                                                                        "type": "block_extension",
+                                                                        "name": "ex.box",
+                                                                        "version": "1",
+                                                                        "children": [],
+                                                                        "fallback": [
+                                                                         {
+                                                                          "type": "paragraph",
+                                                                          "children": [
+                                                                           {
+                                                                            "type": "text",
+                                                                            "value": "f"
+                                                                           }
+                                                                          ]
+                                                                         }
+                                                                        ],
+                                                                        "slots": {
+                                                                         "s": [
+                                                                          {
+                                                                           "type": "block_extension",
+                                                                           "name": "ex.box",
+                                                                           "version": "1",
+                                                                           "children": [],
+                                                                           "fallback": [
+                                                                            {
+                                                                             "type": "paragraph",
+                                                                             "children": [
+                                                                              {
+                                                                               "type": "text",
+                                                                               "value": "f"
+                                                                              }
+                                                                             ]
+                                                                            }
+                                                                           ],
+                                                                           "slots": {
+                                                                            "s": [
+                                                                             {
+                                                                              "type": "block_extension",
+                                                                              "name": "ex.box",
+                                                                              "version": "1",
+                                                                              "children": [],
+                                                                              "fallback": [
+                                                                               {
+                                                                                "type": "paragraph",
+                                                                                "children": [
+                                                                                 {
+                                                                                  "type": "text",
+                                                                                  "value": "f"
+                                                                                 }
+                                                                                ]
+                                                                               }
+                                                                              ],
+                                                                              "slots": {
+                                                                               "s": [
+                                                                                {
+                                                                                 "type": "block_extension",
+                                                                                 "name": "ex.box",
+                                                                                 "version": "1",
+                                                                                 "children": [],
+                                                                                 "fallback": [
+                                                                                  {
+                                                                                   "type": "paragraph",
+                                                                                   "children": [
+                                                                                    {
+                                                                                     "type": "text",
+                                                                                     "value": "f"
+                                                                                    }
+                                                                                   ]
+                                                                                  }
+                                                                                 ],
+                                                                                 "slots": {
+                                                                                  "s": [
+                                                                                   {
+                                                                                    "type": "block_extension",
+                                                                                    "name": "ex.box",
+                                                                                    "version": "1",
+                                                                                    "children": [],
+                                                                                    "fallback": [
+                                                                                     {
+                                                                                      "type": "paragraph",
+                                                                                      "children": [
+                                                                                       {
+                                                                                        "type": "text",
+                                                                                        "value": "f"
+                                                                                       }
+                                                                                      ]
+                                                                                     }
+                                                                                    ],
+                                                                                    "slots": {
+                                                                                     "s": [
+                                                                                      {
+                                                                                       "type": "block_extension",
+                                                                                       "name": "ex.box",
+                                                                                       "version": "1",
+                                                                                       "children": [],
+                                                                                       "fallback": [
+                                                                                        {
+                                                                                         "type": "paragraph",
+                                                                                         "children": [
+                                                                                          {
+                                                                                           "type": "text",
+                                                                                           "value": "f"
+                                                                                          }
+                                                                                         ]
+                                                                                        }
+                                                                                       ],
+                                                                                       "slots": {
+                                                                                        "s": [
+                                                                                         {
+                                                                                          "type": "block_extension",
+                                                                                          "name": "ex.box",
+                                                                                          "version": "1",
+                                                                                          "children": [],
+                                                                                          "fallback": [
+                                                                                           {
+                                                                                            "type": "paragraph",
+                                                                                            "children": [
+                                                                                             {
+                                                                                              "type": "text",
+                                                                                              "value": "f"
+                                                                                             }
+                                                                                            ]
+                                                                                           }
+                                                                                          ],
+                                                                                          "slots": {
+                                                                                           "s": [
+                                                                                            {
+                                                                                             "type": "block_extension",
+                                                                                             "name": "ex.box",
+                                                                                             "version": "1",
+                                                                                             "children": [],
+                                                                                             "fallback": [
+                                                                                              {
+                                                                                               "type": "paragraph",
+                                                                                               "children": [
+                                                                                                {
+                                                                                                 "type": "text",
+                                                                                                 "value": "f"
+                                                                                                }
+                                                                                               ]
+                                                                                              }
+                                                                                             ],
+                                                                                             "slots": {
+                                                                                              "s": [
+                                                                                               {
+                                                                                                "type": "block_extension",
+                                                                                                "name": "ex.box",
+                                                                                                "version": "1",
+                                                                                                "children": [],
+                                                                                                "fallback": [
+                                                                                                 {
+                                                                                                  "type": "paragraph",
+                                                                                                  "children": [
+                                                                                                   {
+                                                                                                    "type": "text",
+                                                                                                    "value": "f"
+                                                                                                   }
+                                                                                                  ]
+                                                                                                 }
+                                                                                                ],
+                                                                                                "slots": {
+                                                                                                 "s": [
+                                                                                                  {
+                                                                                                   "type": "block_extension",
+                                                                                                   "name": "ex.box",
+                                                                                                   "version": "1",
+                                                                                                   "children": [],
+                                                                                                   "fallback": [
+                                                                                                    {
+                                                                                                     "type": "paragraph",
+                                                                                                     "children": [
+                                                                                                      {
+                                                                                                       "type": "text",
+                                                                                                       "value": "f"
+                                                                                                      }
+                                                                                                     ]
+                                                                                                    }
+                                                                                                   ]
+                                                                                                  }
+                                                                                                 ]
+                                                                                                }
+                                                                                               }
+                                                                                              ]
+                                                                                             }
+                                                                                            }
+                                                                                           ]
+                                                                                          }
+                                                                                         }
+                                                                                        ]
+                                                                                       }
+                                                                                      }
+                                                                                     ]
+                                                                                    }
+                                                                                   }
+                                                                                  ]
+                                                                                 }
+                                                                                }
+                                                                               ]
+                                                                              }
+                                                                             }
+                                                                            ]
+                                                                           }
+                                                                          }
+                                                                         ]
+                                                                        }
+                                                                       }
+                                                                      ]
+                                                                     }
+                                                                    }
+                                                                   ]
+                                                                  }
+                                                                 }
+                                                                ]
+                                                               }
+                                                              }
+                                                             ]
+                                                            }
+                                                           }
+                                                          ]
+                                                         }
+                                                        }
+                                                       ]
+                                                      }
+                                                     }
+                                                    ]
+                                                   }
+                                                  }
+                                                 ]
+                                                }
+                                               }
+                                              ]
+                                             }
+                                            }
+                                           ]
+                                          }
+                                         }
+                                        ]
+                                       }
+                                      }
+                                     ]
+                                    }
+                                   }
+                                  ]
+                                 }
+                                }
+                               ]
+                              }
+                             }
+                            ]
+                           }
+                          }
+                         ]
+                        }
+                       }
+                      ]
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "accepted": true
+   },
+   "from": []
+  }
+ ]
+}

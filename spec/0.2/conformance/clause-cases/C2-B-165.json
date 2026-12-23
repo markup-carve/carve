@@ -1,0 +1,313 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2505",
+  "clauses": ["C2-B-165", "C2-A-141"],
+  "why": "C2-B-165: It is no code point of line 1, so the first character behind it has the column it would have without the mark.",
+  "summary": "a leading BOM keeps byte offsets but takes no AST column",
+  "kind": "parse",
+  "input": "\ufeff# é",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "heading",
+     "level": 1,
+     "children": [
+      {
+       "type": "text",
+       "value": "é",
+       "pos": {"startLine":1,"endLine":1,"startColumn":3,"endColumn":4,"startOffset":5,"endOffset":7}
+      }
+     ],
+     "pos": {"startLine":1,"endLine":1,"startColumn":1,"endColumn":4,"startOffset":3,"endOffset":7},
+     "generatedId": "é"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8172",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-106"
+   ],
+   "why": "C2-B-165: A byte-order mark at the start of the source is not content: it is skipped before line 1 is read, whatever line 1 holds",
+   "summary": "a leading byte order mark leaves the fence columns aligned (carve#8273)",
+   "kind": "lint",
+   "input": "﻿```\nabc\n```\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "fence-closer-indented"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8360",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "An interior byte order mark is a nonspace neighbor (carve#8393)",
+   "kind": "lint",
+   "input": "/a﻿",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-inline-emphasis",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 2
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8363",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-107",
+    "C2-W-139"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "An interior byte order mark cannot complete a colon fence (carve#8401)",
+   "kind": "lint",
+   "input": ":::﻿",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "block-marker-as-text",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 5
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8369",
+   "clauses": [
+    "C2-B-165",
+    "C2-I-047",
+    "C2-I-048",
+    "C2-W-069",
+    "C2-W-088"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`.",
+   "summary": "A content byte order mark leaves a bare strong pair (carve#8394)",
+   "kind": "format",
+   "input": "\n﻿*a*:",
+   "options": {},
+   "expected": {
+    "carve": "\n﻿*a*:\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8383",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139",
+    "C2-B-161",
+    "C2-B-231"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A byte order mark is a nonnumeric version token (carve#8447)",
+   "kind": "lint",
+   "input": "---\ncarve:\ufeff\n---",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "carve-version-unsupported",
+      "channel": "lint",
+      "severity": "warning",
+      "path": "/children/0",
+      "line": 2,
+      "column": 7,
+      "endLine": 2,
+      "endColumn": 8,
+      "range": {
+       "startOffset": 10,
+       "endOffset": 13
+      },
+      "messageWhen": "the selected declaration has a value that is not dot-separated decimal digits"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8385",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139",
+    "C2-I-073"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A byte order mark after a tag name does not separate attributes (carve#8448)",
+   "kind": "lint",
+   "input": "<a\ufeff>",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8386",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139",
+    "C2-I-073",
+    "C2-W-146"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A byte order mark after a tag name leaves the angle unescaped (carve#8448)",
+   "kind": "format",
+   "input": "<a\ufeff>",
+   "options": {},
+   "expected": {
+    "carve": "<a\ufeff>\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8445",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "the import escapes a slash before a word and an interior byte order mark (carve#8483)",
+   "kind": "import",
+   "html": "<p>/a﻿</p>",
+   "options": {},
+   "expected": {
+    "carve": "\\/a﻿\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8446",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "fmt escapes a colon run before an interior byte order mark (carve#8484)",
+   "kind": "format",
+   "input": ":::﻿",
+   "options": {},
+   "expected": {
+    "carve": "\\:::﻿\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8447",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "fmt escapes a slash before a word and an interior byte order mark (carve#8485)",
+   "kind": "format",
+   "input": "/a﻿",
+   "options": {},
+   "expected": {
+    "carve": "\\/a﻿\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8501",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A byte order mark behind a colon is no caption gap (carve#8452)",
+   "kind": "lint",
+   "input": "||\n:﻿a",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8503",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A byte order mark between a caption word and its colon is no gap (carve#8452)",
+   "kind": "lint",
+   "input": "||\nTable﻿:",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8504",
+   "clauses": [
+    "C2-B-165",
+    "C2-W-139"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A tab behind a colon is a caption gap, and a byte order mark behind it is text (carve#8452)",
+   "kind": "lint",
+   "input": "||\n:\t﻿",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "caption-looking-paragraph",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 2
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

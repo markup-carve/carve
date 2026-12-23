@@ -1,0 +1,69 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8197",
+   "clauses": [
+    "C2-H-002",
+    "C2-H-195",
+    "C2-H-226"
+   ],
+   "why": "C2-H-002: No other entity is produced.",
+   "summary": "keep a carriage return between letters in frontmatter (carve#8286)",
+   "kind": "render",
+   "input": "---\nkey: a\rb\n---\n",
+   "options": {
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<template data-carve-frontmatter>---\nkey: a\rb\n---</template>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8199",
+   "clauses": [
+    "C2-H-002",
+    "C2-H-195",
+    "C2-H-226"
+   ],
+   "why": "C2-H-002: No other entity is produced.",
+   "summary": "keep carriage returns around a delimiter in frontmatter (carve#8286)",
+   "kind": "render",
+   "input": "---\nkey: a\r---\rb\n---\n",
+   "options": {
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<template data-carve-frontmatter>---\nkey: a\r---\rb\n---</template>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8201",
+   "clauses": [
+    "C2-H-002",
+    "C2-H-195",
+    "C2-H-226"
+   ],
+   "why": "C2-H-002: No other entity is produced.",
+   "summary": "keep carriage returns around a second typed opener (carve#8286)",
+   "kind": "render",
+   "input": "---\nkey: a\r---\r\r---yaml\rb\n---\n",
+   "options": {
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<template data-carve-frontmatter>---\nkey: a\r---\r\r---yaml\rb\n---</template>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

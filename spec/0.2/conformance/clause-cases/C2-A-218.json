@@ -1,0 +1,88 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1596",
+   "clauses": [
+    "C2-A-218"
+   ],
+   "why": "C2-A-218: An id in `frontmatter.attrs` participates in the duplicate-id check, but is a lookup key only.",
+   "summary": "typed metadata: duplicate key",
+   "input": "a\n\n{#m}\n---yaml\nk: v\n---\n\n{#m}\n---toml\nk = 1\n---\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "k: v\n",
+      "attrs": {
+       "id": "m"
+      }
+     },
+     {
+      "type": "frontmatter",
+      "format": "toml",
+      "value": "k = 1\n",
+      "attrs": {
+       "id": "m"
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1603",
+   "clauses": [
+    "C2-A-218"
+   ],
+   "why": "C2-A-218: An id in `frontmatter.attrs` participates in the duplicate-id check, but is a lookup key only.",
+   "summary": "typed metadata: metadata key duplicate",
+   "kind": "parse",
+   "input": "a\n\n{#m}\n---yaml\nk: v\n---\n\n{#m}\n---toml\nk = 1\n---\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "duplicate-id",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 8,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1614",
+   "clauses": [
+    "C2-A-218",
+    "C2-W-153"
+   ],
+   "why": "C2-A-218: An id in `frontmatter.attrs` participates in the duplicate-id check, but is a lookup key only. C2-W-153: A cross-reference to an id carried by frontmatter reports `frontmatter-crossref` with severity error, at that reference.",
+   "summary": "typed metadata: unrelated cross-reference is not a metadata key cross-reference",
+   "kind": "lint",
+   "input": "a\n\n{#m}\n---yaml\nk: v\n---\n\nSee </#other>.\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "frontmatter-crossref"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

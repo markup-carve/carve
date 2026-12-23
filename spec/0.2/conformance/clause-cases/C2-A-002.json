@@ -1,0 +1,62 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-363",
+   "clauses": [
+    "C2-A-002",
+    "C2-L-016"
+   ],
+   "why": "C2-A-002: Spelling that changes neither is not in the tree. C2-L-016: The tree holds only the start value (C2-A-056).",
+   "summary": "the bare dot leaves no trace in the tree",
+   "kind": "parse",
+   "input": ". a\n. b\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "1",
+       "delimiter": "."
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

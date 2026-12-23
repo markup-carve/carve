@@ -1,0 +1,157 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1221",
+   "clauses": [
+    "C2-X-053"
+   ],
+   "why": "C2-X-053: A host may register ordered document transforms.",
+   "summary": "document transform inserts a declared node into the render view",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "sample.insert",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "host": {
+    "documentTransforms": [
+     {
+      "name": "sample.insert",
+      "after": "/children/0",
+      "insert": {
+       "type": "block_extension",
+       "name": "sample.insert",
+       "version": "1",
+       "children": [],
+       "fallback": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "B"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "html": "<p>A</p>\n<p>B</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1229",
+   "clauses": [
+    "C2-X-053"
+   ],
+   "why": "C2-X-053: After includes and ordinary resolution, before HTML rendering, each receives a copy of the resolved render view and returns a view; registration order is execution order, and a later transform sees the earlier result.",
+   "summary": "later document transform sees the node inserted by the earlier one",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "sample.first",
+      "version": "1",
+      "required": false,
+      "slots": []
+     },
+     {
+      "name": "sample.second",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "host": {
+    "documentTransforms": [
+     {
+      "name": "sample.first",
+      "after": "/children/0",
+      "insert": {
+       "type": "block_extension",
+       "name": "sample.first",
+       "version": "1",
+       "children": [],
+       "fallback": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "B"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "name": "sample.second",
+      "after": "/children/1",
+      "insert": {
+       "type": "block_extension",
+       "name": "sample.second",
+       "version": "1",
+       "children": [],
+       "fallback": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "C"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "html": "<p>A</p>\n<p>B</p>\n<p>C</p>"
+   },
+   "from": []
+  }
+ ]
+}

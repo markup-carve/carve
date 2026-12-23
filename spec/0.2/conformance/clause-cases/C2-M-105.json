@@ -1,0 +1,68 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1434",
+  "clauses": [
+   "C2-M-105"
+  ],
+  "why": "C2-M-105: when the reference is the only element of a `<sup>` and the rest of it is whitespace, in the place of that `<sup>`",
+  "summary": "word keeps a superscript that holds more than the reference",
+  "kind": "import",
+  "html": "<p>Body<sup><a href=\"#n1\" id=\"r1\">1</a>*</sup> t.</p><div><p><a href=\"#r1\" id=\"n1\">1</a> The note.</p></div>",
+  "options": {
+   "adapter": "word"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Body"
+      },
+      {
+       "children": [
+        {
+         "key": "1",
+         "namespace": "footnote",
+         "type": "footnote_ref"
+        },
+        {
+         "type": "text",
+         "value": "*"
+        }
+       ],
+       "type": "superscript"
+      },
+      {
+       "type": "text",
+       "value": " t."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "type": "text",
+         "value": "The note."
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "key": "1",
+     "namespace": "footnote",
+     "type": "footnote"
+    }
+   ],
+   "carve": "Body{^[^1]*^} t.\n\n[^1]: The note.\n"
+  },
+  "from": []
+ }
+ ]
+}

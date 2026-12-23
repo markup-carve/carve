@@ -1,0 +1,56 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-431",
+   "clauses": [
+    "C2-L-050"
+   ],
+   "why": "C2-L-050: `markerRaw` of a definition is its label with the colon, as `[^n]:`, `[r]:` and `*[A]:`, and its `metadataSeparatorRaw` is the colon with the spaces behind it, so the colon is in both.",
+   "summary": "a link definition records its label and separator",
+   "kind": "layout",
+   "input": "[r]:  u\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 7,
+       "markerRaw": "[r]:",
+       "metadataSeparatorRaw": ":  "
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-432",
+   "clauses": [
+    "C2-L-050"
+   ],
+   "why": "C2-L-050: For a `definition_term`, `markerRaw` is `::` and the separator is the run of spaces between the mark and the term text.",
+   "summary": "a term records its mark and separator",
+   "kind": "layout",
+   "input": "::  t\n: d\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 5,
+       "markerRaw": "::",
+       "metadataSeparatorRaw": "  "
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

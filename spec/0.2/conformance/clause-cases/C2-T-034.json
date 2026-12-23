@@ -1,0 +1,386 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-579",
+   "clauses": [
+    "C2-T-034"
+   ],
+   "why": "C2-T-034: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source",
+   "summary": "a dropped event handler under strict losses fails the import",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "--strict-losses",
+    "-"
+   ],
+   "stdin": "<p onclick=\"x\">a</p>",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "render-loss"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2126",
+   "clauses": [
+    "C2-T-034",
+    "C2-T-025",
+    "C2-T-027"
+   ],
+   "why": "C2-T-034: `import` applies C2-T-025 to C2-T-029 to the entries of the importer (C2-M-080) and of the writer C2-T-025: A loss is a render-loss entry of a file whose code is not on the allow list. C2-T-027: An allowed code is neither written on standard error nor in the report.",
+   "summary": "an allowed writer code is no loss, so the import writes the nearest source and exits 0",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "--allow-loss",
+    "field-unspellable",
+    "-"
+   ],
+   "stdin": "<table><tr><td>a</td><td rowspan=\"2\">r</td></tr><tr><td colspan=\"2\">w</td></tr></table>",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "| a | r |\n| w | < |\n",
+    "stderrDiagnostics": [],
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2214",
+  "clauses": [
+   "C2-T-034",
+   "C2-M-050"
+  ],
+  "why": "C2-T-034: Every other loss is written on standard error while the file writes its source, so `image-alt-unknown`, an image whose alt text is unknown (C2-W-011), never fails a file alone. C2-M-050: an `<img>` with no `alt` attribute has neither field, its alt text unknown (C2-A-115)",
+  "summary": "import of an img with no alt writes empty brackets, reports image-alt-unknown on standard error and exits 0",
+  "kind": "cli",
+  "args": [
+   "import",
+   "--from",
+   "html",
+   "-"
+  ],
+  "stdin": "<p><img src=\"x\"></p>",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "![](x)\n",
+   "stderrDiagnostics": [
+    {
+     "code": "image-alt-unknown",
+     "file": "<stdin>"
+    }
+   ],
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2290",
+  "clauses": [
+   "C2-T-034",
+   "C2-W-011",
+   "C2-M-050"
+  ],
+  "why": "C2-T-034: Every other loss is written on standard error while the file writes its source C2-W-011: The one exception is a decorative image, `decorative: true` and no `alt` (C2-A-115), which is written with empty brackets and not reported C2-M-050: an `alt` attribute with the empty value makes it decorative, `decorative: true` and no `alt`",
+  "summary": "import of an img with an empty alt writes empty brackets with nothing on standard error and exits 0",
+  "kind": "cli",
+  "args": [
+   "import",
+   "--from",
+   "html",
+   "-"
+  ],
+  "stdin": "<p><img src=\"x\" alt=\"\"></p>",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "![](x)\n",
+   "stderrDiagnostics": [],
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2291",
+  "clauses": [
+   "C2-T-034",
+   "C2-M-050"
+  ],
+  "why": "C2-T-034: `import` applies C2-T-025 to C2-T-029 to the entries of the importer (C2-M-080) and of the writer C2-M-050: `<img>` is an `image` with `src`, `alt` and `tooltip` from `title`",
+  "summary": "near miss: import of an img with alt text writes it in the brackets with nothing on standard error",
+  "kind": "cli",
+  "args": [
+   "import",
+   "--from",
+   "html",
+   "-"
+  ],
+  "stdin": "<p><img src=\"x\" alt=\"t\"></p>",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "![t](x)\n",
+   "stderrDiagnostics": [],
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2292",
+  "clauses": [
+   "C2-T-034",
+   "C2-M-050"
+  ],
+  "why": "C2-T-034: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source. C2-M-050: an `<img>` with no `alt` attribute has neither field, its alt text unknown (C2-A-115)",
+  "summary": "import of an img with no alt under strict losses fails with render-loss and writes no source",
+  "kind": "cli",
+  "args": [
+   "import",
+   "--from",
+   "html",
+   "--strict-losses",
+   "-"
+  ],
+  "stdin": "<p><img src=\"x\"></p>",
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "",
+   "stderrCategory": "render-loss"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2521",
+  "clauses": ["C2-T-034", "C2-M-050"],
+  "why": "C2-T-034: Nor does `image-src-unknown`, an image with no `src` (C2-W-011). C2-M-050: an `<img>` with no `src` attribute is an `image` with no `src` field",
+  "summary": "import of an img with no src writes an empty destination, reports image-src-unknown on standard error and exits 0",
+  "kind": "cli",
+  "args": ["import", "--from", "html", "-"],
+  "stdin": "<p><img data-src=\"x.png\" alt=\"A\"></p>",
+  "options": {},
+  "expected": {"status":0,"stdout":"![A](){data-src=x.png}\n","stderrDiagnostics":[{"code":"image-src-unknown","file":"<stdin>"}],"stderrCategory":null},
+  "from": []
+ },
+  {
+  "id": "CC-2522",
+  "clauses": ["C2-T-034", "C2-M-050"],
+  "why": "C2-T-034: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source. C2-M-050: an `<img>` with no `src` attribute is an `image` with no `src` field",
+  "summary": "import of an img with no src under strict losses fails with render-loss and writes no source",
+  "kind": "cli",
+  "args": ["import", "--from", "html", "--strict-losses", "-"],
+  "stdin": "<p><img data-src=\"x.png\" alt=\"A\"></p>",
+  "options": {},
+  "expected": {"status":1,"stdout":"","stderrCategory":"render-loss"},
+  "from": []
+ },
+  {
+   "id": "CC-2954",
+   "clauses": [
+    "C2-T-034",
+    "C2-M-004"
+   ],
+   "why": "C2-T-034: Nor does the `field-unspellable` entry of the `lang` or `dir` of the document node (C2-M-004), although it is a writer loss of C2-W-134.",
+   "summary": "a whole HTML page with a lang on html imports, and the lang is reported (carve#7545)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "-"
+   ],
+   "stdin": "<!doctype html>\n<html lang=\"de\"><head><title>T</title></head><body><p>y</p></body></html>\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "y\n",
+    "stderrCategory": null,
+    "stderrDiagnostics": [
+     {
+      "code": "import-element-dropped",
+      "file": "<stdin>",
+      "line": 1,
+      "column": 1,
+      "severity": "warning"
+     },
+     {
+      "code": "import-element-dropped",
+      "file": "<stdin>",
+      "line": 2,
+      "column": 17,
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "file": "<stdin>",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2955",
+   "clauses": [
+    "C2-T-034",
+    "C2-M-004"
+   ],
+   "why": "C2-T-034: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source",
+   "summary": "the same page fails under strict losses (carve#7545)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "--strict-losses",
+    "-"
+   ],
+   "stdin": "<!doctype html>\n<html lang=\"de\"><head><title>T</title></head><body><p>y</p></body></html>\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "render-loss"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2956",
+   "clauses": [
+    "C2-T-034",
+    "C2-M-004"
+   ],
+   "why": "C2-T-034: Nor does the `field-unspellable` entry of the `lang` or `dir` of the document node (C2-M-004), although it is a writer loss of C2-W-134.",
+   "summary": "a page with a lang and a dir on html and on body imports (carve#7545)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "-"
+   ],
+   "stdin": "<html lang=\"en\" dir=\"rtl\"><body lang=\"de\" dir=\"ltr\"><p>y</p></body></html>\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "y\n",
+    "stderrCategory": null,
+    "stderrDiagnostics": [
+     {
+      "code": "field-unspellable",
+      "file": "<stdin>",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "file": "<stdin>",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2957",
+   "clauses": [
+    "C2-T-034",
+    "C2-M-037"
+   ],
+   "why": "C2-T-034: Nor does any other `field-unspellable` or `structure-unspellable` entry: the source is the nearest form of C2-W-117, and the file ends with status 0.",
+   "summary": "another writer loss on a page with a lang is written and reported too (carve#7545, carve#7524)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "-"
+   ],
+   "stdin": "<html lang=\"en\"><body><table><tr><th>A</th><th scope=\"row\">B</th></tr><tr><td>1</td><td>2</td></tr></table></body></html>\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "{body-rows=1 body-header-rows=1}\n| A | B |\n| 1 | 2 |\n",
+    "stderrCategory": null,
+    "stderrDiagnostics": [
+     {
+      "code": "field-unspellable",
+      "file": "<stdin>",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "file": "<stdin>",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2958",
+   "clauses": [
+    "C2-T-034",
+    "C2-M-004"
+   ],
+   "why": "C2-T-034: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source",
+   "summary": "a document lang alone fails the file under strict losses (carve#7545)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "--strict-losses",
+    "-"
+   ],
+   "stdin": "<html lang=\"de\"><body><p>y</p></body></html>\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "render-loss"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2959",
+   "clauses": [
+    "C2-T-034",
+    "C2-M-004"
+   ],
+   "why": "C2-T-034: Nor does the `field-unspellable` entry of the `lang` or `dir` of the document node (C2-M-004), although it is a writer loss of C2-W-134.",
+   "summary": "a page with a dir alone imports, and the dir is reported (carve#7545)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "-"
+   ],
+   "stdin": "<html dir=\"rtl\"><body><p>y</p></body></html>\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "y\n",
+    "stderrCategory": null,
+    "stderrDiagnostics": [
+     {
+      "code": "field-unspellable",
+      "file": "<stdin>",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

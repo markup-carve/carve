@@ -1,0 +1,134 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-379",
+   "clauses": [
+    "C2-L-049"
+   ],
+   "why": "C2-L-049: in the shortcut form it is the text pair's closing bracket.",
+   "summary": "a shortcut reference records its text pair",
+   "kind": "layout",
+   "input": "[Foo]\n\n[Foo]: u\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 5,
+       "rawRef": "[Foo]"
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-380",
+   "clauses": [
+    "C2-L-049"
+   ],
+   "why": "C2-L-049: `rawRef` starts at the opening bracket, without the `!` of an image, and ends at the bracket that closes the reference, without an attribute block.",
+   "summary": "an image reference records rawRef without the bang",
+   "kind": "layout",
+   "input": "![a][b]\n\n[b]: u\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 7,
+       "rawRef": "[a][b]"
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-381",
+   "clauses": [
+    "C2-L-049"
+   ],
+   "why": "C2-L-049: ends at the bracket that closes the reference, without an attribute block.",
+   "summary": "the attribute block of a reference is not in rawRef",
+   "kind": "layout",
+   "input": "[a][b]{.c}\n\n[b]: u\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 10,
+       "rawRef": "[a][b]"
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-382",
+   "clauses": [
+    "C2-L-049"
+   ],
+   "why": "C2-L-049: It is read without the prefixes of the lines it crosses, and the pieces are joined by a line feed.",
+   "summary": "a reference across quote lines drops the marks in rawRef",
+   "kind": "layout",
+   "input": "> [a][Foo\n> Bar]\n\n[Foo Bar]: u\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0/children/0",
+       "startOffset": 2,
+       "endOffset": 16,
+       "rawRef": "[a][Foo\nBar]"
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2952",
+   "clauses": [
+    "C2-L-049",
+    "C2-W-076"
+   ],
+   "why": "C2-L-049: `rawRef` starts at the opening bracket, without the `!` of an image, and ends at the bracket that closes the reference, without an attribute block. C2-W-076: An attribute block of an inline host is written glued to the host, as one block in the order of C2-W-048.",
+   "summary": "a bracket and a brace in an attribute value do not end the label of a reference, so its attributes are written once (carve-rs#5366)",
+   "kind": "format",
+   "input": "[x][no]{.c}{a=b]{d=e}\n",
+   "options": {},
+   "expected": {
+    "carve": "[x][no]{.c a=b]{d=e}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2953",
+   "clauses": [
+    "C2-L-049",
+    "C2-W-076"
+   ],
+   "why": "C2-L-049: `rawRef` starts at the opening bracket, without the `!` of an image, and ends at the bracket that closes the reference, without an attribute block. C2-W-076: An attribute block of an inline host is written glued to the host, as one block in the order of C2-W-048.",
+   "summary": "the attributes of a reference image with brackets in its alt text and in an attribute value are written once (carve-rs#5366)",
+   "kind": "format",
+   "input": "![`]{`][no]{.c}{a=b]{d=e}\n",
+   "options": {},
+   "expected": {
+    "carve": "![`]{`][no]{.c a=b]{d=e}\n"
+   },
+   "from": []
+  }
+ ]
+}

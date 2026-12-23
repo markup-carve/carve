@@ -1,0 +1,112 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1202",
+   "clauses": [
+    "C2-M-033"
+   ],
+   "why": "C2-M-033: A list with one item is tight even so (C2-B-062).",
+   "summary": "import makes a one-item list tight",
+   "kind": "import",
+   "html": "<ul>\n  <li><p>a</p></li>\n</ul>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2415",
+  "clauses": [
+   "C2-M-033"
+  ],
+  "why": "C2-M-033: A list is loose when an item has a `<p>` with no attribute as its first child, after whitespace and the task box, since a tight list writes that paragraph bare (C2-H-034).",
+  "summary": "import: a loose list of image-only items stays loose",
+  "kind": "import",
+  "html": "<ul>\n  <li><p><img src=\"a.png\" alt=\"x\"><img src=\"b.png\" alt=\"y\"></p></li>\n  <li><p><img src=\"c.png\" alt=\"z\"><img src=\"d.png\" alt=\"w\"></p></li>\n</ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "loose",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "image",
+           "src": "a.png",
+           "alt": "x"
+          },
+          {
+           "type": "image",
+           "src": "b.png",
+           "alt": "y"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "image",
+           "src": "c.png",
+           "alt": "z"
+          },
+          {
+           "type": "image",
+           "src": "d.png",
+           "alt": "w"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

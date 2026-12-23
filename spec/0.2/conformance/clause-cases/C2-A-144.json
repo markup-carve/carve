@@ -1,0 +1,99 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8549",
+   "clauses": [
+    "C2-A-144",
+    "C2-A-154"
+   ],
+   "why": "C2-A-144: A child lies inside its parent: its `startOffset` is not before the parent's and its `endOffset` is not after it.",
+   "summary": "an unclosed div ends at the caption of its code block, not at the comment before it (carve-js#6740)",
+   "input": ":::\n```\nx\n```\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "html": "<div>\n  <figure>\n    <pre><code>x\n</code></pre>\n    <figcaption>c</figcaption>\n  </figure>\n</div>",
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "code_block",
+        "value": "x\n",
+        "pos": {
+         "startLine": 2,
+         "endLine": 6,
+         "startColumn": 1,
+         "endColumn": 4,
+         "startOffset": 4,
+         "endOffset": 22
+        },
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "c",
+             "pos": {
+              "startLine": 6,
+              "endLine": 6,
+              "startColumn": 3,
+              "endColumn": 4,
+              "startOffset": 21,
+              "endOffset": 22
+             }
+            }
+           ],
+           "pos": {
+            "startLine": 6,
+            "endLine": 6,
+            "startColumn": 3,
+            "endColumn": 4,
+            "startOffset": 21,
+            "endOffset": 22
+           }
+          }
+         ],
+         "pos": {
+          "startLine": 6,
+          "endLine": 6,
+          "startColumn": 1,
+          "endColumn": 4,
+          "startOffset": 19,
+          "endOffset": 22
+         }
+        }
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "k",
+        "pos": {
+         "startLine": 5,
+         "endLine": 5,
+         "startColumn": 1,
+         "endColumn": 5,
+         "startOffset": 14,
+         "endOffset": 18
+        }
+       }
+      ],
+      "pos": {
+       "startLine": 1,
+       "endLine": 6,
+       "startColumn": 1,
+       "endColumn": 4,
+       "startOffset": 0,
+       "endOffset": 22
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

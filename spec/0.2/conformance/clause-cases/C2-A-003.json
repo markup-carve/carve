@@ -1,0 +1,51 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-362",
+   "clauses": [
+    "C2-A-003"
+   ],
+   "why": "C2-A-003: Source layout and annotation ranges are sidecars ... and is never placed inside the tree.",
+   "summary": "a document that carries a sidecar inside the tree is refused",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     }
+    ],
+    "layout": {
+     "version": 2,
+     "encoding": "utf-8",
+     "source": "a\n",
+     "lineEndings": "lf",
+     "bom": false,
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 1
+      }
+     ]
+    }
+   },
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError"
+    }
+   },
+   "from": []
+  }
+ ]
+}

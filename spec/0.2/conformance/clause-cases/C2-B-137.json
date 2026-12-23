@@ -1,0 +1,816 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-112",
+   "clauses": [
+    "C2-B-137",
+    "C2-B-217"
+   ],
+   "why": "C2-B-137: So it closes every container that does not own it and ends every open paragraph, heading and table, and no lazy line, continuation row or caption reaches across it; a pending attribute line waits across it, and it is not a blank line.",
+   "summary": "a region marker ends a paragraph",
+   "input": "a\n%% #region x\nb",
+   "options": {},
+   "expected": {
+    "html": "<p>a</p>\n<p>b</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "#region x"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-113",
+   "clauses": [
+    "C2-B-137"
+   ],
+   "why": "C2-B-137: A region marker line (C2-B-217) is no comment-only line: it is a line of the innermost container that owns it (C2-B-025), and it opens no block.",
+   "summary": "a region marker inside a quote ends the paragraph and keeps the quote",
+   "input": "> a\n> %% #region x\n> b",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <p>a</p>\n  <p>b</p>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "#region x"
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-114",
+   "clauses": [
+    "C2-B-137",
+    "C2-B-025"
+   ],
+   "why": "C2-B-137: A region marker line (C2-B-217) is no comment-only line: it is a line of the innermost container that owns it (C2-B-025), and it opens no block.",
+   "summary": "a region marker at an item's content column ends the paragraph inside the item",
+   "input": "- a\n  %% #region x\n  b",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <p>b</p>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "#region x"
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-115",
+   "clauses": [
+    "C2-B-137",
+    "C2-B-175"
+   ],
+   "why": "C2-B-137: So it closes every container that does not own it and ends every open paragraph, heading and table, and no lazy line, continuation row or caption reaches across it; a pending attribute line waits across it, and it is not a blank line.",
+   "summary": "a continuation row does not reach across a region marker",
+   "input": "| a |\n%% #region x\n+ b |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>\n<p>+ b |</p>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "#region x"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "+ b |"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-116",
+   "clauses": [
+    "C2-B-137",
+    "C2-B-149"
+   ],
+   "why": "C2-B-137: So it closes every container that does not own it and ends every open paragraph, heading and table, and no lazy line, continuation row or caption reaches across it; a pending attribute line waits across it, and it is not a blank line.",
+   "summary": "a caption below a region marker is unattached",
+   "input": "![a](i.png)\n%% #region x\n^ cap",
+   "options": {},
+   "expected": {
+    "html": "<img src=\"i.png\" alt=\"a\">\n<p>^ cap</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "i.png",
+        "alt": "a"
+       }
+      ],
+      "role": "image"
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "#region x"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^ cap"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-117",
+   "clauses": [
+    "C2-B-137",
+    "C2-B-092"
+   ],
+   "why": "C2-B-137: So it closes every container that does not own it and ends every open paragraph, heading and table, and no lazy line, continuation row or caption reaches across it; a pending attribute line waits across it, and it is not a blank line.",
+   "summary": "a pending attribute line waits across a region marker",
+   "input": "{.c}\n%% #region x\npara",
+   "options": {},
+   "expected": {
+    "html": "<p class=\"c\">para</p>",
+    "children": [
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "#region x"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "para"
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "c"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-118",
+   "clauses": [
+    "C2-B-137",
+    "C2-B-154"
+   ],
+   "why": "C2-B-137: So it closes every container that does not own it and ends every open paragraph, heading and table, and no lazy line, continuation row or caption reaches across it; a pending attribute line waits across it, and it is not a blank line.",
+   "summary": "a region marker ends a heading, so an indented line below it is a paragraph",
+   "input": "# H\n%% #region x\n  more",
+   "options": {},
+   "expected": {
+    "html": "<section id=\"H\">\n  <h1>H</h1>\n  <p>more</p>\n</section>",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "H"
+       }
+      ],
+      "generatedId": "H"
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "#region x"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "more"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1187",
+   "clauses": [
+    "C2-B-137",
+    "C2-B-217"
+   ],
+   "why": "C2-B-137: A region marker line (C2-B-217) is no comment-only line: it is a line of the innermost container that owns it (C2-B-025), and it opens no block.",
+   "summary": "a region marker at the top level ends the paragraph, so a line-shape table must not read it as a comment-only line",
+   "input": "a\n%% #region x\nb",
+   "options": {},
+   "expected": {
+    "html": "<p>a</p>\n<p>b</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "#region x"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1188",
+   "clauses": [
+    "C2-B-137",
+    "C2-B-217"
+   ],
+   "why": "C2-B-137: A malformed marker, as `%% #region-x`, and a keyword run on by a letter, as `%% #regional`, make no region marker line: such a line is a comment-only line.",
+   "summary": "a malformed region marker is a comment-only line and leaves one paragraph",
+   "input": "a\n%% #region-x\nb",
+   "options": {},
+   "expected": {
+    "html": "<p>a\nb</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "#region-x"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1405",
+   "clauses": ["C2-B-137", "C2-B-192"],
+   "why": "C2-B-137: Such a line is not seen by block structure: no rule that opens, continues, interrupts or closes a block sees it, and it counts neither as a content line nor as a blank line. C2-B-192: Consecutive attribute lines that no block takes, because a blank line or the end of their container follows, become one closed paragraph that holds every one of those lines as text.",
+   "summary": "an attribute followed only by a comment reaches document end",
+   "kind": "lint",
+   "input": "{.c}\n%% x\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [{"code": "unattached-block-attribute", "line": 1, "column": 1, "endLine": 1, "endColumn": 5, "messageWhen": "the attribute line reaches the end of its container or document without a following blank line", "channel": "lint", "severity": "warning"}]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1578",
+   "clauses": [
+    "C2-B-137",
+    "C2-W-140"
+   ],
+   "why": "C2-B-137: a pending attribute line waits across it C2-W-140: An engine computes the fields from its parse; the clause cases pin them.",
+   "summary": "an attributed heading starts after an indented comment-only line",
+   "kind": "lint",
+   "input": "{.a}\n  %% x\n# h\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "block-opener-overindented"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1579",
+   "clauses": [
+    "C2-B-137",
+    "C2-W-140"
+   ],
+   "why": "C2-B-137: a pending attribute line waits across it C2-W-140: An engine computes the fields from its parse; the clause cases pin them.",
+   "summary": "multiple comment-only lines leave the attributed heading at column zero",
+   "kind": "lint",
+   "input": "{.a}\n    %% one\n%% two\n  %% three\n# h\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "block-opener-overindented"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1580",
+   "clauses": [
+    "C2-B-137",
+    "C2-W-138"
+   ],
+   "why": "C2-B-137: a pending attribute line waits across it C2-W-138: a block opener range is the opening mark only, without indentation or following content.",
+   "summary": "an indented attributed heading reports its own mark after a comment",
+   "kind": "lint",
+   "input": "{.a}\n%% x\n  # h\n",
+   "options": {
+    "rules": {
+     "block-opener-overindented": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "block-opener-overindented",
+      "line": 3,
+      "column": 3,
+      "endLine": 3,
+      "endColumn": 4,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1733",
+   "clauses": [
+    "C2-B-137"
+   ],
+   "why": "Catalog deprecated-indented-line-under-heading: a line directly below a heading line, or below it across comment-only lines, that is indented past the heading marker",
+   "summary": "an indented heading continuation below a quoted comment-only line is reported",
+   "kind": "lint",
+   "input": "> # a\n> %% c\n>  b\n",
+   "options": {"upgrade": true},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-indented-line-under-heading",
+      "line": 3,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-1758",
+  "clauses": [
+   "C2-B-137",
+   "C2-B-138",
+   "C2-B-026"
+  ],
+  "why": "C2-B-137: where the container of an open opaque body does not own the line, that container closes with the body (C2-B-026, C2-B-111), and the line is then a comment-only line ... So whatever its indent it closes no container C2-B-138: The comment of a comment-only line, and a comment that stands alone after a marker or a quote mark, is a child of the open leaf when one is open, and otherwise a comment node of the innermost open container, whatever the line's indent.",
+  "summary": "a column-0 comment line that ends a fence in a nested item closes only that item, so the next line stays in the outer item",
+  "input": "- x\n  - ```\n%% c\n  y",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>x\n    <ul>\n      <li>\n        <pre><code></code></pre>\n      </li>\n    </ul>\n    <p>y</p>\n  </li>\n</ul>",
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "list",
+         "marker": {
+          "kind": "bullet",
+          "char": "-"
+         },
+         "spacing": "tight",
+         "children": [
+          {
+           "type": "list_item",
+           "children": [
+            {
+             "type": "code_block",
+             "value": ""
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "comment",
+         "form": "line",
+         "value": "c"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "y"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1759",
+  "clauses": [
+   "C2-B-137",
+   "C2-B-138",
+   "C2-B-026"
+  ],
+  "why": "C2-B-137: where the container of an open opaque body does not own the line, that container closes with the body (C2-B-026, C2-B-111), and the line is then a comment-only line ... So whatever its indent it closes no container C2-B-138: The comment of a comment-only line, and a comment that stands alone after a marker or a quote mark, is a child of the open leaf when one is open, and otherwise a comment node of the innermost open container, whatever the line's indent.",
+  "summary": "a column-0 comment line that ends a comment block in a nested item closes only that item, so the next line stays in the outer item",
+  "input": "- x\n  - %%%\n%% c\n  y",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>x\n    <ul>\n      <li></li>\n    </ul>\n    <p>y</p>\n  </li>\n</ul>",
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "list",
+         "marker": {
+          "kind": "bullet",
+          "char": "-"
+         },
+         "spacing": "tight",
+         "children": [
+          {
+           "type": "list_item",
+           "children": [
+            {
+             "type": "comment",
+             "form": "block",
+             "value": ""
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "comment",
+         "form": "line",
+         "value": "c"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "y"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1760",
+  "clauses": [
+   "C2-B-137",
+   "C2-B-138",
+   "C2-B-123"
+  ],
+  "why": "C2-B-137: where the container of an open opaque body does not own the line, that container closes with the body (C2-B-026, C2-B-111), and the line is then a comment-only line ... So whatever its indent it closes no container C2-B-138: The comment of a comment-only line, and a comment that stands alone after a marker or a quote mark, is a child of the open leaf when one is open, and otherwise a comment node of the innermost open container, whatever the line's indent.",
+  "summary": "a column-0 comment line that ends a comment block in a nested line block closes only the inner item, so the next comment block opens in the outer item",
+  "input": "- x\n  - ::: |\n    %%%\n%% c\n    %%%\nz",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>x\n    <ul>\n      <li>\n        <div class=\"line-block\">\n\n        </div>\n      </li>\n    </ul>\n  </li>\n</ul>\n<p>z</p>",
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        },
+        {
+         "type": "list",
+         "marker": {
+          "kind": "bullet",
+          "char": "-"
+         },
+         "spacing": "tight",
+         "children": [
+          {
+           "type": "list_item",
+           "children": [
+            {
+             "type": "line_block",
+             "children": [
+              {
+               "type": "comment",
+               "form": "block",
+               "value": ""
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "comment",
+         "form": "line",
+         "value": "c"
+        },
+        {
+         "type": "comment",
+         "form": "block",
+         "value": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "z"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2780",
+  "clauses": [
+   "C2-B-137",
+   "C2-W-155"
+  ],
+  "why": "C2-B-137: Such a line is not seen by block structure: no rule that opens, continues, interrupts or closes a block sees it, and it counts neither as a content line nor as a blank line. C2-W-155: Where such a paragraph follows a list whose last block takes a lazy line, every line of the list is written indented by one space, and the paragraph follows it below a blank line with its first line indented by one space, which leaves it outside the item",
+  "summary": "fmt indents a list whose last substantive block takes a lazy line despite a trailing comment (carve#6673)",
+  "kind": "format",
+  "input": " . q\n\n%% x\n ---toml\n",
+  "options": {},
+  "expected": {
+   "carve": " . q\n\n   %% x\n\n ---toml\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8459",
+   "clauses": [
+    "C2-B-137",
+    "C2-B-249"
+   ],
+   "why": "C2-B-137: So whatever its indent it closes no container, no heading and no table, a pending attribute line waits across it, it adds nothing to a count of blank lines, and it separates no caption from its block. C2-B-249: Comment-only lines after a captionable target closes belong to the region while that target remains eligible for a caption. A member line whose virtual reading places it in the target or its descendant also belongs to the region.",
+   "summary": "a comment line below an attached table keeps its caption (carve#8471)",
+   "kind": "render",
+   "input": "- +\n| a |\n%% c\n^ cap\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <table>\n      <caption>cap</caption>\n      <tbody>\n        <tr><td>a</td></tr>\n      </tbody>\n    </table>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8460",
+   "clauses": [
+    "C2-B-137",
+    "C2-B-249"
+   ],
+   "why": "C2-B-137: So whatever its indent it closes no container, no heading and no table, a pending attribute line waits across it, it adds nothing to a count of blank lines, and it separates no caption from its block. C2-B-249: Comment-only lines after a captionable target closes belong to the region while that target remains eligible for a caption. A member line whose virtual reading places it in the target or its descendant also belongs to the region.",
+   "summary": "a comment line below an attached term keeps its description (carve#8471)",
+   "kind": "render",
+   "input": "- +\n:: x\n%% c\n: y\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <dl>\n      <dt>x</dt>\n      <dd>y</dd>\n    </dl>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8461",
+   "clauses": [
+    "C2-B-137"
+   ],
+   "why": "C2-B-137: So whatever its indent it closes no container, no heading and no table, a pending attribute line waits across it, it adds nothing to a count of blank lines, and it separates no caption from its block.",
+   "summary": "a comment line that closes a quote with its open fence keeps the caption (carve#8474)",
+   "kind": "render",
+   "input": "> ```\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <blockquote>\n    <pre><code></code></pre>\n  </blockquote>\n  <figcaption>c</figcaption>\n</figure>"
+   },
+   "from": []
+  }
+ ]
+}

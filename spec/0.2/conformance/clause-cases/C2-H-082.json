@@ -1,0 +1,74 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-651",
+   "clauses": [
+    "C2-H-082",
+    "C2-H-132",
+    "C2-W-138"
+   ],
+   "why": "C2-H-082: A destination that `urlPolicy` denies is written as the empty string, and the element stays: `<a href=\"\">`. The denial is reported as the render loss `destination-denied`. C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node. ... An entry of a run on source carries that range, in the render-loss channel too",
+   "summary": "a link to a scheme on the default deny list is reported",
+   "kind": "render",
+   "input": "[a](javascript:x)",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 5,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-652",
+   "clauses": [
+    "C2-H-082",
+    "C2-H-132"
+   ],
+   "why": "C2-H-082: A destination that `urlPolicy` denies is written as the empty string, and the element stays: `<a href=\"\">`. The denial is reported as the render loss `destination-denied`.",
+   "summary": "a link to a scheme off the deny list is not reported",
+   "kind": "render",
+   "input": "[a](https:x)",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "destination-denied"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1165",
+   "clauses": [
+    "C2-H-082",
+    "C2-H-132"
+   ],
+   "why": "Catalog destination-denied: a destination that `urlPolicy` blanked (C2-H-082)",
+   "summary": "denied link destination uses catalog variant",
+   "kind": "render",
+   "input": "[](‮javascript:)",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 4,
+      "endLine": 1,
+      "endColumn": 16,
+      "messageWhen": "the denied destination belongs to a link"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

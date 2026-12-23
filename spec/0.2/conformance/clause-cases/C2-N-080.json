@@ -1,0 +1,80 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-481",
+   "clauses": [
+    "C2-N-080"
+   ],
+   "why": "C2-N-080: A Carve writer writes an include as its directive (C2-W-058), with its attribute line above it and its caption below it. It never writes the children and never writes `file`, and it reports no loss for either: both are resolution results (C2-N-017).",
+   "summary": "an expanded code include is written as its directive with attributes and caption, without its children or file and with no loss",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "include",
+      "path": "a.py",
+      "options": {
+       "code": true
+      },
+      "attrs": {
+       "classes": [
+        "wide"
+       ]
+      },
+      "file": "a.py",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Code"
+          }
+         ]
+        }
+       ]
+      },
+      "children": [
+       {
+        "type": "code_block",
+        "value": "x\n",
+        "attrs": {
+         "classes": [
+          "wide"
+         ]
+        },
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "Code"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{.wide}\n{{ a.py @code }}\n^ Code\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

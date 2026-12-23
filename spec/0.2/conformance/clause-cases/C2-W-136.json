@@ -1,0 +1,365 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1699",
+   "clauses": [
+    "C2-W-136"
+   ],
+   "why": "C2-W-136: The keys it makes stand after the keys of `attrs`, in the order this clause lists them.",
+   "summary": "two made row keys stand in list order",
+   "kind": "format",
+   "input": "{table footer-rows=1 header-rows=2}\n```csv\nh\ng\nx\nf\n```\n",
+   "options": {},
+   "expected": {
+    "carve": "{table header-rows=2 footer-rows=1}\n```csv\nh\ng\nx\nf\n```\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1700",
+   "clauses": [
+    "C2-W-136"
+   ],
+   "why": "C2-W-136: The keys it makes stand after the keys of `attrs`, in the order this clause lists them.",
+   "summary": "three made row keys stand in list order",
+   "kind": "format",
+   "input": "{table body-rows=0 body-header-rows=1 header-rows=0}\n```csv\na\n```\n",
+   "options": {},
+   "expected": {
+    "carve": "{table header-rows=0 body-rows=0 body-header-rows=1}\n```csv\na\n```\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1701",
+   "clauses": [
+    "C2-W-136",
+    "C2-W-048"
+   ],
+   "why": "C2-W-136: The keys it makes stand after the keys of `attrs`, in the order this clause lists them. C2-W-048: Inside a brace block the parts are written in the order id, classes, language, keys, classes and keys each in tree order",
+   "summary": "two made row keys stand after the kept keys",
+   "kind": "format",
+   "input": "{table footer-rows=1 a=1 header-rows=2 z=2}\n```csv\nh\ng\nx\nf\n```\n",
+   "options": {},
+   "expected": {
+    "carve": "{table a=1 z=2 header-rows=2 footer-rows=1}\n```csv\nh\ng\nx\nf\n```\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1702",
+   "clauses": [
+    "C2-W-136",
+    "C2-W-048"
+   ],
+   "why": "C2-W-136: The keys it makes stand after the keys of `attrs`, in the order this clause lists them. C2-W-048: Inside a brace block the parts are written in the order id, classes, language, keys, classes and keys each in tree order",
+   "summary": "three made row keys stand after a kept key",
+   "kind": "format",
+   "input": "{table body-rows=0 lang=de body-header-rows=1 header-rows=0}\n```csv\na\n```\n",
+   "options": {},
+   "expected": {
+    "carve": "{table lang=de header-rows=0 body-rows=0 body-header-rows=1}\n```csv\na\n```\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1703",
+   "clauses": [
+    "C2-W-136",
+    "C2-W-048"
+   ],
+   "why": "C2-W-136: The keys it makes stand after the keys of `attrs`, in the order this clause lists them. C2-W-048: Inside a brace block the parts are written in the order id, classes, language, keys, classes and keys each in tree order",
+   "summary": "made column keys stand after a kept key in list order",
+   "kind": "format",
+   "input": "{table widths=10,20 a=1 aligns=left,right}\n```csv\nh,i\nx,y\n```\n",
+   "options": {},
+   "expected": {
+    "carve": "{table a=1 aligns=left,right widths=10,20}\n```csv\nh,i\nx,y\n```\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1704",
+   "clauses": [
+    "C2-W-136",
+    "C2-W-048"
+   ],
+   "why": "C2-W-136: The keys it makes stand after the keys of `attrs`, in the order this clause lists them. C2-W-048: Inside a brace block the parts are written in the order id, classes, language, keys, classes and keys each in tree order",
+   "summary": "four made keys of a table with bodies stand after the kept keys",
+   "kind": "format",
+   "input": "{table footer-rows=1 a=1 body-rows=1 body-header-rows=1 header-rows=2 z=2}\n```csv\nh\ng\nx\nb\nf\n```\n",
+   "options": {},
+   "expected": {
+    "carve": "{table a=1 z=2 header-rows=2 footer-rows=1 body-rows=1 body-header-rows=1}\n```csv\nh\ng\nx\nb\nf\n```\n"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2071",
+  "clauses": [
+   "C2-W-136",
+   "C2-B-187"
+  ],
+  "why": "C2-W-136: A table with a foot and no body whose first foot row has header cells only, with a head or without one, is written with `footer-rows` and an empty `body-rows`, which ends the head above the foot (C2-B-187) C2-B-187: An empty `body-rows` (C2-B-230) is the one exception: where it stands and the head of C2-B-178 would take one of the last N rows of a count N not larger than the number of rows, the head ends above those rows, they are the footer, and the table has no body; a count of all the rows leaves no head.",
+  "summary": "a supplied table with a head, a footer of header cells and no body is written with an empty body-rows",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "table",
+     "children": [
+      {
+       "type": "table_head",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": true,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "A"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "table_cell",
+           "header": true,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "B"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "table_foot",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": true,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "F"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "table_cell",
+           "header": true,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "G"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "columns": [
+      {
+       "type": "table_column"
+      },
+      {
+       "type": "table_column"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{footer-rows=1 body-rows}\n|= A |= B |\n|= F |= G |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2072",
+  "clauses": [
+   "C2-W-136"
+  ],
+  "why": "C2-W-136: A table with a foot and no body whose first foot row has header cells only, with a head or without one, is written with `footer-rows` and an empty `body-rows`, which ends the head above the foot (C2-B-187)",
+  "summary": "a supplied table with a head and a footer of data cells and no body needs no body-rows",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "table",
+     "children": [
+      {
+       "type": "table_head",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": true,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "A"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "table_foot",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "F"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "columns": [
+      {
+       "type": "table_column"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "{footer-rows=1}\n|= A |\n| F |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2249",
+  "clauses": [
+   "C2-W-136",
+   "C2-B-187"
+  ],
+  "why": "C2-W-136: A table with a foot and no body whose first foot row has header cells only, with a head or without one, is written with `footer-rows` and an empty `body-rows`, which ends the head above the foot (C2-B-187)",
+  "summary": "fmt keeps an empty body-rows on a table of only a foot",
+  "kind": "format",
+  "input": "{footer-rows=2 body-rows}\n|= F |\n| x |\n",
+  "options": {},
+  "expected": {
+   "carve": "{footer-rows=2 body-rows}\n|= F |\n| x |\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2472",
+  "clauses": [
+   "C2-W-136",
+   "C2-W-066",
+   "C2-B-230"
+  ],
+  "why": "C2-W-136: Where `attrs` keeps any of `body-rows`, `body-header-rows` or `body-header-cols`, the writer makes none of the three: the lists take effect only beside a `body-rows` that does, and where a value breaks a rule none of the three has an effect (C2-B-230), so a made key would give the kept one an effect or lose its own. C2-W-066: A pipe table takes the attribute, the number of rows of its head, 0 included, wherever the rows and keys the writer writes would give, without it, a head other than the tree's.",
+  "summary": "fmt keeps a body-header-rows from attrs without body-rows, makes no body-rows and keeps the marks of the body's header row",
+  "kind": "format",
+  "input": "{header-rows=0 body-header-rows=1}\n|= h |\n",
+  "options": {},
+  "expected": {
+   "carve": "{body-header-rows=1 header-rows=0}\n|= h |\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2473",
+  "clauses": [
+   "C2-W-136",
+   "C2-W-066",
+   "C2-B-230"
+  ],
+  "why": "C2-W-136: Where `attrs` keeps any of `body-rows`, `body-header-rows` or `body-header-cols`, the writer makes none of the three: the lists take effect only beside a `body-rows` that does, and where a value breaks a rule none of the three has an effect (C2-B-230), so a made key would give the kept one an effect or lose its own. C2-W-066: A pipe table takes the attribute, the number of rows of its head, 0 included, wherever the rows and keys the writer writes would give, without it, a head other than the tree's.",
+  "summary": "fmt keeps a body-header-cols from attrs without body-rows and makes no body-rows or body-header-rows",
+  "kind": "format",
+  "input": "{header-rows=0 body-header-cols=1}\n|= h |\n",
+  "options": {},
+  "expected": {
+   "carve": "{body-header-cols=1 header-rows=0}\n|= h |\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2474",
+  "clauses": [
+   "C2-W-136",
+   "C2-W-066",
+   "C2-B-230"
+  ],
+  "why": "C2-W-136: Where `attrs` keeps any of `body-rows`, `body-header-rows` or `body-header-cols`, the writer makes none of the three: the lists take effect only beside a `body-rows` that does, and where a value breaks a rule none of the three has an effect (C2-B-230), so a made key would give the kept one an effect or lose its own. C2-W-066: A pipe table takes the attribute, the number of rows of its head, 0 included, wherever the rows and keys the writer writes would give, without it, a head other than the tree's.",
+  "summary": "fmt keeps a body-header-rows from attrs above a head and a foot and makes no empty body-rows",
+  "kind": "format",
+  "input": "{header-rows=1 footer-rows=1 body-header-rows=1}\n|= h | d |\n|= h | < |\n",
+  "options": {},
+  "expected": {
+   "carve": "{body-header-rows=1 header-rows=1 footer-rows=1}\n|= h | d |\n|= h | < |\n"
+  },
+  "from": []
+ }
+ ]
+}

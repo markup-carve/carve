@@ -1,0 +1,50 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1219",
+   "clauses": [
+    "C2-X-052",
+    "C2-X-043"
+   ],
+   "why": "C2-X-052: In `static` mode an explicitly registered build-time renderer handles it; registration for interactive mode alone does not select that channel. C2-X-043: Its build-time renderer, which a host registers for static mode (C2-X-052), writes no input, no `label` element, no generated id and no script: inside the same wrapper `div` it writes, per item in order, a `<section class=\"tabs-panel\">` holding an `<h3 class=\"tabs-label\">` with the content the label would hold, followed by the panel content.",
+   "summary": "static tabs use the build-time renderer, which writes sections and headings and no controls",
+   "kind": "render",
+   "input": ":::: tabs\n::: tab \"Install\"\nRun.\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "mode": "static",
+    "renderers": {
+     "carve.tabs": "standard"
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><section class=\"tabs-panel\"><h3 class=\"tabs-label\">Install</h3><p>Run.</p></section></div>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1220",
+   "clauses": [
+    "C2-X-052"
+   ],
+   "why": "C2-X-052: In `interactive` mode a registered interactive renderer handles the node.",
+   "summary": "static tabs with no build-time renderer use the fallback",
+   "kind": "render",
+   "input": ":::: tabs\n::: tab \"Install\"\nRun.\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "mode": "static"
+   },
+   "expected": {
+    "html": "<p><strong>Install</strong></p>\n<p>Run.</p>"
+   },
+   "from": []
+  }
+ ]
+}

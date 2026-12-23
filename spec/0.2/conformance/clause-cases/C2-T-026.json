@@ -1,0 +1,114 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-559",
+   "clauses": [
+    "C2-T-026",
+    "C2-H-130"
+   ],
+   "why": "C2-T-026: With `--strict-losses` and a loss, `render` writes no HTML for that file and the file ends with status 1 and the category `render-loss` (C2-H-130).",
+   "summary": "strict losses with a denied destination writes no html",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "[a](javascript:x)\n"
+    }
+   },
+   "args": [
+    "render",
+    "--strict-losses",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "render-loss"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-560",
+   "clauses": [
+    "C2-T-026",
+    "C2-T-027"
+   ],
+   "why": "C2-T-026: so an allowed code alone never fails a file C2-T-027: An allowed code is neither written on standard error nor in the report.",
+   "summary": "an allowed loss under strict losses renders the html",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "[a](javascript:x)\n"
+    }
+   },
+   "args": [
+    "render",
+    "--strict-losses",
+    "--allow-loss",
+    "destination-denied",
+    "--report-losses",
+    "r.json",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p><a href=\"\">a</a></p>\n",
+    "stderrDiagnostics": [],
+    "filesAfter": {
+     "r.json": {
+      "json": {
+       "files": [
+        {
+         "file": "a.crv",
+         "diagnostics": [],
+         "suppressed": 0
+        }
+       ]
+      }
+     }
+    },
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8355",
+   "clauses": [
+    "C2-T-026",
+    "C2-H-130",
+    "C2-T-025",
+    "C2-T-029"
+   ],
+   "why": "C2-T-026: With `--strict-losses` and a loss, `render` writes no HTML for that file and the file ends with status 1 and the category `render-loss` (C2-H-130).",
+   "summary": "A retained strict loss has error severity (carve#8386)",
+   "kind": "cli",
+   "args": [
+    "render",
+    "--strict-losses",
+    "a.crv"
+   ],
+   "files": {
+    "a.crv": {
+     "text": "`c`{=latex}"
+    }
+   },
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "render-loss",
+    "stderrDiagnostics": [
+     {
+      "file": "a.crv",
+      "severity": "error",
+      "code": "raw-format-dropped"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

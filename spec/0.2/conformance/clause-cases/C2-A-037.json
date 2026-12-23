@@ -1,0 +1,114 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8527",
+   "clauses": [
+    "C2-A-037",
+    "C2-X-024"
+   ],
+   "why": "C2-X-024: Where the fallback is the claimed core node, it is that node without these attributes, which the extension node holds, so the fallback HTML of C2-X-035 writes each of them once.",
+   "summary": "the language of a claimed fence stands on its figure once (carve#8434)",
+   "kind": "render",
+   "input": "{:fr}\n```math\nx\n```\n^ c\n",
+   "options": {
+    "extensions": [
+     "carve.mathBlock"
+    ]
+   },
+   "expected": {
+    "html": "<figure lang=\"fr\">\n  <pre><code class=\"language-math\">x\n</code></pre>\n  <figcaption>c</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.mathBlock",
+      "version": "1",
+      "children": [],
+      "payload": [
+       {
+        "format": "application/x-tex",
+        "value": "x\n"
+       }
+      ],
+      "fallback": [
+       {
+        "type": "code_block",
+        "value": "x\n",
+        "syntax": "math",
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "c"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "source": {
+       "form": "fence",
+       "name": "math",
+       "body": "x\n"
+      },
+      "lang": "fr"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8529",
+   "clauses": [
+    "C2-A-037",
+    "C2-X-024"
+   ],
+   "why": "C2-X-024: plus the core node's attributes on the extension node.",
+   "summary": "the empty language of a claimed inline extension stands on the extension node (carve#8434)",
+   "kind": "parse",
+   "input": ":wiki[x]{:}\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "children": [],
+        "props": {
+         "target": "x"
+        },
+        "fallback": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "x"
+        },
+        "lang": ""
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

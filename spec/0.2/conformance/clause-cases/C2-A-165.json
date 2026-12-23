@@ -1,0 +1,52 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-492",
+   "clauses": [
+    "C2-A-165"
+   ],
+   "why": "C2-A-165: `parse(x)`, encoded to JSON and decoded, equals `parse(x)` in every field, positions included. An encoder that drops a field is not conformant.",
+   "summary": "decoding an encoded parse keeps every position field",
+   "kind": "tree",
+   "json": "{\"type\": \"document\", \"astVersion\": \"3.0\", \"srcByteLength\": 3, \"children\": [{\"type\": \"paragraph\", \"pos\": {\"startLine\": 1, \"endLine\": 1, \"startColumn\": 1, \"endColumn\": 3, \"startOffset\": 0, \"endOffset\": 3}, \"children\": [{\"type\": \"text\", \"value\": \"é!\", \"pos\": {\"startLine\": 1, \"endLine\": 1, \"startColumn\": 1, \"endColumn\": 3, \"startOffset\": 0, \"endOffset\": 3}}]}]}",
+   "options": {},
+   "expected": {
+    "tree": {
+     "type": "document",
+     "astVersion": "3.0",
+     "srcByteLength": 3,
+     "children": [
+      {
+       "type": "paragraph",
+       "pos": {
+        "startLine": 1,
+        "endLine": 1,
+        "startColumn": 1,
+        "endColumn": 3,
+        "startOffset": 0,
+        "endOffset": 3
+       },
+       "children": [
+        {
+         "type": "text",
+         "value": "é!",
+         "pos": {
+          "startLine": 1,
+          "endLine": 1,
+          "startColumn": 1,
+          "endColumn": 3,
+          "startOffset": 0,
+          "endOffset": 3
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-479",
+  "clauses": [
+   "C2-A-129",
+   "C2-W-011"
+  ],
+  "why": "C2-A-129: A writer that cannot carry it reports the loss with its JSON path. C2-W-011: This includes `scope`, `headerIds`, `longDescription`, `decorative`, `xref.display` and root `metadata.fields`.",
+  "summary": "an explicit decorative false on an image with alt text is reported at its path by the writer",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "role": "image",
+     "children": [
+      {
+       "type": "image",
+       "src": "x.png",
+       "decorative": false,
+       "alt": "a"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "field-unspellable",
+     "path": "/children/0/children/0/decorative",
+     "severity": "warning",
+     "channel": "render-loss"
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

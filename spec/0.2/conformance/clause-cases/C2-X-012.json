@@ -1,0 +1,122 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-446",
+   "clauses": [
+    "C2-X-012"
+   ],
+   "why": "C2-X-012: A name without a declared and enabled matcher stays the core node that the parser built: an inline source extension, a leaf extension, a div with its first class, or a code block.",
+   "summary": "with only the tabs extension enabled, an inline tabs extension, a tabs code block and a top-level tab div stay core nodes",
+   "kind": "parse",
+   "input": ":tabs[x]\n\n```tabs\ny\n```\n\n::: tab \"A\"\nz\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "tabs",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "code_block",
+      "value": "y\n",
+      "syntax": "tabs"
+     },
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "z"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "tab"
+       ]
+      },
+      "title": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-447",
+   "clauses": [
+    "C2-X-012"
+   ],
+   "why": "C2-X-012: A name without a declared and enabled matcher stays the core node that the parser built: an inline source extension, a leaf extension, a div with its first class, or a code block.",
+   "summary": "without the extension option a tabs div stays a core div",
+   "kind": "parse",
+   "input": ":::: tabs\n::: tab \"A\"\nx\n:::\n::::\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "tab"
+         ]
+        },
+        "title": [
+         {
+          "type": "text",
+          "value": "A"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "tabs"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

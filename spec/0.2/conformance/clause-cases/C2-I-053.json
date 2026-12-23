@@ -1,0 +1,43 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-072",
+   "clauses": [
+    "C2-I-053",
+    "C2-I-026"
+   ],
+   "why": "C2-I-053: A bare span that holds its own delimiter character between two word characters does not form: its entry leaves the stack, every other entry stays, and both delimiters are text.",
+   "summary": "braced comment transparent for inner delimiter test",
+   "input": "*a*{%%}a*",
+   "options": {},
+   "expected": {
+    "html": "<p>*a*a*</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "*a*"
+       },
+       {
+        "type": "comment",
+        "form": "braced",
+        "value": ""
+       },
+       {
+        "type": "text",
+        "value": "a*"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-I-053-comment-neighbor"
+   ]
+  }
+ ]
+}

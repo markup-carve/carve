@@ -1,0 +1,28 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2773",
+  "clauses": ["C2-B-120", "C2-A-151"],
+  "why": "C2-B-120: Its value, the text between the quotes, is an inline content of one line, read once the opener is split into its parts, so a `%%` after whitespace in it starts a line comment that ends at the closing quote (C2-I-023). C2-A-151: A node that holds text ends after its last kept character.",
+  "summary": "a quoted admonition title keeps its leading space and source span (carve#7332)",
+  "kind": "parse",
+  "input": "::: note \" leading\"\nx\n:::",
+  "options": {},
+  "expected": {
+   "children": [{
+    "type": "admonition",
+    "kind": "note",
+    "title": [{
+     "type": "text",
+     "value": " leading",
+     "pos": {"startLine": 1, "endLine": 1, "startColumn": 11, "endColumn": 19, "startOffset": 10, "endOffset": 18}
+    }],
+    "children": [{"type": "paragraph", "children": [{"type": "text", "value": "x"}]}]
+   }]
+  },
+  "from": []
+ }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-484",
+   "clauses": [
+    "C2-N-085"
+   ],
+   "why": "C2-N-085: Without one it reads no include target, and each include reports `include-no-resolver` as in any parse.",
+   "summary": "lint with no resolver reports each include as unexpanded",
+   "kind": "lint",
+   "input": "{{ a.crv }}\n\n{{ b.crv }}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-no-resolver",
+      "line": 1,
+      "column": 1,
+      "severity": "warning",
+      "channel": "parse"
+     },
+     {
+      "code": "include-no-resolver",
+      "line": 3,
+      "column": 1,
+      "severity": "warning",
+      "channel": "parse"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-485",
+   "clauses": [
+    "C2-N-085",
+    "C2-N-086",
+    "C2-N-087"
+   ],
+   "why": "C2-N-085: A linter expands includes when its caller gives a resolver or a root, by the rules of this document and with the same limits. C2-N-086: Every Carve include that the expansion accepted is linted with every rule and with the options of the top-level document, over the source the expansion parsed C2-N-087: A finding in included content names its file by id, with a line and a column counted in that file, and its tree path, which leads through the includes that reached it. A finding is reported once for each distinct file, line, column and rule; where one position is reached more than once, the first reach in document order supplies the path.",
+   "summary": "a lint finding in a file included twice is reported once, in its own file, with the path of its first reach",
+   "kind": "lint",
+   "input": "{{ b.crv }}\n\n{{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "{.x}\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "C.\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-attributes-unused",
+      "file": "b.crv",
+      "line": 1,
+      "column": 1,
+      "path": "/children/0/children/0",
+      "severity": "warning",
+      "channel": "lint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

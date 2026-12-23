@@ -14,7 +14,7 @@ test('the clause documents, data files, curated cases and tree fixtures are ship
     'spec/0.2/includes.md',
     'spec/0.2/data/ast-schema.json',
     'spec/0.2/data/options.json',
-    'spec/0.2/conformance/clause-cases.json',
+    'spec/0.2/conformance/clause-cases/C2-B-001.json',
     'spec/0.2/conformance/schema.json',
     'spec/0.2/trees/refused.json',
     'spec/0.2/trees/nodes.json',

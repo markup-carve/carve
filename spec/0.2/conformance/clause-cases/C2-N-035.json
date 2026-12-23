@@ -1,0 +1,58 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-637",
+   "clauses": [
+    "C2-N-035",
+    "C2-N-061"
+   ],
+   "why": "C2-N-035: A range that starts past the last line leaves the include unexpanded, and `include-lines-out-of-range` reports it; the node keeps `file`. A range that starts on or before the last line and ends past it selects through the last line. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "summary": "a line range that starts past the last of two lines is reported",
+   "kind": "parse",
+   "input": "{{ a.crv @lines:3-4 }}",
+   "files": {
+    "a.crv": {
+     "text": "x\ny\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-lines-out-of-range",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-638",
+   "clauses": [
+    "C2-N-035",
+    "C2-N-061"
+   ],
+   "why": "C2-N-035: A range that starts past the last line leaves the include unexpanded, and `include-lines-out-of-range` reports it; the node keeps `file`. A range that starts on or before the last line and ends past it selects through the last line. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "summary": "a line range that starts on the last line is clipped and not reported",
+   "kind": "parse",
+   "input": "{{ a.crv @lines:2-4 }}",
+   "files": {
+    "a.crv": {
+     "text": "x\ny\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-lines-out-of-range"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

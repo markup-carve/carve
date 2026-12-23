@@ -7,6 +7,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from '@babel/parser'
 import { DATA_DIR, serializeData } from './compat-01.mjs'
+import { CASES_DIR, readCaseFiles } from './clause-cases.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const tags = { 'carve-js': '0.1.17' }
@@ -159,7 +160,8 @@ export function currentJsAssertions(dir) {
 
 export function specCases(dir) {
   const out = []
-  const paths = ['spec/0.2/conformance/clause-cases.json', 'spec/0.2/conformance/examples.json']
+  const paths = [...readCaseFiles(join(dir, CASES_DIR)).keys()].map((name) => `${CASES_DIR}/${name}`)
+    .concat('spec/0.2/conformance/examples.json')
   for (const path of paths) {
     const data = JSON.parse(readFileSync(join(dir, path), 'utf8'))
     for (const item of data.cases ?? data.examples ?? []) {

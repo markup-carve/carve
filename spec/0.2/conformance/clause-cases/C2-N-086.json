@@ -1,0 +1,39 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-486",
+   "clauses": [
+    "C2-N-086",
+    "C2-N-087"
+   ],
+   "why": "C2-N-086: For a section the whole file is linted, and only the findings from the first line of the selected heading or block through the last line of the last selected block are kept. C2-N-087: A finding in included content names its file by id, with a line and a column counted in that file",
+   "summary": "lint of a section include keeps only the findings inside the selected section",
+   "kind": "lint",
+   "input": "{{ b.crv #K }}\n",
+   "files": {
+    "b.crv": {
+     "text": "a ~~b~~ c\n\n= K\n\nd **e** f\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-strong-double-star",
+      "file": "b.crv",
+      "line": 5,
+      "column": 3,
+      "severity": "warning",
+      "channel": "lint"
+     }
+    ],
+    "notReported": [
+     "markdown-strikethrough-double-tilde"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

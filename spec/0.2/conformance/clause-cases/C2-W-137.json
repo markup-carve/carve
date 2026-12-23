@@ -1,0 +1,50 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-693",
+   "clauses": [
+    "C2-W-137",
+    "C2-A-086"
+   ],
+   "why": "C2-W-137: `comment-splits-table-row` reports a comment between a table row and its continuation row (C2-B-175), as a comment-only line or as the trailing comment of the row, at the comment. C2-A-086: The row then ends at its closing pipe or its row attribute, and the comment spans from the first space before its `%%` to the line ending (C2-A-151).",
+   "summary": "the trailing comment of a row that has a continuation row is reported at the comment",
+   "kind": "lint",
+   "input": "| a | %% x\n+ b |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-splits-table-row",
+      "line": 1,
+      "column": 6,
+      "channel": "lint",
+      "severity": "hint",
+      "endLine": 1,
+      "endColumn": 11
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-694",
+   "clauses": [
+    "C2-W-137",
+    "C2-A-086"
+   ],
+   "why": "C2-W-137: `comment-splits-table-row` reports a comment between a table row and its continuation row (C2-B-175), as a comment-only line or as the trailing comment of the row, at the comment. C2-A-086: The row then ends at its closing pipe or its row attribute, and the comment spans from the first space before its `%%` to the line ending (C2-A-151).",
+   "summary": "the trailing comment of a row followed by another row, not a continuation, is not reported",
+   "kind": "lint",
+   "input": "| a | %% x\n| b |\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-splits-table-row"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

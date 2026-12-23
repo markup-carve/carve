@@ -1,0 +1,48 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-701",
+   "clauses": [
+    "C2-B-066",
+    "C2-A-148"
+   ],
+   "why": "C2-B-066: There is no `{loose}` attribute: the key `loose` on a list has no effect on tightness, and `deprecated-loose-attribute` reports it. C2-A-148: A block that took attribute lines (C2-B-091) starts at the first of them.",
+   "summary": "the bare key loose on a list is reported at the list",
+   "kind": "lint",
+   "input": "{loose}\n- a\n",
+   "options": {"upgrade": true},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-loose-attribute",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-702",
+   "clauses": [
+    "C2-B-066",
+    "C2-A-148"
+   ],
+   "why": "C2-B-066: There is no `{loose}` attribute: the key `loose` on a list has no effect on tightness, and `deprecated-loose-attribute` reports it. C2-A-148: A block that took attribute lines (C2-B-091) starts at the first of them.",
+   "summary": "the class loose on a list is no key and is not reported",
+   "kind": "lint",
+   "input": "{.loose}\n- a\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-loose-attribute"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

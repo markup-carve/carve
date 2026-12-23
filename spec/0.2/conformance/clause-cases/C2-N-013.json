@@ -1,0 +1,58 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-629",
+   "clauses": [
+    "C2-N-013",
+    "C2-N-061"
+   ],
+   "why": "C2-N-013: Inside the root, a missing target is `not-found` C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "summary": "an include of a file the resolver does not serve is reported",
+   "kind": "parse",
+   "input": "{{ b.crv }}",
+   "files": {
+    "a.crv": {
+     "text": "x\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-not-found",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-630",
+   "clauses": [
+    "C2-N-013",
+    "C2-N-061"
+   ],
+   "why": "C2-N-013: Inside the root, a missing target is `not-found` C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "summary": "an include of a served file is not reported",
+   "kind": "parse",
+   "input": "{{ a.crv }}",
+   "files": {
+    "a.crv": {
+     "text": "x\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-not-found"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

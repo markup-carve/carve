@@ -1,0 +1,179 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-031",
+   "clauses": [
+    "C2-I-104",
+    "C2-I-105"
+   ],
+   "why": "C2-I-104: A quote opens when the neighbor before it is whitespace or opening punctuation, or when it has none because the quote stands at the start of the content or directly behind an opening mark or bracket. Otherwise it closes, also directly behind a closing mark, a closing bracket or an atom.",
+   "summary": "smart quotes read from neighbors, apostrophe before digit",
+   "input": "'I said 'yes' twice' and '90s and/\"or\"",
+   "options": {},
+   "expected": {
+    "html": "<p>‘I said ‘yes’ twice’ and ’90s and/”or”</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "smart_punctuation",
+        "kind": "left_single_quote",
+        "glyph": "‘",
+        "source": "'"
+       },
+       {
+        "type": "text",
+        "value": "I said "
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "left_single_quote",
+        "glyph": "‘",
+        "source": "'"
+       },
+       {
+        "type": "text",
+        "value": "yes"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "right_single_quote",
+        "glyph": "’",
+        "source": "'"
+       },
+       {
+        "type": "text",
+        "value": " twice"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "right_single_quote",
+        "glyph": "’",
+        "source": "'"
+       },
+       {
+        "type": "text",
+        "value": " and "
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "apostrophe",
+        "glyph": "’",
+        "source": "'"
+       },
+       {
+        "type": "text",
+        "value": "90s and/"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "right_double_quote",
+        "glyph": "”",
+        "source": "\""
+       },
+       {
+        "type": "text",
+        "value": "or"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "right_double_quote",
+        "glyph": "”",
+        "source": "\""
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:S5",
+    "php:S5"
+   ]
+  },
+  {
+   "id": "CC-063",
+   "clauses": [
+    "C2-I-104"
+   ],
+   "why": "C2-I-104: A quote opens when the neighbor before it is whitespace or opening punctuation, or when it has none because the quote stands at the start of the content or directly behind an opening mark or bracket. Otherwise it closes, also directly behind a closing mark, a closing bracket or an atom.",
+   "summary": "nested single quotes read from neighbors only",
+   "input": "'I said 'yes' twice'",
+   "options": {},
+   "expected": {
+    "html": "<p>‘I said ‘yes’ twice’</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "smart_punctuation",
+        "glyph": "‘",
+        "kind": "left_single_quote",
+        "source": "'"
+       },
+       {
+        "type": "text",
+        "value": "I said "
+       },
+       {
+        "type": "smart_punctuation",
+        "glyph": "‘",
+        "kind": "left_single_quote",
+        "source": "'"
+       },
+       {
+        "type": "text",
+        "value": "yes"
+       },
+       {
+        "type": "smart_punctuation",
+        "glyph": "’",
+        "kind": "right_single_quote",
+        "source": "'"
+       },
+       {
+        "type": "text",
+        "value": " twice"
+       },
+       {
+        "type": "smart_punctuation",
+        "glyph": "’",
+        "kind": "right_single_quote",
+        "source": "'"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-I-104"
+   ]
+  },
+  {
+   "id": "CC-1959",
+   "clauses": [
+    "C2-I-104",
+    "C2-I-111",
+    "C2-I-114"
+   ],
+   "why": "Catalog djot-typography-sign: every replaced run but a quote, a dash and the ellipsis, the three Djot replaces too",
+   "summary": "quotes, dashes and the ellipsis are not reported",
+   "kind": "lint",
+   "input": "a -- b --- c ... \"q\"\n",
+   "options": {
+    "rules": {
+     "djot-typography-sign": "on"
+    }
+   },
+   "expected": {
+    "notReported": [
+     "djot-typography-sign"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

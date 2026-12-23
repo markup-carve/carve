@@ -1,0 +1,136 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-705",
+   "clauses": [
+    "C2-B-186",
+    "C2-A-148"
+   ],
+   "why": "C2-B-186: In 0.1 the key also made the cells of those rows header cells, and `deprecated-table-attribute` reports it. C2-A-148: A block that took attribute lines (C2-B-091) starts at the first of them.",
+   "summary": "header-rows on a pipe table is reported at the table",
+   "kind": "lint",
+   "input": "{header-rows=1}\n| a |\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-table-attribute",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-706",
+   "clauses": [
+    "C2-B-186",
+    "C2-A-148"
+   ],
+   "why": "C2-B-186: In 0.1 the key also made the cells of those rows header cells, and `deprecated-table-attribute` reports it. C2-A-148: A block that took attribute lines (C2-B-091) starts at the first of them.",
+   "summary": "header-cols on a pipe table is not reported by this rule",
+   "kind": "lint",
+   "input": "{header-cols=1}\n| a |\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-table-attribute"
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2237",
+  "clauses": [
+   "C2-B-186"
+  ],
+  "why": "C2-B-186: On a pipe table a valid `header-rows` count sets the head as on a delimited table (C2-B-209): the first N rows, whatever their cells, so a head can hold data cells.",
+  "summary": "header-rows on a pipe table makes a head of data cells",
+  "kind": "render",
+  "input": "{header-rows=1}\n| a | b |\n| 1 | 2 |\n",
+  "options": {},
+  "expected": {
+   "html": "<table>\n  <thead>\n    <tr><td>a</td><td>b</td></tr>\n  </thead>\n  <tbody>\n    <tr><td>1</td><td>2</td></tr>\n  </tbody>\n</table>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2238",
+  "clauses": [
+   "C2-B-186",
+   "C2-B-209"
+  ],
+  "why": "C2-B-186: On a pipe table a valid `header-rows` count sets the head as on a delimited table (C2-B-209): the first N rows, whatever their cells, so a head can hold data cells. C2-B-209: A count N makes the first N rows the head, and 0 gives a table with no head.",
+  "summary": "header-rows=0 on a pipe table leaves a leading header row in the body",
+  "kind": "render",
+  "input": "{header-rows=0}\n|= a |\n| 1 |\n",
+  "options": {},
+  "expected": {
+   "html": "<table>\n  <tbody>\n    <tr><th scope=\"row\">a</th></tr>\n    <tr><td>1</td></tr>\n  </tbody>\n</table>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2239",
+  "clauses": [
+   "C2-B-186"
+  ],
+  "why": "C2-B-186: On a pipe table a valid `header-rows` count sets the head as on a delimited table (C2-B-209): the first N rows, whatever their cells, so a head can hold data cells.",
+  "summary": "a header row below the rows header-rows counts stays in the body",
+  "kind": "render",
+  "input": "{header-rows=1}\n|= a |\n|= b |\n| 1 |\n",
+  "options": {},
+  "expected": {
+   "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">a</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">b</th></tr>\n    <tr><td>1</td></tr>\n  </tbody>\n</table>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2240",
+  "clauses": [
+   "C2-B-186",
+   "C2-B-187"
+  ],
+  "why": "C2-B-186: On a pipe table a valid `header-rows` count sets the head as on a delimited table (C2-B-209): the first N rows, whatever their cells, so a head can hold data cells. C2-B-187: `footer-rows` makes the last rows of a table its footer, counted among the rows below the head only",
+  "summary": "header-rows and footer-rows on a pipe table give a head, a body and a foot of data cells",
+  "kind": "render",
+  "input": "{header-rows=1 footer-rows=1}\n| a |\n| b |\n| c |\n",
+  "options": {},
+  "expected": {
+   "html": "<table>\n  <thead>\n    <tr><td>a</td></tr>\n  </thead>\n  <tbody>\n    <tr><td>b</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td>c</td></tr>\n  </tfoot>\n</table>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2241",
+  "clauses": [
+   "C2-B-186",
+   "C2-B-209"
+  ],
+  "why": "C2-B-186: On a pipe table a valid `header-rows` count sets the head as on a delimited table (C2-B-209): the first N rows, whatever their cells, so a head can hold data cells. C2-B-209: A count larger than the number of rows is the number of rows, so every row is in the head, and `table-row-count-clamped` reports the count.",
+  "summary": "header-rows larger than the rows of a pipe table is reported",
+  "kind": "lint",
+  "input": "{header-rows=3}\n| a |\n| b |\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "table-row-count-clamped",
+     "line": 1,
+     "column": 2,
+     "channel": "lint",
+     "severity": "hint"
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1862",
+   "clauses": [
+    "C2-B-016",
+    "C2-B-069",
+    "C2-B-234"
+   ],
+   "why": "C2-B-069: A term is a label (C2-B-234): it continues only on lines indented past its mark. C2-B-016: Interrupter (c): a description mark or a term mark with content at an open description list's column",
+   "summary": "an indented description mark below a term is term text",
+   "input": ":: Term\n   : desc\n",
+   "options": {},
+   "expected": {
+    "html": "<dl>\n  <dt>Term\n: desc</dt>\n</dl>",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "Term"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": ": desc"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

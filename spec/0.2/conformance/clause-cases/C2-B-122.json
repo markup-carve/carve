@@ -1,0 +1,218 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1171",
+   "clauses": [
+    "C2-B-122",
+    "C2-B-117",
+    "C2-B-225"
+   ],
+   "why": "Catalog fence-title-syntax: the further words of a code fence or div opener, once per opener: what follows the run and the optional language word, raw format, div name or sigil and is not a title in straight double quotes, then a label in brackets and then, on an opener that takes them, attribute blocks that end the opener, in that order, such as an unquoted or typographically quoted title, a title after the label, a brace block that is not valid or that other text follows, a character glued to the word that starts no such attribute block, any text after the format of a raw fence, unless `fence-opener-fallback` reports a block glued to it, or after a sigil, and the text after a second space or a tab behind a bare backtick run; the range runs from the first character of the further words (the tab itself for a bare-run tab) to the end of the opener line text (C2-B-122, C2-B-117, C2-B-225)",
+   "summary": "bare code fence tab has a one-byte range",
+   "kind": "parse",
+   "input": "```\t\nx\n```\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 4,
+      "endLine": 1,
+      "endColumn": 5,
+      "messageWhen": "a second space follows the backtick fence run, or a tab immediately behind that run leaves the language empty"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1192",
+   "clauses": [
+    "C2-B-122"
+   ],
+   "why": "C2-B-122: A raw fence (C2-B-116) and a sigil div (C2-B-196) take no title, no label and no attributes: what follows the format or the sigil is further words in this sense, is not kept in the tree, and is reported.",
+   "summary": "a raw fence ignores a title",
+   "kind": "render",
+   "input": "```=html \"T\"\nx\n```",
+   "options": {
+    "rawHtml": true
+   },
+   "expected": {
+    "html": "x",
+    "children": [
+     {
+      "type": "raw_block",
+      "format": "html",
+      "value": "x\n"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1193",
+   "clauses": [
+    "C2-B-122"
+   ],
+   "why": "C2-B-122: A raw fence (C2-B-116) and a sigil div (C2-B-196) take no title, no label and no attributes: what follows the format or the sigil is further words in this sense, is not kept in the tree, and is reported.",
+   "summary": "a sigil div ignores a title",
+   "kind": "render",
+   "input": "::: > \"T\"\nx\n:::",
+   "options": {},
+   "expected": {
+    "html": "<blockquote><p>x</p></blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2502",
+  "clauses": ["C2-B-122", "C2-I-002"],
+  "why": "C2-B-122: A second space behind the backtick run leaves the opener with no language (the empty option of `code_fence_opener` in `data/line-shapes.json`), so what follows is further words: ```` ```  b ```` opens a code block with no language and `b` is reported. C2-I-002: Spaces and tabs at the end of a line of the content are not part of it, on the last line as on the others; a space that a backslash escapes is not such a space (C2-I-011).",
+  "summary": "two spaces after a bare code fence run are no further words (carve#6915)",
+  "kind": "parse",
+  "input": "```  \nx\n```\n",
+  "options": {},
+  "expected": {"diagnostics": [], "diagnosticsComplete": true},
+  "from": []
+ },
+  {
+  "id": "CC-2503",
+  "clauses": ["C2-B-122", "C2-I-002"],
+  "why": "C2-B-122: A second space behind the backtick run leaves the opener with no language (the empty option of `code_fence_opener` in `data/line-shapes.json`), so what follows is further words: ```` ```  b ```` opens a code block with no language and `b` is reported. C2-I-002: Spaces and tabs at the end of a line of the content are not part of it, on the last line as on the others; a space that a backslash escapes is not such a space (C2-I-011).",
+  "summary": "three spaces after a bare code fence run are no further words (carve#6915)",
+  "kind": "parse",
+  "input": "```   \nx\n```\n",
+  "options": {},
+  "expected": {"diagnostics": [], "diagnosticsComplete": true},
+  "from": []
+ },
+  {
+  "id": "CC-2504",
+  "clauses": ["C2-B-122", "C2-I-002"],
+  "why": "C2-B-122: A second space behind the backtick run leaves the opener with no language (the empty option of `code_fence_opener` in `data/line-shapes.json`), so what follows is further words: ```` ```  b ```` opens a code block with no language and `b` is reported. C2-I-002: Spaces and tabs at the end of a line of the content are not part of it, on the last line as on the others; a space that a backslash escapes is not such a space (C2-I-011).",
+  "summary": "space then tab after a bare code fence run are no further words (carve#6915)",
+  "kind": "parse",
+  "input": "``` \t\nx\n```\n",
+  "options": {},
+  "expected": {"diagnostics": [], "diagnosticsComplete": true},
+  "from": []
+ },
+  {
+   "id": "CC-8174",
+   "clauses": [
+    "C2-B-122",
+    "C2-B-218",
+    "C2-W-138"
+   ],
+   "why": "C2-B-218: Offsets count the bytes of the source as it stands. C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "a NUL in an incomplete fence title leaves the warning end before the line feed",
+   "kind": "lint",
+   "input": "::: note \"a\u0000b\\\nnext\"\ny\n:::\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 10,
+      "endLine": 1,
+      "endColumn": 15,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8241",
+   "clauses": [
+    "C2-B-122"
+   ],
+   "why": "C2-B-122: A raw fence (C2-B-116) and a sigil div (C2-B-196) take no title, no label and no attributes: what follows the format or the sigil is further words in this sense, is not kept in the tree, and is reported.",
+   "summary": "a sigil div takes no attribute block (carve#7275)",
+   "kind": "render",
+   "input": "::: | {.x}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>a</p>\n</div>",
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 7,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8242",
+   "clauses": [
+    "C2-B-122"
+   ],
+   "why": "C2-B-122: A raw fence (C2-B-116) and a sigil div (C2-B-196) take no title, no label and no attributes: what follows the format or the sigil is further words in this sense, is not kept in the tree, and is reported.",
+   "summary": "a raw fence takes no attribute block behind a space (carve#7275)",
+   "kind": "render",
+   "input": "```=html {.x}\na\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre><code class=\"language-html\">a\n</code></pre>",
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 10,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8683",
+   "clauses": [
+    "C2-B-122",
+    "C2-B-180"
+   ],
+   "why": "C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
+   "summary": "further words of a csv fence that is a table are reported (carve-js#6765)",
+   "kind": "lint",
+   "input": "{table}\n``` csv {#}\na,b\n```\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 2,
+      "column": 9
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

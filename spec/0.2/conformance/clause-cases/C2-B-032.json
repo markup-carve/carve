@@ -1,0 +1,23 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8362",
+   "clauses": [
+    "C2-B-032",
+    "C2-W-163"
+   ],
+   "why": "C2-B-032: A quote owns a line only when the line carries its mark or is a lazy line, so a blank line without the mark ends the quote, and two quotes separated by a blank line are two quotes.",
+   "summary": "An unmarked blank line ends the quote before a plus (carve#8400)",
+   "kind": "lint",
+   "input": ">\n\n+",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

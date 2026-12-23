@@ -1,10 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
 const table = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/writer-escape-tables.json', import.meta.url), 'utf8'))
 const staged = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/writer-escape-stage-b.json', import.meta.url), 'utf8'))
-const shared = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/clause-cases.json', import.meta.url), 'utf8'))
+const shared = { cases: readClauseCases() }
 const predicate = (kind, row) => table.opener_kinds.find(entry => entry.name === kind)?.predicates.find(entry => entry.parser_row === row)
 
 test('C2-W-090 places glued-sigil escapes at the bracket or backtick', () => {

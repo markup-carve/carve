@@ -1,0 +1,169 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-667",
+   "clauses": [
+    "C2-W-056",
+    "C2-W-011",
+    "C2-W-138"
+   ],
+   "why": "C2-W-056: A parsed tree has no link definition with an empty destination, because such a line is text (C2-B-083). For a supplied one the writer reports `field-unspellable`. C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
+   "summary": "a supplied link definition with an empty destination is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "a",
+      "namespace": "link",
+      "href": ""
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/1/href",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-668",
+   "clauses": [
+    "C2-W-056",
+    "C2-W-011"
+   ],
+   "why": "C2-W-056: A parsed tree has no link definition with an empty destination, because such a line is text (C2-B-083). For a supplied one the writer reports `field-unspellable`.",
+   "summary": "a link definition with a destination is spellable",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "a",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "field-unspellable"
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-1788",
+  "clauses": [
+   "C2-W-056"
+  ],
+  "why": "C2-W-056: A link definition is written as `[label]:`, one space, the destination and, when there is one, one space and the title in double quotes.",
+  "summary": "fmt: link definition tail: an indented title on the next line is the title",
+  "kind": "format",
+  "input": "[a]: /url\n  \"Title\"\n\nSee [a].\n",
+  "options": {},
+  "expected": {
+   "carve": "[a]: /url \"Title\"\n\nSee [a].\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1792",
+  "clauses": [
+   "C2-W-056",
+   "C2-W-047"
+  ],
+  "why": "C2-W-056: A link definition is written as `[label]:`, one space, the destination and, when there is one, one space and the title in double quotes. C2-W-047: The attributes of a block are written as one brace block on one line directly above the block, with no blank line between.",
+  "summary": "fmt: link definition tail: a title and an attribute block on the indented line",
+  "kind": "format",
+  "input": "[a]: /u\n  \"T\" {.c}\n\nSee [a].\n",
+  "options": {},
+  "expected": {
+   "carve": "{.c}\n[a]: /u \"T\"\n\nSee [a].\n"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-2872",
+   "clauses": [
+    "C2-W-056",
+    "C2-W-002"
+   ],
+   "why": "C2-W-056: A key that starts with a caret takes one space before it, since `[^` opens a footnote definition (C2-B-083), and one that ends in an odd run of backslashes takes one space behind it (C2-W-075).",
+   "summary": "a link definition keeps the space before the caret of its label (carve#7496)",
+   "kind": "format",
+   "input": "[t][ ^x]\n\n[ ^x]: /o\n",
+   "options": {},
+   "expected": {
+    "carve": "[t][ ^x]\n\n[ ^x]: /o\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2873",
+   "clauses": [
+    "C2-W-056",
+    "C2-W-002"
+   ],
+   "why": "C2-W-056: A key that starts with a caret takes one space before it, since `[^` opens a footnote definition (C2-B-083), and one that ends in an odd run of backslashes takes one space behind it (C2-W-075).",
+   "summary": "a link definition keeps the space behind the last backslash of its label (carve#7496)",
+   "kind": "format",
+   "input": "[t][a\\ ]\n\n[a\\ ]: /o\n",
+   "options": {},
+   "expected": {
+    "carve": "[t][a\\ ]\n\n[a\\ ]: /o\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2876",
+   "clauses": [
+    "C2-W-056",
+    "C2-H-185"
+   ],
+   "why": "C2-W-056: A key that starts with a caret takes one space before it, since `[^` opens a footnote definition (C2-B-083), and one that ends in an odd run of backslashes takes one space behind it (C2-W-075).",
+   "summary": "an HTML reference whose key starts with a caret imports with its definition (carve#7496)",
+   "kind": "import",
+   "html": "<p><a href=\"/o\" data-carve-ref=\"^x\">t</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "[t][ ^x]\n\n[ ^x]: /o\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

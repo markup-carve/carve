@@ -1,0 +1,41 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2391",
+  "clauses": [
+   "C2-H-215",
+   "C2-H-216"
+  ],
+  "why": "C2-H-215: An inline use carries it on the one element its copy renders as, when the copy renders as one element and nothing else C2-H-216: is written at the place of the run as one `<template data-carve-snippets>`",
+  "summary": "with roundtrip on, a text copy gets a carrier span and the definition a template",
+  "kind": "render",
+  "input": "{$v}: X\n\nA {{ $v }}\n",
+  "options": {
+   "roundtrip": true
+  },
+  "expected": {
+   "html": "<template data-carve-snippets>{$v}: X</template>\n<p>A <span data-carve-snippet=\"1:inline:$v\">X</span></p>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2392",
+  "clauses": [
+   "C2-H-215"
+  ],
+  "why": "C2-H-215: A block use carries it on its `<p>`.",
+  "summary": "with roundtrip on, a block use carries the snippet on its paragraph",
+  "kind": "render",
+  "input": "{$v}: X\n\n{{ $v }}\n",
+  "options": {
+   "roundtrip": true
+  },
+  "expected": {
+   "html": "<template data-carve-snippets>{$v}: X</template>\n<p data-carve-snippet=\"1:block:$v\">X</p>"
+  },
+  "from": []
+ }
+ ]
+}

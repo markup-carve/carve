@@ -1,0 +1,61 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8351",
+   "clauses": [
+    "C2-B-240",
+    "C2-W-163"
+   ],
+   "why": "C2-W-163: `plus-refused` reports a plus refused by C2-B-242 or C2-B-244 in or directly after a list item or quote, with the reason.",
+   "summary": "An indented plus outside a quote receives no refusal (carve-js#6687)",
+   "kind": "lint",
+   "input": ">\n +",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8365",
+   "clauses": [
+    "C2-B-240",
+    "C2-B-242",
+    "C2-W-163"
+   ],
+   "why": "C2-B-240: A standalone plus is `+` at document column 0 followed only by spaces and tabs.",
+   "summary": "An intervening div refuses a plus in a list item (carve#8407)",
+   "kind": "lint",
+   "input": "- :::\n x\n+",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-container-fence",
+      "severity": "error",
+      "channel": "parse",
+      "line": 1,
+      "column": 3,
+      "endLine": 3,
+      "endColumn": 2
+     },
+     {
+      "code": "plus-refused",
+      "severity": "hint",
+      "channel": "lint",
+      "line": 3,
+      "column": 1,
+      "endLine": 3,
+      "endColumn": 2
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

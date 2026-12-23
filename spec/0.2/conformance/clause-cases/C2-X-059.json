@@ -1,0 +1,447 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1225",
+   "clauses": [
+    "C2-X-059"
+   ],
+   "why": "C2-X-059: The standard `imgFence` matchers claim code fences whose language is `img` or `image` and whose body is SVG source, producing `carve.imgFence.img` or `carve.imgFence.image`, respectively.",
+   "summary": "safe SVG becomes a percent-encoded image URL",
+   "kind": "render",
+   "input": "```img\n<svg/>\n```\n",
+   "options": {
+    "extensions": [
+     "carve.imgFence.img"
+    ],
+    "renderers": {
+     "carve.imgFence.img": "standard"
+    }
+   },
+   "expected": {
+    "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%2F%3E\" alt=\"\">"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1226",
+   "clauses": [
+    "C2-X-059"
+   ],
+   "why": "C2-X-059: The standard `imgFence` matchers claim code fences whose language is `img` or `image` and whose body is SVG source, producing `carve.imgFence.img` or `carve.imgFence.image`, respectively.",
+   "summary": "hostile script without an SVG root falls back to code",
+   "kind": "render",
+   "input": "```img\n<script>alert(1)</script>\n```\n",
+   "options": {
+    "extensions": [
+     "carve.imgFence.img"
+    ],
+    "renderers": {
+     "carve.imgFence.img": "standard"
+    }
+   },
+   "expected": {
+    "html": "<pre><code class=\"language-img\">&lt;script&gt;alert(1)&lt;/script&gt;\n</code></pre>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1228",
+   "clauses": [
+    "C2-X-059",
+    "C2-X-060"
+   ],
+   "why": "C2-X-059: Its trusted sanitizer removes unsafe elements with their descendants and unsafe attributes, then accepts only a single well-formed SVG root it can reduce to a bounded image without scripts, event attributes, active or external references, or foreign content.",
+   "summary": "script element, event handler and remote paint URL are removed before the image URL is made",
+   "kind": "render",
+   "input": "```img\n<svg onload=\"alert(1)\"><script>bad</script><rect fill=\"url(https://evil.test/x)\"/></svg>\n```\n",
+   "options": {
+    "extensions": [
+     "carve.imgFence.img"
+    ],
+    "renderers": {
+     "carve.imgFence.img": "standard"
+    }
+   },
+   "expected": {
+    "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-1440",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: The fence’s authored `alt` attribute supplies the image’s alt text; without it, the image writes `alt=\"\"`, even when the SVG has a `<title>`. The other authored attributes are written on the `<img>` under C2-H-009 to C2-H-014.",
+  "summary": "authored alt and other image attributes",
+  "kind": "render",
+  "input": "{alt=\"A red box\" #pic .c}\n```img\n<svg><rect/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%2F%3E%3C%2Fsvg%3E\" alt=\"A red box\" id=\"pic\" class=\"c\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1441",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: The fence’s authored `alt` attribute supplies the image’s alt text; without it, the image writes `alt=\"\"`, even when the SVG has a `<title>`. The other authored attributes are written on the `<img>` under C2-H-009 to C2-H-014.",
+  "summary": "no authored alt writes an empty alt",
+  "kind": "render",
+  "input": "```img\n<svg><rect/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1442",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: The fence’s authored `alt` attribute supplies the image’s alt text; without it, the image writes `alt=\"\"`, even when the SVG has a `<title>`. The other authored attributes are written on the `<img>` under C2-H-009 to C2-H-014.",
+  "summary": "SVG title without authored alt still writes an empty alt",
+  "kind": "render",
+  "input": "```img\n<svg><title>T</title><rect/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctitle%3ET%3C%2Ftitle%3E%3Crect%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1443",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: Every childless element of the sanitized SVG tree serializes self-closing, including an element emptied by sanitization.",
+  "summary": "a root emptied by sanitization self-closes",
+  "kind": "render",
+  "input": "```img\n<svg><script>bad</script></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%2F%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1444",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: Every childless element of the sanitized SVG tree serializes self-closing, including an element emptied by sanitization.",
+  "summary": "an inner element emptied by sanitization self-closes",
+  "kind": "render",
+  "input": "```img\n<svg><g><script/></g></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1445",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: Every childless element of the sanitized SVG tree serializes self-closing, including an element emptied by sanitization.",
+  "summary": "an authored empty root self-closes",
+  "kind": "render",
+  "input": "```img\n<svg></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%2F%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2270",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: A namespace declaration `xmlns:xlink` is not written when its value, with character references read, is empty or holds a space, tab, line feed, carriage return or U+00A0 anywhere",
+  "summary": "an xmlns:xlink value with a leading space is not written",
+  "kind": "render",
+  "input": "```img\n<svg><g xmlns:xlink=\" urn:x\"/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2271",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: A namespace declaration `xmlns:xlink` is not written when its value, with character references read, is empty or holds a space, tab, line feed, carriage return or U+00A0 anywhere",
+  "summary": "an xmlns:xlink value with a trailing space is not written",
+  "kind": "render",
+  "input": "```img\n<svg><g xmlns:xlink=\"urn:x \"/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2272",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: A namespace declaration `xmlns:xlink` is not written when its value, with character references read, is empty or holds a space, tab, line feed, carriage return or U+00A0 anywhere",
+  "summary": "an xmlns:xlink value with an inner space is not written",
+  "kind": "render",
+  "input": "```img\n<svg><g xmlns:xlink=\"urn: x\"/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2273",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: A namespace declaration `xmlns:xlink` is not written when its value, with character references read, is empty or holds a space, tab, line feed, carriage return or U+00A0 anywhere",
+  "summary": "an xmlns:xlink value with a no-break space is not written",
+  "kind": "render",
+  "input": "```img\n<svg><g xmlns:xlink=\"urn: x\"/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2274",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: A namespace declaration `xmlns:xlink` is not written when its value, with character references read, is empty or holds a space, tab, line feed, carriage return or U+00A0 anywhere",
+  "summary": "an xmlns:xlink value of a no-break space character reference is not written",
+  "kind": "render",
+  "input": "```img\n<svg><g xmlns:xlink=\"&#160;\"/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2275",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: A namespace declaration `xmlns:xlink` is not written when its value, with character references read, is empty or holds a space, tab, line feed, carriage return or U+00A0 anywhere",
+  "summary": "an xmlns:xlink value without whitespace stays",
+  "kind": "render",
+  "input": "```img\n<svg><g xmlns:xlink=\"urn:x\"/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20xmlns%3Axlink%3D%22urn%3Ax%22%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2595",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: A child whose namespace after the `xmlns` declarations in scope is not the SVG namespace is foreign content and is removed with its descendants: a child with `xmlns=\"urn:x\"` or `xmlns=\"\"` is removed, while one with `xmlns=\"http://www.w3.org/2000/svg\"` stays.",
+  "summary": "a foreign child default namespace removes its subtree but leaves a sibling",
+  "kind": "render",
+  "input": "```img\n<svg><g xmlns=\"urn:x\"><rect/></g><g/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2596",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: A child whose namespace after the `xmlns` declarations in scope is not the SVG namespace is foreign content and is removed with its descendants: a child with `xmlns=\"urn:x\"` or `xmlns=\"\"` is removed, while one with `xmlns=\"http://www.w3.org/2000/svg\"` stays.",
+  "summary": "an empty child default namespace removes that child",
+  "kind": "render",
+  "input": "```img\n<svg><g xmlns=\"\"/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%2F%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2597",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: A child whose namespace after the `xmlns` declarations in scope is not the SVG namespace is foreign content and is removed with its descendants: a child with `xmlns=\"urn:x\"` or `xmlns=\"\"` is removed, while one with `xmlns=\"http://www.w3.org/2000/svg\"` stays.",
+  "summary": "an SVG child default namespace keeps the child",
+  "kind": "render",
+  "input": "```img\n<svg><g xmlns=\"http://www.w3.org/2000/svg\"/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2598",
+  "clauses": [
+   "C2-X-059"
+  ],
+  "why": "C2-X-059: Other namespace values on surviving elements are unchanged, including non-ASCII and relative values.",
+  "summary": "a non-ASCII xlink namespace value on a surviving child stays",
+  "kind": "render",
+  "input": "```img\n<svg><g xmlns:xlink=\"urn:é\"/></svg>\n```\n",
+  "options": {
+   "extensions": [
+    "carve.imgFence.img"
+   ],
+   "renderers": {
+    "carve.imgFence.img": "standard"
+   }
+  },
+  "expected": {
+   "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20xmlns%3Axlink%3D%22urn%3A%C3%A9%22%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-2708",
+   "clauses": [
+    "C2-X-059"
+   ],
+   "why": "C2-X-059: Its trusted sanitizer removes unsafe elements with their descendants and unsafe attributes, then accepts only a single well-formed SVG root it can reduce to a bounded image without scripts, event attributes, active or external references, or foreign content.",
+   "summary": "a safe aria-label stays on the encoded SVG image (carve-rs#5176)",
+   "kind": "render",
+   "input": "```img\n<svg aria-label=\"1&gt;2\"><rect/></svg>\n```\n",
+   "options": {
+    "extensions": [
+     "carve.imgFence.img"
+    ],
+    "renderers": {
+     "carve.imgFence.img": "standard"
+    }
+   },
+   "expected": {
+    "html": "<img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-label%3D%221%26gt%3B2%22%3E%3Crect%2F%3E%3C%2Fsvg%3E\" alt=\"\">"
+   },
+   "from": []
+  }
+ ]
+}

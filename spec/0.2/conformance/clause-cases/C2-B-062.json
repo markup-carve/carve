@@ -1,0 +1,28 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1182",
+   "clauses": [
+    "C2-B-062",
+    "C2-H-034"
+   ],
+   "why": "Catalog tight-list-item-with-blank-line: a tight list (C2-B-062) in which an item holds a paragraph among its own blocks and a blank line between two of its own blocks, which 0.1 read as a loose list and which 0.2 keeps tight, so the first paragraph of each item is written bare (C2-H-034); a blank line inside a nested block does not count; once per list, the range is the list (C2-B-062, C2-H-034)",
+   "summary": "blank after list is not inside an item",
+   "kind": "lint",
+   "input": "- a\n- b\n\n%% notes\n",
+   "options": {
+    "rules": {
+     "tight-list-item-with-blank-line": "on"
+    }
+   },
+   "expected": {
+    "notReported": [
+     "tight-list-item-with-blank-line"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-055",
+   "clauses": [
+    "C2-A-086"
+   ],
+   "why": "C2-A-086: For `| a |`, `%% x` and `+ b |` on three lines, the body holds the row `a b` and then the comment `x`, and the table holds no comment after its groups.",
+   "summary": "comment between a row and its continuation",
+   "input": "| a |\n%% x\n+ b |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a b</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a b"
+               }
+              ]
+             }
+            ],
+            "header": false
+           }
+          ]
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:E-G2-a"
+   ]
+  },
+  {
+   "id": "CC-056",
+   "clauses": [
+    "C2-A-086",
+    "C2-B-184"
+   ],
+   "why": "C2-A-086: A comment between a row and its continuation row (C2-B-175), as a comment-only line or as the trailing comment of the row, belongs to the row's group, directly after the row, because the continuation is part of that row (C2-B-184)",
+   "summary": "trailing row comment before continuation row placement",
+   "input": "| a | %% x\n+ b |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a b</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a b"
+               }
+              ]
+             }
+            ],
+            "header": false
+           }
+          ]
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:E-G2-b"
+   ]
+  }
+ ]
+}

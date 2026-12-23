@@ -1,0 +1,78 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-360",
+   "clauses": [
+    "C2-L-003"
+   ],
+   "why": "C2-L-003: An AST reader does not accept a sidecar as a tree.",
+   "summary": "a sidecar given as a tree is refused",
+   "kind": "tree",
+   "tree": {
+    "version": 2,
+    "encoding": "utf-8",
+    "source": "> a\n",
+    "lineEndings": "lf",
+    "bom": false,
+    "nodes": [
+     {
+      "path": "/children/0",
+      "startOffset": 0,
+      "endOffset": 3,
+      "fenced": false
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-361",
+   "clauses": [
+    "C2-L-003",
+    "C2-L-017"
+   ],
+   "why": "C2-L-003: Parsing, AST JSON, CLI JSON and rendering are the same with and without a sidecar. C2-L-017: Both give the same `block_quote`.",
+   "summary": "a parse with layout returns the same tree as a parse without it",
+   "kind": "layout",
+   "input": "::: >\na\n:::\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 11,
+       "fenced": true
+      }
+     ]
+    },
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

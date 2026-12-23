@@ -1,0 +1,58 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-621",
+   "clauses": [
+    "C2-N-024",
+    "C2-N-061"
+   ],
+   "why": "C2-N-024: A directive uses at most one selection. ... A directive that breaks a row is not expanded, and `include-selection-conflict` reports it. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "summary": "a section and a line range in one directive are reported",
+   "kind": "parse",
+   "input": "{{ a.crv #s @lines:1-1 }}",
+   "files": {
+    "a.crv": {
+     "text": "{#s}\n# T\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-selection-conflict",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-622",
+   "clauses": [
+    "C2-N-024",
+    "C2-N-061"
+   ],
+   "why": "C2-N-024: A directive uses at most one selection. ... A directive that breaks a row is not expanded, and `include-selection-conflict` reports it. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "summary": "a line range alone is not a conflict",
+   "kind": "parse",
+   "input": "{{ a.crv @lines:1-1 }}",
+   "files": {
+    "a.crv": {
+     "text": "{#s}\n# T\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-selection-conflict"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

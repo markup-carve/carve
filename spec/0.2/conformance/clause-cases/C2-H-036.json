@@ -1,0 +1,57 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1204",
+   "clauses": [
+    "C2-H-036"
+   ],
+   "why": "C2-H-036: The renderer reads `list.spacing` (C2-A-059) and never derives tightness from blank lines or from the blocks of an item.",
+   "summary": "render preserves supplied loose list spacing",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "loose",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {
+    "rawHtml": true,
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<ul>\n  <li><p>a</p></li>\n</ul>"
+   },
+   "from": []
+  }
+ ]
+}

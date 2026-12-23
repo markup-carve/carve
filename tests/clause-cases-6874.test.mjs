@@ -1,9 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
-const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
-const cases = JSON.parse(read('../spec/0.2/conformance/clause-cases.json')).cases
+const cases = readClauseCases()
 const byId = new Map(cases.map((entry) => [entry.id, entry]))
 
 test('a body header list kept in attrs makes no body-rows beside it (carve#6874)', () => {

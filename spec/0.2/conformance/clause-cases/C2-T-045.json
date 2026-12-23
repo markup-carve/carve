@@ -1,0 +1,149 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1328",
+   "clauses": [
+    "C2-T-045"
+   ],
+   "why": "C2-T-045: When the result is no tree of contract 2.0, `path` points into the result, at the place where `decodeTree` refuses it.",
+   "summary": "a result with an unknown node type is refused at the node",
+   "kind": "patch",
+   "input": "a\n",
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/children/0/type",
+     "value": "nope"
+    }
+   ],
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarvePatchError",
+     "path": "/children/0"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1329",
+   "clauses": [
+    "C2-T-045"
+   ],
+   "why": "C2-T-045: When the result is no tree of contract 2.0, `path` points into the result, at the place where `decodeTree` refuses it.",
+   "summary": "a result with an unknown field is refused at the field",
+   "kind": "patch",
+   "input": "a\n",
+   "patch": [
+    {
+     "op": "add",
+     "path": "/children/0/color",
+     "value": "red"
+    }
+   ],
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarvePatchError",
+     "path": "/children/0/color"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1330",
+   "clauses": [
+    "C2-T-045"
+   ],
+   "why": "C2-T-045: When an operation is no operation of RFC 6902, its `path` or `from` names no member, or a `test` fails, `path` points into the patch, at the field of that operation (`/0/op`, `/0/path`, `/0/value`).",
+   "summary": "a path that names no member is refused at the path of the operation",
+   "kind": "patch",
+   "input": "a\n",
+   "patch": [
+    {
+     "op": "remove",
+     "path": "/children/3"
+    }
+   ],
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarvePatchError",
+     "path": "/0/path"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1331",
+   "clauses": [
+    "C2-T-045"
+   ],
+   "why": "C2-T-045: When an operation is no operation of RFC 6902, its `path` or `from` names no member, or a `test` fails, `path` points into the patch, at the field of that operation (`/0/op`, `/0/path`, `/0/value`).",
+   "summary": "a failed test is refused at its value",
+   "kind": "patch",
+   "input": "a\n",
+   "patch": [
+    {
+     "op": "test",
+     "path": "/children/0/type",
+     "value": "heading"
+    }
+   ],
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarvePatchError",
+     "path": "/0/value"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1332",
+   "clauses": [
+    "C2-T-045"
+   ],
+   "why": "C2-T-045: When an operation is no operation of RFC 6902, its `path` or `from` names no member, or a `test` fails, `path` points into the patch, at the field of that operation (`/0/op`, `/0/path`, `/0/value`).",
+   "summary": "an operation outside RFC 6902 is refused at its op",
+   "kind": "patch",
+   "input": "a\n",
+   "patch": [
+    {
+     "op": "jump",
+     "path": ""
+    }
+   ],
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarvePatchError",
+     "path": "/0/op"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1333",
+   "clauses": [
+    "C2-T-045"
+   ],
+   "why": "C2-T-045: When `fingerprint` is given and is not the `treeFingerprint` of the tree, `path` is the empty pointer.",
+   "summary": "a fingerprint of another tree is refused before any operation",
+   "kind": "patch",
+   "input": "a\n",
+   "patch": [],
+   "fingerprintOf": "b\n",
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarvePatchError",
+     "path": ""
+    }
+   },
+   "from": []
+  }
+ ]
+}

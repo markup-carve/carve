@@ -1,0 +1,43 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-519",
+   "clauses": [
+    "C2-T-037"
+   ],
+   "why": "C2-T-037: A run ends with status 0 when every file did what was asked and nothing it gates on was found.",
+   "summary": "version exits with status 0 and no failure line",
+   "kind": "cli",
+   "args": [
+    "--version"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-520",
+   "clauses": [
+    "C2-T-037"
+   ],
+   "why": "C2-T-037: A run ends with status 0 when every file did what was asked and nothing it gates on was found.",
+   "summary": "help of fmt exits with status 0 and no failure line",
+   "kind": "cli",
+   "args": [
+    "fmt",
+    "--help"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

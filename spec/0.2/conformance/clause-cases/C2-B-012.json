@@ -1,0 +1,269 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-685",
+   "clauses": [
+    "C2-B-012",
+    "C2-B-019"
+   ],
+   "why": "C2-B-012: An open paragraph takes every line that is not blank, whatever its indent or prefix, and such a line is a *lazy line*. C2-B-019: Interrupter (e): a table row (C2-B-166).",
+   "summary": "a heading line directly after a paragraph line is reported",
+   "kind": "lint",
+   "input": "a\n# b\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "block-opener-without-blank-line",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-686",
+   "clauses": [
+    "C2-B-012",
+    "C2-B-019"
+   ],
+   "why": "C2-B-012: An open paragraph takes every line that is not blank, whatever its indent or prefix, and such a line is a *lazy line*. C2-B-019: Interrupter (e): a table row (C2-B-166).",
+   "summary": "a heading line after a blank line is not reported",
+   "kind": "lint",
+   "input": "a\n\n# b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "block-opener-without-blank-line"
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2486",
+  "clauses": [
+   "C2-B-012",
+   "C2-B-092",
+   "C2-B-102"
+  ],
+  "why": "C2-B-012: An open paragraph takes every line that is not blank, whatever its indent or prefix, and such a line is a *lazy line*. C2-B-102: Consecutive attribute lines merge into one.",
+  "summary": "an attribute line after the text of an attributed paragraph is reported",
+  "kind": "lint",
+  "input": "{.a}\ntext\n{.b}\nmore\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "block-opener-without-blank-line",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 5
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2491",
+  "clauses": [
+   "C2-B-012",
+   "C2-B-092",
+   "C2-B-102"
+  ],
+  "why": "C2-B-012: An open paragraph takes every line that is not blank, whatever its indent or prefix, and such a line is a *lazy line*. C2-B-102: Consecutive attribute lines merge into one.",
+  "summary": "an attribute line after a text line that starts with a brace is reported",
+  "kind": "lint",
+  "input": "{.a}\n{hello world\n{.b}\nmore\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "block-marker-as-text",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 13
+    },
+    {
+     "code": "block-opener-without-blank-line",
+     "line": 3,
+     "column": 1,
+     "endLine": 3,
+     "endColumn": 5
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2492",
+  "clauses": [
+   "C2-B-012",
+   "C2-B-092",
+   "C2-B-102"
+  ],
+  "why": "C2-B-012: An open paragraph takes every line that is not blank, whatever its indent or prefix, and such a line is a *lazy line*. C2-B-102: Consecutive attribute lines merge into one.",
+  "summary": "an attribute line after a brace-led text line in a quote is reported",
+  "kind": "lint",
+  "input": "> {.a}\n> {hello world\n> {.b}\n> more\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "block-marker-as-text",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 15
+    },
+    {
+     "code": "block-opener-without-blank-line",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2493",
+  "clauses": [
+   "C2-B-012",
+   "C2-B-092",
+   "C2-B-102"
+  ],
+  "why": "C2-B-012: An open paragraph takes every line that is not blank, whatever its indent or prefix, and such a line is a *lazy line*. C2-B-102: Consecutive attribute lines merge into one.",
+  "summary": "an attribute line after a brace-led text line in a list item is reported",
+  "kind": "lint",
+  "input": "- {.a}\n  {hello world\n  {.b}\n  more\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "block-marker-as-text",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 15
+    },
+    {
+     "code": "block-opener-without-blank-line",
+     "line": 3,
+     "column": 3,
+     "endLine": 3,
+     "endColumn": 7
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-2818",
+   "clauses": [
+    "C2-B-012",
+    "C2-B-025"
+   ],
+   "why": "C2-B-012: An open paragraph takes every line that is not blank, whatever its indent or prefix, and such a line is a *lazy line*. C2-B-025: With no paragraph open, a line belongs to the innermost open item, description or footnote body whose marker it is indented past, measured from that item's own marker column, also when the item joined its list at another column (C2-B-054, C2-B-055), and to a quote when it carries the quote mark.",
+   "summary": "a thematic break leaves no paragraph open, so an unquoted line below it closes the quote and opens a paragraph",
+   "input": "> ***\nlazy",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <hr>\n</blockquote>\n<p>lazy</p>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "thematic_break"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "lazy"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2816",
+   "clauses": [
+    "C2-B-012",
+    "C2-B-024"
+   ],
+   "why": "C2-B-012: An open paragraph takes every line that is not blank, whatever its indent or prefix, and such a line is a *lazy line*. C2-B-024: These lines are no interrupters and so are lazy lines: a heading, a quote, an attribute line, a definition, an include directive, a leaf extension line (C2-B-239), a block snippet use (C2-B-237), a `%%` comment other than a region marker (C2-B-137), and a list marker that interrupter (b) does not take (C2-B-015).",
+   "summary": "an unindented quote line below item text is a lazy line of the item's paragraph, not a quote after the list",
+   "input": "- one\n> q",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>one\n&gt; q</li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "one"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "> q"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8634",
+   "clauses": [
+    "C2-B-012",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-B-012: An open paragraph takes every line that is not blank, whatever its indent or prefix, and such a line is a *lazy line*.",
+   "summary": "the quote mark of a lazy line is text, so the comment starts in no label (carve#8547)",
+   "kind": "lint",
+   "input": "- > {% ![x\n> %% foo\n%} %% ][\n%% b]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

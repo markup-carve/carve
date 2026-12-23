@@ -1,0 +1,60 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1428",
+  "clauses": [
+   "C2-M-108",
+   "C2-M-109"
+  ],
+  "why": "C2-M-108: that is the separator a word processor writes above its notes",
+  "summary": "word drops the rule above Pandoc 1 notes and the emptied container",
+  "kind": "import",
+  "html": "<p>Here is a footnote reference,<a href=\"#fn1\" class=\"footnoteRef\" id=\"fnref1\"><sup>1</sup></a> and another.</p>\n<div class=\"footnotes\">\n<hr />\n<ol>\n<li id=\"fn1\"><p>Here is the footnote.<a href=\"#fnref1\">&#8617;</a></p></li>\n</ol>\n</div>",
+  "options": {
+   "adapter": "word"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Here is a footnote reference,"
+      },
+      {
+       "key": "1",
+       "namespace": "footnote",
+       "type": "footnote_ref"
+      },
+      {
+       "type": "text",
+       "value": " and another."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "type": "text",
+         "value": "Here is the footnote."
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "key": "1",
+     "namespace": "footnote",
+     "type": "footnote"
+    }
+   ],
+   "carve": "Here is a footnote reference,[^1] and another.\n\n[^1]: Here is the footnote.\n"
+  },
+  "from": []
+ }
+ ]
+}

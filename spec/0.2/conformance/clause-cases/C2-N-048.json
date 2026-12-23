@@ -1,0 +1,58 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-645",
+   "clauses": [
+    "C2-N-048",
+    "C2-W-138"
+   ],
+   "why": "C2-N-048: A level that would fall below 1 or rise above 6 is set to 1 or 6, the heading is kept, and `include-heading-clamp` reports it. C2-W-138: The range of an entry is the source span of the construct that the catalog row of its code names, in `reports` or `channel_reports`, unless that row states a `range` or names a range in `reports`, or the clause of the rule names another place",
+   "summary": "a shift that would raise a heading to level 7 is reported",
+   "kind": "parse",
+   "input": "{{ a.crv @shift:6 }}",
+   "files": {
+    "a.crv": {
+     "text": "# T\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-heading-clamp",
+      "file": "a.crv",
+      "line": 1,
+      "column": 1,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-646",
+   "clauses": [
+    "C2-N-048"
+   ],
+   "why": "C2-N-048: A level that would fall below 1 or rise above 6 is set to 1 or 6, the heading is kept, and `include-heading-clamp` reports it.",
+   "summary": "a shift to level 6 is not clamped",
+   "kind": "parse",
+   "input": "{{ a.crv @shift:5 }}",
+   "files": {
+    "a.crv": {
+     "text": "# T\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-heading-clamp"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

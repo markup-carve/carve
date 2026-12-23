@@ -1,0 +1,35 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-489",
+   "clauses": [
+    "C2-A-044"
+   ],
+   "why": "C2-A-044: A reader replaces every U+0000 in an ingested string with U+FFFD before it uses the value.",
+   "summary": "a reader replaces U+0000 in a string with U+FFFD",
+   "kind": "tree",
+   "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"value\":\"a\\u0000b\"}]}]}",
+   "options": {},
+   "expected": {
+    "tree": {
+     "type": "document",
+     "astVersion": "3.0",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "a�b"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

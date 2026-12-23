@@ -1,0 +1,84 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-411",
+   "clauses": [
+    "C2-L-040"
+   ],
+   "why": "C2-L-040: A reference is written from the tree: its text, then `[key]` for the form `full` or `[]` for the form `collapsed`. The form `shortcut` writes only its text in brackets, with no label tail.",
+   "summary": "references are written from their key and form",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "b",
+        "namespace": "link",
+        "refForm": "full",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "href": "u"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "type": "link",
+        "key": "b",
+        "namespace": "link",
+        "refForm": "collapsed",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ],
+        "href": "u"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "type": "link",
+        "key": "b",
+        "namespace": "link",
+        "refForm": "shortcut",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ],
+        "href": "u"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "b",
+      "namespace": "link",
+      "href": "u"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "[a][b] [b][] [b]\n\n[b]: u\n"
+   },
+   "from": []
+  }
+ ]
+}

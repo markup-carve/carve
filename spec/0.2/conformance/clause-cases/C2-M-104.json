@@ -1,0 +1,225 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1430",
+  "clauses": [
+   "C2-M-104"
+  ],
+  "why": "C2-M-104: the one whose classes include `footnote-ref` or `footnoteRef`, when only one does",
+  "summary": "word takes the marked anchor as the reference against document order",
+  "kind": "import",
+  "html": "<div id=\"note\"><p><a name=\"target\" href=\"#ref\">1</a> The note.</p></div><p>Body<a href=\"#target\" name=\"ref\" class=\"footnote-ref\"><sup>1</sup></a> tail.</p>",
+  "options": {
+   "adapter": "word"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Body"
+      },
+      {
+       "key": "1",
+       "namespace": "footnote",
+       "type": "footnote_ref"
+      },
+      {
+       "type": "text",
+       "value": " tail."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "type": "text",
+         "value": "The note."
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "key": "1",
+     "namespace": "footnote",
+     "type": "footnote"
+    }
+   ],
+   "carve": "Body[^1] tail.\n\n[^1]: The note.\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1431",
+  "clauses": [
+   "C2-M-104"
+  ],
+  "why": "C2-M-104: A note that contains another note is no note, and its references are anchors again.",
+  "summary": "word reads a block that holds another note as content",
+  "kind": "import",
+  "html": "<p>x<a href=\"#a\" name=\"ra\"><sup>1</sup></a> y<a href=\"#b\" name=\"rb\"><sup>2</sup></a></p><div id=\"a\"><p>outer<a href=\"#ra\">back</a></p><div id=\"b\"><p>inner<a href=\"#rb\">back</a></p></div></div>",
+  "options": {
+   "adapter": "word"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "x"
+      },
+      {
+       "attrs": {
+        "keyValues": [
+         [
+          "name",
+          "ra"
+         ]
+        ]
+       },
+       "children": [
+        {
+         "children": [
+          {
+           "type": "text",
+           "value": "1"
+          }
+         ],
+         "type": "superscript"
+        }
+       ],
+       "href": "#a",
+       "type": "link"
+      },
+      {
+       "type": "text",
+       "value": " y"
+      },
+      {
+       "key": "1",
+       "namespace": "footnote",
+       "type": "footnote_ref"
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "attrs": {
+      "id": "a"
+     },
+     "children": [
+      {
+       "children": [
+        {
+         "type": "text",
+         "value": "outer"
+        },
+        {
+         "children": [
+          {
+           "type": "text",
+           "value": "back"
+          }
+         ],
+         "href": "#ra",
+         "type": "link"
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "type": "div"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "type": "text",
+         "value": "inner"
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "key": "1",
+     "namespace": "footnote",
+     "type": "footnote"
+    }
+   ],
+   "carve": "x[{^1^}](#a){name=ra} y[^1]\n\n{#a}\n:::\nouter[back](#ra)\n:::\n\n[^1]: inner\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1432",
+  "clauses": [
+   "C2-M-104",
+   "C2-M-107"
+  ],
+  "why": "C2-M-104: Every other anchor outside the notes whose fragment is that of a reference of a note is a reference of the same note too.",
+  "summary": "word binds a second reference to the same note",
+  "kind": "import",
+  "html": "<p>A<sup><a href=\"#ftnt1\" id=\"ftnt_ref1\">[1]</a></sup> and B<sup><a href=\"#ftnt1\" id=\"ftnt_ref1b\">[1]</a></sup>.</p><div><p><a href=\"#ftnt_ref1\" id=\"ftnt1\">[1]</a> Shared.</p></div>",
+  "options": {
+   "adapter": "word"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "A"
+      },
+      {
+       "key": "1",
+       "namespace": "footnote",
+       "type": "footnote_ref"
+      },
+      {
+       "type": "text",
+       "value": " and B"
+      },
+      {
+       "key": "1",
+       "namespace": "footnote",
+       "type": "footnote_ref"
+      },
+      {
+       "type": "text",
+       "value": "."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "type": "text",
+         "value": "Shared."
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "key": "1",
+     "namespace": "footnote",
+     "type": "footnote"
+    }
+   ],
+   "carve": "A[^1] and B[^1].\n\n[^1]: Shared.\n"
+  },
+  "from": []
+ }
+ ]
+}

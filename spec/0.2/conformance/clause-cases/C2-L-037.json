@@ -1,0 +1,69 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-407",
+   "clauses": [
+    "C2-L-037"
+   ],
+   "why": "C2-L-037: A code block is written with the shortest run of at least three backticks that is longer than every bare backtick run on a line of its `value`",
+   "summary": "a code block holding a triple run gets a four backtick fence",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "a\n```\nb\n"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "````\na\n```\nb\n````\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-408",
+   "clauses": [
+    "C2-L-037"
+   ],
+   "why": "C2-L-037: A fenced container is written with a colon run of the smallest length of at least three that is longer than the runs of the divs inside it (C2-W-039).",
+   "summary": "a div holding a div gets a longer colon run",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::::\n:::\na\n:::\n::::\n"
+   },
+   "from": []
+  }
+ ]
+}

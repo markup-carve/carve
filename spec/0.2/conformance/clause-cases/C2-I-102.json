@@ -1,0 +1,82 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-124",
+   "clauses": [
+    "C2-I-102"
+   ],
+   "why": "C2-I-102: A backslash at the end of a line is a hard break, also where the space behind it that C2-I-002 keeps ends the line.",
+   "summary": "a backslash and a space at the end of a caption line are a hard break",
+   "input": "![x](i.png)\n^ c\\ \n  d",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <img src=\"i.png\" alt=\"x\">\n  <figcaption>c<br>\nd</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "i.png",
+        "alt": "x"
+       }
+      ],
+      "role": "image",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "c"
+          },
+          {
+           "type": "hard_break"
+          },
+          {
+           "type": "text",
+           "value": "d"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-125",
+   "clauses": [
+    "C2-I-102"
+   ],
+   "why": "C2-I-102: So is a backslash at the end of the content, which includes the end of a table cell.",
+   "summary": "a backslash and a space at the end of the content are a hard break",
+   "input": "a\\ ",
+   "options": {},
+   "expected": {
+    "html": "<p>a<br>\n</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "hard_break"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

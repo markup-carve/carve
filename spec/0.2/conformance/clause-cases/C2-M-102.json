@@ -1,0 +1,1027 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1419",
+  "clauses": [
+   "C2-M-102"
+  ],
+  "why": "C2-M-102: `generic` and the editor values `tiptap`, `prosemirror`, `ckeditor` and `tinymce` read the input as this document states and nothing more",
+  "summary": "generic reads a Word note pair as two links",
+  "kind": "import",
+  "html": "<p>Data<a href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> centre.</p>\n<div><br clear=\"all\">\n<hr align=\"left\" size=\"1\" width=\"33%\">\n<div id=\"ftn1\">\n<p class=\"MsoFootnoteText\"><a href=\"#_ftnref1\" name=\"_ftn1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> NCAS British Atmospheric Data Centre</p>\n</div>\n</div>",
+  "options": {
+   "adapter": "generic"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Data"
+      },
+      {
+       "attrs": {
+        "keyValues": [
+         [
+          "name",
+          "_ftnref1"
+         ]
+        ]
+       },
+       "children": [
+        {
+         "attrs": {
+          "classes": [
+           "MsoFootnoteReference"
+          ]
+         },
+         "children": [
+          {
+           "type": "text",
+           "value": "[1]"
+          }
+         ],
+         "type": "span"
+        }
+       ],
+       "href": "#_ftn1",
+       "tooltip": "",
+       "type": "link"
+      },
+      {
+       "type": "text",
+       "value": " centre."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "attrs": {
+        "keyValues": [
+         [
+          "align",
+          "left"
+         ],
+         [
+          "size",
+          "1"
+         ],
+         [
+          "width",
+          "33%"
+         ]
+        ]
+       },
+       "type": "thematic_break"
+      },
+      {
+       "attrs": {
+        "id": "ftn1"
+       },
+       "children": [
+        {
+         "attrs": {
+          "classes": [
+           "MsoFootnoteText"
+          ]
+         },
+         "children": [
+          {
+           "attrs": {
+            "keyValues": [
+             [
+              "name",
+              "_ftn1"
+             ]
+            ]
+           },
+           "children": [
+            {
+             "attrs": {
+              "classes": [
+               "MsoFootnoteReference"
+              ]
+             },
+             "children": [
+              {
+               "type": "text",
+               "value": "[1]"
+              }
+             ],
+             "type": "span"
+            }
+           ],
+           "href": "#_ftnref1",
+           "tooltip": "",
+           "type": "link"
+          },
+          {
+           "type": "text",
+           "value": " NCAS British Atmospheric Data Centre"
+          }
+         ],
+         "type": "paragraph"
+        }
+       ],
+       "type": "div"
+      }
+     ],
+     "type": "div"
+    }
+   ],
+   "carve": "Data[[[1]]{.MsoFootnoteReference}](#_ftn1 \"\"){name=_ftnref1} centre.\n\n::::\n{align=left size=1 width=33%}\n***\n\n{#ftn1}\n:::\n{.MsoFootnoteText}\n[[[1]]{.MsoFootnoteReference}](#_ftnref1 \"\"){name=_ftn1} NCAS British Atmospheric Data Centre\n:::\n::::\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1420",
+  "clauses": [
+   "C2-M-102"
+  ],
+  "why": "C2-M-102: `generic` and the editor values `tiptap`, `prosemirror`, `ckeditor` and `tinymce` read the input as this document states and nothing more",
+  "summary": "tiptap gives the tree of generic for a Word note pair",
+  "kind": "import",
+  "html": "<p>Data<a href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> centre.</p>\n<div><br clear=\"all\">\n<hr align=\"left\" size=\"1\" width=\"33%\">\n<div id=\"ftn1\">\n<p class=\"MsoFootnoteText\"><a href=\"#_ftnref1\" name=\"_ftn1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> NCAS British Atmospheric Data Centre</p>\n</div>\n</div>",
+  "options": {
+   "adapter": "tiptap"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Data"
+      },
+      {
+       "attrs": {
+        "keyValues": [
+         [
+          "name",
+          "_ftnref1"
+         ]
+        ]
+       },
+       "children": [
+        {
+         "attrs": {
+          "classes": [
+           "MsoFootnoteReference"
+          ]
+         },
+         "children": [
+          {
+           "type": "text",
+           "value": "[1]"
+          }
+         ],
+         "type": "span"
+        }
+       ],
+       "href": "#_ftn1",
+       "tooltip": "",
+       "type": "link"
+      },
+      {
+       "type": "text",
+       "value": " centre."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "attrs": {
+        "keyValues": [
+         [
+          "align",
+          "left"
+         ],
+         [
+          "size",
+          "1"
+         ],
+         [
+          "width",
+          "33%"
+         ]
+        ]
+       },
+       "type": "thematic_break"
+      },
+      {
+       "attrs": {
+        "id": "ftn1"
+       },
+       "children": [
+        {
+         "attrs": {
+          "classes": [
+           "MsoFootnoteText"
+          ]
+         },
+         "children": [
+          {
+           "attrs": {
+            "keyValues": [
+             [
+              "name",
+              "_ftn1"
+             ]
+            ]
+           },
+           "children": [
+            {
+             "attrs": {
+              "classes": [
+               "MsoFootnoteReference"
+              ]
+             },
+             "children": [
+              {
+               "type": "text",
+               "value": "[1]"
+              }
+             ],
+             "type": "span"
+            }
+           ],
+           "href": "#_ftnref1",
+           "tooltip": "",
+           "type": "link"
+          },
+          {
+           "type": "text",
+           "value": " NCAS British Atmospheric Data Centre"
+          }
+         ],
+         "type": "paragraph"
+        }
+       ],
+       "type": "div"
+      }
+     ],
+     "type": "div"
+    }
+   ],
+   "carve": "Data[[[1]]{.MsoFootnoteReference}](#_ftn1 \"\"){name=_ftnref1} centre.\n\n::::\n{align=left size=1 width=33%}\n***\n\n{#ftn1}\n:::\n{.MsoFootnoteText}\n[[[1]]{.MsoFootnoteReference}](#_ftnref1 \"\"){name=_ftn1} NCAS British Atmospheric Data Centre\n:::\n::::\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1421",
+  "clauses": [
+   "C2-M-102"
+  ],
+  "why": "C2-M-102: `generic` and the editor values `tiptap`, `prosemirror`, `ckeditor` and `tinymce` read the input as this document states and nothing more",
+  "summary": "prosemirror gives the tree of generic for a Word note pair",
+  "kind": "import",
+  "html": "<p>Data<a href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> centre.</p>\n<div><br clear=\"all\">\n<hr align=\"left\" size=\"1\" width=\"33%\">\n<div id=\"ftn1\">\n<p class=\"MsoFootnoteText\"><a href=\"#_ftnref1\" name=\"_ftn1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> NCAS British Atmospheric Data Centre</p>\n</div>\n</div>",
+  "options": {
+   "adapter": "prosemirror"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Data"
+      },
+      {
+       "attrs": {
+        "keyValues": [
+         [
+          "name",
+          "_ftnref1"
+         ]
+        ]
+       },
+       "children": [
+        {
+         "attrs": {
+          "classes": [
+           "MsoFootnoteReference"
+          ]
+         },
+         "children": [
+          {
+           "type": "text",
+           "value": "[1]"
+          }
+         ],
+         "type": "span"
+        }
+       ],
+       "href": "#_ftn1",
+       "tooltip": "",
+       "type": "link"
+      },
+      {
+       "type": "text",
+       "value": " centre."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "attrs": {
+        "keyValues": [
+         [
+          "align",
+          "left"
+         ],
+         [
+          "size",
+          "1"
+         ],
+         [
+          "width",
+          "33%"
+         ]
+        ]
+       },
+       "type": "thematic_break"
+      },
+      {
+       "attrs": {
+        "id": "ftn1"
+       },
+       "children": [
+        {
+         "attrs": {
+          "classes": [
+           "MsoFootnoteText"
+          ]
+         },
+         "children": [
+          {
+           "attrs": {
+            "keyValues": [
+             [
+              "name",
+              "_ftn1"
+             ]
+            ]
+           },
+           "children": [
+            {
+             "attrs": {
+              "classes": [
+               "MsoFootnoteReference"
+              ]
+             },
+             "children": [
+              {
+               "type": "text",
+               "value": "[1]"
+              }
+             ],
+             "type": "span"
+            }
+           ],
+           "href": "#_ftnref1",
+           "tooltip": "",
+           "type": "link"
+          },
+          {
+           "type": "text",
+           "value": " NCAS British Atmospheric Data Centre"
+          }
+         ],
+         "type": "paragraph"
+        }
+       ],
+       "type": "div"
+      }
+     ],
+     "type": "div"
+    }
+   ],
+   "carve": "Data[[[1]]{.MsoFootnoteReference}](#_ftn1 \"\"){name=_ftnref1} centre.\n\n::::\n{align=left size=1 width=33%}\n***\n\n{#ftn1}\n:::\n{.MsoFootnoteText}\n[[[1]]{.MsoFootnoteReference}](#_ftnref1 \"\"){name=_ftn1} NCAS British Atmospheric Data Centre\n:::\n::::\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1422",
+  "clauses": [
+   "C2-M-102"
+  ],
+  "why": "C2-M-102: `generic` and the editor values `tiptap`, `prosemirror`, `ckeditor` and `tinymce` read the input as this document states and nothing more",
+  "summary": "ckeditor gives the tree of generic for a Word note pair",
+  "kind": "import",
+  "html": "<p>Data<a href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> centre.</p>\n<div><br clear=\"all\">\n<hr align=\"left\" size=\"1\" width=\"33%\">\n<div id=\"ftn1\">\n<p class=\"MsoFootnoteText\"><a href=\"#_ftnref1\" name=\"_ftn1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> NCAS British Atmospheric Data Centre</p>\n</div>\n</div>",
+  "options": {
+   "adapter": "ckeditor"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Data"
+      },
+      {
+       "attrs": {
+        "keyValues": [
+         [
+          "name",
+          "_ftnref1"
+         ]
+        ]
+       },
+       "children": [
+        {
+         "attrs": {
+          "classes": [
+           "MsoFootnoteReference"
+          ]
+         },
+         "children": [
+          {
+           "type": "text",
+           "value": "[1]"
+          }
+         ],
+         "type": "span"
+        }
+       ],
+       "href": "#_ftn1",
+       "tooltip": "",
+       "type": "link"
+      },
+      {
+       "type": "text",
+       "value": " centre."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "attrs": {
+        "keyValues": [
+         [
+          "align",
+          "left"
+         ],
+         [
+          "size",
+          "1"
+         ],
+         [
+          "width",
+          "33%"
+         ]
+        ]
+       },
+       "type": "thematic_break"
+      },
+      {
+       "attrs": {
+        "id": "ftn1"
+       },
+       "children": [
+        {
+         "attrs": {
+          "classes": [
+           "MsoFootnoteText"
+          ]
+         },
+         "children": [
+          {
+           "attrs": {
+            "keyValues": [
+             [
+              "name",
+              "_ftn1"
+             ]
+            ]
+           },
+           "children": [
+            {
+             "attrs": {
+              "classes": [
+               "MsoFootnoteReference"
+              ]
+             },
+             "children": [
+              {
+               "type": "text",
+               "value": "[1]"
+              }
+             ],
+             "type": "span"
+            }
+           ],
+           "href": "#_ftnref1",
+           "tooltip": "",
+           "type": "link"
+          },
+          {
+           "type": "text",
+           "value": " NCAS British Atmospheric Data Centre"
+          }
+         ],
+         "type": "paragraph"
+        }
+       ],
+       "type": "div"
+      }
+     ],
+     "type": "div"
+    }
+   ],
+   "carve": "Data[[[1]]{.MsoFootnoteReference}](#_ftn1 \"\"){name=_ftnref1} centre.\n\n::::\n{align=left size=1 width=33%}\n***\n\n{#ftn1}\n:::\n{.MsoFootnoteText}\n[[[1]]{.MsoFootnoteReference}](#_ftnref1 \"\"){name=_ftn1} NCAS British Atmospheric Data Centre\n:::\n::::\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1423",
+  "clauses": [
+   "C2-M-102"
+  ],
+  "why": "C2-M-102: `generic` and the editor values `tiptap`, `prosemirror`, `ckeditor` and `tinymce` read the input as this document states and nothing more",
+  "summary": "tinymce gives the tree of generic for a Word note pair",
+  "kind": "import",
+  "html": "<p>Data<a href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> centre.</p>\n<div><br clear=\"all\">\n<hr align=\"left\" size=\"1\" width=\"33%\">\n<div id=\"ftn1\">\n<p class=\"MsoFootnoteText\"><a href=\"#_ftnref1\" name=\"_ftn1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> NCAS British Atmospheric Data Centre</p>\n</div>\n</div>",
+  "options": {
+   "adapter": "tinymce"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Data"
+      },
+      {
+       "attrs": {
+        "keyValues": [
+         [
+          "name",
+          "_ftnref1"
+         ]
+        ]
+       },
+       "children": [
+        {
+         "attrs": {
+          "classes": [
+           "MsoFootnoteReference"
+          ]
+         },
+         "children": [
+          {
+           "type": "text",
+           "value": "[1]"
+          }
+         ],
+         "type": "span"
+        }
+       ],
+       "href": "#_ftn1",
+       "tooltip": "",
+       "type": "link"
+      },
+      {
+       "type": "text",
+       "value": " centre."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "attrs": {
+        "keyValues": [
+         [
+          "align",
+          "left"
+         ],
+         [
+          "size",
+          "1"
+         ],
+         [
+          "width",
+          "33%"
+         ]
+        ]
+       },
+       "type": "thematic_break"
+      },
+      {
+       "attrs": {
+        "id": "ftn1"
+       },
+       "children": [
+        {
+         "attrs": {
+          "classes": [
+           "MsoFootnoteText"
+          ]
+         },
+         "children": [
+          {
+           "attrs": {
+            "keyValues": [
+             [
+              "name",
+              "_ftn1"
+             ]
+            ]
+           },
+           "children": [
+            {
+             "attrs": {
+              "classes": [
+               "MsoFootnoteReference"
+              ]
+             },
+             "children": [
+              {
+               "type": "text",
+               "value": "[1]"
+              }
+             ],
+             "type": "span"
+            }
+           ],
+           "href": "#_ftnref1",
+           "tooltip": "",
+           "type": "link"
+          },
+          {
+           "type": "text",
+           "value": " NCAS British Atmospheric Data Centre"
+          }
+         ],
+         "type": "paragraph"
+        }
+       ],
+       "type": "div"
+      }
+     ],
+     "type": "div"
+    }
+   ],
+   "carve": "Data[[[1]]{.MsoFootnoteReference}](#_ftn1 \"\"){name=_ftnref1} centre.\n\n::::\n{align=left size=1 width=33%}\n***\n\n{#ftn1}\n:::\n{.MsoFootnoteText}\n[[[1]]{.MsoFootnoteReference}](#_ftnref1 \"\"){name=_ftn1} NCAS British Atmospheric Data Centre\n:::\n::::\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1424",
+  "clauses": [
+   "C2-M-102",
+   "C2-M-106",
+   "C2-M-110"
+  ],
+  "why": "C2-M-102: `word` and `google-docs` run the note pass of C2-M-103 to C2-M-110 on the parsed tree before the mapping, the same pass for both",
+  "summary": "word reads a filtered Word export note as a footnote",
+  "kind": "import",
+  "html": "<p>Data<a href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> centre.</p>\n<div><br clear=\"all\">\n<hr align=\"left\" size=\"1\" width=\"33%\">\n<div id=\"ftn1\">\n<p class=\"MsoFootnoteText\"><a href=\"#_ftnref1\" name=\"_ftn1\" title=\"\"><span class=\"MsoFootnoteReference\">[1]</span></a> NCAS British Atmospheric Data Centre</p>\n</div>\n</div>",
+  "options": {
+   "adapter": "word"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Data"
+      },
+      {
+       "key": "1",
+       "namespace": "footnote",
+       "type": "footnote_ref"
+      },
+      {
+       "type": "text",
+       "value": " centre."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "attrs": {
+        "classes": [
+         "MsoFootnoteText"
+        ]
+       },
+       "children": [
+        {
+         "type": "text",
+         "value": "NCAS British Atmospheric Data Centre"
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "key": "1",
+     "namespace": "footnote",
+     "type": "footnote"
+    }
+   ],
+   "carve": "Data[^1] centre.\n\n[^1]: {.MsoFootnoteText}\n  NCAS British Atmospheric Data Centre\n",
+   "notReported": [
+    "import-element-dropped",
+    "import-attribute-dropped"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1425",
+  "clauses": [
+   "C2-M-102",
+   "C2-M-106",
+   "C2-M-110"
+  ],
+  "why": "C2-M-102: `word` and `google-docs` run the note pass of C2-M-103 to C2-M-110 on the parsed tree before the mapping, the same pass for both",
+  "summary": "word reads a Word Save as Web Page note as a footnote",
+  "kind": "import",
+  "html": "<p class=MsoNormal>Static typing<a\nstyle='mso-footnote-id:ftn1' href=\"#_ftn1\" name=\"_ftnref1\" title=\"\"><span\nclass=MsoFootnoteReference><span style='mso-special-character:footnote'><![if !supportFootnotes]><span\nclass=MsoFootnoteReference><span style='font-size:11.0pt'>[1]</span></span><![endif]></span></span></a> matters.</p>\n<div style='mso-element:footnote-list'><![if !supportFootnotes]><br clear=all>\n<hr align=left size=1 width=\"33%\">\n<![endif]>\n<div style='mso-element:footnote' id=ftn1>\n<p class=MsoFootnoteText><a style='mso-footnote-id:ftn1' href=\"#_ftnref1\"\nname=\"_ftn1\" title=\"\"><span class=MsoFootnoteReference><span style='mso-special-character:\nfootnote'><![if !supportFootnotes]><span class=MsoFootnoteReference><span\nstyle='font-size:10.0pt'>[1]</span></span><![endif]></span></span></a>\nStatic Object Orient Languages</p>\n</div>\n</div>",
+  "options": {
+   "adapter": "word"
+  },
+  "expected": {
+   "children": [
+    {
+     "attrs": {
+      "classes": [
+       "MsoNormal"
+      ]
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "Static typing"
+      },
+      {
+       "key": "1",
+       "namespace": "footnote",
+       "type": "footnote_ref"
+      },
+      {
+       "type": "text",
+       "value": " matters."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "attrs": {
+        "classes": [
+         "MsoFootnoteText"
+        ]
+       },
+       "children": [
+        {
+         "type": "text",
+         "value": "Static Object Orient Languages"
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "key": "1",
+     "namespace": "footnote",
+     "type": "footnote"
+    }
+   ],
+   "carve": "{.MsoNormal}\nStatic typing[^1] matters.\n\n[^1]: {.MsoFootnoteText}\n  Static Object Orient Languages\n",
+   "diagnostics": [
+    "import-element-dropped",
+    "import-element-dropped"
+   ],
+   "notReported": [
+    "import-attribute-dropped"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1426",
+  "clauses": [
+   "C2-M-102",
+   "C2-M-107"
+  ],
+  "why": "C2-M-102: `word` and `google-docs` run the note pass of C2-M-103 to C2-M-110 on the parsed tree before the mapping, the same pass for both",
+  "summary": "google-docs reads Google Docs notes as footnotes",
+  "kind": "import",
+  "html": "<p class=\"c4\"><span class=\"c7\">Stalin became General Secretary</span><sup class=\"c1\"><a href=\"#ftnt1\" id=\"ftnt_ref1\">[1]</a></sup><span class=\"c0\">&nbsp;in 1922</span><sup class=\"c1\"><a href=\"#ftnt2\" id=\"ftnt_ref2\">[2]</a></sup><span class=\"c0\">.</span></p><hr class=\"c10\"><div><p class=\"c5\"><a href=\"#ftnt_ref1\" id=\"ftnt1\">[1]</a><span class=\"c2\">&nbsp;General Secretary of the Communist Party.</span></p></div><div><p class=\"c5\"><a href=\"#ftnt_ref2\" id=\"ftnt2\">[2]</a><span class=\"c2\">&nbsp;Roy Medvedev, Let History Judge, Page 3</span></p></div>",
+  "options": {
+   "adapter": "google-docs"
+  },
+  "expected": {
+   "children": [
+    {
+     "attrs": {
+      "classes": [
+       "c4"
+      ]
+     },
+     "children": [
+      {
+       "attrs": {
+        "classes": [
+         "c7"
+        ]
+       },
+       "children": [
+        {
+         "type": "text",
+         "value": "Stalin became General Secretary"
+        }
+       ],
+       "type": "span"
+      },
+      {
+       "key": "1",
+       "namespace": "footnote",
+       "type": "footnote_ref"
+      },
+      {
+       "attrs": {
+        "classes": [
+         "c0"
+        ]
+       },
+       "children": [
+        {
+         "type": "text",
+         "value": " in 1922"
+        }
+       ],
+       "type": "span"
+      },
+      {
+       "key": "2",
+       "namespace": "footnote",
+       "type": "footnote_ref"
+      },
+      {
+       "attrs": {
+        "classes": [
+         "c0"
+        ]
+       },
+       "children": [
+        {
+         "type": "text",
+         "value": "."
+        }
+       ],
+       "type": "span"
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "attrs": {
+          "classes": [
+           "c2"
+          ]
+         },
+         "children": [
+          {
+           "type": "text",
+           "value": " General Secretary of the Communist Party."
+          }
+         ],
+         "type": "span"
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "key": "1",
+     "namespace": "footnote",
+     "type": "footnote"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "attrs": {
+          "classes": [
+           "c2"
+          ]
+         },
+         "children": [
+          {
+           "type": "text",
+           "value": " Roy Medvedev, Let History Judge, Page 3"
+          }
+         ],
+         "type": "span"
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "key": "2",
+     "namespace": "footnote",
+     "type": "footnote"
+    }
+   ],
+   "carve": "{.c4}\n[Stalin became General Secretary]{.c7}[^1][ in 1922]{.c0}[^2][.]{.c0}\n\n[^1]: [ General Secretary of the Communist Party.]{.c2}\n\n[^2]: [ Roy Medvedev, Let History Judge, Page 3]{.c2}\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1435",
+  "clauses": [
+   "C2-M-102",
+   "C2-T-006"
+  ],
+  "why": "C2-M-102: Any other value is refused with an option error before the import starts",
+  "summary": "an import with an unknown adapter throws CarveOptionError",
+  "kind": "import",
+  "html": "<p>a</p>",
+  "options": {
+   "adapter": "notion"
+  },
+  "expected": {
+   "refusal": {
+    "error": "CarveOptionError",
+    "path": "/adapter"
+   }
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1436",
+  "clauses": [
+   "C2-M-102",
+   "C2-T-033"
+  ],
+  "why": "C2-M-102: `word` and `google-docs` run the note pass of C2-M-103 to C2-M-110 on the parsed tree before the mapping, the same pass for both",
+  "summary": "import with --adapter word writes a Word note as a footnote",
+  "kind": "cli",
+  "args": [
+   "import",
+   "--from",
+   "html",
+   "--adapter",
+   "word",
+   "-"
+  ],
+  "stdin": "<p>a<a href=\"#n\" id=\"r\">1</a></p><div><p><a href=\"#r\" id=\"n\">1</a> N</p></div>",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "a[^1]\n\n[^1]: N\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1437",
+  "clauses": [
+   "C2-M-102"
+  ],
+  "why": "C2-M-102: `--adapter` with any other value with the category `usage`",
+  "summary": "import with an unknown --adapter value is refused with usage",
+  "kind": "cli",
+  "args": [
+   "import",
+   "--from",
+   "html",
+   "--adapter",
+   "notion",
+   "-"
+  ],
+  "stdin": "<p>a</p>",
+  "options": {},
+  "expected": {
+   "status": 2,
+   "stderrCategory": "usage"
+  },
+  "from": []
+ }
+ ]
+}

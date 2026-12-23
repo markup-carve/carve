@@ -38,7 +38,7 @@ A partial tool (highlighting only, an editor grammar, a one-way converter) is st
 Pin a release tag such as `0.2.0`, or a specific `main` commit, and record that pin in your engine. The corpus in `spec/0.2/conformance/` is a set of JSON files with one schema; its README (linked below as the conformance corpus) lists them all. The main ones:
 
 - `examples.json` holds every example of the specification documents, generated from them.
-- `clause-cases.json` holds hand-curated inputs a clause decides that no example covers.
+- `clause-cases/` holds hand-curated inputs a clause decides that no example covers, one file per clause: a case is in the file of the first id in its `clauses`. Releases up to 0.2.3 have one `clause-cases.json` with the same case objects instead, so a loader that supports both checks for the directory first.
 - `refused-trees.json` holds trees a 3.0 reader refuses.
 - `extensions.json` holds the standard extension corpus.
 

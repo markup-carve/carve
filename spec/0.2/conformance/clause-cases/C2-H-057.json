@@ -1,0 +1,164 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-3301",
+  "clauses": [
+   "C2-H-057",
+   "C2-A-093"
+  ],
+  "why": "C2-H-057: A cell with a resolved alignment (C2-B-213) carries `style=\"text-align: VALUE;\"`. C2-A-093: The mark decides the effective span, and counts without a mark describe an imported span.",
+  "summary": "an empty body row uses up an imported body span, so a later cell writes its own column's alignment (carve#7707)",
+  "kind": "render",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "type": "table_column"
+      },
+      {
+       "type": "table_column"
+      }
+     ],
+     "children": [
+      {
+       "type": "table_head",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": true,
+           "align": "right",
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "H"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "table_cell",
+           "header": true,
+           "align": "center",
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "I"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "table_body",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "rowspan": 2,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "a"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "b"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "table_row",
+         "children": []
+        },
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "c"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "d"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "html": "<table>\n  <thead>\n    <tr><th scope=\"col\" style=\"text-align: right;\">H</th><th scope=\"col\" style=\"text-align: center;\">I</th></tr>\n  </thead>\n  <tbody>\n    <tr><td rowspan=\"2\" style=\"text-align: right;\">a</td><td style=\"text-align: center;\">b</td></tr>\n    <tr></tr>\n    <tr><td style=\"text-align: right;\">c</td><td style=\"text-align: center;\">d</td></tr>\n  </tbody>\n</table>",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
+ ]
+}

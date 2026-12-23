@@ -1,0 +1,90 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2372",
+  "clauses": [
+   "C2-N-095",
+   "C2-X-053"
+  ],
+  "why": "C2-N-095: A `snippet_use` that a transform inserts, or with which it replaces a node, is written as its source spelling as text and reports `snippet-unexpanded-transform` at its path",
+  "summary": "a use that a document transform inserts is not expanded; the next transform sees the copy as ordinary text",
+  "kind": "render",
+  "input": "{$v}: X\n\n{{ $v }}\n",
+  "options": {},
+  "host": {
+   "documentTransforms": [
+    {
+     "name": "sample.a",
+     "after": "/children/1",
+     "insert": {
+      "type": "snippet_use",
+      "name": "v",
+      "mode": "block"
+     }
+    },
+    {
+     "name": "sample.b",
+     "after": "/children/1/children/0",
+     "setValue": "Y"
+    }
+   ]
+  },
+  "expected": {
+   "html": "<p>Y</p>\n<p>{{ $v }}</p>",
+   "diagnostics": [
+    {
+     "code": "snippet-unexpanded-transform",
+     "path": "/children/2"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2438",
+  "clauses": [
+   "C2-N-095",
+   "C2-N-090",
+   "C2-H-214"
+  ],
+  "why": "C2-N-095: a `snippet_definition` that a transform inserts renders nothing, enters no registry and reports the same code. C2-N-090: It holds the snippet definitions of the expanded authored tree in document order, those an include appends under C2-N-020 and C2-N-031 too C2-H-214: A snippet definition renders nothing.",
+  "summary": "a definition an include brings is no node a transform inserted, so a transform that changes the view reports nothing",
+  "kind": "render",
+  "input": "{{ d.crv }}\n",
+  "options": {},
+  "files": {
+   "d.crv": {
+    "text": "{$x}: Hi\n"
+   }
+  },
+  "host": {
+   "documentTransforms": [
+    {
+     "name": "sample.a",
+     "after": "/children/0",
+     "insert": {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "e"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "expected": {
+   "html": "<p>e</p>",
+   "diagnostics": [],
+   "diagnosticsComplete": true,
+   "notReported": [
+    "snippet-unexpanded-transform"
+   ]
+  },
+  "from": []
+ }
+ ]
+}

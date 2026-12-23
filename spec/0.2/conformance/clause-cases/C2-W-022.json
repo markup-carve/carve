@@ -1,0 +1,141 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1185",
+   "clauses": [
+    "C2-W-022",
+    "C2-W-066"
+   ],
+   "why": "C2-W-022: No space or tab is written at the end of a line outside verbatim content or a delimited table body C2-W-066: A cell that holds only one space is therefore written as a bare space line inside the delimited table body",
+   "summary": "format preserves one-space delimited cell",
+   "kind": "format",
+   "input": "{table}\n```csv\n \n`\n",
+   "options": {},
+   "expected": {
+    "carve": "{table}\n```csv\n \n`\n```\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1186",
+   "clauses": [
+    "C2-W-022",
+    "C2-W-066"
+   ],
+   "why": "C2-W-022: No space or tab is written at the end of a line outside verbatim content or a delimited table body C2-W-066: A cell that holds only one space is therefore written as a bare space line inside the delimited table body",
+   "summary": "writer preserves one-space delimited cell without sidecar",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": " "
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{table}\n```csv\n \n`\n```\n"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3446",
+  "clauses": [
+   "C2-W-022",
+   "C2-A-074",
+   "C2-W-059"
+  ],
+  "why": "C2-W-022: No space or tab is written at the end of a line outside verbatim content or a delimited table body (C2-W-066), and the output ends with one line ending. C2-A-074: `value` of a braced comment is its text without the one space after `{%` and the one space before `%}`, when there are such spaces",
+  "summary": "a braced comment whose value starts with a line break takes no space after its opener (carve#7902)",
+  "kind": "format",
+  "input": "a {%\nb%}",
+  "options": {},
+  "expected": {
+   "carve": "a {%\nb %}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3447",
+  "clauses": [
+   "C2-W-022",
+   "C2-A-074",
+   "C2-W-059"
+  ],
+  "why": "C2-W-022: No space or tab is written at the end of a line outside verbatim content or a delimited table body (C2-W-066), and the output ends with one line ending. C2-A-074: `value` of a braced comment is its text without the one space after `{%` and the one space before `%}`, when there are such spaces",
+  "summary": "in a quote, a braced comment whose value starts with a line break takes no space after its opener (carve#7902)",
+  "kind": "format",
+  "input": "> a {%\n>%}",
+  "options": {},
+  "expected": {
+   "carve": "> a {%\n> > %}\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
+ ]
+}

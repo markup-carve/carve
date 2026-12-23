@@ -1,0 +1,170 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-393",
+   "clauses": [
+    "C2-L-047"
+   ],
+   "why": "C2-L-047: and every `list_item`, `definition_term`, `definition_description` and `caption` has an entry with `blankLinesBefore` and `blankLinesAfter`, 0 included, since an absent fact means unknown.",
+   "summary": "list items carry blank line counts, 0 included",
+   "kind": "layout",
+   "input": "- a\n\n- b\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 8,
+       "blankLinesBefore": 0,
+       "blankLinesAfter": 0
+      },
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 3,
+       "blankLinesBefore": 0,
+       "blankLinesAfter": 1
+      },
+      {
+       "path": "/children/0/children/1",
+       "startOffset": 5,
+       "endOffset": 8,
+       "blankLinesBefore": 1,
+       "blankLinesAfter": 0
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-394",
+   "clauses": [
+    "C2-L-047"
+   ],
+   "why": "C2-L-047: and every `list_item`, `definition_term`, `definition_description` and `caption` has an entry with `blankLinesBefore` and `blankLinesAfter`, 0 included",
+   "summary": "terms and descriptions carry blank line counts",
+   "kind": "layout",
+   "input": ":: t\n: d\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 8,
+       "blankLinesBefore": 0,
+       "blankLinesAfter": 0
+      },
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 4,
+       "blankLinesBefore": 0,
+       "blankLinesAfter": 0
+      },
+      {
+       "path": "/children/0/children/1",
+       "startOffset": 5,
+       "endOffset": 8,
+       "blankLinesBefore": 0,
+       "blankLinesAfter": 0
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-395",
+   "clauses": [
+    "C2-L-047",
+    "C2-L-054"
+   ],
+   "why": "C2-L-047: Table groups, rows and cells, the blocks inside a cell, the lines of a line block and the blocks inside a caption have no such facts C2-L-054: A parse gives every `caption` the `attachment` `preceding`",
+   "summary": "a caption has counts and attachment, rows and cells have no counts",
+   "kind": "layout",
+   "input": "| a |\n^ Table\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 13,
+       "blankLinesBefore": 0,
+       "blankLinesAfter": 0
+      },
+      {
+       "path": "/children/0/caption",
+       "startOffset": 6,
+       "endOffset": 13,
+       "blankLinesBefore": 0,
+       "blankLinesAfter": 0,
+       "attachment": "preceding"
+      }
+     ]
+    },
+    "layoutAbsent": {
+     "/children/0/children/0/children/0": [
+      "blankLinesBefore",
+      "blankLinesAfter"
+     ],
+     "/children/0/children/0/children/0/children/0": [
+      "blankLinesBefore",
+      "blankLinesAfter"
+     ],
+     "/children/0/children/0": [
+      "blankLinesBefore",
+      "blankLinesAfter"
+     ],
+     "/children/0/children/0/children/0/children/0/children/0": [
+      "blankLinesBefore",
+      "blankLinesAfter"
+     ],
+     "/children/0/caption/children/0": [
+      "blankLinesBefore",
+      "blankLinesAfter"
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1200",
+   "clauses": [
+    "C2-L-047"
+   ],
+   "why": "C2-L-047: Every node in a list of blocks of the top-level document (C2-A-051), outside a caption and a table cell, and every `list_item`, `definition_term`, `definition_description` and `caption` has an entry with `blankLinesBefore` and `blankLinesAfter`, 0 included, since an absent fact means unknown.",
+   "summary": "a paragraph records zero blank lines",
+   "kind": "layout",
+   "input": "a\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "version": 2,
+     "encoding": "utf-8",
+     "source": "a\n",
+     "lineEndings": "lf",
+     "bom": false,
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 1,
+       "blankLinesBefore": 0,
+       "blankLinesAfter": 0
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

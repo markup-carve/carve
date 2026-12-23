@@ -1,0 +1,82 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-669",
+   "clauses": [
+    "C2-M-004",
+    "C2-M-081"
+   ],
+   "why": "C2-M-004: Every other attribute of `<html>` and `<body>` is dropped and reported with `import-attribute-dropped`. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+   "summary": "a class on the body is dropped and reported at the body",
+   "kind": "import",
+   "html": "<body class=\"page\"><p>a</p></body>",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-670",
+   "clauses": [
+    "C2-M-004",
+    "C2-M-081"
+   ],
+   "why": "C2-M-004: Every other attribute of `<html>` and `<body>` is dropped and reported with `import-attribute-dropped`. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+   "summary": "the lang of the body is kept and not reported",
+   "kind": "import",
+   "html": "<body lang=\"de\"><p>a</p></body>",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "import-attribute-dropped"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2679",
+   "clauses": [
+    "C2-M-004",
+    "C2-W-117"
+   ],
+   "why": "C2-M-004: The `lang` of `<body>`, or else of `<html>`, is the `lang` of the document node, and the same holds for a `dir` read as the attribute row `dir` reads it (C2-M-052).",
+   "summary": "carve-php#6392: the lang of a fragment's body opener reaches the document and is reported as unspellable",
+   "kind": "import",
+   "html": "<body lang=\"de\"><p>a</p></body>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     }
+    ],
+    "carve": "a\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/lang"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2749",
+   "clauses": ["C2-H-053", "C2-H-189", "C2-H-195"],
+   "why": "C2-H-053: A raw block is written at column 0 on its own lines, with no element around it. C2-H-189: The importer cannot tell the two apart and reads them alike. C2-H-195: 0.2.0 adds no carrier for them.",
+   "summary": "a passed-through raw HTML block in a quote imports as its content, without a block carrier (carve#7317)",
+   "kind": "import",
+   "html": "<blockquote>\n  <p>a</p>\n<b>x</b>\n</blockquote>",
+   "options": {"rawHtml": true},
+   "expected": {"carve": "> a\n>\n> *x*\n"},
+   "from": []
+  }
+ ]
+}

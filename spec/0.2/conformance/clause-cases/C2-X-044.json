@@ -1,0 +1,28 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-452",
+   "clauses": [
+    "C2-X-044"
+   ],
+   "why": "C2-X-044: The tabs renderer renders each label from the tab's `title` slot and each panel from its `body` slot. It escapes text and attributes through the host renderer.",
+   "summary": "the tabs renderer escapes an ampersand in the label, the panel name and the panel body",
+   "kind": "render",
+   "input": ":::: tabs\n::: tab \"A & B\"\nx & y\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": "standard"
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\">A &amp; B</label><div class=\"tab-panel\" role=\"group\" aria-label=\"A &amp; B\"><p>x &amp; y</p></div></div>"
+   },
+   "from": []
+  }
+ ]
+}

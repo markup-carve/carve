@@ -1,0 +1,54 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-577",
+   "clauses": [
+    "C2-T-033"
+   ],
+   "why": "C2-T-033: `import` without `--from` is refused with the category `usage`.",
+   "summary": "import without from is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.html": {
+     "text": "<p>a</p>\n"
+    }
+   },
+   "args": [
+    "import",
+    "a.html"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-578",
+   "clauses": [
+    "C2-T-033",
+    "C2-T-007"
+   ],
+   "why": "C2-T-033: The value `html` reads the input as C2-M-001 states C2-T-007: its commands are the rows of this table",
+   "summary": "import of one paragraph writes its carve source",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "-"
+   ],
+   "stdin": "<p>a</p>",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a\n",
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8395",
+   "clauses": [
+    "C2-B-004",
+    "C2-B-154"
+   ],
+   "why": "C2-B-004: A leading tab advances the column to the next multiple of 4, for counting only: the bytes are kept as written, also in code. C2-B-154: A heading holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "a line at the column of a heading behind a space and a tab does not continue the heading (carve-php#7612)",
+   "kind": "render",
+   "input": "- \t= a\n\tb\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <h1 id=\"a\">a</h1>\n    <p>b</p>\n  </li>\n</ul>"
+   },
+   "from": []
+  }
+ ]
+}

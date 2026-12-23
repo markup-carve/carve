@@ -1,0 +1,101 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-378",
+   "clauses": [
+    "C2-L-022",
+    "C2-L-049"
+   ],
+   "why": "C2-L-022: `rawRef` is the only place that holds a reference label as typed. C2-L-049: In the full and collapsed forms this is the label's closing bracket",
+   "summary": "a full reference records its label as typed",
+   "kind": "layout",
+   "input": "[a][Foo  Bar]\n\n[Foo Bar]: u\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 13,
+       "rawRef": "[a][Foo  Bar]"
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-383",
+   "clauses": [
+    "C2-L-022",
+    "C2-W-075"
+   ],
+   "why": "C2-W-075: A reference is written with the verbatim text the sidecar records (C2-L-022) C2-L-022: `rawRef` is the only place that holds a reference label as typed.",
+   "summary": "the writer spells a reference from rawRef",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "Foo Bar",
+        "namespace": "link",
+        "refForm": "full",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "href": "u"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "Foo Bar",
+      "namespace": "link",
+      "href": "u"
+     }
+    ]
+   },
+   "layout": {
+    "version": 2,
+    "encoding": "utf-8",
+    "source": "[a][Foo  Bar]\n\n[Foo Bar]: u\n",
+    "lineEndings": "lf",
+    "bom": false,
+    "nodes": [
+     {
+      "path": "/children/0",
+      "startOffset": 0,
+      "endOffset": 13
+     },
+     {
+      "path": "/children/0/children/0",
+      "startOffset": 0,
+      "endOffset": 13,
+      "rawRef": "[a][Foo  Bar]"
+     },
+     {
+      "path": "/children/1",
+      "startOffset": 15,
+      "endOffset": 27
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "[a][Foo  Bar]\n\n[Foo Bar]: u\n"
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8181",
+   "clauses": [
+    "C2-H-227",
+    "C2-H-187"
+   ],
+   "why": "C2-H-227: When the document holds at least one block and every block is `frontmatter`, the importer inserts those nodes in order at the template's place, with their `format`, `value`, `attrs` and `lang` and without `pos` (C2-A-159).",
+   "summary": "read back leading frontmatter before the body (carve#7369)",
+   "kind": "import",
+   "html": "<template data-carve-frontmatter>---\ntitle: Doc\n---</template>\n<p>Body.</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "title: Doc\n"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Body."
+       }
+      ]
+     }
+    ],
+    "carve": "---\ntitle: Doc\n---\n\nBody.\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8183",
+   "clauses": [
+    "C2-H-227",
+    "C2-H-187"
+   ],
+   "why": "C2-H-227: When the document holds at least one block and every block is `frontmatter`, the importer inserts those nodes in order at the template's place, with their `format`, `value`, `attrs` and `lang` and without `pos` (C2-A-159).",
+   "summary": "read back TOML with a lookup id and attributes",
+   "kind": "import",
+   "html": "<template data-carve-frontmatter>{#meta .local :en k=v}\n---toml\nx = 1\n---</template>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "frontmatter",
+      "format": "toml",
+      "value": "x = 1\n",
+      "attrs": {
+       "id": "meta",
+       "classes": [
+        "local"
+       ],
+       "keyValues": [
+        [
+         "k",
+         "v"
+        ]
+       ]
+      },
+      "lang": "en"
+     }
+    ],
+    "carve": "{#meta .local :en k=v}\n---toml\nx = 1\n---\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8185",
+   "clauses": [
+    "C2-H-227",
+    "C2-H-187"
+   ],
+   "why": "C2-H-227: When the document holds at least one block and every block is `frontmatter`, the importer inserts those nodes in order at the template's place, with their `format`, `value`, `attrs` and `lang` and without `pos` (C2-A-159).",
+   "summary": "read back adjacent metadata blocks in a heading section with escaped template text",
+   "kind": "import",
+   "html": "<section data-carve-generated-id id=\"Chapter\">\n  <h1>Chapter</h1>\n  <template data-carve-frontmatter>---yaml\nk: v\n---</template>\n  <template data-carve-frontmatter>---json\n{\"title\":\"&lt; &amp; &lt;/template&gt;\"}\n---</template>\n  <p>After</p>\n</section>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "Chapter"
+       }
+      ]
+     },
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "k: v\n"
+     },
+     {
+      "type": "frontmatter",
+      "format": "json",
+      "value": "{\"title\":\"< & </template>\"}\n"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "After"
+       }
+      ]
+     }
+    ],
+    "carve": "= Chapter\n\n---yaml\nk: v\n---\n\n---json\n{\"title\":\"< & </template>\"}\n---\n\nAfter\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8186",
+   "clauses": [
+    "C2-H-227",
+    "C2-H-187"
+   ],
+   "why": "C2-H-227: When the document holds at least one block and every block is `frontmatter`, the importer inserts those nodes in order at the template's place, with their `format`, `value`, `attrs` and `lang` and without `pos` (C2-A-159).",
+   "summary": "two frontmatter nodes from one template between paragraphs",
+   "kind": "import",
+   "html": "<p>A</p><template data-carve-frontmatter>{#meta .local :en k=v}\n---toml\nx = 1\n---\n\n---yaml\nk: v\n---</template><p>B</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     },
+     {
+      "type": "frontmatter",
+      "format": "toml",
+      "value": "x = 1\n",
+      "attrs": {
+       "id": "meta",
+       "classes": [
+        "local"
+       ],
+       "keyValues": [
+        [
+         "k",
+         "v"
+        ]
+       ]
+      },
+      "lang": "en"
+     },
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "k: v\n"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "B"
+       }
+      ]
+     }
+    ],
+    "carve": "A\n\n{#meta .local :en k=v}\n---toml\nx = 1\n---\n\n---yaml\nk: v\n---\n\nB\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8188",
+   "clauses": [
+    "C2-H-227",
+    "C2-M-009"
+   ],
+   "why": "C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "ignore frontmatter carrier with empty template",
+   "kind": "import",
+   "html": "<template data-carve-frontmatter></template>",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ],
+    "children": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8189",
+   "clauses": [
+    "C2-H-227",
+    "C2-M-009"
+   ],
+   "why": "C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "ignore frontmatter carrier with mixed blocks",
+   "kind": "import",
+   "html": "<template data-carve-frontmatter>---\ntitle: Doc\n---\n\nBody.</template>",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ],
+    "children": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8190",
+   "clauses": [
+    "C2-H-227",
+    "C2-M-009"
+   ],
+   "why": "C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "ignore frontmatter carrier with markup in the value",
+   "kind": "import",
+   "html": "<template data-carve-frontmatter>---\ntitle: <b>Doc</b>\n---</template>",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ],
+    "children": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8191",
+   "clauses": [
+    "C2-H-227",
+    "C2-M-009"
+   ],
+   "why": "C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "ignore frontmatter carrier inside a quote",
+   "kind": "import",
+   "html": "<blockquote><template data-carve-frontmatter>---\ntitle: Doc\n---</template></blockquote>",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 13
+     }
+    ],
+    "children": [
+     {
+      "type": "block_quote",
+      "children": []
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

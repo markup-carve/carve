@@ -1,0 +1,615 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1633",
+  "clauses": [
+   "C2-W-069",
+   "C2-I-048",
+   "C2-W-088"
+  ],
+  "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`.",
+  "summary": "a strong whose closer stands behind a line break keeps its braced form in the kind rounds, which escape every backtick opener of the paragraph",
+  "kind": "format",
+  "input": "{*\\`\n*}~\\`*`*\n",
+  "options": {},
+  "expected": {
+   "carve": "{*\\`\n*}~\\`*\\`*\n"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-1723",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-070"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written C2-W-070: An emphasis or strong node with an ancestor or a descendant of its own kind is written in the braced form.",
+   "summary": "an emphasis directly after a braced emphasis sibling is written bare",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "emphasis",
+        "children": [
+         {
+          "type": "text",
+          "value": " a"
+         }
+        ]
+       },
+       {
+        "type": "emphasis",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{/ a/}/a/\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1724",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-070"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written C2-W-070: An emphasis or strong node with an ancestor or a descendant of its own kind is written in the braced form.",
+   "summary": "a strong directly after a braced strong sibling is written bare",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": " b"
+         }
+        ]
+       },
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{* b*}*a*\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1725",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-070"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written C2-W-070: An emphasis or strong node with an ancestor or a descendant of its own kind is written in the braced form.",
+   "summary": "an emphasis after a sibling braced for its trailing space is written bare",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "emphasis",
+        "children": [
+         {
+          "type": "text",
+          "value": "a "
+         }
+        ]
+       },
+       {
+        "type": "emphasis",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{/a /}/a/\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1726",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-070"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written C2-W-070: An emphasis or strong node with an ancestor or a descendant of its own kind is written in the braced form.",
+   "summary": "an emphasis after a sibling braced behind a letter is written bare",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "p"
+       },
+       {
+        "type": "emphasis",
+        "children": [
+         {
+          "type": "text",
+          "value": "a b"
+         }
+        ]
+       },
+       {
+        "type": "emphasis",
+        "children": [
+         {
+          "type": "text",
+          "value": "c"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "p{/a b/}/c/\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1727",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-070"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written C2-W-070: An emphasis or strong node with an ancestor or a descendant of its own kind is written in the braced form.",
+   "summary": "of three emphasis siblings after a braced one, the second is bare and the third braced",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "emphasis",
+        "children": [
+         {
+          "type": "text",
+          "value": " a"
+         }
+        ]
+       },
+       {
+        "type": "emphasis",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       },
+       {
+        "type": "emphasis",
+        "children": [
+         {
+          "type": "text",
+          "value": "c"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{/ a/}/b/{/c/}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1728",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-070"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written C2-W-070: An emphasis or strong node with an ancestor or a descendant of its own kind is written in the braced form.",
+   "summary": "a strong after a braced strong sibling in a list item is written bare",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "strong",
+            "children": [
+             {
+              "type": "text",
+              "value": " a "
+             }
+            ]
+           },
+           {
+            "type": "strong",
+            "children": [
+             {
+              "type": "text",
+              "value": "b c"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "- {* a *}*b c*\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2745",
+   "clauses": [
+    "C2-W-069"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`.",
+   "summary": "fmt keeps a strong braced when its inner mark precedes a smart punctuation node",
+   "kind": "format",
+   "input": "{*a *\"x\"*}\n~s~\n[r]: /i.png\n",
+   "options": {},
+   "expected": {
+    "carve": "{*a *\"x\"*}\n\\~s~\n[r]: \\/i.png\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2852",
+   "clauses": [
+    "C2-W-069",
+    "C2-B-046"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`.",
+   "summary": "emphasis behind an escaped task-shaped pair of an item is written bare (carve#7442)",
+   "kind": "format",
+   "input": "- \\[x] /b/ w\n",
+   "options": {},
+   "expected": {
+    "carve": "- \\[x] /b/ w\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2853",
+   "clauses": [
+    "C2-W-069",
+    "C2-B-046"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`.",
+   "summary": "emphasis between an escaped task-shaped pair and another bracket is written bare (carve#7442)",
+   "kind": "format",
+   "input": "- \\[x] /b/ w [c]\n",
+   "options": {},
+   "expected": {
+    "carve": "- \\[x] /b/ w \\[c]\n"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3531",
+  "clauses": [
+   "C2-W-069",
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: The bare text gives each emphasis and strong its C2-W-069 form: where that parse shows a bare pair's own delimiter in its content pairing, or its content reading on past it, write that pair braced and parse the bare text again, and take that parse as the bare parse where it reads back or still reports a kind or asks for a form; otherwise the pair stays unbraced and the first parse stands.",
+  "summary": "an emphasis behind a strong whose bare form closes early stays bare: the bare parse holds it (carve-js#6462)",
+  "kind": "format",
+  "input": "{*a*/*} /b/\n",
+  "options": {},
+  "expected": {
+   "carve": "{*a*/*} /b/\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3532",
+  "clauses": [
+   "C2-W-069",
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: The bare text gives each emphasis and strong its C2-W-069 form: where that parse shows a bare pair's own delimiter in its content pairing, or its content reading on past it, write that pair braced and parse the bare text again, and take that parse as the bare parse where it reads back or still reports a kind or asks for a form; otherwise the pair stays unbraced and the first parse stands.",
+  "summary": "in a quote, an emphasis behind a strong whose bare form closes early stays bare (carve-js#6462)",
+  "kind": "format",
+  "input": "> {*a*/*} /b*/+\n",
+  "options": {},
+  "expected": {
+   "carve": "> {*a*/*} /b*/+\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3533",
+  "clauses": [
+   "C2-W-069",
+   "C2-W-088"
+  ],
+  "why": "C2-W-088: The bare text gives each emphasis and strong its C2-W-069 form: where that parse shows a bare pair's own delimiter in its content pairing, or its content reading on past it, write that pair braced and parse the bare text again, and take that parse as the bare parse where it reads back or still reports a kind or asks for a form; otherwise the pair stays unbraced and the first parse stands.",
+  "summary": "in a quote in an item, a strong behind an emphasis whose bare form closes early stays bare (carve-js#6462)",
+  "kind": "format",
+  "input": "- > {/a/*/} *b* c\n",
+  "options": {},
+  "expected": {
+   "carve": "- > {/a/*/} *b* c\n"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8206",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-088",
+    "C2-M-044"
+   ],
+   "why": "C2-W-069: Emphasis is written with `/` and strong with `*`.",
+   "summary": "an early strong closer leaves a following emphasis bare (carve#8292)",
+   "kind": "import",
+   "html": "<p><strong># Ha*{}/</strong> <em>b</em></p>",
+   "options": {},
+   "expected": {
+    "carve": "{*# Ha*{}/*} /b/\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8480",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-088",
+    "C2-W-125"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "the text behind an emphasis that read on past its closer takes no backslash (carve#8487)",
+   "kind": "import",
+   "html": "<p><em>{/</em>}/\n= A</p>",
+   "options": {},
+   "expected": {
+    "carve": "{/\\{//}}/\n= A\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8493",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-125",
+    "C2-I-048"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written",
+   "summary": "an emphasis of a braced opener before a word character is braced and escapes only the brace (carve#8499)",
+   "kind": "import",
+   "html": "<p><em>{/</em>x</p>",
+   "options": {},
+   "expected": {
+    "carve": "{/\\{//}x\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8664",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-088"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`. C2-W-088: where that parse shows a bare pair's own delimiter in its content pairing, or its content reading on past it, write that pair braced and parse the bare text again, and take that parse as the bare parse where it reads back or still reports a kind or asks for a form; otherwise the pair stays unbraced and the first parse stands.",
+   "summary": "a strong stays bare before a second line that starts with an escaped marker (carve#8557)",
+   "kind": "format",
+   "input": "- *a\n  \\- b*\n  \\- c\n",
+   "options": {},
+   "expected": {
+    "carve": "- *a\n  \\- b*\n  \\- c\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8665",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-088"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`. C2-W-088: where that parse shows a bare pair's own delimiter in its content pairing, or its content reading on past it, write that pair braced and parse the bare text again, and take that parse as the bare parse where it reads back or still reports a kind or asks for a form; otherwise the pair stays unbraced and the first parse stands.",
+   "summary": "an emphasis in a footnote body stays bare before a second line that starts with an escaped marker (carve#8557)",
+   "kind": "format",
+   "input": "[^a]: /a\n  \\- b/\n  \\- c\n",
+   "options": {},
+   "expected": {
+    "carve": "[^a]: /a\n  \\- b/\n  \\- c\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8670",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-117"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`. C2-W-117: No such loss is silent.",
+   "summary": "a raw citation that ends with the mark of its strong is braced (carve#8524)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "citation_group",
+          "raw": "x*",
+          "children": []
+         },
+         {
+          "type": "strike",
+          "children": [
+           {
+            "type": "text",
+            "value": "} z"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{*x*{~} z~}*}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8671",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-117"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`. C2-W-117: No such loss is silent.",
+   "summary": "a ruby annotation that ends with the mark of its strong is braced (carve#8524)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "ruby",
+          "pairs": [
+           {
+            "type": "ruby_pair",
+            "base": [
+             {
+              "type": "text",
+              "value": "x"
+             }
+            ],
+            "annotation": [
+             {
+              "type": "text",
+              "value": "y*"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": "} z"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{*x(y*)} z*}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

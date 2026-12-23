@@ -2,10 +2,11 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { OUTPUT, buildLintPairs, serialize } from '../scripts/lint-pairs.mjs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 
-test('lint-pairs.json is current against clause-cases.json and the catalog (carve#8021)', () => {
+test('lint-pairs.json is current against the clause cases and the catalog (carve#8021)', () => {
   assert.equal(readFileSync(OUTPUT, 'utf8'), serialize(buildLintPairs()), 'run node scripts/lint-pairs.mjs')
 })
 
@@ -15,7 +16,7 @@ test('every live lint-channel rule has one pair under shared options (C2-W-106)'
     .map(({ id }) => id)
   const { pairs } = read('../spec/0.2/conformance/lint-pairs.json')
   assert.deepEqual(pairs.map(({ rule }) => rule), live)
-  const cases = new Map(read('../spec/0.2/conformance/clause-cases.json').cases.map((entry) => [entry.id, entry]))
+  const cases = new Map(readClauseCases().map((entry) => [entry.id, entry]))
   for (const { rule, options, trigger, nearMiss } of pairs) {
     assert.ok(trigger.findings.length > 0 && trigger.findings.every(({ code }) => code === rule), rule)
     assert.deepEqual(cases.get(trigger.case).options, options, rule)

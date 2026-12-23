@@ -1,0 +1,58 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-631",
+   "clauses": [
+    "C2-N-011",
+    "C2-N-061"
+   ],
+   "why": "C2-N-011: Content is text when it is well-formed UTF-8 and holds no U+0000. A resolver reports any other content as `non-text` C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "summary": "an included file that is not well-formed UTF-8 is reported",
+   "kind": "parse",
+   "input": "{{ a.crv }}",
+   "files": {
+    "a.crv": {
+     "bytes": "61 FF"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-non-text",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-632",
+   "clauses": [
+    "C2-N-011",
+    "C2-N-061"
+   ],
+   "why": "C2-N-011: Content is text when it is well-formed UTF-8 and holds no U+0000. A resolver reports any other content as `non-text` C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "summary": "an included file of well-formed UTF-8 is not reported",
+   "kind": "parse",
+   "input": "{{ a.crv }}",
+   "files": {
+    "a.crv": {
+     "bytes": "61 C3 BF"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-non-text"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8531",
+   "clauses": [
+    "C2-H-139"
+   ],
+   "why": "C2-H-139: every other value stands bare.",
+   "summary": "U+FEFF in a value of an unresolved reference stands bare (carve#8438)",
+   "kind": "render",
+   "input": "[][a]{k=﻿}",
+   "options": {},
+   "expected": {
+    "html": "<p>[][a]{k=﻿}</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8532",
+   "clauses": [
+    "C2-H-139"
+   ],
+   "why": "C2-H-139: every other value stands bare.",
+   "summary": "a lone carriage return in a value of an unresolved reference stands bare (carve#8438)",
+   "kind": "render",
+   "input": "[][a]{k=\r}",
+   "options": {},
+   "expected": {
+    "html": "<p>[][a]{k=\r}</p>"
+   },
+   "from": []
+  }
+ ]
+}

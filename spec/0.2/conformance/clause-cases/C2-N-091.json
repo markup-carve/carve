@@ -1,0 +1,21 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2368",
+  "clauses": [
+   "C2-N-091"
+  ],
+  "why": "C2-N-091: and the walk goes on inside the copy, so a use in a copy is expanded when the walk reaches it and charged then.",
+  "summary": "a snippet may use another snippet",
+  "kind": "render",
+  "input": "{$a}: {{ $b }}\n{$b}: X\n\n{{ $a }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>X</p>"
+  },
+  "from": []
+ }
+ ]
+}

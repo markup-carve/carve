@@ -1,0 +1,69 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1729",
+   "clauses": [
+    "C2-I-090",
+    "C2-I-092"
+   ],
+   "why": "C2-I-090: A sigil starts a form only at the start of the content or after a character outside the Unicode letter-or-number class. C2-I-092: The name of a mention or a tag is one or more runs of letters, digits, `_` and `-`, joined by single dots, and holds at least one letter.",
+   "summary": "a sigil after a non-ASCII letter before a name that starts with a hyphen is reported",
+   "kind": "lint",
+   "input": "ü@-a\n",
+   "options": {"upgrade": true},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "sigil-after-letter",
+      "line": 1,
+      "column": 2,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1730",
+   "clauses": [
+    "C2-I-090",
+    "C2-I-092"
+   ],
+   "why": "C2-I-090: A sigil starts a form only at the start of the content or after a character outside the Unicode letter-or-number class. C2-I-092: The name of a mention or a tag is one or more runs of letters, digits, `_` and `-`, joined by single dots, and holds at least one letter.",
+   "summary": "a sigil after a non-ASCII letter whose run ends at a non-ASCII letter starts no name and is not reported",
+   "kind": "lint",
+   "input": "ü#größe\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "sigil-after-letter"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1975",
+   "clauses": [
+    "C2-I-090"
+   ],
+   "why": "C2-I-090: A sigil starts a form only at the start of the content or after a character outside the Unicode letter-or-number class.",
+   "summary": "a sigil after a letter forms no tag and is not reported",
+   "kind": "lint",
+   "input": "a#b x@y\n",
+   "options": {
+    "rules": {
+     "djot-tag-mention": "on"
+    }
+   },
+   "expected": {
+    "notReported": [
+     "djot-tag-mention"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

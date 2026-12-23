@@ -1,0 +1,80 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1591",
+   "clauses": [
+    "C2-B-233"
+   ],
+   "why": "C2-B-233: Pending top-level attribute lines immediately above a typed opener attach to the frontmatter node (C2-B-090).",
+   "summary": "typed metadata: key",
+   "input": "## Ch\n\n{#ch1 scope=section}\n---yaml\nauthor: A\n---\n",
+   "options": {},
+   "expected": {
+    "html": "<section id=\"Ch\">\n  <h2>Ch</h2>\n</section>",
+    "children": [
+     {
+      "type": "heading",
+      "level": 2,
+      "children": [
+       {
+        "type": "text",
+        "value": "Ch"
+       }
+      ],
+      "generatedId": "Ch"
+     },
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "author: A\n",
+      "attrs": {
+       "id": "ch1",
+       "keyValues": [
+        [
+         "scope",
+         "section"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1593",
+   "clauses": [
+    "C2-B-233"
+   ],
+   "why": "C2-B-233: When those lines start on line 1, the opener is document frontmatter even though it stands on a later line; no preceding blank line is needed.",
+   "summary": "typed metadata: attr first",
+   "input": "{#only}\n---json\n{}\n---\n\nbody\n",
+   "options": {},
+   "expected": {
+    "html": "<p>body</p>",
+    "children": [
+     {
+      "type": "frontmatter",
+      "format": "json",
+      "value": "{}\n",
+      "attrs": {
+       "id": "only"
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "body"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

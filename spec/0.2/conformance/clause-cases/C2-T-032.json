@@ -1,0 +1,38 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-575",
+   "clauses": [
+    "C2-T-032",
+    "C2-B-111"
+   ],
+   "why": "C2-T-032: `diagnostics` writes the entries of the parse channel and ends with status 0 whatever they report. C2-B-111: `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error",
+   "summary": "diagnostics ends with 0 on an error entry",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "```\na\n"
+    }
+   },
+   "args": [
+    "diagnostics",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdoutDiagnostics": [
+     {
+      "code": "unclosed-code-fence",
+      "file": "a.crv",
+      "severity": "error"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

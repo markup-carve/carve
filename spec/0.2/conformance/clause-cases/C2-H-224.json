@@ -1,0 +1,26 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-3279",
+  "clauses": ["C2-H-224", "C2-H-141", "C2-H-140"],
+  "why": "C2-H-224: Under `roundtrip` a resolved reference whose definition has attributes or a `lang` (C2-H-141) carries `data-carve-ref-attrs` after its other reference carriers.",
+  "summary": "a shortcut reference whose definition has a class carries the definition attributes under roundtrip (carve#7441)",
+  "input": "[a]: /url\n  \"Title\"\n  {.c}\n\nSee [a].",
+  "options": {"roundtrip": true},
+  "expected": {"html": "<p>See <a href=\"/url\" title=\"Title\" data-carve-ref=\"a\" data-carve-ref-shortcut data-carve-ref-attrs=\"{.c}\" class=\"c\">a</a>.</p>", "children": [{"type": "link_reference_definition", "key": "a", "namespace": "link", "href": "/url", "tooltip": "Title", "attrs": {"classes": ["c"]}}, {"type": "paragraph", "children": [{"type": "text", "value": "See "}, {"type": "link", "key": "a", "namespace": "link", "refForm": "shortcut", "children": [{"type": "text", "value": "a"}], "href": "/url", "tooltip": "Title"}, {"type": "text", "value": "."}]}]},
+  "from": []
+ },
+  {
+  "id": "CC-3280",
+  "clauses": ["C2-H-224", "C2-H-141"],
+  "why": "C2-H-224: Under `roundtrip` a resolved reference whose definition has attributes or a `lang` (C2-H-141) carries `data-carve-ref-attrs` after its other reference carriers. ... the definition, not the merge, so an id or a key that the reference overrides stays in it.",
+  "summary": "the definition attributes carrier holds the definition, also where the reference overrides an id, a key and the language (carve#7441)",
+  "input": "![b][a]{#i :fr k=2}\n\n{#d .c :de k=1}\n[a]: /i.png",
+  "options": {"roundtrip": true},
+  "expected": {"html": "<img src=\"/i.png\" alt=\"b\" data-carve-ref=\"a\" data-carve-ref-attrs=\"{#d .c :de k=1}\" id=\"i\" class=\"c\" lang=\"fr\" k=\"2\">", "children": [{"type": "paragraph", "children": [{"type": "image", "key": "a", "namespace": "link", "refForm": "full", "alt": "b", "attrs": {"id": "i", "keyValues": [["k", "2"]]}, "lang": "fr", "src": "/i.png"}], "role": "image"}, {"type": "link_reference_definition", "key": "a", "namespace": "link", "href": "/i.png", "attrs": {"id": "d", "classes": ["c"], "keyValues": [["k", "1"]]}, "lang": "de"}]},
+  "from": []
+ }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1057",
+   "clauses": [
+    "C2-W-138"
+   ],
+   "why": "C2-W-138: Where the row states no range, an attribute range is its whole key and value as written, without the enclosing braces; a block opener range is the opening mark only, without indentation or following content.",
+   "summary": "an overindented quote opener range is its mark",
+   "kind": "lint",
+   "input": ":: t\n: d\n\n    > b\n",
+   "options": {
+    "rules": {
+     "block-opener-overindented": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "block-opener-overindented",
+      "line": 4,
+      "column": 5,
+      "endLine": 4,
+      "endColumn": 6,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1125",
+   "clauses": [
+    "C2-W-138",
+    "C2-B-227"
+   ],
+   "why": "C2-W-138: A stated catalog range takes precedence over the general extents below.",
+   "summary": "invalid table attribute range covers key and value",
+   "kind": "lint",
+   "input": "{aligns=x}\n| a |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-attribute-invalid",
+      "line": 1,
+      "column": 2,
+      "endLine": 1,
+      "endColumn": 10
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1389",
+   "clauses": [
+    "C2-W-138",
+    "C2-B-031"
+   ],
+   "why": "C2-W-138: A stated catalog range takes precedence over the general extents below. Catalog blockquote-marker-without-space: the line from its `>` to its last character that is not a space or a tab, for both messages",
+   "summary": "a quote mark glued to text is reported on the line without its trailing spaces",
+   "kind": "lint",
+   "input": ">a  \n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "blockquote-marker-without-space",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning",
+      "endLine": 1,
+      "endColumn": 3
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1390",
+   "clauses": [
+    "C2-W-138",
+    "C2-B-031",
+    "C2-B-161"
+   ],
+   "why": "C2-W-138: A stated catalog range takes precedence over the general extents below. Catalog blockquote-marker-without-space: the line from its `>` to its last character that is not a space or a tab, for both messages",
+   "summary": "the frontmatter message has the same line range",
+   "kind": "lint",
+   "input": "---\ntitle: x\n>a  \n---\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "blockquote-marker-without-space",
+      "line": 3,
+      "column": 1,
+      "messageWhen": "the line is inside frontmatter",
+      "channel": "lint",
+      "severity": "warning",
+      "endLine": 3,
+      "endColumn": 3
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1391",
+   "clauses": [
+    "C2-W-138",
+    "C2-B-003"
+   ],
+   "why": "C2-W-138: A stated catalog range takes precedence over the general extents below. Catalog block-opener-overindented: the whole opening mark as written, without indentation or following content",
+   "summary": "an overindented four-colon div opener is reported on its whole colon run",
+   "kind": "lint",
+   "input": "# H\n\n   ::::\n   x\n   ::::\n",
+   "options": {
+    "rules": {
+     "block-opener-overindented": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "block-opener-overindented",
+      "line": 3,
+      "column": 4,
+      "channel": "lint",
+      "severity": "warning",
+      "endLine": 3,
+      "endColumn": 8
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1392",
+   "clauses": [
+    "C2-W-138",
+    "C2-B-003"
+   ],
+   "why": "C2-W-138: A stated catalog range takes precedence over the general extents below. Catalog block-opener-overindented: of backticks or tildes of a code fence",
+   "summary": "an overindented code fence is reported on its whole backtick run",
+   "kind": "lint",
+   "input": "   ````\n   x\n   ````\n",
+   "options": {
+    "rules": {
+     "block-opener-overindented": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "block-opener-overindented",
+      "line": 1,
+      "column": 4,
+      "channel": "lint",
+      "severity": "warning",
+      "endLine": 1,
+      "endColumn": 8
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1394",
+   "clauses": [
+    "C2-W-138",
+    "C2-B-108"
+   ],
+   "why": "C2-W-138: A stated catalog range takes precedence over the general extents below. Catalog colon-fence-length-mismatch: the colon run, without indentation and without the spaces and tabs after it",
+   "summary": "a mismatched bare colon run is reported without its trailing spaces",
+   "kind": "lint",
+   "input": ":::: x\n:::::  \n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "colon-fence-length-mismatch",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning",
+      "endLine": 2,
+      "endColumn": 6
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-1473",
+  "clauses": [
+   "C2-W-138",
+   "C2-B-031",
+   "C2-I-002"
+  ],
+  "why": "C2-W-138: A stated catalog range takes precedence over the general extents below. Catalog blockquote-marker-without-space: the line from its `>` to its last character that is not a space or a tab, for both messages C2-I-002: Spaces and tabs at the end of a line of the content are not part of it, on the last line as on the others",
+  "summary": "a quote mark glued to text before a code span that goes on to the next line ends at its last character that is not a space or tab",
+  "kind": "lint",
+  "input": ">a `x\t\ny`\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "blockquote-marker-without-space",
+     "line": 1,
+     "column": 1,
+     "channel": "lint",
+     "severity": "warning",
+     "endLine": 1,
+     "endColumn": 6
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-1543",
+   "clauses": [
+    "C2-W-138",
+    "C2-B-075",
+    "C2-B-031"
+   ],
+   "why": "C2-W-138: A stated catalog range takes precedence over the general extents below. Catalog definition-term-block-folded: once per term, the range is the quote mark or the list marker",
+   "summary": "a folded quote mark after a term mark is reported on the quote mark alone",
+   "kind": "lint",
+   "input": ":: > x\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "definition-term-block-folded",
+      "line": 1,
+      "column": 4,
+      "channel": "lint",
+      "severity": "warning",
+      "endLine": 1,
+      "endColumn": 5
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1544",
+   "clauses": [
+    "C2-W-138",
+    "C2-B-075",
+    "C2-B-036"
+   ],
+   "why": "C2-W-138: A stated catalog range takes precedence over the general extents below. Catalog definition-term-block-folded: once per term, the range is the quote mark or the list marker",
+   "summary": "a folded ordered marker after a term mark is reported on the marker alone",
+   "kind": "lint",
+   "input": ":: 12. a\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "definition-term-block-folded",
+      "line": 1,
+      "column": 4,
+      "channel": "lint",
+      "severity": "warning",
+      "endLine": 1,
+      "endColumn": 7
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1545",
+   "clauses": [
+    "C2-W-138",
+    "C2-B-031"
+   ],
+   "why": "C2-W-138: A stated catalog range takes precedence over the general extents below. Catalog blockquote-marker-without-space: the line from its `>` to its last character that is not a space or a tab, for both messages",
+   "summary": "a quote mark glued to a tab is reported on the `>` alone",
+   "kind": "lint",
+   "input": ">\t",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "blockquote-marker-without-space",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning",
+      "endLine": 1,
+      "endColumn": 2
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8353",
+   "clauses": [
+    "C2-W-138",
+    "C2-W-139",
+    "C2-W-107"
+   ],
+   "why": "C2-W-138: The range of an entry is the source span of the construct that the catalog row of its code names, in `reports` or `channel_reports`, unless that row states a `range` or names a range in `reports`, or the clause of the rule names another place, as C2-W-137 and C2-M-081 do.",
+   "summary": "An inner attribute closer ends the outer warning (carve#8384)",
+   "kind": "lint",
+   "input": "[]{[]{a}}",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "inline-attribute-as-text",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 1,
+      "column": 3,
+      "endLine": 1,
+      "endColumn": 9
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8514",
+   "clauses": [
+    "C2-W-138",
+    "C2-T-020",
+    "C2-B-122"
+   ],
+   "why": "C2-W-138: An entry of a run on source carries that range, in the render-loss channel too, and its path, where it has one, names the node that holds the construct.",
+   "summary": "a finding on the opener of a block that an extension claims names that block (carve#8420)",
+   "kind": "lint",
+   "input": ":::details!\n:::",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "channel": "parse",
+      "severity": "warning",
+      "path": "/children/0",
+      "line": 1,
+      "column": 11,
+      "endLine": 1,
+      "endColumn": 12,
+      "range": {
+       "startOffset": 10,
+       "endOffset": 11
+      },
+      "messageWhen": "further words after a raw format, div name (including a tab before later words) or sigil, a title after a label, a spaced brace block, an attribute block that does not end the opener, or a character glued to a type that is no valid attribute block"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

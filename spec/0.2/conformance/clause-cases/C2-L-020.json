@@ -1,0 +1,393 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-902",
+   "clauses": [
+    "C2-L-020",
+    "C2-L-048"
+   ],
+   "why": "C2-L-020: The one exception is the wrap of the row where the first fragment that is not empty stands, for a cell whose fragments before it are empty: no space joins that fragment, and its wrap has `path`, the pointer of the first inline node of the cell's paragraph, of any type, and `offset` 0 (C2-L-048).",
+   "summary": "a cell first filled in a continuation row has a first-fragment wrap",
+   "kind": "layout",
+   "input": "| x | y |\n+ p | q | r |",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0/children/0/children/2",
+       "startOffset": 19,
+       "endOffset": 22,
+       "wraps": [
+        {
+         "line": 1,
+         "path": "/children/0/children/0/children/0/children/2/children/0/children/0",
+         "offset": 0
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-903",
+   "clauses": [
+    "C2-L-020",
+    "C2-L-058",
+    "C2-W-067"
+   ],
+   "why": "C2-L-020: The one exception is the wrap of the row where the first fragment that is not empty stands, for a cell whose fragments before it are empty: no space joins that fragment, and its wrap has `path`, the pointer of the first inline node of the cell's paragraph, of any type, and `offset` 0 (C2-L-048). C2-L-058: The first-fragment wrap of C2-L-048 meets C2-L-020. C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020).",
+   "summary": "a sidecar with a first-fragment wrap is read and the cell keeps its content on the continuation row",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x p"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "y q"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "r"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "layout": {
+    "version": 2,
+    "encoding": "utf-8",
+    "source": "| x | y |\n+ p | q | r |",
+    "lineEndings": "lf",
+    "bom": false,
+    "nodes": [
+     {
+      "path": "/children/0",
+      "startOffset": 0,
+      "endOffset": 23,
+      "sourceFormat": "pipe"
+     },
+     {
+      "path": "/children/0/children/0/children/0",
+      "startOffset": 0,
+      "endOffset": 23,
+      "continuationLines": 1
+     },
+     {
+      "path": "/children/0/children/0/children/0/children/0",
+      "startOffset": 1,
+      "endOffset": 14,
+      "wraps": [
+       {
+        "line": 1,
+        "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+        "offset": 2
+       }
+      ]
+     },
+     {
+      "path": "/children/0/children/0/children/0/children/1",
+      "startOffset": 5,
+      "endOffset": 18,
+      "wraps": [
+       {
+        "line": 1,
+        "path": "/children/0/children/0/children/0/children/1/children/0/children/0",
+        "offset": 2
+       }
+      ]
+     },
+     {
+      "path": "/children/0/children/0/children/0/children/2",
+      "startOffset": 19,
+      "endOffset": 22,
+      "wraps": [
+       {
+        "line": 1,
+        "path": "/children/0/children/0/children/0/children/2/children/0/children/0",
+        "offset": 0
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| x | y | |\n+ p | q | r |\n"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2090",
+  "clauses": [
+   "C2-L-020",
+   "C2-L-048"
+  ],
+  "why": "C2-L-020: A wrap in a cell that covers more than one column also has `col`, the index of the covered column that holds the fragment, counted from the cell's own column, which is 0. C2-L-048: The `wraps` of a cell are sorted by `line`, those of one line by `row`, and those of one row by `col`",
+  "summary": "a cell that covers two columns records the column of each wrap (carve#6712)",
+  "kind": "layout",
+  "input": "| a | < |\n+ | b |\n+ e | |\n",
+  "options": {},
+  "expected": {
+   "layout": {
+    "nodes": [
+     {
+      "path": "/children/0/children/0/children/0/children/0",
+      "startOffset": 1,
+      "endOffset": 22,
+      "wraps": [
+       {
+        "line": 1,
+        "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+        "offset": 4,
+        "col": 1
+       },
+       {
+        "line": 2,
+        "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+        "offset": 2,
+        "col": 0
+       }
+      ]
+     }
+    ]
+   },
+   "children": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "type": "table_column"
+      },
+      {
+       "type": "table_column"
+      }
+     ],
+     "children": [
+      {
+       "type": "table_body",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "a e b"
+              }
+             ]
+            }
+           ],
+           "colspan": 2
+          },
+          {
+           "type": "table_cell",
+           "header": false,
+           "span": "colspan",
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2091",
+  "clauses": [
+   "C2-L-020",
+   "C2-W-067"
+  ],
+  "why": "C2-L-020: A wrap in a cell that covers more than one column also has `col`, the index of the covered column that holds the fragment, counted from the cell's own column, which is 0. C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020).",
+  "summary": "the formatter writes each fragment of a cell that covers two columns under its column (carve#6712)",
+  "kind": "format",
+  "input": "| a | < |\n+ | b |\n+ e | |\n",
+  "options": {},
+  "expected": {
+   "carve": "| a | < |\n+ | b |\n+ e | |\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2092",
+  "clauses": [
+   "C2-L-020",
+   "C2-L-048"
+  ],
+  "why": "C2-L-020: A wrap in a cell that covers more than one column also has `col`, the index of the covered column that holds the fragment, counted from the cell's own column, which is 0. C2-L-048: The `wraps` of a cell are sorted by `line`, those of one line by `row`, and those of one row by `col`",
+  "summary": "two wraps of one continuation row in a cell that covers two columns are sorted by col (carve#6712)",
+  "kind": "layout",
+  "input": "| a | < |\n+ b | c |\n",
+  "options": {},
+  "expected": {
+   "layout": {
+    "nodes": [
+     {
+      "path": "/children/0/children/0/children/0/children/0",
+      "startOffset": 1,
+      "endOffset": 18,
+      "wraps": [
+       {
+        "line": 1,
+        "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+        "offset": 2,
+        "col": 0
+       },
+       {
+        "line": 1,
+        "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+        "offset": 4,
+        "col": 1
+       }
+      ]
+     }
+    ]
+   },
+   "children": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "type": "table_column"
+      },
+      {
+       "type": "table_column"
+      }
+     ],
+     "children": [
+      {
+       "type": "table_body",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "a b c"
+              }
+             ]
+            }
+           ],
+           "colspan": 2
+          },
+          {
+           "type": "table_cell",
+           "header": false,
+           "span": "colspan",
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2093",
+  "clauses": [
+   "C2-L-020",
+   "C2-W-067"
+  ],
+  "why": "C2-L-020: A wrap in a cell that covers more than one column also has `col`, the index of the covered column that holds the fragment, counted from the cell's own column, which is 0. C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020).",
+  "summary": "the formatter keeps a continuation row of a cell that covers two columns as written (carve#6712)",
+  "kind": "format",
+  "input": "| a | < |\n+ b | c |\n",
+  "options": {},
+  "expected": {
+   "carve": "| a | < |\n+ b | c |\n"
+  },
+  "from": []
+ }
+ ]
+}

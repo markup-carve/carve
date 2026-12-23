@@ -1,0 +1,33 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8629",
+   "clauses": [
+    "C2-W-035",
+    "C2-W-088",
+    "C2-W-117"
+   ],
+   "why": "C2-W-035: A heading is written with `=`, one per level, and one space. C2-W-088: If the kind rescue does not succeed either, the group keeps the state the authored-block fallback left, and the writer reports the remaining loss (C2-W-117) or refuses the group under C2-W-133. C2-W-117: No such loss is silent.",
+   "summary": "a heading that loses the CR at its end keeps its authored escape before a tag and an arrow (carve#8521)",
+   "kind": "format",
+   "input": "=  \\<u> \\---->\r",
+   "options": {},
+   "expected": {
+    "carve": "= \\<u> \\---->\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

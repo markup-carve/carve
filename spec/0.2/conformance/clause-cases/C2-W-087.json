@@ -1,0 +1,22 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-418",
+   "clauses": [
+    "C2-W-087",
+    "C2-L-042"
+   ],
+   "why": "C2-W-087: Both gates hold with and without a sidecar. `fmt` reads the sidecar of its own parse, so C2-W-003 is tested on that path. C2-L-042: the formatter keeps the form the sidecar records ... the quote form",
+   "summary": "a quote fence is a fixed point of fmt",
+   "kind": "format",
+   "input": "::: >\na\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: >\na\n:::\n"
+   },
+   "from": []
+  }
+ ]
+}

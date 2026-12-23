@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url'
 import {
   agreementPattern, dateSeed, DEEP, family, formatComparisonKey, formatFindingOutput, lineOf, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses,
 } from './lib/fuzz-nightly-gen.mjs'
+import { readClauseCases } from './clause-cases.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const option = (key, fallback) => {
@@ -224,7 +225,7 @@ function importChecks(htmls) {
 
 // ---- inputs
 const read = path => JSON.parse(readFileSync(resolve(root, 'spec/0.2', path), 'utf8'))
-const pool = [...read('conformance/examples.json').examples, ...read('conformance/clause-cases.json').cases]
+const pool = [...read('conformance/examples.json').examples, ...readClauseCases()]
   .filter(c => typeof c.input === 'string' && !c.files && !c.options?.extensions && c.input.length <= MAX_SEED_LENGTH && c.input.trim())
   .map(c => ({ id: c.id, source: c.input.endsWith('\n') ? c.input : `${c.input}\n` }))
 if (!pool.length) fail('no 0.2 conformance inputs')

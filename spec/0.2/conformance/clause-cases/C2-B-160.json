@@ -1,0 +1,134 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-703",
+   "clauses": [
+    "C2-B-160"
+   ],
+   "why": "C2-B-160: A run of hyphens or underscores and the spaced forms are not thematic breaks: they are text, or nested markers for `- - -` (C2-B-058), and `thematic-break-spelling` or `deprecated-spaced-thematic-break` reports them.",
+   "summary": "three underscores with spaces between them are reported",
+   "kind": "lint",
+   "input": "_ _ _\n",
+   "options": {"upgrade": true},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-spaced-thematic-break",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-704",
+   "clauses": [
+    "C2-B-160"
+   ],
+   "why": "C2-B-160: A run of hyphens or underscores and the spaced forms are not thematic breaks: they are text, or nested markers for `- - -` (C2-B-058), and `thematic-break-spelling` or `deprecated-spaced-thematic-break` reports them.",
+   "summary": "two underscores and a letter with spaces between them are not reported",
+   "kind": "lint",
+   "input": "_ _ a\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-spaced-thematic-break"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-839",
+   "clauses": [
+    "C2-B-160"
+   ],
+   "why": "C2-B-160: A run of hyphens or underscores and the spaced forms are not thematic breaks: they are text, or nested markers for `- - -` (C2-B-058), and `thematic-break-spelling` or `deprecated-spaced-thematic-break` reports them.",
+   "summary": "an underscore run alone on a line is reported",
+   "kind": "lint",
+   "input": "___\n",
+   "options": {"upgrade": true},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "thematic-break-spelling",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-840",
+   "clauses": [
+    "C2-B-160"
+   ],
+   "why": "C2-B-160: A run of hyphens or underscores and the spaced forms are not thematic breaks: they are text, or nested markers for `- - -` (C2-B-058), and `thematic-break-spelling` or `deprecated-spaced-thematic-break` reports them.",
+   "summary": "a star run is a thematic break and is not reported",
+   "kind": "lint",
+   "input": "***\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "thematic-break-spelling"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1377",
+   "clauses": [
+    "C2-B-160",
+    "C2-B-027"
+   ],
+   "why": "Catalog thematic-break-spelling: a line of text that after its container prefixes and indent holds only a run of three or more hyphens or of three or more underscores C2-B-027: The content of an item, a description or a footnote body is stripped by at most its content column.",
+   "summary": "an underscore run on a task item's marker line is reported at the run",
+   "kind": "lint",
+   "input": "- [ ] ___\n",
+   "options": {"upgrade": true},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "thematic-break-spelling",
+      "line": 1,
+      "column": 7,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1378",
+   "clauses": [
+    "C2-B-160",
+    "C2-B-027"
+   ],
+   "why": "Catalog deprecated-spaced-thematic-break: a line that after its container prefixes and indent holds only three or more stars, hyphens or underscores with spaces between them C2-B-027: The content of an item, a description or a footnote body is stripped by at most its content column.",
+   "summary": "a spaced hyphen run behind an ordered marker is reported at the run",
+   "kind": "lint",
+   "input": "a. - - -\n",
+   "options": {"upgrade": true},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-spaced-thematic-break",
+      "line": 1,
+      "column": 4,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

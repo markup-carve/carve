@@ -1,0 +1,54 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-376",
+   "clauses": [
+    "C2-L-018"
+   ],
+   "why": "C2-L-018: `hardBreakOpener` says which of the two forms of a hard-break block the author wrote.",
+   "summary": "the hard-break opener records hardBreakOpener true",
+   "kind": "layout",
+   "input": "::: \\\na\nb\n:::\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 13,
+       "hardBreakOpener": true
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-377",
+   "clauses": [
+    "C2-L-018"
+   ],
+   "why": "C2-L-018: `hardBreakOpener` says which of the two forms of a hard-break block the author wrote. Both give the same `div` (C2-A-068).",
+   "summary": "the class form records hardBreakOpener false",
+   "kind": "layout",
+   "input": "{.hardbreaks}\n:::\na\\\nb\n:::\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 26,
+       "hardBreakOpener": false
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

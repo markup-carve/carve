@@ -1,0 +1,76 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1344",
+   "clauses": [
+    "C2-X-065",
+    "C2-X-035"
+   ],
+   "why": "C2-X-065: `carve.details`, which the `details` div matcher makes, and `carve.spoilerBlock` take the fallback of a tab (C2-X-042): the quoted title as a `strong` paragraph, when present, followed by the body blocks.",
+   "summary": "details without a renderer writes the title as a strong paragraph",
+   "kind": "render",
+   "input": "::: details \"More\"\nHidden.\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "html": "<p><strong>More</strong></p>\n<p>Hidden.</p>",
+    "diagnostics": [
+     "extension-fallback-rendered"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1345",
+   "clauses": [
+    "C2-X-065",
+    "C2-X-064"
+   ],
+   "why": "C2-X-065: `carve.details`, which the `details` div matcher makes, and `carve.spoilerBlock` take the fallback of a tab (C2-X-042): the quoted title as a `strong` paragraph, when present, followed by the body blocks.",
+   "summary": "a spoiler block without a renderer writes the title as a strong paragraph",
+   "kind": "render",
+   "input": "::: spoiler \"Hint\"\nAnswer.\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.spoiler",
+     "carve.spoilerBlock"
+    ]
+   },
+   "expected": {
+    "html": "<p><strong>Hint</strong></p>\n<p>Answer.</p>",
+    "diagnostics": [
+     "extension-fallback-rendered"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1400",
+   "clauses": [
+    "C2-X-065",
+    "C2-H-047"
+   ],
+   "why": "C2-H-047: The value is written as it is, its final line ending included, and nothing is added.",
+   "summary": "details fallback preserves every code value line",
+   "kind": "render",
+   "input": "::: details \"Req\"\n```php\nx\n  y\n```\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "html": "<p><strong>Req</strong></p>\n<pre><code class=\"language-php\">x\n  y\n</code></pre>",
+    "diagnostics": [
+     "extension-fallback-rendered"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

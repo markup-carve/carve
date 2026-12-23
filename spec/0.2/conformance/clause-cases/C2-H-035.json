@@ -1,0 +1,39 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2413",
+  "clauses": [
+   "C2-H-035"
+  ],
+  "why": "C2-H-035: In a loose list every paragraph of every item gets `<p>`.",
+  "summary": "a loose list of image-only items writes <p> and no carrier",
+  "kind": "render",
+  "input": "- ![x](a.png)![y](b.png)\n\n- ![z](c.png)![w](d.png)\n",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li><p><img src=\"a.png\" alt=\"x\"><img src=\"b.png\" alt=\"y\"></p></li>\n  <li><p><img src=\"c.png\" alt=\"z\"><img src=\"d.png\" alt=\"w\"></p></li>\n</ul>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2414",
+  "clauses": [
+   "C2-H-035",
+   "C2-H-138"
+  ],
+  "why": "C2-H-035: In a loose list every paragraph of every item gets `<p>`. C2-H-138: `data-carve-loose` is written on every loose list with two or more items, also with no test on its items.",
+  "summary": "under roundtrip a loose list of image-only items writes the loose carrier and no tight carrier",
+  "kind": "render",
+  "input": "- ![x](a.png)![y](b.png)\n\n- ![z](c.png)![w](d.png)\n",
+  "options": {
+   "roundtrip": true
+  },
+  "expected": {
+   "html": "<ul data-carve-loose>\n  <li><p><img src=\"a.png\" alt=\"x\"><img src=\"b.png\" alt=\"y\"></p></li>\n  <li><p><img src=\"c.png\" alt=\"z\"><img src=\"d.png\" alt=\"w\"></p></li>\n</ul>"
+  },
+  "from": []
+ }
+ ]
+}

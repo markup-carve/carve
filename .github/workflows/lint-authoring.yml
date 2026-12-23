@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'spec/0.2/conformance/clause-cases.json'
+      - 'spec/0.2/conformance/clause-cases/**'
       - 'scripts/lint-parity.mjs'
       - 'scripts/lint-parity-php.php'
       - 'scripts/lint-parity-rs/**'
@@ -12,7 +12,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'spec/0.2/conformance/clause-cases.json'
+      - 'spec/0.2/conformance/clause-cases/**'
       - 'scripts/lint-parity.mjs'
       - 'scripts/lint-parity-php.php'
       - 'scripts/lint-parity-rs/**'

@@ -1,0 +1,92 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8384",
+   "clauses": [
+    "C2-W-139",
+    "C2-B-161",
+    "C2-B-231"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A form feed is a nonnumeric version token (carve#8447)",
+   "kind": "lint",
+   "input": "---\ncarve:\f\n---",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "carve-version-unsupported",
+      "channel": "lint",
+      "severity": "warning",
+      "path": "/children/0",
+      "line": 2,
+      "column": 7,
+      "endLine": 2,
+      "endColumn": 8,
+      "range": {
+       "startOffset": 10,
+       "endOffset": 11
+      },
+      "messageWhen": "the selected declaration has a value that is not dot-separated decimal digits"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8387",
+   "clauses": [
+    "C2-W-139",
+    "C2-I-073"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A form feed after a tag name does not separate attributes (carve#8448)",
+   "kind": "lint",
+   "input": "<a\f>",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8388",
+   "clauses": [
+    "C2-W-139",
+    "C2-I-073",
+    "C2-W-146"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A form feed after a tag name leaves the angle unescaped (carve#8448)",
+   "kind": "format",
+   "input": "<a\f>",
+   "options": {},
+   "expected": {
+    "carve": "<a\f>\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8502",
+   "clauses": [
+    "C2-W-139"
+   ],
+   "why": "C2-W-139: A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it.",
+   "summary": "A next line character behind a colon is no caption gap (carve#8452)",
+   "kind": "lint",
+   "input": "||\n:a",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

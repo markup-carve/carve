@@ -1,0 +1,66 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-625",
+   "clauses": [
+    "C2-N-065",
+    "C2-N-061"
+   ],
+   "why": "C2-N-065: A text that would carry the sum past the cap is refused with `include-budget` (`size-exceeded`) and does not count toward the sum ... A host may lower the cap and may not raise it. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "summary": "a 5-byte text under a lowered cap of 4 bytes is reported",
+   "kind": "parse",
+   "input": "{{ a.crv }}",
+   "files": {
+    "a.crv": {
+     "text": "abcd\n"
+    }
+   },
+   "options": {
+    "includes": {
+     "bytes": 4
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-budget",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-626",
+   "clauses": [
+    "C2-N-065",
+    "C2-N-061"
+   ],
+   "why": "C2-N-065: A text that would carry the sum past the cap is refused with `include-budget` (`size-exceeded`) and does not count toward the sum ... A host may lower the cap and may not raise it. C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning.",
+   "summary": "a 5-byte text under a cap of 5 bytes does not carry the sum past it",
+   "kind": "parse",
+   "input": "{{ a.crv }}",
+   "files": {
+    "a.crv": {
+     "text": "abcd\n"
+    }
+   },
+   "options": {
+    "includes": {
+     "bytes": 5
+    }
+   },
+   "expected": {
+    "notReported": [
+     "include-budget"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

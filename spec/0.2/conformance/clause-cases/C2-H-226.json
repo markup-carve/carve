@@ -1,0 +1,66 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8180",
+   "clauses": [
+    "C2-H-226",
+    "C2-W-052"
+   ],
+   "why": "C2-H-226: With `roundtrip` on, each `frontmatter` child of the document writes one `<template data-carve-frontmatter>` at its place, inside the current heading section when sections are on.",
+   "summary": "leading frontmatter before the body (carve#7369)",
+   "kind": "render",
+   "input": "---\ntitle: Doc\n---\n\nBody.\n",
+   "options": {
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<template data-carve-frontmatter>---\ntitle: Doc\n---</template>\n<p>Body.</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8182",
+   "clauses": [
+    "C2-H-226",
+    "C2-W-052"
+   ],
+   "why": "C2-H-226: With `roundtrip` on, each `frontmatter` child of the document writes one `<template data-carve-frontmatter>` at its place, inside the current heading section when sections are on.",
+   "summary": "TOML with a lookup id and attributes",
+   "kind": "render",
+   "input": "{#meta .local :en k=v}\n---toml\nx = 1\n---\n",
+   "options": {
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<template data-carve-frontmatter>{#meta .local :en k=v}\n---toml\nx = 1\n---</template>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8184",
+   "clauses": [
+    "C2-H-226",
+    "C2-W-052"
+   ],
+   "why": "C2-H-226: With `roundtrip` on, each `frontmatter` child of the document writes one `<template data-carve-frontmatter>` at its place, inside the current heading section when sections are on.",
+   "summary": "adjacent metadata blocks in a heading section with escaped template text",
+   "kind": "render",
+   "input": "= Chapter\n\n---yaml\nk: v\n---\n\n---json\n{\"title\":\"< & </template>\"}\n---\n\nAfter\n",
+   "options": {
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<section data-carve-generated-id id=\"Chapter\">\n  <h1>Chapter</h1>\n  <template data-carve-frontmatter>---yaml\nk: v\n---</template>\n  <template data-carve-frontmatter>---json\n{\"title\":\"&lt; &amp; &lt;/template&gt;\"}\n---</template>\n  <p>After</p>\n</section>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}
