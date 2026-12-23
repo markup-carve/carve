@@ -153220,6 +153220,126 @@
    "from": []
   },
   {
+   "id": "CC-8687",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089",
+    "C2-W-088"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "only the early closer of a text note takes the backslash before a span and a caret reference (carve-rs#6189)",
+   "kind": "format",
+   "input": "^[^[\\][x][^][]",
+   "options": {},
+   "expected": {
+    "carve": "^[^[\\][x][^][]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8688",
+   "clauses": [
+    "C2-W-088",
+    "C2-I-089"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "a dash behind a text note and before an empty reference stays bare (carve-rs#6189)",
+   "kind": "format",
+   "input": "^[\\[[^[]][]-[]",
+   "options": {},
+   "expected": {
+    "carve": "^[\\[[^[]][]-[]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8689",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
+   "summary": "a colon before a text note takes the backslash when a colon line follows in the paragraph (carve-rs#6189)",
+   "kind": "format",
+   "input": ":^[[ [x]][k %% b]\n\\{#id}\n\\:::",
+   "options": {},
+   "expected": {
+    "carve": "\\:^[[ [x]][k %% b]\n\\{#id}\n\\:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8690",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "a text note with an escaped opener leaves a bracket pair behind a footnote reference bare (carve-rs#6189)",
+   "kind": "format",
+   "input": "^[[^[\\^[b][[b]\\]]",
+   "options": {},
+   "expected": {
+    "carve": "^\\[[^[\\^[b][[b]]]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8691",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree.",
+   "summary": "a footnote paragraph with lazy lines keeps its authored lines (carve-rs#6191)",
+   "kind": "format",
+   "input": "[^f]: *_e_\n- */\n}\\*",
+   "options": {},
+   "expected": {
+    "carve": "[^f]: *_e_\n- */\n}\\*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8692",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-117",
+    "C2-W-016"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "an image with a percent pair and an open note in its alt keeps its key before a lost carriage return (carve-rs#6190)",
+   "kind": "format",
+   "input": "![ %%^[[^][^][]\r",
+   "options": {},
+   "expected": {
+    "carve": "![ %%^[[^][^][]\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
    "id": "CC-8660",
    "clauses": [
     "C2-I-024",
