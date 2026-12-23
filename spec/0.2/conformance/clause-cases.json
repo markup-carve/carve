@@ -150938,6 +150938,301 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8582",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125",
+    "C2-W-090"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-125: and the caret of link text `^a` in `[\\^a](/u)`",
+   "summary": "a text note before a link that starts with a caret and a letter takes the backslash at its opener, not at its closer (carve#8535)",
+   "kind": "import",
+   "html": "<p>^[a]<a href=\"u\">^b</a></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[a]"
+       },
+       {
+        "type": "link",
+        "href": "u",
+        "children": [
+         {
+          "type": "text",
+          "value": "^b"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "^\\[a][\\^b](u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8583",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089",
+    "C2-W-088"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "a text note before a lone caret link keeps its opener bare, and both early closers take the backslash (carve#8535)",
+   "kind": "import",
+   "html": "<p>^[a]<a href=\"u\">^</a>]</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[a]"
+       },
+       {
+        "type": "link",
+        "href": "u",
+        "children": [
+         {
+          "type": "text",
+          "value": "^"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "]"
+       }
+      ]
+     }
+    ],
+    "carve": "^[a\\][^](u)\\]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8584",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125",
+    "C2-W-090"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-125: and the caret of link text `^a` in `[\\^a](/u)`",
+   "summary": "the bracket kind of a text note before a caret link reaches a later bracket behind a space (carve#8535)",
+   "kind": "import",
+   "html": "<p>^[a]<a href=\"u\">^b</a> [</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[a]"
+       },
+       {
+        "type": "link",
+        "href": "u",
+        "children": [
+         {
+          "type": "text",
+          "value": "^b"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " ["
+       }
+      ]
+     }
+    ],
+    "carve": "^\\[a][\\^b](u) \\[\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8585",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125",
+    "C2-W-090"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-125: and the caret of link text `^a` in `[\\^a](/u)`",
+   "summary": "the bracket kind of a text note before a caret link reaches a bracket glued to the link (carve#8535)",
+   "kind": "import",
+   "html": "<p>^[a]<a href=\"u\">^b</a>[</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[a]"
+       },
+       {
+        "type": "link",
+        "href": "u",
+        "children": [
+         {
+          "type": "text",
+          "value": "^b"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "["
+       }
+      ]
+     }
+    ],
+    "carve": "^\\[a][\\^b](u)\\[\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8586",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125",
+    "C2-W-090"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-125: and the caret of link text `^a` in `[\\^a](/u)`",
+   "summary": "a text note and a text link around a caret link take backslashes at their openers only (carve#8535)",
+   "kind": "import",
+   "html": "<p>^[a]<a href=\"u\">^b</a>[a](u)</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[a]"
+       },
+       {
+        "type": "link",
+        "href": "u",
+        "children": [
+         {
+          "type": "text",
+          "value": "^b"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "[a](u)"
+       }
+      ]
+     }
+    ],
+    "carve": "^\\[a][\\^b](u)\\[a](u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8587",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089",
+    "C2-W-088"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "each of three early closers of a text note around a lone caret link takes the backslash (carve#8535)",
+   "kind": "import",
+   "html": "<p>^[a]<a href=\"u\">^</a>]]</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[a]"
+       },
+       {
+        "type": "link",
+        "href": "u",
+        "children": [
+         {
+          "type": "text",
+          "value": "^"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "]]"
+       }
+      ]
+     }
+    ],
+    "carve": "^[a\\][^](u)\\]\\]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8588",
+   "clauses": [
+    "C2-W-097",
+    "C2-W-016",
+    "C2-W-022",
+    "C2-W-117",
+    "C2-W-158"
+   ],
+   "why": "C2-W-097: A backslash in text is written as two when the next character is ASCII punctuation or a space, or when it ends the line",
+   "summary": "a text backslash before a no-break space that is lost with a final CR is written once (carve#8536)",
+   "kind": "format",
+   "input": "a\\\\\\ \r",
+   "options": {},
+   "expected": {
+    "carve": "a\\ \n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
 ]
 }
