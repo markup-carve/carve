@@ -150287,6 +150287,204 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8566",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "an extension source behind a letter does not read back and is reported (carve-php#7670)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "different"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a"
+        }
+       },
+       {
+        "type": "text",
+        "value": "B"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8567",
+   "clauses": [
+    "C2-X-023"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`.",
+   "summary": "a colon before an extension source is escaped so that the source is read (carve-php#7670)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A:"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "different"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "A\\::wiki[a]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8568",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "an extension source behind a letter is reported by a writer with its matcher (carve-php#7670)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
 ]
 }

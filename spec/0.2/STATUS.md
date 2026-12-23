@@ -1426,3 +1426,7 @@ CC-8558 and CC-8559 pin [#8435](https://github.com/markup-carve/carve/issues/843
 ## Engine gaps for the order and the count of losses
 
 CC-8560 pins the place of a loss inside a long description ([carve-js#6728](https://github.com/markup-carve/carve-js/issues/6728)). CC-8561 to CC-8563 pin [#8505](https://github.com/markup-carve/carve/issues/8505), which lists the engines that still differ. carve-js changes with [carve-js#6742](https://github.com/markup-carve/carve-js/pull/6742).
+
+## Engine gap for an extension source behind a letter
+
+CC-8566 to CC-8568 pin an extension whose inline source stands behind a letter or a colon ([carve-php#7670](https://github.com/markup-carve/carve-php/issues/7670)). carve-php changes with [carve-php#7687](https://github.com/markup-carve/carve-php/pull/7687). CC-8566 and CC-8568 pin only the report; whether the source or the fallback is written is open in [#8532](https://github.com/markup-carve/carve/issues/8532).
