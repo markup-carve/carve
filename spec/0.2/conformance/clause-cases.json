@@ -153478,6 +153478,54 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8681",
+   "clauses": [
+    "C2-B-190",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-B-190: Block nesting stops at depth 200: each open quote, list, item, description list, description, footnote body and div counts one, and while 200 are open an opener of one more is text.",
+   "summary": "an opener line at the container limit stays in the content that holds the label (carve-php#7706)",
+   "kind": "lint",
+   "input": "> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > ![x %% ][\n> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > ::: text\n> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > %% b]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 3,
+      "column": 401,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8682",
+   "clauses": [
+    "C2-I-072",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-072: A pair without another bracket construct glued to it is a shortcut reference when the folded source of its text is a key of a link definition in the document.",
+   "summary": "a defined shortcut in a long content leaves the label (carve-php#7713)",
+   "kind": "lint",
+   "input": "![a %% [\n] ][k %% b]\n[s] [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u) [x](u)\n\n[s]: u\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 2,
+      "column": 6,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
