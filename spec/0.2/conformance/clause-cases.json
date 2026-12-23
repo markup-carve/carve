@@ -152169,6 +152169,48 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8630",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-074"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-074: A `!` glued before a bracket pair that forms an inline link or a reference makes an image.",
+   "summary": "a backtick below a comment behind an open image hides the label (carve-rs#6176)",
+   "kind": "lint",
+   "input": "![ %%`\n]`x`][ %%]\n[`\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8631",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-074"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-074: A `!` glued before a bracket pair that forms an inline link or a reference makes an image.",
+   "summary": "a bracket in a comment behind an open image opens the image that the label belongs to (carve-rs#6176)",
+   "kind": "lint",
+   "input": "![a %% [\n] ][k %% b]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 2,
+      "column": 6,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
