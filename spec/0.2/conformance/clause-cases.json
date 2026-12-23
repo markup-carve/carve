@@ -153526,6 +153526,94 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8683",
+   "clauses": [
+    "C2-B-122",
+    "C2-B-180"
+   ],
+   "why": "C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
+   "summary": "further words of a csv fence that is a table are reported (carve-js#6765)",
+   "kind": "lint",
+   "input": "{table}\n``` csv {#}\na,b\n```\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 2,
+      "column": 9
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8684",
+   "clauses": [
+    "C2-W-107",
+    "C2-X-057",
+    "C2-X-032"
+   ],
+   "why": "C2-X-057: In `:wiki[Page|Display]` the content before the first `|` is the target and the content after it the display text, which is the fallback: `:wiki[Main Page|home]` falls back to `home`.",
+   "summary": "link text from a wiki label is the display text (#8572)",
+   "kind": "lint",
+   "input": "[:wiki[X|here]](u)\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ],
+    "rules": {
+     "non-descriptive-link-text": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "non-descriptive-link-text",
+      "line": 1,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8685",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: take in document order each source-backed leaf block whose subtree does not read back in that output. Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree.",
+   "summary": "lazy footnote lines keep their source above an item that holds only a comment (#8573)",
+   "kind": "format",
+   "input": "[^f]: *d\n- *i\n*b*\\*\n\n  - %% c\n",
+   "options": {},
+   "expected": {
+    "carve": "[^f]: *d\n- *i\n*b*\\*\n\n  - %% c\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8686",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: take in document order each source-backed leaf block whose subtree does not read back in that output. Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree.",
+   "summary": "lazy footnote lines keep their source above an item with text (#8573)",
+   "kind": "format",
+   "input": "[^f]: *d\n- *i\n*b*\\*\n\n  - c\n",
+   "options": {},
+   "expected": {
+    "carve": "[^f]: *d\n- *i\n*b*\\*\n\n  - c\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
