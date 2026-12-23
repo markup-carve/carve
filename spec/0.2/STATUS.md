@@ -4,6 +4,8 @@ Carve 0.2.0 was released on 4 December 2026. The text of `spec/0.2/` at tag `0.2
 
 **Ruling of 5-6 December 2026, maintainer, [carve#7679](https://github.com/markup-carve/carve/issues/7679).** A narrow column-0 plus form attaches the next block to a list item or quote. C2-B-240 to C2-B-253 define the reading and its plus-free equivalent. C2-W-161 to C2-W-163 define writer escapes, lint and fix; C2-L-025, C2-L-028 and C2-L-052 keep authored positions and layout. The 0.1 upgrade rewrites remain in force.
 
+**Ruling of 23 December 2026, [carve#8586](https://github.com/markup-carve/carve/issues/8586).** A task box that starts the line below a marker-line plus is the box of the item, as on the merged line (C2-B-046, C2-B-245). No clause changes; EQ-85 to EQ-87 pin it.
+
 **Ruling of 22 December 2026, maintainer, [carve#8476](https://github.com/markup-carve/carve/issues/8476).** A plus ends a code fence or comment block that opened left of its item's content column (C2-B-256). Read on, every line of the body would hold prefix spaces that stand nowhere in the source.
 
 ## Engine gaps for lint gaps and joined table rows
