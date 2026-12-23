@@ -154202,6 +154202,41 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8693",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "a text note whose label holds a lone caret link keeps its opener bare after an escaped brace (carve-php#7724)",
+   "kind": "format",
+   "input": "\\{#^[[^](u)\n",
+   "options": {},
+   "expected": {
+    "carve": "\\{#^[[^](u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8694",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: take in document order each source-backed leaf block whose subtree does not read back in that output. Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree.",
+   "summary": "a list item under a footnote line keeps its authored plus text bare (carve-php#7725)",
+   "kind": "format",
+   "input": "[^e]: ---->\n- a\n - +\n",
+   "options": {},
+   "expected": {
+    "carve": "[^e]: ---->\n- a\n\n  - +\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
