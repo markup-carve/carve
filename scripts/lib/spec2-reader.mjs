@@ -189,7 +189,7 @@ export function readerChecks (spec) {
         if (!resources.has(node.resourceId)) add(path, 'C2-A-131', `the resource ${node.resourceId} is not in the manifest`)
       }
       if (type === 'block_extension' || type === 'inline_extension') {
-        if (ctx.qualifiedFallback) add(path, 'C2-A-126', 'an extension node inside a qualified fallback')
+        if (ctx.qualifiedFallback) add(path, 'C2-X-022', 'an extension node inside a qualified fallback')
         if (qualified(node.name)) {
           if (Array.isArray(node.payload)) {
             const bytes = node.payload.reduce((total, entry) => {
