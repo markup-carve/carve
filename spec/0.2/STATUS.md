@@ -110,13 +110,13 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `syntax-inline.md` | C2-I | 110 | 345 | 64 | 14 | 135 |
 | `ast.md` | C2-A | 212 | 661 | 76 | 3 | 0 |
 | `html.md` | C2-H | 219 | 976 | 63 | 6 | 87 |
-| `writer.md` | C2-W | 155 | 866 | 74 | 6 | 52 |
+| `writer.md` | C2-W | 156 | 869 | 74 | 6 | 52 |
 | `source-layout.md` | C2-L | 54 | 155 | 8 | 0 | 0 |
 | `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
 | `extensions.md` | C2-X | 87 | 380 | 29 | 0 | 0 |
 | `import-html.md` | C2-M | 104 | 448 | 29 | 1 | 69 |
 | `tooling.md` | C2-T | 83 | 554 | 42 | 0 | 0 |
-| **Total** | | **1,356** | **5,420** | **498** | **40** | **684** |
+| **Total** | | **1,357** | **5,423** | **498** | **40** | **684** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1462,3 +1462,10 @@ CC-8664 and CC-8665 pin [#8557](https://github.com/markup-carve/carve/issues/855
 CC-8655 and CC-8656 pin [#8556](https://github.com/markup-carve/carve/issues/8556), which lists the engines that still differ. carve-php passes both with [carve-php#7708](https://github.com/markup-carve/carve-php/pull/7708). CC-8657 and CC-8658 pin [carve-php#7707](https://github.com/markup-carve/carve-php/issues/7707) and CC-8659 pins [carve-php#7689](https://github.com/markup-carve/carve-php/issues/7689). Every engine passes these three.
 
 CC-8678 and CC-8679 pin [#8564](https://github.com/markup-carve/carve/issues/8564), which lists the engines that still differ. carve-js and carve-rs also end CC-8679 with blank lines ([#8566](https://github.com/markup-carve/carve/issues/8566)). carve-php passes both with [carve-php#7717](https://github.com/markup-carve/carve-php/pull/7717). CC-8680 pins the ruling on [carve-php#7689](https://github.com/markup-carve/carve-php/issues/7689): a strong inside a recorded extension braces the strong around it (C2-W-070). carve-js and carve-rs pass it, and carve-php does with the same pull request.
+
+## Engine gaps from the format entry order ruling of 23 December (#8598)
+
+The maintainer ruling on [carve-php#7729](https://github.com/markup-carve/carve-php/issues/7729) lists the parse findings of `formatWithDiagnostics` in the source order of C2-W-164, with the losses of the writer after them (C2-W-165). Clause cases CC-8716 and CC-8717 pin it, and [#8598](https://github.com/markup-carve/carve/issues/8598) lists the engines that still differ.
+
+- `carve-js` and `carve-rs`: list the findings in the order the parse makes them (CC-8716, CC-8717).
+- `carve-php`: orders by tree path, so two findings of one node keep the order in which they were found (CC-8717).

@@ -1642,6 +1642,8 @@ Reported: `comment-splits-table-row`, severity hint, on line 2, offsets 6 to 10.
 
 **C2-W-164** A lint call lists the entries of its record in source order, so every engine gives them in one sequence. Each entry has a key: the start of the range of each include node of its `includedBy` chain, from the input inward (C2-N-063), then the start of its own range in its file. Keys compare start by start, as byte offsets; where one key is the beginning of another, the shorter comes first, so the entries of an include node come before the entries of the file it reads. Entries with the same key are ordered by code, in code-point order, then by the end of their range, the earlier first. An entry without a range comes after those with one, and entries alike in all of this keep the order of the run. So for `::: note Title`, `body`, `:::`, a blank line, `{#x}` and `{{ missing.txt }}` with no include resolver, `fence-title-syntax` at 1:10 comes first, then `include-attributes-unused` and `include-no-resolver`, both at 5:1 (C2-N-003, C2-N-085).
 
+**C2-W-165** `formatWithDiagnostics` lists the findings of the parse first, by the key and the tie order that C2-W-164 gives the entries of a lint record, then the losses of the writer, in source order as well. So a `duplicate-id` at line 4 comes before a `fence-title-syntax` at line 7, and a `field-unspellable` at line 1 comes after both. The rule covers this call only: it does not state the order in which `parseWithDiagnostics` lists its entries.
+
 ### Rules stated as data
 
 **C2-W-139** A row of `data/lint-rules.json` that `data/lint-model.json` lists states its trigger, its range and the choice of its message as data over one shared line model, and an engine runs it from that file, by an interpreter or by code generated from it. The data row and the catalog row say the same. Where they give different results for an input, the catalog row and the clauses it cites decide (C2-W-106, C2-W-107), and the data row is a defect. A row the file does not list keeps its engine code, and where its catalog row has `hand_written`, that field names the fact the rule needs that the line model does not give.
@@ -1763,8 +1765,8 @@ Totals over the 82 clauses: 28 ported, 8 simplified, 6 removed, 40 out of scope.
 | The sidecar | 6 | 0 | 0 | 1 |
 | Escaping | 17 | 0 | 2 | 1 |
 | `carve fmt` | 3 | 0 | 3 | 2 |
-| Diagnostics and lint | 26 | 0 | 0 | 3 |
+| Diagnostics and lint | 27 | 0 | 0 | 3 |
 | Plus attachment | 3 | 0 | 0 | 0 |
-| **Total** | **155** | **6** | **7** | **45** |
+| **Total** | **156** | **6** | **7** | **45** |
 
-The document has 155 clauses, 6 of them marked with the word "Exception", and 52 examples, 7 generated and 45 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.
+The document has 156 clauses, 6 of them marked with the word "Exception", and 52 examples, 7 generated and 45 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.
