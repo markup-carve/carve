@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T02:59:13.109Z",
+  "generatedAt": "2026-12-23T03:31:18.418Z",
   "engineHeads": {
-    "carve-js": "2a56cf5e14d8ba6cd37f080cbb9865b7021d5c9a",
+    "carve-js": "357c456c009aea163e0333e4a4c28c1699dc3757",
     "carve-php": "0559092ddfdce258c206fc929f16ca9d129bc44a",
     "carve-rs": "cc43c7daf71b35521f921957f754b791636f94a0"
   },
@@ -53,10 +53,10 @@
       },
       "write": {
         "pass": 240,
-        "fail": 8,
+        "fail": 9,
         "unsupported": 0,
-        "total": 248,
-        "rate": 96.77
+        "total": 249,
+        "rate": 96.39
       },
       "parse": {
         "pass": 282,
@@ -73,11 +73,11 @@
         "rate": 100
       },
       "lint": {
-        "pass": 1050,
-        "fail": 2,
+        "pass": 1063,
+        "fail": 1,
         "unsupported": 0,
-        "total": 1052,
-        "rate": 99.81
+        "total": 1064,
+        "rate": 99.91
       },
       "tree": {
         "pass": 865,
@@ -101,11 +101,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 186,
-        "fail": 2,
+        "pass": 185,
+        "fail": 3,
         "unsupported": 0,
         "total": 188,
-        "rate": 98.94
+        "rate": 98.4
       },
       "upgrade": {
         "pass": 3100,
@@ -145,11 +145,11 @@
         "rate": 99.74
       },
       "write": {
-        "pass": 243,
+        "pass": 244,
         "fail": 5,
         "unsupported": 0,
-        "total": 248,
-        "rate": 97.98
+        "total": 249,
+        "rate": 97.99
       },
       "parse": {
         "pass": 282,
@@ -166,10 +166,10 @@
         "rate": 100
       },
       "lint": {
-        "pass": 1050,
+        "pass": 1062,
         "fail": 2,
         "unsupported": 0,
-        "total": 1052,
+        "total": 1064,
         "rate": 99.81
       },
       "tree": {
@@ -232,11 +232,11 @@
         "rate": 99.74
       },
       "write": {
-        "pass": 245,
+        "pass": 246,
         "fail": 3,
         "unsupported": 0,
-        "total": 248,
-        "rate": 98.79
+        "total": 249,
+        "rate": 98.8
       },
       "parse": {
         "pass": 283,
@@ -253,11 +253,11 @@
         "rate": 100
       },
       "lint": {
-        "pass": 1045,
-        "fail": 7,
+        "pass": 1054,
+        "fail": 10,
         "unsupported": 0,
-        "total": 1052,
-        "rate": 99.33
+        "total": 1064,
+        "rate": 99.06
       },
       "tree": {
         "pass": 865,
