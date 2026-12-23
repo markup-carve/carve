@@ -150220,10 +150220,12 @@
   {
    "id": "CC-8563",
    "clauses": [
+    "C2-X-023",
+    "C2-W-006",
     "C2-W-117"
    ],
-   "why": "C2-W-117: reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
-   "summary": "no field is reported inside a fallback that the source does not hold (carve#8505)",
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`. C2-W-006: The test is made on the emitted bytes of the whole output. C2-W-117: reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a source behind a letter does not read back, so the fallback is written with the loss of its field (carve#8532)",
    "kind": "write",
    "tree": {
     "type": "document",
@@ -150275,11 +150277,16 @@
    },
    "options": {},
    "expected": {
-    "carve": "A:wiki[a]B\n",
+    "carve": "AdifferentB\n",
     "diagnostics": [
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/fallback/0/lang",
       "channel": "render-loss"
      }
     ],
@@ -150291,10 +150298,12 @@
   {
    "id": "CC-8566",
    "clauses": [
+    "C2-X-023",
+    "C2-W-006",
     "C2-W-117"
    ],
-   "why": "C2-W-117: No such loss is silent.",
-   "summary": "an extension source behind a letter does not read back and is reported (carve-php#7670)",
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`. C2-W-006: The test is made on the emitted bytes of the whole output. C2-W-117: No such loss is silent.",
+   "summary": "an extension source behind a letter does not read back, so the fallback is written and reported (carve-php#7670, carve#8532)",
    "kind": "write",
    "tree": {
     "type": "document",
@@ -150345,6 +150354,7 @@
    },
    "options": {},
    "expected": {
+    "carve": "AdifferentB\n",
     "diagnostics": [
      {
       "code": "structure-unspellable",
@@ -150420,10 +150430,12 @@
   {
    "id": "CC-8568",
    "clauses": [
+    "C2-X-049",
+    "C2-W-006",
     "C2-W-117"
    ],
-   "why": "C2-W-117: No such loss is silent.",
-   "summary": "an extension source behind a letter is reported by a writer with its matcher (carve-php#7670)",
+   "why": "C2-X-049: A writer with a source record that does not parse and transform back to an equal extension node writes the fallback and reports `structure-unspellable`. C2-W-006: The test is made on the emitted bytes of the whole output. C2-W-117: No such loss is silent.",
+   "summary": "a writer with the matcher writes the fallback for an extension source behind a letter (carve-php#7670, carve#8532)",
    "kind": "write",
    "tree": {
     "type": "document",
@@ -150474,6 +150486,7 @@
     ]
    },
    "expected": {
+    "carve": "Aa\n",
     "diagnostics": [
      {
       "code": "structure-unspellable",
