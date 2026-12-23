@@ -152551,6 +152551,303 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8640",
+   "clauses": [
+    "C2-I-024",
+    "C2-I-074"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "an image inside an image that forms in one pass only (carve-js#6754)",
+   "input": "![[^a %%]\n![b %%](v)\n](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p><img src=\"u\" alt=\"[^a %%]\n![b %%](v)\n\"></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "u",
+        "alt": "[^a %%]\n![b %%](v)\n"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8641",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "percent signs in the alt text before a bracket that a note took (#8544)",
+   "input": "![^[ %%[^]]][]\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![^[ %%[^]]][]</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "key": "^[ %%[^]]",
+        "namespace": "link",
+        "refForm": "collapsed",
+        "alt": "^[ %%[^]]"
+       }
+      ],
+      "role": "image"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8642",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "percent signs in the alt text before a note that settles as text on the next line (#8544)",
+   "input": "![ %%^[\n[^][^][]\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![ %%^[\n[^][^][]</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "key": "%%^[ [^][^",
+        "namespace": "link",
+        "refForm": "collapsed",
+        "alt": " %%^[\n[^][^"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8643",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "percent signs in the alt text before a note that settles as text (#8544)",
+   "input": "![ %%^[[^][^][]\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![ %%^[[^][^][]</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "key": "%%^[[^][^",
+        "namespace": "link",
+        "refForm": "collapsed",
+        "alt": " %%^[[^][^"
+       }
+      ],
+      "role": "image"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8644",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "percent signs in a footnote label of the alt text (#8550)",
+   "input": "![a [^ %% b] c](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<img src=\"u\" alt=\"a [^ %% b] c\">",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "u",
+        "alt": "a [^ %% b] c"
+       }
+      ],
+      "role": "image"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8645",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "percent signs in a reference label of the alt text (#8550)",
+   "input": "![a [x][k[ %% ] c](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<img src=\"u\" alt=\"a [x][k[ %% ] c\">",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "u",
+        "alt": "a [x][k[ %% ] c"
+       }
+      ],
+      "role": "image"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8646",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "percent signs in a label in a note of the alt text (#8550)",
+   "input": "![^[ %[^ %%]]][]\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![^[ %[^ %%]]][]</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "key": "^[ %[^ %%]]",
+        "namespace": "link",
+        "refForm": "collapsed",
+        "alt": "^[ %[^ %%]]"
+       }
+      ],
+      "role": "image"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8647",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "a label in alt text takes the bracket that would close the image, so no image forms (#8550)",
+   "input": "![a [^ %% ](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![a [^</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "![a [^"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "](u)"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8648",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "no comment starts in the label: percent signs in a footnote label of the alt text (#8550)",
+   "kind": "lint",
+   "input": "![a [^ %% b] c](u)\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8649",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "no comment starts in the label: percent signs in a reference label of the alt text (#8550)",
+   "kind": "lint",
+   "input": "![a [x][k[ %% ] c](u)\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8650",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "no comment starts in the label: percent signs in a label in a note of the alt text (#8550)",
+   "kind": "lint",
+   "input": "![^[ %[^ %%]]][]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ],
+    "diagnostics": [
+     {
+      "code": "unresolved-reference-link",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
