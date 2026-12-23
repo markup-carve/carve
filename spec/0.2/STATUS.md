@@ -1446,3 +1446,7 @@ CC-8573 pins [#8440](https://github.com/markup-carve/carve/issues/8440), CC-8574
 CC-8582 to CC-8587 pin [#8535](https://github.com/markup-carve/carve/issues/8535) as ruled there: case eight of C2-W-125 applies where the pending `^[` lets the caret pair of the link form, as for `[^](u)`, and not to the link text `^b`: behind a pending `^[`, `[^b](u)` is still no link. CC-8588 pins [#8536](https://github.com/markup-carve/carve/issues/8536). CC-8620 pins the pending note that no closer ends early: the kind of a later bracket reaches its opener, so the lone caret behind it takes a backslash as well. Both tickets list the engines that still differ. carve-rs changes with [carve-rs#6175](https://github.com/markup-carve/carve-rs/pull/6175).
 
 CC-8627 and CC-8628 pin [#8514](https://github.com/markup-carve/carve/issues/8514). CC-8629 pins the input of [#8521](https://github.com/markup-carve/carve/issues/8521) that its ruling keeps. carve-js passes all three; carve-php passes them with [carve-php#7701](https://github.com/markup-carve/carve-php/pull/7701).
+
+## Engine gaps for text beside a lost node
+
+CC-8655 and CC-8656 pin [#8556](https://github.com/markup-carve/carve/issues/8556), which lists the engines that still differ. carve-php passes both with [carve-php#7708](https://github.com/markup-carve/carve-php/pull/7708). CC-8657 and CC-8658 pin [carve-php#7707](https://github.com/markup-carve/carve-php/issues/7707) and CC-8659 pins [carve-php#7689](https://github.com/markup-carve/carve-php/issues/7689). Every engine passes these three.
