@@ -1,7 +1,7 @@
 // The pure half of the 0.2 nightly fuzz: generators, agreement, reduction and the issue plan.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { agreementPattern, DEEP, fence, formatComparisonKey, formatFindingOutput, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses } from '../scripts/lib/fuzz-nightly-gen.mjs'
+import { agreementPattern, DEEP, fence, formatComparisonKey, formatFindingOutput, lineOf, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses } from '../scripts/lib/fuzz-nightly-gen.mjs'
 import { findingsOf, issueBody, issueTitle, plan, SIGNATURE_MARKER, signaturesIn } from '../scripts/lib/fuzz-nightly-issues.mjs'
 
 test('a seed gives the same inputs', () => {
@@ -23,6 +23,15 @@ test('mutants and generated shapes are well-formed strings', () => {
 test('noise never splits a surrogate pair', () => {
   const r = rng(91124303)
   for (let i = 0; i < 2000; i++) assert.equal(noise('\u{1F600}\u{1F600}x\n', r).isWellFormed(), true)
+})
+
+test('a line of a finding ends at LF, never at a lone CR (C2-B-010)', () => {
+  const lineAt = (source, needle) => lineOf(source, Buffer.byteLength(source.slice(0, source.indexOf(needle))))
+  assert.equal(lineAt('a\rb\n\n[x][y]\n', '[x]'), 3)
+  assert.equal(lineAt('a\r\nb\r\n[x][y]\r\n', '[x]'), 3)
+  assert.equal(lineAt('\r\r\nb\n--', '--'), 3)
+  assert.equal(lineAt('\u00e9\u{1F600}\r\n[x][y]\n', '[x]'), 2)
+  assert.equal(lineOf('[x][y]\n', 0), 1)
 })
 
 test('agreement groups the participants by equal output', () => {

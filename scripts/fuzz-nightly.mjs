@@ -24,7 +24,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  agreementPattern, dateSeed, DEEP, family, formatComparisonKey, formatFindingOutput, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses,
+  agreementPattern, dateSeed, DEEP, family, formatComparisonKey, formatFindingOutput, lineOf, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses,
 } from './lib/fuzz-nightly-gen.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -131,10 +131,6 @@ const semantic = value => {
     .filter(([k]) => !['pos', 'segments', 'srcByteLength'].includes(k) && !skipped?.has(k))
     .map(([k, v]) => [k, semantic(v)]))
 }
-const lineOf = (source, offset) => {
-  const prefix = Buffer.from(source, 'utf8').subarray(0, offset).toString('utf8')
-  return prefix.split(/\r\n|\r|\n/).length
-}
 // The root astVersion is the engine's tree contract (C2-A-014), the same for every input: it is compared once per
 // run (`contracts`), so one engine still on an older contract does not split every tree.
 const treeKey = tree => {
@@ -142,7 +138,7 @@ const treeKey = tree => {
   return { contract: astVersion, key: JSON.stringify(sortKeys(rest)) }
 }
 const findingKeys = (source, diagnostics) => (diagnostics ?? [])
-  .map(d => `${d.code}@${d.line ?? (d.range ? lineOf(source, d.range.startOffset) : '?')}`).sort()
+  .map(d => `${d.code}@${d.range ? lineOf(source, d.range.startOffset) : '?'}`).sort()
 
 /** One engine's view of one input: a value per comparison target. */
 function viewOf(engine, input, [parse, render, format, lint]) {
