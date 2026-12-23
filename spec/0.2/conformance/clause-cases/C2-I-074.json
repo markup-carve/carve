@@ -662,6 +662,57 @@
     "html": "<p>x^[<a href=\"u\">![^[[^][^]\n![[^] aa</a></p>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8718",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-024: A form that is open at the comment stays open: a matching closer on a later line of the same paragraph closes it, and an opener that never closes is text. C2-I-089: A note that would close only because a caret pair inside it opens is text, and that caret pair is an ordinary bracket.",
+   "summary": "a comment takes the bracket of a caret pair, so the image closes on the next line and its alt text is the source of both lines (#8607)",
+   "kind": "render",
+   "input": "x^[[^[![[^ %%]\n![[^] %%](u)]](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x^[[^[<img src=\"u\" alt=\"[^ %%]\n![[^] %%](u)]\"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8719",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-024: A form that is open at the comment stays open: a matching closer on a later line of the same paragraph closes it, and an opener that never closes is text. C2-I-089: A note that would close only because a caret pair inside it opens is text, and that caret pair is an ordinary bracket.",
+   "summary": "a comment takes a link tail and a bracket, so the image closes on the next line and its alt text is the source of both lines (#8607)",
+   "kind": "render",
+   "input": "x^[![[[^] %%](u)]\n![[^] %% a](u)]](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x^[<img src=\"u\" alt=\"[[^] %%](u)]\n![[^] %% a](u)]\"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8720",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-024: A form that is open at the comment stays open: a matching closer on a later line of the same paragraph closes it, and an opener that never closes is text. C2-I-089: A note that would close only because a caret pair inside it opens is text, and that caret pair is an ordinary bracket.",
+   "summary": "percent signs stay in the image on the first line and start a comment behind the opener on the second (#8607)",
+   "kind": "render",
+   "input": "x^[[![[^] %% ](u)\n![[^][^] %% a]](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x^[[<img src=\"u\" alt=\"[^] %% \">\n![[^][^]</p>"
+   },
+   "from": []
   }
  ]
 }
