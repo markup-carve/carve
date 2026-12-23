@@ -1,0 +1,92 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8716",
+   "clauses": [
+    "C2-W-165",
+    "C2-W-164",
+    "C2-W-103"
+   ],
+   "why": "C2-W-165: `formatWithDiagnostics` lists the findings of the parse first, by the key and the tie order that C2-W-164 gives the entries of a lint record, then the losses of the writer, in source order as well. C2-W-164: Entries with the same key are ordered by code, in code-point order, then by the end of their range, the earlier first. C2-W-103: A parse, a render, a write and a lint run report into one diagnostics record (C2-A-172).",
+   "summary": "format lists the parse findings in source order and the loss of the writer after them (carve#8598)",
+   "kind": "format",
+   "input": "x\r\r\n\n{#x}\na\n\n{#x}\nb\n\n``` php foo=\nx\n```\n",
+   "options": {},
+   "expected": {
+    "carve": "x\r\n\n{#x}\na\n\n{#x}\nb\n\n```php\nx\n```\n",
+    "diagnostics": [
+     {
+      "code": "duplicate-id",
+      "channel": "parse",
+      "path": "/children/2",
+      "range": {
+       "startOffset": 14,
+       "endOffset": 16
+      }
+     },
+     {
+      "code": "fence-title-syntax",
+      "channel": "parse",
+      "path": "/children/3",
+      "range": {
+       "startOffset": 29,
+       "endOffset": 33
+      }
+     },
+     {
+      "code": "field-unspellable",
+      "channel": "render-loss",
+      "path": "/children/0/children/0/value",
+      "range": {
+       "startOffset": 0,
+       "endOffset": 2
+      }
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8717",
+   "clauses": [
+    "C2-W-165",
+    "C2-W-164"
+   ],
+   "why": "C2-W-165: `formatWithDiagnostics` lists the findings of the parse first, by the key and the tie order that C2-W-164 gives the entries of a lint record, then the losses of the writer, in source order as well. C2-W-164: Each entry has a key: ... the start of its own range in its file.",
+   "summary": "format lists two findings of one fence by where they start (carve#8598)",
+   "kind": "format",
+   "input": "``` php foo=\nx\n",
+   "options": {},
+   "expected": {
+    "carve": "```php\nx\n```\n",
+    "diagnostics": [
+     {
+      "code": "unclosed-code-fence",
+      "channel": "parse",
+      "path": "/children/0",
+      "range": {
+       "startOffset": 0,
+       "endOffset": 14
+      }
+     },
+     {
+      "code": "fence-title-syntax",
+      "channel": "parse",
+      "path": "/children/0",
+      "range": {
+       "startOffset": 8,
+       "endOffset": 12
+      }
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}
