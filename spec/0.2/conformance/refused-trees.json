@@ -11177,6 +11177,68 @@
      }
     ]
    }
+  },
+  {
+   "id": "extension-in-fallback",
+   "clauses": [
+    "C2-X-022"
+   ],
+   "reason": "an extension node inside a span of a qualified fallback, which is core content (carve-php#7693)",
+   "refusedBy": "reader",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "span",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           },
+           {
+            "type": "inline_extension",
+            "name": "wiki",
+            "children": [
+             {
+              "type": "text",
+              "value": "b"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a"
+        }
+       }
+      ]
+     }
+    ]
+   }
   }
  ]
 }
