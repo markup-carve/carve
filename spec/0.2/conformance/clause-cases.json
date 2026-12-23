@@ -151764,6 +151764,50 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8620",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125",
+    "C2-W-090"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-125: and the caret of link text `^a` in `[\\^a](/u)`",
+   "summary": "a pending text note that no closer ends early takes the backslash of a kind reported behind its lone caret link (carve#8535)",
+   "kind": "import",
+   "html": "<p>^[<a href=\"u\">^</a> [[^[b]</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^["
+       },
+       {
+        "type": "link",
+        "href": "u",
+        "children": [
+         {
+          "type": "text",
+          "value": "^"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " [[^[b]"
+       }
+      ]
+     }
+    ],
+    "carve": "^\\[[\\^](u) \\[\\[^\\[b]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
