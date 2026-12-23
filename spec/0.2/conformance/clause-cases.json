@@ -152055,6 +152055,120 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8621",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "a comment whose text closes an image starts in no label (carve-php#7695)",
+   "kind": "lint",
+   "input": "![(u)[^a %% b] > %% b][a[b]]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8622",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "a comment in the alt of an image in a cell starts in no label (carve-php#7695)",
+   "kind": "lint",
+   "input": "| a | ![[^a %% b]{# ][a[b]][x]][k [x][q] |\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8623",
+   "clauses": [
+    "C2-B-138",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-B-138: Inside the leaf it stands in the innermost inline node open at its place, and no inline atom spans the line: for an atom that opens before it, such as a code span, a math span, a braced comment or an editorial comment, the content ends at the line, so an opener whose closer stands only on or after it is text (C2-I-017, C2-I-043).",
+   "summary": "a comment alone on its line in what its text makes a braced comment starts in no label (carve-php#7695)",
+   "kind": "lint",
+   "input": "{% [x][k\n%% b]\n%} ^[hi]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8624",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "percent signs in the tooltip of a definition leave the key of an image alone (carve-php#7695)",
+   "kind": "lint",
+   "input": "^[a [^k %% b][a[b]] ![x %% ]\n\n[x %%]: u \"%%\"\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8625",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "a label opens behind an image whose alt takes an earlier comment as source (carve-php#7695)",
+   "kind": "lint",
+   "input": "![x %% ][\n> %% b]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 2,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8626",
+   "clauses": [
+    "C2-B-234",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-B-234: A line that is not indented past the marker ends the label and is read with no label open",
+   "summary": "a comment line that would end the caption as text starts in no label (carve-php#7695)",
+   "kind": "lint",
+   "input": "| a |\n^ [x][k\n%% b]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
   }
 ]
 }
