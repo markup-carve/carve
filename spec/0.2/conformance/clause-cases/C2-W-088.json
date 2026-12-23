@@ -11323,6 +11323,23 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8694",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: take in document order each source-backed leaf block whose subtree does not read back in that output. Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree.",
+   "summary": "a list item under a footnote line keeps its authored plus text bare (carve-php#7725)",
+   "kind": "format",
+   "input": "[^e]: ---->\n- a\n - +\n",
+   "options": {},
+   "expected": {
+    "carve": "[^e]: ---->\n- a\n\n  - +\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
