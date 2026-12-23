@@ -201,6 +201,30 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8723",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010). C2-W-117: No such loss is silent.",
+   "summary": "an escaped arrow stays before a line that loses the CR at its end (carve#8516)",
+   "kind": "format",
+   "input": "\\---->\na\r",
+   "options": {},
+   "expected": {
+    "carve": "\\---->\na\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

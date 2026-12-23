@@ -1463,6 +1463,8 @@ CC-8655 and CC-8656 pin [#8556](https://github.com/markup-carve/carve/issues/855
 
 CC-8678 and CC-8679 pin [#8564](https://github.com/markup-carve/carve/issues/8564), which lists the engines that still differ. carve-js and carve-rs also end CC-8679 with blank lines ([#8566](https://github.com/markup-carve/carve/issues/8566)). carve-php passes both with [carve-php#7717](https://github.com/markup-carve/carve-php/pull/7717). CC-8680 pins the ruling on [carve-php#7689](https://github.com/markup-carve/carve-php/issues/7689): a strong inside a recorded extension braces the strong around it (C2-W-070). carve-js and carve-rs pass it, and carve-php does with the same pull request.
 
+CC-8721 and CC-8722 pin [#8515](https://github.com/markup-carve/carve/issues/8515), CC-8723 [#8516](https://github.com/markup-carve/carve/issues/8516), CC-8724 to CC-8727 [carve-js#6751](https://github.com/markup-carve/carve-js/issues/6751) and CC-8728 to CC-8730 [carve-js#6758](https://github.com/markup-carve/carve-js/issues/6758). carve-js passes them with [carve-js#6795](https://github.com/markup-carve/carve-js/pull/6795). carve-php and carve-rs differ in CC-8724, CC-8725 and CC-8727 ([#8609](https://github.com/markup-carve/carve/issues/8609)).
+
 ## Engine gaps from the format entry order ruling of 23 December (#8598)
 
 The maintainer ruling on [carve-php#7729](https://github.com/markup-carve/carve-php/issues/7729) lists the parse findings of `formatWithDiagnostics` in the source order of C2-W-164, with the losses of the writer after them (C2-W-165). Clause cases CC-8716 and CC-8717 pin it, and [#8598](https://github.com/markup-carve/carve/issues/8598) lists the engines that still differ.

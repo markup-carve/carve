@@ -1108,6 +1108,42 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8721",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-075"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again. C2-W-075: A reference is written with the verbatim text the sidecar records (C2-L-022), including its authored backslashes and without spaces and tabs at the end of a line of it (C2-W-022), when reading that text gives the node the tree holds: the same content, the same `key` and the same form (C2-L-006).",
+   "summary": "a caret line takes its escape beside a collapsed label that keeps its brackets (carve#8515)",
+   "kind": "format",
+   "input": "^ ^[\\][^[ab]][] \\{#a}*x*\n",
+   "options": {},
+   "expected": {
+    "carve": "\\^ ^[\\][^[ab]][] \\{#a}*x*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8722",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-075"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again. C2-W-075: A reference is written with the verbatim text the sidecar records (C2-L-022), including its authored backslashes and without spaces and tabs at the end of a line of it (C2-W-022), when reading that text gives the node the tree holds: the same content, the same `key` and the same form (C2-L-006).",
+   "summary": "a caret line takes its escape beside a collapsed label inside a strong (carve#8515)",
+   "kind": "format",
+   "input": "^ ^[\\]*[^[ab]][]*\n",
+   "options": {},
+   "expected": {
+    "carve": "\\^ ^[\\]*[^[ab]][]*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
