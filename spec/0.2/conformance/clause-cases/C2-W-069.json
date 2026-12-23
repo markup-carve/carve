@@ -610,6 +610,58 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8699",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-117"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position C2-W-117: No such loss is silent.",
+   "summary": "a strong in a flattened small_caps is braced before the letter behind it (carve#8416)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "D"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{*b*}D\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

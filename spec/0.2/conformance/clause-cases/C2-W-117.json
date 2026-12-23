@@ -1494,6 +1494,154 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8700",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the class of an extension without output stays off the code before it (carve-js#6745)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "c"
+       },
+       {
+        "type": "inline_extension",
+        "name": "x.own",
+        "version": "1",
+        "children": [],
+        "fallback": [],
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "extensions": [
+     {
+      "name": "x.own",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`c`\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8701",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the class of an extension without a source is not written behind its fallback text (carve-js#6745)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "x.own",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "extensions": [
+     {
+      "name": "x.own",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "b\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8702",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "an image is kept where no escaped spelling of its alt text reads back (carve-js#6763)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "u",
+        "alt": "[^ %% ] [{#x}] #}"
+       }
+      ],
+      "role": "image"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "![[^ %% ] [{#x}] #}](u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

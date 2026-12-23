@@ -1074,6 +1074,40 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8703",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "a tag in a row with a continuation row is escaped beside an abbreviation definition (carve-js#6733)",
+   "kind": "format",
+   "input": "*[A]: foo\n\n| A <i> |\n+ %% a |\n",
+   "options": {},
+   "expected": {
+    "carve": "*[A]: foo\n\n| A \\<i> |\n+ %% a |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8704",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: as lint runs them on the written source",
+   "summary": "a joined cell keeps the marks that the same cell without a continuation row keeps (carve-js#6736)",
+   "kind": "format",
+   "input": "| _a {_=<a>_} |\n+ more |\n",
+   "options": {},
+   "expected": {
+    "carve": "| _a {_=<a>_} |\n+ more |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
