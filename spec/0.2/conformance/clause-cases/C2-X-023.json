@@ -1,0 +1,1013 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-463",
+   "clauses": [
+    "C2-X-023"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`",
+   "summary": "a writer without the extension writes the div source form of an unknown extension",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "box",
+       "body": "x\n"
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: box\nx\n:::\n",
+    "notReported": [
+     "structure-unspellable"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-464",
+   "clauses": [
+    "C2-X-023"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`",
+   "summary": "a writer without the extension writes the fence source form of an unknown extension",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "fence",
+       "name": "py",
+       "body": "x\n"
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "```py\nx\n```\n",
+    "notReported": [
+     "structure-unspellable"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-465",
+   "clauses": [
+    "C2-X-023"
+   ],
+   "why": "C2-X-023: and otherwise writes the fallback and reports `structure-unspellable`.",
+   "summary": "a source body that is not canonical content is not written and the fallback stands",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "box",
+       "body": "a\n\n\nb\n"
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "f\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-906",
+   "clauses": [
+    "C2-X-023",
+    "C2-X-049"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`. The source form it writes reports no loss: it reads back as that core node, which a reader with the extension claims again, and it is an exception to the equality of C2-W-002. C2-X-049: The test needs the extension's matcher, so it is the test of a writer that has the extension registered; a writer without it follows C2-X-023.",
+   "summary": "a writer without the extension writes the inline source form and reports no loss",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "org.example.foo",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "org.example.foo",
+        "version": "1",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "y"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "foo",
+         "body": "x"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":foo[x]\n",
+    "notReported": [
+     "structure-unspellable"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2968",
+   "clauses": [
+    "C2-X-023",
+    "C2-X-026"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name",
+   "summary": "a writer without the extension writes the title markup of a source record (carve#7558)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [
+        {
+         "type": "text",
+         "value": "The "
+        },
+        {
+         "type": "strong",
+         "children": [
+          {
+           "type": "text",
+           "value": "big"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": " one"
+        }
+       ],
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "The "
+           },
+           {
+            "type": "strong",
+            "children": [
+             {
+              "type": "text",
+              "value": "big"
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "value": " one"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "details",
+       "body": "x\n",
+       "title": "The *big* one"
+      }
+     }
+    ],
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: details \"The *big* one\"\nx\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8368",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where the backslashes of a round keep the tree from reading back, the round is taken back and the text keeps its form before it.",
+   "summary": "Core lint escapes survive a block extension loss (carve#8381)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "org.x.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "_x_ <b>"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "extensions": [
+     {
+      "name": "org.x.box",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\_x_ \\<b>\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8376",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where the backslashes of a round keep the tree from reading back, the round is taken back and the text keeps its form before it.",
+   "summary": "Core lint escapes survive an inline extension loss (carve#8381)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "org.x.box",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "_x_ <b>"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "extensions": [
+     {
+      "name": "org.x.box",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\_x_ \\<b>\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8537",
+   "clauses": [
+    "C2-X-023",
+    "C2-X-049"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`",
+   "summary": "the source of an extension is written beside an unrelated matcher (carve#8460)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "ex.empty",
+        "version": "1",
+        "children": [],
+        "fallback": [],
+        "source": {
+         "form": "inline",
+         "name": "empty",
+         "body": "ok"
+        }
+       }
+      ]
+     }
+    ],
+    "extensions": [
+     {
+      "name": "ex.empty",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "carve": ":empty[ok]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8563",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-006",
+    "C2-W-117"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`. C2-W-006: The test is made on the emitted bytes of the whole output. C2-W-117: reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a source behind a letter does not read back, so the fallback is written with the loss of its field (carve#8532)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "different",
+          "lang": "de"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a"
+        }
+       },
+       {
+        "type": "text",
+        "value": "B"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "AdifferentB\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/fallback/0/lang",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8566",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-006",
+    "C2-W-117"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`. C2-W-006: The test is made on the emitted bytes of the whole output. C2-W-117: No such loss is silent.",
+   "summary": "an extension source behind a letter does not read back, so the fallback is written and reported (carve-php#7670, carve#8532)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "different"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a"
+        }
+       },
+       {
+        "type": "text",
+        "value": "B"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "AdifferentB\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8567",
+   "clauses": [
+    "C2-X-023"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`.",
+   "summary": "a colon before an extension source is escaped so that the source is read (carve-php#7670)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A:"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "different"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "A\\::wiki[a]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8604",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-117"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`. C2-W-117: No such loss is silent.",
+   "summary": "an inline source whose body ends early does not read back, so the fallback is written and reported (carve-js#6746)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a]b"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8637",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-117"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`. C2-W-117: No such loss is silent.",
+   "summary": "a colon before an extension source keeps its escape beside another loss (carve-php#7693)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A:"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "zz"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "b c"
+        }
+       },
+       {
+        "type": "text",
+        "value": " A"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "symbol",
+          "name": "s"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "b c"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "A\\::wiki[b c] A:s:\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/3",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/3/fallback/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8638",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-117"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`. C2-W-117: No such loss is silent.",
+   "summary": "an extension source behind a letter, a comment and an unwritten strong is not read, so the fallback is written (carve-php#7693)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "AD"
+       },
+       {
+        "type": "comment",
+        "form": "braced",
+        "value": "x"
+       },
+       {
+        "type": "strong",
+        "children": []
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "different"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "AD{% x %}different\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/3",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8674",
+   "clauses": [
+    "C2-X-023"
+   ],
+   "why": "C2-X-023: The source form it writes reports no loss: it reads back as that core node, which a reader with the extension claims again, and it is an exception to the equality of C2-W-002.",
+   "summary": "the source form of an unknown extension keeps a space at its end without a loss (carve#8518)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a "
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":wiki[a ]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

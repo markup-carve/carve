@@ -1,0 +1,120 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2348",
+  "clauses": [
+   "C2-N-090",
+   "C2-I-128"
+  ],
+  "why": "C2-N-090: Lookup is global over the expanded tree, so a use may stand before its definition and in another file. C2-I-128: An inline snippet use is `{{`, one or more spaces, `$` and a snippet name (C2-B-236), one or more spaces and `}}`, as `{{ $ver }}`.",
+  "summary": "a use before its definition expands",
+  "kind": "render",
+  "input": "A {{ $v }}.\n\n{$v}: X\n",
+  "options": {},
+  "expected": {
+   "html": "<p>A X.</p>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2365",
+  "clauses": [
+   "C2-N-090"
+  ],
+  "why": "C2-N-090: The first definition of a name wins; each later one stays in the tree, renders nothing and reports `duplicate-snippet` at its name.",
+  "summary": "a use takes the first definition of its name",
+  "kind": "render",
+  "input": "{$v}: X\n\na {{ $v }}\n\n{$v}: Y\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a X</p>",
+   "diagnostics": [
+    {
+     "code": "duplicate-snippet",
+     "line": 5,
+     "column": 2,
+     "endLine": 5,
+     "endColumn": 4
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2366",
+  "clauses": [
+   "C2-N-090"
+  ],
+  "why": "C2-N-090: The first definition of a name wins; each later one stays in the tree, renders nothing and reports `duplicate-snippet` at its name.",
+  "summary": "two definitions before the use: the first wins",
+  "kind": "render",
+  "input": "{$v}: Y\n\n{$v}: Z\n\na {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a Y</p>",
+   "diagnostics": [
+    {
+     "code": "duplicate-snippet",
+     "line": 3,
+     "column": 2,
+     "endLine": 3,
+     "endColumn": 4
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2375",
+  "clauses": [
+   "C2-N-090"
+  ],
+  "why": "C2-N-090: Lookup is global over the expanded tree, so a use may stand before its definition and in another file.",
+  "summary": "a use in an included file finds a definition of the including document",
+  "kind": "render",
+  "input": "{$v}: X\n\n{{ part.crv }}\n",
+  "options": {},
+  "files": {
+   "part.crv": {
+    "text": "A {{ $v }}\n"
+   }
+  },
+  "expected": {
+   "html": "<p>A X</p>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2376",
+  "clauses": [
+   "C2-N-090",
+   "C2-N-093"
+  ],
+  "why": "C2-N-090: and a file the expansion did not take adds none. C2-N-093: A use is not expanded when no definition carries its name (`snippet-unresolved`)",
+  "summary": "a file nothing includes adds no definition",
+  "kind": "render",
+  "input": "{{ $v }}\n",
+  "options": {},
+  "files": {
+   "other.crv": {
+    "text": "{$v}: X\n"
+   }
+  },
+  "expected": {
+   "html": "<p>{{ $v }}</p>",
+   "diagnostics": [
+    {
+     "code": "snippet-unresolved",
+     "line": 1,
+     "column": 1,
+     "endLine": 1,
+     "endColumn": 9
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

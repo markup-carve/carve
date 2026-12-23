@@ -1,0 +1,46 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-831",
+   "clauses": [
+    "C2-B-168"
+   ],
+   "why": "C2-B-168: A line that starts with a pipe and does not end as C2-B-166 says is text: the table ends there, the next row starts a new table, and `table-shaped-paragraph` reports the line.",
+   "summary": "a pipe line without a closing pipe is reported",
+   "kind": "lint",
+   "input": "| a | b\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-shaped-paragraph",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-832",
+   "clauses": [
+    "C2-B-168"
+   ],
+   "why": "C2-B-168: A line that starts with a pipe and does not end as C2-B-166 says is text: the table ends there, the next row starts a new table, and `table-shaped-paragraph` reports the line.",
+   "summary": "a row with a closing pipe is not reported",
+   "kind": "lint",
+   "input": "| a | b |\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "table-shaped-paragraph"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

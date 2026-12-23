@@ -1,0 +1,56 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8548",
+   "clauses": [
+    "C2-B-246",
+    "C2-B-251"
+   ],
+   "why": "C2-B-246: Classify each prospective region line using the continuation prefix of C2-B-251 and the current parse state. The target is the first block opened there. Leading attribute and comment-only lines belong to the region",
+   "summary": "a line of only a quote mark opens a quote as the target of a plus region (carve-js#6740)",
+   "input": "> a\n+\n%% z\n> \n> b\n",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <p>a</p>\n  <blockquote><p>b</p></blockquote>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "z"
+       },
+       {
+        "type": "block_quote",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

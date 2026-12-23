@@ -1,0 +1,323 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1250",
+   "clauses": [
+    "C2-H-204"
+   ],
+   "why": "C2-H-204: An entry whose code is on the list is left out of the record (C2-A-172)",
+   "summary": "an allowed code is left out of the record",
+   "kind": "render",
+   "input": "[a](javascript:x)\n",
+   "options": {
+    "allowLosses": [
+     "destination-denied"
+    ]
+   },
+   "expected": {
+    "html": "<p><a href=\"\">a</a></p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1251",
+   "clauses": [
+    "C2-H-204",
+    "C2-H-130"
+   ],
+   "why": "C2-H-204: so an allowed code alone never makes a render fail",
+   "summary": "an allowed code alone does not fail a strict render",
+   "kind": "render",
+   "input": "[a](javascript:x)\n",
+   "options": {
+    "allowLosses": [
+     "destination-denied"
+    ],
+    "strictLosses": true
+   },
+   "expected": {
+    "html": "<p><a href=\"\">a</a></p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1252",
+   "clauses": [
+    "C2-H-204",
+    "C2-H-130"
+   ],
+   "why": "C2-H-204: counts for neither `strictLosses` (C2-H-130) nor `maxLosses` (C2-H-205)",
+   "summary": "an unallowed loss under strictLosses returns empty HTML and an error record",
+   "kind": "render",
+   "input": "[a](javascript:x)\n\nb `c`{=latex}\n",
+   "options": {
+    "allowLosses": [
+     "destination-denied"
+    ],
+    "strictLosses": true
+   },
+   "expected": {
+    "html": "",
+    "diagnostics": [
+     {
+      "code": "raw-format-dropped",
+      "severity": "error"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "suppressed": 0
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1253",
+   "clauses": [
+    "C2-H-204"
+   ],
+   "why": "C2-H-204: An entry whose code is on the list is left out of the record (C2-A-172)",
+   "summary": "two allowed codes leave the record empty",
+   "kind": "render",
+   "input": "[a](javascript:x)\n\nb `c`{=latex}\n",
+   "options": {
+    "allowLosses": [
+     "destination-denied",
+     "raw-format-dropped"
+    ]
+   },
+   "expected": {
+    "html": "<p><a href=\"\">a</a></p>\n<p>b </p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1254",
+   "clauses": [
+    "C2-H-204"
+   ],
+   "why": "C2-H-204: An entry whose code is on the list is left out of the record (C2-A-172)",
+   "summary": "an allowed code leaves other losses in the record",
+   "kind": "render",
+   "input": "[a](javascript:x)\n\nb `c`{=latex}\n",
+   "options": {
+    "allowLosses": [
+     "raw-format-dropped"
+    ]
+   },
+   "expected": {
+    "html": "<p><a href=\"\">a</a></p>\n<p>b </p>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 5,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1255",
+   "clauses": [
+    "C2-H-204"
+   ],
+   "why": "C2-H-204: The default is the empty list.",
+   "summary": "the empty list is the default and keeps every loss",
+   "kind": "render",
+   "input": "[a](javascript:x)\n",
+   "options": {
+    "allowLosses": []
+   },
+   "expected": {
+    "html": "<p><a href=\"\">a</a></p>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 5,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1256",
+   "clauses": [
+    "C2-H-204",
+    "C2-H-205"
+   ],
+   "why": "C2-H-204: counts for neither `strictLosses` (C2-H-130) nor `maxLosses` (C2-H-205)",
+   "summary": "allowed entries do not use up maxLosses",
+   "kind": "render",
+   "input": "[a](javascript:x)\n\n[b](javascript:y)\n\nb `c`{=latex}\n",
+   "options": {
+    "allowLosses": [
+     "destination-denied"
+    ],
+    "maxLosses": 1
+   },
+   "expected": {
+    "html": "<p><a href=\"\">a</a></p>\n<p><a href=\"\">b</a></p>\n<p>b </p>",
+    "diagnostics": [
+     {
+      "code": "raw-format-dropped",
+      "line": 5,
+      "column": 3,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1257",
+   "clauses": [
+    "C2-H-204"
+   ],
+   "why": "C2-H-204: A value that is no code of that channel is refused with an option error before the render starts.",
+   "summary": "a lint code is no value of allowLosses",
+   "kind": "render",
+   "input": "[a](javascript:x)\n",
+   "options": {
+    "allowLosses": [
+     "markdown-strong-double-star"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/allowLosses"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1258",
+   "clauses": [
+    "C2-H-204"
+   ],
+   "why": "C2-H-204: A value that is no code of that channel is refused with an option error before the render starts.",
+   "summary": "a parse code is no value of allowLosses",
+   "kind": "render",
+   "input": "[a](javascript:x)\n",
+   "options": {
+    "allowLosses": [
+     "include-no-resolver"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/allowLosses"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1259",
+   "clauses": [
+    "C2-H-204"
+   ],
+   "why": "C2-H-204: A value that is no code of that channel is refused with an option error before the render starts.",
+   "summary": "an unknown code is no value of allowLosses",
+   "kind": "render",
+   "input": "[a](javascript:x)\n",
+   "options": {
+    "allowLosses": [
+     "no-such-code"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/allowLosses"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1260",
+   "clauses": [
+    "C2-H-204",
+    "C2-M-082"
+   ],
+   "why": "C2-H-204: The HTML importer reads the option in the same way",
+   "summary": "an allowed importer code does not fail a strict import",
+   "kind": "import",
+   "html": "<p>a<wbr>b</p>",
+   "options": {
+    "allowLosses": [
+     "import-element-dropped"
+    ],
+    "strictLosses": true
+   },
+   "expected": {
+    "carve": "ab\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3288",
+  "clauses": [
+   "C2-H-204",
+   "C2-M-082"
+  ],
+  "why": "C2-H-204: A value that is no code of that channel is refused with an option error before the render starts. C2-H-204: The HTML importer reads the option in the same way",
+  "summary": "an import refuses an unknown allowLosses code",
+  "kind": "import",
+  "html": "<p>a<wbr>b</p>",
+  "options": {
+   "allowLosses": [
+    "no-such-code"
+   ]
+  },
+  "expected": {
+   "refusal": {
+    "error": "CarveOptionError",
+    "path": "/allowLosses"
+   }
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3289",
+  "clauses": [
+   "C2-H-204",
+   "C2-M-082"
+  ],
+  "why": "C2-H-204: A value that is no code of that channel is refused with an option error before the render starts. C2-H-204: The HTML importer reads the option in the same way",
+  "summary": "an import refuses a lint code in allowLosses",
+  "kind": "import",
+  "html": "<p>a<wbr>b</p>",
+  "options": {
+   "allowLosses": [
+    "markdown-strong-double-star"
+   ]
+  },
+  "expected": {
+   "refusal": {
+    "error": "CarveOptionError",
+    "path": "/allowLosses"
+   }
+  },
+  "from": []
+ }
+ ]
+}

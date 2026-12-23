@@ -1,0 +1,92 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-365",
+   "clauses": [
+    "C2-L-006",
+    "C2-W-086",
+    "C2-W-044"
+   ],
+   "why": "C2-L-006: The tree wins. A writer ignores a sidecar fact that contradicts the tree C2-W-044: a decimal list with `)` is written with sequential digits, because a bare `)` is not a marker",
+   "summary": "a bare fact on a list with the parenthesis delimiter is ignored",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "1",
+       "delimiter": ")"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "layout": {
+    "version": 2,
+    "encoding": "utf-8",
+    "source": "1) a\n2) b\n",
+    "lineEndings": "lf",
+    "bom": false,
+    "nodes": [
+     {
+      "path": "/children/0",
+      "startOffset": 0,
+      "endOffset": 9,
+      "bare": true
+     },
+     {
+      "path": "/children/0/children/0",
+      "startOffset": 0,
+      "endOffset": 4
+     },
+     {
+      "path": "/children/0/children/1",
+      "startOffset": 5,
+      "endOffset": 9
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "1) a\n2) b\n"
+   },
+   "from": []
+  }
+ ]
+}

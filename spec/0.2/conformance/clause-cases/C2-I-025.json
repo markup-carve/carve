@@ -1,0 +1,23 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-850",
+   "clauses": [
+    "C2-I-025"
+   ],
+   "why": "C2-I-025: `{%` opens a braced comment that closes at the first `%}` in the content. It may cross line breaks",
+   "summary": "a braced comment closed on a plain continuation line is not reported",
+   "kind": "lint",
+   "input": "a {% b\nc %}\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "unclosed-braced-comment"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

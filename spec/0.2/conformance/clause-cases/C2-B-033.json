@@ -1,0 +1,48 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-060",
+   "clauses": [
+    "C2-B-033",
+    "C2-B-101",
+    "C2-I-043"
+   ],
+   "why": "C2-B-033: Every marker needs one space and at least one further character on its line, so a bare marker and a marker without its space are text.",
+   "summary": "hyphen glued to insert span is no marker",
+   "input": "-{+a+} text",
+   "options": {},
+   "expected": {
+    "html": "<p>-<ins>a</ins> text</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "-"
+       },
+       {
+        "type": "insert",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " text"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:G-S4-c"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1039",
+   "clauses": [
+    "C2-W-066",
+    "C2-L-036"
+   ],
+   "why": "C2-W-066: A table with no rows has an empty head, which is the default, and takes no `header-rows`.",
+   "summary": "a table with no rows is a delimited table with no header-rows",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [],
+      "children": []
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{table}\n```csv\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2242",
+  "clauses": [
+   "C2-W-066",
+   "C2-B-186"
+  ],
+  "why": "C2-W-066: Where the written rows and keys give the tree's head, no `header-rows` is written: `{header-rows=1}` above `|= a |` and `| 1 |` is written without it.",
+  "summary": "fmt drops header-rows where the header marks make the same head",
+  "kind": "format",
+  "input": "{header-rows=1}\n|= a |\n| 1 |\n",
+  "options": {},
+  "expected": {
+   "carve": "|= a |\n| 1 |\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2243",
+  "clauses": [
+   "C2-W-066",
+   "C2-B-186"
+  ],
+  "why": "C2-W-066: A pipe table takes the attribute, the number of rows of its head, 0 included, wherever the rows and keys the writer writes would give, without it, a head other than the tree's. ... A head row that holds a data cell is one such case (C2-B-186)",
+  "summary": "fmt keeps header-rows on a head of data cells",
+  "kind": "format",
+  "input": "{header-rows=1}\n| a |\n| 1 |\n",
+  "options": {},
+  "expected": {
+   "carve": "{header-rows=1}\n| a |\n| 1 |\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2468",
+  "clauses": [
+   "C2-W-066",
+   "C2-W-136",
+   "C2-B-230"
+  ],
+  "why": "C2-W-066: A pipe table takes the attribute, the number of rows of its head, 0 included, wherever the rows and keys the writer writes would give, without it, a head other than the tree's. C2-W-136: Where `attrs` keeps any of `body-rows`, `body-header-rows` or `body-header-cols`, the writer makes none of the three: the lists take effect only beside a `body-rows` that does, and where a value breaks a rule none of the three has an effect (C2-B-230), so a made key would give the kept one an effect or lose its own.",
+  "summary": "fmt keeps an empty body-rows from attrs above a body of a header row and makes header-rows=0 after it",
+  "kind": "format",
+  "input": "{header-rows=0 body-rows}\n|= a |\n",
+  "options": {},
+  "expected": {
+   "carve": "{body-rows header-rows=0}\n|= a |\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2469",
+  "clauses": [
+   "C2-W-066",
+   "C2-B-187"
+  ],
+  "why": "C2-W-066: A pipe table takes the attribute, the number of rows of its head, 0 included, wherever the rows and keys the writer writes would give, without it, a head other than the tree's. C2-B-187: An empty `body-rows` (C2-B-230) is the one exception ... Without `body-rows`, or with a count larger than the number of rows, the head takes its rows as before.",
+  "summary": "fmt keeps header-rows on a head of header rows above an empty body and a foot of header rows",
+  "kind": "format",
+  "input": "{header-rows=1 footer-rows=1 body-rows=0}\n|= a |\n|= b |\n",
+  "options": {},
+  "expected": {
+   "carve": "{header-rows=1 footer-rows=1 body-rows=0}\n|= a |\n|= b |\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2470",
+  "clauses": [
+   "C2-W-066",
+   "C2-W-136",
+   "C2-B-230"
+  ],
+  "why": "C2-W-066: A pipe table takes the attribute, the number of rows of its head, 0 included, wherever the rows and keys the writer writes would give, without it, a head other than the tree's. C2-W-136: Where `attrs` keeps any of `body-rows`, `body-header-rows` or `body-header-cols`, the writer makes none of the three: the lists take effect only beside a `body-rows` that does, and where a value breaks a rule none of the three has an effect (C2-B-230), so a made key would give the kept one an effect or lose its own.",
+  "summary": "fmt keeps an invalid body-rows from attrs, keeps the marks of the body's header row and makes header-rows",
+  "kind": "format",
+  "input": "{header-rows=1 body-rows=x}\n|= h |\n|= a |\n| 1 |\n",
+  "options": {},
+  "expected": {
+   "carve": "{body-rows=x header-rows=1}\n|= h |\n|= a |\n| 1 |\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2471",
+  "clauses": [
+   "C2-W-066",
+   "C2-W-136"
+  ],
+  "why": "C2-W-066: A pipe table takes the attribute, the number of rows of its head, 0 included, wherever the rows and keys the writer writes would give, without it, a head other than the tree's. C2-W-136: A table of more than one body, or with an empty body, a body that starts with rows of header cells or a `rowHeadColumns`, is written with `body-rows`, the data rows of each body; with `body-header-rows`, the leading rows of header cells of each body",
+  "summary": "fmt makes body-header-rows beside a made body-rows and no header-rows where the header marks give the head",
+  "kind": "format",
+  "input": "{header-rows=1 body-rows=1 body-header-rows=1}\n|= h |\n|= a |\n| 1 |\n",
+  "options": {},
+  "expected": {
+   "carve": "{body-rows=1 body-header-rows=1}\n|= h |\n| a |\n| 1 |\n"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8209",
+   "clauses": [
+    "C2-W-066",
+    "C2-B-181",
+    "C2-B-226"
+   ],
+   "why": "C2-W-066: and so is an empty cell that is the only cell of the last row, which an empty line would drop (C2-B-226)",
+   "summary": "an unclosed quote as the last record becomes a quoted empty field (carve#8295)",
+   "kind": "format",
+   "input": "{table}\n```csv\n\"",
+   "options": {},
+   "expected": {
+    "carve": "{table}\n```csv\n\"\"\n```\n",
+    "diagnostics": [
+     {
+      "code": "delimited-table-malformed",
+      "severity": "error",
+      "channel": "parse"
+     },
+     {
+      "code": "unclosed-code-fence",
+      "severity": "error",
+      "channel": "parse"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

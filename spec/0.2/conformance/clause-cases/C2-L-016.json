@@ -1,0 +1,159 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-370",
+   "clauses": [
+    "C2-L-016"
+   ],
+   "why": "C2-L-016: `bare` says whether an ordered list was numbered with the bare dot or with written numbers.",
+   "summary": "written numbers record bare false",
+   "kind": "layout",
+   "input": "1. a\n2. b\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 9,
+       "bare": false
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-371",
+   "clauses": [
+    "C2-L-016"
+   ],
+   "why": "C2-L-016: A list that mixes both (C2-B-043) records the form of its first marker",
+   "summary": "a mixed list starting with the bare dot records bare true",
+   "kind": "layout",
+   "input": ". a\n2. b\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 8,
+       "bare": true
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-372",
+   "clauses": [
+    "C2-L-016"
+   ],
+   "why": "C2-L-016: A list that mixes both (C2-B-043) records the form of its first marker, and the formatter writes the whole list in that form.",
+   "summary": "a mixed list starting with a number is formatted with numbers",
+   "kind": "format",
+   "input": "1. a\n. b\n",
+   "options": {},
+   "expected": {
+    "carve": "1. a\n2. b\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-373",
+   "clauses": [
+    "C2-L-016"
+   ],
+   "why": "C2-L-016: A list that mixes both (C2-B-043) records the form of its first marker, and the formatter writes the whole list in that form.",
+   "summary": "a mixed list starting with the bare dot is formatted bare",
+   "kind": "format",
+   "input": ". a\n2. b\n",
+   "options": {},
+   "expected": {
+    "carve": ". a\n. b\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-374",
+   "clauses": [
+    "C2-L-016",
+    "C2-W-044"
+   ],
+   "why": "C2-W-044: A decimal list is written with the numbering form the sidecar records (C2-L-016) C2-L-016: `bare` says whether an ordered list was numbered with the bare dot or with written numbers.",
+   "summary": "the writer keeps written numbers the sidecar records",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "1",
+       "delimiter": "."
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "layout": {
+    "version": 2,
+    "encoding": "utf-8",
+    "source": "1. a\n2. b\n",
+    "lineEndings": "lf",
+    "bom": false,
+    "nodes": [
+     {
+      "path": "/children/0",
+      "startOffset": 0,
+      "endOffset": 9,
+      "bare": false
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "1. a\n2. b\n"
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-047",
+   "clauses": [
+    "C2-I-002"
+   ],
+   "why": "C2-I-002: The test is lexical: a space behind an odd run of backslashes is kept, also inside a form that reads no escapes (C2-I-013).",
+   "summary": "escaped trailing space kept in code span",
+   "input": "`a\\ \nb`",
+   "options": {},
+   "expected": {
+    "html": "<p><code>a\\ \nb</code></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a\\ \nb"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:A-O1-space"
+   ]
+  },
+  {
+   "id": "CC-048",
+   "clauses": [
+    "C2-I-002"
+   ],
+   "why": "C2-I-002: A tab behind a backslash is removed like any other tab at the end of a line.",
+   "summary": "trailing tab after backslash removed in code span",
+   "input": "`a\\\t\nb`",
+   "options": {},
+   "expected": {
+    "html": "<p><code>a\\\nb</code></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a\\\nb"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:A-O1-tab"
+   ]
+  },
+  {
+   "id": "CC-126",
+   "clauses": [
+    "C2-I-002",
+    "C2-I-015"
+   ],
+   "why": "C2-I-002: The test is lexical: a space behind an odd run of backslashes is kept, also inside a form that reads no escapes (C2-I-013).",
+   "summary": "inside a code span the escaped space at the end of a line stays in the value",
+   "input": "`a\\ \nb`",
+   "options": {},
+   "expected": {
+    "html": "<p><code>a\\ \nb</code></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a\\ \nb"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-127",
+   "clauses": [
+    "C2-I-002",
+    "C2-I-010"
+   ],
+   "why": "C2-I-002: The test is lexical: a space behind an odd run of backslashes is kept, also inside a form that reads no escapes (C2-I-013).",
+   "summary": "an escaped backslash before a trailing space leaves a soft break",
+   "input": "a\\\\ \nb",
+   "options": {},
+   "expected": {
+    "html": "<p>a\\\nb</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a\\"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-336",
+   "clauses": [
+    "C2-A-045"
+   ],
+   "why": "C2-A-045: `code_block.value` holds every payload character, the final line break included. A closed fence with one line `a` has the value `\"a\\n\"`, and a closed fence with no line has `\"\"`. Container prefixes and fence delimiters are not payload.",
+   "summary": "code block keeps final break",
+   "input": "```\na\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre><code>a\n</code></pre>",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "a\n"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

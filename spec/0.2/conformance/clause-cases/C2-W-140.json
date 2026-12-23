@@ -1,0 +1,38 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8367",
+   "clauses": [
+    "C2-W-140",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where the backslashes of a round keep the tree from reading back, the round is taken back and the text keeps its form before it.",
+   "summary": "Rollback includes tags when a highlight escape exposes an autolink (carve#8380)",
+   "kind": "format",
+   "input": "<z><a><b> {k=(=x<x:y>}\n<z> end=<a>",
+   "options": {},
+   "expected": {
+    "carve": "\\<z>\\<a><b> {k=(=x<x:y>}\n\\<z> end=\\<a>\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8375",
+   "clauses": [
+    "C2-W-140",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where the backslashes of a round keep the tree from reading back, the round is taken back and the text keeps its form before it.",
+   "summary": "A failed round exposes a brace before later underscore escapes (carve#8380)",
+   "kind": "format",
+   "input": "<z> _a _b {k=<b>{_.x_}",
+   "options": {},
+   "expected": {
+    "carve": "\\<z> \\_a _b {k=<b>{_.x_}\n"
+   },
+   "from": []
+  }
+ ]
+}

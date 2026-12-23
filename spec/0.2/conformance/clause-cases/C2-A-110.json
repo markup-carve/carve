@@ -1,0 +1,58 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-344",
+   "clauses": [
+    "C2-A-110",
+    "C2-B-083",
+    "C2-H-141"
+   ],
+   "why": "C2-A-110: A trailing attribute block on a reference is ordinary `attrs`, resolved or not. The reference node keeps only its own authored attributes. The merge with the attributes of its link definition (C2-I-082) is a resolution result: it is not written into `attrs` and takes no part in equality. C2-B-083: A link definition starts with one line: `[label]:`, one or more spaces, a destination and an optional title, so a label and a colon followed by nothing or only spaces is text. The destination and the title are those of an inline link tail (C2-I-067, C2-I-068), except that the destination holds at least one character: a run without whitespace, then optionally exactly one space and a title in double or in single quotes, then optionally exactly one space and one valid attribute block (C2-I-028), then only spaces and tabs. So `[a]: /u 'T'` has a title, `[a]: /u {.c}` carries the class `c` (C2-B-106), in `[a]: /u\"T\"` and in `[a]: \"T\"` the quotes are part of the destination, and `[a]: /u  \"T\"` with two spaces is text. The label does not start with `^`: that shape is tested first and is a footnote definition (C2-B-082). C2-H-141: The attributes of a link definition are merged into every link and image that resolves through it. The classes of the definition come first and the classes of the reference follow. An id and a key of the reference win over those of the definition. The keys of the definition that the reference does not carry come first, in the definition's order, then the keys of the reference in its order: a definition `{j=2 k=1}` and a reference `{m=4 j=3}` give `k=\"1\" m=\"4\" j=\"3\"`.",
+   "summary": "reference keeps own attributes; definition attributes merge only on render",
+   "input": "[x][r]{.use}\n\n[r]: /u {.def}",
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"/u\" class=\"def use\">x</a></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "r",
+        "namespace": "link",
+        "refForm": "full",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "use"
+         ]
+        },
+        "href": "/u"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "r",
+      "namespace": "link",
+      "href": "/u",
+      "attrs": {
+       "classes": [
+        "def"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

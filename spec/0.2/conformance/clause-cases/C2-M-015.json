@@ -1,0 +1,24 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2822",
+   "clauses": [
+    "C2-M-015",
+    "C2-H-043"
+   ],
+   "why": "C2-M-015: Text in inline content is kept as it stands, except for the rules of the section \"Whitespace\". Each line feed in it is a `soft_break`. C2-H-043: Every line break in it is `<br>`.",
+   "summary": "a line feed inside a line-block stanza ends the line, as CC-2797 spells it, and the import is no loss (carve#7411)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>z\ny</p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\nz\ny\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

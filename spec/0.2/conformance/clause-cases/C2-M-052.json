@@ -1,0 +1,179 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2010",
+   "clauses": [
+    "C2-M-052",
+    "C2-M-020"
+   ],
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "summary": "a line break in an attribute value of an HTML span is a space (carve#7519)",
+   "kind": "import",
+   "html": "<p><span title=\"a\nb\">[ x</span></p>",
+   "options": {},
+   "expected": {
+    "carve": "[\\[ x]{title=\"a b\"}\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 4
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2011",
+   "clauses": [
+    "C2-M-052",
+    "C2-M-020"
+   ],
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "summary": "a line break in an attribute value of an HTML paragraph is a space on the attribute line (carve#7519)",
+   "kind": "import",
+   "html": "<p title=\"a\nb\">x</p>",
+   "options": {},
+   "expected": {
+    "carve": "{title=\"a b\"}\nx\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2934",
+   "clauses": [
+    "C2-M-052",
+    "C2-M-020"
+   ],
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "summary": "a line break in an HTML id is a space (carve#7519)",
+   "kind": "import",
+   "html": "<p id=\"a\nb\">x</p>",
+   "options": {},
+   "expected": {
+    "carve": "{id=\"a b\"}\nx\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2935",
+   "clauses": [
+    "C2-M-052",
+    "C2-M-020"
+   ],
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "summary": "two HTML attribute values with line breaks are reported one by one (carve#7519)",
+   "kind": "import",
+   "html": "<p>x <span data-a=\"a\nb\" data-b=\"c\n\nd\">t</span></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t]{data-a=\"a b\" data-b=\"c  d\"}\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 6
+     },
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2936",
+   "clauses": [
+    "C2-M-052",
+    "C2-M-020"
+   ],
+   "why": "C2-M-052: An attribute block and a code fence opener stand on one line (C2-I-028, C2-B-117), so each line break in the value of a key, an id or the title of a `<pre>` (C2-M-030) is one space, and each such value is reported once with `import-whitespace-normalized`.",
+   "summary": "a line break in the title of an HTML code block is a space (carve#7519)",
+   "kind": "import",
+   "html": "<pre title=\"a\nb\"><code>x</code></pre>",
+   "options": {},
+   "expected": {
+    "carve": "``` \"a b\"\nx\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2948",
+   "clauses": [
+    "C2-M-052",
+    "C2-I-030"
+   ],
+   "why": "C2-M-052: A `lang` whose value is no language tag by C2-I-030, such as `en_US`, is a key as well, since the language part cannot hold it (C2-A-037).",
+   "summary": "a lang that is no language tag is the key lang (carve#7533)",
+   "kind": "import",
+   "html": "<p>x <span lang=\"en_US\">t</span></p>\n<p lang=\"en_US\">y</p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t]{lang=en_US}\n\n{lang=en_US}\ny\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2949",
+   "clauses": [
+    "C2-M-052",
+    "C2-I-030"
+   ],
+   "why": "C2-M-052: A `lang` whose value is no language tag by C2-I-030, such as `en_US`, is a key as well, since the language part cannot hold it (C2-A-037).",
+   "summary": "the key lang stands among the keys, and a language tag stays the language part (carve#7533)",
+   "kind": "import",
+   "html": "<p title=\"t\" lang=\"C.UTF-8\" id=\"i\">x</p>\n<p title=\"t\" lang=\"de-CH\">y</p>",
+   "options": {},
+   "expected": {
+    "carve": "{#i title=t lang=C.UTF-8}\nx\n\n{:de-CH title=t}\ny\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

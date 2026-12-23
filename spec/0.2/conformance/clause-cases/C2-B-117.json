@@ -1,0 +1,49 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-605",
+   "clauses": [
+    "C2-B-117",
+    "C2-B-122",
+    "C2-W-138"
+   ],
+   "why": "C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them. C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "an unquoted title after the fence language is reported",
+   "kind": "parse",
+   "input": "```js b\nx\n```",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 7,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-606",
+   "clauses": [
+    "C2-B-117",
+    "C2-B-122"
+   ],
+   "why": "C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
+   "summary": "a quoted title after the fence language is not reported",
+   "kind": "parse",
+   "input": "```js \"b\"\nx\n```",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "fence-title-syntax"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

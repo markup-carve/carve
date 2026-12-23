@@ -1,0 +1,80 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-3351",
+   "clauses": [
+    "C2-X-086"
+   ],
+   "why": "C2-X-086: The host writes the `html` of a `raw` node unchanged",
+   "summary": "a raw node of a renderer with trustedRaw is written unchanged",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "renderers": {
+     "ex.box": {
+      "output": {
+       "type": "fragment",
+       "children": [
+        {
+         "type": "element",
+         "name": "div",
+         "attributes": [
+          [
+           "id",
+           "w"
+          ]
+         ],
+         "children": [
+          {
+           "type": "raw",
+           "html": "<custom-x data-a=1>ok & fine</custom-x>"
+          }
+         ]
+        }
+       ]
+      },
+      "trustedRaw": true
+     }
+    }
+   },
+   "expected": {
+    "html": "<div id=\"w\"><custom-x data-a=1>ok & fine</custom-x></div>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

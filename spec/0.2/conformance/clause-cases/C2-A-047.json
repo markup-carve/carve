@@ -1,0 +1,39 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-490",
+   "clauses": [
+    "C2-A-047"
+   ],
+   "why": "C2-A-047: A built or imported code block may hold `\"a\"` with no final break, which is a different value from `\"a\\n\"`. A reader does not append a break.",
+   "summary": "a reader keeps a code block value with no final break",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "a"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "tree": {
+     "type": "document",
+     "astVersion": "3.0",
+     "children": [
+      {
+       "type": "code_block",
+       "value": "a"
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

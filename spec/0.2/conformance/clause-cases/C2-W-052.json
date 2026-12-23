@@ -1,0 +1,68 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1605",
+   "clauses": [
+    "C2-W-052"
+   ],
+   "why": "C2-W-052: Only leading frontmatter without attributes and with format `yaml` is written with the bare opener `---`, also when the source named the format.",
+   "summary": "typed metadata: writer later yaml",
+   "kind": "format",
+   "input": "a\n\n---yaml\nk: v\n---\n\nb\n",
+   "options": {},
+   "expected": {
+    "carve": "a\n\n---yaml\nk: v\n---\n\nb\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1606",
+   "clauses": [
+    "C2-W-052"
+   ],
+   "why": "C2-W-052: Only leading frontmatter without attributes and with format `yaml` is written with the bare opener `---`, also when the source named the format.",
+   "summary": "typed metadata: writer leading yaml",
+   "kind": "format",
+   "input": "---\nt: 1\n---\n\nbody\n\n---json\n{}\n---\n",
+   "options": {},
+   "expected": {
+    "carve": "---\nt: 1\n---\n\nbody\n\n---json\n{}\n---\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1607",
+   "clauses": [
+    "C2-W-052"
+   ],
+   "why": "C2-W-052: Only leading frontmatter without attributes and with format `yaml` is written with the bare opener `---`, also when the source named the format.",
+   "summary": "typed metadata: writer keyed",
+   "kind": "format",
+   "input": "## Ch\n\n{#ch1 scope=section}\n---yaml\nauthor: A\n---\n",
+   "options": {},
+   "expected": {
+    "carve": "== Ch\n\n{#ch1 scope=section}\n---yaml\nauthor: A\n---\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8315",
+   "clauses": [
+    "C2-W-052",
+    "C2-W-033",
+    "C2-B-232"
+   ],
+   "why": "C2-W-052: Every other frontmatter block names its format glued to the opener",
+   "summary": "Close the item fence and keep the typed metadata separate (#8349)",
+   "kind": "format",
+   "input": "- ```\n\n---l",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  ```\n\n---l\n---\n"
+   },
+   "from": []
+  }
+ ]
+}

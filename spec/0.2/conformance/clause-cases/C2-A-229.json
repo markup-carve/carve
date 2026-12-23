@@ -1,0 +1,237 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-3318",
+  "clauses": [
+   "C2-A-229"
+  ],
+  "why": "C2-A-229: On each node, a `carve.identity` value under a declaration with version `\"1\"` moves its `id` string to the node's `id` field and leaves `data`; a `data` object left empty is dropped.",
+  "summary": "a contract 2 identity on a heading and its text moves to the core id field",
+  "kind": "migrate",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "extensions": [
+    {
+     "name": "carve.identity",
+     "version": "1",
+     "required": false,
+     "slots": []
+    }
+   ],
+   "children": [
+    {
+     "type": "heading",
+     "level": 1,
+     "data": {
+      "carve.identity": {
+       "id": "h-1"
+      }
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "Title",
+       "data": {
+        "carve.identity": {
+         "id": "t-1"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "Body."
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "id": "h-1",
+      "children": [
+       {
+        "type": "text",
+        "value": "Title",
+        "id": "t-1"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Body."
+       }
+      ]
+     }
+    ]
+   },
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3319",
+  "clauses": [
+   "C2-A-229"
+  ],
+  "why": "C2-A-229: Every `carve.identity` declaration leaves the root and envelope `extensions`; a list left empty is dropped.",
+  "summary": "migration keeps other declared data beside the moved identity",
+  "kind": "migrate",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "extensions": [
+    {
+     "name": "carve.identity",
+     "version": "1",
+     "required": false,
+     "slots": []
+    },
+    {
+     "name": "org.example.note",
+     "version": "1",
+     "required": false,
+     "slots": []
+    }
+   ],
+   "children": [
+    {
+     "type": "paragraph",
+     "data": {
+      "carve.identity": {
+       "id": "p-1"
+      },
+      "org.example.note": {
+       "n": 1
+      }
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "First."
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "org.example.note",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "id": "p-1",
+      "data": {
+       "org.example.note": {
+        "n": 1
+       }
+      },
+      "children": [
+       {
+        "type": "text",
+        "value": "First."
+       }
+      ]
+     }
+    ]
+   },
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3320",
+  "clauses": [
+   "C2-A-229",
+   "C2-A-180"
+  ],
+  "why": "C2-A-229: A `carve.identity` value under another version has no 3.0 reading: migration drops it and reports `migration-loss` at its input path (C2-A-180).",
+  "summary": "an identity value of another version is dropped with a migration loss",
+  "kind": "migrate",
+  "tree": {
+   "type": "document",
+   "astVersion": "2.0",
+   "extensions": [
+    {
+     "name": "carve.identity",
+     "version": "2",
+     "required": false,
+     "slots": []
+    }
+   ],
+   "children": [
+    {
+     "type": "paragraph",
+     "data": {
+      "carve.identity": {
+       "opaque": 12
+      }
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "First."
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "First."
+       }
+      ]
+     }
+    ]
+   },
+   "diagnostics": [
+    {
+     "code": "migration-loss",
+     "channel": "render-loss",
+     "severity": "warning",
+     "path": "/children/0/data/carve.identity"
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

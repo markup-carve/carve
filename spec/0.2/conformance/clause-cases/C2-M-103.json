@@ -1,0 +1,207 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1427",
+  "clauses": [
+   "C2-M-103"
+  ],
+  "why": "C2-M-103: When the parent of that block is a `div`, `li`, `section` or `aside` with an `id` that is not empty, and the parent and its descendants hold exactly one element that the fragment of an anchor names, the parent is the block",
+  "summary": "word takes the LibreOffice note wrapper with its two paragraphs as the note",
+  "kind": "import",
+  "html": "<p>Body sentence one<a class=\"sdfootnoteanc\" name=\"sdfootnote1anc\" href=\"#sdfootnote1sym\"><sup>1</sup></a>\ncontinues.</p>\n<p>Second para<a class=\"sdfootnoteanc\" name=\"sdfootnote2anc\" href=\"#sdfootnote2sym\"><sup>2</sup></a>\nends.</p>\n<div id=\"sdfootnote1\"><p class=\"sdfootnote\"><a class=\"sdfootnotesym\" name=\"sdfootnote1sym\" href=\"#sdfootnote1anc\">1</a>The\n first note body.</p>\n</div>\n<div id=\"sdfootnote2\"><p class=\"sdfootnote\"><a class=\"sdfootnotesym\" name=\"sdfootnote2sym\" href=\"#sdfootnote2anc\">2</a>Note\n two para one.</p>\n <p class=\"sdfootnote\">Note two para two.</p>\n</div>",
+  "options": {
+   "adapter": "word"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Body sentence one"
+      },
+      {
+       "key": "1",
+       "namespace": "footnote",
+       "type": "footnote_ref"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "continues."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Second para"
+      },
+      {
+       "key": "2",
+       "namespace": "footnote",
+       "type": "footnote_ref"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "ends."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "attrs": {
+        "classes": [
+         "sdfootnote"
+        ]
+       },
+       "children": [
+        {
+         "type": "text",
+         "value": "The"
+        },
+        {
+         "type": "soft_break"
+        },
+        {
+         "type": "text",
+         "value": "first note body."
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "key": "1",
+     "namespace": "footnote",
+     "type": "footnote"
+    },
+    {
+     "children": [
+      {
+       "attrs": {
+        "classes": [
+         "sdfootnote"
+        ]
+       },
+       "children": [
+        {
+         "type": "text",
+         "value": "Note"
+        },
+        {
+         "type": "soft_break"
+        },
+        {
+         "type": "text",
+         "value": "two para one."
+        }
+       ],
+       "type": "paragraph"
+      },
+      {
+       "attrs": {
+        "classes": [
+         "sdfootnote"
+        ]
+       },
+       "children": [
+        {
+         "type": "text",
+         "value": "Note two para two."
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "key": "2",
+     "namespace": "footnote",
+     "type": "footnote"
+    }
+   ],
+   "carve": "Body sentence one[^1]\ncontinues.\n\nSecond para[^2]\nends.\n\n[^1]: {.sdfootnote}\n  The\n  first note body.\n\n[^2]: {.sdfootnote}\n  Note\n  two para one.\n\n  {.sdfootnote}\n  Note two para two.\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1429",
+  "clauses": [
+   "C2-M-103"
+  ],
+  "why": "C2-M-103: An anchor whose block contains it, or that finds no such element below the `<body>`, has no block.",
+  "summary": "word binds no note whose block would be the whole document",
+  "kind": "import",
+  "html": "<span id=\"x\">loose target</span><p>Body<a href=\"#x\" class=\"footnote-ref\" id=\"rx\"><sup>1</sup></a> tail.</p>",
+  "options": {
+   "adapter": "word"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "attrs": {
+        "id": "x"
+       },
+       "children": [
+        {
+         "type": "text",
+         "value": "loose target"
+        }
+       ],
+       "type": "span"
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Body"
+      },
+      {
+       "attrs": {
+        "classes": [
+         "footnote-ref"
+        ],
+        "id": "rx"
+       },
+       "children": [
+        {
+         "children": [
+          {
+           "type": "text",
+           "value": "1"
+          }
+         ],
+         "type": "superscript"
+        }
+       ],
+       "href": "#x",
+       "type": "link"
+      },
+      {
+       "type": "text",
+       "value": " tail."
+      }
+     ],
+     "type": "paragraph"
+    }
+   ],
+   "carve": "[loose target]{#x}\n\nBody[{^1^}](#x){#rx .footnote-ref} tail.\n"
+  },
+  "from": []
+ }
+ ]
+}

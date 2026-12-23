@@ -1,0 +1,30 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-375",
+   "clauses": [
+    "C2-L-017"
+   ],
+   "why": "C2-L-017: `fenced` says which of the two quote forms the author wrote.",
+   "summary": "a quote fence records fenced true",
+   "kind": "layout",
+   "input": "::: >\na\n:::\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 11,
+       "fenced": true
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

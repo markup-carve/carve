@@ -1,0 +1,26 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1201",
+   "clauses": [
+    "C2-M-030"
+   ],
+   "why": "C2-M-030: A value that is not empty and does not end with a line feed gets one (C2-A-045).",
+   "summary": "import adds a final line break to code",
+   "kind": "import",
+   "html": "<pre><code>a</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "a\n"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

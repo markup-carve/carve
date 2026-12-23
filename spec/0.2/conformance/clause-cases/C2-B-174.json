@@ -1,0 +1,149 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-081",
+   "clauses": [
+    "C2-B-174",
+    "C2-B-182"
+   ],
+   "why": "C2-B-174: The prefix of a mark that joins is kept for nothing else, and `table-span-marker-attribute` reports a brace block in it",
+   "summary": "alignment marks on a joining span mark set no column",
+   "input": "|= A |={>^} < |\n| a | b |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <thead>\n    <tr><th colspan=\"2\" scope=\"col\">A</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ],
+            "colspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-833",
+   "clauses": [
+    "C2-B-174",
+    "C2-W-138"
+   ],
+   "why": "C2-B-174: `table-span-marker-attribute` reports a brace block in it, and a header mark on it that does not make its row a head row, as on `|= ^ |` below `| a |`. C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "a header mark on a joining row span mark below a data row is reported",
+   "kind": "lint",
+   "input": "| a |\n|= ^ |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-span-marker-attribute",
+      "line": 2,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-834",
+   "clauses": [
+    "C2-B-174"
+   ],
+   "why": "C2-B-174: `table-span-marker-attribute` reports a brace block in it, and a header mark on it that does not make its row a head row, as on `|= ^ |` below `| a |`.",
+   "summary": "a row span mark with no prefix is not reported",
+   "kind": "lint",
+   "input": "| a |\n| ^ |\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "table-span-marker-attribute"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

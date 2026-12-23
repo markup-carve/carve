@@ -1,0 +1,30 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-581",
+   "clauses": [
+    "C2-T-036"
+   ],
+   "why": "C2-T-036: and with status 2 and the category `ast-json-invalid` for an input it cannot read as a tree",
+   "summary": "migrate-ast of text that is no JSON is ast-json-invalid",
+   "kind": "cli",
+   "files": {
+    "t.json": {
+     "text": "not json\n"
+    }
+   },
+   "args": [
+    "migrate-ast",
+    "t.json"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "ast-json-invalid"
+   },
+   "from": []
+  }
+ ]
+}

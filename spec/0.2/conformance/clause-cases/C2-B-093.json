@@ -1,0 +1,21 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1189",
+   "clauses": [
+    "C2-B-093"
+   ],
+   "why": "C2-B-093: Glued brace blocks merge into one.",
+   "summary": "glued item attributes merge",
+   "kind": "render",
+   "input": "-{.a}{.b} x",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li class=\"a b\">x</li>\n</ul>"
+   },
+   "from": []
+  }
+ ]
+}

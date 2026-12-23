@@ -1,0 +1,47 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1164",
+   "clauses": [
+    "C2-B-059"
+   ],
+   "why": "Catalog deprecated-continuation-marker: a plus spelling in a document that declares Carve 0.1 or has the upgrade option, whose 0.2 reading differs from its 0.1 continuation reading; excludes effective plus forms, which receive plus-attach; once per plus, with range on the plus (C2-W-163)",
+   "summary": "marker-line plus selects list-item variant",
+   "kind": "lint",
+   "input": "- +\n",
+   "options": {"upgrade": true},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-continuation-marker",
+      "line": 1,
+      "column": 3,
+      "endLine": 1,
+      "endColumn": 4,
+      "messageWhen": "the `+` is the text of a list item marker line"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1615",
+   "clauses": [
+    "C2-B-059"
+   ],
+   "why": "Catalog deprecated-continuation-marker: a plus spelling in a document that declares Carve 0.1 or has the upgrade option, whose 0.2 reading differs from its 0.1 continuation reading; excludes effective plus forms, which receive plus-attach; once per plus, with range on the plus (C2-W-163)",
+   "summary": "plus after a list marker and quote marks is not a continuation marker",
+   "kind": "lint",
+   "input": "* > > +\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-continuation-marker"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

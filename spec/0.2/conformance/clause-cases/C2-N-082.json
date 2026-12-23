@@ -1,0 +1,70 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-396",
+   "clauses": [
+    "C2-N-082",
+    "C2-L-047"
+   ],
+   "why": "C2-N-082: The nodes in the children of an include have no entries, and the include node has its own entry like any block C2-L-047: The blocks in the children of an expanded include have no entries (C2-N-082).",
+   "summary": "an expanded include has an entry and its children have none",
+   "kind": "layout",
+   "input": "{{ a.crv }}\n",
+   "files": {
+    "a.crv": {
+     "text": "b\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 11,
+       "blankLinesBefore": 0,
+       "blankLinesAfter": 0
+      }
+     ]
+    },
+    "layoutAbsent": {
+     "/children/0/children/0": [
+      "blankLinesBefore",
+      "blankLinesAfter"
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-397",
+   "clauses": [
+    "C2-N-082",
+    "C2-L-055"
+   ],
+   "why": "C2-N-082: and the include node has its own entry like any block, `optionSpelling` included (C2-L-055).",
+   "summary": "an include entry records a quoted option spelling",
+   "kind": "layout",
+   "input": "{{ a.crv @lines:\"1-2\" }}\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 24,
+       "optionSpelling": {
+        "lines": "\"1-2\""
+       }
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

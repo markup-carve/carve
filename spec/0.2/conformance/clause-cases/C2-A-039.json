@@ -1,0 +1,170 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-601",
+   "clauses": [
+    "C2-A-039",
+    "C2-W-138"
+   ],
+   "why": "C2-A-039: For a duplicate id the first node in document order wins, and the producer reports each later one with the rule `duplicate-id`, whatever the node type. C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "a second span with the same authored id is reported at its id attribute",
+   "kind": "parse",
+   "input": "[x]{#a} [y]{#a}",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "duplicate-id",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 13,
+      "endLine": 1,
+      "endColumn": 15
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-602",
+   "clauses": [
+    "C2-A-039",
+    "C2-A-148"
+   ],
+   "why": "C2-A-039: For a duplicate id the first node in document order wins, and the producer reports each later one with the rule `duplicate-id`, whatever the node type. C2-A-148: the opening bracket of a link",
+   "summary": "two spans with different ids are not reported",
+   "kind": "parse",
+   "input": "[x]{#a} [y]{#b}",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "duplicate-id"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1121",
+   "clauses": [
+    "C2-A-039",
+    "C2-T-005"
+   ],
+   "why": "C2-A-039: For a duplicate id the first node in document order wins, and the producer reports each later one with the rule `duplicate-id`, whatever the node type.",
+   "summary": "duplicate id parse diagnostic needs no render profile",
+   "kind": "parse",
+   "input": "{#x}\n# A\n\n{#x}\n# B\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "duplicate-id"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1167",
+   "clauses": [
+    "C2-A-039",
+    "C2-N-058",
+    "C2-W-138"
+   ],
+   "why": "Catalog duplicate-id: a node of any type whose authored `attrs.id` is the id of an earlier node in document order, also when the two stand in different files of an include, once per later node; an id that heading slugging generates is never reported, and an id in the view of an extension node that resolution does not visit is not compared (C2-A-039, C2-N-058) C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "repeated id ranges authored attribute",
+   "kind": "parse",
+   "input": "{#dup}\n# A\n\n{#dup}\n# B",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "duplicate-id",
+      "line": 4,
+      "column": 2,
+      "endLine": 4,
+      "endColumn": 6
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1168",
+   "clauses": [
+    "C2-A-039",
+    "C2-N-058",
+    "C2-W-106"
+   ],
+   "why": "Catalog duplicate-id: a node of any type whose authored `attrs.id` is the id of an earlier node in document order, also when the two stand in different files of an include, once per later node; an id that heading slugging generates is never reported, and an id in the view of an extension node that resolution does not visit is not compared (C2-A-039, C2-N-058) C2-W-106: A row may express that same message as one variant whose `when` is `every finding of this code`; it applies to every finding.",
+   "summary": "duplicate id uses catalog message",
+   "kind": "parse",
+   "input": "{#dup}\n# A\n\n{#dup}\n# B",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "duplicate-id",
+      "line": 4,
+      "column": 2,
+      "endLine": 4,
+      "endColumn": 6,
+      "messageWhen": "every finding of this code"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8408",
+   "clauses": [
+    "C2-A-039",
+    "C2-L-011"
+   ],
+   "why": "C2-A-039: For a duplicate id the first node in document order wins, and the producer reports each later one with the rule `duplicate-id`, whatever the node type.",
+   "summary": "An id in an inline note stands before the same id behind the note (carve-js#6696)",
+   "kind": "lint",
+   "input": "^[[]{#a}][]{#a}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "duplicate-id",
+      "line": 1,
+      "column": 13
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8409",
+   "clauses": [
+    "C2-A-039",
+    "C2-L-011"
+   ],
+   "why": "C2-A-039: For a duplicate id the first node in document order wins, and the producer reports each later one with the rule `duplicate-id`, whatever the node type.",
+   "summary": "An id in an unused footnote definition stands before the same id in a later paragraph (carve-js#6696)",
+   "kind": "lint",
+   "input": "[^n]: []{#a}\n\n[]{#a}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unused-footnote-definition",
+      "line": 1,
+      "column": 1
+     },
+     {
+      "code": "duplicate-id",
+      "line": 3,
+      "column": 4
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

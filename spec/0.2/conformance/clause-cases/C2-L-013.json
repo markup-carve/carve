@@ -1,0 +1,43 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-366",
+   "clauses": [
+    "C2-L-013",
+    "C2-L-020"
+   ],
+   "why": "C2-L-013: A node whose source is not one contiguous range, such as a cell joined from continuation rows, has an entry whose range runs from the start of its first piece to the end of its last. C2-L-020: `offset`, the UTF-8 byte offset behind that space in the node's value, where the fragment starts.",
+   "summary": "a joined cell spans its pieces and records its wrap",
+   "kind": "layout",
+   "input": "| a |\n+ b |\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 11,
+       "continuationLines": 1
+      },
+      {
+       "path": "/children/0/children/0/children/0/children/0",
+       "startOffset": 1,
+       "endOffset": 10,
+       "wraps": [
+        {
+         "line": 1,
+         "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+         "offset": 2
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

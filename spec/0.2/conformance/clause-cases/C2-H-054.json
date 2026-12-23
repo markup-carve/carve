@@ -1,0 +1,74 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-653",
+   "clauses": [
+    "C2-H-054",
+    "C2-H-052"
+   ],
+   "why": "C2-H-054: Raw content in any other format renders nothing in HTML and is reported as the render loss `raw-format-dropped`. C2-H-052: The escaped form is not a render loss.",
+   "summary": "a raw span in the latex format is dropped and reported",
+   "kind": "render",
+   "input": "`x`{=latex}",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "raw-format-dropped",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-654",
+   "clauses": [
+    "C2-H-054",
+    "C2-H-052"
+   ],
+   "why": "C2-H-054: Raw content in any other format renders nothing in HTML and is reported as the render loss `raw-format-dropped`. C2-H-052: The escaped form is not a render loss.",
+   "summary": "a raw html span is escaped with rawHtml off and is no render loss",
+   "kind": "render",
+   "input": "`x`{=html}",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "raw-format-dropped"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1172",
+   "clauses": [
+    "C2-H-054",
+    "C2-H-132",
+    "C2-W-106"
+   ],
+   "why": "Catalog raw-format-dropped: raw content in a format the target does not write (C2-H-054) C2-W-106: A row may express that same message as one variant whose `when` is `every finding of this code`; it applies to every finding.",
+   "summary": "dropped raw format uses catalog message",
+   "kind": "render",
+   "input": "before\n\n```=latex\nx\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "raw-format-dropped",
+      "line": 3,
+      "column": 1,
+      "endLine": 4,
+      "endColumn": 2,
+      "messageWhen": "every finding of this code"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

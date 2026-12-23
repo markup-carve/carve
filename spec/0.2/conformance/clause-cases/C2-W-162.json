@@ -1,0 +1,196 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-3259",
+   "clauses": [
+    "C2-W-162"
+   ],
+   "why": "C2-W-162: `plus-attach` reports each effective plus form with severity hint and default off. (hand-derived, verify with the reference engine)",
+   "summary": "marker-line plus reports plus-attach",
+   "kind": "lint",
+   "input": "- +\ntext\n",
+   "options": {
+    "rules": {
+     "plus-attach": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "plus-attach",
+      "line": 1,
+      "column": 1,
+      "endLine": 3,
+      "endColumn": 1,
+      "range": {
+       "startOffset": 0,
+       "endOffset": 9
+      },
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3260",
+   "clauses": [
+    "C2-W-162"
+   ],
+   "why": "C2-W-162: `plus-attach` reports each effective plus form with severity hint and default off. (hand-derived, verify with the reference engine)",
+   "summary": "standalone plus reports plus-attach",
+   "kind": "lint",
+   "input": "- a\n+\ntext\n",
+   "options": {
+    "rules": {
+     "plus-attach": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "plus-attach",
+      "line": 2,
+      "column": 1,
+      "endLine": 4,
+      "endColumn": 1,
+      "range": {
+       "startOffset": 4,
+       "endOffset": 11
+      },
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3268",
+  "clauses": [
+   "C2-W-162",
+   "C2-T-049"
+  ],
+  "why": "C2-W-162: Only an enabled rule supplies this fix.",
+  "summary": "fix --write merges a marker-line plus",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "- +\ntext\n"
+   }
+  },
+  "args": [
+   "fix",
+   "--write",
+   "--rules",
+   "{\"plus-attach\":\"on\"}",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "",
+   "stderrCategory": null,
+   "filesAfter": {
+    "a.crv": {
+     "text": "- text\n"
+    }
+   }
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3269",
+  "clauses": [
+   "C2-W-162",
+   "C2-T-049"
+  ],
+  "why": "C2-W-162: Only an enabled rule supplies this fix.",
+  "summary": "fix --write expands a standalone plus",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "- a\n+\ntext\n"
+   }
+  },
+  "args": [
+   "fix",
+   "--write",
+   "--rules",
+   "{\"plus-attach\":\"on\"}",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "",
+   "stderrCategory": null,
+   "filesAfter": {
+    "a.crv": {
+     "text": "- a\n\n  text\n"
+    }
+   }
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3270",
+  "clauses": [
+   "C2-W-162"
+  ],
+  "why": "C2-W-162: Its fix range starts at the plus line, or at the marker line of a marker-line plus, and ends after the last region line.",
+  "summary": "fix replaces only the attachment slice between surrounding blocks",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "Before.\n\n- a\n+\n```sh\nmake\n```\n- b\n"
+   }
+  },
+  "args": [
+   "fix",
+   "--write",
+   "--rules",
+   "{\"plus-attach\":\"on\"}",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "",
+   "stderrCategory": null,
+   "filesAfter": {
+    "a.crv": {
+     "text": "Before.\n\n- a\n\n  ```sh\n  make\n  ```\n- b\n"
+    }
+   }
+  },
+  "from": []
+ },
+  {
+   "id": "CC-3274",
+   "clauses": [
+    "C2-W-162"
+   ],
+   "why": "C2-W-162: `plus-attach` reports each effective plus form with severity hint and default off.",
+   "summary": "plus-attach near miss after a blank line",
+   "kind": "lint",
+   "input": "- a\n\n+\ntext\n",
+   "options": {
+    "rules": {
+     "plus-attach": "on"
+    }
+   },
+   "expected": {
+    "notReported": [
+     "plus-attach"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

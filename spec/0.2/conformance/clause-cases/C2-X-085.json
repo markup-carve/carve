@@ -1,0 +1,413 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-3344",
+   "clauses": [
+    "C2-X-085"
+   ],
+   "why": "C2-X-085: so a failed destination is written empty and reported with `destination-denied`",
+   "summary": "an href of the output takes the URL policy",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.k",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "inline_extension",
+        "name": "ex.k",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " c"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "renderers": {
+     "ex.k": {
+      "output": {
+       "type": "element",
+       "name": "a",
+       "attributes": [
+        [
+         "href",
+         "javascript:alert(1)"
+        ]
+       ],
+       "children": [
+        {
+         "type": "text",
+         "value": "go"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<p>a <a href=\"\">go</a> c</p>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3345",
+   "clauses": [
+    "C2-X-085"
+   ],
+   "why": "C2-X-085: a name of `dropped_attributes` is not written (C2-H-161)",
+   "summary": "an event handler attribute of the output is not written",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.k",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "inline_extension",
+        "name": "ex.k",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " c"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "renderers": {
+     "ex.k": {
+      "output": {
+       "type": "element",
+       "name": "span",
+       "attributes": [
+        [
+         "onclick",
+         "x()"
+        ],
+        [
+         "class",
+         "k"
+        ]
+       ],
+       "children": [
+        {
+         "type": "text",
+         "value": "t"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<p>a <span class=\"k\">t</span> c</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3346",
+   "clauses": [
+    "C2-X-085"
+   ],
+   "why": "C2-X-085: a `style` value is tested as an authored `style` (C2-H-162)",
+   "summary": "a style value of the output is filtered as an authored style",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.k",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "inline_extension",
+        "name": "ex.k",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " c"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "renderers": {
+     "ex.k": {
+      "output": {
+       "type": "element",
+       "name": "span",
+       "attributes": [
+        [
+         "style",
+         "background:url(x)"
+        ]
+       ],
+       "children": [
+        {
+         "type": "text",
+         "value": "t"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<p>a <span style=\"\">t</span> c</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3347",
+   "clauses": [
+    "C2-X-085",
+    "C2-H-223"
+   ],
+   "why": "C2-X-085: An `id`, an id reference and a `name` take the `idPrefix` mapping of C2-H-223, so a renderer writes them unprefixed.",
+   "summary": "the host prefixes an output id and a fragment link to it",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.k",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "inline_extension",
+        "name": "ex.k",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " c"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "renderers": {
+     "ex.k": {
+      "output": {
+       "type": "fragment",
+       "children": [
+        {
+         "type": "element",
+         "name": "span",
+         "attributes": [
+          [
+           "id",
+           "n"
+          ]
+         ],
+         "children": [
+          {
+           "type": "text",
+           "value": "t"
+          }
+         ]
+        },
+        {
+         "type": "element",
+         "name": "a",
+         "attributes": [
+          [
+           "href",
+           "#n"
+          ]
+         ],
+         "children": [
+          {
+           "type": "text",
+           "value": "to"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "idPrefix": "p-"
+   },
+   "expected": {
+    "html": "<p>a <span id=\"p-n\">t</span><a href=\"#p-n\">to</a> c</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3348",
+   "clauses": [
+    "C2-X-085",
+    "C2-H-176"
+   ],
+   "why": "C2-H-176: This includes the text and attribute values of an extension renderer's structured output (C2-X-085).",
+   "summary": "a control character in output text is replaced",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.k",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "inline_extension",
+        "name": "ex.k",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " c"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "renderers": {
+     "ex.k": {
+      "output": {
+       "type": "element",
+       "name": "span",
+       "children": [
+        {
+         "type": "text",
+         "value": "x\u0001y"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<p>a <span>x�y</span> c</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

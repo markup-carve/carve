@@ -1,0 +1,52 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-3265",
+  "clauses": [
+   "C2-L-028",
+   "C2-L-052"
+  ],
+  "why": "C2-L-028: A consumed plus has no node or layout entry (C2-B-245). (hand-derived, verify with the reference engine)",
+  "summary": "marker-line plus has authored range and marker-line continuation style",
+  "kind": "layout",
+  "input": "- +\ntext\n",
+  "options": {},
+  "expected": {
+   "layout": {
+    "source": "- +\ntext\n",
+    "nodes": [
+     {
+      "path": "/children/0/children/0",
+      "startOffset": 0,
+      "endOffset": 8,
+      "continuationStyle": "marker-line",
+      "blankLinesBefore": 0,
+      "blankLinesAfter": 0
+     }
+    ]
+   }
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3266",
+  "clauses": [
+   "C2-L-028",
+   "C2-T-041"
+  ],
+  "why": "C2-L-028: An attached block keeps authored source, byte ranges, marker columns and blank-line counts; its `attachment` and its host's `continuationStyle` follow the virtual reading of C2-B-251. (hand-derived, verify with the reference engine)",
+  "summary": "position of attached text uses its authored column",
+  "kind": "position",
+  "input": "- a\n+\nText\n",
+  "offset": 6,
+  "options": {},
+  "expected": {
+   "line": 3,
+   "column": 1
+  },
+  "from": []
+ }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8476",
+   "clauses": [
+    "C2-B-253",
+    "C2-W-162"
+   ],
+   "why": "C2-B-253: A `+` produced in `D'`, including one on a merged marker line, is escaped as `\\+` if it would otherwise take effect under C2-B-240 to C2-B-244.",
+   "summary": "The plus-attach fix leaves a marker with a plus in attached code unescaped (carve-rs#6134)",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--rules",
+    "{\"plus-attach\":\"on\"}"
+   ],
+   "stdin": "> a\n+\n```\n- +\nb\n```\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "> a\n>\n> ```\n> - +\n> b\n> ```\n",
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

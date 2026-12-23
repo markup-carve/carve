@@ -1,0 +1,113 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-695",
+   "clauses": [
+    "C2-B-081"
+   ],
+   "why": "C2-B-081: A definition stands at column 0 outside every container, so a definition-shaped line inside a container is text, and `definition-in-container` reports it.",
+   "summary": "a link definition shape inside a quote is reported",
+   "kind": "lint",
+   "input": "> [a]: /u\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "definition-in-container",
+      "line": 1,
+      "column": 3,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-696",
+   "clauses": [
+    "C2-B-081"
+   ],
+   "why": "C2-B-081: A definition stands at column 0 outside every container, so a definition-shaped line inside a container is text, and `definition-in-container` reports it.",
+   "summary": "the same link definition at column 0 outside every container is not reported",
+   "kind": "lint",
+   "input": "[a]: /u\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "definition-in-container"
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3314",
+  "clauses": [
+   "C2-B-081",
+   "C2-W-088"
+  ],
+  "why": "C2-B-081: A definition stands at column 0 outside every container, so a definition-shaped line inside a container is text, and `definition-in-container` reports it. C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
+  "summary": "a definition-shaped line below an escaped colon fence in a quote takes no bracket escape (carve-php#6324)",
+  "kind": "format",
+  "input": "> \\[a]: /u\n> \\:::\n> \\[a]: /u\n",
+  "options": {},
+  "expected": {
+   "carve": "> [a]: /u\n> \\:::\n> [a]: /u\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3313",
+  "clauses": [
+   "C2-B-081",
+   "C2-W-088"
+  ],
+  "why": "C2-B-081: A definition stands at column 0 outside every container, so a definition-shaped line inside a container is text, and `definition-in-container` reports it. C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report.",
+  "summary": "a footnote-definition-shaped line below an escaped colon fence in a list item stays bare (carve-php#6324)",
+  "kind": "format",
+  "input": "- \\[a]: /u\n  \\::::\n  [^1]: x\n  v\n",
+  "options": {},
+  "expected": {
+   "carve": "- [a]: \\/u\n  \\::::\n  [^1]: x\n  v\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8361",
+   "clauses": [
+    "C2-B-081",
+    "C2-W-138"
+   ],
+   "why": "C2-B-081: A definition stands at column 0 outside every container, so a definition-shaped line inside a container is text, and `definition-in-container` reports it.",
+   "summary": "A claimed body remains inside its div (carve#8396)",
+   "kind": "lint",
+   "input": ":::details\n[k]: u\n:::",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "definition-in-container",
+      "severity": "warning",
+      "channel": "lint",
+      "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 5
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

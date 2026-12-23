@@ -1,0 +1,134 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-665",
+   "clauses": [
+    "C2-W-112",
+    "C2-W-011",
+    "C2-W-103"
+   ],
+   "why": "C2-W-112: Two code spans with nothing between them have no spelling: written together, the two runs read as one span. ... For a supplied tree the writer reports `structure-unspellable` for the second span and writes its content into the first. C2-W-103: a finding of the writer on a supplied tree has the path alone.",
+   "summary": "two adjacent code spans are reported at the second span",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/1"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-666",
+   "clauses": [
+    "C2-W-112",
+    "C2-W-011",
+    "C2-W-103"
+   ],
+   "why": "C2-W-112: Two code spans with nothing between them have no spelling: written together, the two runs read as one span. ... For a supplied tree the writer reports `structure-unspellable` for the second span and writes its content into the first. C2-W-103: a finding of the writer on a supplied tree has the path alone.",
+   "summary": "two code spans with a space between them are spellable",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "type": "code",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "structure-unspellable"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8377",
+   "clauses": [
+    "C2-W-112",
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where the backslashes of a round keep the tree from reading back, the round is taken back and the text keeps its form before it.",
+   "summary": "Adjacent code joins without losing surrounding escapes (carve#8381)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "_x_ <b> "
+       },
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\_x_ \\<b> `ab`\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

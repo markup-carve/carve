@@ -1,0 +1,1913 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1761",
+  "clauses": [
+   "C2-W-156",
+   "C2-B-154"
+  ],
+  "why": "C2-W-156: Such a rule is off by default.",
+  "summary": "a multi-line heading lints clean by default (carve#6499)",
+  "kind": "lint",
+  "input": "== A long heading that\n   continues here\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "deprecated-indented-line-under-heading"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1762",
+  "clauses": [
+   "C2-W-156",
+   "C2-B-231"
+  ],
+  "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+  "summary": "a document that declares Carve 0.1 reports a heading continuation (carve#6499)",
+  "kind": "lint",
+  "input": "---\ncarve: 0.1\n---\n== A long heading that\n   continues here\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "deprecated-indented-line-under-heading",
+     "line": 5,
+     "column": 1,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1763",
+  "clauses": [
+   "C2-W-156",
+   "C2-B-231"
+  ],
+  "why": "C2-W-156: A document declares its version with the key `carve` or `carve-version` of its line-1 frontmatter (C2-B-231); the version is below 0.2 when it is dot-separated decimal digits whose first part is 0 and whose second part, 0 when missing, is 0 or 1, so `0.1` and `0.1.13`.",
+  "summary": "the key carve-version with a 0.1 patch version declares 0.1 (carve#6499)",
+  "kind": "lint",
+  "input": "---\ncarve-version: 0.1.13\n---\n# a\n b\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "deprecated-indented-line-under-heading",
+     "line": 5,
+     "column": 1,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1764",
+  "clauses": [
+   "C2-W-156",
+   "C2-B-231"
+  ],
+  "why": "C2-W-156: A document declares its version with the key `carve` or `carve-version` of its line-1 frontmatter (C2-B-231); the version is below 0.2 when it is dot-separated decimal digits whose first part is 0 and whose second part, 0 when missing, is 0 or 1, so `0.1` and `0.1.13`.",
+  "summary": "a document that declares Carve 0.2 does not turn the migration notices on (carve#6499)",
+  "kind": "lint",
+  "input": "---\ncarve: 0.2\n---\n# a\n b\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "deprecated-indented-line-under-heading"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1765",
+  "clauses": [
+   "C2-W-156"
+  ],
+  "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+  "summary": "the option upgrade reports a heading continuation (carve#6499)",
+  "kind": "lint",
+  "input": "== A long heading that\n   continues here\n",
+  "options": {
+   "upgrade": true
+  },
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "deprecated-indented-line-under-heading",
+     "line": 2,
+     "column": 1,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1766",
+  "clauses": [
+   "C2-W-156"
+  ],
+  "why": "C2-W-156: The option `rules` turns such a rule on or off by its id, and its setting wins over the declaration and over `upgrade`.",
+  "summary": "rules off wins over the option upgrade (carve#6499)",
+  "kind": "lint",
+  "input": "# a\n b\n",
+  "options": {
+   "upgrade": true,
+   "rules": {
+    "deprecated-indented-line-under-heading": "off"
+   }
+  },
+  "expected": {
+   "notReported": [
+    "deprecated-indented-line-under-heading"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1767",
+  "clauses": [
+   "C2-W-156"
+  ],
+  "why": "C2-W-156: The option `rules` turns such a rule on or off by its id, and its setting wins over the declaration and over `upgrade`.",
+  "summary": "rules off wins over a 0.1 declaration (carve#6499)",
+  "kind": "lint",
+  "input": "---\ncarve: 0.1\n---\n# a\n b\n",
+  "options": {
+   "rules": {
+    "deprecated-indented-line-under-heading": "off"
+   }
+  },
+  "expected": {
+   "notReported": [
+    "deprecated-indented-line-under-heading"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1768",
+  "clauses": [
+   "C2-W-156"
+  ],
+  "why": "C2-W-156: The option `rules` turns such a rule on or off by its id, and its setting wins over the declaration and over `upgrade`.",
+  "summary": "rules on turns a migration notice on by its id (carve#6499)",
+  "kind": "lint",
+  "input": "# a\n b\n",
+  "options": {
+   "rules": {
+    "deprecated-indented-line-under-heading": "on"
+   }
+  },
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "deprecated-indented-line-under-heading",
+     "line": 2,
+     "column": 1,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1769",
+  "clauses": [
+   "C2-W-156",
+   "C2-B-110"
+  ],
+  "why": "C2-W-156: Such a rule is off by default.",
+  "summary": "a percent line with text inside a comment block lints clean by default (carve#6499)",
+  "kind": "lint",
+  "input": "%%%\n%%% x\n%%%\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "comment-fence-closer-with-text"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1770",
+  "clauses": [
+   "C2-W-156",
+   "C2-I-090"
+  ],
+  "why": "C2-W-156: Such a rule is off by default.",
+  "summary": "a sigil after a letter outside ASCII lints clean by default (carve#6499)",
+  "kind": "lint",
+  "input": "ü@bob\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "sigil-after-letter"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1771",
+  "clauses": [
+   "C2-W-156",
+   "C2-I-079"
+  ],
+  "why": "C2-W-156: Such a rule is off by default.",
+  "summary": "a blank footnote label lints clean by default (carve#6499)",
+  "kind": "lint",
+  "input": "a[^ ]\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "blank-reference-label"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1772",
+  "clauses": [
+   "C2-W-156",
+   "C2-B-062"
+  ],
+  "why": "C2-W-156: Such a rule is off by default.",
+  "summary": "a tight list whose item holds a blank line lints clean by default (carve#6499)",
+  "kind": "lint",
+  "input": "- a\n\n  b\n- c\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "tight-list-item-with-blank-line"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1773",
+  "clauses": [
+   "C2-W-156",
+   "C2-B-062"
+  ],
+  "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+  "summary": "a document that declares Carve 0.1 reports a tight list whose item holds a blank line (carve#6499)",
+  "kind": "lint",
+  "input": "---\ncarve: 0.1\n---\n- a\n\n  b\n- c\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "tight-list-item-with-blank-line",
+     "line": 4,
+     "column": 1,
+     "channel": "lint",
+     "severity": "hint"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-1806",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "deprecated-bare-highlight is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "a =b=\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-bare-highlight"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1807",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+   "summary": "deprecated-bare-highlight is on in a document that declares Carve 0.1 (carve#6499)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\na =b=\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-bare-highlight",
+      "line": 4,
+      "column": 3,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1808",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "deprecated-bare-strike is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "a ~b~\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-bare-strike"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1809",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+   "summary": "deprecated-bare-strike is on in a document that declares Carve 0.1 (carve#6499)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\na ~b~\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-bare-strike",
+      "line": 4,
+      "column": 3,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1810",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "deprecated-bare-underline is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "a _b_\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-bare-underline"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1811",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+   "summary": "deprecated-bare-underline is on in a document that declares Carve 0.1 (carve#6499)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\na _b_\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-bare-underline",
+      "line": 4,
+      "column": 3,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1812",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "deprecated-cell-alignment is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "|=< a |\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-cell-alignment"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1813",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+   "summary": "deprecated-cell-alignment is on in a document that declares Carve 0.1 (carve#6499)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n|=< a |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-cell-alignment",
+      "line": 4,
+      "column": 3,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1814",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "deprecated-continuation-marker is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "+\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-continuation-marker"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1815",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+   "summary": "deprecated-continuation-marker is on in a document that declares Carve 0.1 (carve#6499)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n+\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-continuation-marker",
+      "line": 4,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1816",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "deprecated-loose-attribute is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "{loose}\n- a\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-loose-attribute"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1817",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+   "summary": "deprecated-loose-attribute is on in a document that declares Carve 0.1 (carve#6499)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n{loose}\n- a\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-loose-attribute",
+      "line": 4,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1818",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "deprecated-separator-row is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "| a |\n|---|\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1819",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+   "summary": "deprecated-separator-row is on in a document that declares Carve 0.1 (carve#6499)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n| a |\n|---|\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-separator-row",
+      "line": 5,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1820",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "deprecated-spaced-thematic-break is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "_ _ _\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-spaced-thematic-break"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1821",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+   "summary": "deprecated-spaced-thematic-break is on in a document that declares Carve 0.1 (carve#6499)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n_ _ _\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-spaced-thematic-break",
+      "line": 4,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1822",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "deprecated-substitution-arrow is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "{~a~>b~}\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-substitution-arrow"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1823",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+   "summary": "deprecated-substitution-arrow is on in a document that declares Carve 0.1 (carve#6499)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n{~a~>b~}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-substitution-arrow",
+      "line": 4,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1824",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "deprecated-table-attribute is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "{header-rows=1}\n| a |\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "deprecated-table-attribute"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1825",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+   "summary": "deprecated-table-attribute is on in a document that declares Carve 0.1 (carve#6499)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n{header-rows=1}\n| a |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-table-attribute",
+      "line": 4,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1828",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "thematic-break-spelling is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "___\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "thematic-break-spelling"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1829",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+   "summary": "thematic-break-spelling is on in a document that declares Carve 0.1 (carve#6499)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n___\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "thematic-break-spelling",
+      "line": 4,
+      "column": 1,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1830",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "djot-emphasis-underscore is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "a _b_\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-emphasis-underscore"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1831",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-emphasis-underscore stays off in a document that declares Carve 0.1 (carve#6812)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\na _b_\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-emphasis-underscore"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1832",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-emphasis-underscore stays off under the option upgrade (carve#6812)",
+   "kind": "lint",
+   "input": "a _b_\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "notReported": [
+     "djot-emphasis-underscore"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1833",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "djot-heading-continuation is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "# a\nb\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-heading-continuation"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1834",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-heading-continuation stays off in a document that declares Carve 0.1 (carve#6812)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n# a\nb\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-heading-continuation"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1835",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-heading-continuation stays off under the option upgrade (carve#6812)",
+   "kind": "lint",
+   "input": "# a\nb\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "notReported": [
+     "djot-heading-continuation"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1836",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "djot-intraword-underscore is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "a_b_c\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-intraword-underscore"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1837",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-intraword-underscore stays off in a document that declares Carve 0.1 (carve#6812)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\na_b_c\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-intraword-underscore"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1838",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-intraword-underscore stays off under the option upgrade (carve#6812)",
+   "kind": "lint",
+   "input": "a_b_c\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "notReported": [
+     "djot-intraword-underscore"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1839",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "djot-plus-bullet is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "+ a\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-plus-bullet"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1840",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-plus-bullet stays off in a document that declares Carve 0.1 (carve#6812)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n+ a\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-plus-bullet"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1841",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-plus-bullet stays off under the option upgrade (carve#6812)",
+   "kind": "lint",
+   "input": "+ a\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "notReported": [
+     "djot-plus-bullet"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1842",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "djot-subscript-tilde is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "~x~\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-subscript-tilde"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1843",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-subscript-tilde stays off in a document that declares Carve 0.1 (carve#6812)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n~x~\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-subscript-tilde"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1844",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-subscript-tilde stays off under the option upgrade (carve#6812)",
+   "kind": "lint",
+   "input": "~x~\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "notReported": [
+     "djot-subscript-tilde"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1845",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "djot-subscript-tilde-braced is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "{~x~}\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-subscript-tilde-braced"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1846",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-subscript-tilde-braced stays off in a document that declares Carve 0.1 (carve#6812)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n{~x~}\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-subscript-tilde-braced"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1847",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-subscript-tilde-braced stays off under the option upgrade (carve#6812)",
+   "kind": "lint",
+   "input": "{~x~}\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "notReported": [
+     "djot-subscript-tilde-braced"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1848",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "djot-superscript-caret is off by default on a 0.2 document (carve#6499)",
+   "kind": "lint",
+   "input": "x^2^\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-superscript-caret"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1849",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-superscript-caret stays off in a document that declares Carve 0.1 (carve#6812)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\nx^2^\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-superscript-caret"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1850",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-superscript-caret stays off under the option upgrade (carve#6812)",
+   "kind": "lint",
+   "input": "x^2^\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "notReported": [
+     "djot-superscript-caret"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1900",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-083"
+   ],
+   "why": "Catalog continuation-reading-changed: the first line below the first line of a link definition or an abbreviation definition that the definition takes, a tail line or an expansion line, which 0.1 read as a paragraph",
+   "summary": "an indented title that a link definition takes is reported under upgrade",
+   "kind": "lint",
+   "input": "[a]: /url\n  \"Title\"\n\nSee [a].\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "continuation-reading-changed",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1901",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-084"
+   ],
+   "why": "Catalog continuation-reading-changed: the first line below the first line of a link definition or an abbreviation definition that the definition takes, a tail line or an expansion line, which 0.1 read as a paragraph",
+   "summary": "an indented expansion line of an abbreviation definition is reported under upgrade",
+   "kind": "lint",
+   "input": "*[HTML]: Hyper Text\n  Markup Language\n\nHTML\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "continuation-reading-changed",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1902",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231",
+    "C2-B-083"
+   ],
+   "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+   "summary": "a document that declares Carve 0.1 reports the tail line of a link definition",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n[a]: /url\n  \"Title\"\n\nSee [a].\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "continuation-reading-changed",
+      "line": 5,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1903",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-084"
+   ],
+   "why": "C2-W-156: Such a rule is off by default.",
+   "summary": "an expansion over two lines lints clean by default",
+   "kind": "lint",
+   "input": "*[HTML]: Hyper Text\n  Markup Language\n\nHTML\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "continuation-reading-changed"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1904",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-083"
+   ],
+   "why": "Catalog continuation-reading-changed: the first line below the first line of a link definition or an abbreviation definition that the definition takes, a tail line or an expansion line, which 0.1 read as a paragraph",
+   "summary": "an indented line that a link definition does not take is a paragraph in both readings and is not reported",
+   "kind": "lint",
+   "input": "[a]: /url\n  more text\n\nSee [a].\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "notReported": [
+     "continuation-reading-changed"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1905",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-084"
+   ],
+   "why": "Catalog continuation-reading-changed: the first line below the first line of a link definition or an abbreviation definition that the definition takes, a tail line or an expansion line, which 0.1 read as a paragraph",
+   "summary": "an indented table row below an abbreviation definition is a table in both readings and is not reported",
+   "kind": "lint",
+   "input": "*[HTML]: Hyper Text\n  | a |\n\nHTML\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "notReported": [
+     "continuation-reading-changed"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1906",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-083"
+   ],
+   "why": "Catalog continuation-reading-changed: which 0.1 read as a paragraph (C2-B-083, C2-B-084), once per definition",
+   "summary": "a tail over two lines is reported once, at its first line",
+   "kind": "lint",
+   "input": "[a]: /u\n  \"T\"\n  {.c}\n\nSee [a].\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "continuation-reading-changed",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1907",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-069",
+    "C2-B-234"
+   ],
+   "why": "Catalog continuation-reading-changed: the first line below the mark line of a term, comment-only lines skipped, that continues the term, which is indented past the term mark and which 0.1 read as a paragraph",
+   "summary": "an indented line that continues a term is reported under upgrade",
+   "kind": "lint",
+   "input": ":: t\n  more\n: d\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "continuation-reading-changed",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1908",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-069",
+    "C2-B-234"
+   ],
+   "why": "Catalog continuation-reading-changed: the first line below the mark line of a term, comment-only lines skipped, that continues the term, which is indented past the term mark and which 0.1 read as a paragraph",
+   "summary": "an unindented line below a term is a paragraph in both readings and is not reported",
+   "kind": "lint",
+   "input": ":: t\nmore\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "notReported": [
+     "continuation-reading-changed"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1909",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "Catalog continuation-reading-changed: the line directly below the last line of a caption that the caption does not take, because it is not indented past the caret",
+   "summary": "an unindented text line below a caption is reported under upgrade",
+   "kind": "lint",
+   "input": "| a |\n^ cap\nmore\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "continuation-reading-changed",
+      "line": 3,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1910",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "Catalog continuation-reading-changed: the line directly below the last line of a caption that the caption does not take, because it is not indented past the caret",
+   "summary": "an unindented list marker line below a caption is reported under upgrade",
+   "kind": "lint",
+   "input": "| a |\n^ cap\n- x\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "continuation-reading-changed",
+      "line": 3,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1911",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "Catalog continuation-reading-changed: the line directly below the last line of a caption that the caption does not take, because it is not indented past the caret",
+   "summary": "an indented line continues a caption in both readings and is not reported",
+   "kind": "lint",
+   "input": "| a |\n^ cap\n  more\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "notReported": [
+     "continuation-reading-changed"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1912",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "Catalog continuation-reading-changed: when it carries as many quote marks as that last line and is text, a block image line, a display math line, a list item marker line, a description line or a heading line that starts with `=`",
+   "summary": "a quote line below a caption ended it in 0.1 too and is not reported",
+   "kind": "lint",
+   "input": "| a |\n^ cap\n> q\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "notReported": [
+     "continuation-reading-changed"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1913",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "Catalog continuation-reading-changed: a heading line that starts with `=`",
+   "summary": "a heading line that starts with = below a caption is reported under upgrade",
+   "kind": "lint",
+   "input": "| a |\n^ cap\n= H\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "continuation-reading-changed",
+      "line": 3,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1917",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-137",
+    "C2-B-234"
+   ],
+   "why": "Catalog continuation-reading-changed: the first line below the mark line of a term, comment-only lines skipped, that continues the term",
+   "summary": "a term continuation line below a comment-only line is reported under upgrade",
+   "kind": "lint",
+   "input": ":: t\n%% note\n  more\n: d\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "continuation-reading-changed",
+      "line": 3,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1952",
+   "clauses": [
+    "C2-W-156",
+    "C2-I-043",
+    "C2-I-055"
+   ],
+   "why": "Catalog djot-emphasis-underscore-braced: each underline node whose source starts with `{_`",
+   "summary": "a braced underscore pair, Djot emphasis, is reported when rules turns the rule on",
+   "kind": "lint",
+   "input": "a {_b_} c\n",
+   "options": {
+    "rules": {
+     "djot-emphasis-underscore-braced": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "djot-emphasis-underscore-braced",
+      "line": 1,
+      "column": 3,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1953",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231",
+    "C2-I-055"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-emphasis-underscore-braced stays off in a document that declares Carve 0.1 (carve#6812)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n{_x_}\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-emphasis-underscore-braced"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1954",
+   "clauses": [
+    "C2-W-156",
+    "C2-I-055"
+   ],
+   "why": "C2-W-156: A valid 0.2 document lints clean of them with the default options.",
+   "summary": "a braced underscore pair is not reported with the default options",
+   "kind": "lint",
+   "input": "a {_b_} c\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-emphasis-underscore-braced"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1956",
+   "clauses": [
+    "C2-W-156",
+    "C2-I-115",
+    "C2-I-117"
+   ],
+   "why": "Catalog djot-typography-sign: each smart punctuation node of an arrow, a comparison sign, the plus-minus sign or the trademark sign, which Djot keeps as typed",
+   "summary": "an arrow and a comparison sign are reported when rules turns the rule on",
+   "kind": "lint",
+   "input": "a --> b != c\n",
+   "options": {
+    "rules": {
+     "djot-typography-sign": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "djot-typography-sign",
+      "line": 1,
+      "column": 3,
+      "channel": "lint",
+      "severity": "hint"
+     },
+     {
+      "code": "djot-typography-sign",
+      "line": 1,
+      "column": 9,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1957",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231",
+    "C2-I-117"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-typography-sign stays off in a document that declares Carve 0.1 (carve#6812)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\nx (tm)\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-typography-sign"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1958",
+   "clauses": [
+    "C2-W-156",
+    "C2-I-115"
+   ],
+   "why": "C2-W-156: A valid 0.2 document lints clean of them with the default options.",
+   "summary": "an arrow run is not reported with the default options",
+   "kind": "lint",
+   "input": "a --> b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-typography-sign"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1960",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-074"
+   ],
+   "why": "Catalog djot-definition-list: the first line of a paragraph that after its container prefixes and indent starts with `:`, a space or a tab and a further character",
+   "summary": "a Djot definition list term line is reported when rules turns the rule on",
+   "kind": "lint",
+   "input": ": term\n\n  def\n",
+   "options": {
+    "rules": {
+     "djot-definition-list": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "djot-definition-list",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1961",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231",
+    "C2-B-074"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-definition-list stays off in a document that declares Carve 0.1 (carve#6812)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n: term\n\n  def\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-definition-list"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1962",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-074"
+   ],
+   "why": "C2-W-156: A valid 0.2 document lints clean of them with the default options.",
+   "summary": "a Djot definition list term line is not reported with the default options",
+   "kind": "lint",
+   "input": ": term\n\n  def\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-definition-list"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1965",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-036"
+   ],
+   "why": "Catalog djot-ordered-marker: a Djot ordered marker ... enclosed in parentheses",
+   "summary": "a marker in parentheses is reported when rules turns the rule on",
+   "kind": "lint",
+   "input": "(1) x\n",
+   "options": {
+    "rules": {
+     "djot-ordered-marker": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "djot-ordered-marker",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1966",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-040"
+   ],
+   "why": "Catalog djot-ordered-marker: an uppercase marker with a dot has only one space (C2-B-040)",
+   "summary": "an uppercase marker with a dot and one space is reported when rules turns the rule on",
+   "kind": "lint",
+   "input": "A. x\n",
+   "options": {
+    "rules": {
+     "djot-ordered-marker": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "djot-ordered-marker",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1967",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-024",
+    "C2-B-036"
+   ],
+   "why": "Catalog djot-ordered-marker: or a lazy line (C2-B-024)",
+   "summary": "a lazy marker line in a list item is reported when rules turns the rule on",
+   "kind": "lint",
+   "input": "- a\n(2) b\n",
+   "options": {
+    "rules": {
+     "djot-ordered-marker": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "djot-ordered-marker",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1968",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231",
+    "C2-B-036"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-ordered-marker stays off in a document that declares Carve 0.1 (carve#6812)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n(a) x\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-ordered-marker"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1969",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-036"
+   ],
+   "why": "C2-W-156: A valid 0.2 document lints clean of them with the default options.",
+   "summary": "a marker in parentheses is not reported with the default options",
+   "kind": "lint",
+   "input": "(1) x\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-ordered-marker"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1972",
+   "clauses": [
+    "C2-W-156",
+    "C2-I-090"
+   ],
+   "why": "Catalog djot-tag-mention: each tag and each mention node",
+   "summary": "a mention and a tag are reported when rules turns the rule on",
+   "kind": "lint",
+   "input": "see @ann and #tag\n",
+   "options": {
+    "rules": {
+     "djot-tag-mention": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "djot-tag-mention",
+      "line": 1,
+      "column": 5,
+      "channel": "lint",
+      "severity": "hint"
+     },
+     {
+      "code": "djot-tag-mention",
+      "line": 1,
+      "column": 14,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1973",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231",
+    "C2-I-090"
+   ],
+   "why": "C2-W-156: The `djot-` rules report text that Djot reads otherwise and have the default `off`: only `rules` turns them on, by id, never the declaration or `upgrade`, so `fix` does not rewrite 0.1 text by its Djot reading (`a_b_c` held an underline in 0.1).",
+   "summary": "djot-tag-mention stays off in a document that declares Carve 0.1 (carve#6812)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n#tag\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-tag-mention"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1974",
+   "clauses": [
+    "C2-W-156",
+    "C2-I-090"
+   ],
+   "why": "C2-W-156: A valid 0.2 document lints clean of them with the default options.",
+   "summary": "a mention is not reported with the default options",
+   "kind": "lint",
+   "input": "see @ann\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "djot-tag-mention"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1976",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-024",
+    "C2-B-036"
+   ],
+   "why": "Catalog djot-ordered-marker: or a lazy line (C2-B-024) ... Djot ends a quote or a list item at such a line",
+   "summary": "a lazy marker line below a quote is reported when rules turns the rule on",
+   "kind": "lint",
+   "input": "> p\n(1) x\n",
+   "options": {
+    "rules": {
+     "djot-ordered-marker": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "djot-ordered-marker",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3325",
+  "clauses": [
+   "C2-W-156"
+  ],
+  "why": "C2-W-156: Such a rule is off by default. It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+  "summary": "without upgrade or a 0.1 declaration the migration notice stays off",
+  "kind": "lint",
+  "input": "Press :kbd[Tab].\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "deprecated-semantic-name-form"
+   ]
+  },
+  "from": []
+ }
+ ]
+}

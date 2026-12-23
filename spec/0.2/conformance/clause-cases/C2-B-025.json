@@ -1,0 +1,107 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1688",
+  "clauses": [
+   "C2-B-025",
+   "C2-B-026",
+   "C2-B-232"
+  ],
+  "why": "C2-B-025: With no paragraph open, a line belongs to the innermost open item, description or footnote body whose marker it is indented past, measured from that item's own marker column C2-B-026: A container that does not own the line closes, with every container inside it. C2-B-232: Indent or an enclosing quote, list item, description, footnote or div leaves it as text.",
+  "summary": "an indented list at the marker column of an indented description list closes it, and the typed opener stays text",
+  "input": " :: t\n : d\n\n - b\n\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<dl>\n  <dt>t</dt>\n  <dd>d</dd>\n</dl>\n<ul>\n  <li>b</li>\n</ul>\n<p>—yaml\nk: v\n—</p>",
+   "children": [
+    {
+     "type": "definition_list",
+     "children": [
+      {
+       "type": "definition_term",
+       "children": [
+        {
+         "type": "text",
+         "value": "t"
+        }
+       ]
+      },
+      {
+       "type": "definition_description",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "d"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "b"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "yaml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

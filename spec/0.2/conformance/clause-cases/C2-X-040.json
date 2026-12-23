@@ -1,0 +1,158 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-448",
+   "clauses": [
+    "C2-X-040"
+   ],
+   "why": "C2-X-040: The `tabs` matcher claims a div only when its body has one or more `tab` divs and no other blocks, and each `tab` div has a nonempty quoted title.",
+   "summary": "a tabs div that also holds a paragraph is not claimed",
+   "kind": "parse",
+   "input": ":::: tabs\n::: tab \"A\"\nx\n:::\n\ny\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "tab"
+         ]
+        },
+        "title": [
+         {
+          "type": "text",
+          "value": "A"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "y"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "tabs"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-449",
+   "clauses": [
+    "C2-X-040"
+   ],
+   "why": "C2-X-040: The `tabs` matcher claims a div only when its body has one or more `tab` divs and no other blocks, and each `tab` div has a nonempty quoted title.",
+   "summary": "a tabs div whose tab has no quoted title is not claimed",
+   "kind": "parse",
+   "input": ":::: tabs\n::: tab\nx\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "tab"
+         ]
+        }
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "tabs"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-450",
+   "clauses": [
+    "C2-X-040"
+   ],
+   "why": "C2-X-040: The `tabs` matcher claims a div only when its body has one or more `tab` divs and no other blocks, and each `tab` div has a nonempty quoted title.",
+   "summary": "a tabs div with no tab div is not claimed",
+   "kind": "parse",
+   "input": "::: tabs\nx\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "tabs"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

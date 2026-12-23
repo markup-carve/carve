@@ -1,0 +1,130 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-3020",
+  "clauses": [
+   "C2-A-223",
+   "C2-N-093"
+  ],
+  "why": "C2-A-223: A use refused by the snippet limits makes no copy and adds no `origin`.",
+  "summary": "budget refusal leaves no copied origin",
+  "kind": "view",
+  "input": "{$v}: X\n\n{{ $v }}\n",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "{{ $v }}"
+      }
+     ]
+    }
+   ]
+  },
+  "from": [],
+  "host": {
+   "limits": {
+    "snippetNodes": 0
+   }
+  }
+ },
+  {
+  "id": "CC-3023",
+  "clauses": [
+   "C2-A-223",
+   "C2-T-054"
+  ],
+  "why": "C2-A-223: A nested use gives its own copy roots their own `origin`, with the outer use in `parent`, even when the nested use was the outer copy's only node.",
+  "summary": "nested-only snippet preserves its outer origin in parent",
+  "kind": "view",
+  "input": "{$inner}: B\n{$outer}: {{ $inner }}\n\n{{ $outer }}\n",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "inner",
+     "children": [
+      {
+       "type": "text",
+       "value": "B"
+      }
+     ]
+    },
+    {
+     "type": "snippet_definition",
+     "name": "outer",
+     "children": [
+      {
+       "type": "snippet_use",
+       "name": "inner",
+       "mode": "inline"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "B",
+       "origin": {
+        "kind": "snippet",
+        "name": "inner",
+        "use": {
+         "startLine": 2,
+         "endLine": 2,
+         "startColumn": 11,
+         "endColumn": 23,
+         "startOffset": 22,
+         "endOffset": 34
+        },
+        "parent": {
+         "kind": "snippet",
+         "name": "outer",
+         "use": {
+          "startLine": 4,
+          "endLine": 4,
+          "startColumn": 1,
+          "endColumn": 13,
+          "startOffset": 36,
+          "endOffset": 48
+         }
+        }
+       }
+      }
+     ],
+     "origin": {
+      "kind": "snippet",
+      "name": "outer",
+      "use": {
+       "startLine": 4,
+       "endLine": 4,
+       "startColumn": 1,
+       "endColumn": 13,
+       "startOffset": 36,
+       "endOffset": 48
+      }
+     }
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

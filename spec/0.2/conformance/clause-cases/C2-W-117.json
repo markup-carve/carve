@@ -1,0 +1,1499 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1644",
+  "clauses": [
+   "C2-W-117",
+   "C2-I-092"
+  ],
+  "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. ... a mention or a tag directly followed by text that starts with a character of the Unicode letter, number or mark class outside ASCII, which no backslash keeps apart (C2-I-092);",
+  "summary": "a tag directly followed by a letter outside ASCII is reported as a loss",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "tag",
+       "name": "gr"
+      },
+      {
+       "type": "text",
+       "value": "öße"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/0/children/0"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-2877",
+   "clauses": ["C2-W-117"],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "carve-rs#5338: a list flattened into a caption beside a paragraph is reported itself",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "role": "image", "children": [{"type": "image", "src": "i", "alt": "x"}], "caption": {"type": "caption", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "First"}]}, {"type": "list", "marker": {"kind": "bullet", "char": "-"}, "spacing": "tight", "children": [{"type": "list_item", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "Second"}]}]}]}]}}]},
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n^ First Second\n",
+    "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/caption"}, {"code": "structure-unspellable", "path": "/children/0/caption/children/1"}, {"code": "structure-unspellable", "path": "/children/0/caption/children/1/children/0"}, {"code": "structure-unspellable", "path": "/children/0/caption/children/1/children/0/children/0"}],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2885",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-012"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a cell keeps the title of an admonition, the text of a code block and the caption of a nested table (carve#7484)",
+   "kind": "import",
+   "html": "<table><tr><td><aside class=\"admonition note\"><p class=\"admonition-title\">T</p><p>b</p></aside></td><td><pre>x = 1</pre></td><td><table><caption>K</caption><tr><td>A</td></tr></table></td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "| T b | x = 1 | K A |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2/children/0/caption"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/2/children/0/caption/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2886",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-012"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a caption keeps the text of a code block, with a space for a line ending (carve#7484)",
+   "kind": "import",
+   "html": "<figure><img src=\"i\" alt=\"x\"><figcaption><pre>*a*\nb</pre></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n^ \\*a* b\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2887",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-012"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a figure caption keeps the caption of a nested figure (carve#7484)",
+   "kind": "import",
+   "html": "<figure><img src=\"i\" alt=\"x\"><figcaption><figure><img src=\"j\" alt=\"y\"><figcaption>K</figcaption></figure></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n^ ![y](j) K\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/role"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/caption"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/caption/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2888",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-012"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a hard break of a list item in a cell is a space (carve#7483)",
+   "kind": "import",
+   "html": "<table><tr><td><ul><li>a<br>b</li></ul></td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "| a b |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2889",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a caption with no text left is not written (carve#7484)",
+   "kind": "import",
+   "html": "<figure><img src=\"i\" alt=\"x\"><figcaption><hr></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![x](i)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2897",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a table caption with no text left is not written (carve#7502)",
+   "kind": "import",
+   "html": "<table><caption><hr></caption><tr><td>x</td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "| x |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2898",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a caption of nested blocks with no text left is not written below a code block (carve#7502)",
+   "kind": "import",
+   "html": "<figure><pre>x</pre><figcaption><div><hr></div></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "```\nx\n```\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2899",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a caption that holds only a soft break is not written (carve#7502)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "role": "image",
+      "children": [
+       {
+        "type": "image",
+        "src": "i.png",
+        "alt": "x"
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "soft_break"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "![x](i.png)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/caption"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8325",
+   "clauses": [
+    "C2-W-117",
+    "C2-M-003",
+    "C2-M-022",
+    "C2-I-002"
+   ],
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "Only breaks that strip whitespace in the imported code become spaces (carve#8368)",
+   "kind": "import",
+   "html": "<p>a[^n]\r\r[^n]: x\r\r  <code>\r  y\r  </code>\r—yaml\rk: v\r—\r</p>\n",
+   "options": {},
+   "expected": {
+    "carve": "a\\[^n]\n\\[^n]: x\n`   y   `\n—yaml\nk: v\n—\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     },
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/4/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8382",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-124",
+    "C2-A-175"
+   ],
+   "why": "C2-W-117: The table of C2-A-175 is not the whole list.",
+   "summary": "A nested highlight survives its lost outer wrapper (carve#8417)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "underline",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           },
+           {
+            "type": "highlight",
+            "children": [
+             {
+              "type": "text",
+              "value": "/"
+             },
+             {
+              "type": "underline",
+              "children": [
+               {
+                "type": "text",
+                "value": "/"
+               },
+               {
+                "type": "code",
+                "value": "x"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a{_a{=\\/{_/`x`_}=}_}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8420",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the class of a text before a code span is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       },
+       {
+        "type": "code",
+        "value": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a`x`\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8421",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the class of a text before a strong is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       },
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a{*b*}\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8422",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the class of a text before a text is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       },
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "ab\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8423",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the class of the second of two texts is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       },
+       {
+        "type": "text",
+        "value": "a",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "ba\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8424",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the classes of two texts is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       },
+       {
+        "type": "text",
+        "value": "b",
+        "attrs": {
+         "classes": [
+          "m"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "ab\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8425",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the language of a text before a code span is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "lang": "de"
+       },
+       {
+        "type": "code",
+        "value": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a`x`\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/lang",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8426",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the class and the language of one text is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "lang": "de",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       },
+       {
+        "type": "code",
+        "value": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a`x`\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/lang",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8427",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the direction of a text behind a text is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "text",
+        "value": "b",
+        "dir": "rtl"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "ab\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/dir",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8428",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036",
+    "C2-W-151"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph. C2-W-151: the writer drops them and reports no loss, and a text node that holds only them is dropped with them.",
+   "summary": "carve#8413: the class of a dropped final space is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "text",
+        "value": " ",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8429",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-036"
+   ],
+   "why": "C2-W-117: A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph.",
+   "summary": "carve#8413: the class of a no-break space is left out and reported at its field",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "non_breaking_space",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       },
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\\ b\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8538",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a carriage return behind a trimmed blank is lost at its own text (carve#8461)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a\r\nb"
+         },
+         {
+          "type": "text",
+          "value": " c\r "
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "note"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\na\r\nb c\r\n:::\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/1/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/2",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8539",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "each text of a lossy group that a line comment or a line end changes is reported (carve#8461)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "text",
+          "value": "foo"
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "hi"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "text",
+        "value": " y"
+       },
+       {
+        "type": "text",
+        "value": "\nz"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "afoo %% hix y\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/children/1/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/4/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8540",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a flattened small_caps reports its comment and its text (carve#8463)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "note"
+         },
+         {
+          "type": "text",
+          "value": "xy\nz"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "%% notexy\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/1/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8541",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text behind raw citations that open a comment is reported (carve#8464)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "citation_group",
+        "raw": "abc",
+        "children": []
+       },
+       {
+        "type": "citation_group",
+        "raw": " %% ](u)",
+        "children": []
+       },
+       {
+        "type": "text",
+        "value": "xy\nz"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "aabc %% ](u)xy\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8657",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "an empty text behind a space costs neither the space nor the extension (carve-php#7707)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x "
+       },
+       {
+        "type": "text",
+        "value": ""
+       },
+       {
+        "type": "inline_extension",
+        "name": "wiki",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "x :wiki[b]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8659",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a data loss is reported beside a lost extension (carve-php#7689)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "d"
+       }
+      ],
+      "data": {
+       "carve.wiki": 1
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "B"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "d\n\nAaB\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/data",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8672",
+   "clauses": [
+    "C2-W-117",
+    "C2-A-175"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a line feed in the text of small caps is reported beside the lost node (carve#8523)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "text",
+          "value": "xy\nz"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "xy\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8673",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "each text that a line comment takes in is reported (carve#8519)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "note"
+       },
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "text",
+        "value": "^[abc]"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a %% notex^[abc]\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

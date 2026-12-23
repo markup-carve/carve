@@ -1,0 +1,75 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-3321",
+  "clauses": [
+   "C2-A-230"
+  ],
+  "why": "C2-A-230: A 3.0 tree is returned unchanged with an empty record, so migrating a migrated tree changes nothing.",
+  "summary": "migrating a 3.0 tree with node ids changes nothing",
+  "kind": "migrate",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "heading",
+     "level": 1,
+     "id": "h-1",
+     "children": [
+      {
+       "type": "text",
+       "value": "Title",
+       "id": "t-1"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "Body."
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "id": "h-1",
+      "children": [
+       {
+        "type": "text",
+        "value": "Title",
+        "id": "t-1"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Body."
+       }
+      ]
+     }
+    ]
+   },
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
+ ]
+}

@@ -1,0 +1,1575 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1674",
+  "clauses": [
+   "C2-W-155",
+   "C2-W-154"
+  ],
+  "why": "C2-W-155: Where such a paragraph follows a list whose last block takes a lazy line, every line of the list is written indented by one space, and the paragraph follows it below a blank line with its first line indented by one space, which leaves it outside the item",
+  "summary": "writer indents the list by one space before a typed-opener paragraph when the list ends in a paragraph",
+  "kind": "format",
+  "input": " - b\n\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": " - b\n\n ---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1676",
+  "clauses": [
+   "C2-W-155",
+   "C2-W-154"
+  ],
+  "why": "C2-W-155: Where such a paragraph follows a list whose last block takes a lazy line, every line of the list is written indented by one space, and the paragraph follows it below a blank line with its first line indented by one space, which leaves it outside the item",
+  "summary": "writer indents an ordered list ending in a quote by one space before a typed-opener paragraph",
+  "kind": "format",
+  "input": " 1. a\n 2. > q\n\n ---toml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": " 1. a\n 2. > q\n\n ---toml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1677",
+  "clauses": [
+   "C2-W-155",
+   "C2-W-154"
+  ],
+  "why": "C2-W-155: Where such a paragraph follows a list whose last block takes a lazy line, every line of the list is written indented by one space, and the paragraph follows it below a blank line with its first line indented by one space, which leaves it outside the item",
+  "summary": "writer indents every line of a list whose nested list ends in a paragraph",
+  "kind": "format",
+  "input": " - a\n   - b\n     c\n\n ---json\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": " - a\n   - b\n     c\n\n ---json\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1680",
+  "clauses": [
+   "C2-W-155",
+   "C2-W-154"
+  ],
+  "why": "C2-W-155: A description list whose last block takes a lazy line is written the same way: the description list `:: t`, `: d` and that paragraph are written ` :: t`, ` : d`, a blank line, ` ---yaml`, `k: v`, `---`.",
+  "summary": "writer indents a description list by one space before a typed-opener paragraph when it ends in a paragraph",
+  "kind": "format",
+  "input": " :: t\n : d\n\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": " :: t\n : d\n\n ---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1682",
+  "clauses": [
+   "C2-W-155",
+   "C2-W-154"
+  ],
+  "why": "C2-W-155: A description list whose last block takes a lazy line is written the same way: the description list `:: t`, `: d` and that paragraph are written ` :: t`, ` : d`, a blank line, ` ---yaml`, `k: v`, `---`. C2-W-154: A description list that ends in a block that takes a lazy line is written under C2-W-155",
+  "summary": "writer indents every line of a two-entry description list ending in a two-line paragraph",
+  "kind": "format",
+  "input": " :: t\n : a\n :: u\n : b\n   c\n\n ---toml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": " :: t\n : a\n :: u\n : b\n   c\n\n ---toml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1683",
+  "clauses": [
+   "C2-W-155",
+   "C2-W-154"
+  ],
+  "why": "C2-W-155: A description list whose last block takes a lazy line is written the same way: the description list `:: t`, `: d` and that paragraph are written ` :: t`, ` : d`, a blank line, ` ---yaml`, `k: v`, `---`.",
+  "summary": "writer indents a description list ending in a quote by one space before a typed-opener paragraph",
+  "kind": "format",
+  "input": " :: t\n : > q\n\n ---json\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": " :: t\n : > q\n\n ---json\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1686",
+  "clauses": [
+   "C2-W-155"
+  ],
+  "why": "C2-W-155: Where the written list starts with an attribute line, that line stands at column 0: it closes the container above (C2-B-097) and still applies to the list (C2-B-091), and the other lines stay indented.",
+  "summary": "writer puts the attribute line of the indented list at column 0 below a footnote",
+  "kind": "format",
+  "input": "a[^n]\n\n[^n]: x\n\n{.c}\n - b\n\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "a[^n]\n\n[^n]: x\n\n{.c}\n - b\n\n ---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1687",
+  "clauses": [
+   "C2-W-155"
+  ],
+  "why": "C2-W-155: Where the written list starts with an attribute line, that line stands at column 0: it closes the container above (C2-B-097) and still applies to the list (C2-B-091), and the other lines stay indented.",
+  "summary": "writer puts the attribute line of an indented description list ending in a quote at column 0 below a footnote",
+  "kind": "format",
+  "input": "a[^n]\n\n[^n]: x\n\n{.c}\n :: u\n : > e\n\n ---toml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "a[^n]\n\n[^n]: x\n\n{.c}\n :: u\n : > e\n\n ---toml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1689",
+  "clauses": [
+   "C2-W-155"
+  ],
+  "why": "C2-W-155: Otherwise, where the block above is a list or a description list, that block is written indented by one space as well, and the same test applies to it and the block directly above it.",
+  "summary": "writer indents a description list above the indented list too, before a typed-opener paragraph",
+  "kind": "format",
+  "input": " :: t\n : d\n\n - b\n\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": " :: t\n : d\n\n - b\n\n ---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1690",
+  "clauses": [
+   "C2-W-155"
+  ],
+  "why": "C2-W-155: Where the written list starts with an attribute line, that line stands at column 0: it closes the container above (C2-B-097) and still applies to the list (C2-B-091), and the other lines stay indented.",
+  "summary": "writer puts the start attribute line of an indented ordered list at column 0 below a description list",
+  "kind": "format",
+  "input": ":: t\n: d\n\n{start=3}\n . b\n\n ---json\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": ":: t\n: d\n\n{start=3}\n . b\n\n ---json\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1691",
+  "clauses": [
+   "C2-W-155"
+  ],
+  "why": "C2-W-155: Otherwise, where the block above is a list or a description list, that block is written indented by one space as well, and the same test applies to it and the block directly above it.",
+  "summary": "writer indents an ordered list above an indented description list too, before a typed-opener paragraph",
+  "kind": "format",
+  "input": " 1. x\n\n :: u\n : e\n\n ---toml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": " 1. x\n\n :: u\n : e\n\n ---toml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1692",
+  "clauses": [
+   "C2-W-155",
+   "C2-W-005"
+  ],
+  "why": "C2-W-155: Where the written list starts with an attribute line, that line stands at column 0: it closes the container above (C2-B-097) and still applies to the list (C2-B-091), and the other lines stay indented. C2-W-005: Where the spelling a clause names would not parse back to the tree it was written from, the writer takes the smallest departure that restores the tree",
+  "summary": "below a list, the column-0 attribute line is the smallest departure and the list above keeps its column",
+  "kind": "format",
+  "input": "* x\n* > y\n\n{.c}\n - b\n\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "* x\n* > y\n\n{.c}\n - b\n\n ---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1693",
+  "clauses": [
+   "C2-W-155"
+  ],
+  "why": "C2-W-155: Otherwise, where the block above is a list or a description list, that block is written indented by one space as well, and the same test applies to it and the block directly above it.",
+  "summary": "writer indents every list and description list of the run above the indented list",
+  "kind": "format",
+  "input": " 1. x\n\n :: t\n : d\n\n - b\n   c\n\n ---json\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": " 1. x\n\n :: t\n : d\n\n - b\n   c\n\n ---json\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1694",
+  "clauses": [
+   "C2-W-155"
+  ],
+  "why": "C2-W-155: Otherwise, where the block above is a list or a description list, that block is written indented by one space as well, and the same test applies to it and the block directly above it. ... Where the written list starts with an attribute line, that line stands at column 0: it closes the container above (C2-B-097) and still applies to the list (C2-B-091), and the other lines stay indented.",
+  "summary": "the run of indented blocks stops at a description list whose attribute line closes the footnote above",
+  "kind": "format",
+  "input": "a[^n]\n\n[^n]: x\n\n{.g}\n :: t\n : d\n\n - b\n\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "a[^n]\n\n[^n]: x\n\n{.g}\n :: t\n : d\n\n - b\n\n ---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1695",
+  "clauses": [
+   "C2-W-155",
+   "C2-W-117"
+  ],
+  "why": "C2-W-155: Otherwise, as below a footnote, which has no indented spelling, the paragraph has no spelling there, and the writer reports `structure-unspellable` at its path (C2-W-117).",
+  "summary": "a typed-opener paragraph after a footnote and a lazy-ending list without attributes has no spelling",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      },
+      {
+       "type": "footnote_ref",
+       "key": "n",
+       "namespace": "footnote",
+       "number": 1
+      }
+     ]
+    },
+    {
+     "type": "footnote",
+     "key": "n",
+     "namespace": "footnote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "b"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "yaml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/3"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1696",
+  "clauses": [
+   "C2-W-155",
+   "C2-W-117"
+  ],
+  "why": "C2-W-155: Otherwise, as below a footnote, which has no indented spelling, the paragraph has no spelling there, and the writer reports `structure-unspellable` at its path (C2-W-117).",
+  "summary": "a typed-opener paragraph after a footnote and a lazy-ending description list without attributes has no spelling",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      },
+      {
+       "type": "footnote_ref",
+       "key": "n",
+       "namespace": "footnote",
+       "number": 1
+      }
+     ]
+    },
+    {
+     "type": "footnote",
+     "key": "n",
+     "namespace": "footnote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "definition_list",
+     "children": [
+      {
+       "type": "definition_term",
+       "children": [
+        {
+         "type": "text",
+         "value": "u"
+        }
+       ]
+      },
+      {
+       "type": "definition_description",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "e"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "toml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/3"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1697",
+  "clauses": [
+   "C2-W-155",
+   "C2-W-117"
+  ],
+  "why": "C2-W-155: Otherwise, as below a footnote, which has no indented spelling, the paragraph has no spelling there, and the writer reports `structure-unspellable` at its path (C2-W-117).",
+  "summary": "the run of indented blocks reaching a footnote leaves the typed-opener paragraph without a spelling",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      },
+      {
+       "type": "footnote_ref",
+       "key": "n",
+       "namespace": "footnote",
+       "number": 1
+      }
+     ]
+    },
+    {
+     "type": "footnote",
+     "key": "n",
+     "namespace": "footnote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "definition_list",
+     "children": [
+      {
+       "type": "definition_term",
+       "children": [
+        {
+         "type": "text",
+         "value": "t"
+        }
+       ]
+      },
+      {
+       "type": "definition_description",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "d"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "b"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "json"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/4"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1698",
+  "clauses": [
+   "C2-W-155"
+  ],
+  "why": "C2-W-155: Otherwise, where the block above is a list or a description list, that block is written indented by one space as well, and the same test applies to it and the block directly above it.",
+  "summary": "writer indents a description list above the indented list when it writes the tree",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "definition_list",
+     "children": [
+      {
+       "type": "definition_term",
+       "children": [
+        {
+         "type": "text",
+         "value": "t"
+        }
+       ]
+      },
+      {
+       "type": "definition_description",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "d"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "b"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "yaml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": " :: t\n : d\n\n - b\n\n ---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-1705",
+   "clauses": [
+    "C2-W-155",
+    "C2-W-122",
+    "C2-B-137"
+   ],
+   "why": "C2-W-155: A line comment between them changes nothing, since a comment-only line closes no container (C2-B-137). C2-W-155: after the list `- a`, the line comment `c`, the list `* b` and that paragraph are written ` - a`, a blank line, `%% c`, a blank line, ` * b`, a blank line, ` ---yaml`, `k: v`, `---`, and only the comment is reported.",
+   "summary": "across a line comment the list above is still indented and only the comment is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "c"
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "*"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       },
+       {
+        "type": "text",
+        "value": "yaml"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "k: v"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": " - a\n\n%% c\n\n * b\n\n ---yaml\nk: v\n---\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1706",
+   "clauses": [
+    "C2-W-155",
+    "C2-W-122",
+    "C2-B-137"
+   ],
+   "why": "C2-W-155: A line comment between them changes nothing, since a comment-only line closes no container (C2-B-137). C2-W-155: A line comment other than a region marker that stands between the blocks, or between a list and the paragraph, and that C2-W-122 does not spell is written at column 0 (C2-W-059), and the writer reports `structure-unspellable` at its path.",
+   "summary": "across a line comment a description list above is still indented and only the comment is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "d"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "c"
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "*"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       },
+       {
+        "type": "text",
+        "value": "yaml"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "k: v"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": " :: t\n : d\n\n%% c\n\n * b\n\n ---yaml\nk: v\n---\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1707",
+   "clauses": [
+    "C2-W-155",
+    "C2-W-122"
+   ],
+   "why": "C2-W-155: A line comment other than a region marker that stands between the blocks, or between a list and the paragraph, and that C2-W-122 does not spell is written at column 0 (C2-W-059), and the writer reports `structure-unspellable` at its path.",
+   "summary": "a typed-opener paragraph after a list across a line comment keeps the indented list, and only the comment is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "c"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       },
+       {
+        "type": "text",
+        "value": "yaml"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "k: v"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": " - a\n\n%% c\n\n ---yaml\nk: v\n---\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1708",
+   "clauses": [
+    "C2-W-155",
+    "C2-W-122",
+    "C2-W-117"
+   ],
+   "why": "C2-W-155: A line comment between them changes nothing, since a comment-only line closes no container (C2-B-137). C2-W-155: Otherwise, as below a footnote, which has no indented spelling, the paragraph has no spelling there, and the writer reports `structure-unspellable` at its path (C2-W-117).",
+   "summary": "below a footnote across a line comment both the comment and the typed-opener paragraph are reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "footnote_ref",
+        "key": "n",
+        "namespace": "footnote",
+        "number": 1
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "n",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "c"
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "*"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       },
+       {
+        "type": "text",
+        "value": "yaml"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "k: v"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/2"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/4"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1709",
+   "clauses": [
+    "C2-W-155",
+    "C2-B-014"
+   ],
+   "why": "C2-W-155: The container is closed only by a comment block between them, whose opener at column 0 it does not own (C2-B-014, C2-B-026), by a region marker line, which is no comment-only line and closes every container that does not own it (C2-B-137, C2-W-034), or by the line comment of C2-W-123, which ends it with its open fence.",
+   "summary": "a comment block between the list above and the indented list closes the list, so the indented spelling holds",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "comment",
+      "form": "block",
+      "value": "c"
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "*"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       },
+       {
+        "type": "text",
+        "value": "yaml"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "k: v"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "- a\n\n%%%\nc\n%%%\n\n * b\n\n ---yaml\nk: v\n---\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1710",
+   "clauses": [
+    "C2-W-155",
+    "C2-W-122"
+   ],
+   "why": "C2-W-155: With the class `c` on the list `* b`, the attribute line stands above the comment (C2-W-122) and nothing is lost: `- a`, a blank line, `{.c}`, `%% c`, ` * b`, a blank line, ` ---yaml`, `k: v`, `---`.",
+   "summary": "the attribute line of the indented list stands above the line comment and closes the list above",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "c"
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "*"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "c"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       },
+       {
+        "type": "text",
+        "value": "yaml"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "k: v"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "- a\n\n{.c}\n%% c\n * b\n\n ---yaml\nk: v\n---\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1711",
+   "clauses": [
+    "C2-W-155",
+    "C2-W-123"
+   ],
+   "why": "C2-W-155: The container is closed only by a comment block between them, whose opener at column 0 it does not own (C2-B-014, C2-B-026), by a region marker line, which is no comment-only line and closes every container that does not own it (C2-B-137, C2-W-034), or by the line comment of C2-W-123, which ends it with its open fence.",
+   "summary": "the line comment after a list ending in an open fence closes the list, so the list above takes no departure",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "code_block",
+          "value": "x\n"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "c"
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "*"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       },
+       {
+        "type": "text",
+        "value": "yaml"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "k: v"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  x\n%% c\n\n * b\n\n ---yaml\nk: v\n---\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1712",
+   "clauses": [
+    "C2-W-155",
+    "C2-W-122"
+   ],
+   "why": "C2-W-155: With the class `c` on the list `* b`, the attribute line stands above the comment (C2-W-122) and nothing is lost: `- a`, a blank line, `{.c}`, `%% c`, ` * b`, a blank line, ` ---yaml`, `k: v`, `---`.",
+   "summary": "below a footnote, the attribute line of the indented list stands above the line comment and nothing is lost",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "footnote_ref",
+        "key": "n",
+        "namespace": "footnote",
+        "number": 1
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "n",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "c"
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "*"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "c"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       },
+       {
+        "type": "text",
+        "value": "yaml"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "k: v"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a[^n]\n\n[^n]: x\n\n{.c}\n%% c\n * b\n\n ---yaml\nk: v\n---\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

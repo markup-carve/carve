@@ -1,0 +1,107 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-018",
+   "clauses": [
+    "C2-B-197",
+    "C2-I-076",
+    "C2-H-020",
+    "C2-H-062"
+   ],
+   "why": "C2-B-197: A block image line is decided by its shape and not by inline parsing: the line consists of exactly one image form, `![alt](destination)`, `![alt][label]` or the collapsed `![alt][]`, optional attribute blocks glued to it (C2-I-039), and trailing spaces or tabs. C2-H-020: Where the image is an unresolved reference, C2-H-085 writes it as text, and text needs a block around it: the paragraph then keeps its `<p>`.",
+   "summary": "unresolved block image with caption keeps p",
+   "input": "![a][b[c]\n^ cap",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <p>![a][b[c]</p>\n  <figcaption>cap</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "key": "b[c",
+        "namespace": "link",
+        "refForm": "full",
+        "alt": "a"
+       }
+      ],
+      "role": "image",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "cap"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": [
+    "js:R21",
+    "php:R21",
+    "rs:R21"
+   ]
+  },
+  {
+   "id": "CC-023",
+   "clauses": [
+    "C2-B-197",
+    "C2-I-076",
+    "C2-H-020",
+    "C2-A-136"
+   ],
+   "why": "C2-H-020: Where the image is an unresolved reference, C2-H-085 writes it as text, and text needs a block around it: the paragraph then keeps its `<p>`.",
+   "summary": "unresolved block image keeps paragraph",
+   "input": "![x][a[b]",
+   "options": {},
+   "expected": {
+    "html": "<p>![x][a[b]</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "key": "a[b",
+        "namespace": "link",
+        "refForm": "full",
+        "alt": "x"
+       }
+      ],
+      "role": "image"
+     }
+    ]
+   },
+   "from": [
+    "js:P4",
+    "php:P4",
+    "rs:P4"
+   ]
+  },
+  {
+   "id": "CC-1197",
+   "clauses": [
+    "C2-B-197"
+   ],
+   "why": "C2-B-197: A block image line is decided by its shape and not by inline parsing: the line consists of exactly one image form, `![alt](destination)`, `![alt][label]` or the collapsed `![alt][]`, optional attribute blocks glued to it (C2-I-039), and trailing spaces or tabs.",
+   "summary": "a tab before the line break leaves an image captionable",
+   "kind": "render",
+   "input": "![](a)\t\n^ cap",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <img src=\"a\" alt=\"\">\n  <figcaption>cap</figcaption>\n</figure>"
+   },
+   "from": []
+  }
+ ]
+}

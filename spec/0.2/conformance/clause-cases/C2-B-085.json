@@ -1,0 +1,222 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-075",
+   "clauses": [
+    "C2-B-085",
+    "C2-A-025",
+    "C2-H-194"
+   ],
+   "why": "C2-B-085: For a duplicate label the first definition wins, and `duplicate-footnote-definition`, `duplicate-link-reference-definition` or `duplicate-abbreviation-definition` reports the later one.",
+   "summary": "duplicate footnote kept in tree and resolved",
+   "input": "[^n]: a\n[^n]: [x][d]\n[d]: /u",
+   "options": {},
+   "expected": {
+    "html": "",
+    "children": [
+     {
+      "type": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "key": "n",
+      "namespace": "footnote"
+     },
+     {
+      "type": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "link",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ],
+          "href": "/u",
+          "key": "d",
+          "namespace": "link",
+          "refForm": "full"
+         }
+        ]
+       }
+      ],
+      "key": "n",
+      "namespace": "footnote"
+     },
+     {
+      "type": "link_reference_definition",
+      "href": "/u",
+      "key": "d",
+      "namespace": "link"
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-A-025-duplicate-footnote-walk"
+   ]
+  },
+  {
+   "id": "CC-595",
+   "clauses": [
+    "C2-B-085"
+   ],
+   "why": "C2-B-085: For a duplicate label the first definition wins, and `duplicate-footnote-definition`, `duplicate-link-reference-definition` or `duplicate-abbreviation-definition` reports the later one.",
+   "summary": "a second abbreviation definition of one label is reported at the later one",
+   "kind": "parse",
+   "input": "*[A]: x\n\n*[A]: y",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "duplicate-abbreviation-definition",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 3,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-596",
+   "clauses": [
+    "C2-B-085"
+   ],
+   "why": "C2-B-085: For a duplicate label the first definition wins, and `duplicate-footnote-definition`, `duplicate-link-reference-definition` or `duplicate-abbreviation-definition` reports the later one.",
+   "summary": "two abbreviation definitions of different labels are not duplicates",
+   "kind": "parse",
+   "input": "*[A]: x\n\n*[B]: y",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "duplicate-abbreviation-definition"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-597",
+   "clauses": [
+    "C2-B-085"
+   ],
+   "why": "C2-B-085: For a duplicate label the first definition wins, and `duplicate-footnote-definition`, `duplicate-link-reference-definition` or `duplicate-abbreviation-definition` reports the later one.",
+   "summary": "a second footnote definition of one label is reported at the later one",
+   "kind": "parse",
+   "input": "[^a]: x\n\n[^a]: y",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "duplicate-footnote-definition",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 3,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-598",
+   "clauses": [
+    "C2-B-085"
+   ],
+   "why": "C2-B-085: For a duplicate label the first definition wins, and `duplicate-footnote-definition`, `duplicate-link-reference-definition` or `duplicate-abbreviation-definition` reports the later one.",
+   "summary": "two footnote definitions of different labels are not duplicates",
+   "kind": "parse",
+   "input": "[^a]: x\n\n[^b]: y",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "duplicate-footnote-definition"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-599",
+   "clauses": [
+    "C2-B-085"
+   ],
+   "why": "C2-B-085: For a duplicate label the first definition wins, and `duplicate-footnote-definition`, `duplicate-link-reference-definition` or `duplicate-abbreviation-definition` reports the later one.",
+   "summary": "a second link definition of one label is reported at the later one",
+   "kind": "parse",
+   "input": "[a]: /u\n\n[a]: /v",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "duplicate-link-reference-definition",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 3,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-600",
+   "clauses": [
+    "C2-B-085"
+   ],
+   "why": "C2-B-085: For a duplicate label the first definition wins, and `duplicate-footnote-definition`, `duplicate-link-reference-definition` or `duplicate-abbreviation-definition` reports the later one.",
+   "summary": "two link definitions of different labels are not duplicates",
+   "kind": "parse",
+   "input": "[a]: /u\n\n[b]: /v",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "duplicate-link-reference-definition"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1166",
+   "clauses": [
+    "C2-B-085",
+    "C2-I-079",
+    "C2-B-081",
+    "C2-N-060",
+    "C2-W-106",
+    "C2-B-085"
+   ],
+   "why": "Catalog duplicate-footnote-definition: a footnote definition whose key, folded as C2-I-079 says, is the key of an earlier footnote definition of the same file, once per later definition; the first one wins, keys that differ only in case are different keys, and a definition-shaped line inside a container is text and takes no part (C2-B-085, C2-I-079, C2-B-081, C2-N-060) C2-W-106: A row may express that same message as one variant whose `when` is `every finding of this code`; it applies to every finding. C2-B-085: The range of a `duplicate-footnote-definition` finding is the definition marker `[^label]:` of the later definition, without its content or lazy lines (C2-W-138).",
+   "summary": "duplicate footnote uses single catalog message and ranges the later marker",
+   "kind": "parse",
+   "input": "[^a]: +\n[^a]: +\n- b\n\n[^a]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "duplicate-footnote-definition",
+      "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 6,
+      "messageWhen": "every finding of this code"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

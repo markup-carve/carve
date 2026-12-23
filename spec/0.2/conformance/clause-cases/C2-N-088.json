@@ -1,0 +1,90 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-487",
+   "clauses": [
+    "C2-N-088",
+    "C2-W-138"
+   ],
+   "why": "C2-N-088: On a delimited table include, `lines` is valid and counts physical lines, and lint adds the hint `include-lines-table-rows-hint`, which suggests `rows`. C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "lines on a delimited table include gets the rows hint",
+   "kind": "lint",
+   "input": "{table}\n{{ t.csv @code:csv @lines:1-2 }}\n",
+   "files": {
+    "t.csv": {
+     "text": "a,b\n1,2\n3,4\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-lines-table-rows-hint",
+      "line": 2,
+      "column": 20,
+      "severity": "hint",
+      "channel": "lint"
+     }
+    ],
+    "notReported": [
+     "include-option-invalid",
+     "include-selection-conflict"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-781",
+   "clauses": [
+    "C2-N-088",
+    "C2-W-138"
+   ],
+   "why": "C2-N-088: On a delimited table include, `lines` is valid and counts physical lines, and lint adds the hint `include-lines-table-rows-hint`, which suggests `rows`. C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "lines on a delimited table include",
+   "kind": "lint",
+   "input": "{table}\n{{ a.csv @code:csv @lines:2-2 }}\n",
+   "files": {
+    "a.csv": {
+     "text": "a,b\nc,d\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-lines-table-rows-hint",
+      "line": 2,
+      "column": 20,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-782",
+   "clauses": [
+    "C2-N-088"
+   ],
+   "why": "C2-N-088: On a delimited table include, `lines` is valid and counts physical lines, and lint adds the hint `include-lines-table-rows-hint`, which suggests `rows`.",
+   "summary": "near miss: rows on a delimited table include",
+   "kind": "lint",
+   "input": "{table}\n{{ a.csv @code:csv @rows:2-2 }}\n",
+   "files": {
+    "a.csv": {
+     "text": "a,b\nc,d\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-lines-table-rows-hint"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

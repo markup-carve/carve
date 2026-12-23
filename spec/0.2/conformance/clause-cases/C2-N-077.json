@@ -1,0 +1,24 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8404",
+   "clauses": [
+    "C2-N-077",
+    "C2-H-165"
+   ],
+   "why": "C2-N-077: Under `comment` and `minimal`, whose allow lists do not name `include`, the include is outside the profile, expanded or not, and is written in its degraded form, the source text of its directive (C2-H-165) C2-H-165: A node that leaves no text is dropped.",
+   "summary": "a captioned include in a list item is written in its degraded form (carve-rs#6129)",
+   "kind": "render",
+   "input": "- {{ f @code }}\n  ^ {%c%}\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<ul>\n  <li>{{ f @code }}</li>\n</ul>"
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1158",
+   "clauses": [
+    "C2-H-172"
+   ],
+   "why": "Catalog bidi-control-in-source: each bidirectional override or isolate control, U+202A to U+202E and U+2066 to U+2069, in text and code, the only places a render drops it: the value of a text, code span, code block or math node, title and label text included only when written between tags; a title written in an attribute, including a code title, is excluded; one finding per code point; the marks U+200E, U+200F and U+061C are not reported (C2-H-172)",
+   "summary": "math bidi isolate is reported at its code point",
+   "kind": "lint",
+   "input": "$`x⁦y`\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "bidi-control-in-source",
+      "line": 1,
+      "column": 4,
+      "endLine": 1,
+      "endColumn": 5
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8349",
+   "clauses": [
+    "C2-H-172",
+    "C2-B-122"
+   ],
+   "why": "C2-H-172: The bidirectional controls U+202A to U+202E and U+2066 to U+2069 are never written between tags: not in text, not in code, and not in text the renderer makes, as a title paragraph, a label paragraph, the text of a cross-reference (C2-H-096) and a degraded form (C2-H-165).",
+   "summary": "Discarded fence syntax contains no code value (carve-js#6684)",
+   "kind": "lint",
+   "input": "```‮",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-code-fence",
+      "severity": "error",
+      "channel": "parse",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 5
+     },
+     {
+      "code": "fence-title-syntax",
+      "severity": "warning",
+      "channel": "parse",
+      "line": 1,
+      "column": 4,
+      "endLine": 1,
+      "endColumn": 5
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8359",
+   "clauses": [
+    "C2-H-172",
+    "C2-W-107"
+   ],
+   "why": "C2-H-172: The bidirectional controls U+202A to U+202E and U+2066 to U+2069 are never written between tags: not in text, not in code, and not in text the renderer makes, as a title paragraph, a label paragraph, the text of a cross-reference (C2-H-096) and a degraded form (C2-H-165).",
+   "summary": "An inline attribute is outside the code value (carve#8392)",
+   "kind": "lint",
+   "input": "`a`{k=\"‮\"}",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

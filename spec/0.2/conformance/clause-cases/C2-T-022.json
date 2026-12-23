@@ -1,0 +1,50 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-556",
+   "clauses": [
+    "C2-T-022",
+    "C2-N-083"
+   ],
+   "why": "C2-T-022: each an object of `path`, `from` (the including file, absent for the top-level document), `file` (absent where the include was not read) and `read` C2-N-083: a node with `file` was read, a node without `file` was not",
+   "summary": "the include report of a missing target lists it as not read",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "{{ m.crv }}\n"
+    }
+   },
+   "args": [
+    "ast",
+    "--report-includes",
+    "r.json",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "filesAfter": {
+     "r.json": {
+      "json": {
+       "files": [
+        {
+         "file": "a.crv",
+         "dependencies": [
+          {
+           "path": "m.crv",
+           "read": false
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8203",
+   "clauses": [
+    "C2-H-003",
+    "C2-H-195"
+   ],
+   "why": "C2-H-003: An attribute value stands in double quotes, and `&`, `<`, `>`, `\"` and `'` in it are written as `&amp;`, `&lt;`, `&gt;`, `&quot;` and `&apos;`.",
+   "summary": "keep a carriage return inside a link destination (carve#8286)",
+   "kind": "render",
+   "input": "[x](/u\rb)\n",
+   "options": {
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<p><a href=\"/u\rb\">x</a></p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

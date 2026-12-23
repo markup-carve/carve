@@ -1,0 +1,71 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1359",
+   "clauses": [
+    "C2-T-048"
+   ],
+   "why": "C2-T-048: with the category `include-unresolved` when an include did not expand, and the entries of its causes follow as lines on standard error",
+   "summary": "flatten of an include that does not expand fails with include-unresolved",
+   "kind": "cli",
+   "files": {
+    "u.crv": {
+     "text": "{{ missing.crv }}\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "u.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "include-unresolved",
+    "stderrDiagnostics": [
+     {
+      "code": "include-not-found",
+      "file": "u.crv",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1360",
+   "clauses": [
+    "C2-T-048",
+    "C2-N-054"
+   ],
+   "why": "C2-T-048: with `flatten-changed` when the HTML of the flattened source with the default options differs from that of the expanded tree, as when two included files each define one footnote, link reference or abbreviation key, which are looked up per file (C2-N-054, C2-N-055)",
+   "summary": "flatten of two files that define one footnote key fails with flatten-changed",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": "{{ n1.crv }}\n\n{{ n2.crv }}\n"
+    },
+    "n1.crv": {
+     "text": "x[^n]\n\n[^n]: one\n"
+    },
+    "n2.crv": {
+     "text": "y[^n]\n\n[^n]: two\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "flatten-changed"
+   },
+   "from": []
+  }
+ ]
+}

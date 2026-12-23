@@ -1,0 +1,48 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1199",
+   "clauses": [
+    "C2-I-119"
+   ],
+   "why": "C2-I-119: An opening brace that fails as an attribute block is first tried as the later braced forms (C2-I-043) and is text only when it opens none of them.",
+   "summary": "an invalid attribute candidate can open strong text",
+   "kind": "render",
+   "input": "{*x*}",
+   "options": {},
+   "expected": {
+    "html": "<p><strong>x</strong></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2260",
+   "clauses": [
+    "C2-I-119",
+    "C2-I-035"
+   ],
+   "why": "C2-I-119: A failed opener is literal text, and the scan goes on directly behind it. C2-I-035: One that attaches to nothing is printed as written: nothing inside it is transformed, smart quotes included.",
+   "summary": "behind a brace that opens nothing, a nested attribute block attaches to nothing and keeps its straight quotes (carve#6611)",
+   "kind": "render",
+   "input": "{v={k=\"a\"}\n",
+   "options": {},
+   "expected": {
+    "html": "<p>{v={k=\"a\"}</p>",
+    "children": [
+     {
+      "children": [
+       {
+        "type": "text",
+        "value": "{v={k=\"a\"}"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

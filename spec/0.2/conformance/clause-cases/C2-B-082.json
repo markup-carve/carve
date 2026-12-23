@@ -1,0 +1,45 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1177",
+   "clauses": [
+    "C2-B-082",
+    "C2-H-194"
+   ],
+   "why": "Catalog unused-footnote-definition: a footnote definition whose key no footnote reference of the document uses, a reference inside another footnote definition counting; once per key, the range is `[^label]` on the definition's first line (C2-B-082, C2-H-194)",
+   "summary": "unused footnote ranges its key",
+   "kind": "lint",
+   "input": "[^a]: +\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unused-footnote-definition",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 5
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1195",
+   "clauses": [
+    "C2-B-082"
+   ],
+   "why": "C2-B-082: A footnote definition is `[^label]:`, a space and content on the same line.",
+   "summary": "spaces alone do not make a footnote definition",
+   "kind": "render",
+   "input": "[^n]:   \n",
+   "options": {},
+   "expected": {
+    "html": "<p>[^n]:</p>"
+   },
+   "from": []
+  }
+ ]
+}

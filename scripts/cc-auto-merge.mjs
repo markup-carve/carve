@@ -4,14 +4,16 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { CASES_PATH, rewriteIds } from './cc-merge.mjs'
+import { isCaseFile, rewriteIds } from './cc-merge.mjs'
+import { CASES_DIR } from './clause-cases.mjs'
 
-export function onlyCaseConflict(paths) {
-  return paths.length === 1 && paths[0] === CASES_PATH
+export function onlyCaseConflicts(paths) {
+  return paths.every(isCaseFile)
 }
 
-export function shouldInspectMergeability(value) {
-  return value === 'CONFLICTING' || value === 'UNKNOWN'
+/** Two new cases with one id in different files merge without a conflict, so a PR that touches cases is always read. */
+export function shouldInspect(pr) {
+  return pr.mergeable === 'CONFLICTING' || pr.mergeable === 'UNKNOWN' || (pr.files ?? []).some(({ path }) => isCaseFile(path))
 }
 
 export function renamesFromLog(log) {
@@ -32,12 +34,13 @@ function attempt(pr, root, env) {
   run('git', ['fetch', '--quiet', 'origin', `refs/pull/${pr.number}/head:refs/remotes/origin/pr-head`], dir, env)
   run('git', ['checkout', '--quiet', '-B', `cc-auto-${pr.number}`, 'origin/pr-head'], dir, env)
   const merge = spawnSync('git', ['merge', '--no-commit', '--no-ff', 'origin/main'], { cwd: dir, env, encoding: 'utf8' })
-  if (merge.status === 0) return // no case conflict; GitHub can merge this PR as is
   const paths = run('git', ['diff', '--name-only', '--diff-filter=U'], dir, env).split('\n').filter(Boolean)
-  if (!onlyCaseConflict(paths)) return
+  if (!onlyCaseConflicts(paths)) return
   const result = spawnSync('node', [join(root, 'scripts/cc-merge.mjs'), '--keep=theirs', '--base=origin/main'], { cwd: dir, env, encoding: 'utf8' })
   if (result.status !== 0 || result.stdout.includes('both sides changed')) return
+  if (merge.status === 0 && !Object.keys(renamesFromLog(result.stdout)).length) return // GitHub can merge this PR as is
   run('git', ['add', '-u'], dir, env)
+  run('git', ['add', '--', CASES_DIR], dir, env)
   if (run('git', ['diff', '--name-only', '--diff-filter=U'], dir, env)) return
   run('npm', ['ci', '--no-audit', '--no-fund'], dir, env)
   run('npm', ['run', 'spec2:data'], dir, env)
@@ -62,15 +65,15 @@ function main() {
   run('gh', ['auth', 'setup-git'], root, env)
   const selected = new Map()
   for (let poll = 0; poll < 3; poll++) {
-    const prs = JSON.parse(run('gh', ['pr', 'list', '--repo', env.GITHUB_REPOSITORY, '--state', 'open', '--limit', '200', '--json', 'number,body,headRefName,headRepositoryOwner,isCrossRepository,mergeable'], root, env))
-    for (const pr of prs.filter((item) => item.mergeable === 'CONFLICTING')) selected.set(pr.number, pr)
+    const prs = JSON.parse(run('gh', ['pr', 'list', '--repo', env.GITHUB_REPOSITORY, '--state', 'open', '--limit', '200', '--json', 'number,body,headRefName,headRepositoryOwner,isCrossRepository,mergeable,files'], root, env))
+    for (const pr of prs.filter((item) => item.mergeable !== 'UNKNOWN' && shouldInspect(item))) selected.set(pr.number, pr)
     if (poll === 2 || !prs.some((item) => item.mergeable === 'UNKNOWN')) {
       for (const pr of prs.filter((item) => item.mergeable === 'UNKNOWN')) selected.set(pr.number, pr)
     }
     if (!prs.some((item) => item.mergeable === 'UNKNOWN')) break
     if (poll < 2) spawnSync('sleep', ['20'])
   }
-  for (const pr of [...selected.values()].filter((item) => shouldInspectMergeability(item.mergeable))) {
+  for (const pr of selected.values()) {
     try { attempt(pr, root, env) } catch (error) { console.error(`#${pr.number}: ${error.message}`); process.exitCode = 1 }
   }
 }

@@ -1,0 +1,39 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-345",
+   "clauses": [
+    "C2-A-036"
+   ],
+   "why": "C2-A-036: A reader never looks for nodes inside `keyValues`: `{type=widget}` is an ordinary attribute.",
+   "summary": "type attribute stays an ordinary key",
+   "input": "{type=widget}\na",
+   "options": {},
+   "expected": {
+    "html": "<p type=\"widget\">a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "type",
+         "widget"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

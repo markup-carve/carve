@@ -1,0 +1,134 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-543",
+   "clauses": [
+    "C2-T-015",
+    "C2-T-028",
+    "C2-T-021"
+   ],
+   "why": "C2-T-015: The report is one JSON document for the whole run, followed by a line feed. C2-T-028: without a loss it writes the report with empty lists",
+   "summary": "a loss report over two clean files is one document",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    },
+    "b.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "render",
+    "--report-losses",
+    "r.json",
+    "a.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a</p>\n<p>b</p>\n",
+    "filesAfter": {
+     "r.json": {
+      "json": {
+       "files": [
+        {
+         "file": "a.crv",
+         "diagnostics": [],
+         "suppressed": 0
+        },
+        {
+         "file": "b.crv",
+         "diagnostics": [],
+         "suppressed": 0
+        }
+       ]
+      }
+     }
+    },
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-911",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: Two report flags of one run whose paths resolve to the same absolute path, against the working directory and with `.` and `..` segments removed, are refused with the category `usage` before any input is read.",
+   "summary": "two report flags naming one path are a usage error and write nothing",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "x"
+    }
+   },
+   "args": [
+    "render",
+    "--report-includes",
+    "r.json",
+    "--report-losses",
+    "./r.json",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "r.json": null
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1051",
+   "clauses": [
+    "C2-T-015",
+    "C2-T-009"
+   ],
+   "why": "C2-T-015: After repeated instances of one flag have been reduced by C2-T-009, the collision and order rules of this clause apply. C2-T-009: A flag given twice takes its last value, except `--allow-loss`, which collects every value.",
+   "summary": "repeated loss report flags write only the last distinct path",
+   "kind": "cli",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a</p>\n",
+    "stderrCategory": null,
+    "filesAfter": {
+     "r.json": {
+      "json": {
+       "files": [
+        {
+         "file": "a.crv",
+         "diagnostics": [],
+         "suppressed": 0
+        }
+       ]
+      }
+     },
+     "first.json": null
+    },
+    "stderrDiagnostics": []
+   },
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--report-losses",
+    "first.json",
+    "--report-losses",
+    "r.json",
+    "a.crv"
+   ],
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1335",
+   "clauses": [
+    "C2-T-046"
+   ],
+   "why": "C2-T-046: A fingerprint is `sha256:` followed by the 64 lower-case hex digits of the SHA-256 of bytes",
+   "summary": "the source fingerprint of abc",
+   "kind": "fingerprint",
+   "input": "abc",
+   "options": {},
+   "expected": {
+    "fingerprint": "sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1336",
+   "clauses": [
+    "C2-T-046"
+   ],
+   "why": "C2-T-046: text encoded and bytes hashed as they are, with no normalization, so the text and the bytes of one source give one fingerprint",
+   "summary": "the text ä gives the fingerprint of its UTF-8 bytes",
+   "kind": "fingerprint",
+   "input": "ä",
+   "options": {},
+   "expected": {
+    "fingerprint": "sha256:33e6d73fee82904c8d7afb78de1154d1e8dc2a0edb08120e63df5b9385c2d9cc"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1337",
+   "clauses": [
+    "C2-T-046"
+   ],
+   "why": "C2-T-046: text encoded and bytes hashed as they are, with no normalization, so the text and the bytes of one source give one fingerprint",
+   "summary": "the bytes C3 A4 give the fingerprint of the text ä",
+   "kind": "fingerprint",
+   "inputBytes": "C3 A4",
+   "options": {},
+   "expected": {
+    "fingerprint": "sha256:33e6d73fee82904c8d7afb78de1154d1e8dc2a0edb08120e63df5b9385c2d9cc"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1338",
+   "clauses": [
+    "C2-T-046",
+    "C2-A-217"
+   ],
+   "why": "C2-A-217: `encodeTree` writes the JSON text of the JSON Canonicalization Scheme (RFC 8785): no whitespace, the members of every object in ascending order of their names compared as UTF-16 code units, and each string and number in the one spelling that scheme gives.",
+   "summary": "the tree fingerprint hashes the canonical encoding",
+   "kind": "fingerprint",
+   "input": "a\n",
+   "of": "tree",
+   "options": {},
+   "expected": {
+    "fingerprint": "sha256:3968977cb3adb77a5969d65e1427e778d99fb65b4df40522bdf62d90c6be6b38"
+   },
+   "from": []
+  }
+ ]
+}

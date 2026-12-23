@@ -1,0 +1,102 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-389",
+   "clauses": [
+    "C2-L-052"
+   ],
+   "why": "C2-L-052: `continuationStyle` stands on every `list_item`, `definition_description` and `footnote`, with `marker-line` when the node has no later line.",
+   "summary": "an item with no later line has continuationStyle marker-line",
+   "kind": "layout",
+   "input": "- a\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 3,
+       "continuationStyle": "marker-line"
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-390",
+   "clauses": [
+    "C2-L-052"
+   ],
+   "why": "C2-L-052: `continuationStyle` stands on every `list_item`, `definition_description` and `footnote`, with `marker-line` when the node has no later line.",
+   "summary": "a footnote and a description on one line have continuationStyle marker-line",
+   "kind": "layout",
+   "input": "[^1]: a\n\n:: t\n: d\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 7,
+       "continuationStyle": "marker-line"
+      },
+      {
+       "path": "/children/1/children/1",
+       "startOffset": 14,
+       "endOffset": 17,
+       "continuationStyle": "marker-line"
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-391",
+   "clauses": [
+    "C2-L-052"
+   ],
+   "why": "C2-L-052: `lazy` is a later line of a paragraph inside the node, at any depth, that stands left of the content column",
+   "summary": "a lazy line of a nested quote paragraph makes the item lazy",
+   "kind": "layout",
+   "input": "- > a\nb\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 7,
+       "continuationStyle": "lazy"
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3267",
+  "clauses": [
+   "C2-L-052",
+   "C2-T-041"
+  ],
+  "why": "C2-L-052: For an effective plus, classify its region lines with the virtual prefix of C2-B-251; positions and spans still use authored offsets and columns (C2-L-028). (hand-derived, verify with the reference engine)",
+  "summary": "position of the marker-line plus uses authored column",
+  "kind": "position",
+  "input": "- +\ntext\n",
+  "offset": 2,
+  "options": {},
+  "expected": {
+   "line": 1,
+   "column": 3
+  },
+  "from": []
+ }
+ ]
+}

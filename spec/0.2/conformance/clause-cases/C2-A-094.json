@@ -1,0 +1,118 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-341",
+   "clauses": [
+    "C2-A-094"
+   ],
+   "why": "C2-A-094: A continuation row leaves no node and no field. Each fragment is read as inline content by itself, and the cell holds the nodes of its fragments in order with one space of ordinary text between two fragments (C2-B-184). Where the row broke is spelling and is in the sidecar.",
+   "summary": "continuation row adds a space and no node",
+   "input": "| a |\n+ b |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a b</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2089",
+  "clauses": [
+   "C2-A-094"
+  ],
+  "why": "C2-A-094: In a cell that covers several grid positions the fragments stand in the order of C2-B-184, position by position, and not in source order.",
+  "summary": "the text of a spanned cell with two continuation rows follows column order in the tree (carve#6691)",
+  "kind": "parse",
+  "input": "| a | < |\n+ b | c |\n+ d | e |",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "type": "table_column"
+      },
+      {
+       "type": "table_column"
+      }
+     ],
+     "children": [
+      {
+       "type": "table_body",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "a b d c e"
+              }
+             ]
+            }
+           ],
+           "colspan": 2
+          },
+          {
+           "type": "table_cell",
+           "header": false,
+           "span": "colspan",
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

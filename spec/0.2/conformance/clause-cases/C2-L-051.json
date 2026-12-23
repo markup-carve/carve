@@ -1,0 +1,30 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-433",
+   "clauses": [
+    "C2-L-051"
+   ],
+   "why": "C2-L-051: A task box is item text and does not move the item’s content column: `contentColumn` of `- [x] a` is 2, the task mark’s column after the list marker (C2-B-027).",
+   "summary": "the content column of a task item lies after the bullet",
+   "kind": "layout",
+   "input": "- [x] a\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 7,
+       "contentColumn": 2
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

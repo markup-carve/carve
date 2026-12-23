@@ -1,0 +1,153 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-312",
+   "clauses": [
+    "C2-H-147",
+    "C2-H-022"
+   ],
+   "why": "C2-H-147: Every engine uses that table, so these four values give one id in every engine; an ASCII heading keeps its slug, `Hello-World` under `ascii` and `hello-world` under `ascii-lower`.",
+   "summary": "ascii-strict keeps the case of an ASCII heading, as 0.1 asciiHeadingIds strict did",
+   "input": "# Getting Started",
+   "options": {
+    "headingIds": "ascii-strict"
+   },
+   "expected": {
+    "html": "<section id=\"Getting-Started\">\n  <h1>Getting Started</h1>\n</section>",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "Getting Started"
+       }
+      ],
+      "generatedId": "Getting-Started"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-313",
+   "clauses": [
+    "C2-H-147",
+    "C2-H-022"
+   ],
+   "why": "C2-H-147: `ascii-lower` and `ascii-strict-lower` are `ascii` and `ascii-strict` with the result then lowered as with `lower`.",
+   "summary": "ascii-strict-lower lowers the slug, as 0.1 asciiHeadingIds strict with lowercaseHeadingIds did",
+   "input": "# Getting Started",
+   "options": {
+    "headingIds": "ascii-strict-lower"
+   },
+   "expected": {
+    "html": "<section id=\"getting-started\">\n  <h1>Getting Started</h1>\n</section>",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "Getting Started"
+       }
+      ],
+      "generatedId": "getting-started"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1339",
+   "clauses": [
+    "C2-H-147"
+   ],
+   "why": "C2-H-147: each letter of its `folds` is replaced by its ASCII spelling, so `ß` becomes `ss`",
+   "summary": "ascii folds ß to ss",
+   "input": "# Straße",
+   "options": {
+    "headingIds": "ascii"
+   },
+   "expected": {
+    "html": "<section id=\"Strasse\">\n  <h1>Straße</h1>\n</section>",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "Straße"
+       }
+      ],
+      "generatedId": "Strasse"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1340",
+   "clauses": [
+    "C2-H-147"
+   ],
+   "why": "C2-H-147: then the text is decomposed canonically, the combining marks U+0300 to U+036F are removed and the rest is composed canonically again, so `é` becomes `e`",
+   "summary": "ascii-lower removes a mark and folds Æ",
+   "input": "# Café Æon",
+   "options": {
+    "headingIds": "ascii-lower"
+   },
+   "expected": {
+    "html": "<section id=\"cafe-aeon\">\n  <h1>Café Æon</h1>\n</section>",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "Café Æon"
+       }
+      ],
+      "generatedId": "cafe-aeon"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1341",
+   "clauses": [
+    "C2-H-147"
+   ],
+   "why": "C2-H-147: the rest is composed canonically again, so `é` becomes `e` and a Hangul syllable stays one character",
+   "summary": "ascii keeps a Hangul syllable composed",
+   "input": "# 한국",
+   "options": {
+    "headingIds": "ascii"
+   },
+   "expected": {
+    "html": "<section id=\"한국\">\n  <h1>한국</h1>\n</section>",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "한국"
+       }
+      ],
+      "generatedId": "한국"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

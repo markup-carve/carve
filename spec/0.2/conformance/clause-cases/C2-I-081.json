@@ -1,0 +1,75 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-855",
+   "clauses": [
+    "C2-I-081",
+    "C2-I-085"
+   ],
+   "why": "C2-I-081: The stored key of a full or collapsed link reference is looked up first in the link definitions, where it matches a key that is the same string. Only where no definition matches is it looked up in the headings (C2-I-084). C2-I-085: An unresolved reference renders its brackets and its label as literal text",
+   "summary": "a full reference with no definition and no heading is reported",
+   "kind": "lint",
+   "input": "[a][b]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unresolved-reference-link",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-856",
+   "clauses": [
+    "C2-I-081",
+    "C2-I-085"
+   ],
+   "why": "C2-I-081: The stored key of a full or collapsed link reference is looked up first in the link definitions, where it matches a key that is the same string. Only where no definition matches is it looked up in the headings (C2-I-084). C2-I-085: An unresolved reference renders its brackets and its label as literal text",
+   "summary": "a full reference with a matching definition is not reported",
+   "kind": "lint",
+   "input": "[a][b]\n\n[b]: /u\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "unresolved-reference-link"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1176",
+   "clauses": [
+    "C2-I-081",
+    "C2-I-080",
+    "C2-A-109",
+    "C2-I-084"
+   ],
+   "why": "Catalog unresolved-reference-link: a full or collapsed reference, link or image, whose key matches no link definition and, for a link, no heading by the lookup of C2-I-084, once per reference; a shortcut forms only from a definition and is text otherwise, so it is never reported, and a wrapped label folds its line break to one space; the range is the reference (C2-I-081, C2-I-080, C2-A-109)",
+   "summary": "case-only link label selects case-only advice",
+   "kind": "lint",
+   "input": "[x][ABC]\n\n[abc]: /u\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unresolved-reference-link",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 9,
+      "messageWhen": "the unresolved reference is a link and a label or heading differs from its key only in case"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

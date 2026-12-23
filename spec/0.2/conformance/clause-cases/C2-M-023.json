@@ -1,0 +1,189 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2523",
+  "clauses": ["C2-M-023"],
+  "why": "C2-M-023: A paragraph whose only content is one image is an image paragraph, `role: \"image\"` (C2-H-020)",
+  "summary": "import: a <p> holding one <picture> is an image paragraph",
+  "kind": "import",
+  "html": "<p><picture><source srcset=\"a.webp\"><img src=\"a.png\" alt=\"A\"></picture></p>",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "role": "image", "children": [{"type": "image", "src": "a.png", "alt": "A"}]}], "carve": "![A](a.png)\n", "notReported": ["field-unspellable"]},
+  "from": []
+ },
+  {
+   "id": "CC-2638",
+   "clauses": [
+    "C2-M-023",
+    "C2-B-198"
+   ],
+   "why": "C2-M-023: one whose only content is one display `math` node whose value holds no line feed has `role: \"math\"` (C2-A-184). A math block is one display math line (C2-B-198), so a paragraph of one display `math` node whose value holds a line feed is an ordinary paragraph. C2-B-198: A span that closes on a later line is not such a line.",
+   "summary": "import: display math with a line break in a <p> is an ordinary paragraph",
+   "kind": "import",
+   "html": "<p><span class=\"math display\">\\[a\nb\\]</span></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "a\nb"
+       }
+      ]
+     }
+    ],
+    "carve": "$$`a\nb`\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2639",
+   "clauses": [
+    "C2-M-023",
+    "C2-B-198"
+   ],
+   "why": "C2-M-023: one whose only content is one display `math` node whose value holds no line feed has `role: \"math\"` (C2-A-184). A math block is one display math line (C2-B-198), so a paragraph of one display `math` node whose value holds a line feed is an ordinary paragraph. C2-B-198: A span that closes on a later line is not such a line.",
+   "summary": "import: a bare display math span with a line break is an ordinary paragraph",
+   "kind": "import",
+   "html": "<span class=\"math display\">\\[a\nb\\]</span>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "a\nb"
+       }
+      ]
+     }
+    ],
+    "carve": "$$`a\nb`\n",
+    "notReported": [
+     "field-unspellable"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2640",
+   "clauses": [
+    "C2-M-023"
+   ],
+   "why": "C2-M-023: one whose only content is one display `math` node whose value holds no line feed has `role: \"math\"` (C2-A-184). A math block is one display math line (C2-B-198), so a paragraph of one display `math` node whose value holds a line feed is an ordinary paragraph.",
+   "summary": "import of display math with a line break writes the paragraph and exits 0",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "-"
+   ],
+   "stdin": "<p><span class=\"math display\">\\[a\nb\\]</span></p>\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "$$`a\nb`\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2641",
+   "clauses": [
+    "C2-M-023",
+    "C2-A-184"
+   ],
+   "why": "C2-M-023: one whose only content is one display `math` node whose value holds no line feed has `role: \"math\"` (C2-A-184). A math block is one display math line (C2-B-198), so a paragraph of one display `math` node whose value holds a line feed is an ordinary paragraph. C2-A-184: A parser sets the role when it closes as one display math line (C2-B-158, C2-B-198); an ordinary paragraph omits it.",
+   "summary": "import: a <p> of one-line display math keeps role math",
+   "kind": "import",
+   "html": "<p><span class=\"math display\">\\[a+b\\]</span></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "role": "math",
+      "children": [
+       {
+        "type": "math",
+        "display": true,
+        "value": "a+b"
+       }
+      ]
+     }
+    ],
+    "carve": "$$`a+b`\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2922",
+   "clauses": [
+    "C2-M-023",
+    "C2-B-197"
+   ],
+   "why": "C2-M-023: A block image is one line (C2-B-197), so a paragraph of one image whose `alt` holds a line feed is an ordinary paragraph, also where C2-M-013 gives it. C2-B-197: An image whose form runs over a line ending is not such a line.",
+   "summary": "an HTML image alone in its paragraph keeps the line break of its alt text (carve#7516)",
+   "kind": "import",
+   "html": "<p>a</p><p><img src=\"/o\" alt=\"a\nb\"></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "/o",
+        "alt": "a\nb"
+       }
+      ]
+     }
+    ],
+    "carve": "a\n\n![a\nb](/o)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2923",
+   "clauses": [
+    "C2-M-023",
+    "C2-M-013"
+   ],
+   "why": "C2-M-023: A block image is one line (C2-B-197), so a paragraph of one image whose `alt` holds a line feed is an ordinary paragraph, also where C2-M-013 gives it.",
+   "summary": "an image run with a wrapped alt text gives one paragraph per image (carve#7516)",
+   "kind": "import",
+   "html": "<img src=\"/o\" alt=\"a\nb\"><img src=\"/p\" alt=\"c\">",
+   "options": {},
+   "expected": {
+    "carve": "![a\nb](/o)\n\n![c](/p)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

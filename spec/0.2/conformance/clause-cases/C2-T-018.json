@@ -1,0 +1,281 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-549",
+   "clauses": [
+    "C2-T-018",
+    "C2-N-075"
+   ],
+   "why": "C2-T-018: `render`, `ast`, `lint` and `diagnostics` expand includes as C2-N-004 and C2-N-085 state C2-N-075: An expanded include renders its children and nothing else",
+   "summary": "render expands an include beside the entry file",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "x\n"
+    }
+   },
+   "args": [
+    "render",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>x</p>\n",
+    "stderrDiagnostics": [],
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-550",
+   "clauses": [
+    "C2-T-018",
+    "C2-H-133"
+   ],
+   "why": "C2-T-018: `--no-includes` turns expansion off C2-H-133: It renders as a paragraph that holds the directive as text",
+   "summary": "render with no-includes writes the directive as text",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "x\n"
+    }
+   },
+   "args": [
+    "render",
+    "--no-includes",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>{{ b.crv }}</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-551",
+   "clauses": [
+    "C2-T-018",
+    "C2-N-005"
+   ],
+   "why": "C2-T-018: `fmt`, `import` and `migrate-ast` expand nothing (C2-N-005)",
+   "summary": "fmt keeps an include directive and reads nothing",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "x\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "{{ b.crv }}\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-552",
+   "clauses": [
+    "C2-T-018",
+    "C2-N-004"
+   ],
+   "why": "C2-T-018: `render`, `ast`, `lint` and `diagnostics` expand includes as C2-N-004 and C2-N-085 state C2-N-004: With the entry read from standard input there is no entry file and so no default root: the tool expands nothing unless the caller names a root.",
+   "summary": "render of standard input with no root expands nothing",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "x\n"
+    }
+   },
+   "args": [
+    "render",
+    "-"
+   ],
+   "stdin": "{{ b.crv }}\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>{{ b.crv }}</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-553",
+   "clauses": [
+    "C2-T-018",
+    "C2-T-040"
+   ],
+   "why": "C2-T-018: `--include-root` names the root C2-T-040: The failure categories, their status and the library error each comes from are the rows of this table.",
+   "summary": "an include root that does not exist is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "x\n"
+    }
+   },
+   "args": [
+    "render",
+    "--include-root",
+    "nodir",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3433",
+  "clauses": [
+   "C2-T-018"
+  ],
+  "why": "C2-T-018: A value of `--include-root` that is empty or names no existing directory is refused with the category `usage` before any document is read, whether or not the document has an include.",
+  "summary": "an empty include root is refused with usage on a document without includes",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "a\n"
+   }
+  },
+  "args": [
+   "ast",
+   "--include-root=",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 2,
+   "stderrCategory": "usage",
+   "stdout": ""
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3434",
+  "clauses": [
+   "C2-T-018"
+  ],
+  "why": "C2-T-018: A value of `--include-root` that is empty or names no existing directory is refused with the category `usage` before any document is read, whether or not the document has an include.",
+  "summary": "an include root that names a file is refused with usage on a document without includes",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "a\n"
+   }
+  },
+  "args": [
+   "ast",
+   "--include-root",
+   "a.crv",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 2,
+   "stderrCategory": "usage",
+   "stdout": ""
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3435",
+  "clauses": [
+   "C2-T-018"
+  ],
+  "why": "C2-T-018: A value of `--include-root` that is empty or names no existing directory is refused with the category `usage` before any document is read, whether or not the document has an include.",
+  "summary": "an include root that does not exist is refused with usage on a document without includes",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "a\n"
+   }
+  },
+  "args": [
+   "render",
+   "--include-root",
+   "nodir",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 2,
+   "stderrCategory": "usage",
+   "stdout": ""
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3436",
+  "clauses": [
+   "C2-T-018"
+  ],
+  "why": "C2-T-018: A value of `--include-root` that is empty or names no existing directory is refused with the category `usage` before any document is read, whether or not the document has an include.",
+  "summary": "an include root that names a file is refused with usage before standard input is read",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "a\n"
+   }
+  },
+  "args": [
+   "lint",
+   "--include-root",
+   "a.crv"
+  ],
+  "stdin": "b\n",
+  "options": {},
+  "expected": {
+   "status": 2,
+   "stderrCategory": "usage",
+   "stdout": ""
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3437",
+  "clauses": [
+   "C2-T-018",
+   "C2-T-040"
+  ],
+  "why": "C2-T-018: A value of `--include-root` that is empty or names no existing directory is refused with the category `usage` before any document is read, whether or not the document has an include.",
+  "summary": "an empty include root is refused with usage before a missing entry file is read",
+  "kind": "cli",
+  "args": [
+   "render",
+   "--include-root=",
+   "missing.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 2,
+   "stderrCategory": "usage",
+   "stdout": ""
+  },
+  "from": []
+ }
+ ]
+}

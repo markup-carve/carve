@@ -1,0 +1,52 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-053",
+   "clauses": [
+    "C2-A-182",
+    "C2-H-133"
+   ],
+   "why": "C2-A-182: For `{{ a.crv }}` and two spaces the include spans offsets 0 to 13; indented by two spaces, with two spaces behind it, it spans 2 to 15.",
+   "summary": "include span covers trailing spaces, unexpanded render",
+   "input": "{{ a.crv }}  \n",
+   "options": {},
+   "expected": {
+    "html": "<p>{{ a.crv }}</p>",
+    "children": [
+     {
+      "type": "include",
+      "path": "a.crv"
+     }
+    ]
+   },
+   "from": [
+    "rs:E-G1-a"
+   ]
+  },
+  {
+   "id": "CC-054",
+   "clauses": [
+    "C2-A-182",
+    "C2-H-133"
+   ],
+   "why": "C2-A-182: For `{{ a.crv }}` and two spaces the include spans offsets 0 to 13; indented by two spaces, with two spaces behind it, it spans 2 to 15.",
+   "summary": "indented include with trailing spaces, span and render",
+   "input": "  {{ a.crv }}  \n",
+   "options": {},
+   "expected": {
+    "html": "<p>{{ a.crv }}</p>",
+    "children": [
+     {
+      "type": "include",
+      "path": "a.crv"
+     }
+    ]
+   },
+   "from": [
+    "rs:E-G1-b"
+   ]
+  }
+ ]
+}

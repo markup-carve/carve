@@ -1,0 +1,209 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-607",
+   "clauses": [
+    "C2-B-111",
+    "C2-A-148"
+   ],
+   "why": "C2-B-111: An unclosed code fence, div or comment block ends with its container and never turns back into text, and `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error. C2-A-148: the backtick run of a fence",
+   "summary": "a code fence with no closer is reported at its opener",
+   "kind": "parse",
+   "input": "```\nx",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-code-fence",
+      "channel": "parse",
+      "severity": "error",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-608",
+   "clauses": [
+    "C2-B-111",
+    "C2-A-148"
+   ],
+   "why": "C2-B-111: An unclosed code fence, div or comment block ends with its container and never turns back into text, and `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error. C2-A-148: the backtick run of a fence",
+   "summary": "a closed code fence is not reported",
+   "kind": "parse",
+   "input": "```\nx\n```",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "unclosed-code-fence"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-609",
+   "clauses": [
+    "C2-B-111"
+   ],
+   "why": "C2-B-111: An unclosed code fence, div or comment block ends with its container and never turns back into text, and `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error.",
+   "summary": "a comment block with no closer is reported at its opener",
+   "kind": "parse",
+   "input": "%%%\nx",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-comment-fence",
+      "channel": "parse",
+      "severity": "error",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-610",
+   "clauses": [
+    "C2-B-111"
+   ],
+   "why": "C2-B-111: An unclosed code fence, div or comment block ends with its container and never turns back into text, and `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error.",
+   "summary": "a closed comment block is not reported",
+   "kind": "parse",
+   "input": "%%%\nx\n%%%",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "unclosed-comment-fence"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-611",
+   "clauses": [
+    "C2-B-111",
+    "C2-A-148"
+   ],
+   "why": "C2-B-111: An unclosed code fence, div or comment block ends with its container and never turns back into text, and `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error. C2-A-148: the colon run of a div",
+   "summary": "a div with no closer is reported at its opener",
+   "kind": "parse",
+   "input": "::: a\nx",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-container-fence",
+      "channel": "parse",
+      "severity": "error",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-612",
+   "clauses": [
+    "C2-B-111",
+    "C2-A-148"
+   ],
+   "why": "C2-B-111: An unclosed code fence, div or comment block ends with its container and never turns back into text, and `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error. C2-A-148: the colon run of a div",
+   "summary": "a closed div is not reported",
+   "kind": "parse",
+   "input": "::: a\nx\n:::",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "unclosed-container-fence"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1175",
+   "clauses": [
+    "C2-B-111"
+   ],
+   "why": "Catalog unclosed-comment-fence: a comment block, opened by a run of three or more percent signs, that has no closing run before its container ends, so it ends with its container, at a plus (C2-B-256) or with the document, once per block; the range is the block (C2-B-111)",
+   "summary": "unclosed nested comment uses catalog message",
+   "kind": "parse",
+   "input": "> x\n%%%\ny\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-comment-fence",
+      "line": 2,
+      "column": 1,
+      "endLine": 3,
+      "endColumn": 2,
+      "messageWhen": "no plus ends the block"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+ "id": "CC-1413",
+ "clauses": [
+  "C2-B-111",
+  "C2-W-138"
+ ],
+ "why": "Catalog unclosed-container-fence: the range is the div",
+ "summary": "an unclosed div finding covers the div rather than its opening mark",
+ "kind": "parse",
+ "input": "abc\n::: note\nbody\n",
+ "options": {},
+ "expected": {
+  "diagnostics": [
+   {
+    "code": "unclosed-container-fence",
+    "line": 2,
+    "column": 1,
+    "endLine": 3,
+    "endColumn": 5
+   }
+  ]
+ },
+ "from": []
+},
+  {
+   "id": "CC-8347",
+   "clauses": [
+    "C2-B-111",
+    "C2-W-138"
+   ],
+   "why": "C2-B-111: An unclosed code fence, div or comment block ends with its container and never turns back into text, and `unclosed-code-fence`, `unclosed-container-fence` or `unclosed-comment-fence` reports it with severity error.",
+   "summary": "Unclosed claimed code retains its range (carve-js#6682)",
+   "kind": "lint",
+   "input": "```mermaid",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.mermaid"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-code-fence",
+      "severity": "error",
+      "channel": "parse",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 11
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

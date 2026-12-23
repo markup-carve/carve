@@ -1,0 +1,39 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-199",
+   "clauses": [
+    "C2-H-160"
+   ],
+   "why": "C2-H-160: A failed destination is written as the empty value, `href=\"\"` or `src=\"\"` (under `comment` a link or an autolink has no `<a>`, C2-H-163), and is reported with `destination-denied` once per destination.",
+   "summary": "under article a denied link keeps its inert anchor",
+   "input": "[x](javascript:a)",
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p><a href=\"\">x</a></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "javascript:a",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

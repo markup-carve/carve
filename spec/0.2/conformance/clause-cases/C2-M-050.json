@@ -1,0 +1,346 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2207",
+  "clauses": [
+   "C2-M-050",
+   "C2-W-011"
+  ],
+  "why": "C2-M-050: an `<img>` with no `alt` attribute has neither field, its alt text unknown (C2-A-115) C2-W-011: An image with neither `alt` nor `decorative`, whose alt text is unknown, is written with empty brackets too and reported with `image-alt-unknown` at the path of the image, since the absent field has no path of its own.",
+  "summary": "an img with no alt attribute imports as an image whose alt is unknown, reported by the writer with image-alt-unknown at the image",
+  "kind": "import",
+  "html": "<p><img src=\"x\"></p>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "paragraph",
+     "role": "image",
+     "children": [
+      {
+       "type": "image",
+       "src": "x"
+      }
+     ]
+    }
+   ],
+   "carve": "![](x)\n",
+   "diagnostics": [
+    {
+     "code": "image-alt-unknown",
+     "path": "/children/0/children/0",
+     "channel": "render-loss",
+     "severity": "warning"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2208",
+  "clauses": [
+   "C2-M-050",
+   "C2-W-011"
+  ],
+  "why": "C2-M-050: an `alt` attribute with the empty value makes it decorative, `decorative: true` and no `alt` C2-W-011: The one exception is a decorative image, `decorative: true` and no `alt` (C2-A-115), which is written with empty brackets and not reported",
+  "summary": "an img with an empty alt attribute imports as a decorative image, which the writer writes with empty brackets and does not report",
+  "kind": "import",
+  "html": "<p><img src=\"x\" alt=\"\"></p>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "paragraph",
+     "role": "image",
+     "children": [
+      {
+       "type": "image",
+       "src": "x",
+       "decorative": true
+      }
+     ]
+    }
+   ],
+   "carve": "![](x)\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2209",
+  "clauses": [
+   "C2-M-050"
+  ],
+  "why": "C2-M-050: `<img>` is an `image` with `src`, `alt` and `tooltip` from `title`",
+  "summary": "near miss: an img with alt text imports with that alt and nothing to report",
+  "kind": "import",
+  "html": "<p><img src=\"x\" alt=\"A\"></p>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "paragraph",
+     "role": "image",
+     "children": [
+      {
+       "type": "image",
+       "src": "x",
+       "alt": "A"
+      }
+     ]
+    }
+   ],
+   "carve": "![A](x)\n",
+   "notReported": [
+    "field-unspellable"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2518",
+  "clauses": ["C2-M-050", "C2-W-011"],
+  "why": "C2-M-050: an `<img>` with no `src` attribute is an `image` with no `src` field, and keeps its `alt`, its `tooltip` from `title` and its other attributes, so the importer reports nothing and the writer reports the shape (C2-W-011) C2-W-011: An image with neither `src` nor `key`, as an import of an `<img>` with no `src` attribute gives (C2-M-050), is written with an empty destination, `![alt]()`, which reads back as `src: \"\"` (C2-A-107), and reported with `image-src-unknown` at the path of the image.",
+  "summary": "an img with no src imports as an image with no src that keeps alt and the title as tooltip; the writer writes an empty destination and reports image-src-unknown at the image",
+  "kind": "import",
+  "html": "<p>a <img alt=\"A\" title=\"T\"> b</p>",
+  "options": {},
+  "expected": {"children":[{"type":"paragraph","children":[{"type":"text","value":"a "},{"type":"image","alt":"A","tooltip":"T"},{"type":"text","value":" b"}]}],"carve":"a ![A]( \"T\") b\n","diagnostics":[{"code":"image-src-unknown","path":"/children/0/children/1","channel":"render-loss","severity":"warning"}],"diagnosticsComplete":true},
+  "from": []
+ },
+  {
+  "id": "CC-2520",
+  "clauses": ["C2-M-050", "C2-W-011"],
+  "why": "C2-M-050: an `<img>` with no `src` attribute is an `image` with no `src` field, and keeps its `alt`, its `tooltip` from `title` and its other attributes, so the importer reports nothing and the writer reports the shape (C2-W-011)",
+  "summary": "a lazy-loading img with data-src and no src imports as an image with no src that keeps data-src as an attribute",
+  "kind": "import",
+  "html": "<p><img data-src=\"x.png\" alt=\"A\"></p>",
+  "options": {},
+  "expected": {"children":[{"type":"paragraph","role":"image","children":[{"type":"image","alt":"A","attrs":{"keyValues":[["data-src","x.png"]]}}]}],"carve":"![A](){data-src=x.png}\n","diagnostics":[{"code":"image-src-unknown","path":"/children/0/children/0","channel":"render-loss","severity":"warning"}],"diagnosticsComplete":true},
+  "from": []
+ },
+  {
+   "id": "CC-2748",
+   "clauses": [
+    "C2-M-050",
+    "C2-M-069"
+   ],
+   "why": "C2-M-050: `<a>` with an `href` is a `link` whose `href` is the value C2-M-069: or a `link` with `href`, which Carve spells as `[](URL)` even with no content.",
+   "summary": "an empty HTML anchor with href imports as a spellable empty link (carve#7316)",
+   "kind": "import",
+   "html": "<p>a <a href=\"/u\"></a> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       { "type": "text", "value": "a " },
+       { "type": "link", "href": "/u", "children": [] },
+       { "type": "text", "value": " b" }
+      ]
+     }
+    ],
+    "carve": "a [](/u) b\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2765",
+   "clauses": ["C2-M-050", "C2-M-013"],
+   "why": "C2-M-050: `<a>` without an `href` is its content C2-M-013: A run that holds only `<img>` elements, whitespace and comments gives one image paragraph per `<img>`",
+   "summary": "carve#7343: a transparent anchor around a list image imports without writer loss",
+   "kind": "import",
+   "html": "<ul><li><a><img src=\"i.png\" alt=\"a\"></a></li></ul>",
+   "options": {},
+   "expected": {
+    "children": [{"type": "list", "marker": {"kind": "bullet", "char": "-"}, "spacing": "tight", "children": [
+     {"type": "list_item", "children": [{"type": "paragraph", "role": "image", "children": [
+      {"type": "image", "src": "i.png", "alt": "a"}
+     ]}]}
+    ]}],
+    "carve": "- ![a](i.png)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2906",
+   "clauses": [
+    "C2-M-050",
+    "C2-I-067"
+   ],
+   "why": "C2-M-050: Whitespace (C2-I-067) at the start and the end of the `href` or the `src` is removed, and any other whitespace character in it is percent-encoded, since a destination holds none; a no-break space stays.",
+   "summary": "a space in an HTML image source is percent-encoded (carve#7509)",
+   "kind": "import",
+   "html": "<p>x <img src=\"my pic.png\" alt=\"t\"></p>",
+   "options": {},
+   "expected": {
+    "carve": "x ![t](my%20pic.png)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2907",
+   "clauses": [
+    "C2-M-050",
+    "C2-I-067"
+   ],
+   "why": "C2-M-050: Whitespace (C2-I-067) at the start and the end of the `href` or the `src` is removed, and any other whitespace character in it is percent-encoded, since a destination holds none; a no-break space stays.",
+   "summary": "a tab and a line break in an HTML link destination are percent-encoded (carve#7509)",
+   "kind": "import",
+   "html": "<p>x <a href=\"a\tb\nc\">t</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t](a%09b%0Ac)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2908",
+   "clauses": [
+    "C2-M-050",
+    "C2-I-067"
+   ],
+   "why": "C2-M-050: Whitespace (C2-I-067) at the start and the end of the `href` or the `src` is removed, and any other whitespace character in it is percent-encoded, since a destination holds none; a no-break space stays.",
+   "summary": "whitespace around an HTML destination is removed (carve#7509)",
+   "kind": "import",
+   "html": "<p>x <a href=\" /u\n\">t</a> <a href=\"  \">u</a> <img src=\"\t/p \" alt=\"v\"></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t](/u) [u]() ![v](/p)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2909",
+   "clauses": [
+    "C2-M-050",
+    "C2-I-067"
+   ],
+   "why": "C2-M-050: Whitespace (C2-I-067) at the start and the end of the `href` or the `src` is removed, and any other whitespace character in it is percent-encoded, since a destination holds none; a no-break space stays.",
+   "summary": "a no-break space in an HTML destination stays (carve#7509)",
+   "kind": "import",
+   "html": "<p>x <a href=\"a b\">t</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t](a b)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2910",
+   "clauses": [
+    "C2-M-050",
+    "C2-M-020"
+   ],
+   "why": "C2-M-050: Each line break in the `title` is one space in the `tooltip`, since a link tail stands on one line (C2-I-069), and is reported with `import-whitespace-normalized`.",
+   "summary": "a line break in the title of an HTML link is a space (carve#7509)",
+   "kind": "import",
+   "html": "<p>x <a href=\"/o\" title=\"a\nb\">t</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "x [t](/o \"a b\")\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2911",
+   "clauses": [
+    "C2-M-050",
+    "C2-M-023"
+   ],
+   "why": "C2-M-050: Whitespace (C2-I-067) at the start and the end of the `href` or the `src` is removed, and any other whitespace character in it is percent-encoded, since a destination holds none; a no-break space stays.",
+   "summary": "a figure image with a space in its source and a line break in its title imports (carve#7509)",
+   "kind": "import",
+   "html": "<figure><img src=\"my pic.png\" alt=\"t\" title=\"a\nb\"><figcaption>c</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![t](my%20pic.png \"a b\")\n^ c\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 9
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2924",
+   "clauses": [
+    "C2-M-050",
+    "C2-M-117"
+   ],
+   "why": "C2-M-050: In the `alt`, the spaces and tabs at a line edge are removed as C2-M-117 removes them in a math value, and a run of line feeds is one line feed, since a paragraph holds no blank line; this is reported with `import-whitespace-normalized`.",
+   "summary": "the indentation of a wrapped alt text is removed (carve#7516)",
+   "kind": "import",
+   "html": "<p>x <img src=\"/o\" alt=\"a \n    b\"> y</p>",
+   "options": {},
+   "expected": {
+    "carve": "x ![a\nb](/o) y\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2925",
+   "clauses": [
+    "C2-M-050"
+   ],
+   "why": "C2-M-050: In the `alt`, the spaces and tabs at a line edge are removed as C2-M-117 removes them in a math value, and a run of line feeds is one line feed, since a paragraph holds no blank line; this is reported with `import-whitespace-normalized`.",
+   "summary": "a blank line in an alt text is removed (carve#7516)",
+   "kind": "import",
+   "html": "<p><img src=\"/o\" alt=\"a\n\nb\"></p>",
+   "options": {},
+   "expected": {
+    "carve": "![a\nb](/o)\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

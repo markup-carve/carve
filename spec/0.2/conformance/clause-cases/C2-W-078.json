@@ -1,0 +1,235 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-8087",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). Every arrow is thus written as typed (C2-I-115): `fmt` writes `a --> b <==> c ---> d` unchanged. C2-I-115: A shaft of one character is too short: `->`, `<-`, `=>`, `<->` and `<=>` are text, and `<=` is the comparison sign of C2-I-117 only where it stands alone, so `<=>` holds none.",
+  "summary": "the two-character forms `->`, `<-` and `=>` stay text, and fmt writes it as typed (carve#8096)",
+  "kind": "format",
+  "input": "a -> b, a <- b, a => b\n",
+  "options": {},
+  "expected": {
+    "carve": "a -> b, a <- b, a => b\n"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8089",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). Every arrow is thus written as typed (C2-I-115): `fmt` writes `a --> b <==> c ---> d` unchanged. C2-I-115: A shaft of one character is too short: `->`, `<-`, `=>`, `<->` and `<=>` are text, and `<=` is the comparison sign of C2-I-117 only where it stands alone, so `<=>` holds none.",
+  "summary": "`<=` stays the comparison sign, and fmt writes it as typed (carve#8096)",
+  "kind": "format",
+  "input": "a <= b\n",
+  "options": {},
+  "expected": {
+    "carve": "a <= b\n"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8091",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). Every arrow is thus written as typed (C2-I-115): `fmt` writes `a --> b <==> c ---> d` unchanged. C2-I-115: Twelve runs become arrows, each with its own glyph: `-->` gives `→`, `<--` gives `←`, `<-->` gives `↔`, `==>` gives `⇒`, `<==` gives `⇐` and `<==>` gives `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "a hyphen run with `>` after it: two hyphens give `→`, three `⟶`, four are text, and fmt writes it as typed (carve#8096)",
+  "kind": "format",
+  "input": "a --> b, a ---> b, a ----> b\n",
+  "options": {},
+  "expected": {
+    "carve": "a --> b, a ---> b, a ----> b\n"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8093",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). Every arrow is thus written as typed (C2-I-115): `fmt` writes `a --> b <==> c ---> d` unchanged. C2-I-115: Twelve runs become arrows, each with its own glyph: `-->` gives `→`, `<--` gives `←`, `<-->` gives `↔`, `==>` gives `⇒`, `<==` gives `⇐` and `<==>` gives `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "a hyphen run with `<` before it: two hyphens give `←`, three `⟵`, four are text, and fmt writes it as typed (carve#8096)",
+  "kind": "format",
+  "input": "a <-- b, a <--- b, a <---- b\n",
+  "options": {},
+  "expected": {
+    "carve": "a <-- b, a <--- b, a <---- b\n"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8095",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). Every arrow is thus written as typed (C2-I-115): `fmt` writes `a --> b <==> c ---> d` unchanged. C2-I-115: Twelve runs become arrows, each with its own glyph: `-->` gives `→`, `<--` gives `←`, `<-->` gives `↔`, `==>` gives `⇒`, `<==` gives `⇐` and `<==>` gives `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash. A shaft of one character is too short: `->`, `<-`, `=>`, `<->` and `<=>` are text, and `<=` is the comparison sign of C2-I-117 only where it stands alone, so `<=>` holds none.",
+  "summary": "a hyphen run between `<` and `>`: one hyphen is text, two give `↔`, three `⟷`, four are text, and fmt writes it as typed (carve#8096)",
+  "kind": "format",
+  "input": "a <-> b, a <--> b, a <---> b, a <----> b\n",
+  "options": {},
+  "expected": {
+    "carve": "a <-> b, a <--> b, a <---> b, a <----> b\n"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8097",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). Every arrow is thus written as typed (C2-I-115): `fmt` writes `a --> b <==> c ---> d` unchanged. C2-I-115: Twelve runs become arrows, each with its own glyph: `-->` gives `→`, `<--` gives `←`, `<-->` gives `↔`, `==>` gives `⇒`, `<==` gives `⇐` and `<==>` gives `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "an equals run with `>` after it: two give `⇒`, three `⟹`, four are text, and fmt writes it as typed (carve#8096)",
+  "kind": "format",
+  "input": "a ==> b, a ===> b, a ====> b\n",
+  "options": {},
+  "expected": {
+    "carve": "a ==> b, a ===> b, a ====> b\n"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8099",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). Every arrow is thus written as typed (C2-I-115): `fmt` writes `a --> b <==> c ---> d` unchanged. C2-I-115: Twelve runs become arrows, each with its own glyph: `-->` gives `→`, `<--` gives `←`, `<-->` gives `↔`, `==>` gives `⇒`, `<==` gives `⇐` and `<==>` gives `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "an equals run with `<` before it: two give `⇐`, three `⟸`, four are text, and fmt writes it as typed (carve#8096)",
+  "kind": "format",
+  "input": "a <== b, a <=== b, a <==== b\n",
+  "options": {},
+  "expected": {
+    "carve": "a <== b, a <=== b, a <==== b\n"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8101",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). Every arrow is thus written as typed (C2-I-115): `fmt` writes `a --> b <==> c ---> d` unchanged. C2-I-115: Twelve runs become arrows, each with its own glyph: `-->` gives `→`, `<--` gives `←`, `<-->` gives `↔`, `==>` gives `⇒`, `<==` gives `⇐` and `<==>` gives `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash. A shaft of one character is too short: `->`, `<-`, `=>`, `<->` and `<=>` are text, and `<=` is the comparison sign of C2-I-117 only where it stands alone, so `<=>` holds none.",
+  "summary": "an equals run between `<` and `>`: one is text with no sign, two give `⇔`, three `⟺`, four are text, and fmt writes it as typed (carve#8096)",
+  "kind": "format",
+  "input": "a <=> b, a <==> b, a <===> b, a <====> b\n",
+  "options": {},
+  "expected": {
+    "carve": "a <=> b, a <==> b, a <===> b, a <====> b\n"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8105",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-117"
+  ],
+  "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text, so `!==`, `>>=` and `f >=> g` stay as typed; the arrows of C2-I-115 are matched first, so `<==` stays an arrow.",
+  "summary": "a comparison sign next to `<`, `>`, `=` or `!` is text, and fmt writes it as typed (carve#8098)",
+  "kind": "format",
+  "input": "a !== b, a >>= b, x <<= 1, a !=! b\na != b, a!=b, 0<=x<=1, x >= y, a<=b\n",
+  "options": {},
+  "expected": {
+    "carve": "a !== b, a >>= b, x <<= 1, a !=! b\na != b, a!=b, 0<=x<=1, x >= y, a<=b\n"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8109",
+  "clauses": [
+    "C2-W-078",
+    "C2-I-115"
+  ],
+  "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). Every arrow is thus written as typed (C2-I-115): `fmt` writes `a --> b <==> c ---> d` unchanged. C2-I-115: A shaft of one character is too short: `->`, `<-`, `=>`, `<->` and `<=>` are text, and `<=` is the comparison sign of C2-I-117 only where it stands alone, so `<=>` holds none.",
+  "summary": "`<=>` and `<->` are text, and fmt writes them as typed (carve#8096)",
+  "kind": "format",
+  "input": "a<=>b, a<->b\n\nx <=> y, x <-> y\n",
+  "options": {},
+  "expected": {
+    "carve": "a<=>b, a<->b\n\nx <=> y, x <-> y\n"
+  },
+  "from": []
+},
+  {
+   "id": "CC-8675",
+   "clauses": [
+    "C2-W-078",
+    "C2-W-090"
+   ],
+   "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). C2-W-090: In a hyphen run it stands before the second hyphen (C2-W-099), or before the first when the second starts a dash that the tree holds.",
+   "summary": "a dash behind a long hyphen run that a bracket opens keeps its backslash (carve#8542)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "<-----"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "en_dash",
+        "glyph": "–",
+        "source": "--"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "<----\\---\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8676",
+   "clauses": [
+    "C2-W-078",
+    "C2-W-090",
+    "C2-W-117"
+   ],
+   "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). C2-W-090: In a hyphen run it stands before the second hyphen (C2-W-099), or before the first when the second starts a dash that the tree holds. C2-W-117: No such loss is silent.",
+   "summary": "an arrow stays beside a lost alt text and a lost CR (carve#8542)",
+   "kind": "format",
+   "input": "![x\r\r\ny](u)\\---->x\r",
+   "options": {},
+   "expected": {
+    "carve": "![x\r\ny](u)\\---->x\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/alt",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

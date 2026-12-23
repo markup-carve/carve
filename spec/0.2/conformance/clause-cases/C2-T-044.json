@@ -1,0 +1,148 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1325",
+   "clauses": [
+    "C2-T-044"
+   ],
+   "why": "C2-T-044: `applyPatch` applies the operations of RFC 6902 (`add`, `remove`, `replace`, `move`, `copy`, `test`) in order to the JSON value of `encodeTree` of the tree and decodes the result as `decodeTree` does (C2-A-188)",
+   "summary": "replace changes a text value",
+   "kind": "patch",
+   "input": "a\n",
+   "patch": [
+    {
+     "op": "replace",
+     "path": "/children/0/children/0/value",
+     "value": "b"
+    }
+   ],
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1326",
+   "clauses": [
+    "C2-T-044"
+   ],
+   "why": "C2-T-044: `applyPatch` applies the operations of RFC 6902 (`add`, `remove`, `replace`, `move`, `copy`, `test`) in order to the JSON value of `encodeTree` of the tree and decodes the result as `decodeTree` does (C2-A-188)",
+   "summary": "copy appends a second paragraph",
+   "kind": "patch",
+   "input": "a\n",
+   "patch": [
+    {
+     "op": "copy",
+     "from": "/children/0",
+     "path": "/children/-"
+    }
+   ],
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1327",
+   "clauses": [
+    "C2-T-044"
+   ],
+   "why": "C2-T-044: `applyPatch` applies the operations of RFC 6902 (`add`, `remove`, `replace`, `move`, `copy`, `test`) in order to the JSON value of `encodeTree` of the tree and decodes the result as `decodeTree` does (C2-A-188)",
+   "summary": "move reorders two paragraphs",
+   "kind": "patch",
+   "input": "a\n\nb\n",
+   "patch": [
+    {
+     "op": "move",
+     "from": "/children/0",
+     "path": "/children/1"
+    }
+   ],
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1334",
+   "clauses": [
+    "C2-T-044",
+    "C2-T-046"
+   ],
+   "why": "C2-T-044: `applyPatch` applies the operations of RFC 6902 (`add`, `remove`, `replace`, `move`, `copy`, `test`) in order to the JSON value of `encodeTree` of the tree and decodes the result as `decodeTree` does (C2-A-188)",
+   "summary": "the fingerprint of the tree itself is accepted",
+   "kind": "patch",
+   "input": "a\n",
+   "patch": [],
+   "fingerprintOf": "a\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

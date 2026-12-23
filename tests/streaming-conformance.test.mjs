@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { Ajv2020 } from 'ajv/dist/2020.js'
 import { manifest, sources, splitPlans, ciPlans, textPlans, planBatches, checkResponse, adapterFor, benchmarkRequest, checkBenchmark } from '../scripts/streaming-conformance.mjs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const digest = value => `sha256:${value.repeat(64)}`
@@ -31,7 +32,7 @@ test('staged streaming manifest has a valid schema and all clause sources', () =
   const validate = new Ajv2020({ strict: false }).compile(schema)
   assert.equal(validate(manifest), true, JSON.stringify(validate.errors))
   assert.deepEqual(manifest.clauses, ['C2-T-056', 'C2-T-057', 'C2-T-058', 'C2-T-059', 'C2-T-060'])
-  const catalog = read('../spec/0.2/conformance/clause-cases.json')
+  const catalog = { cases: readClauseCases() }
   assert.ok(sources().length > 2000)
   assert.equal(sources().find(source => source.id === 'CC-005').options.profile, 'comment')
   assert.equal(sources().find(source => source.id === 'CC-312').options.headingIds, 'ascii-strict')

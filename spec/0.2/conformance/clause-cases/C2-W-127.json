@@ -1,0 +1,126 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-420",
+   "clauses": [
+    "C2-W-127"
+   ],
+   "why": "C2-W-127: So a quote fence becomes `>` lines",
+   "summary": "normalize writes a quote fence as marks",
+   "kind": "format",
+   "input": "::: >\na\n:::\n",
+   "options": {
+    "normalize": true
+   },
+   "expected": {
+    "carve": "> a\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-421",
+   "clauses": [
+    "C2-W-127"
+   ],
+   "why": "C2-W-127: written numbers the bare dot",
+   "summary": "normalize writes numbers as the bare dot",
+   "kind": "format",
+   "input": "1. a\n2. b\n",
+   "options": {
+    "normalize": true
+   },
+   "expected": {
+    "carve": ". a\n. b\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-422",
+   "clauses": [
+    "C2-W-127"
+   ],
+   "why": "C2-W-127: and a continuation row joins its row",
+   "summary": "normalize joins a continuation row",
+   "kind": "format",
+   "input": "| a |\n+ b |\n",
+   "options": {
+    "normalize": true
+   },
+   "expected": {
+    "carve": "| a b |\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-423",
+   "clauses": [
+    "C2-W-127",
+    "C2-W-062"
+   ],
+   "why": "C2-W-127: a delimited table a pipe table C2-W-062: The prefix is the header mark `=` when the cell is a header cell",
+   "summary": "normalize writes a delimited table as a pipe table",
+   "kind": "format",
+   "input": "{table}\n```csv\na,b\n1,2\n```\n",
+   "options": {
+    "normalize": true
+   },
+   "expected": {
+    "carve": "|= a |= b |\n| 1 | 2 |\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-424",
+   "clauses": [
+    "C2-W-127"
+   ],
+   "why": "C2-W-127: a reference is written from its key and not from `rawRef`",
+   "summary": "normalize writes a reference label from its key",
+   "kind": "format",
+   "input": "[a][Foo  Bar]\n\n[Foo Bar]: u\n",
+   "options": {
+    "normalize": true
+   },
+   "expected": {
+    "carve": "[a][Foo Bar]\n\n[Foo Bar]: u\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-425",
+   "clauses": [
+    "C2-W-127"
+   ],
+   "why": "C2-W-127: It keeps the reference form, including `shortcut`.",
+   "summary": "normalize keeps a shortcut reference",
+   "kind": "format",
+   "input": "[Foo]\n\n[Foo]: u\n",
+   "options": {
+    "normalize": true
+   },
+   "expected": {
+    "carve": "[Foo]\n\n[Foo]: u\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-426",
+   "clauses": [
+    "C2-W-127"
+   ],
+   "why": "C2-W-127: and an include option from its value and not from `optionSpelling` (C2-W-084).",
+   "summary": "normalize writes an include option from its value",
+   "kind": "format",
+   "input": "{{ a.crv @lines:\"1-2\" }}\n",
+   "options": {
+    "normalize": true
+   },
+   "expected": {
+    "carve": "{{ a.crv @lines:1-2 }}\n"
+   },
+   "from": []
+  }
+ ]
+}

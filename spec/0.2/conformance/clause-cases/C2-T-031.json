@@ -1,0 +1,74 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-573",
+   "clauses": [
+    "C2-T-031"
+   ],
+   "why": "C2-T-031: A rule that is off by default, as the `djot-` rules are, is turned on by its id in `--rules`.",
+   "summary": "rules turns on the djot plus bullet rule",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "+ a\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--rules",
+    "{\"djot-plus-bullet\":\"on\"}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdoutDiagnostics": [
+     {
+      "code": "djot-plus-bullet",
+      "file": "a.crv",
+      "line": 1,
+      "column": 1,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-574",
+   "clauses": [
+    "C2-T-031"
+   ],
+   "why": "C2-T-031: a run of hints alone ends with 0",
+   "summary": "a lint run of a hint alone ends with 0",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "= A\n\n# B\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--rules",
+    "{\"heading-marker-mixed\":\"on\"}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdoutDiagnostics": [
+     {
+      "code": "heading-marker-mixed",
+      "file": "a.crv",
+      "severity": "hint"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

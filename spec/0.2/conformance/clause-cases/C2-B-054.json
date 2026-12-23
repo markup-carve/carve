@@ -1,0 +1,46 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-861",
+   "clauses": [
+    "C2-B-054"
+   ],
+   "why": "C2-B-054: with no paragraph open, a marker left of every open list continues the list above it when it matches the outermost open list in kind (C2-B-049) and the container that holds that list owns the line (C2-B-025), and `uneven-list-indent` reports it",
+   "summary": "a bullet marker left of the open list after a blank line is reported",
+   "kind": "lint",
+   "input": "  - a\n\n- b\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "uneven-list-indent",
+      "line": 3,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-862",
+   "clauses": [
+    "C2-B-054"
+   ],
+   "why": "C2-B-054: with no paragraph open, a marker left of every open list continues the list above it when it matches the outermost open list in kind (C2-B-049) and the container that holds that list owns the line (C2-B-025), and `uneven-list-indent` reports it",
+   "summary": "bullet markers at one column are not reported",
+   "kind": "lint",
+   "input": "- a\n\n- b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "uneven-list-indent"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

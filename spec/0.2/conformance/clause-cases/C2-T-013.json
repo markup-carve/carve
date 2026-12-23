@@ -1,0 +1,71 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-539",
+   "clauses": [
+    "C2-T-013",
+    "C2-T-019"
+   ],
+   "why": "C2-T-013: A line or a report names a file by its path as given and standard input as `<stdin>` (C2-W-100). C2-T-019: A diagnostic line is `FILE:LINE:COLUMN: SEVERITY CODE MESSAGE`",
+   "summary": "a lint line names standard input as stdin",
+   "kind": "cli",
+   "args": [
+    "lint",
+    "-"
+   ],
+   "stdin": "a **b** c\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdoutDiagnostics": [
+     {
+      "code": "markdown-strong-double-star",
+      "file": "<stdin>",
+      "line": 1,
+      "column": 3,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-540",
+   "clauses": [
+    "C2-T-013",
+    "C2-T-021"
+   ],
+   "why": "C2-T-013: A line or a report names a file by its path as given C2-T-021: A diagnostics report is `{\"files\": [...]}` with one object per file in order",
+   "summary": "a report names a file by the path as given, directory included",
+   "kind": "cli",
+   "files": {
+    "d/a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "diagnostics",
+    "--json",
+    "d/a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdoutJson": {
+     "files": [
+      {
+       "file": "d/a.crv",
+       "diagnostics": [],
+       "suppressed": 0
+      }
+     ]
+    },
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

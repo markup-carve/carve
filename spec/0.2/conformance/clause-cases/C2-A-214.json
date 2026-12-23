@@ -1,0 +1,368 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2480",
+  "clauses": [
+   "C2-A-214",
+   "C2-A-029"
+  ],
+  "why": "C2-A-214: A range may carry `data` under C2-A-029, declared on the root or envelope of the tree, and a reader keeps unknown optional `data` on a range. C2-A-029: Every `data` key has the qualified grammar of C2-A-123, matches a declaration on the root or envelope, and holds opaque JSON.",
+  "summary": "a tree reader accepts an annotation range with declared data",
+  "kind": "tree",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "extensions": [
+    {
+     "name": "x.note",
+     "version": "1",
+     "required": false,
+     "slots": []
+    }
+   ],
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "hello"
+      }
+     ]
+    }
+   ]
+  },
+  "annotations": {
+   "ranges": [
+    {
+     "id": "r1",
+     "start": {
+      "path": "/children/0",
+      "offset": 0
+     },
+     "end": {
+      "path": "/children/0",
+      "offset": 5
+     },
+     "data": {
+      "x.note": {
+       "by": "a"
+      }
+     }
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "accepted": true
+  },
+  "from": []
+ },
+  {
+ "id": "CC-3069",
+ "clauses": [
+  "C2-A-214"
+ ],
+ "why": "C2-A-214: The optional `carve.range` namespace, declared at version `\"1\"` with no slots, supplies a typed value under `data`:",
+ "summary": "a tree reader accepts a comment carve.range value (#6805)",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "extensions": [
+   {
+    "name": "carve.range",
+    "version": "1",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "Draft"
+     }
+    ]
+   }
+  ]
+ },
+ "annotations": {
+  "ranges": [
+   {
+    "id": "r1",
+    "start": {
+     "path": "/children/0",
+     "offset": 0
+    },
+    "end": {
+     "path": "/children/0",
+     "offset": 5
+    },
+    "data": {
+     "carve.range": {
+      "kind": "comment",
+      "thread": [
+       {
+        "id": "m1",
+        "text": "Review this."
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "accepted": true
+ },
+ "from": []
+},
+  {
+ "id": "CC-3070",
+ "clauses": [
+  "C2-A-214"
+ ],
+ "why": "C2-A-214: The optional `carve.range` namespace, declared at version `\"1\"` with no slots, supplies a typed value under `data`:",
+ "summary": "a tree reader accepts a revision carve.range value (#6805)",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "extensions": [
+   {
+    "name": "carve.range",
+    "version": "1",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "Draft"
+     }
+    ]
+   }
+  ]
+ },
+ "annotations": {
+  "ranges": [
+   {
+    "id": "r1",
+    "start": {
+     "path": "/children/0",
+     "offset": 0
+    },
+    "end": {
+     "path": "/children/0",
+     "offset": 5
+    },
+    "data": {
+     "carve.range": {
+      "kind": "revision",
+      "operation": "replace",
+      "before": "Draft",
+      "after": "Final"
+     }
+    }
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "accepted": true
+ },
+ "from": []
+},
+  {
+ "id": "CC-3071",
+ "clauses": [
+  "C2-A-214"
+ ],
+ "why": "C2-A-214: The optional `carve.range` namespace, declared at version `\"1\"` with no slots, supplies a typed value under `data`:",
+ "summary": "a tree reader accepts a bookmark carve.range value (#6805)",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "extensions": [
+   {
+    "name": "carve.range",
+    "version": "1",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "Draft"
+     }
+    ]
+   }
+  ]
+ },
+ "annotations": {
+  "ranges": [
+   {
+    "id": "r1",
+    "start": {
+     "path": "/children/0",
+     "offset": 0
+    },
+    "end": {
+     "path": "/children/0",
+     "offset": 5
+    },
+    "data": {
+     "carve.range": {
+      "kind": "bookmark",
+      "name": "review-start"
+     }
+    }
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "accepted": true
+ },
+ "from": []
+},
+  {
+ "id": "CC-3072",
+ "clauses": [
+  "C2-A-214"
+ ],
+ "why": "C2-A-214: The optional `carve.range` namespace, declared at version `\"1\"` with no slots, supplies a typed value under `data`:",
+ "summary": "a tree reader refuses a unknown kind carve.range value (#6805)",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "extensions": [
+   {
+    "name": "carve.range",
+    "version": "1",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "Draft"
+     }
+    ]
+   }
+  ]
+ },
+ "annotations": {
+  "ranges": [
+   {
+    "id": "r1",
+    "start": {
+     "path": "/children/0",
+     "offset": 0
+    },
+    "end": {
+     "path": "/children/0",
+     "offset": 5
+    },
+    "data": {
+     "carve.range": {
+      "kind": "cursor",
+      "name": "c1"
+     }
+    }
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "refusal": {
+   "error": "CarveTreeError",
+   "path": "/ranges/0/data/carve.range"
+  }
+ },
+ "from": []
+},
+  {
+ "id": "CC-3073",
+ "clauses": [
+  "C2-A-214"
+ ],
+ "why": "C2-A-214: The optional `carve.range` namespace, declared at version `\"1\"` with no slots, supplies a typed value under `data`:",
+ "summary": "a tree reader refuses a missing revision text carve.range value (#6805)",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "extensions": [
+   {
+    "name": "carve.range",
+    "version": "1",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "Draft"
+     }
+    ]
+   }
+  ]
+ },
+ "annotations": {
+  "ranges": [
+   {
+    "id": "r1",
+    "start": {
+     "path": "/children/0",
+     "offset": 0
+    },
+    "end": {
+     "path": "/children/0",
+     "offset": 5
+    },
+    "data": {
+     "carve.range": {
+      "kind": "revision",
+      "operation": "replace",
+      "after": "Final"
+     }
+    }
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "refusal": {
+   "error": "CarveTreeError",
+   "path": "/ranges/0/data/carve.range"
+  }
+ },
+ "from": []
+}
+ ]
+}

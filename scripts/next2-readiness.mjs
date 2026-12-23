@@ -12,6 +12,7 @@ import { verifyPreparedHeads } from './next2-readiness-heads.mjs'
 import { extensionFailures, extensionGate, extensionReport } from './next2-readiness-extensions.mjs'
 import { diagnosticLinesMatch, fileSource, positionsAsExpected } from './next2-readiness-match.mjs'
 import { runWriterEscapeDivergence } from './writer-escape-divergence.mjs'
+import { readClauseCases } from './clause-cases.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const spec = resolve(root, 'spec/0.2')
@@ -37,7 +38,7 @@ if (writerEscapeSample && (corpusPath || Number.isFinite(limit) || args.has('--e
   throw new Error('--writer-escape-sample cannot combine with another workload or baseline output flag')
 }
 const read = path => JSON.parse(readFileSync(resolve(spec, path), 'utf8'))
-const clauses = read('conformance/clause-cases.json').cases
+const clauses = readClauseCases()
 const equivalent = read('conformance/equivalent.json').cases
 const examples = read('conformance/examples.json').examples
 const rules = read('data/lint-rules.json').rules

@@ -1,0 +1,252 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-582",
+   "clauses": [
+    "C2-W-100",
+    "C2-T-038",
+    "C2-T-013"
+   ],
+   "why": "C2-W-100: For each file that would change, in the order of the files, it writes three lines on standard output, the product of the command (C2-T-014): the path, a colon and the number of the first line that differs, as `a.crv:2`; then `- ` and that line of the file; then `+ ` and the line `fmt` writes there. ... The path of standard input is `<stdin>`. C2-T-038: A run ends with status 1 and no category when `fmt --check` or `fmt --diff` finds a file that would change",
+   "summary": "fmt check of standard input with a marker followed by two spaces",
+   "kind": "cli",
+   "args": [
+    "fmt",
+    "--check",
+    "-"
+   ],
+   "stdin": "-  a\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "<stdin>:1\n- -  a\n+ - a\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-583",
+   "clauses": [
+    "C2-W-100",
+    "C2-T-038"
+   ],
+   "why": "C2-W-100: For each file that would change, in the order of the files, it writes three lines on standard output, the product of the command (C2-T-014): the path, a colon and the number of the first line that differs, as `a.crv:2`; then `- ` and that line of the file; then `+ ` and the line `fmt` writes there.",
+   "summary": "fmt check reports the first changed line of a file with an extra blank line",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n\n\nb\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--check",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "a.crv:3\n- \n+ b\n",
+    "stderrCategory": null,
+    "filesAfter": {
+     "a.crv": {
+      "text": "a\n\n\nb\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-584",
+   "clauses": [
+    "C2-W-100"
+   ],
+   "why": "C2-W-100: Where one side has no such line, its line is the prefix alone, `-` or `+`.",
+   "summary": "fmt check writes the plus prefix alone where fmt has no line",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--check",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "a.crv:2\n- \n+\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-585",
+   "clauses": [
+    "C2-W-100",
+    "C2-T-037"
+   ],
+   "why": "C2-W-100: With `--check` it changes nothing and exits with status 1 when a file would change and 0 when none would.",
+   "summary": "fmt check of a canonical file writes nothing and ends with 0",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--check",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-586",
+   "clauses": [
+    "C2-W-100"
+   ],
+   "why": "C2-W-100: For each file that would change, in the order of the files",
+   "summary": "fmt check writes lines only for the file that would change",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    },
+    "b.crv": {
+     "text": "-  a\n"
+    },
+    "c.crv": {
+     "text": "a\n\n\nb\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--check",
+    "a.crv",
+    "b.crv",
+    "c.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "b.crv:1\n- -  a\n+ - a\nc.crv:3\n- \n+ b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-587",
+   "clauses": [
+    "C2-W-100",
+    "C2-T-038"
+   ],
+   "why": "C2-W-100: With `--diff` it prints a unified diff under the same exit codes.",
+   "summary": "fmt diff of a file that would change ends with 1",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "-  a\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--diff",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-588",
+   "clauses": [
+    "C2-W-100"
+   ],
+   "why": "C2-W-100: With `--diff` it prints a unified diff under the same exit codes.",
+   "summary": "fmt diff of a canonical file ends with 0",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--diff",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1035",
+   "clauses": [
+    "C2-W-100"
+   ],
+   "why": "C2-W-100: Lines are compared with their line endings, so a file that differs only in a line ending, a CRLF or a missing final line feed, names the first line whose ending differs, and both of its lines are written without their endings: `a` with no final line feed gives `a.crv:1`, `- a` and `+ a`.",
+   "summary": "fmt --check names the line whose final line feed is missing",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a"
+    }
+   },
+   "args": [
+    "fmt",
+    "--check",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "a.crv:1\n- a\n+ a\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1036",
+   "clauses": [
+    "C2-W-100"
+   ],
+   "why": "C2-W-100: Lines are compared with their line endings, so a file that differs only in a line ending, a CRLF or a missing final line feed, names the first line whose ending differs, and both of its lines are written without their endings",
+   "summary": "fmt --check names a CRLF line without its ending",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "a\r\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--check",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "b.crv:1\n- a\n+ a\n",
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1653",
+  "clauses": [
+   "C2-W-154",
+   "C2-B-232"
+  ],
+  "why": "C2-W-154: Its first line is written indented by one space, which C2-B-232 leaves as text",
+  "summary": "writer indents a paragraph whose first line would read as a typed opener",
+  "kind": "format",
+  "input": "a\n\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "a\n\n ---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1656",
+  "clauses": [
+   "C2-W-154",
+   "C2-B-026",
+   "C2-B-232"
+  ],
+  "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+  "summary": "writer keeps a typed-opener paragraph directly after a list that ends in a fence",
+  "kind": "format",
+  "input": "- ```\n  x\n  ```\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "- ```\n  x\n  ```\n---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1657",
+  "clauses": [
+   "C2-W-154",
+   "C2-B-026",
+   "C2-B-232"
+  ],
+  "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+  "summary": "writer keeps a typed-opener paragraph directly after a list that ends in a div",
+  "kind": "format",
+  "input": "- :::\n  x\n  :::\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "- :::\n  x\n  :::\n---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1658",
+  "clauses": [
+   "C2-W-154",
+   "C2-B-026",
+   "C2-B-232"
+  ],
+  "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+  "summary": "writer keeps a typed-opener paragraph directly after a list that ends in a table row",
+  "kind": "format",
+  "input": "- | a | b |\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "- | a | b |\n---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1659",
+  "clauses": [
+   "C2-W-154",
+   "C2-B-026",
+   "C2-B-232"
+  ],
+  "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+  "summary": "writer keeps a typed-opener paragraph directly after a list that ends in a heading",
+  "kind": "format",
+  "input": "- = H\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "- = H\n---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1660",
+  "clauses": [
+   "C2-W-154"
+  ],
+  "why": "C2-W-154: After a list, a paragraph with an attribute line keeps that spelling, since the attribute line closes the list.",
+  "summary": "writer indents a typed-opener paragraph with an attribute line after a list",
+  "kind": "format",
+  "input": "- a\n\n{.c}\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "- a\n\n{.c}\n ---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1667",
+  "clauses": [
+   "C2-W-154",
+   "C2-B-026",
+   "C2-B-232"
+  ],
+  "why": "C2-W-154: A footnote or a description follows the same rules as a list, with the block it ends on deciding the spelling. C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+  "summary": "writer keeps a typed-opener paragraph directly after a footnote that ends in a fence",
+  "kind": "format",
+  "input": "a[^n]\n\n[^n]: x\n\n  ```\n  y\n  ```\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "a[^n]\n\n[^n]: x\n\n  ```\n  y\n  ```\n---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1669",
+  "clauses": [
+   "C2-W-154",
+   "C2-B-026",
+   "C2-B-232"
+  ],
+  "why": "C2-W-154: A footnote or a description follows the same rules as a list, with the block it ends on deciding the spelling. C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+  "summary": "writer keeps a typed-opener paragraph directly after a description that ends in a fence",
+  "kind": "format",
+  "input": ":: t\n: ```\n  y\n  ```\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": ":: t\n: ```\n  y\n  ```\n---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1672",
+  "clauses": [
+   "C2-W-154"
+  ],
+  "why": "C2-W-154: A footnote or a description follows the same rules as a list, with the block it ends on deciding the spelling. C2-W-154: After a list, a paragraph with an attribute line keeps that spelling, since the attribute line closes the list.",
+  "summary": "writer indents a typed-opener paragraph with an attribute line after a footnote",
+  "kind": "format",
+  "input": "a[^n]\n\n[^n]: x\n\n{.c}\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "a[^n]\n\n[^n]: x\n\n{.c}\n ---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1678",
+  "clauses": [
+   "C2-W-154",
+   "C2-W-155"
+  ],
+  "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+  "summary": "a list ending in a closed fence keeps the direct column-0 spelling, with no marker indent",
+  "kind": "format",
+  "input": " - ```\n   x\n   ```\n\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "carve": "- ```\n  x\n  ```\n---yaml\nk: v\n---\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1684",
+  "clauses": [
+   "C2-W-154",
+   "C2-W-117"
+  ],
+  "why": "C2-W-154: a footnote that ends in one has no spelling there. C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+  "summary": "a typed-opener paragraph after a footnote ending in a paragraph keeps the loss report",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      },
+      {
+       "type": "footnote_ref",
+       "key": "n",
+       "namespace": "footnote",
+       "number": 1
+      }
+     ]
+    },
+    {
+     "type": "footnote",
+     "key": "n",
+     "namespace": "footnote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "yaml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/2"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-2824",
+   "clauses": [
+    "C2-W-154",
+    "C2-B-234"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line C2-B-234: A heading (C2-B-154), a caption (C2-B-148) and a term (C2-B-069) are labels.",
+   "summary": "fmt keeps a typed-opener paragraph directly after a list that ends in a captioned table (carve#7367 sibling)",
+   "kind": "format",
+   "input": "- q\n  | x |\n  ^ cap\n---toml\n",
+   "options": {},
+   "expected": {
+    "carve": "- q\n\n  | x |\n  ^ cap\n---toml\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2825",
+   "clauses": [
+    "C2-W-154",
+    "C2-B-137"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line C2-B-137: Such a line is not seen by block structure: no rule that opens, continues, interrupts or closes a block sees it, and it counts neither as a content line nor as a blank line.",
+   "summary": "fmt keeps a typed-opener paragraph directly after a list that ends in a closed code block and a comment line with no blank line before it (carve#7367 sibling)",
+   "kind": "format",
+   "input": "- q\n\n  ```\n  c\n  ```\n  %% x\n---toml\n",
+   "options": {},
+   "expected": {
+    "carve": "- q\n\n  ```\n  c\n  ```\n  %% x\n---toml\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8298",
+   "clauses": [
+    "C2-W-154",
+    "C2-W-033",
+    "C2-W-002",
+    "C2-W-003"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+   "summary": "escaping a caption lead keeps the typed paragraph outside the list (carve#8330, carve#8332)",
+   "kind": "format",
+   "input": "- ```\n---l\n^ A",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  ```\n---l\n\\^ A\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8299",
+   "clauses": [
+    "C2-W-154",
+    "C2-W-033",
+    "C2-W-002",
+    "C2-W-003"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+   "summary": "closing the item fence keeps the typed paragraph at column zero (carve#8331)",
+   "kind": "format",
+   "input": "- ```\n---l\n^",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  ```\n---l\n^\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8301",
+   "clauses": [
+    "C2-W-154",
+    "C2-W-033",
+    "C2-W-002",
+    "C2-W-003"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+   "summary": "a typed paragraph after the closed item fence is stable on the second pass (carve#8331)",
+   "kind": "format",
+   "input": "- ```\n  ```\n---l\n^\n",
+   "options": {},
+   "expected": {
+    "carve": "- ```\n  ```\n---l\n^\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8318",
+   "clauses": [
+    "C2-W-154",
+    "C2-B-232"
+   ],
+   "why": "C2-W-154: Where that block takes no lazy line, as a closed code block, a closed div, a table or a heading, the paragraph is written on the line directly after the list, at column 0 and with no blank line",
+   "summary": "Without a held blank a typed paragraph follows the closed comment fence directly (#8349)",
+   "kind": "format",
+   "input": "- %%%\n---l",
+   "options": {},
+   "expected": {
+    "carve": "- %%%\n  %%%\n---l\n"
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-555",
+   "clauses": [
+    "C2-T-021"
+   ],
+   "why": "C2-T-021: `diagnostics --json`, `lint --json` and `--report-losses` write it.",
+   "summary": "lint json over two clean files gives one object per file in order",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    },
+    "b.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--json",
+    "b.crv",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdoutJson": {
+     "files": [
+      {
+       "file": "b.crv",
+       "diagnostics": [],
+       "suppressed": 0
+      },
+      {
+       "file": "a.crv",
+       "diagnostics": [],
+       "suppressed": 0
+      }
+     ]
+    },
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-576",
+   "clauses": [
+    "C2-T-021",
+    "C2-T-032"
+   ],
+   "why": "C2-T-021: A diagnostics report is `{\"files\": [...]}` with one object per file in order",
+   "summary": "diagnostics json of a clean file",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "diagnostics",
+    "--json",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdoutJson": {
+     "files": [
+      {
+       "file": "a.crv",
+       "diagnostics": [],
+       "suppressed": 0
+      }
+     ]
+    },
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

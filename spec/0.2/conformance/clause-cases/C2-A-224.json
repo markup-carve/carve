@@ -1,0 +1,197 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+ "id": "CC-3030",
+ "clauses": [
+  "C2-A-224"
+ ],
+ "why": "C2-A-224: `id` is a common field (C2-A-027) that any node may carry: one nonempty string supplied by the host.",
+ "summary": "a node id on a paragraph is accepted",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "id": "p-17",
+    "children": [
+     {
+      "type": "text",
+      "value": "First."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "accepted": true
+ },
+ "from": []
+},
+  {
+ "id": "CC-3032",
+ "clauses": [
+  "C2-A-224"
+ ],
+ "why": "C2-A-224: `id` is a common field (C2-A-027) that any node may carry: one nonempty string supplied by the host.",
+ "summary": "an empty node id is refused by the schema",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "id": "",
+    "children": [
+     {
+      "type": "text",
+      "value": "First."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "refusal": {
+   "error": "CarveTreeError",
+   "path": "/children/0/id"
+  }
+ },
+ "from": []
+},
+  {
+ "id": "CC-3042",
+ "clauses": [
+  "C2-A-224"
+ ],
+ "why": "C2-A-224: The name `carve.identity` is reserved: a reader refuses an extension declaration of that name, whatever its version, at `/extensions`, as for other declaration faults.",
+ "summary": "a carve.identity declaration of another version is refused",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "extensions": [
+   {
+    "name": "carve.identity",
+    "version": "2",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "First."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "refusal": {
+   "error": "CarveTreeError",
+   "path": "/extensions"
+  }
+ },
+ "from": []
+},
+  {
+ "id": "CC-3043",
+ "clauses": [
+  "C2-A-224"
+ ],
+ "why": "C2-A-224: The name `carve.identity` is reserved: a reader refuses an extension declaration of that name, whatever its version, at `/extensions`, as for other declaration faults.",
+ "summary": "a contract 2 identity declaration and its data are refused in a 3.0 tree",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "extensions": [
+   {
+    "name": "carve.identity",
+    "version": "1",
+    "required": false,
+    "slots": []
+   }
+  ],
+  "children": [
+   {
+    "type": "paragraph",
+    "data": {
+     "carve.identity": {
+      "id": "p-17"
+     }
+    },
+    "children": [
+     {
+      "type": "text",
+      "value": "First."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "refusal": {
+   "error": "CarveTreeError",
+   "path": "/extensions"
+  }
+ },
+ "from": []
+},
+  {
+  "id": "CC-3323",
+  "clauses": [
+   "C2-A-224",
+   "C2-A-225"
+  ],
+  "why": "C2-A-224: It is not an authored `attrs.id` or a heading `generatedId`, and no parser generates one.",
+  "summary": "a node id equal to an authored attrs.id of another node is no duplicate",
+  "kind": "tree",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "id": "x",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "id": "x"
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "b"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "accepted": true
+  },
+  "from": []
+ }
+ ]
+}

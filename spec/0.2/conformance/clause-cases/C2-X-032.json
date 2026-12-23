@@ -1,0 +1,269 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-457",
+   "clauses": [
+    "C2-X-032",
+    "C2-W-138"
+   ],
+   "why": "C2-X-032: Resolution visits one view of an extension node: its `children` and named slots when a renderer is registered in the selected mode's channel (C2-X-033, C2-X-052) for its name and version or for an extension node whose slots hold it, and the profile admits the node (C2-H-163), and its fallback otherwise. C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
+   "summary": "a heading in the slot of an extension rendered through its fallback takes no generated id from a later heading",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       }
+      ],
+      "slots": {
+       "s": [
+        {
+         "type": "heading",
+         "level": 1,
+         "children": [
+          {
+           "type": "text",
+           "value": "A"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>f</p>\n<section id=\"A\">\n  <h1>A</h1>\n</section>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3550",
+  "clauses": [
+   "C2-X-032",
+   "C2-I-081"
+  ],
+  "why": "C2-X-032: Resolution visits one view of an extension node: its `children` and named slots when a renderer is registered in the selected mode's channel (C2-X-033, C2-X-052) for its name and version or for an extension node whose slots hold it, and the profile admits the node (C2-H-163), and its fallback otherwise. C2-I-081: The stored key of a full or collapsed link reference is looked up first in the link definitions, where it matches a key that is the same string.",
+  "summary": "a reference link in a claimed div resolves against a definition outside it, in the view resolution visits (carve-php#7150)",
+  "kind": "lint",
+  "input": "::: details\na [link][k]\n:::\n\n[k]: /out\n",
+  "options": {
+   "extensions": [
+    "carve.details"
+   ]
+  },
+  "expected": {
+   "diagnostics": []
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3551",
+  "clauses": [
+   "C2-X-032",
+   "C2-I-081",
+   "C2-I-085"
+  ],
+  "why": "C2-X-032: Resolution visits one view of an extension node: its `children` and named slots when a renderer is registered in the selected mode's channel (C2-X-033, C2-X-052) for its name and version or for an extension node whose slots hold it, and the profile admits the node (C2-H-163), and its fallback otherwise. C2-I-081: The stored key of a full or collapsed link reference is looked up first in the link definitions, where it matches a key that is the same string. C2-I-085: An unresolved reference renders its brackets and its label as literal text",
+  "summary": "an unresolved reference link in a claimed div is reported once, though the node holds its source in its fallback and its slots (carve-php#7150)",
+  "kind": "lint",
+  "input": "::: details\na [link][k]\n:::\n",
+  "options": {
+   "extensions": [
+    "carve.details"
+   ]
+  },
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "unresolved-reference-link",
+     "line": 2,
+     "column": 3,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8356",
+   "clauses": [
+    "C2-X-032"
+   ],
+   "why": "C2-X-032: Resolution visits one view of an extension node: its `children` and named slots when a renderer is registered in the selected mode's channel (C2-X-033, C2-X-052) for its name and version or for an extension node whose slots hold it, and the profile admits the node (C2-H-163), and its fallback otherwise.",
+   "summary": "Only the active fallback resolves reference links (carve#8388)",
+   "kind": "parse",
+   "input": ":::details\n[k]\n:::\n[k]: u",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [],
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "link",
+           "key": "k",
+           "namespace": "link",
+           "refForm": "shortcut",
+           "children": [
+            {
+             "type": "text",
+             "value": "k"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "link",
+          "key": "k",
+          "namespace": "link",
+          "refForm": "shortcut",
+          "children": [
+           {
+            "type": "text",
+            "value": "k"
+           }
+          ],
+          "href": "u"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "details",
+       "body": "[k]\n"
+      }
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "k",
+      "namespace": "link",
+      "href": "u"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8477",
+   "clauses": [
+    "C2-X-032",
+    "C2-W-107"
+   ],
+   "why": "C2-X-032: Resolution visits one view of an extension node",
+   "summary": "A cross-reference in an index entry resolves to the heading id after the claims (carve-rs#6135)",
+   "kind": "lint",
+   "input": "= A :term[B]\n\n</#A> :index[</#A>]\n",
+   "options": {
+    "extensions": [
+     "carve.term",
+     "carve.indexTerm"
+    ]
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8478",
+   "clauses": [
+    "C2-X-032",
+    "C2-W-107"
+   ],
+   "why": "C2-X-032: Resolution visits one view of an extension node",
+   "summary": "A cross-reference to the heading id before the claims is reported inside and outside an index entry (carve-rs#6135)",
+   "kind": "lint",
+   "input": "= A :term[B]\n\n</#A-B> :index[</#A-B>]\n",
+   "options": {
+    "extensions": [
+     "carve.term",
+     "carve.indexTerm"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "broken-crossref",
+      "line": 3,
+      "column": 1
+     },
+     {
+      "code": "broken-crossref",
+      "line": 3,
+      "column": 16
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

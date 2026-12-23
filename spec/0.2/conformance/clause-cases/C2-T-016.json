@@ -1,0 +1,105 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-544",
+   "clauses": [
+    "C2-T-016"
+   ],
+   "why": "C2-T-016: `--write` replaces each file whose output differs from it and leaves the others untouched.",
+   "summary": "fmt write replaces the file that changes and keeps the other",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n\n\nb\n"
+    },
+    "b.crv": {
+     "text": "c\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--write",
+    "a.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "filesAfter": {
+     "a.crv": {
+      "text": "a\n\nb\n"
+     },
+     "b.crv": {
+      "text": "c\n"
+     }
+    },
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-545",
+   "clauses": [
+    "C2-T-016"
+   ],
+   "why": "C2-T-016: `--write` replaces each file whose output differs from it",
+   "summary": "the short form w writes too",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "-  a\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "-w",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "filesAfter": {
+     "a.crv": {
+      "text": "- a\n"
+     }
+    },
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-546",
+   "clauses": [
+    "C2-T-016"
+   ],
+   "why": "C2-T-016: With standard input among the files it is refused with the category `usage`.",
+   "summary": "fmt write with standard input is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n\n\nb\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--write",
+    "a.crv",
+    "-"
+   ],
+   "stdin": "a\n",
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "a.crv": {
+      "text": "a\n\n\nb\n"
+     }
+    }
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-304",
+   "clauses": [
+    "C2-B-024"
+   ],
+   "why": "C2-B-024: An open stanza of a line block takes lazy lines as an open paragraph does, as in 0.1, except a heading, a quote, an attribute line and a definition, which end the stanza: `- ::: |`, `  a`, `b` is one stanza of two lines in the item. C2-B-024: A lazy include directive or list marker is a line of text of the stanza (C2-B-123).",
+   "summary": "lazy lines of a quoted stanza, a list marker among them",
+   "input": "> ::: |\n> a\nb\n- c",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <div class=\"line-block\">\n    <p>a<br>\nb<br>\n- c</p>\n  </div>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "line_block",
+        "children": [
+         {
+          "type": "line",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         },
+         {
+          "type": "line",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         },
+         {
+          "type": "line",
+          "children": [
+           {
+            "type": "text",
+            "value": "- c"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-305",
+   "clauses": [
+    "C2-B-024"
+   ],
+   "why": "C2-B-024: An open stanza of a line block takes lazy lines as an open paragraph does, as in 0.1, except a heading, a quote, an attribute line and a definition, which end the stanza: `- ::: |`, `  a`, `b` is one stanza of two lines in the item.",
+   "summary": "lazy lines keep the item open for the closer",
+   "input": "- ::: |\n  a\nb\nc\n  :::",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <div class=\"line-block\">\n      <p>a<br>\nb<br>\nc</p>\n    </div>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "line_block",
+          "children": [
+           {
+            "type": "line",
+            "children": [
+             {
+              "type": "text",
+              "value": "a"
+             }
+            ]
+           },
+           {
+            "type": "line",
+            "children": [
+             {
+              "type": "text",
+              "value": "b"
+             }
+            ]
+           },
+           {
+            "type": "line",
+            "children": [
+             {
+              "type": "text",
+              "value": "c"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-306",
+   "clauses": [
+    "C2-B-024"
+   ],
+   "why": "C2-B-024: An open stanza of a line block takes lazy lines as an open paragraph does, as in 0.1, except a heading, a quote, an attribute line and a definition, which end the stanza: `- ::: |`, `  a`, `b` is one stanza of two lines in the item.",
+   "summary": "a heading ends the stanza and the item",
+   "input": "- ::: |\n  a\nb\n# h",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <div class=\"line-block\">\n      <p>a<br>\nb</p>\n    </div>\n  </li>\n</ul>\n<section id=\"h\">\n  <h1>h</h1>\n</section>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "line_block",
+          "children": [
+           {
+            "type": "line",
+            "children": [
+             {
+              "type": "text",
+              "value": "a"
+             }
+            ]
+           },
+           {
+            "type": "line",
+            "children": [
+             {
+              "type": "text",
+              "value": "b"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "h"
+       }
+      ],
+      "generatedId": "h"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-331",
+   "clauses": [
+    "C2-B-024",
+    "C2-B-135"
+   ],
+   "why": "C2-B-024: A `%%` line that the container owns is a line of the body and is text (C2-B-135).",
+   "summary": "a percent line inside the body of a line block is a line of text",
+   "input": "::: |\na\n%% x\nb\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>a<br>\n%% x<br>\nb</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "%% x"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-332",
+   "clauses": [
+    "C2-B-024",
+    "C2-B-137",
+    "C2-B-138"
+   ],
+   "why": "C2-B-024: A lazy `%%` line, one that the container of the line block does not own, is a comment-only line (C2-B-137) and no line of the stanza: its comment is an inline child at the end of the `line` above it, and the stanza goes on below it.",
+   "summary": "a lazy percent line below a stanza is a comment at the end of the line above",
+   "input": "- ::: |\n  a\n%% c\nb",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <div class=\"line-block\">\n      <p>a<br>\nb</p>\n    </div>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "line_block",
+          "children": [
+           {
+            "type": "line",
+            "children": [
+             {
+              "type": "text",
+              "value": "a"
+             },
+             {
+              "type": "comment",
+              "form": "line",
+              "value": "c"
+             }
+            ]
+           },
+           {
+            "type": "line",
+            "children": [
+             {
+              "type": "text",
+              "value": "b"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1386",
+   "clauses": [
+    "C2-B-024",
+    "C2-B-025",
+    "C2-B-019"
+   ],
+   "why": "Catalog block-opener-without-blank-line: a line that no open container owns is a lazy line of the paragraph and its candidate is its first marker, a quote mark included (C2-B-024, C2-B-025) C2-B-025: With no paragraph open, a line belongs to the innermost open item, description or footnote body whose marker it is indented past",
+   "summary": "a quote line left of the item that holds the quote is a lazy line and is reported at its quote mark",
+   "kind": "lint",
+   "input": "    i) > $$x$$\n   > ## H\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "block-opener-without-blank-line",
+      "line": 2,
+      "column": 4,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1970",
+   "clauses": [
+    "C2-B-024",
+    "C2-B-036"
+   ],
+   "why": "Catalog djot-ordered-marker: where the line is the first line of its paragraph or a lazy line (C2-B-024)",
+   "summary": "a marker in parentheses on a later line of a top-level paragraph is not reported",
+   "kind": "lint",
+   "input": "p\n(1) x\n",
+   "options": {
+    "rules": {
+     "djot-ordered-marker": "on"
+    }
+   },
+   "expected": {
+    "notReported": [
+     "djot-ordered-marker"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1977",
+   "clauses": [
+    "C2-B-024",
+    "C2-B-036"
+   ],
+   "why": "Catalog djot-ordered-marker: whose body starts at or left of the marker column of the innermost list item that holds it",
+   "summary": "a lazy marker line indented past the item marker is item text in Djot too and is not reported",
+   "kind": "lint",
+   "input": "- a\n (2) b\n",
+   "options": {
+    "rules": {
+     "djot-ordered-marker": "on"
+    }
+   },
+   "expected": {
+    "notReported": [
+     "djot-ordered-marker"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1978",
+   "clauses": [
+    "C2-B-024",
+    "C2-B-036"
+   ],
+   "why": "Catalog djot-ordered-marker: whose body starts at or left of the marker column of the innermost list item that holds it",
+   "summary": "a lazy marker line short of the content column but past the item marker is not reported",
+   "kind": "lint",
+   "input": "1. a\n  (2) b\n",
+   "options": {
+    "rules": {
+     "djot-ordered-marker": "on"
+    }
+   },
+   "expected": {
+    "notReported": [
+     "djot-ordered-marker"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2817",
+   "clauses": [
+    "C2-B-024"
+   ],
+   "why": "Catalog block-opener-without-blank-line: a line that no open container owns is a lazy line of the paragraph and its candidate is its first marker, a quote mark included C2-B-024: These lines are no interrupters and so are lazy lines: a heading, a quote, an attribute line, a definition, an include directive, a leaf extension line (C2-B-239), a block snippet use (C2-B-237), a `%%` comment other than a region marker (C2-B-137), and a list marker that interrupter (b) does not take (C2-B-015).",
+   "summary": "an unindented quote line below item text is reported as a lazy block opener",
+   "kind": "lint",
+   "input": "- one\n> q\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "block-opener-without-blank-line",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8415",
+   "clauses": [
+    "C2-B-024",
+    "C2-B-249"
+   ],
+   "why": "C2-B-024: An open stanza of a line block takes lazy lines as an open paragraph does, as in 0.1, except a heading, a quote, an attribute line and a definition, which end the stanza: `- ::: |`, `  a`, `b` is one stanza of two lines in the item. C2-B-249: A member line whose virtual reading places it in the target or its descendant also belongs to the region.",
+   "summary": "a lazy line of an attached line block keeps the region open to the closing fence (carve#8475)",
+   "kind": "render",
+   "input": "- a\n+\n> ::: |\n> first\nlazy\n> second\n> :::\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <blockquote>\n      <div class=\"line-block\">\n        <p>first<br>\nlazy<br>\nsecond</p>\n      </div>\n    </blockquote>\n  </li>\n</ul>"
+   },
+   "from": []
+  }
+ ]
+}

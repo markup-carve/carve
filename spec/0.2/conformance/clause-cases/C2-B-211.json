@@ -1,0 +1,217 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-085",
+   "clauses": [
+    "C2-B-211",
+    "C2-B-227",
+    "C2-H-153"
+   ],
+   "why": "C2-B-211: The whole value is checked before any entry is applied: every entry, one past the last column included, must have this form, and an empty or malformed entry makes the whole value invalid, so that it sets no column. ... `valigns` is the same list for the vertical axis: an entry is `top`, `middle` or `bottom` and sets `valign` of that `table_column`.",
+   "summary": "a valigns value with a bad entry sets no column and stays in attrs (table-attribute-invalid)",
+   "input": "{valigns=\"top,center\"}\n| a | b |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "valigns",
+         "top,center"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-819",
+   "clauses": [
+    "C2-B-211",
+    "C2-B-227"
+   ],
+   "why": "C2-B-211: an empty or malformed entry makes the whole value invalid, so that it sets no column. C2-B-227: Lint reports a kept invalid value as `table-attribute-invalid`",
+   "summary": "a malformed aligns entry is reported",
+   "kind": "lint",
+   "input": "{aligns=x}\n| a |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-attribute-invalid",
+      "line": 1,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-820",
+   "clauses": [
+    "C2-B-211",
+    "C2-B-227"
+   ],
+   "why": "C2-B-211: an empty or malformed entry makes the whole value invalid, so that it sets no column. C2-B-227: Lint reports a kept invalid value as `table-attribute-invalid`",
+   "summary": "a valid aligns entry is not reported",
+   "kind": "lint",
+   "input": "{aligns=left}\n| a |\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "table-attribute-invalid"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-821",
+   "clauses": [
+    "C2-B-211"
+   ],
+   "why": "C2-B-211: Fewer entries than columns are valid: the remaining columns stay unset, and the opt-in rule `table-column-arity` reports it.",
+   "summary": "aligns with fewer entries than columns is reported",
+   "kind": "lint",
+   "input": "{aligns=left}\n| a | b |\n",
+   "options": {
+    "rules": {
+     "table-column-arity": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-column-arity",
+      "line": 1,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning",
+      "endLine": 1,
+      "endColumn": 8
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-822",
+   "clauses": [
+    "C2-B-211"
+   ],
+   "why": "C2-B-211: Fewer entries than columns are valid: the remaining columns stay unset, and the opt-in rule `table-column-arity` reports it.",
+   "summary": "aligns with one entry per column is not reported",
+   "kind": "lint",
+   "input": "{aligns=left,left}\n| a | b |\n",
+   "options": {
+    "rules": {
+     "table-column-arity": "on"
+    }
+   },
+   "expected": {
+    "notReported": [
+     "table-column-arity"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2008",
+   "clauses": [
+    "C2-B-211",
+    "C2-B-227"
+   ],
+   "why": "C2-B-211: Fewer entries than columns are valid: the remaining columns stay unset, and the opt-in rule `table-column-arity` reports it. C2-B-227: A key whose value is invalid (C2-B-210 to C2-B-212, C2-B-230) has no effect and stays in `attrs`. Lint reports a kept invalid value as `table-attribute-invalid`",
+   "summary": "an invalid valigns value keeps the table-column-arity finding of aligns beside it",
+   "kind": "lint",
+   "input": "{aligns=left valigns=q}\n| a | b |\n",
+   "options": {
+    "rules": {
+     "table-column-arity": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-column-arity",
+      "line": 1,
+      "column": 2,
+      "endLine": 1,
+      "endColumn": 8,
+      "channel": "lint",
+      "severity": "warning"
+     },
+     {
+      "code": "table-attribute-invalid",
+      "line": 1,
+      "column": 14,
+      "endLine": 1,
+      "endColumn": 23,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

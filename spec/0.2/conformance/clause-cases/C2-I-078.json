@@ -1,0 +1,52 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-015",
+   "clauses": [
+    "C2-I-078",
+    "C2-I-101"
+   ],
+   "why": "C2-I-078: A label whose first character is an at-sign is not a reference label. C2-I-101: The brackets are text and the key is read as a mention (C2-I-078, C2-I-090).",
+   "summary": "at-sign label is no reference, mention",
+   "input": "![a][@x]\n^ cap",
+   "options": {},
+   "expected": {
+    "html": "<p>![a][<span class=\"mention\"><strong>@x</strong></span>]\n^ cap</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "![a]["
+       },
+       {
+        "type": "mention",
+        "target": "x",
+        "kind": "user"
+       },
+       {
+        "type": "text",
+        "value": "]"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "^ cap"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:R18",
+    "php:R18",
+    "rs:R18"
+   ]
+  }
+ ]
+}

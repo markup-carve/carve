@@ -1,0 +1,30 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1342",
+   "clauses": [
+    "C2-X-061",
+    "C2-X-035"
+   ],
+   "why": "C2-X-061: In `static` mode without one, C2-X-035 writes the fallback, the plain code block `<pre><code class=\"language-mermaid\">`, and no `<pre class=\"mermaid\">` source element as in 0.1.",
+   "summary": "static mermaid without a build function writes the plain code block",
+   "kind": "render",
+   "input": "```mermaid\ngraph TD\n```\n",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.mermaid"
+    ],
+    "mode": "static"
+   },
+   "expected": {
+    "html": "<pre><code class=\"language-mermaid\">graph TD\n</code></pre>",
+    "diagnostics": [
+     "extension-fallback-rendered"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

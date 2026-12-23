@@ -1,0 +1,206 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-8085",
+  "clauses": [
+    "C2-W-016",
+    "C2-W-117"
+  ],
+  "why": "C2-W-016: Where that line would open a block (C2-B-014 to C2-B-019), or would be a comment-only line because it starts with `%%` after its spaces and tabs (C2-B-137, C2-B-138), no spelling keeps the value, and the writer refuses it with `field-unspellable`. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+  "summary": "a code span with a line break before an ordered marker keeps the list and code node (carve#7991)",
+  "kind": "write",
+  "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+      {
+        "type": "list",
+        "marker": {
+          "kind": "bullet",
+          "char": "-"
+        },
+        "spacing": "tight",
+        "children": [
+          {
+            "type": "list_item",
+            "children": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "a"
+                  },
+                  {
+                    "type": "soft_break"
+                  },
+                  {
+                    "type": "text",
+                    "value": "1. "
+                  },
+                  {
+                    "type": "code",
+                    "value": "\n1. "
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "options": {},
+  "expected": {
+    "carve": "- a\n  1\\. ` 1. `\n",
+    "diagnostics": [
+      {
+        "code": "field-unspellable",
+        "path": "/children/0/children/0/children/0/children/3/value",
+        "channel": "render-loss",
+        "severity": "warning"
+      }
+    ],
+    "diagnosticsComplete": true
+  },
+  "from": []
+},
+  {
+   "id": "CC-8302",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "when the final CR joins the line ending, the definition description loses its only text without losing the document (carve-js#6656)",
+   "kind": "format",
+   "input": ":: x\n: \r",
+   "options": {},
+   "expected": {
+    "carve": ":: x\n: \r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8303",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "when the final CR joins the line ending, the empty heading reads back as a paragraph (carve-php#7546)",
+   "kind": "format",
+   "input": "= \r",
+   "options": {},
+   "expected": {
+    "carve": "= \r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8297",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "the final CR joins the line ending and the footnote loses its only text node (carve#8329)",
+   "kind": "format",
+   "input": "[^n]: \r",
+   "options": {},
+   "expected": {
+    "carve": "[^n]: \r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8371",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-154",
+    "C2-W-131"
+   ],
+   "why": "C2-W-154: A top-level paragraph whose first line would read as a typed opener, as an em dash node with the source `---` followed by a format name does, cannot be kept by an escape, since a backslash would turn the dash into text (C2-W-152).",
+   "summary": "A terminal carriage return loses the text field only (carve#8398)",
+   "kind": "format",
+   "input": "---x\r",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8520",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-022",
+    "C2-W-117",
+    "C2-W-158"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010).",
+   "summary": "a no-break space before a final CR is lost with the CR (carve#8439)",
+   "kind": "format",
+   "input": "\\ \r",
+   "options": {},
+   "expected": {
+    "carve": " \n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

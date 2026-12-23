@@ -1,0 +1,22 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8547",
+   "clauses": [
+    "C2-W-059",
+    "C2-A-082"
+   ],
+   "why": "C2-W-059: A comment-only line is written at the column of the leaf or container that holds its node (C2-B-138).",
+   "summary": "the comment above the caption of a quote is written in the quote (carve#8511)",
+   "kind": "format",
+   "input": "> ```\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "carve": "> ```\n> ```\n> %% k\n^ c\n"
+   },
+   "from": []
+  }
+ ]
+}

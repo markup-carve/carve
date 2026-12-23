@@ -1,0 +1,51 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2357",
+  "clauses": [
+   "C2-I-128"
+  ],
+  "why": "C2-I-128: An inline snippet use is `{{`, one or more spaces, `$` and a snippet name (C2-B-236), one or more spaces and `}}`, as `{{ $ver }}`.",
+  "summary": "more than one space inside the braces still forms a use",
+  "kind": "render",
+  "input": "{$v}: X\n\na {{  $v  }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a X</p>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2358",
+  "clauses": [
+   "C2-I-128"
+  ],
+  "why": "C2-I-128: An escaped opening brace, `\\{{ $v }}`, makes no use",
+  "summary": "near miss: an escaped opening brace makes no use",
+  "kind": "render",
+  "input": "{$v}: X\n\na \\{{ $v }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a {{ $v }}</p>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2360",
+  "clauses": [
+   "C2-I-128"
+  ],
+  "why": "C2-I-128: A use carries no attributes: an attribute block glued after it is text, so `{{ $v }}{.c}` is a use and the text `{.c}`.",
+  "summary": "an attribute block after a use is text",
+  "kind": "render",
+  "input": "{$v}: X\n\na {{ $v }}{.c}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a X{.c}</p>"
+  },
+  "from": []
+ }
+ ]
+}

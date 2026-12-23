@@ -1,0 +1,108 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-065",
+   "clauses": [
+    "C2-H-062",
+    "C2-A-082",
+    "C2-H-020"
+   ],
+   "why": "C2-H-062: An image paragraph, a code block, a quote or a math block that carries a caption (C2-A-082) is written as `<figure>` around the block and then `<figcaption>` with the caption.",
+   "summary": "numbered caption on block image figure",
+   "input": "![a](a.png)\n^ Figure #: cap",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <img src=\"a.png\" alt=\"a\">\n  <figcaption>Figure 1: cap</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "paragraph",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Figure "
+          },
+          {
+           "type": "caption_number",
+           "n": 1
+          },
+          {
+           "type": "text",
+           "value": ": cap"
+          }
+         ]
+        }
+       ]
+      },
+      "children": [
+       {
+        "type": "image",
+        "alt": "a",
+        "src": "a.png"
+       }
+      ],
+      "role": "image"
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-A-082"
+   ]
+  },
+  {
+   "id": "CC-069",
+   "clauses": [
+    "C2-H-062",
+    "C2-H-077"
+   ],
+   "why": "C2-H-062: An image paragraph, a code block, a quote or a math block that carries a caption (C2-A-082) is written as `<figure>` around the block and then `<figcaption>` with the caption.",
+   "summary": "captioned math block inside quote renders figure",
+   "input": "> $$`x^2`\n> ^ Equation",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <figure>\n    <p><span class=\"math display\" role=\"math\">\\[x^2\\]</span></p>\n    <figcaption>Equation</figcaption>\n  </figure>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "Equation"
+            }
+           ]
+          }
+         ]
+        },
+        "children": [
+         {
+          "type": "math",
+          "display": true,
+          "value": "x^2"
+         }
+        ],
+        "role": "math"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-H-062-nested-math-caption"
+   ]
+  }
+ ]
+}

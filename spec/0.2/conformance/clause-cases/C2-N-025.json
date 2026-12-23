@@ -1,0 +1,60 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-619",
+   "clauses": [
+    "C2-N-025",
+    "C2-B-205",
+    "C2-B-206"
+   ],
+   "why": "C2-N-025: An include that holds an invalid option (C2-B-206) is not expanded, and `include-option-invalid` reports it C2-B-205: `shift` takes `auto` or a decimal integer of one to nine digits with an optional `+` or `-`",
+   "summary": "a shift value outside its shape is reported",
+   "kind": "parse",
+   "input": "{{ a.crv @shift:x }}",
+   "files": {
+    "a.crv": {
+     "text": "x\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-option-invalid",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-620",
+   "clauses": [
+    "C2-N-025",
+    "C2-B-205",
+    "C2-B-206"
+   ],
+   "why": "C2-N-025: An include that holds an invalid option (C2-B-206) is not expanded, and `include-option-invalid` reports it C2-B-205: `shift` takes `auto` or a decimal integer of one to nine digits with an optional `+` or `-`",
+   "summary": "a valid shift value is not reported",
+   "kind": "parse",
+   "input": "{{ a.crv @shift:1 }}",
+   "files": {
+    "a.crv": {
+     "text": "x\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-option-invalid"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

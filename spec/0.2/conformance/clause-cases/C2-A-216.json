@@ -1,0 +1,46 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8177",
+   "clauses": [
+    "C2-A-216",
+    "C2-H-082",
+    "C2-W-138"
+   ],
+   "why": "C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
+   "summary": "a denied autolink names its href (carve-js#6627)",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "autolink",
+        "href": "javascript:b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">javascript:b</a></p>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "path": "/children/0/children/0/href",
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

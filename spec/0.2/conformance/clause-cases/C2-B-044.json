@@ -1,0 +1,212 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-290",
+   "clauses": [
+    "C2-B-044"
+   ],
+   "why": "C2-B-044: A later marker that does not match the open list's style splits an ordered list: `i.` then `j.` gives a roman list of one item and an alphabetic list, and `v.` then `vi.` gives an alphabetic list of one item and a roman list, also with a lazy line of the first item between them (C2-B-024).",
+   "summary": "a lazy line before vi leaves v alphabetic",
+   "input": "v.  x\nlazy\nvi.  y",
+   "options": {},
+   "expected": {
+    "html": "<ol type=\"a\" start=\"22\">\n  <li>x\nlazy</li>\n</ol>\n<ol type=\"i\" start=\"6\">\n  <li>y</li>\n</ol>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "a",
+       "delimiter": ".",
+       "start": 22
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "lazy"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "i",
+       "delimiter": ".",
+       "start": 6
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "y"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-291",
+   "clauses": [
+    "C2-B-044"
+   ],
+   "why": "C2-B-044: A later marker that does not match the open list's style splits an ordered list: `i.` then `j.` gives a roman list of one item and an alphabetic list, and `v.` then `vi.` gives an alphabetic list of one item and a roman list, also with a lazy line of the first item between them (C2-B-024).",
+   "summary": "v then vii splits into two lists",
+   "input": "v.  x\nvii.  y",
+   "options": {},
+   "expected": {
+    "html": "<ol type=\"a\" start=\"22\">\n  <li>x</li>\n</ol>\n<ol type=\"i\" start=\"7\">\n  <li>y</li>\n</ol>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "a",
+       "delimiter": ".",
+       "start": 22
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "i",
+       "delimiter": ".",
+       "start": 7
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "y"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-799",
+   "clauses": [
+    "C2-B-044"
+   ],
+   "why": "C2-B-044: A later marker that does not match the open list's style splits an ordered list: `i.` then `j.` gives a roman list of one item and an alphabetic list, and `v.` then `vi.` gives an alphabetic list of one item and a roman list, also with a lazy line of the first item between them (C2-B-024).",
+   "summary": "v then vii splits into an alphabetic and a roman list",
+   "kind": "lint",
+   "input": "v. a\nvii. b\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "ordered-list-kind-split",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-800",
+   "clauses": [
+    "C2-B-044"
+   ],
+   "why": "C2-B-044: A later marker that does not match the open list's style splits an ordered list: `i.` then `j.` gives a roman list of one item and an alphabetic list, and `v.` then `vi.` gives an alphabetic list of one item and a roman list, also with a lazy line of the first item between them (C2-B-024).",
+   "summary": "v then vi splits into alphabetic and roman lists",
+   "kind": "lint",
+   "input": "v. a\nvi. b\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "ordered-list-kind-split",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1214",
+   "clauses": [
+    "C2-B-044"
+   ],
+   "why": "C2-B-044: `ordered-list-kind-split` reports a split after a one-letter first marker that is one of the seven roman letters `i`, `v`, `x`, `l`, `c`, `d` and `m` in either case, when the next list has the other letter style in the same case and begins with fewer than three blank lines between them.",
+   "summary": "delimiter change alone does not trigger ordered style split warning",
+   "kind": "lint",
+   "input": "v. a\nv) b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "ordered-list-kind-split"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

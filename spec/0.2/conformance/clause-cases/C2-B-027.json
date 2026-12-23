@@ -1,0 +1,38 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1438",
+  "clauses": [
+   "C2-B-027"
+  ],
+  "why": "C2-B-027: In a task item, the task mark is item text, and the content column is the task mark’s column after the list marker and any spaces before it, regardless of the task state.",
+  "summary": "a task item second block at the bullet content column is lint clean",
+  "kind": "lint",
+  "input": "- [ ] Another pending item\n\n  With additional content.\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "list-item-body-below-content-column"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1439",
+  "clauses": [
+   "C2-B-027"
+  ],
+  "why": "C2-B-027: In a task item, the task mark is item text, and the content column is the task mark’s column after the list marker and any spaces before it, regardless of the task state.",
+  "summary": "a task item second block stays at the bullet content column in canonical fmt",
+  "kind": "format",
+  "input": "- [ ] Another pending item\n\n  With additional content.\n",
+  "options": {},
+  "expected": {
+   "carve": "- [ ] Another pending item\n\n  With additional content.\n"
+  },
+  "from": []
+ }
+ ]
+}

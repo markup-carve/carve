@@ -1,0 +1,46 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-857",
+   "clauses": [
+    "C2-H-194"
+   ],
+   "why": "C2-H-194: `unused-footnote-definition` (C2-W-106) and `duplicate-footnote-definition` report the first two in the source.",
+   "summary": "a footnote definition that no reference uses is reported",
+   "kind": "lint",
+   "input": "b\n\n[^x]: y\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unused-footnote-definition",
+      "line": 3,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-858",
+   "clauses": [
+    "C2-H-194"
+   ],
+   "why": "C2-H-194: `unused-footnote-definition` (C2-W-106) and `duplicate-footnote-definition` report the first two in the source.",
+   "summary": "a used footnote definition is not reported",
+   "kind": "lint",
+   "input": "b[^x]\n\n[^x]: y\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "unused-footnote-definition"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

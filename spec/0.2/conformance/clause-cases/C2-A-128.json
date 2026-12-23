@@ -1,0 +1,99 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-491",
+   "clauses": [
+    "C2-A-128"
+   ],
+   "why": "C2-A-128: Reading a tree never runs anything in `payload`, `props` or `data`.",
+   "summary": "a reader accepts an extension whose payload and props hold script text, without running them",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "org.example.run",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "org.example.run",
+      "version": "1",
+      "props": {
+       "onload": "alert(1)"
+      },
+      "payload": [
+       {
+        "format": "application/javascript",
+        "value": "throw new Error('ran')"
+       }
+      ],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "children": []
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "tree": {
+     "type": "document",
+     "astVersion": "3.0",
+     "extensions": [
+      {
+       "name": "org.example.run",
+       "version": "1",
+       "required": false,
+       "slots": []
+      }
+     ],
+     "children": [
+      {
+       "type": "block_extension",
+       "name": "org.example.run",
+       "version": "1",
+       "props": {
+        "onload": "alert(1)"
+       },
+       "payload": [
+        {
+         "format": "application/javascript",
+         "value": "throw new Error('ran')"
+        }
+       ],
+       "fallback": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ],
+       "children": []
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

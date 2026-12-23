@@ -1,0 +1,155 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-3444",
+  "clauses": [
+   "C2-W-164",
+   "C2-N-003",
+   "C2-N-085"
+  ],
+  "why": "C2-W-164: A lint call lists the entries of its record in source order, so every engine gives them in one sequence. ... Entries with the same key are ordered by code, in code-point order, then by the end of their range, the earlier first. C2-N-003: A library call that gives no resolver expands nothing: every include stays unexpanded and is reported with `include-no-resolver` (C2-N-061). C2-N-085: Without one it reads no include target, and each include reports `include-no-resolver` as in any parse.",
+  "summary": "lint entries come in source order, and an include with no resolver reports include-no-resolver at the shared offset (carve#7897, carve#8121)",
+  "kind": "lint",
+  "input": "::: note Title\nbody\n:::\n\n{#x}\n{{ missing.txt }}\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "fence-title-syntax",
+     "line": 1,
+     "column": 10,
+     "channel": "parse",
+     "severity": "warning"
+    },
+    {
+     "code": "include-attributes-unused",
+     "line": 5,
+     "column": 1,
+     "channel": "lint",
+     "severity": "warning"
+    },
+    {
+     "code": "include-no-resolver",
+     "line": 5,
+     "column": 1,
+     "channel": "parse",
+     "severity": "warning"
+    }
+   ],
+   "diagnosticsComplete": true,
+   "diagnosticsOrdered": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3445",
+  "clauses": [
+   "C2-W-164"
+  ],
+  "why": "C2-W-164: Each entry has a key: the start of the range of each include node of its `includedBy` chain, from the input inward (C2-N-063), then the start of its own range in its file. Keys compare start by start, as byte offsets; where one key is the beginning of another, the shorter comes first, so the entries of an include node come before the entries of the file it reads.",
+  "summary": "entries of included files sort at their include, after the include's own entry and before later entries of the input, nested chains included (carve#7897)",
+  "kind": "lint",
+  "input": "::: note Title\nbody\n:::\n\n{#x}\n{{ inc.crv }}\n\n[w][v]\n",
+  "files": {
+   "inc.crv": {
+    "text": "::: note T\nb\n:::\n\n[a][b]\n\n{{ deep.crv }}\n\n{{ gone.crv }}\n"
+   },
+   "deep.crv": {
+    "text": "[c][d]\n"
+   }
+  },
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "fence-title-syntax",
+     "line": 1,
+     "column": 10,
+     "channel": "parse",
+     "severity": "warning"
+    },
+    {
+     "code": "include-attributes-unused",
+     "line": 5,
+     "column": 1,
+     "channel": "lint",
+     "severity": "warning"
+    },
+    {
+     "code": "fence-title-syntax",
+     "file": "inc.crv",
+     "line": 1,
+     "column": 10,
+     "channel": "parse",
+     "severity": "warning",
+     "includedBy": [
+      {
+       "line": 5,
+       "column": 1
+      }
+     ]
+    },
+    {
+     "code": "unresolved-reference-link",
+     "file": "inc.crv",
+     "line": 5,
+     "column": 1,
+     "channel": "lint",
+     "severity": "warning",
+     "includedBy": [
+      {
+       "line": 5,
+       "column": 1
+      }
+     ]
+    },
+    {
+     "code": "unresolved-reference-link",
+     "file": "deep.crv",
+     "line": 1,
+     "column": 1,
+     "channel": "lint",
+     "severity": "warning",
+     "includedBy": [
+      {
+       "line": 5,
+       "column": 1
+      },
+      {
+       "file": "inc.crv",
+       "line": 7,
+       "column": 1
+      }
+     ]
+    },
+    {
+     "code": "include-not-found",
+     "file": "inc.crv",
+     "line": 9,
+     "column": 1,
+     "channel": "parse",
+     "severity": "warning",
+     "includedBy": [
+      {
+       "line": 5,
+       "column": 1
+      }
+     ]
+    },
+    {
+     "code": "unresolved-reference-link",
+     "line": 8,
+     "column": 1,
+     "channel": "lint",
+     "severity": "warning"
+    }
+   ],
+   "diagnosticsComplete": true,
+   "diagnosticsOrdered": true
+  },
+  "from": []
+ }
+ ]
+}

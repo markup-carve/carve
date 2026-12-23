@@ -1,0 +1,332 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-012",
+   "clauses": [
+    "C2-H-163",
+    "C2-H-165"
+   ],
+   "why": "C2-H-165: A node that leaves no text is dropped.",
+   "summary": "minimal profile drops empty degraded table",
+   "input": "|  |",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": []
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:R15",
+    "php:R15",
+    "rs:R15"
+   ]
+  },
+  {
+   "id": "CC-195",
+   "clauses": [
+    "C2-H-163",
+    "C2-H-165"
+   ],
+   "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165), an autolink as its visible text.",
+   "summary": "a denied link with attributes and strong text is its plain text",
+   "input": "[x *y*](javascript:a){.c}",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>x y</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "javascript:a",
+        "children": [
+         {
+          "type": "text",
+          "value": "x "
+         },
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "y"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "c"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-196",
+   "clauses": [
+    "C2-H-163"
+   ],
+   "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165), an autolink as its visible text.",
+   "summary": "a denied reference link is its text",
+   "input": "[x][r]\n\n[r]: javascript:a",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>x</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "r",
+        "namespace": "link",
+        "refForm": "full",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "href": "javascript:a"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "r",
+      "namespace": "link",
+      "href": "javascript:a"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-197",
+   "clauses": [
+    "C2-H-163"
+   ],
+   "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165), an autolink as its visible text.",
+   "summary": "a denied link in a quote is its text",
+   "input": "> [x](javascript:a) b",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote><p>x b</p></blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "link",
+          "href": "javascript:a",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": " b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-198",
+   "clauses": [
+    "C2-H-163"
+   ],
+   "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165), an autolink as its visible text.",
+   "summary": "an allowed link keeps its anchor and rel",
+   "input": "[x](https://ok.org)",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p><a href=\"https://ok.org\" rel=\"nofollow ugc\">x</a></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "https://ok.org",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-1415",
+  "clauses": [
+   "C2-H-163",
+   "C2-H-166"
+  ],
+  "why": "C2-H-166: A `list_item` is a member of its list and adds no level. Paragraphs, other non-container blocks and inline nodes add no level.",
+  "summary": "minimal plain list has no profile loss",
+  "kind": "render",
+  "input": "- a\n- b",
+  "options": {
+   "profile": "minimal",
+   "strictLosses": true
+  },
+  "expected": {
+   "html": "<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>",
+   "diagnostics": []
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2475",
+  "clauses": [
+   "C2-H-163",
+   "C2-H-129",
+   "C2-H-165"
+  ],
+  "why": "C2-H-163: Otherwise, when the axis has an allow list, a type is inside exactly when the list names it. C2-H-129: A construct outside the profile renders in its degraded form and is reported. C2-H-165: A node that leaves no text is dropped. A degraded node is reported once (C2-H-129)",
+  "summary": "under comment a link definition, a footnote reference and its definition are each reported",
+  "kind": "render",
+  "input": "[r]: /u\n\nSee [x][r] and[^n].\n\n[^n]: note\n",
+  "options": {
+   "profile": "comment"
+  },
+  "expected": {
+   "html": "<p>See <a href=\"/u\" rel=\"nofollow ugc\">x</a> and[^n].</p>",
+   "diagnostics": [
+    {
+     "code": "profile-construct-degraded",
+     "line": 1,
+     "column": 1,
+     "channel": "render-loss",
+     "severity": "warning"
+    },
+    {
+     "code": "profile-construct-degraded",
+     "line": 3,
+     "column": 15,
+     "channel": "render-loss",
+     "severity": "warning"
+    },
+    {
+     "code": "profile-construct-degraded",
+     "line": 5,
+     "column": 1,
+     "channel": "render-loss",
+     "severity": "warning"
+    }
+   ],
+   "diagnosticsComplete": true,
+   "diagnosticsOrdered": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2477",
+  "clauses": [
+   "C2-H-163",
+   "C2-H-165",
+   "C2-A-151"
+  ],
+  "why": "C2-H-163: Otherwise, when the axis has an allow list, a type is inside exactly when the list names it. C2-H-165: a `comment` and a `critic_comment` give no text ... A node that leaves no text is dropped. A degraded node is reported once (C2-H-129) C2-A-151: to a line comment at the end of the line, which starts at the first space or tab before its `%%` and ends at the line ending",
+  "summary": "under comment a line, a block and a braced comment are each reported and write nothing",
+  "kind": "render",
+  "input": "x %% c\n\n%%%\nblock\n%%%\n\nb {% c %} d\n",
+  "options": {
+   "profile": "comment"
+  },
+  "expected": {
+   "html": "<p>x</p>\n<p>b  d</p>",
+   "diagnostics": [
+    {
+     "code": "profile-construct-degraded",
+     "line": 1,
+     "column": 2,
+     "channel": "render-loss",
+     "severity": "warning"
+    },
+    {
+     "code": "profile-construct-degraded",
+     "line": 3,
+     "column": 1,
+     "channel": "render-loss",
+     "severity": "warning"
+    },
+    {
+     "code": "profile-construct-degraded",
+     "line": 7,
+     "column": 3,
+     "channel": "render-loss",
+     "severity": "warning"
+    }
+   ],
+   "diagnosticsComplete": true,
+   "diagnosticsOrdered": true
+  },
+  "from": []
+ }
+ ]
+}

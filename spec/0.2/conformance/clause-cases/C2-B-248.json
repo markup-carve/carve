@@ -1,0 +1,21 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8444",
+   "clauses": [
+    "C2-B-248"
+   ],
+   "why": "C2-B-248: Otherwise a marker that continues the host item's list without the prefix ends the region (C2-B-015).",
+   "summary": "a marker of the host list ends the region of an attached quote with an open div (carve-rs#6133)",
+   "kind": "render",
+   "input": "- +\n> ::: note\n- l\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <blockquote>\n      <aside class=\"admonition note\" aria-label=\"Note\">\n\n      </aside>\n    </blockquote>\n  </li>\n  <li>l</li>\n</ul>"
+   },
+   "from": []
+  }
+ ]
+}

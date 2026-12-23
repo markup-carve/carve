@@ -1,126 +1,72 @@
-// Resolves a merge or rebase conflict in spec/0.2/conformance/clause-cases.json.
-// Cases already on the target branch keep their ids; a case the moving side added
-// under an id the target already uses gets the next free id, and references to it
-// are rewritten in the files the moving side changed. The file is hand-formatted,
-// so it is edited span by span and never re-serialized.
+// Merges the clause cases of two branches case by case, during a merge or rebase that stopped on
+// spec/0.2/conformance/clause-cases/ or gave two cases one id. Cases already on the target branch keep their ids;
+// a case the moving side added under an id the target already uses gets the next free id, and references to it are
+// rewritten in the files the moving side changed. A moving branch from before the split still holds the single
+// clause-cases.json; its cases land in the split files.
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { CASES_DIR, caseNumber, parseCases, renderCaseFile, writeCaseFiles } from './clause-cases.mjs'
 
-export const CASES_PATH = 'spec/0.2/conformance/clause-cases.json'
+export const SINGLE_FILE = 'spec/0.2/conformance/clause-cases.json'
 
-// Spans of the elements of the top-level "cases" array, as [start, end) offsets.
-export function caseSpans(text) {
-  const key = text.indexOf('"cases"')
-  if (key < 0) throw new Error('no "cases" member')
-  let i = text.indexOf('[', key)
-  const spans = []
-  let depth = 0
-  let start = -1
-  let inString = false
-  for (i += 1; i < text.length; i++) {
-    const ch = text[i]
-    if (inString) {
-      if (ch === '\\') i++
-      else if (ch === '"') inString = false
-      continue
-    }
-    if (ch === '"') inString = true
-    else if (ch === '{' || ch === '[') {
-      if (depth === 0) start = i
-      depth++
-    } else if (ch === '}' || ch === ']') {
-      if (depth === 0) return { spans, close: i }
-      depth--
-      if (depth === 0) spans.push([start, i + 1])
-    }
+export const isCaseFile = (path) => path === SINGLE_FILE || path.startsWith(`${CASES_DIR}/`)
+
+const formatId = (n, width) => `CC-${String(n).padStart(width, '0')}`
+
+const byId = (cases) => new Map(cases.map((entry) => [entry.id, entry]))
+
+function takeAdded(entry, target, state) {
+  const { result, renames } = state
+  if (target.get(entry.id)?.body === entry.body) return
+  if (!target.has(entry.id)) {
+    result.set(entry.id, entry)
+    return
   }
-  throw new Error('unterminated "cases" array')
+  const id = formatId(state.next++, state.width)
+  renames[entry.id] = id
+  result.set(id, { ...entry, id, body: entry.body.replace(`"id": "${entry.id}"`, `"id": "${id}"`) })
 }
 
-function parseCases(text) {
-  const { spans, close } = caseSpans(text)
-  const cases = spans.map(([s, e]) => {
-    const body = text.slice(s, e)
-    return { id: JSON.parse(body).id, s, e, body }
-  })
-  return { cases, close }
+function takeKnown(entry, before, target, { result, conflicts }) {
+  if (entry.body === before.body) return
+  const kept = target.get(entry.id)
+  if (!kept) conflicts.push(`${entry.id}: changed on the moving side, removed on the target`)
+  else if (kept.body === before.body) result.set(entry.id, entry)
+  else if (kept.body !== entry.body) conflicts.push(`${entry.id}: changed on both sides`)
 }
 
-const num = (id) => Number(id.slice(3))
-const fmt = (n, width) => `CC-${String(n).padStart(width, '0')}`
+// base: the common ancestor, keep: the target branch, move: the side whose new ids yield. Each is a list of
+// parseCases entries; so is `cases` in the result, the target's order first and the moving side's new cases last.
+export function mergeCases(base, keep, move) {
+  const [before, target, moved] = [byId(base), byId(keep), byId(move)]
+  const numbers = [...keep, ...move].map(({ id }) => caseNumber(id))
+  const state = {
+    result: new Map(target),
+    renames: {},
+    conflicts: [],
+    next: numbers.reduce((a, b) => Math.max(a, b), 0) + 1,
+    width: keep.reduce((a, { id }) => Math.min(a, id.length - 3), Infinity),
+  }
+  for (const entry of move) {
+    if (before.has(entry.id)) takeKnown(entry, before.get(entry.id), target, state)
+    else takeAdded(entry, target, state)
+  }
+  for (const [id, { body }] of before) {
+    if (moved.has(id) || !target.has(id)) continue
+    if (target.get(id).body === body) state.result.delete(id)
+    else state.conflicts.push(`${id}: removed on the moving side, changed on the target`)
+  }
+  if (state.conflicts.length) return { conflicts: state.conflicts, renames: {}, cases: null }
+  return { conflicts: [], renames: state.renames, cases: [...state.result.values()] }
+}
 
-// base: the common ancestor, keep: the target branch, move: the side whose new ids yield.
-export function mergeCases(baseText, keepText, moveText) {
-  const base = new Map(parseCases(baseText).cases.map((c) => [c.id, c.body]))
-  const keep = parseCases(keepText)
-  const keepById = new Map(keep.cases.map((c) => [c.id, c]))
-  const move = parseCases(moveText).cases
-  const moveIds = new Set(move.map((c) => c.id))
-  const width = Math.min(...keep.cases.map((c) => c.id.length - 3))
-  let next = Math.max(0, ...keep.cases.map((c) => num(c.id)), ...move.map((c) => num(c.id))) + 1
-  const replace = new Map()
-  const conflicts = []
-  const renames = {}
-  const appended = []
-
-  for (const c of move) {
-    if (base.has(c.id)) {
-      const k = keepById.get(c.id)
-      if (c.body === base.get(c.id)) continue
-      if (!k) conflicts.push(`${c.id}: changed on the moving side, removed on the target`)
-      else if (k.body === base.get(c.id)) replace.set(c.id, c.body)
-      else if (k.body !== c.body) conflicts.push(`${c.id}: changed on both sides`)
-    } else if (keepById.has(c.id)) {
-      if (keepById.get(c.id).body === c.body) continue
-      const id = fmt(next++, width)
-      renames[c.id] = id
-      appended.push(c.body.replace(`"id": "${c.id}"`, `"id": "${id}"`))
-    } else {
-      appended.push(c.body)
-    }
-  }
-  for (const [id, body] of base) {
-    if (moveIds.has(id) || !keepById.has(id)) continue
-    if (keepById.get(id).body === body) replace.set(id, null)
-    else conflicts.push(`${id}: removed on the moving side, changed on the target`)
-  }
-  if (conflicts.length) return { conflicts, renames: {}, text: null }
-
-  // Ranged edits on the target's text, applied back to front.
-  const kc = keep.cases
-  const edits = []
-  for (let i = 0; i < kc.length; i++) {
-    const r = replace.get(kc[i].id)
-    if (r === undefined) continue
-    if (r !== null) { edits.push([kc[i].s, kc[i].e, r]); continue }
-    let j = i
-    while (j + 1 < kc.length && replace.get(kc[j + 1].id) === null) j++
-    edits.push(i > 0 ? [kc[i - 1].e, kc[j].e, ''] : [kc[0].s, kc[j + 1]?.s ?? kc[j].e, ''])
-    i = j
-  }
-  if (appended.length) {
-    const seps = new Map()
-    for (let i = 1; i < kc.length; i++) {
-      const sp = keepText.slice(kc[i - 1].e, kc[i].s)
-      seps.set(sp, (seps.get(sp) ?? 0) + 1)
-    }
-    const sep = [...seps].sort((a, b) => b[1] - a[1])[0]?.[0] ?? ',\n  '
-    const lastKept = [...kc].reverse().find((c) => replace.get(c.id) !== null)
-    if (lastKept) edits.push([lastKept.e, lastKept.e, sep + appended.join(sep)])
-    else edits.push([keep.close, keep.close, '\n  ' + appended.join(sep) + '\n '])
-  }
-  edits.sort((a, b) => b[0] - a[0] || b[1] - a[1])
-  for (let i = 1; i < edits.length; i++) {
-    if (edits[i][1] > edits[i - 1][0]) throw new Error('overlapping edits: merge the removed cases by hand')
-  }
-  let out = keepText
-  for (const [a, b, t] of edits) out = out.slice(0, a) + t + out.slice(b)
-  const ids = parseCases(out).cases.map((c) => c.id)
-  if (new Set(ids).size !== ids.length) throw new Error('merge produced a duplicate id')
-  JSON.parse(out)
-  return { conflicts: [], renames, text: out }
+/** The text of each case file, and null for a file of `names` that no longer holds a case. */
+export function caseFiles(cases, names = []) {
+  const files = new Map([...names].map((name) => [name, []]))
+  for (const { file, body } of cases) files.set(file, [...(files.get(file) ?? []), body])
+  return new Map([...files].map(([name, bodies]) => [name, bodies.length ? renderCaseFile(bodies) : null]))
 }
 
 // Rewrites CC ids in text in one pass, so a chain of renames never applies twice.
@@ -135,57 +81,105 @@ function git(args, cwd) {
   return execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28 })
 }
 
+const lines = (text) => text.split('\n').filter(Boolean)
+
+/** The cases of a commit in either layout. */
+export function casesAt(rev, root) {
+  const files = lines(git(['ls-tree', '-r', '--name-only', rev, '--', CASES_DIR, SINGLE_FILE], root))
+  if (!files.length) return []
+  // One `git cat-file --batch` for all files: a `git show` per file takes seconds.
+  const out = execFileSync('git', ['cat-file', '--batch'], { cwd: root, maxBuffer: 1 << 28, input: files.map((f) => `${rev}:${f}\n`).join('') })
+  const cases = []
+  for (let at = 0; at < out.length;) {
+    const headerEnd = out.indexOf(10, at)
+    const size = Number(out.toString('utf8', at, headerEnd).split(' ')[2])
+    cases.push(...parseCases(out.toString('utf8', headerEnd + 1, headerEnd + 1 + size)))
+    at = headerEnd + 1 + size + 1
+  }
+  return cases
+}
+
+/** The commits of the merge or rebase in progress: `keep` is the side whose ids stay. */
+function sides(root) {
+  const gitDir = git(['rev-parse', '--absolute-git-dir'], root).trim()
+  if (existsSync(join(gitDir, 'rebase-merge')) || existsSync(join(gitDir, 'rebase-apply'))) {
+    return { base: 'REBASE_HEAD^', keep: 'HEAD', move: 'REBASE_HEAD' }
+  }
+  if (!existsSync(join(gitDir, 'MERGE_HEAD'))) throw new Error('no rebase or merge in progress')
+  const base = git(['merge-base', 'HEAD', 'MERGE_HEAD'], root).trim()
+  const flag = process.argv.find((a) => a.startsWith('--keep='))?.slice(7)
+  const target = process.argv.find((a) => a.startsWith('--base='))?.slice(7) ?? 'origin/main'
+  const inTarget = (rev) => {
+    try { git(['merge-base', '--is-ancestor', rev, target], root); return true } catch { return false }
+  }
+  if (flag === 'theirs' || (!flag && inTarget('MERGE_HEAD'))) return { base, keep: 'MERGE_HEAD', move: 'HEAD' }
+  if (flag === 'ours' || (!flag && inTarget('HEAD'))) return { base, keep: 'HEAD', move: 'MERGE_HEAD' }
+  throw new Error(`neither side is in ${target}; pass --keep=ours or --keep=theirs`)
+}
+
+// Ids are rewritten only in files the moving side changed and the target did not:
+// in a file both sides changed, a target reference to the old id would be redirected.
+function rewriteReferences(root, { base, keep, move }, renames) {
+  const changed = (from, to) => lines(git(['diff', '--name-only', from, to], root)).filter((f) => !isCaseFile(f))
+  const keepFiles = new Set(changed(git(['merge-base', move, keep], root).trim(), keep))
+  const manual = []
+  for (const file of changed(base, move)) {
+    const path = join(root, file)
+    if (!existsSync(path)) continue
+    const before = readFileSync(path, 'utf8')
+    const after = rewriteIds(before, renames)
+    if (after === before) continue
+    if (keepFiles.has(file)) manual.push(file)
+    else writeFileSync(path, after)
+  }
+  return manual
+}
+
+// The files this merge changes. Any other file stays as it is, so an edit there and a file no commit holds survive.
+function changedFiles(cases, sides, directory) {
+  const before = sides.map((side) => caseFiles(side))
+  return new Map([...caseFiles(cases, before.flatMap((side) => [...side.keys()]))].filter(([name, text]) =>
+    before.some((side) => (side.get(name) ?? null) !== text) || !existsSync(join(directory, name))))
+}
+
+/** The files the merge would write or remove although they hold uncommitted work. */
+function localWork(root, files) {
+  const paths = (...args) => git([...args, '-z', '--', CASES_DIR, SINGLE_FILE], root).split('\0').filter(Boolean)
+  const unmerged = new Set(paths('diff', '--name-only', '--diff-filter=U'))
+  const local = [...paths('diff', '--name-only'), ...paths('ls-files', '--others')]
+  return [...new Set(local)].filter((path) => {
+    const name = path.slice(CASES_DIR.length + 1)
+    if (unmerged.has(path) || (path !== SINGLE_FILE && !files.has(name))) return false
+    const text = existsSync(join(root, path)) ? readFileSync(join(root, path), 'utf8') : null
+    return text !== (files.get(name) ?? null)
+  })
+}
+
 function main() {
   const root = git(['rev-parse', '--show-toplevel']).trim()
-  const gitDir = git(['rev-parse', '--git-dir'], root).trim()
-  const abs = (p) => (p.startsWith('/') ? p : join(root, p))
-  const rebasing = existsSync(abs(join(gitDir, 'rebase-merge'))) || existsSync(abs(join(gitDir, 'rebase-apply')))
-  const merging = existsSync(abs(join(gitDir, 'MERGE_HEAD')))
-  if (!rebasing && !merging) {
-    console.error('cc-merge: no rebase or merge in progress')
-    process.exit(64)
-  }
-  // The target keeps its ids: in a rebase that is stage 2, the upstream being built on.
-  // In a merge it is the side already contained in --base (default origin/main).
-  const flag = process.argv.find((a) => a.startsWith('--keep='))?.slice(7)
-  const baseRef = process.argv.find((a) => a.startsWith('--base='))?.slice(7) ?? 'origin/main'
-  const inBase = (rev) => {
-    try { git(['merge-base', '--is-ancestor', rev, baseRef], root); return true } catch { return false }
-  }
-  let keepStage = flag === 'ours' ? 2 : flag === 'theirs' ? 3 : rebasing ? 2 : inBase('MERGE_HEAD') ? 3 : inBase('HEAD') ? 2 : 0
-  if (!keepStage) {
-    console.error(`cc-merge: neither side is in ${baseRef}; pass --keep=ours or --keep=theirs`)
-    process.exit(64)
-  }
-  const moveStage = keepStage === 2 ? 3 : 2
-  const show = (stage) => git(['show', `:${stage}:${CASES_PATH}`], root)
-  const { conflicts, renames, text } = mergeCases(show(1), show(keepStage), show(moveStage))
+  const commits = sides(root)
+  if (!git(['ls-tree', commits.keep, '--', CASES_DIR], root)) throw new Error(`the target has no ${CASES_DIR}/`)
+  const sideCases = [casesAt(commits.keep, root), casesAt(commits.move, root)]
+  const { conflicts, renames, cases } = mergeCases(casesAt(commits.base, root), ...sideCases)
   if (conflicts.length) {
     console.error(`cc-merge: ${conflicts.length} case(s) need a manual merge:\n  ${conflicts.join('\n  ')}`)
     process.exit(2)
   }
-  writeFileSync(join(root, CASES_PATH), text)
-  // Ids are rewritten only in files the moving side changed and the target did not:
-  // in a file both sides changed, a target reference to the old id would be redirected.
-  const moveRef = rebasing ? 'REBASE_HEAD' : keepStage === 3 ? 'HEAD' : 'MERGE_HEAD'
-  const keepRef = rebasing ? 'HEAD' : keepStage === 3 ? 'MERGE_HEAD' : 'HEAD'
-  const changed = (from, to) => new Set(git(['diff', '--name-only', from, to], root).split('\n').filter((f) => f && f !== CASES_PATH))
-  const moveFiles = changed(rebasing ? 'REBASE_HEAD^' : git(['merge-base', 'HEAD', 'MERGE_HEAD'], root).trim(), moveRef)
-  const keepFiles = changed(git(['merge-base', moveRef, keepRef], root).trim(), keepRef)
-  const manual = []
-  for (const f of moveFiles) {
-    const p = join(root, f)
-    if (!existsSync(p) || !Object.keys(renames).length) continue
-    const before = readFileSync(p, 'utf8')
-    const after = rewriteIds(before, renames)
-    if (after === before) continue
-    if (keepFiles.has(f)) manual.push(f)
-    else writeFileSync(p, after)
-  }
+  // The working tree may hold conflict markers, so the files are written from the merged cases.
+  const directory = join(root, CASES_DIR)
+  mkdirSync(directory, { recursive: true })
+  const files = changedFiles(cases, sideCases, directory)
+  const local = localWork(root, files)
+  if (local.length) throw new Error(`uncommitted changes would be lost, commit or move them first:\n  ${local.join('\n  ')}`)
+  writeCaseFiles(files, directory)
+  git(['rm', '--quiet', '-f', '--ignore-unmatch', SINGLE_FILE], root)
+  const manual = Object.keys(renames).length ? rewriteReferences(root, commits, renames) : []
   if (manual.length) console.log(`cc-merge: both sides changed ${manual.join(', ')}; rewrite the renamed ids there by hand`)
   const pairs = Object.entries(renames)
   console.log(pairs.length ? `cc-merge: renumbered ${pairs.map(([a, b]) => `${a} -> ${b}`).join(', ')}` : 'cc-merge: no renumbering needed')
-  console.log(`cc-merge: ${CASES_PATH} written; check other conflicted files, then git add`)
+  console.log(`cc-merge: ${CASES_DIR}/ written; check other conflicted files, then git add`)
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) main()
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  try { main() } catch (error) { console.error(`cc-merge: ${error.message}`); process.exit(64) }
+}

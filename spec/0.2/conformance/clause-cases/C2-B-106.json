@@ -1,0 +1,63 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-101",
+   "clauses": [
+    "C2-B-106",
+    "C2-B-093"
+   ],
+   "why": "C2-B-106: The attributes of a link definition, from its attribute line and from the block at the end of its line, merged in that order as glued blocks are (C2-B-093), are merged into every link and image that uses it, and the link's own values win.",
+   "summary": "an attribute line and the block at the end of a link definition merge, the line first",
+   "input": "[x][a]{#own}\n\n{#d .p}\n[a]: /u {.c k=1}",
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"/u\" id=\"own\" class=\"p c\" k=\"1\">x</a></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "a",
+        "namespace": "link",
+        "refForm": "full",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "attrs": {
+         "id": "own"
+        },
+        "href": "/u"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "a",
+      "namespace": "link",
+      "href": "/u",
+      "attrs": {
+       "id": "d",
+       "classes": [
+        "p",
+        "c"
+       ],
+       "keyValues": [
+        [
+         "k",
+         "1"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

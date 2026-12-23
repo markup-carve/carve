@@ -1,0 +1,135 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1310",
+   "clauses": [
+    "C2-T-042",
+    "C2-T-005"
+   ],
+   "why": "C2-T-042: under `lower` the heading `= Alpha` has the id `alpha`, so a link to `#alpha` reports nothing",
+   "summary": "lint under headingIds lower checks the fragment against the lowered id",
+   "kind": "lint",
+   "input": "= Alpha\n\nSee [a](#alpha).\n",
+   "options": {
+    "headingIds": "lower"
+   },
+   "expected": {
+    "notReported": [
+     "broken-fragment-link"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1311",
+   "clauses": [
+    "C2-T-042"
+   ],
+   "why": "C2-T-042: under the default `keep-case` it has the id `Alpha`, so the same link reports the case-only message that names `Alpha`.",
+   "summary": "lint under the default keep-case reports the case-only message",
+   "kind": "lint",
+   "input": "= Alpha\n\nSee [a](#alpha).\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "broken-fragment-link",
+      "line": 3,
+      "column": 5,
+      "channel": "lint",
+      "messageWhen": "a rendered id differs only in case from the fragment as written or percent-decoded"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1312",
+   "clauses": [
+    "C2-T-042"
+   ],
+   "why": "C2-T-042: Under `off` a heading has no generated id.",
+   "summary": "lint under headingIds off finds no heading id",
+   "kind": "lint",
+   "input": "= Alpha\n\nSee [a](#Alpha).\n",
+   "options": {
+    "headingIds": "off"
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "broken-fragment-link",
+      "line": 3,
+      "column": 5,
+      "messageWhen": "no rendered id differs only in case from either the fragment as written or percent-decoded"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1313",
+   "clauses": [
+    "C2-T-042",
+    "C2-T-010"
+   ],
+   "why": "C2-T-042: under `lower` the heading `= Alpha` has the id `alpha`, so a link to `#alpha` reports nothing",
+   "summary": "carve lint --heading-ids lower reports nothing for the lowered id",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "= Alpha\n\nSee [a](#alpha).\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--heading-ids",
+    "lower",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdoutDiagnostics": [],
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1314",
+   "clauses": [
+    "C2-T-042",
+    "C2-T-031"
+   ],
+   "why": "C2-T-042: under the default `keep-case` it has the id `Alpha`, so the same link reports the case-only message that names `Alpha`.",
+   "summary": "carve lint without the flag reports the fragment",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "= Alpha\n\nSee [a](#alpha).\n"
+    }
+   },
+   "args": [
+    "lint",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdoutDiagnostics": [
+     {
+      "code": "broken-fragment-link",
+      "file": "a.crv",
+      "line": 3,
+      "column": 5,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

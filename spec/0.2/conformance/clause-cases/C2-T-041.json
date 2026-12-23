@@ -1,0 +1,305 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1287",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: `line` is 1 plus the number of line feeds before the offset",
+   "summary": "offset 0 is line 1 column 1",
+   "kind": "position",
+   "input": "ab",
+   "offset": 0,
+   "options": {},
+   "expected": {
+    "line": 1,
+    "column": 1
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1288",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: An offset equal to the length of the source gives the position after its last character.",
+   "summary": "the length of the source is the position after its last character",
+   "kind": "position",
+   "input": "ab",
+   "offset": 2,
+   "options": {},
+   "expected": {
+    "line": 1,
+    "column": 3
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1289",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: `line` is 1 plus the number of line feeds before the offset",
+   "summary": "a line feed starts the next line",
+   "kind": "position",
+   "input": "a\nb",
+   "offset": 2,
+   "options": {},
+   "expected": {
+    "line": 2,
+    "column": 1
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1290",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: `column` is 1 plus the number of code points between the offset and the last line feed before it, or the start of the source",
+   "summary": "the line feed itself stands on its line",
+   "kind": "position",
+   "input": "a\nb",
+   "offset": 1,
+   "options": {},
+   "expected": {
+    "line": 1,
+    "column": 2
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1291",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: `column` is 1 plus the number of code points between the offset and the last line feed before it",
+   "summary": "a two-byte character counts as one column",
+   "kind": "position",
+   "input": "éx",
+   "offset": 2,
+   "options": {},
+   "expected": {
+    "line": 1,
+    "column": 2
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1292",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: `column` is 1 plus the number of code points between the offset and the last line feed before it",
+   "summary": "a four-byte character counts as one column",
+   "kind": "position",
+   "input": "😀x",
+   "offset": 4,
+   "options": {},
+   "expected": {
+    "line": 1,
+    "column": 2
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1293",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: An offset that is negative, no integer, greater than the length, or inside the bytes of one code point ... is refused with `CarveOptionError` naming `offset`",
+   "summary": "an offset inside a character is refused",
+   "kind": "position",
+   "input": "éx",
+   "offset": 1,
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/offset"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1294",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: a carriage return is no line feed",
+   "summary": "a carriage return is no line feed",
+   "kind": "position",
+   "input": "a\rb",
+   "offset": 2,
+   "options": {},
+   "expected": {
+    "line": 1,
+    "column": 3
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1295",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: `line` is 1 plus the number of line feeds before the offset; a carriage return is no line feed",
+   "summary": "CRLF counts its line feed",
+   "kind": "position",
+   "input": "a\r\nb",
+   "offset": 3,
+   "options": {},
+   "expected": {
+    "line": 2,
+    "column": 1
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1296",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: `line` is 1 plus the number of line feeds before the offset",
+   "summary": "empty lines count as lines",
+   "kind": "position",
+   "input": "\n\n",
+   "offset": 2,
+   "options": {},
+   "expected": {
+    "line": 3,
+    "column": 1
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1297",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: a U+FFFD that replaces an ill-formed sequence or a U+0000 counts as the one code point it is (C2-B-218)",
+   "summary": "a replaced ill-formed byte counts as one column",
+   "kind": "position",
+   "inputBytes": "61 FF 62",
+   "offset": 2,
+   "options": {},
+   "expected": {
+    "line": 1,
+    "column": 3
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1298",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: a U+FFFD that replaces an ill-formed sequence or a U+0000 counts as the one code point it is (C2-B-218)",
+   "summary": "an offset after a replaced sequence counts it once",
+   "kind": "position",
+   "inputBytes": "61 E2 82 62",
+   "offset": 3,
+   "options": {},
+   "expected": {
+    "line": 1,
+    "column": 3
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1299",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: an ill-formed sequence that one U+FFFD replaces included, is refused with `CarveOptionError` naming `offset`",
+   "summary": "an offset inside a replaced sequence is refused",
+   "kind": "position",
+   "inputBytes": "61 E2 82 62",
+   "offset": 2,
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/offset"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1300",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: An offset that is negative ... is refused with `CarveOptionError` naming `offset`",
+   "summary": "a negative offset is refused",
+   "kind": "position",
+   "input": "ab",
+   "offset": -1,
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/offset"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1301",
+   "clauses": [
+    "C2-T-041"
+   ],
+   "why": "C2-T-041: greater than the length ... is refused with `CarveOptionError` naming `offset`",
+   "summary": "an offset past the end is refused",
+   "kind": "position",
+   "input": "ab",
+   "offset": 3,
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/offset"
+    }
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2506",
+  "clauses": ["C2-T-041", "C2-B-165"],
+  "why": "C2-T-041: On line 1, counting starts after a leading byte-order mark (C2-B-165), and offset zero still gives column 1.",
+  "summary": "positionOf at offset zero before a leading BOM gives line 1 column 1",
+  "kind": "position",
+  "input": "\ufeff# é",
+  "offset": 0,
+  "options": {},
+  "expected": {"line":1,"column":1},
+  "from": []
+ },
+  {
+  "id": "CC-2507",
+  "clauses": ["C2-T-041", "C2-B-165"],
+  "why": "C2-T-041: On line 1, counting starts after a leading byte-order mark (C2-B-165), and offset zero still gives column 1.",
+  "summary": "positionOf after a leading BOM gives line 1 column 1",
+  "kind": "position",
+  "input": "\ufeff# é",
+  "offset": 3,
+  "options": {},
+  "expected": {"line":1,"column":1},
+  "from": []
+ },
+  {
+  "id": "CC-2508",
+  "clauses": ["C2-T-041", "C2-B-165"],
+  "why": "C2-T-041: On line 1, counting starts after a leading byte-order mark (C2-B-165), and offset zero still gives column 1.",
+  "summary": "positionOf at the text after a leading BOM gives line 1 column 3",
+  "kind": "position",
+  "input": "\ufeff# é",
+  "offset": 5,
+  "options": {},
+  "expected": {"line":1,"column":3},
+  "from": []
+ }
+ ]
+}

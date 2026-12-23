@@ -1,0 +1,37 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1203",
+   "clauses": [
+    "C2-H-047"
+   ],
+   "why": "C2-H-047: The value is written as it is, its final line ending included, and nothing is added.",
+   "summary": "render preserves an unterminated code value",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "a"
+     }
+    ],
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {
+    "rawHtml": true,
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<pre><code>a</code></pre>"
+   },
+   "from": []
+  }
+ ]
+}

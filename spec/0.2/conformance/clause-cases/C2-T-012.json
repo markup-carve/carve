@@ -1,0 +1,57 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-537",
+   "clauses": [
+    "C2-T-012",
+    "C2-B-218"
+   ],
+   "why": "C2-T-012: Carve source is read as bytes and is never refused for its encoding (C2-B-218). C2-B-218: The bytes `61 FF 62` give the paragraph `a`, U+FFFD, `b`",
+   "summary": "a source that is not UTF-8 renders with a replacement character",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "bytes": "61 FF 62"
+    }
+   },
+   "args": [
+    "render",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a�b</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-538",
+   "clauses": [
+    "C2-T-012"
+   ],
+   "why": "C2-T-012: A tree in JSON is read as strict UTF-8, and a file that is not is refused with the category `input-unreadable`.",
+   "summary": "a tree file that is not UTF-8 is input-unreadable",
+   "kind": "cli",
+   "files": {
+    "t.json": {
+     "bytes": "7B FF 7D"
+    }
+   },
+   "args": [
+    "render",
+    "--from-ast",
+    "t.json"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "input-unreadable"
+   },
+   "from": []
+  }
+ ]
+}

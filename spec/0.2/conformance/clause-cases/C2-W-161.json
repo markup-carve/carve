@@ -1,0 +1,120 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-3261",
+  "clauses": [
+   "C2-W-161"
+  ],
+  "why": "C2-W-161: For a parsed plus form, `fmt` writes its plus-free reading of C2-B-252.",
+  "summary": "marker-line plus formats to merged line",
+  "kind": "format",
+  "input": "- +\ntext\n",
+  "options": {},
+  "expected": {
+   "carve": "- text\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3262",
+  "clauses": [
+   "C2-W-161"
+  ],
+  "why": "C2-W-161: For a parsed plus form, `fmt` writes its plus-free reading of C2-B-252.",
+  "summary": "standalone plus formats to indented block",
+  "kind": "format",
+  "input": "- a\n+\ntext\n",
+  "options": {},
+  "expected": {
+   "carve": "- a\n\n  text\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3271",
+  "clauses": [
+   "C2-W-161",
+   "C2-W-024"
+  ],
+  "why": "C2-W-161: The writer emits no effective plus form (C2-B-240 to C2-B-245).",
+  "summary": "literal plus in item text gets a continuation prefix",
+  "kind": "format",
+  "input": "- a\n\\+\ntext\n",
+  "options": {},
+  "expected": {
+   "carve": "- a\n  +\n  text\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3272",
+  "clauses": [
+   "C2-W-161",
+   "C2-W-024"
+  ],
+  "why": "C2-W-161: The writer emits no effective plus form (C2-B-240 to C2-B-245).",
+  "summary": "literal plus in quote text gets a quote prefix",
+  "kind": "format",
+  "input": "> a\n\\+\ntext\n",
+  "options": {},
+  "expected": {
+   "carve": "> a\n> +\n> text\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3273",
+  "clauses": [
+   "C2-W-161",
+   "C2-W-090"
+  ],
+  "why": "C2-W-161: The writer emits no effective plus form (C2-B-240 to C2-B-245).",
+  "summary": "literal task-item plus remains text when next line is indented",
+  "kind": "format",
+  "input": "- [ ] \\+\ntext\n",
+  "options": {},
+  "expected": {
+   "carve": "- [ ] +\n  text\n"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8451",
+   "clauses": [
+    "C2-W-161",
+    "C2-W-088"
+   ],
+   "why": "C2-W-161: A candidate and an authored-source fallback of C2-W-088 both have to read back without such a form.",
+   "summary": "a plus form below lazy lines goes where the footnote label is not ASCII (carve-js#6705)",
+   "kind": "format",
+   "input": "[^é]: *a \\---->\n{*\n- (*\n\n  - +\nx\n",
+   "options": {},
+   "expected": {
+    "carve": "[^é]: *a \\---->\n{*\n- (*\n\n  - x\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8452",
+   "clauses": [
+    "C2-W-161",
+    "C2-W-088"
+   ],
+   "why": "C2-W-161: A candidate and an authored-source fallback of C2-W-088 both have to read back without such a form.",
+   "summary": "a plus form below lazy lines goes where an image spans two lines (carve-js#6705)",
+   "kind": "format",
+   "input": "[^a]: *a \\----> ![b\nc](u)\n{*\n- (*\n\n  - +\nx\n",
+   "options": {},
+   "expected": {
+    "carve": "[^a]: *a \\----> ![b\nc](u)\n{*\n- (*\n\n  - x\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

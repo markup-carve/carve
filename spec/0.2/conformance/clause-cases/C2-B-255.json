@@ -1,0 +1,201 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8226",
+   "clauses": [
+    "C2-B-255"
+   ],
+   "why": "C2-B-255: They are attributes of the block wherever a rule reads those of its attribute lines",
+   "summary": "a title key on the opener wins over the quoted title in HTML (carve#7275)",
+   "input": "```js \"T\" {title=U}\nx\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre title=\"U\"><code class=\"language-js\">x\n</code></pre>",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "x\n",
+      "syntax": "js",
+      "title": [
+       {
+        "type": "text",
+        "value": "T"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "title",
+         "U"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8227",
+   "clauses": [
+    "C2-B-255"
+   ],
+   "why": "C2-B-255: The attribute blocks of an opener merge behind the attribute lines above it, as one more attribute line directly above the opener would (C2-B-102)",
+   "summary": "opener attributes merge behind two attribute lines (carve#7275)",
+   "input": "{#a .x k=1 m=2}\n{.w :en}\n::: note {#b .y K=3 :de}\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside id=\"b\" class=\"admonition note x w y\" lang=\"de\" k=\"3\" m=\"2\" aria-label=\"Note\">\n  <p>a</p>\n</aside>",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "id": "b",
+       "classes": [
+        "x",
+        "w",
+        "y"
+       ],
+       "keyValues": [
+        [
+         "k",
+         "3"
+        ],
+        [
+         "m",
+         "2"
+        ]
+       ]
+      },
+      "lang": "de"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8228",
+   "clauses": [
+    "C2-B-255"
+   ],
+   "why": "C2-B-255: They are attributes of the block wherever a rule reads those of its attribute lines",
+   "summary": "a table key on a csv opener makes a delimited table (carve#7275)",
+   "input": "```csv {table header-rows=0}\na,b\n```",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8229",
+   "clauses": [
+    "C2-B-255"
+   ],
+   "why": "C2-B-255: They are attributes of the block wherever a rule reads those of its attribute lines",
+   "summary": "a captioned code fence puts the opener attributes on the figure (carve#7275)",
+   "input": "```js {#f .c}\nx\n```\n^ cap",
+   "options": {},
+   "expected": {
+    "html": "<figure id=\"f\" class=\"c\">\n  <pre><code class=\"language-js\">x\n</code></pre>\n  <figcaption>cap</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "x\n",
+      "syntax": "js",
+      "attrs": {
+       "id": "f",
+       "classes": [
+        "c"
+       ]
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "cap"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

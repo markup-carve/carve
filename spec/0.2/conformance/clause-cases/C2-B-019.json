@@ -1,0 +1,173 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1159",
+   "clauses": [
+    "C2-B-019",
+    "C2-B-200"
+   ],
+   "why": "Catalog block-opener-without-blank-line: each line inside a paragraph or a caption that would open a block after a blank line: a heading, a quote line, an attribute line, a term or description mark, or a definition; once per candidate line, the range is the marker or attribute block on that line (C2-B-019, C2-B-200)",
+   "summary": "paragraph heading candidate ranges its marker",
+   "kind": "lint",
+   "input": "- a\n# H\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "block-opener-without-blank-line",
+      "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 2
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1181",
+   "clauses": [
+    "C2-B-019",
+    "C2-B-200"
+   ],
+   "why": "Catalog block-opener-without-blank-line: each line inside a paragraph or a caption that would open a block after a blank line: a heading, a quote line, an attribute line, a term or description mark, or a definition; once per candidate line, the range is the marker or attribute block on that line (C2-B-019, C2-B-200)",
+   "summary": "valid heading attribute line is not a paragraph",
+   "kind": "lint",
+   "input": "{#care}\n# Care guide\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "block-opener-without-blank-line"
+    ]
+   },
+   "from": []
+  },
+  {
+ "id": "CC-1410",
+ "clauses": [
+  "C2-B-019",
+  "C2-B-024",
+  "C2-B-031"
+ ],
+ "why": "Catalog block-opener-without-blank-line: a line that no open container owns is a lazy line of the paragraph and its candidate is its first marker, a quote mark included",
+ "summary": "a lazy quote marker before a comment fence is reported",
+ "kind": "lint",
+ "input": "  c\n  > %%%\n",
+ "options": {},
+ "expected": {
+  "diagnostics": [
+   {
+    "code": "block-opener-without-blank-line",
+    "line": 2,
+    "column": 3,
+    "endLine": 2,
+    "endColumn": 4
+   }
+  ]
+ },
+ "from": []
+},
+  {
+  "id": "CC-1471",
+  "clauses": [
+   "C2-B-019",
+   "C2-B-084",
+   "C2-B-200"
+  ],
+  "why": "C2-B-084: An abbreviation definition starts with one line: `*[label]:` Catalog block-opener-without-blank-line: a definition; once per candidate line, the range is the marker or attribute block on that line",
+  "summary": "abbreviation definition shaped paragraph line reports its marker",
+  "kind": "lint",
+  "input": "para\n*[x]: y\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "block-opener-without-blank-line",
+     "line": 2,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 6
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1616",
+  "clauses": [
+   "C2-B-019",
+   "C2-B-031",
+   "C2-W-139"
+  ],
+  "why": "Catalog block-opener-without-blank-line: each line inside a paragraph or a caption that would open a block after a blank line: a heading, a quote line, an attribute line, a term or description mark, or a definition; once per candidate line, the range is the marker or attribute block on that line (C2-B-019, C2-B-200)",
+  "summary": "bare nested quote mark after paragraph text is a block opener candidate",
+  "kind": "lint",
+  "input": "> para\n> >\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "block-opener-without-blank-line",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 4
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1623",
+  "clauses": [
+   "C2-B-019",
+   "C2-B-031",
+   "C2-W-139"
+  ],
+  "why": "Catalog block-opener-without-blank-line: each line inside a paragraph or a caption that would open a block after a blank line: a heading, a quote line, an attribute line, a term or description mark, or a definition; once per candidate line, the range is the marker or attribute block on that line (C2-B-019, C2-B-200)",
+  "summary": "nested quote candidate after quoted paragraph text",
+  "kind": "lint",
+  "input": "> para\n> > x\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "block-opener-without-blank-line",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 4
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1624",
+  "clauses": [
+   "C2-B-019",
+   "C2-B-031",
+   "C2-W-139"
+  ],
+  "why": "Catalog block-opener-without-blank-line: each line inside a paragraph or a caption that would open a block after a blank line: a heading, a quote line, an attribute line, a term or description mark, or a definition; once per candidate line, the range is the marker or attribute block on that line (C2-B-019, C2-B-200)",
+  "summary": "nested quote candidate after quoted paragraph text",
+  "kind": "lint",
+  "input": "> para\n> > >\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "block-opener-without-blank-line",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 4
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-845",
+   "clauses": [
+    "C2-B-149"
+   ],
+   "why": "C2-B-149: After a blank line or below any other block a caption line is text, and `unattached-caption` reports it.",
+   "summary": "a caption line after a blank line below a quote is reported",
+   "kind": "lint",
+   "input": "> a\n\n^ b\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unattached-caption",
+      "line": 3,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

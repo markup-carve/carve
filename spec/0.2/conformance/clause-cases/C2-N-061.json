@@ -1,0 +1,65 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1180",
+   "clauses": [
+    "C2-N-061",
+    "C2-N-070"
+   ],
+   "why": "C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause C2-N-070: the render reports `include-unresolved` in the render-loss channel, whatever the cause.",
+   "summary": "cause and render loss are separate diagnostics",
+   "kind": "render",
+   "input": "{{ x.crv }}\n\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-no-resolver",
+      "channel": "parse"
+     },
+     {
+      "code": "include-unresolved",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8508",
+   "clauses": [
+    "C2-N-061",
+    "C2-N-086"
+   ],
+   "why": "C2-N-061: Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning. C2-N-086: Every Carve include that the expansion accepted is linted with every rule and with the options of the top-level document, over the source the expansion parsed",
+   "summary": "A section that is not found reports nothing from inside its file (carve#8389)",
+   "kind": "lint",
+   "input": "{{ a#i }}",
+   "files": {
+    "a": {
+     "text": "```"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-section",
+      "severity": "warning",
+      "channel": "parse",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 10,
+      "path": "/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

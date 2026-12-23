@@ -1,0 +1,58 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-639",
+   "clauses": [
+    "C2-N-046",
+    "C2-A-148"
+   ],
+   "why": "C2-N-046: A `rows` range that starts past the last record leaves the include unexpanded with `include-rows-out-of-range`, and an end past the last record is clipped. C2-A-148: A block that took attribute lines (C2-B-091) starts at the first of them.",
+   "summary": "a row range that starts past the last of two records is reported",
+   "kind": "parse",
+   "input": "{table}\n{{ a.csv @rows:3-3 @code:csv }}",
+   "files": {
+    "a.csv": {
+     "text": "H\na\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-rows-out-of-range",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-640",
+   "clauses": [
+    "C2-N-046",
+    "C2-A-148"
+   ],
+   "why": "C2-N-046: A `rows` range that starts past the last record leaves the include unexpanded with `include-rows-out-of-range`, and an end past the last record is clipped. C2-A-148: A block that took attribute lines (C2-B-091) starts at the first of them.",
+   "summary": "a row range that starts on the last record is clipped and not reported",
+   "kind": "parse",
+   "input": "{table}\n{{ a.csv @rows:2-3 @code:csv }}",
+   "files": {
+    "a.csv": {
+     "text": "H\na\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-rows-out-of-range"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

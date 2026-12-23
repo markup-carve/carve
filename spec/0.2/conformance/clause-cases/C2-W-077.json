@@ -1,0 +1,84 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1994",
+   "clauses": [
+    "C2-W-077",
+    "C2-W-117"
+   ],
+   "why": "C2-W-077: A value that starts with a space and a backtick, or ends with a backtick and a space, has no spelling, since C2-I-016 removes that space: the writer writes it without padding on that side and reports `field-unspellable` (C2-W-117).",
+   "summary": "write: a code value that starts with a space and a backtick has no spelling",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "code",
+        "value": " `x"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a `` `x``\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1995",
+   "clauses": [
+    "C2-W-077",
+    "C2-I-016"
+   ],
+   "why": "C2-W-077: with one space of padding on a side only when that side of the content is a backtick; spaces at either end of the content are written as they are (C2-I-016).",
+   "summary": "write: a code value that ends with a backtick is padded on that side only",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "code",
+        "value": "x`"
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a ``x` `` b\n"
+   },
+   "from": []
+  }
+ ]
+}

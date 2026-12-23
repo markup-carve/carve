@@ -1,0 +1,92 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-369",
+   "clauses": [
+    "C2-L-015",
+    "C2-L-030"
+   ],
+   "why": "C2-L-015: A writer that finds no fact uses the default of the section \"Defaults\". C2-L-030: A decimal ordered list whose delimiter is the period is written with the bare dot on every item, the first included.",
+   "summary": "a sidecar without the bare fact gives the default numbering",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "1",
+       "delimiter": "."
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "layout": {
+    "version": 2,
+    "encoding": "utf-8",
+    "source": "1. a\n2. b\n",
+    "lineEndings": "lf",
+    "bom": false,
+    "nodes": [
+     {
+      "path": "/children/0",
+      "startOffset": 0,
+      "endOffset": 9,
+      "blankLinesBefore": 0,
+      "blankLinesAfter": 0
+     },
+     {
+      "path": "/children/0/children/0",
+      "startOffset": 0,
+      "endOffset": 4
+     },
+     {
+      "path": "/children/0/children/1",
+      "startOffset": 5,
+      "endOffset": 9
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ". a\n. b\n"
+   },
+   "from": []
+  }
+ ]
+}
