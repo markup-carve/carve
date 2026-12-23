@@ -154206,10 +154206,10 @@
   {
    "id": "CC-8693",
    "clauses": [
-    "C2-W-125",
-    "C2-I-089"
+    "C2-I-089",
+    "C2-W-146"
    ],
-   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "why": "C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
    "summary": "a text note whose label holds a lone caret link keeps its opener bare after an escaped brace (carve-php#7724)",
    "kind": "format",
    "input": "\\{#^[[^](u)\n",
