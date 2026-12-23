@@ -152850,6 +152850,297 @@
    "from": []
   },
   {
+   "id": "CC-8655",
+   "clauses": [
+    "C2-W-006",
+    "C2-W-117"
+   ],
+   "why": "C2-W-006: The test is made on the emitted bytes of the whole output. A construct is not tested alone, because an opener depends on the lines before it. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a backtick behind a code span keeps its backslash where the node between them is lost (carve#8556)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "c"
+       },
+       {
+        "type": "strong",
+        "children": []
+       },
+       {
+        "type": "text",
+        "value": "`"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`c`\\`\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8656",
+   "clauses": [
+    "C2-W-006",
+    "C2-W-117"
+   ],
+   "why": "C2-W-006: The test is made on the emitted bytes of the whole output. A construct is not tested alone, because an opener depends on the lines before it. C2-W-117: No such loss is silent.",
+   "summary": "a colon and a fallback that starts with a colon stay text (carve#8556)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": []
+       },
+       {
+        "type": "text",
+        "value": ":"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": ":wiki[x]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\:\\:wiki[x]\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8657",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "an empty text behind a space costs neither the space nor the extension (carve-php#7707)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x "
+       },
+       {
+        "type": "text",
+        "value": ""
+       },
+       {
+        "type": "inline_extension",
+        "name": "wiki",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "x :wiki[b]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8658",
+   "clauses": [
+    "C2-W-006",
+    "C2-W-117"
+   ],
+   "why": "C2-W-006: The test is made on the emitted bytes of the whole output. A construct is not tested alone, because an opener depends on the lines before it. C2-W-117: No such loss is silent.",
+   "summary": "a colon run behind a dropped leading space is escaped (carve-php#7707)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": " ::: x"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": " \\::: x\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8659",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a data loss is reported beside a lost extension (carve-php#7689)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "d"
+       }
+      ],
+      "data": {
+       "carve.wiki": 1
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "B"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "d\n\nAaB\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/data",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
    "id": "CC-8651",
    "clauses": [
     "C2-W-125",

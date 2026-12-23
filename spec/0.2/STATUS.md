@@ -1448,3 +1448,7 @@ CC-8582 to CC-8587 pin [#8535](https://github.com/markup-carve/carve/issues/8535
 CC-8627 and CC-8628 pin [#8514](https://github.com/markup-carve/carve/issues/8514). CC-8629 pins the input of [#8521](https://github.com/markup-carve/carve/issues/8521) that its ruling keeps. carve-js passes all three; carve-php passes them with [carve-php#7701](https://github.com/markup-carve/carve-php/pull/7701).
 
 CC-8651 to CC-8653 pin item 3 of [#8554](https://github.com/markup-carve/carve/issues/8554): a hard break behind the caret is written with a backslash, which is a label (C2-I-087), so a pending `^[` does not let that link form. In a hard-break block the break is the bare line ending and the label stays empty. CC-8654 pins the caret of a link that no note lets form. carve-js and carve-php still differ in CC-8651 and CC-8653, and carve-rs in CC-8651, CC-8653 and CC-8654.
+
+## Engine gaps for text beside a lost node
+
+CC-8655 and CC-8656 pin [#8556](https://github.com/markup-carve/carve/issues/8556), which lists the engines that still differ. carve-php passes both with [carve-php#7708](https://github.com/markup-carve/carve-php/pull/7708). CC-8657 and CC-8658 pin [carve-php#7707](https://github.com/markup-carve/carve-php/issues/7707) and CC-8659 pins [carve-php#7689](https://github.com/markup-carve/carve-php/issues/7689). Every engine passes these three.
