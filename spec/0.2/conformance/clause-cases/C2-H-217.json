@@ -1,0 +1,178 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2393",
+  "clauses": [
+   "C2-H-217",
+   "C2-H-186",
+   "C2-H-194"
+  ],
+  "why": "C2-H-217: An accepted `data-carve-snippet` replaces its element with one `snippet_use` with the name and mode of the value C2-H-217: A footnote reference `<a>` with an accepted `data-carve-snippet-mark` is dropped and gives no `footnote_ref`",
+  "summary": "import: a moved note mark goes with its use, and the note reads back from the footnote section",
+  "kind": "import",
+  "html": "<p><a href=\"/u\">Go <span data-carve-snippet=\"1:inline:$s\">x</span></a><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\" data-carve-footnote-label=\"n\" data-carve-snippet-mark=\"1\"><sup>1</sup></a></p><template data-carve-snippets>{$s}: x[^n]</template><section role=\"doc-endnotes\" aria-label=\"Footnotes\"><hr><ol><li id=\"fn1\" data-carve-footnote-label=\"n\"><p>N<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p></li></ol></section>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "link",
+       "href": "/u",
+       "children": [
+        {
+         "type": "text",
+         "value": "Go "
+        },
+        {
+         "type": "snippet_use",
+         "name": "s",
+         "mode": "inline"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "snippet_definition",
+     "name": "s",
+     "children": [
+      {
+       "type": "text",
+       "value": "x"
+      },
+      {
+       "type": "footnote_ref",
+       "key": "n",
+       "namespace": "footnote"
+      }
+     ]
+    },
+    {
+     "type": "footnote",
+     "key": "n",
+     "namespace": "footnote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "N"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2394",
+  "clauses": [
+   "C2-H-217",
+   "C2-H-186"
+  ],
+  "why": "C2-H-217: An accepted `data-carve-snippet` replaces its element with one `snippet_use` with the name and mode of the value",
+  "summary": "import: a template and a carrier span read back as a definition and a use",
+  "kind": "import",
+  "html": "<template data-carve-snippets>{$v}: X</template><p>A <span data-carve-snippet=\"1:inline:$v\">X</span></p>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "A "
+      },
+      {
+       "type": "snippet_use",
+       "name": "v",
+       "mode": "inline"
+      }
+     ]
+    }
+   ],
+   "carve": "{$v}: X\n\nA {{ $v }}\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2396",
+  "clauses": [
+   "C2-H-217"
+  ],
+  "why": "C2-H-217: The importer reports `snippet-scope-loss` at each element whose `data-carve-snippet-scope` it accepts, once per element",
+  "summary": "import: an include scope carrier reads back and reports the lost scope",
+  "kind": "import",
+  "html": "<template data-carve-snippets data-carve-snippet-scope=\"include\">{$v}: X</template><p><span data-carve-snippet=\"1:inline:$v\" data-carve-snippet-scope=\"include\">X</span></p>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "snippet_use",
+       "name": "v",
+       "mode": "inline"
+      }
+     ]
+    }
+   ],
+   "diagnostics": [
+    {
+     "code": "snippet-scope-loss"
+    },
+    {
+     "code": "snippet-scope-loss"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-2844",
+   "clauses": [
+    "C2-H-217"
+   ],
+   "why": "C2-H-217: An accepted `data-carve-snippet` replaces its element with one `snippet_use` with the name and mode of the value; the content of the element is generated and is not read, carriers inside it included, as for the text of a cross-reference (C2-H-096).",
+   "summary": "a snippet use that a dropped element carries after a stanza's last <br> is the next line, so the <br> is not the last hard break (carve#7426)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>z<br><wbr data-carve-snippet=\"1:inline:$x\"></p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\nz\n{{ $x }}\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

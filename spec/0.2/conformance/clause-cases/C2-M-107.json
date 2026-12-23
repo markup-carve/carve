@@ -1,0 +1,60 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1433",
+  "clauses": [
+   "C2-M-107",
+   "C2-M-061"
+  ],
+  "why": "C2-M-107: A note that is an item of the first `<ol>` of a footnote section (C2-M-061) and has an `id` stays where it is, and its references name it.",
+  "summary": "word keeps a note of a footnote section with its key",
+  "kind": "import",
+  "html": "<p>Body<a href=\"#fn7\" class=\"footnote-ref\" id=\"fnref7\"><sup>7</sup></a>.</p><section class=\"footnotes\"><ol><li id=\"fn7\"><p>The note.<a href=\"#fnref7\">&#8617;</a></p></li></ol></section>",
+  "options": {
+   "adapter": "word"
+  },
+  "expected": {
+   "children": [
+    {
+     "children": [
+      {
+       "type": "text",
+       "value": "Body"
+      },
+      {
+       "key": "7",
+       "namespace": "footnote",
+       "type": "footnote_ref"
+      },
+      {
+       "type": "text",
+       "value": "."
+      }
+     ],
+     "type": "paragraph"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "type": "text",
+         "value": "The note."
+        }
+       ],
+       "type": "paragraph"
+      }
+     ],
+     "key": "7",
+     "namespace": "footnote",
+     "type": "footnote"
+    }
+   ],
+   "carve": "Body[^7].\n\n[^7]: The note.\n"
+  },
+  "from": []
+ }
+ ]
+}

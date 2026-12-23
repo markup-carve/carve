@@ -1,0 +1,332 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2367",
+  "clauses": [
+   "C2-N-093"
+  ],
+  "why": "C2-N-093: A use is not expanded when no definition carries its name (`snippet-unresolved`) C2-N-093: is written as its source spelling `{{ $name }}` as text, a block use as a paragraph that holds that text, and charges nothing, so a later, smaller use may still fit.",
+  "summary": "a use of a name no definition carries is written as text",
+  "kind": "render",
+  "input": "a {{ $missing }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a {{ $missing }}</p>",
+   "diagnostics": [
+    {
+     "code": "snippet-unresolved",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 17,
+     "channel": "render-loss"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2369",
+  "clauses": [
+   "C2-N-093"
+  ],
+  "why": "C2-N-093: The cycle is tested first, so a definition that uses itself reports `snippet-cycle` under any depth limit. C2-N-093: A finding at a use inside a copy has the range of the authored use the copy came from.",
+  "summary": "a snippet that uses itself is written as text and reported once",
+  "kind": "render",
+  "input": "{$a}: {{ $a }}\n\n{{ $a }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>{{ $a }}</p>",
+   "diagnostics": [
+    {
+     "code": "snippet-cycle",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 15
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2370",
+  "clauses": [
+   "C2-N-093"
+  ],
+  "why": "C2-N-093: when its winning definition is already on the stack of definitions being expanded (`snippet-cycle`) C2-N-093: A finding at a use inside a copy has the range of the authored use the copy came from.",
+  "summary": "a cycle through two snippets is reported at the use that closes it",
+  "kind": "render",
+  "input": "{$a}: {{ $b }}\n{$b}: {{ $a }}\n\n{{ $a }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>{{ $a }}</p>",
+   "diagnostics": [
+    {
+     "code": "snippet-cycle",
+     "line": 2,
+     "column": 7,
+     "endLine": 2,
+     "endColumn": 15
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2380",
+  "clauses": [
+   "C2-N-093"
+  ],
+  "why": "C2-N-093: The nodes a copy adds are each copied node, a use inside the copy among them, and the span or paragraph the use adds. C2-N-093: and when the nodes its copy adds would bring the render's total past `snippet_nodes`, 100,000 (`snippet-node-budget`).",
+  "summary": "the node limit stops the second copy",
+  "kind": "render",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "snippet_use",
+       "name": "v",
+       "mode": "inline"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "snippet_use",
+       "name": "v",
+       "mode": "inline"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "host": {
+   "limits": {
+    "derivedTextBytes": 74,
+    "snippetNodes": 1
+   }
+  },
+  "expected": {
+   "html": "<p>X</p>\n<p>{{ $v }}</p>",
+   "diagnostics": [
+    {
+     "code": "snippet-node-budget",
+     "path": "/children/2/children/0"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2381",
+  "clauses": [
+   "C2-N-093"
+  ],
+  "why": "C2-N-093: when the stack would then hold more than `snippet_depth` of `data/limits.json`, 16, definitions (`snippet-depth`)",
+  "summary": "sixteen nested snippets expand",
+  "kind": "render",
+  "input": "{$a}: {{ $b }}\n{$b}: {{ $c }}\n{$c}: {{ $d }}\n{$d}: {{ $e }}\n{$e}: {{ $f }}\n{$f}: {{ $g }}\n{$g}: {{ $h }}\n{$h}: {{ $i }}\n{$i}: {{ $j }}\n{$j}: {{ $k }}\n{$k}: {{ $l }}\n{$l}: {{ $m }}\n{$m}: {{ $n }}\n{$n}: {{ $o }}\n{$o}: {{ $p }}\n{$p}: X\n\n{{ $a }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>X</p>",
+   "notReported": [
+    "snippet-depth"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2382",
+  "clauses": [
+   "C2-N-093"
+  ],
+  "why": "C2-N-093: when the stack would then hold more than `snippet_depth` of `data/limits.json`, 16, definitions (`snippet-depth`) C2-N-093: A finding at a use inside a copy has the range of the authored use the copy came from.",
+  "summary": "a seventeenth nested snippet is written as text",
+  "kind": "render",
+  "input": "{$a}: {{ $b }}\n{$b}: {{ $c }}\n{$c}: {{ $d }}\n{$d}: {{ $e }}\n{$e}: {{ $f }}\n{$f}: {{ $g }}\n{$g}: {{ $h }}\n{$h}: {{ $i }}\n{$i}: {{ $j }}\n{$j}: {{ $k }}\n{$k}: {{ $l }}\n{$l}: {{ $m }}\n{$m}: {{ $n }}\n{$n}: {{ $o }}\n{$o}: {{ $p }}\n{$p}: {{ $q }}\n{$q}: X\n\n{{ $a }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>{{ $q }}</p>",
+   "diagnostics": [
+    {
+     "code": "snippet-depth",
+     "line": 16,
+     "column": 7,
+     "endLine": 16,
+     "endColumn": 15
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2383",
+  "clauses": [
+   "C2-N-093"
+  ],
+  "why": "C2-N-093: The cycle is tested first, so a definition that uses itself reports `snippet-cycle` under any depth limit.",
+  "summary": "a cycle is tested before the depth limit",
+  "kind": "render",
+  "input": "{$a}: {{ $a }}\n\n{{ $a }}\n",
+  "options": {},
+  "host": {
+   "limits": {
+    "snippetDepth": 1
+   }
+  },
+  "expected": {
+   "html": "<p>{{ $a }}</p>",
+   "diagnostics": [
+    {
+     "code": "snippet-cycle",
+     "line": 1,
+     "column": 7,
+     "endLine": 1,
+     "endColumn": 15
+    }
+   ],
+   "notReported": [
+    "snippet-depth"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2384",
+  "clauses": [
+   "C2-N-093",
+   "C2-N-094"
+  ],
+  "why": "C2-N-093: is written as its source spelling `{{ $name }}` as text, a block use as a paragraph that holds that text, and charges nothing, so a later, smaller use may still fit.",
+  "summary": "a use that does not fit charges nothing, so a smaller later use fits",
+  "kind": "render",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "big",
+     "children": [
+      {
+       "type": "text",
+       "value": "XX"
+      }
+     ]
+    },
+    {
+     "type": "snippet_definition",
+     "name": "small",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "snippet_use",
+       "name": "big",
+       "mode": "inline"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "snippet_use",
+       "name": "small",
+       "mode": "inline"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "host": {
+   "limits": {
+    "derivedTextBytes": 37
+   }
+  },
+  "expected": {
+   "html": "<p>{{ $big }}</p>\n<p>X</p>",
+   "diagnostics": [
+    {
+     "code": "derived-text-budget",
+     "path": "/children/2/children/0"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2437",
+  "clauses": [
+   "C2-N-093",
+   "C2-N-091",
+   "C2-N-095"
+  ],
+  "why": "C2-N-091: Snippets are expanded in one pass over the render view, after includes and before ordinary resolution and document transforms (C2-X-053). C2-N-093: A use is not expanded when no definition carries its name (`snippet-unresolved`) C2-N-095: Document transforms see each copy as ordinary nodes, and snippets are not expanded again.",
+  "summary": "a refused use keeps its finding when a document transform changes the view",
+  "kind": "render",
+  "input": "a {{ $missing }}\n",
+  "options": {},
+  "host": {
+   "documentTransforms": [
+    {
+     "name": "sample.a",
+     "after": "/children/0",
+     "insert": {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "expected": {
+   "html": "<p>a {{ $missing }}</p>\n<p>b</p>",
+   "diagnostics": [
+    {
+     "code": "snippet-unresolved",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 17,
+     "channel": "render-loss"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
+ ]
+}

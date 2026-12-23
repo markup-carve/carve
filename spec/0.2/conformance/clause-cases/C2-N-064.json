@@ -1,0 +1,73 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-623",
+   "clauses": [
+    "C2-N-064",
+    "C2-N-063"
+   ],
+   "why": "C2-N-064: A directive whose file would stand deeper than the limit `include_depth` of `data/limits.json`, 16, is not resolved and reports `include-depth`. A host may lower the limit and may not raise it. C2-N-063: A failure in an included file is reported at the include node in that file.",
+   "summary": "a file at depth 2 under a lowered depth limit of 1 is reported in the including file",
+   "kind": "parse",
+   "input": "{{ a.crv }}",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "x\n"
+    }
+   },
+   "options": {
+    "includes": {
+     "depth": 1
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-depth",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1,
+      "file": "a.crv"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-624",
+   "clauses": [
+    "C2-N-064",
+    "C2-N-063"
+   ],
+   "why": "C2-N-064: A directive whose file would stand deeper than the limit `include_depth` of `data/limits.json`, 16, is not resolved and reports `include-depth`. A host may lower the limit and may not raise it. C2-N-063: A failure in an included file is reported at the include node in that file.",
+   "summary": "a file at depth 2 under a depth limit of 2 is not reported",
+   "kind": "parse",
+   "input": "{{ a.crv }}",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "x\n"
+    }
+   },
+   "options": {
+    "includes": {
+     "depth": 2
+    }
+   },
+   "expected": {
+    "notReported": [
+     "include-depth"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

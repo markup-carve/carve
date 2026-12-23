@@ -1,0 +1,22 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2448",
+  "clauses": [
+   "C2-H-112",
+   "C2-H-138"
+  ],
+  "why": "C2-H-112: It is off by default. C2-H-138: `data-carve-loose` is written on every loose list with two or more items, also with no test on its items.",
+  "summary": "without roundtrip a loose list of quotes writes no loose carrier",
+  "kind": "render",
+  "input": "- > a\n\n- > b\n",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>\n    <blockquote><p>a</p></blockquote>\n  </li>\n  <li>\n    <blockquote><p>b</p></blockquote>\n  </li>\n</ul>"
+  },
+  "from": []
+ }
+ ]
+}

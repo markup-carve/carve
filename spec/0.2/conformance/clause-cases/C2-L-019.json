@@ -1,0 +1,133 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-367",
+   "clauses": [
+    "C2-L-019",
+    "C2-L-020"
+   ],
+   "why": "C2-L-019: `continuationLines` on a row entry is the number of continuation rows below that row, the ones with only empty fragments included. C2-L-020: Each has `line`, the number of the continuation row counted from 1",
+   "summary": "a continuation row with an empty fragment is counted",
+   "kind": "layout",
+   "input": "| a |\n+ |\n+ b |\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 15,
+       "continuationLines": 2
+      },
+      {
+       "path": "/children/0/children/0/children/0/children/0",
+       "startOffset": 1,
+       "endOffset": 14,
+       "wraps": [
+        {
+         "line": 2,
+         "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+         "offset": 2
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-438",
+   "clauses": [
+    "C2-L-019",
+    "C2-L-020",
+    "C2-W-067"
+   ],
+   "why": "C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020).",
+   "summary": "the writer breaks a row at the recorded wrap",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "layout": {
+    "version": 2,
+    "encoding": "utf-8",
+    "source": "| a |\n+ b |\n",
+    "lineEndings": "lf",
+    "bom": false,
+    "nodes": [
+     {
+      "path": "/children/0",
+      "startOffset": 0,
+      "endOffset": 11,
+      "sourceFormat": "pipe"
+     },
+     {
+      "path": "/children/0/children/0/children/0",
+      "startOffset": 0,
+      "endOffset": 11,
+      "continuationLines": 1
+     },
+     {
+      "path": "/children/0/children/0/children/0/children/0",
+      "startOffset": 1,
+      "endOffset": 10,
+      "wraps": [
+       {
+        "line": 1,
+        "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+        "offset": 2
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| a |\n+ b |\n"
+   },
+   "from": []
+  }
+ ]
+}

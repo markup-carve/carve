@@ -1,0 +1,46 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-350",
+   "clauses": [
+    "C2-A-104"
+   ],
+   "why": "C2-A-104: `key` is the folded label: every run of spaces, tabs and line breaks becomes one space, the ends are trimmed, and case is kept (C2-I-079). Uses and definitions fold the same way, so two keys match when they are equal strings.",
+   "summary": "reference label folds spaces",
+   "input": "[A  B]: /u\n\n[x][A  B]",
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"/u\">x</a></p>",
+    "children": [
+     {
+      "type": "link_reference_definition",
+      "key": "A B",
+      "namespace": "link",
+      "href": "/u"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "A B",
+        "namespace": "link",
+        "refForm": "full",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "href": "/u"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

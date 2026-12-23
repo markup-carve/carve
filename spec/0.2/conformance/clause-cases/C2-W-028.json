@@ -1,0 +1,153 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1213",
+   "clauses": [
+    "C2-W-028",
+    "C2-B-038",
+    "C2-B-039",
+    "C2-B-049"
+   ],
+   "why": "C2-W-028: Adjacent ordered lists of different styles are separated in the same way when the first written marker of the second would be a sibling of the first list (C2-B-038, C2-B-039, C2-B-049); otherwise they need no extra blank lines.",
+   "summary": "writer separates alpha and roman lists when i would join alpha",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "a",
+       "delimiter": "."
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "first"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "i",
+       "delimiter": "."
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "second"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a. first\n\n\n\ni. second\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1215",
+   "clauses": [
+    "C2-W-028",
+    "C2-B-038",
+    "C2-B-039",
+    "C2-B-049"
+   ],
+   "why": "C2-W-028: Adjacent ordered lists of different styles are separated in the same way when the first written marker of the second would be a sibling of the first list (C2-B-038, C2-B-039, C2-B-049); otherwise they need no extra blank lines.",
+   "summary": "writer keeps adjacent lists when ii cannot join alpha",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "a",
+       "delimiter": "."
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "first"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "i",
+       "delimiter": ".",
+       "start": 2
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "second"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a. first\nii. second\n"
+   },
+   "from": []
+  }
+ ]
+}

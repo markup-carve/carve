@@ -1,0 +1,35 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-488",
+   "clauses": [
+    "C2-A-019"
+   ],
+   "why": "C2-A-019: A reader accepts every minor version of major 3 that it can read under the additions allowed by C2-A-016.",
+   "summary": "a reader accepts a later minor version of major 3",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.3",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "accepted": true
+   },
+   "from": []
+  }
+ ]
+}

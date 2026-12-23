@@ -1,0 +1,180 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-681",
+   "clauses": [
+    "C2-M-018",
+    "C2-M-020",
+    "C2-M-081"
+   ],
+   "why": "C2-M-018: At the start and at the end of the inline content of a block, whitespace of every kind is removed C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+   "summary": "a leading space of a paragraph is removed and reported at its text node",
+   "kind": "import",
+   "html": "<p> a</p>",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "line": 1,
+      "column": 4
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-682",
+   "clauses": [
+    "C2-M-018",
+    "C2-M-020",
+    "C2-M-081"
+   ],
+   "why": "C2-M-018: At the start and at the end of the inline content of a block, whitespace of every kind is removed C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+   "summary": "a paragraph with no edge whitespace is not reported",
+   "kind": "import",
+   "html": "<p>a</p>",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "import-whitespace-normalized"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2815",
+   "clauses": [
+    "C2-M-018",
+    "C2-M-020",
+    "C2-M-081"
+   ],
+   "why": "C2-M-018: At the start and at the end of the inline content of a block, whitespace of every kind is removed, and so is a `soft_break`. C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+   "summary": "a space at the end of a line-block stanza is removed and reported at its text node, as in a paragraph (carve#7384)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>z </p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\nz\n:::\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "foreignType": "#text",
+      "range": {
+       "startOffset": 52,
+       "endOffset": 54
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2821",
+   "clauses": [
+    "C2-M-018",
+    "C2-M-020",
+    "C2-M-081"
+   ],
+   "why": "C2-M-018: At the start and at the end of the inline content of a block, whitespace of every kind is removed, and so is a `soft_break`. C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+   "summary": "a line feed at the end of a line-block stanza is removed and reported at its text node, as in a paragraph (carve#7411)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>z\n</p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\nz\n:::\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "foreignType": "#text",
+      "range": {
+       "startOffset": 52,
+       "endOffset": 54
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2849",
+   "clauses": [
+    "C2-M-018",
+    "C2-H-196",
+    "C2-M-092"
+   ],
+   "why": "C2-M-018: Whitespace inside an inline node there is the content of that node and stays, except in the `span` a denied image falls back to (C2-M-051).",
+   "summary": "a span that starts and ends a paragraph keeps its edge spaces (carve#7454)",
+   "kind": "import",
+   "html": "<p><span class=\"c\"> a </span></p>",
+   "options": {},
+   "expected": {
+    "carve": "[ a ]{.c}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2850",
+   "clauses": [
+    "C2-M-018",
+    "C2-M-020"
+   ],
+   "why": "C2-M-018: Whitespace inside an inline node there is the content of that node and stays, except in the `span` a denied image falls back to (C2-M-051).",
+   "summary": "the space beside a span at a block edge is removed, the one inside stays (carve#7454)",
+   "kind": "import",
+   "html": "<p> <span class=\"c\"> a</span></p>",
+   "options": {},
+   "expected": {
+    "carve": "[ a]{.c}\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2851",
+   "clauses": [
+    "C2-M-018",
+    "C2-M-051"
+   ],
+   "why": "C2-M-018: Whitespace inside an inline node there is the content of that node and stays, except in the `span` a denied image falls back to (C2-M-051).",
+   "summary": "the fallback span of a denied image is trimmed at the block edge, the span around it is not (carve#7454)",
+   "kind": "import",
+   "html": "<p><span class=\"c\"><img src=\"javascript:x\" alt=\" a\" title=\"t\"></span></p>",
+   "options": {},
+   "expected": {
+    "carve": "[[a]{title=t}]{.c}\n",
+    "diagnostics": [
+     {
+      "code": "import-destination-denied",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

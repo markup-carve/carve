@@ -1,0 +1,608 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1505",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-026"
+   ],
+   "why": "C2-H-208: The render adds N to the level of every heading of the render view, at every depth",
+   "summary": "headingShift 1 renders = as h2 and == as h3, nested by the shifted levels",
+   "kind": "render",
+   "input": "= A\n\n== B\n",
+   "options": {
+    "headingShift": 1
+   },
+   "expected": {
+    "html": "<section id=\"A\">\n  <h2>A</h2>\n  <section id=\"B\">\n    <h3>B</h3>\n  </section>\n</section>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1506",
+   "clauses": [
+    "C2-H-208"
+   ],
+   "why": "C2-H-208: The render adds N to the level of every heading of the render view, at every depth",
+   "summary": "a heading in a quote shifts",
+   "kind": "render",
+   "input": "> = A\n>\n> text\n",
+   "options": {
+    "headingShift": 1
+   },
+   "expected": {
+    "html": "<blockquote>\n  <h2 id=\"A\">A</h2>\n  <p>text</p>\n</blockquote>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1507",
+   "clauses": [
+    "C2-H-208"
+   ],
+   "why": "C2-H-208: The render adds N to the level of every heading of the render view, at every depth",
+   "summary": "a heading in a div shifts",
+   "kind": "render",
+   "input": ":::\n= A\n:::\n",
+   "options": {
+    "headingShift": 1
+   },
+   "expected": {
+    "html": "<div>\n  <h2 id=\"A\">A</h2>\n</div>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1508",
+   "clauses": [
+    "C2-H-208"
+   ],
+   "why": "C2-H-208: The render adds N to the level of every heading of the render view, at every depth",
+   "summary": "a heading in a list item shifts",
+   "kind": "render",
+   "input": "- = A\n",
+   "options": {
+    "headingShift": 2
+   },
+   "expected": {
+    "html": "<ul>\n  <li>\n    <h3 id=\"A\">A</h3>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1509",
+   "clauses": [
+    "C2-H-208"
+   ],
+   "why": "C2-H-208: The render adds N to the level of every heading of the render view, at every depth",
+   "summary": "with sections off the headings shift and carry their ids",
+   "kind": "render",
+   "input": "= A\n\n== B\n",
+   "options": {
+    "headingShift": 1,
+    "sections": false
+   },
+   "expected": {
+    "html": "<h2 id=\"A\">A</h2>\n<h3 id=\"B\">B</h3>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1510",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-021"
+   ],
+   "why": "C2-H-208: It changes no text and no id: a generated id is the slug of the unchanged text (C2-H-022), so a cross-reference into a shifted heading still resolves. A shifted level above 6 is written as C2-H-021 states, `<div role=\"heading\" aria-level=\"N\">`.",
+   "summary": "the ids and the cross-reference stay; a shifted level 7 is a div with aria-level 7",
+   "kind": "render",
+   "input": "= Chapter\n\nSee </#Detail>.\n\n== Section\n\n====== Detail\n",
+   "options": {
+    "headingShift": 1
+   },
+   "expected": {
+    "html": "<section id=\"Chapter\">\n  <h2>Chapter</h2>\n  <p>See <a href=\"#Detail\">Detail</a>.</p>\n  <section id=\"Section\">\n    <h3>Section</h3>\n    <section id=\"Detail\">\n      <div role=\"heading\" aria-level=\"7\">Detail</div>\n    </section>\n  </section>\n</section>",
+    "diagnostics": [
+     {
+      "code": "heading-shift-above-6",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 7,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1511",
+   "clauses": [
+    "C2-H-208"
+   ],
+   "why": "C2-H-208: When N is not 0 and at least one shifted level is above 6, the render reports `heading-shift-above-6` once, at the first such heading in document order.",
+   "summary": "three headings above 6 give one entry, at the first of them",
+   "kind": "render",
+   "input": "===== A\n\n====== B\n\n====== C\n",
+   "options": {
+    "headingShift": 2
+   },
+   "expected": {
+    "html": "<section id=\"A\">\n  <div role=\"heading\" aria-level=\"7\">A</div>\n  <section id=\"B\">\n    <div role=\"heading\" aria-level=\"8\">B</div>\n  </section>\n  <section id=\"C\">\n    <div role=\"heading\" aria-level=\"8\">C</div>\n  </section>\n</section>",
+    "diagnostics": [
+     {
+      "code": "heading-shift-above-6",
+      "line": 1,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1512",
+   "clauses": [
+    "C2-H-208"
+   ],
+   "why": "C2-H-208: Its value N is a count from 0 to 5, and the default is 0",
+   "summary": "headingShift 0 renders as without the option",
+   "kind": "render",
+   "input": "====== A\n",
+   "options": {
+    "headingShift": 0
+   },
+   "expected": {
+    "html": "<section id=\"A\">\n  <h6>A</h6>\n</section>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1513",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-021"
+   ],
+   "why": "C2-H-208: When N is not 0 and at least one shifted level is above 6, the render reports `heading-shift-above-6` once",
+   "summary": "a supplied heading of level 7 with headingShift 0 is written by C2-H-021 and not reported",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 7,
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "headingShift": 0
+   },
+   "expected": {
+    "html": "<section id=\"A\">\n  <div role=\"heading\" aria-level=\"7\">A</div>\n</section>",
+    "notReported": [
+     "heading-shift-above-6"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1514",
+   "clauses": [
+    "C2-H-208"
+   ],
+   "why": "C2-H-208: When N is not 0 and at least one shifted level is above 6, the render reports `heading-shift-above-6` once",
+   "summary": "a supplied tree shifts like source: level 6 with headingShift 1 is level 7 and reported",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 6,
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "headingShift": 1
+   },
+   "expected": {
+    "html": "<section id=\"A\">\n  <div role=\"heading\" aria-level=\"7\">A</div>\n</section>",
+    "diagnostics": [
+     "heading-shift-above-6"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1515",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-137"
+   ],
+   "why": "C2-H-208: Its value N is a count from 0 to 5, and the default is 0; any other value is refused with an option error before the render starts.",
+   "summary": "a negative headingShift is refused",
+   "kind": "render",
+   "input": "= A\n",
+   "options": {
+    "headingShift": -1
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/headingShift"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1516",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-137"
+   ],
+   "why": "C2-H-208: Its value N is a count from 0 to 5, and the default is 0; any other value is refused with an option error before the render starts.",
+   "summary": "a value above 5 headingShift is refused",
+   "kind": "render",
+   "input": "= A\n",
+   "options": {
+    "headingShift": 6
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/headingShift"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1517",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-137"
+   ],
+   "why": "C2-H-208: Its value N is a count from 0 to 5, and the default is 0; any other value is refused with an option error before the render starts.",
+   "summary": "a fractional headingShift is refused",
+   "kind": "render",
+   "input": "= A\n",
+   "options": {
+    "headingShift": 1.5
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/headingShift"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1518",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-137"
+   ],
+   "why": "C2-H-208: Its value N is a count from 0 to 5, and the default is 0; any other value is refused with an option error before the render starts.",
+   "summary": "a string headingShift is refused",
+   "kind": "render",
+   "input": "= A\n",
+   "options": {
+    "headingShift": "1"
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/headingShift"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1519",
+   "clauses": [
+    "C2-H-208",
+    "C2-N-048"
+   ],
+   "why": "C2-H-208: the headings of an expanded include among them after its own `shift` (C2-N-048), so the two add, with the include clamping to 1 to 6 first.",
+   "summary": "an include shift and headingShift add; a level the include clamped to 6 rises to 7",
+   "kind": "render",
+   "input": "{{ a.crv @shift:1 }}\n",
+   "files": {
+    "a.crv": {
+     "text": "= A\n\n====== Deep\n"
+    }
+   },
+   "options": {
+    "headingShift": 1,
+    "includes": {
+     "file": "main.crv"
+    }
+   },
+   "expected": {
+    "html": "<section id=\"A\">\n  <h3>A</h3>\n  <section id=\"Deep\">\n    <div role=\"heading\" aria-level=\"7\">Deep</div>\n  </section>\n</section>",
+    "diagnostics": [
+     {
+      "code": "include-heading-clamp",
+      "file": "a.crv",
+      "line": 3,
+      "column": 1
+     },
+     {
+      "code": "heading-shift-above-6",
+      "file": "a.crv",
+      "line": 3,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1520",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-114"
+   ],
+   "why": "C2-H-208: With `roundtrip` on and N not 0, every heading element carries `data-carve-source-level` with its rendered element level minus N",
+   "summary": "under roundtrip each shifted heading carries its source level",
+   "kind": "render",
+   "input": "= A\n\n== B\n",
+   "options": {
+    "headingShift": 1,
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<section data-carve-generated-id id=\"A\">\n  <h2 data-carve-source-level=\"1\">A</h2>\n  <section data-carve-generated-id id=\"B\">\n    <h3 data-carve-source-level=\"2\">B</h3>\n  </section>\n</section>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1521",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-010"
+   ],
+   "why": "C2-H-208: With `roundtrip` on and N not 0, every heading element carries `data-carve-source-level` with its rendered element level minus N",
+   "summary": "with sections off the source level follows the id carrier and precedes the id",
+   "kind": "render",
+   "input": "= A\n",
+   "options": {
+    "headingShift": 1,
+    "roundtrip": true,
+    "sections": false
+   },
+   "expected": {
+    "html": "<h2 data-carve-generated-id data-carve-source-level=\"1\" id=\"A\">A</h2>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1522",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-009"
+   ],
+   "why": "C2-H-208: With `roundtrip` on and N not 0, every heading element carries `data-carve-source-level` with its rendered element level minus N",
+   "summary": "a heading shifted above 6 carries the source level before role and aria-level",
+   "kind": "render",
+   "input": "====== A\n",
+   "options": {
+    "headingShift": 1,
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<section data-carve-generated-id id=\"A\">\n  <div data-carve-source-level=\"6\" role=\"heading\" aria-level=\"7\">A</div>\n</section>",
+    "diagnostics": [
+     "heading-shift-above-6"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1523",
+   "clauses": [
+    "C2-H-208"
+   ],
+   "why": "C2-H-208: With `roundtrip` on and N not 0, every heading element carries `data-carve-source-level` with its rendered element level minus N",
+   "summary": "headingShift 0 under roundtrip writes no source level",
+   "kind": "render",
+   "input": "= A\n",
+   "options": {
+    "headingShift": 0,
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<section data-carve-generated-id id=\"A\">\n  <h1>A</h1>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1531",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-165"
+   ],
+   "why": "C2-H-208: The degraded mark of a heading (C2-H-165) counts the shifted level.",
+   "summary": "under the comment profile a shifted heading degrades behind two hashes",
+   "kind": "render",
+   "input": "= A\n",
+   "options": {
+    "headingShift": 1,
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>## A</p>",
+    "diagnostics": [
+     "profile-construct-degraded"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1561",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-114"
+   ],
+   "why": "C2-H-208: With `roundtrip` on and N not 0, every heading element carries `data-carve-source-level` with its rendered element level minus N",
+   "summary": "a transform lowers a shifted heading and its carrier follows the rendered level",
+   "kind": "render",
+   "input": "====== A\n",
+   "options": {
+    "headingShift": 1,
+    "roundtrip": true,
+    "sections": false,
+    "headingIds": "off"
+   },
+   "host": {
+    "documentTransforms": [
+     {
+      "name": "sample.heading-change",
+      "after": "/children/0",
+      "setLevel": 2
+     }
+    ]
+   },
+   "expected": {
+    "html": "<h2 data-carve-source-level=\"1\">A</h2>",
+    "diagnostics": [
+     "heading-shift-above-6"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1562",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-114"
+   ],
+   "why": "C2-H-208: With `roundtrip` on and N not 0, every heading element carries `data-carve-source-level` with its rendered element level minus N",
+   "summary": "a transform raises a shifted heading and its carrier follows the rendered level",
+   "kind": "render",
+   "input": "= A\n",
+   "options": {
+    "headingShift": 1,
+    "roundtrip": true,
+    "sections": false,
+    "headingIds": "off"
+   },
+   "host": {
+    "documentTransforms": [
+     {
+      "name": "sample.heading-change",
+      "after": "/children/0",
+      "setLevel": 7
+     }
+    ]
+   },
+   "expected": {
+    "html": "<div data-carve-source-level=\"6\" role=\"heading\" aria-level=\"7\">A</div>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1563",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-114"
+   ],
+   "why": "C2-H-208: With `roundtrip` on and N not 0, every heading element carries `data-carve-source-level` with its rendered element level minus N",
+   "summary": "a transform adds a heading and its carrier follows the rendered level",
+   "kind": "render",
+   "input": "= A\n",
+   "options": {
+    "headingShift": 1,
+    "roundtrip": true,
+    "sections": false,
+    "headingIds": "off"
+   },
+   "host": {
+    "documentTransforms": [
+     {
+      "name": "sample.heading-change",
+      "after": "/children/0",
+      "insert": {
+       "type": "heading",
+       "level": 3,
+       "children": [
+        {
+         "type": "text",
+         "value": "B"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "html": "<h2 data-carve-source-level=\"1\">A</h2>\n<h3 data-carve-source-level=\"2\">B</h3>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1564",
+   "clauses": [
+    "C2-H-208",
+    "C2-H-186"
+   ],
+   "why": "C2-H-208: With `roundtrip` on and N not 0, every heading element carries `data-carve-source-level` with its rendered element level minus N ... the importer ignores values below 1 under C2-H-186",
+   "summary": "a heading lowered to level 1 carries zero and the importer ignores it",
+   "kind": "render",
+   "input": "= A\n",
+   "options": {
+    "headingShift": 1,
+    "roundtrip": true,
+    "sections": false,
+    "headingIds": "off"
+   },
+   "host": {
+    "documentTransforms": [
+     {
+      "name": "sample.heading-change",
+      "after": "/children/0",
+      "setLevel": 1
+     }
+    ]
+   },
+   "expected": {
+    "html": "<h1 data-carve-source-level=\"0\">A</h1>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

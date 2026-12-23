@@ -1,0 +1,578 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-006",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-143",
+    "C2-H-163"
+   ],
+   "why": "C2-H-165: every other inline node with no children as its plain text by C2-H-143, so a `code`, a `literal_inline` and a `math` node give their value and an autolink its visible text, a `raw_inline` as its value, a resolved `xref` as the text it writes in its link (C2-H-096) and an unresolved one as typed, and a `symbol` as `:name:`, as in 0.1.",
+   "summary": "comment profile degrades inline math to its value, as in 0.1",
+   "input": "the sum $`a + b`",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>the sum a + b</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "the sum "
+       },
+       {
+        "type": "math",
+        "display": false,
+        "value": "a + b"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:R6"
+   ]
+  },
+  {
+   "id": "CC-027",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-143"
+   ],
+   "why": "C2-H-165: Inside a block that is degraded as a whole, the plain text is that of C2-H-143 for every node except an image, which keeps `[img: ALT]`, and a `raw_inline`, an `xref` and a `symbol`, which give the text of the inline forms, so a node with no children writes the same text at both levels.",
+   "summary": "minimal profile degrades quote to marked plain text",
+   "input": "> a <b:c> {#x#} d",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "<p>&gt; a b:c  d</p>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a "
+         },
+         {
+          "type": "autolink",
+          "href": "b:c"
+         },
+         {
+          "type": "text",
+          "value": " "
+         },
+         {
+          "type": "critic_comment",
+          "value": "x"
+         },
+         {
+          "type": "text",
+          "value": " d"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:N3",
+    "php:N3",
+    "rs:N3"
+   ]
+  },
+  {
+   "id": "CC-049",
+   "clauses": [
+    "C2-H-165"
+   ],
+   "why": "C2-H-165: a `comment` and a `critic_comment` give no text, so a paragraph that holds only comments still writes nothing (C2-H-019);",
+   "summary": "minimal drops critic comment inline",
+   "input": "a {#c#} b $`m",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "<p>a  b $`m</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "critic_comment",
+        "value": "c"
+       },
+       {
+        "type": "text",
+        "value": " b $`m"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:A-O7"
+   ]
+  },
+  {
+   "id": "CC-217",
+   "clauses": [
+    "C2-H-165"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds and, where this clause names one, the mark of its kind, and a node that holds no text and has no such mark writes nothing.",
+   "summary": "an empty div, quote and code block under minimal write no placeholder",
+   "input": ":::\n:::\n\n>\n\n```\n```",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "",
+    "children": [
+     {
+      "type": "div",
+      "children": []
+     },
+     {
+      "type": "block_quote",
+      "children": []
+     },
+     {
+      "type": "code_block",
+      "value": ""
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-358",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-096"
+   ],
+   "why": "C2-H-165: every other inline node with no children as its plain text by C2-H-143, so a `code`, a `literal_inline` and a `math` node give their value and an autolink its visible text, a `raw_inline` as its value, a resolved `xref` as the text it writes in its link (C2-H-096) and an unresolved one as typed, and a `symbol` as `:name:`, as in 0.1.",
+   "summary": "a degraded resolved cross-reference writes its link text, as in 0.1",
+   "input": "# H\n\nsee </#H> b",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "<p># H</p>\n<p>see H b</p>",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "H"
+       }
+      ],
+      "generatedId": "H"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "see "
+       },
+       {
+        "type": "xref",
+        "key": "H",
+        "namespace": "heading",
+        "href": "#H"
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-359",
+   "clauses": [
+    "C2-H-165"
+   ],
+   "why": "C2-H-165: every other inline node with no children as its plain text by C2-H-143, so a `code`, a `literal_inline` and a `math` node give their value and an autolink its visible text, a `raw_inline` as its value, a resolved `xref` as the text it writes in its link (C2-H-096) and an unresolved one as typed, and a `symbol` as `:name:`, as in 0.1.",
+   "summary": "a degraded symbol writes its name between colons, as in 0.1",
+   "input": "a :smile: b",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "<p>a :smile: b</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "symbol",
+        "name": "smile"
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1315",
+   "clauses": [
+    "C2-H-165",
+    "C2-B-130"
+   ],
+   "why": "C2-H-165: A line block is a leaf block, since a `line` is no block (C2-A-069): it gives one paragraph of the plain text of its lines, each with the spaces that lead it (C2-B-130), joined by one space as a hard break degrades, and an empty line adds nothing.",
+   "summary": "a degraded line block is one paragraph, lines joined by one space, leading spaces kept",
+   "input": "::: |\nRoses are red\n  Violets are blue\n:::\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>Roses are red   Violets are blue</p>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "Roses are red"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "  Violets are blue"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1316",
+   "clauses": [
+    "C2-H-165",
+    "C2-A-069"
+   ],
+   "why": "C2-H-165: A line block is a leaf block, since a `line` is no block (C2-A-069): it gives one paragraph of the plain text of its lines, each with the spaces that lead it (C2-B-130), joined by one space as a hard break degrades, and an empty line adds nothing.",
+   "summary": "an empty line of a degraded line block adds nothing",
+   "input": "::: |\na\n\nb\n:::\n",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "<p>a b</p>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": []
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2809",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-129"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds and, where this clause names one, the mark of its kind, and a node that holds no text and has no such mark writes nothing. C2-H-129: A construct outside the profile renders in its degraded form and is reported.",
+   "summary": "a leaf extension line degraded under comment writes its label as one paragraph",
+   "kind": "render",
+   "input": "::badge[New *x*]{.c}\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>New x</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 1,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2810",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-129"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds and, where this clause names one, the mark of its kind, and a node that holds no text and has no such mark writes nothing. C2-H-129: A construct outside the profile renders in its degraded form and is reported.",
+   "summary": "a media embed line degraded under minimal writes its label as one paragraph",
+   "kind": "render",
+   "input": "::youtube[ID]{title=\"T t\"}\n",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "<p>ID</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 1,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2811",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-129"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds and, where this clause names one, the mark of its kind, and a node that holds no text and has no such mark writes nothing. C2-H-129: A construct outside the profile renders in its degraded form and is reported.",
+   "summary": "a degraded leaf extension line with an empty label writes nothing",
+   "kind": "render",
+   "input": "::embed[]\n",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 1,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2812",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-129"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds and, where this clause names one, the mark of its kind, and a node that holds no text and has no such mark writes nothing. C2-H-129: A construct outside the profile renders in its degraded form and is reported.",
+   "summary": "an inline extension inside a degraded span keeps the text of its label",
+   "kind": "render",
+   "input": "a [:kbd[K] r]{.c}\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>a K r</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 3,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2819",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-143"
+   ],
+   "why": "C2-H-165: Inside a block that is degraded as a whole, the plain text is that of C2-H-143 for every node except an image, which keeps `[img: ALT]`, and a `raw_inline`, an `xref` and a `symbol`, which give the text of the inline forms, so a node with no children writes the same text at both levels. C2-H-143: An inline extension named `index` gives nothing.",
+   "summary": "an index entry gives no text in a div degraded as a whole",
+   "kind": "render",
+   "input": "::: note\n:badge[:index[s] t]\n:::\n",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "<p> t</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 1,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2820",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-143",
+    "C2-H-019"
+   ],
+   "why": "C2-H-165: Inside a block that is degraded as a whole, the plain text is that of C2-H-143 for every node except an image, which keeps `[img: ALT]`, and a `raw_inline`, an `xref` and a `symbol`, which give the text of the inline forms, so a node with no children writes the same text at both levels. C2-H-143: An inline extension named `index` gives nothing. C2-H-019: A paragraph whose content, after the breaks that C2-H-069 does not write, holds only comments renders nothing as well, and so does a paragraph whose content writes nothing once the profile has degraded it (C2-H-165).",
+   "summary": "a degraded div holding only an index entry writes nothing",
+   "kind": "render",
+   "input": "::: note\n:index[secret]\n:::\n",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 1,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3529",
+  "clauses": [
+   "C2-H-165",
+   "C2-H-096"
+  ],
+  "why": "C2-H-165: Inside a block that is degraded as a whole, the plain text is that of C2-H-143 for every node except an image, which keeps `[img: ALT]`, and a `raw_inline`, an `xref` and a `symbol`, which give the text of the inline forms, so a node with no children writes the same text at both levels.",
+  "summary": "a resolved cross-reference inside a definition list the profile degrades writes its target's text (carve-rs#5738)",
+  "kind": "render",
+  "input": ":: t\n: See </#e1> new\n\n{#e1}\n$$`E=mc^2`\n^ Equation #: Mass\n",
+  "options": {
+   "profile": "comment"
+  },
+  "expected": {
+   "html": "<p>t</p>\n<p>See Equation 1 new</p>\n<p>E=mc^2</p>\n<p>Equation 1: Mass</p>"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8392",
+   "clauses": [
+    "C2-H-165",
+    "C2-X-032"
+   ],
+   "why": "C2-H-165: Any other block that holds blocks is written as those blocks in their degraded forms, in order, and any other leaf block as one paragraph of its plain text: a description list gives one paragraph for each term and the degraded blocks of each description, and a block extension the blocks of its fallback. C2-X-032: So a node the profile degrades is resolved in its fallback, which its degraded form writes (C2-H-165).",
+   "summary": "a tabs extension outside the comment profile writes the title and body of its fallback (carve-rs#6075)",
+   "kind": "render",
+   "input": ":::: tabs\n::: tab \"One\"\nBody\n:::\n::::\n",
+   "options": {
+    "profile": "comment",
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "html": "<p>One</p>\n<p>Body</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8405",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-205"
+   ],
+   "why": "C2-H-165: A node that leaves no text is dropped. C2-H-205: the first `maxLosses` of them in the order they occur stay",
+   "summary": "a paragraph of one comment behind a degraded captioned block is dropped from the quote and still reported (carve-rs#6129)",
+   "kind": "render",
+   "input": "> ```js\n> \n> ```\n> ^ Cap\n> \n> {%z%}\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote><p>Cap</p></blockquote>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 3,
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "line": 6,
+      "column": 3,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

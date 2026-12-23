@@ -1,0 +1,122 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-462",
+   "clauses": [
+    "C2-X-028"
+   ],
+   "why": "C2-X-028: A Carve writer without a source record writes the fallback and reports `structure-unspellable` at the extension node.",
+   "summary": "an extension node without a source record is written as its fallback with a loss",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "f\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8639",
+   "clauses": [
+    "C2-X-028"
+   ],
+   "why": "C2-X-028: A Carve writer without a source record writes the fallback and reports `structure-unspellable` at the extension node.",
+   "summary": "a colon before a fallback that starts with a colon is not escaped, since the escape would open an extension (carve-php#7693)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A:"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": ":wiki[b]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "A::wiki[b]\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

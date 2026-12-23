@@ -1,0 +1,103 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-014",
+   "clauses": [
+    "C2-I-079",
+    "C2-I-077",
+    "C2-B-197"
+   ],
+   "why": "C2-I-079: A label whose key is empty after folding, one that holds only spaces, tabs or a line break, is no label: the brackets are text.",
+   "summary": "blank image label is text, no caption",
+   "input": "![a][ ]\n^ cap",
+   "options": {},
+   "expected": {
+    "html": "<p>![a][ ]\n^ cap</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "![a][ ]"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "^ cap"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:R17",
+    "php:R17",
+    "rs:R17"
+   ]
+  },
+  {
+   "id": "CC-683",
+   "clauses": [
+    "C2-I-079"
+   ],
+   "why": "C2-I-079: A label whose key is empty after folding, one that holds only spaces, tabs or a line break, is no label: the brackets are text.",
+   "summary": "a footnote reference whose label is one space is reported",
+   "kind": "lint",
+   "input": "a[^ ]\n",
+   "options": {"upgrade": true},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "blank-reference-label",
+      "line": 1,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-684",
+   "clauses": [
+    "C2-I-079"
+   ],
+   "why": "C2-I-079: A label whose key is empty after folding, one that holds only spaces, tabs or a line break, is no label: the brackets are text.",
+   "summary": "a footnote reference with a one-letter label is not reported as blank",
+   "kind": "lint",
+   "input": "a[^b]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "blank-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+ "id": "CC-8122",
+ "clauses": [
+  "C2-I-079"
+ ],
+ "why": "C2-I-079: A label whose key is empty after folding, one that holds only spaces, tabs or a line break, is no label: the brackets are text.",
+ "summary": "a footnote reference with a one-letter label is not reported as blank under the upgrade options of its trigger (carve#8021)",
+ "kind": "lint",
+ "input": "a[^b]\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "notReported": [
+   "blank-reference-label"
+  ]
+ },
+ "from": []
+}
+ ]
+}

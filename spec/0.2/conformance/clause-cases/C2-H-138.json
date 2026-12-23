@@ -1,0 +1,93 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2440",
+  "clauses": [
+   "C2-H-138"
+  ],
+  "why": "C2-H-138: `data-carve-loose` is written on every loose list with two or more items, also with no test on its items.",
+  "summary": "under roundtrip a loose list of block images writes the loose carrier",
+  "kind": "render",
+  "input": "- ![x](j.png)\n\n- ![x](k.png)\n",
+  "options": {
+   "roundtrip": true
+  },
+  "expected": {
+   "html": "<ul data-carve-loose>\n  <li>\n    <img src=\"j.png\" alt=\"x\">\n  </li>\n  <li>\n    <img src=\"k.png\" alt=\"x\">\n  </li>\n</ul>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2442",
+  "clauses": [
+   "C2-H-138"
+  ],
+  "why": "C2-H-138: `data-carve-loose` is written on every loose list with two or more items, also with no test on its items.",
+  "summary": "under roundtrip a loose list of quotes writes the loose carrier",
+  "kind": "render",
+  "input": "- > a\n\n- > b\n",
+  "options": {
+   "roundtrip": true
+  },
+  "expected": {
+   "html": "<ul data-carve-loose>\n  <li>\n    <blockquote><p>a</p></blockquote>\n  </li>\n  <li>\n    <blockquote><p>b</p></blockquote>\n  </li>\n</ul>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2444",
+  "clauses": [
+   "C2-H-138"
+  ],
+  "why": "C2-H-138: `data-carve-loose` is written on every loose list with two or more items, also with no test on its items.",
+  "summary": "under roundtrip a loose list of paragraphs writes the loose carrier too, with no test on its items",
+  "kind": "render",
+  "input": "- a\n\n- b\n",
+  "options": {
+   "roundtrip": true
+  },
+  "expected": {
+   "html": "<ul data-carve-loose>\n  <li><p>a</p></li>\n  <li><p>b</p></li>\n</ul>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2445",
+  "clauses": [
+   "C2-H-138",
+   "C2-H-010"
+  ],
+  "why": "C2-H-138: `data-carve-loose` is written on every loose list with two or more items, also with no test on its items. C2-H-010: A structural attribute is one the element derives from its own marker, destination or resolution: `type`, `start` and `data-delim` on `<ol>`",
+  "summary": "under roundtrip a loose ordered list writes the loose carrier after start",
+  "kind": "render",
+  "input": "3. > a\n\n4. > b\n",
+  "options": {
+   "roundtrip": true
+  },
+  "expected": {
+   "html": "<ol start=\"3\" data-carve-loose>\n  <li>\n    <blockquote><p>a</p></blockquote>\n  </li>\n  <li>\n    <blockquote><p>b</p></blockquote>\n  </li>\n</ol>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2447",
+  "clauses": [
+   "C2-H-138",
+   "C2-H-037"
+  ],
+  "why": "C2-H-138: `data-carve-loose` is written on every loose list with two or more items, also with no test on its items. C2-H-037: Under `roundtrip` it is carried by `data-marker` (C2-H-112).",
+  "summary": "under roundtrip a loose star list writes the marker and the loose carrier",
+  "kind": "render",
+  "input": "* a\n\n* b\n",
+  "options": {
+   "roundtrip": true
+  },
+  "expected": {
+   "html": "<ul data-marker=\"*\" data-carve-loose>\n  <li><p>a</p></li>\n  <li><p>b</p></li>\n</ul>"
+  },
+  "from": []
+ }
+ ]
+}

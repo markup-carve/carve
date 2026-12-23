@@ -1,0 +1,78 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1210",
+   "clauses": [
+    "C2-B-039",
+    "C2-B-042"
+   ],
+   "why": "C2-B-039: In an alphabetic list every single letter is a sibling, `i` included.",
+   "summary": "later i stays in an alphabetic list",
+   "kind": "render",
+   "input": "g. one\nh. two\ni. three",
+   "options": {},
+   "expected": {
+    "html": "<ol type=\"a\" start=\"7\">\n  <li>one</li>\n  <li>two</li>\n  <li>three</li>\n</ol>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "a",
+       "delimiter": ".",
+       "start": 7
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "one"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "two"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "three"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

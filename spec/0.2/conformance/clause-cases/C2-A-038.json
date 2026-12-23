@@ -1,0 +1,34 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-346",
+   "clauses": [
+    "C2-A-038",
+    "C2-A-134"
+   ],
+   "why": "C2-A-038: `attrs.id` holds only an id the author wrote. A generated heading id is not stored there (C2-A-134). C2-A-134: A generated heading id is a resolution result. It is published in the heading field `generatedId` and never in `attrs.id`.",
+   "summary": "generated id does not enter attrs",
+   "input": "# B",
+   "options": {},
+   "expected": {
+    "html": "<section id=\"B\">\n  <h1>B</h1>\n</section>",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "B"
+       }
+      ],
+      "generatedId": "B"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

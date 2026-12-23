@@ -1,0 +1,68 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-687",
+   "clauses": [
+    "C2-B-110",
+    "C2-B-195"
+   ],
+   "why": "C2-B-110: The closer of a code fence and of a comment block is a bare run: a run followed by other text is content of the body. C2-B-195: `comment-fence-closer-with-text` reports a percent run followed by other text in the body of a comment block.",
+   "summary": "a percent run with text behind it inside a comment block is reported",
+   "kind": "lint",
+   "input": "%%%\n%%% x\n%%%\n",
+   "options": {"upgrade": true},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-fence-closer-with-text",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-688",
+   "clauses": [
+    "C2-B-110",
+    "C2-B-195"
+   ],
+   "why": "C2-B-110: The closer of a code fence and of a comment block is a bare run: a run followed by other text is content of the body. C2-B-195: `comment-fence-closer-with-text` reports a percent run followed by other text in the body of a comment block.",
+   "summary": "a percent run at the end of a body line, with no text behind it, is not reported",
+   "kind": "lint",
+   "input": "%%%\nx %%%\n%%%\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-fence-closer-with-text"
+    ]
+   },
+   "from": []
+  },
+  {
+ "id": "CC-8123",
+ "clauses": [
+  "C2-B-110",
+  "C2-B-195"
+ ],
+ "why": "C2-B-110: The closer of a code fence and of a comment block is a bare run: a run followed by other text is content of the body. C2-B-195: `comment-fence-closer-with-text` reports a percent run followed by other text in the body of a comment block.",
+ "summary": "a comment fence closer after text on its line is not reported under the upgrade options of its trigger (carve#8021)",
+ "kind": "lint",
+ "input": "%%%\nx %%%\n%%%\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "notReported": [
+   "comment-fence-closer-with-text"
+  ]
+ },
+ "from": []
+}
+ ]
+}

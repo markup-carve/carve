@@ -1,0 +1,55 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-384",
+   "clauses": [
+    "C2-L-024"
+   ],
+   "why": "C2-L-024: `markerRaw` is the exact source text of the marker that opened the node. For a heading it tells `#` from `=`",
+   "summary": "a hash heading records its marker",
+   "kind": "layout",
+   "input": "## A\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 4,
+       "markerRaw": "##"
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-385",
+   "clauses": [
+    "C2-L-024"
+   ],
+   "why": "C2-L-024: and for a fence `openerRaw` gives the length of the run.",
+   "summary": "a code fence records its run",
+   "kind": "layout",
+   "input": "````\nx\n````\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 11,
+       "openerRaw": "````",
+       "closerRaw": "````"
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

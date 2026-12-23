@@ -1,0 +1,103 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-099",
+   "clauses": [
+    "C2-B-089"
+   ],
+   "why": "C2-B-089: Anything but spaces and tabs after the URL, the title or the attribute block of a link definition makes the line text, and so does a brace block that is no valid attribute block.",
+   "summary": "an invalid block after a link definition makes the line text",
+   "input": "[x][a]\n\n[a]: /u {#}",
+   "options": {},
+   "expected": {
+    "html": "<p>[x][a]</p>\n<p>[a]: /u {#}</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "a",
+        "namespace": "link",
+        "refForm": "full",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "[a]: /u {#}"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-100",
+   "clauses": [
+    "C2-B-089"
+   ],
+   "why": "C2-B-089: A brace block glued to the URL is part of it: `[a]: /u{.c}` has the destination `/u{.c}`.",
+   "summary": "a brace block glued to the destination is part of the URL",
+   "input": "[x][a]\n\n[a]: /u{.c}",
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"/u{.c}\">x</a></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "a",
+        "namespace": "link",
+        "refForm": "full",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "href": "/u{.c}"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "a",
+      "namespace": "link",
+      "href": "/u{.c}"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1191",
+   "clauses": [
+    "C2-B-089"
+   ],
+   "why": "C2-B-089: Anything but spaces and tabs after the URL, the title or the attribute block of a link definition makes the line text, and so does a brace block that is no valid attribute block.",
+   "summary": "a trailing tab leaves a link definition valid",
+   "kind": "render",
+   "input": "[a]: /u\t\n\n[a]",
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"/u\">a</a></p>"
+   },
+   "from": []
+  }
+ ]
+}

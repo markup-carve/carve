@@ -1,0 +1,53 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-589",
+   "clauses": [
+    "C2-T-039",
+    "C2-W-101"
+   ],
+   "why": "C2-T-039: Every failure with a category in C2-T-040 writes as its first line on standard error `carve[CATEGORY]:` and a message (C2-W-101). C2-W-101: for an input file that is missing or unreadable",
+   "summary": "a missing input file opens standard error with the input-unreadable failure line",
+   "kind": "cli",
+   "files": {},
+   "args": [
+    "lint",
+    "missing.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "input-unreadable"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1206",
+   "clauses": [
+    "C2-T-039"
+   ],
+   "why": "C2-T-039: Every failure with a category in C2-T-040 writes as its first line on standard error `carve[CATEGORY]:` and a message (C2-W-101).",
+   "summary": "fmt check difference has no failure category",
+   "kind": "cli",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stderrCategory": null
+   },
+   "from": [],
+   "args": [
+    "fmt",
+    "--check",
+    "a.crv"
+   ],
+   "files": {
+    "a.crv": {
+     "text": "## A\n"
+    }
+   }
+  }
+ ]
+}

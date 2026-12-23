@@ -1,0 +1,126 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1609",
+   "clauses": [
+    "C2-N-020",
+    "C2-B-232"
+   ],
+   "why": "C2-N-020: A selection starting at line 1 may open leading frontmatter (C2-B-161); a selection starting later may open typed metadata blocks under C2-B-232, using the selected lines as its document and their original file coordinates for `pos`.",
+   "summary": "selected later lines retain a typed metadata block",
+   "kind": "parse",
+   "input": "{{ a.crv @lines:2-7 }}",
+   "files": {
+    "a.crv": {
+     "text": "intro\n\n---yaml\nk: v\n---\n\nend\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "include",
+      "path": "a.crv",
+     "options": {
+      "lines": "2-7"
+     },
+      "file": "a.crv",
+      "children": [
+       {
+        "type": "frontmatter",
+        "format": "yaml",
+        "value": "k: v\n"
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "end"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2373",
+  "clauses": [
+   "C2-N-020",
+   "C2-N-090"
+  ],
+  "why": "C2-N-020: each link reference, footnote, abbreviation, citation and snippet definition of the file parsed whole C2-N-090: Lookup is global over the expanded tree, so a use may stand before its definition and in another file.",
+  "summary": "a line selection appends the snippet definitions the selection left out",
+  "kind": "render",
+  "input": "{{ part.crv @lines:3-3 }}\n",
+  "options": {},
+  "files": {
+   "part.crv": {
+    "text": "{$v}: X\n\nA {{ $v }}\n"
+   }
+  },
+  "expected": {
+   "html": "<p>A X</p>"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8352",
+   "clauses": [
+    "C2-N-020",
+    "C2-N-086",
+    "C2-B-232"
+   ],
+   "why": "C2-N-020: A selection starting at line 1 may open leading frontmatter (C2-B-161); a selection starting later may open typed metadata blocks under C2-B-232, using the selected lines as its document and their original file coordinates for `pos`.",
+   "summary": "A later line selection cannot open frontmatter (carve-js#6688)",
+   "kind": "lint",
+   "input": "{{ a @lines:2-2 }}",
+   "files": {
+    "a": {
+     "text": "a\n---"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8696",
+   "clauses": [
+    "C2-N-020",
+    "C2-B-122"
+   ],
+   "why": "C2-N-020: A selection by lines or by region (C2-N-034 to C2-N-041) is parsed as a document of its own too, and its positions keep the coordinates of the file: the first selected line is the line it is in the file, not line 1.",
+   "summary": "the further words of an opener in a line selection are placed in the file (carve-js#6732)",
+   "kind": "parse",
+   "input": "{{ a.crv @lines:2-3 }}\n",
+   "files": {
+    "a.crv": {
+     "text": "intro line\n:::note!\n:::\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "file": "a.crv",
+      "line": 2,
+      "column": 8,
+      "endLine": 2,
+      "endColumn": 9
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

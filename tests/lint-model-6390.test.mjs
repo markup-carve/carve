@@ -1,9 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
 const model = JSON.parse(readFileSync(new URL('../spec/0.2/data/lint-model.json', import.meta.url), 'utf8'))
-const cases = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/clause-cases.json', import.meta.url), 'utf8')).cases
+const cases = readClauseCases()
 
 // carve#6390: ids match under NFC (C2-I-097), and an id that is also a cross-reference target is no metadata-only target.
 test('frontmatter-crossref looks ids up under NFC and skips an id that has a cross-reference target', () => {

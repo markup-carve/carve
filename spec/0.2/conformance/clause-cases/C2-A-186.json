@@ -1,0 +1,42 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-354",
+   "clauses": [
+    "C2-A-186"
+   ],
+   "why": "C2-A-186: A parsed item, description, term or heading is never empty: one with nothing else holds a comment node (C2-B-136, C2-B-145). A parsed div, admonition, line block, hard-break block or quote may have no children: a quote mark alone on its line is an empty quote (C2-B-031), as is a quote fence with no body (C2-W-032, C2-W-082). A tree that was not parsed from source may hold an item, description, term or heading with no children.",
+   "summary": "comment-only list item stays nonempty",
+   "input": "- %% note",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li></li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "note"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

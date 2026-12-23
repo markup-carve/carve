@@ -1,0 +1,112 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-057",
+   "clauses": [
+    "C2-I-017"
+   ],
+   "why": "C2-I-017: A backtick run with no closing run of its length later in the same content opens nothing (C2-I-119): the run is text, and so is a `!`, `$` or `$$` glued before it. The scan goes on behind the run, so a shorter or longer run after it may open a span.",
+   "summary": "unmatched backtick runs stay text",
+   "input": "x``\n`",
+   "options": {},
+   "expected": {
+    "html": "<p>x``\n`</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x``"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "`"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:G-S1"
+   ]
+  },
+  {
+   "id": "CC-062",
+   "clauses": [
+    "C2-I-017"
+   ],
+   "why": "C2-I-017: A backtick run with no closing run of its length later in the same content opens nothing (C2-I-119): the run is text, and so is a `!`, `$` or `$$` glued before it. The scan goes on behind the run, so a shorter or longer run after it may open a span.",
+   "summary": "unclosed code span text, scan continues to strong",
+   "input": "see `unclosed *x*",
+   "options": {},
+   "expected": {
+    "html": "<p>see `unclosed <strong>x</strong></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "see `unclosed "
+       },
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-I-017"
+   ]
+  },
+  {
+   "id": "CC-064",
+   "clauses": [
+    "C2-I-017"
+   ],
+   "why": "C2-I-017: A backtick run with no closing run of its length later in the same content opens nothing (C2-I-119): the run is text, and so is a `!`, `$` or `$$` glued before it.",
+   "summary": "unclosed literal-text span keeps bang as text",
+   "input": "!`no closer *x*",
+   "options": {},
+   "expected": {
+    "html": "<p>!`no closer <strong>x</strong></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "!`no closer "
+       },
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-I-119"
+   ]
+  }
+ ]
+}

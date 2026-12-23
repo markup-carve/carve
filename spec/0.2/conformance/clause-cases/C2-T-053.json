@@ -1,0 +1,100 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1364",
+   "clauses": [
+    "C2-T-053"
+   ],
+   "why": "C2-T-053: `--output` (`-o`) on `render`, `fmt`, `import` and `flatten` takes a path and writes the product of the run to that file instead of standard output",
+   "summary": "render with o writes the HTML to the file",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "-o",
+    "out.html",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "",
+    "filesAfter": {
+     "out.html": {
+      "text": "<p>a</p>\n"
+     }
+    },
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1365",
+   "clauses": [
+    "C2-T-053"
+   ],
+   "why": "C2-T-053: `fmt` refuses it with `--write`, `--check` or `--diff`, and a run whose output path resolves to the path of a report flag, as C2-T-015 compares two report paths, is refused, both with the category `usage` before any input is read.",
+   "summary": "fmt refuses output with check",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--output",
+    "x.crv",
+    "--check",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "x.crv": null
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1366",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-053: a run whose output path resolves to the path of a report flag, as C2-T-015 compares two report paths, is refused",
+   "summary": "an output path that is also a report path is refused",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "-o",
+    "r.json",
+    "--report-losses",
+    "r.json",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "r.json": null
+    }
+   },
+   "from": []
+  }
+ ]
+}

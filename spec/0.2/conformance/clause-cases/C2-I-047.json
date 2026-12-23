@@ -1,0 +1,114 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+ "id": "CC-1469",
+ "clauses": [
+  "C2-I-047",
+  "C2-I-048",
+  "C2-W-146"
+ ],
+ "why": "C2-I-047: A delimiter can open when the character before it is not a word character and the character after it is not whitespace. C2-I-048: A delimiter can close when the character before it is not whitespace and the character after it is not a word character. C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+ "summary": "an escaped candidate opener takes no part and the next valid bare pair is reported",
+ "kind": "lint",
+ "input": "\\~foo ~bar~\n",
+ "options": {"upgrade": true},
+ "expected": {
+  "diagnostics": [
+   {
+    "code": "deprecated-bare-strike",
+    "line": 1,
+    "column": 7,
+    "severity": "warning",
+    "channel": "lint"
+   }
+  ]
+ },
+ "from": []
+},
+  {
+  "id": "CC-1470",
+ "clauses": [
+  "C2-I-047"
+ ],
+ "why": "Catalog deprecated-bare-strike: the opener can open by C2-I-047, stands next to no other `~`",
+ "summary": "a bare strike opener cannot be the second mark of a longer tilde run",
+ "kind": "lint",
+ "input": "~~a~\n",
+ "options": {},
+ "expected": {
+  "notReported": [
+   "deprecated-bare-strike"
+  ]
+ },
+  "from": []
+ },
+  {
+   "id": "CC-1731",
+   "clauses": [
+    "C2-I-047"
+   ],
+   "why": "Catalog djot-intraword-underscore: an opening `_` after an ASCII letter or digit ... and the next `_` not after whitespace and before an ASCII letter or digit, with no blank line between",
+   "summary": "an underscore after a non-ASCII letter opens no intraword pair",
+   "kind": "lint",
+   "input": "é_a_b\n",
+   "options": {
+    "rules": {
+     "djot-intraword-underscore": "on"
+    }
+   },
+   "expected": {
+    "notReported": [
+     "djot-intraword-underscore"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1732",
+   "clauses": [
+    "C2-I-047"
+   ],
+   "why": "Catalog djot-intraword-underscore: an opening `_` after an ASCII letter or digit ... and the next `_` not after whitespace and before an ASCII letter or digit, with no blank line between",
+   "summary": "an intraword underscore pair across a soft break is reported",
+   "kind": "lint",
+   "input": "a_b\nc_d\n",
+   "options": {
+    "rules": {
+     "djot-intraword-underscore": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "djot-intraword-underscore",
+      "line": 1,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8372",
+   "clauses": [
+    "C2-I-047",
+    "C2-I-051",
+    "C2-W-069",
+    "C2-W-088"
+   ],
+   "why": "C2-I-047: A delimiter can open when the character before it is not a word character and the character after it is not whitespace.",
+   "summary": "A delimiter can open after a code span (carve#8404)",
+   "kind": "format",
+   "input": "*`a`\\*x*",
+   "options": {},
+   "expected": {
+    "carve": "{*`a`*x*}\n"
+   },
+   "from": []
+  }
+ ]
+}

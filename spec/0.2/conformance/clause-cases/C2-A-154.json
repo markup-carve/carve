@@ -1,0 +1,60 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-356",
+   "clauses": [
+    "C2-A-154"
+   ],
+   "why": "C2-A-154: A container, a list, a description list and a table end after their closer when they have one, and otherwise after their last child that has a position. Each starts at its opening markup and ends at its closing markup also when its first or last child has no position. A block that carries a caption, a figure group and a table included, ends where its caption ends, and the caption spans from its caret to the end of its last line (C2-A-151).",
+   "summary": "fenced quote span reaches the closer after its last child",
+   "input": "::: >\nb\n:::",
+   "options": {},
+   "expected": {
+    "html": "<blockquote><p>b</p></blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "b",
+          "pos": {
+           "startLine": 2,
+           "endLine": 2,
+           "startColumn": 1,
+           "endColumn": 2,
+           "startOffset": 6,
+           "endOffset": 7
+          }
+         }
+        ],
+        "pos": {
+         "startLine": 2,
+         "endLine": 2,
+         "startColumn": 1,
+         "endColumn": 2,
+         "startOffset": 6,
+         "endOffset": 7
+        }
+       }
+      ],
+      "pos": {
+       "startLine": 1,
+       "endLine": 3,
+       "startColumn": 1,
+       "endColumn": 4,
+       "startOffset": 0,
+       "endOffset": 11
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1955",
+   "clauses": [
+    "C2-I-043",
+    "C2-I-055"
+   ],
+   "why": "Catalog djot-emphasis-underscore-braced: each underline node whose source starts with `{_`",
+   "summary": "braced emphasis with a slash is not reported",
+   "kind": "lint",
+   "input": "a {/b/} c\n",
+   "options": {
+    "rules": {
+     "djot-emphasis-underscore-braced": "on"
+    }
+   },
+   "expected": {
+    "notReported": [
+     "djot-emphasis-underscore-braced"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

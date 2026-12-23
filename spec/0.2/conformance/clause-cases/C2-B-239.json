@@ -1,0 +1,39 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2704",
+   "clauses": [
+    "C2-B-239"
+   ],
+   "why": "C2-B-239: A line that an open paragraph or stanza takes as a lazy line (C2-B-024), and a line of a line block, is text, in which the second colon starts no inline extension (C2-I-129).",
+   "summary": "a leaf extension line below paragraph text is a lazy line",
+   "kind": "render",
+   "input": "p\n::a[x]\n",
+   "options": {},
+   "expected": {
+    "html": "<p>p\n::a[x]</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "p"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "::a[x]"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

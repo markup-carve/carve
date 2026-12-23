@@ -1,0 +1,29 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2928",
+   "clauses": [
+    "C2-M-038"
+   ],
+   "why": "C2-M-038: So does each line feed in the `alt` of an image in it, reported in the same way.",
+   "summary": "the wrapped alt text of an image in a table cell is written on one line (carve#7516)",
+   "kind": "import",
+   "html": "<table><tr><th>h</th></tr><tr><td><img src=\"/o\" alt=\"a\nb\"></td></tr></table>",
+   "options": {},
+   "expected": {
+    "carve": "|= h |\n| ![a b](/o) |\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

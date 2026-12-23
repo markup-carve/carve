@@ -1,0 +1,126 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-440",
+   "clauses": [
+    "C2-X-009",
+    "C2-X-024"
+   ],
+   "why": "C2-X-009: The div matcher receives that name, the quoted title, the bracket label, parsed attributes and parsed body blocks, and also the claimed core node itself, read-only, and its source record (C2-X-024), which the extension node it makes may keep as its `source`. C2-X-024: A source transform carries a `source` record with `form`, `name`, canonical `body` text, and any quoted title or bracket label, plus the core node's attributes on the extension node.",
+   "summary": "the attributes of the claimed tabs div move to the extension node and stay out of the source body",
+   "kind": "parse",
+   "input": "{#t}\n:::: tabs\n::: tab \"A\"\nx\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.tabs",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "tabs": [
+        {
+         "type": "block_extension",
+         "name": "carve.tab",
+         "version": "1",
+         "children": [],
+         "slots": {
+          "title": [
+           {
+            "type": "text",
+            "value": "A"
+           }
+          ],
+          "body": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "x"
+             }
+            ]
+           }
+          ]
+         },
+         "fallback": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "strong",
+             "children": [
+              {
+               "type": "text",
+               "value": "A"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "x"
+            }
+           ]
+          }
+         ],
+         "source": {
+          "form": "div",
+          "name": "tab",
+          "title": "A",
+          "body": "x\n"
+         }
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "A"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "tabs",
+       "body": "::: tab \"A\"\nx\n:::\n"
+      },
+      "attrs": {
+       "id": "t"
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2225",
+   "clauses": [
+    "C2-H-213",
+    "C2-N-042"
+   ],
+   "why": "C2-H-213: A code include gives its child no line option of its own: the child carries the attribute line of the include (C2-N-042)",
+   "summary": "a code include with a lines selection adds no data-line-start",
+   "kind": "render",
+   "input": "{.line-numbers}\n{{ src.js @code:js @lines:2-3 }}\n",
+   "files": {
+    "src.js": {
+     "text": "l1\nl2\nl3\nl4\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<pre class=\"line-numbers\"><code class=\"language-js\">l2\nl3\n</code></pre>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2226",
+   "clauses": [
+    "C2-H-213"
+   ],
+   "why": "C2-H-213: `data-line-start=auto` is the text `auto`, no value of C2-H-212.",
+   "summary": "data-line-start=auto on a code include is written as the text auto",
+   "kind": "render",
+   "input": "{.line-numbers data-line-start=auto}\n{{ src.js @code:js @lines:2-3 }}\n",
+   "files": {
+    "src.js": {
+     "text": "l1\nl2\nl3\nl4\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<pre class=\"line-numbers\" data-line-start=\"auto\"><code class=\"language-js\">l2\nl3\n</code></pre>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

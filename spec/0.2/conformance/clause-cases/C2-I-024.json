@@ -1,0 +1,646 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-146",
+   "clauses": [
+    "C2-I-024"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "a comment takes the note closer",
+   "input": "^[a %% [x] c] d",
+   "options": {},
+   "expected": {
+    "html": "<p>^[a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[a"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "[x] c] d"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-147",
+   "clauses": [
+    "C2-I-024"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "a comment takes note closers even when code marks intervene",
+   "input": "^[a %% `]` c] d",
+   "options": {},
+   "expected": {
+    "html": "<p>^[a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[a"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "`]` c] d"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-148",
+   "clauses": [
+    "C2-I-024"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "a comment takes the note closer inside a quote",
+   "input": "> ^[a %% c] d",
+   "options": {},
+   "expected": {
+    "html": "<blockquote><p>^[a</p></blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "^[a"
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "c] d"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-149",
+   "clauses": [
+    "C2-I-024",
+    "C2-B-169"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "a comment takes the note closer inside a table cell",
+   "input": "| ^[a %% c] d | e |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>^[a</td><td>e</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "^[a"
+               },
+               {
+                "type": "comment",
+                "form": "line",
+                "value": "c] d"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "e"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-150",
+   "clauses": [
+    "C2-I-024"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "a comment takes the note closer inside a heading",
+   "input": "# h ^[a %% c] d",
+   "options": {},
+   "expected": {
+    "html": "<section id=\"h-a\">\n  <h1>h ^[a</h1>\n</section>",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "h ^[a"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "c] d"
+       }
+      ],
+      "generatedId": "h-a"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-151",
+   "clauses": [
+    "C2-I-024"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "a comment takes the note and delimiter closers",
+   "input": "^[*a %% c*] d",
+   "options": {},
+   "expected": {
+    "html": "<p>^[*a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[*a"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "c*] d"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-152",
+   "clauses": [
+    "C2-I-024",
+    "C2-I-089"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "a comment takes every nested note closer on its line",
+   "input": "^[a ^[b %% c] d] e",
+   "options": {},
+   "expected": {
+    "html": "<p>^[a ^[b</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[a ^[b"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "c] d] e"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-153",
+   "clauses": [
+    "C2-I-024"
+   ],
+   "why": "C2-I-024: A form that is open at the comment stays open: a matching closer on a later line of the same paragraph closes it, and an opener that never closes is text.",
+   "summary": "where the note closes on a later line the comment takes the rest of its line",
+   "input": "^[a %% c\nd] e",
+   "options": {},
+   "expected": {
+    "html": "<p><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> e</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>a\nd<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_footnote",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "c"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "d"
+         }
+        ],
+        "number": 1
+       },
+       {
+        "type": "text",
+        "value": " e"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-316",
+   "clauses": [
+    "C2-I-024"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "a comment takes the link text closer",
+   "input": "[a %% c] d",
+   "options": {},
+   "expected": {
+    "html": "<p>[a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "[a"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "c] d"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-317",
+   "clauses": [
+    "C2-I-024",
+    "C2-I-094"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "a comment takes the extension closer",
+   "input": ":foo[a %% c] d",
+   "options": {},
+   "expected": {
+    "html": "<p>:foo[a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": ":foo[a"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "c] d"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-318",
+   "clauses": [
+    "C2-I-024",
+    "C2-I-055"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "a comment takes the braced span closer",
+   "input": "{_a %% b_} y",
+   "options": {},
+   "expected": {
+    "html": "<p>{_a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "{_a"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "b_} y"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-320",
+   "clauses": [
+    "C2-I-024"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "a comment takes nested bracket and braced closers",
+   "input": "[a {_b %% c] d_} e",
+   "options": {},
+   "expected": {
+    "html": "<p>[a {_b</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "[a {_b"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "c] d_} e"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1208",
+   "clauses": [
+    "C2-I-024"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included. C2-I-024: A form that is open at the comment stays open: a matching closer on a later line of the same paragraph closes it, and an opener that never closes is text.",
+   "summary": "braced span closes on a later line after a comment takes the first closer",
+   "kind": "render",
+   "input": "{_a %% note_}\nb_}",
+   "options": {},
+   "expected": {
+    "html": "<p><u>a\nb</u></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "underline",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "note_}"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8614",
+   "clauses": [
+    "C2-I-024",
+    "C2-I-074"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included. C2-I-074: A `!` glued before a bracket pair that forms an inline link or a reference makes an image.",
+   "summary": "a backtick in a comment behind an open image pairs with none on the next line (carve-rs#6171)",
+   "input": "![ %%`\n^[`![[][^ %%][]^[\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![\n^[`![[][^</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "!["
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "`"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "^[`![[][^"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "][]^["
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8615",
+   "clauses": [
+    "C2-I-024",
+    "C2-I-074",
+    "C2-I-087"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included. C2-I-074: A `!` glued before a bracket pair that forms an inline link or a reference makes an image.",
+   "summary": "a footnote reference below a comment behind an open image (carve-rs#6171)",
+   "input": "![^[[ %%``]`\n[^ x%`]\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![^[[\n[^x%`]</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "![^[["
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "``]`"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "footnote_ref",
+        "key": "x%`",
+        "namespace": "footnote"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8616",
+   "clauses": [
+    "C2-I-024",
+    "C2-I-074",
+    "C2-I-089"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included. C2-I-074: A `!` glued before a bracket pair that forms an inline link or a reference makes an image.",
+   "summary": "a comment behind an open image closes no note, so the note tried on the next line holds no reference (carve-rs#6171)",
+   "input": "![^[ %%]\n[[][^[ x%]]]\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![^[\n[[][^[ x%]]]</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "![^["
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "]"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "[[][^[ x%]]]"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8640",
+   "clauses": [
+    "C2-I-024",
+    "C2-I-074"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "an image inside an image that forms in one pass only (carve-js#6754)",
+   "input": "![[^a %%]\n![b %%](v)\n](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p><img src=\"u\" alt=\"[^a %%]\n![b %%](v)\n\"></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "u",
+        "alt": "[^a %%]\n![b %%](v)\n"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8660",
+   "clauses": [
+    "C2-I-024",
+    "C2-I-074"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included. C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "many comments behind open images leave the image above them as it is (#8563)",
+   "kind": "render",
+   "input": "x ^[![a [^x %% [b] c] d](u)]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\nx ![ %% ]\n[z](v)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x <a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>\nx ![\nx ![\nx ![\nx ![\nx ![\nx ![\nx ![\nx ![\nx ![\n<a href=\"v\">z</a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p><img src=\"u\" alt=\"a [^x %% [b] c] d\"><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  }
+ ]
+}

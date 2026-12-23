@@ -1,0 +1,80 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+ "id": "CC-3033",
+ "clauses": [
+  "C2-A-228"
+ ],
+ "why": "C2-A-228: The core HTML renderer writes nothing for it, and the Carve writer ignores it without reporting a loss, as it does for `data` (C2-A-193).",
+ "summary": "HTML rendering ignores the node id",
+ "kind": "render",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "id": "p-17",
+    "children": [
+     {
+      "type": "text",
+      "value": "First."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "html": "<p>First.</p>"
+ },
+ "from": []
+},
+  {
+  "id": "CC-3322",
+  "clauses": [
+   "C2-A-228"
+  ],
+  "why": "C2-A-228: The core HTML renderer writes nothing for it, and the Carve writer ignores it without reporting a loss, as it does for `data` (C2-A-193).",
+  "summary": "the Carve writer ignores node ids and reports no loss",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "heading",
+     "level": 1,
+     "id": "h-1",
+     "children": [
+      {
+       "type": "text",
+       "value": "Title",
+       "id": "t-1"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "id": "p-1",
+     "children": [
+      {
+       "type": "text",
+       "value": "Body."
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "= Title\n\nBody.\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
+ ]
+}

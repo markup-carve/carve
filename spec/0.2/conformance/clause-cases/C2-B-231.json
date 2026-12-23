@@ -1,0 +1,53 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1597",
+   "clauses": [
+    "C2-B-231"
+   ],
+   "why": "C2-B-231: The keys `carve` and `carve-version` declare the document version only when read from the line-1 frontmatter block.",
+   "summary": "typed metadata: version later",
+   "input": "a\n\n---yaml\ncarve: 9.9\n---\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "carve: 9.9\n"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1604",
+   "clauses": [
+    "C2-B-231"
+   ],
+   "why": "C2-B-231: The keys `carve` and `carve-version` declare the document version only when read from the line-1 frontmatter block.",
+   "summary": "typed metadata: later version ignored",
+   "kind": "lint",
+   "input": "a\n\n---yaml\ncarve: 9.9\n---\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "carve-version-unsupported"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

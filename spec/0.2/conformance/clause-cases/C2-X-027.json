@@ -1,0 +1,431 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-460",
+   "clauses": [
+    "C2-X-027"
+   ],
+   "why": "C2-X-027: A Carve writer with a source record writes the canonical `:name[body]`, `::name[body]`, colon-run div or fenced code block form under C2-W-039 and C2-W-040",
+   "summary": "the tabs tree is written back as the colon-run div of its source record",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.tab",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     },
+     {
+      "name": "carve.tabs",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "tabs"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.tabs",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "tabs": [
+        {
+         "type": "block_extension",
+         "name": "carve.tab",
+         "version": "1",
+         "children": [],
+         "slots": {
+          "title": [
+           {
+            "type": "text",
+            "value": "Install"
+           }
+          ],
+          "body": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "Run setup."
+             }
+            ]
+           }
+          ]
+         },
+         "fallback": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "strong",
+             "children": [
+              {
+               "type": "text",
+               "value": "Install"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "Run setup."
+            }
+           ]
+          }
+         ],
+         "source": {
+          "form": "div",
+          "name": "tab",
+          "title": "Install",
+          "body": "Run setup.\n"
+         }
+        },
+        {
+         "type": "block_extension",
+         "name": "carve.tab",
+         "version": "1",
+         "children": [],
+         "slots": {
+          "title": [
+           {
+            "type": "text",
+            "value": "Use"
+           }
+          ],
+          "body": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "Open the app."
+             }
+            ]
+           }
+          ]
+         },
+         "fallback": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "strong",
+             "children": [
+              {
+               "type": "text",
+               "value": "Use"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "Open the app."
+            }
+           ]
+          }
+         ],
+         "source": {
+          "form": "div",
+          "name": "tab",
+          "title": "Use",
+          "body": "Open the app.\n"
+         }
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "Install"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "Run setup."
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "Use"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "Open the app."
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "tabs",
+       "body": "::: tab \"Install\"\nRun setup.\n:::\n\n::: tab \"Use\"\nOpen the app.\n:::\n"
+      }
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "carve": ":::: tabs\n::: tab \"Install\"\nRun setup.\n:::\n\n::: tab \"Use\"\nOpen the app.\n:::\n::::\n",
+    "notReported": [
+     "structure-unspellable"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-461",
+   "clauses": [
+    "C2-X-027"
+   ],
+   "why": "C2-X-027: writes the extension node's attributes in the core attribute form.",
+   "summary": "the id of a tabs node is written as an attribute line above the div",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.tab",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     },
+     {
+      "name": "carve.tabs",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "tabs"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.tabs",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "tabs": [
+        {
+         "type": "block_extension",
+         "name": "carve.tab",
+         "version": "1",
+         "children": [],
+         "slots": {
+          "title": [
+           {
+            "type": "text",
+            "value": "A"
+           }
+          ],
+          "body": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "x"
+             }
+            ]
+           }
+          ]
+         },
+         "fallback": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "strong",
+             "children": [
+              {
+               "type": "text",
+               "value": "A"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "x"
+            }
+           ]
+          }
+         ],
+         "source": {
+          "form": "div",
+          "name": "tab",
+          "title": "A",
+          "body": "x\n"
+         }
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "A"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "tabs",
+       "body": "::: tab \"A\"\nx\n:::\n"
+      },
+      "attrs": {
+       "id": "t"
+      }
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "carve": "{#t}\n:::: tabs\n::: tab \"A\"\nx\n:::\n::::\n",
+    "notReported": [
+     "structure-unspellable"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2966",
+   "clauses": [
+    "C2-X-027"
+   ],
+   "why": "C2-X-027: A Carve writer with a source record writes the canonical `:name[body]`, `::name[body]`, colon-run div or fenced code block form under C2-W-039 and C2-W-040",
+   "summary": "a claimed div with no content is written as the empty div (carve#7558)",
+   "kind": "format",
+   "input": "::: details \"More\"\n\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "carve": "::: details \"More\"\n\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8528",
+   "clauses": [
+    "C2-X-027"
+   ],
+   "why": "C2-X-027: writes the extension node's attributes in the core attribute form.",
+   "summary": "the empty language of a claimed fence is written above it without a loss (carve#8434)",
+   "kind": "format",
+   "input": "{:}\n```math\n```\n^ x\n",
+   "options": {
+    "extensions": [
+     "carve.mathBlock"
+    ]
+   },
+   "expected": {
+    "carve": "{:}\n```math\n```\n^ x\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8530",
+   "clauses": [
+    "C2-X-027"
+   ],
+   "why": "C2-X-027: writes the extension node's attributes in the core attribute form.",
+   "summary": "the empty language of a claimed div is written above it (carve#8434)",
+   "kind": "format",
+   "input": "{:}\n::: details\n\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "carve": "{:}\n::: details\n\n:::\n"
+   },
+   "from": []
+  }
+ ]
+}

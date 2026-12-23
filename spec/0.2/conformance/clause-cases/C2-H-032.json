@@ -1,0 +1,59 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1317",
+   "clauses": [
+    "C2-H-032",
+    "C2-H-177"
+   ],
+   "why": "C2-H-032: These are the children of the tree, not their degraded forms (C2-H-165, C2-H-177): a table child gives no text also where the profile writes it as a paragraph, and a heading child gives its plain text without the `#` of its degraded form, so the label does not change with the profile.",
+   "summary": "a degraded table child of a task item gives no label text",
+   "kind": "render",
+   "input": "- [ ] | a |\n\n  after\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"after\"> a\n    <p>after</p>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1318",
+   "clauses": [
+    "C2-H-032",
+    "C2-H-143"
+   ],
+   "why": "C2-H-032: These are the children of the tree, not their degraded forms (C2-H-165, C2-H-177): a table child gives no text also where the profile writes it as a paragraph, and a heading child gives its plain text without the `#` of its degraded form, so the label does not change with the profile.",
+   "summary": "a degraded heading child of a task item gives its text without the mark",
+   "kind": "render",
+   "input": "- [ ] # h\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"h\"> # h</li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+ "id": "CC-3053",
+ "clauses": [
+  "C2-H-032",
+  "C2-H-174",
+  "C2-H-143"
+ ],
+ "why": "C2-H-032: when that text is empty or consists only of whitespace, C2-H-174 supplies TEXT. C2-H-174: If that text is empty or consists only of whitespace, the name is the `labels.task` string, whose English default is `Task`.",
+ "summary": "a hard-break-only paragraph is whitespace-only, so the task gets the fallback name (#6928)",
+ "kind": "render",
+ "input": "- [ ] \\\n  %% hidden",
+ "options": {},
+ "expected": {
+  "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"Task\"> </li>\n</ul>"
+ },
+ "from": []
+}
+ ]
+}

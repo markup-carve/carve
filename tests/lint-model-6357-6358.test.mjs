@@ -1,10 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
 const model = JSON.parse(readFileSync(new URL('../spec/0.2/data/lint-model.json', import.meta.url), 'utf8'))
 const catalog = JSON.parse(readFileSync(new URL('../spec/0.2/data/lint-rules.json', import.meta.url), 'utf8'))
-const cases = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/clause-cases.json', import.meta.url), 'utf8')).cases
+const cases = readClauseCases()
 
 test('legacy continuation notices exclude effective plus forms', () => {
   const row = catalog.rules.find(({ id }) => id === 'deprecated-continuation-marker')

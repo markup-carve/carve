@@ -1,0 +1,460 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-140",
+   "clauses": [
+    "C2-B-123",
+    "C2-H-043"
+   ],
+   "why": "C2-B-123: A comment block there is hidden (C2-B-112), adds no line and ends no stanza, as in 0.1.",
+   "summary": "a line block that holds only a comment block writes no stanza",
+   "input": "::: |\n%%%\nx\n%%%\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "comment",
+        "form": "block",
+        "value": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-141",
+   "clauses": [
+    "C2-B-123"
+   ],
+   "why": "C2-B-123: A comment block there is hidden (C2-B-112), adds no line and ends no stanza, as in 0.1.",
+   "summary": "a comment block in a quoted line block hides its lines",
+   "input": "> ::: |\n> a\n> %%%\n> h\n> %%%\n> b\n> :::",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <div class=\"line-block\">\n    <p>a<br>\nb</p>\n  </div>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "line_block",
+        "children": [
+         {
+          "type": "line",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         },
+         {
+          "type": "comment",
+          "form": "block",
+          "value": "h"
+         },
+         {
+          "type": "line",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-142",
+   "clauses": [
+    "C2-B-123"
+   ],
+   "why": "C2-B-123: A comment block there is hidden (C2-B-112), adds no line and ends no stanza, as in 0.1.",
+   "summary": "an indented comment block in a line block is a comment too",
+   "input": "::: |\na\n  %%%\nhidden\n  %%%\nb\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>a<br>\nb</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "comment",
+        "form": "block",
+        "value": "hidden"
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-143",
+   "clauses": [
+    "C2-B-123",
+    "C2-B-111"
+   ],
+   "why": "C2-B-123: A comment block there is hidden (C2-B-112), adds no line and ends no stanza, as in 0.1.",
+   "summary": "an unclosed comment block in a line block ends with the line block",
+   "input": "::: |\na\n%%%\nhidden\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>a</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "comment",
+        "form": "block",
+        "value": "hidden"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-144",
+   "clauses": [
+    "C2-B-123",
+    "C2-B-131"
+   ],
+   "why": "C2-B-123: A comment block there is hidden (C2-B-112), adds no line and ends no stanza, as in 0.1.",
+   "summary": "a comment block between two stanzas adds none",
+   "input": "::: |\na\n\n%%%\nh\n%%%\n\nb\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>a</p>\n  <p>b</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": []
+       },
+       {
+        "type": "comment",
+        "form": "block",
+        "value": "h"
+       },
+       {
+        "type": "line",
+        "children": []
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-691",
+   "clauses": [
+    "C2-B-123",
+    "C2-B-135"
+   ],
+   "why": "C2-B-123: The body of a line block is one leaf that recognizes only prefixes, the closer and a comment block (C2-B-108): every other line is a line of text. C2-B-135: In the body of a line block a line comment `%%` is text, and `comment-line-in-line-block` reports it.",
+   "summary": "a line comment as the only line of a line block is reported",
+   "kind": "lint",
+   "input": "::: |\n%% a\n:::\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-line-in-line-block",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-692",
+   "clauses": [
+    "C2-B-123",
+    "C2-B-135"
+   ],
+   "why": "C2-B-123: The body of a line block is one leaf that recognizes only prefixes, the closer and a comment block (C2-B-108): every other line is a line of text. C2-B-135: In the body of a line block a line comment `%%` is text, and `comment-line-in-line-block` reports it.",
+   "summary": "a line of a line block that starts with one percent sign is not reported",
+   "kind": "lint",
+   "input": "::: |\n% a\n:::\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-line-in-line-block"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8305",
+   "clauses": [
+    "C2-B-123",
+    "C2-A-069",
+    "C2-B-024",
+    "C2-B-135",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "stanza code with a percent-prefixed body line keeps its breaks and reports only the code node (carve#8334)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><code>a\n%% c\nb</code></p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n`a\n%% c\nb`\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8306",
+   "clauses": [
+    "C2-B-123",
+    "C2-A-069",
+    "C2-B-024",
+    "C2-B-135",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "stanza code with one line feed keeps its breaks and reports only the code node (carve#8334)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><code>a\nb</code></p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n`a\nb`\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8307",
+   "clauses": [
+    "C2-B-123",
+    "C2-A-069",
+    "C2-B-024",
+    "C2-B-135",
+    "C2-W-124",
+    "C2-W-031"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "quoted stanza keeps the quote mark on a percent line (carve#8338)",
+   "kind": "import",
+   "html": "<blockquote><div class=\"line-block\" data-carve-line-block=\"\"><p><code>a\n%% c\nb</code></p></div></blockquote>",
+   "options": {},
+   "expected": {
+    "carve": "> ::: |\n> `a\n> %% c\n> b`\n> :::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8308",
+   "clauses": [
+    "C2-B-123",
+    "C2-A-069",
+    "C2-B-024",
+    "C2-B-135",
+    "C2-W-124",
+    "C2-W-024"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "item stanza keeps the content column on a percent line (carve#8338)",
+   "kind": "import",
+   "html": "<ul><li><div class=\"line-block\" data-carve-line-block=\"\"><p><code>a\n%% c\nb</code></p></div></li></ul>",
+   "options": {},
+   "expected": {
+    "carve": "- ::: |\n  `a\n  %% c\n  b`\n  :::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8309",
+   "clauses": [
+    "C2-B-123",
+    "C2-A-069",
+    "C2-B-024",
+    "C2-B-135",
+    "C2-W-124",
+    "C2-W-031",
+    "C2-W-024"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "a blank stanza line inside a quoted item keeps a bare quote mark (carve#8338)",
+   "kind": "import",
+   "html": "<blockquote><ul><li><div class=\"line-block\" data-carve-line-block=\"\"><p><code>a\n\nb</code></p></div></li></ul></blockquote>",
+   "options": {},
+   "expected": {
+    "carve": "> - ::: |\n>   `a\n>\n>   b`\n>   :::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8310",
+   "clauses": [
+    "C2-B-123",
+    "C2-A-069",
+    "C2-B-024",
+    "C2-B-135",
+    "C2-W-124",
+    "C2-W-031"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "quoted stanza math reports the lost span inside emphasis (carve#8341)",
+   "kind": "import",
+   "html": "<blockquote><div class=\"line-block\" data-carve-line-block=\"\"><p><em><span class=\"math inline\">\\(c\nd\\)</span></em></p></div></blockquote>",
+   "options": {},
+   "expected": {
+    "carve": "> ::: |\n> /$`c\n> d`/\n> :::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8311",
+   "clauses": [
+    "C2-B-123",
+    "C2-A-069",
+    "C2-B-024",
+    "C2-B-135",
+    "C2-W-124",
+    "C2-W-031",
+    "C2-W-024"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "a blank math continuation in a quoted item keeps a bare quote mark (carve#8341)",
+   "kind": "import",
+   "html": "<blockquote><ul><li><div class=\"line-block\" data-carve-line-block=\"\"><p><em><span class=\"math inline\">\\(a\n\nb\\)</span></em></p></div></li></ul></blockquote>",
+   "options": {},
+   "expected": {
+    "carve": "> - ::: |\n>   /$`a\n>\n>   b`/\n>   :::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

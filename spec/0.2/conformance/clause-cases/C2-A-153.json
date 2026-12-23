@@ -1,0 +1,70 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-355",
+   "clauses": [
+    "C2-A-153"
+   ],
+   "why": "C2-A-153: A break that a parser makes from a plain line ending, with no backslash in the source, has a span: the spaces and tabs that C2-I-002 drops before the line ending and no line comment owns (C2-A-151), and the line ending itself. It starts directly after the last kept character of its line, so for `a`, two spaces, a line feed and `b` the soft break spans offsets 1 to 4. A hard break spans the same and its backslash (C2-A-152). It is not among the nodes that omit `pos`.",
+   "summary": "soft break span includes the two dropped spaces and line feed",
+   "input": "a  \nb",
+   "options": {},
+   "expected": {
+    "html": "<p>a\nb</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "pos": {
+         "startLine": 1,
+         "endLine": 1,
+         "startColumn": 1,
+         "endColumn": 2,
+         "startOffset": 0,
+         "endOffset": 1
+        }
+       },
+       {
+        "type": "soft_break",
+        "pos": {
+         "startLine": 1,
+         "endLine": 2,
+         "startColumn": 2,
+         "endColumn": 1,
+         "startOffset": 1,
+         "endOffset": 4
+        }
+       },
+       {
+        "type": "text",
+        "value": "b",
+        "pos": {
+         "startLine": 2,
+         "endLine": 2,
+         "startColumn": 1,
+         "endColumn": 2,
+         "startOffset": 4,
+         "endOffset": 5
+        }
+       }
+      ],
+      "pos": {
+       "startLine": 1,
+       "endLine": 2,
+       "startColumn": 1,
+       "endColumn": 2,
+       "startOffset": 0,
+       "endOffset": 5
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

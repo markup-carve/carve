@@ -1,0 +1,30 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-451",
+   "clauses": [
+    "C2-X-033",
+    "C2-X-043",
+    "C2-X-048"
+   ],
+   "why": "C2-X-033: A host registers a renderer by qualified name and version. C2-X-043: The tabs renderer writes one radio input, one linked label and one panel per item of `tabs` in order, with the input of the selected tab (C2-X-056) checked. C2-X-048: The tabs renderer gives each radio input a unique document-scoped id and links its label to that id.",
+   "summary": "the standard tabs renderer writes inputs, linked labels and panels",
+   "kind": "render",
+   "input": ":::: tabs\n::: tab \"Install\"\nRun setup.\n:::\n\n::: tab \"Use\"\nOpen the app.\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": "standard"
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\">Install</label><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-1\"><label for=\"tabs-1-1\">Use</label><div class=\"tab-panel\" role=\"group\" aria-label=\"Install\"><p>Run setup.</p></div><div class=\"tab-panel\" role=\"group\" aria-label=\"Use\"><p>Open the app.</p></div></div>"
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8680",
+   "clauses": [
+    "C2-W-070",
+    "C2-X-064"
+   ],
+   "why": "C2-W-070: An emphasis or strong node with an ancestor or a descendant of its own kind is written in the braced form. C2-X-064: The `carve.spoiler` node holds the bracket content in `children`",
+   "summary": "a strong around a recorded spoiler that holds a strong is braced (carve-php#7689)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.spoiler",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "inline_extension",
+          "name": "carve.spoiler",
+          "version": "1",
+          "children": [
+           {
+            "type": "strong",
+            "children": [
+             {
+              "type": "text",
+              "value": "b"
+             }
+            ]
+           }
+          ],
+          "fallback": [
+           {
+            "type": "strong",
+            "children": [
+             {
+              "type": "text",
+              "value": "b"
+             }
+            ]
+           }
+          ],
+          "source": {
+           "form": "inline",
+           "name": "spoiler",
+           "body": "*b*"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.spoiler"
+    ]
+   },
+   "expected": {
+    "carve": "{*:spoiler[*b*]*}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

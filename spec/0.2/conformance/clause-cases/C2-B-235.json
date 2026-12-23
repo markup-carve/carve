@@ -1,0 +1,375 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2013",
+   "clauses": [
+    "C2-B-235",
+    "C2-B-015"
+   ],
+   "why": "C2-B-235: Inside a div, a list marker indented past a marker is interrupter (b) only when that marker is the marker of an item, a description or a footnote body opened inside the div; the markers of the containers around the div do not count",
+   "summary": "a bullet indented past the item's marker but inside a div in the item is a lazy line of the div's paragraph",
+   "kind": "render",
+   "input": "- ::::\n  x\n - y\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <div>\n      <p>x\n- y</p>\n    </div>\n  </li>\n</ul>",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "type": "text",
+              "value": "x"
+             },
+             {
+              "type": "soft_break"
+             },
+             {
+              "type": "text",
+              "value": "- y"
+             }
+            ],
+            "type": "paragraph"
+           }
+          ],
+          "type": "div"
+         }
+        ],
+        "type": "list_item"
+       }
+      ],
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "spacing": "tight",
+      "type": "list"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2014",
+   "clauses": [
+    "C2-B-235",
+    "C2-B-015"
+   ],
+   "why": "C2-B-235: Inside a div, a list marker indented past a marker is interrupter (b) only when that marker is the marker of an item, a description or a footnote body opened inside the div; the markers of the containers around the div do not count",
+   "summary": "a bullet indented past the item's marker but not past the mark of a description in a div is a lazy line of the description",
+   "kind": "render",
+   "input": "- ::::\n  :: t\n  : x\n - y\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <div>\n      <dl>\n        <dt>t</dt>\n        <dd>x\n- y</dd>\n      </dl>\n    </div>\n  </li>\n</ul>",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "t"
+               }
+              ],
+              "type": "definition_term"
+             },
+             {
+              "children": [
+               {
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "x"
+                 },
+                 {
+                  "type": "soft_break"
+                 },
+                 {
+                  "type": "text",
+                  "value": "- y"
+                 }
+                ],
+                "type": "paragraph"
+               }
+              ],
+              "type": "definition_description"
+             }
+            ],
+            "type": "definition_list"
+           }
+          ],
+          "type": "div"
+         }
+        ],
+        "type": "list_item"
+       }
+      ],
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "spacing": "tight",
+      "type": "list"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2015",
+   "clauses": [
+    "C2-B-235",
+    "C2-B-015"
+   ],
+   "why": "C2-B-235: Inside a div, a list marker indented past a marker is interrupter (b) only when that marker is the marker of an item, a description or a footnote body opened inside the div; the markers of the containers around the div do not count",
+   "summary": "one level deeper: a bullet past the outer description's mark but not past the mark of the description inside the div is a lazy line",
+   "kind": "render",
+   "input": "- :: t\n  : ::::\n    :: u\n    : x\n   - y\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <dl>\n      <dt>t</dt>\n      <dd>\n        <div>\n          <dl>\n            <dt>u</dt>\n            <dd>x\n- y</dd>\n          </dl>\n        </div>\n      </dd>\n    </dl>\n  </li>\n</ul>",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "type": "text",
+              "value": "t"
+             }
+            ],
+            "type": "definition_term"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "children": [
+                 {
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "u"
+                   }
+                  ],
+                  "type": "definition_term"
+                 },
+                 {
+                  "children": [
+                   {
+                    "children": [
+                     {
+                      "type": "text",
+                      "value": "x"
+                     },
+                     {
+                      "type": "soft_break"
+                     },
+                     {
+                      "type": "text",
+                      "value": "- y"
+                     }
+                    ],
+                    "type": "paragraph"
+                   }
+                  ],
+                  "type": "definition_description"
+                 }
+                ],
+                "type": "definition_list"
+               }
+              ],
+              "type": "div"
+             }
+            ],
+            "type": "definition_description"
+           }
+          ],
+          "type": "definition_list"
+         }
+        ],
+        "type": "list_item"
+       }
+      ],
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "spacing": "tight",
+      "type": "list"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2016",
+   "clauses": [
+    "C2-B-235",
+    "C2-B-015"
+   ],
+   "why": "C2-B-235: Inside a div, a list marker indented past a marker is interrupter (b) only when that marker is the marker of an item, a description or a footnote body opened inside the div; the markers of the containers around the div do not count",
+   "summary": "a bullet indented past the mark of a description opened inside the div opens a list in the description",
+   "kind": "render",
+   "input": "- ::::\n  :: t\n  : x\n   - y\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <div>\n      <dl>\n        <dt>t</dt>\n        <dd>\n          <p>x</p>\n          <ul>\n            <li>y</li>\n          </ul>\n        </dd>\n      </dl>\n    </div>\n  </li>\n</ul>",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "t"
+               }
+              ],
+              "type": "definition_term"
+             },
+             {
+              "children": [
+               {
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "x"
+                 }
+                ],
+                "type": "paragraph"
+               },
+               {
+                "children": [
+                 {
+                  "children": [
+                   {
+                    "children": [
+                     {
+                      "type": "text",
+                      "value": "y"
+                     }
+                    ],
+                    "type": "paragraph"
+                   }
+                  ],
+                  "type": "list_item"
+                 }
+                ],
+                "marker": {
+                 "char": "-",
+                 "kind": "bullet"
+                },
+                "spacing": "tight",
+                "type": "list"
+               }
+              ],
+              "type": "definition_description"
+             }
+            ],
+            "type": "definition_list"
+           }
+          ],
+          "type": "div"
+         }
+        ],
+        "type": "list_item"
+       }
+      ],
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "spacing": "tight",
+      "type": "list"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2135",
+   "clauses": [
+    "C2-B-235",
+    "C2-B-015",
+    "C2-B-234"
+   ],
+   "why": "C2-B-235: Inside a div, a list marker indented past a marker is interrupter (b) only when that marker is the marker of an item, a description or a footnote body opened inside the div; the markers of the containers around the div do not count, as C2-B-020 limits interrupters (b) and (c) for quotes. C2-B-015: A marker indented past an item's, description's or footnote body's marker (inside a div, one opened in the div, C2-B-235), and not between the columns of two open lists (C2-B-055), opens a nested list without a blank line only when it is a bullet, a bare dot or an ordered marker of value 1.",
+   "summary": "near miss: a bullet below a term in a div inside an item stays term text, since the item marker outside the div does not count",
+   "kind": "render",
+   "input": "- ::::\n  :: t\n     - x\n  ::::\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <div>\n      <dl>\n        <dt>t\n- x</dt>\n      </dl>\n    </div>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "div",
+          "children": [
+           {
+            "type": "definition_list",
+            "children": [
+             {
+              "type": "definition_term",
+              "children": [
+               {
+                "type": "text",
+                "value": "t"
+               },
+               {
+                "type": "soft_break"
+               },
+               {
+                "type": "text",
+                "value": "- x"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8244",
+   "clauses": [
+    "C2-B-118"
+   ],
+   "why": "C2-B-118: A backtick run whose info string holds a backtick is not an opener.",
+   "summary": "a backtick in an attribute value leaves no opener (carve#7275)",
+   "kind": "render",
+   "input": "```js {k=\"`\"}\na",
+   "options": {},
+   "expected": {
+    "html": "<p>```js {k=\"`\"}\na</p>",
+    "diagnostics": []
+   },
+   "from": []
+  }
+ ]
+}

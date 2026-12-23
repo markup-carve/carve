@@ -1,0 +1,110 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-641",
+   "clauses": [
+    "C2-N-047",
+    "C2-A-148"
+   ],
+   "why": "C2-N-047: A requested name that the first head record lacks or holds twice leaves the include unexpanded with `include-cols-invalid` C2-A-148: A block that took attribute lines (C2-B-091) starts at the first of them.",
+   "summary": "a column name the head lacks is reported",
+   "kind": "parse",
+   "input": "{table}\n{{ a.csv @cols:\"Z\" @code:csv }}",
+   "files": {
+    "a.csv": {
+     "text": "Name,Price\nA,1\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-cols-invalid",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-642",
+   "clauses": [
+    "C2-N-047",
+    "C2-A-148"
+   ],
+   "why": "C2-N-047: A requested name that the first head record lacks or holds twice leaves the include unexpanded with `include-cols-invalid` C2-A-148: A block that took attribute lines (C2-B-091) starts at the first of them.",
+   "summary": "a column name the head holds once is not reported",
+   "kind": "parse",
+   "input": "{table}\n{{ a.csv @cols:\"Price\" @code:csv }}",
+   "files": {
+    "a.csv": {
+     "text": "Name,Price\nA,1\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-cols-invalid"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-643",
+   "clauses": [
+    "C2-N-047",
+    "C2-A-148"
+   ],
+   "why": "C2-N-047: and a name requested twice with `include-cols-duplicate` C2-A-148: A block that took attribute lines (C2-B-091) starts at the first of them.",
+   "summary": "a column name requested twice is reported",
+   "kind": "parse",
+   "input": "{table}\n{{ a.csv @cols:\"Price,Price\" @code:csv }}",
+   "files": {
+    "a.csv": {
+     "text": "Name,Price\nA,1\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-cols-duplicate",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-644",
+   "clauses": [
+    "C2-N-047",
+    "C2-A-148"
+   ],
+   "why": "C2-N-047: and a name requested twice with `include-cols-duplicate` C2-A-148: A block that took attribute lines (C2-B-091) starts at the first of them.",
+   "summary": "two different column names are not reported",
+   "kind": "parse",
+   "input": "{table}\n{{ a.csv @cols:\"Price,Name\" @code:csv }}",
+   "files": {
+    "a.csv": {
+     "text": "Name,Price\nA,1\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-cols-duplicate"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

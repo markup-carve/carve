@@ -1,0 +1,79 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8345",
+   "clauses": [
+    "C2-H-006",
+    "C2-H-165"
+   ],
+   "why": "C2-H-006: A quote whose only visible child is one paragraph without a caption is written on one line: `<blockquote><p>q</p></blockquote>`.",
+   "summary": "A div degraded to nothing leaves one visible paragraph in the quote (carve-php#7585).",
+   "input": "> x\n> :::\n> :::\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote><p>x</p></blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       },
+       {
+        "type": "div",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8402",
+   "clauses": [
+    "C2-H-006",
+    "C2-H-165"
+   ],
+   "why": "C2-H-006: A quote whose only visible child is one paragraph without a caption is written on one line: `<blockquote><p>q</p></blockquote>`. C2-H-165: A block that carries a caption writes it after its degraded form, as one more paragraph of its plain text ... A node that leaves no text is dropped.",
+   "summary": "an empty captioned code block degrades to its caption, and the quote is written on one line (carve-rs#6129)",
+   "kind": "render",
+   "input": "> ```js\n> \n> ```\n> ^ Cap\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote><p>Cap</p></blockquote>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8403",
+   "clauses": [
+    "C2-H-006",
+    "C2-H-165"
+   ],
+   "why": "C2-H-006: A quote whose only visible child is one paragraph without a caption is written on one line: `<blockquote><p>q</p></blockquote>`. C2-H-165: A block that carries a caption writes it after its degraded form, as one more paragraph of its plain text ... A node that leaves no text is dropped.",
+   "summary": "a captioned image whose caption holds only a comment degrades to one paragraph in the quote (carve-rs#6129)",
+   "kind": "render",
+   "input": "> ![a](x.png)\n> ^ {%c%}\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote><p>[img: a]</p></blockquote>"
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-566",
+   "clauses": [
+    "C2-T-030"
+   ],
+   "why": "C2-T-030: `fmt` refuses `--write` with `--check` or with `--diff`",
+   "summary": "fmt refuses write with check",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--write",
+    "--check",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-567",
+   "clauses": [
+    "C2-T-030"
+   ],
+   "why": "C2-T-030: `fmt` refuses `--write` with `--check` or with `--diff`",
+   "summary": "fmt refuses write with diff",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--write",
+    "--diff",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-568",
+   "clauses": [
+    "C2-T-030"
+   ],
+   "why": "C2-T-030: and `--normalize` with `--from-ast`, with the category `usage`",
+   "summary": "fmt refuses normalize with from-ast",
+   "kind": "cli",
+   "files": {
+    "t.json": {
+     "text": "{\"type\": \"document\", \"astVersion\": \"3.0\", \"children\": []}"
+    }
+   },
+   "args": [
+    "fmt",
+    "--normalize",
+    "--from-ast",
+    "t.json"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-569",
+   "clauses": [
+    "C2-T-030"
+   ],
+   "why": "C2-T-030: Without one of `--check`, `--diff` and `--write` it writes the output on standard output.",
+   "summary": "fmt writes the canonical source on standard output",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n\n\nb\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a\n\nb\n",
+    "stderrCategory": null,
+    "filesAfter": {
+     "a.crv": {
+      "text": "a\n\n\nb\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+  "id": "CC-570",
+  "clauses": [
+   "C2-T-030",
+   "C2-W-011"
+  ],
+  "why": "C2-T-030: A writer loss of C2-W-134 ends the file with status 1 and the category `writer-refused`. C2-W-011: This includes `scope`, `headerIds`, `longDescription`, `decorative`",
+  "summary": "fmt from a tree with decorative false fails with writer-refused",
+  "kind": "cli",
+  "files": {
+   "t.json": {
+    "text": "{\"type\": \"document\", \"astVersion\": \"3.0\", \"children\": [{\"type\": \"paragraph\", \"role\": \"image\", \"children\": [{\"type\": \"image\", \"src\": \"i.png\", \"decorative\": false, \"alt\": \"a\"}]}]}"
+   }
+  },
+  "args": [
+   "fmt",
+   "--from-ast",
+   "t.json"
+  ],
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stderrCategory": "writer-refused"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-910",
+   "clauses": [
+    "C2-T-030"
+   ],
+   "why": "C2-T-030: `fmt` refuses `--write` with `--check` or with `--diff`, `--check` with `--diff`, and `--normalize` with `--from-ast`, with the category `usage`.",
+   "summary": "fmt refuses check with diff",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "# H\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--check",
+    "--diff",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage"
+   },
+   "from": []
+  }
+ ]
+}

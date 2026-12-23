@@ -1,11 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../spec/0.2/data/${path}`, import.meta.url), 'utf8'))
 const model = read('lint-model.json')
 const catalog = read('lint-rules.json').rules
-const cases = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/clause-cases.json', import.meta.url), 'utf8')).cases
+const cases = readClauseCases()
 
 // carve#6186: each active lint rule is stated as data or names in `hand_written` what the line model lacks (C2-W-139).
 test('data rules and parser-state rules have distinct catalog entries', () => {

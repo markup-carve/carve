@@ -1,0 +1,83 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-035",
+   "clauses": [
+    "C2-H-063",
+    "C2-A-183",
+    "C2-H-062"
+   ],
+   "why": "C2-H-063: The `attrs`, `lang` and `dir` of such a block are written on its `<figure>`, its id included (C2-A-183). The block inside carries only what it generates itself, so a captioned block image is the bare `<img>` (C2-H-020).",
+   "summary": "captioned image attributes move to figure",
+   "input": "{#f .w}\n![a](x.png)\n^ Figure #: Sun",
+   "options": {},
+   "expected": {
+    "html": "<figure id=\"f\" class=\"w\">\n  <img src=\"x.png\" alt=\"a\">\n  <figcaption>Figure 1: Sun</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "x.png",
+        "alt": "a"
+       }
+      ],
+      "role": "image",
+      "attrs": {
+       "id": "f",
+       "classes": [
+        "w"
+       ]
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Figure "
+          },
+          {
+           "type": "caption_number",
+           "n": 1
+          },
+          {
+           "type": "text",
+           "value": ": Sun"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": [
+    "js:C1"
+   ]
+  },
+  {
+   "id": "CC-2227",
+   "clauses": [
+    "C2-H-063",
+    "C2-H-009"
+   ],
+   "why": "C2-H-063: The line options of a code block (C2-H-211) are the exception: the class `line-numbers` and the keys `data-line-start` and `data-highlight` stay on its `<pre>` and are not written on the `<figure>`.",
+   "summary": "a captioned code block keeps its other attributes on the figure and its line options on <pre>",
+   "kind": "render",
+   "input": "{#c .wide .line-numbers lang=de data-line-start=42 data-highlight=1 data-x=y}\n```php \"src/app.php\"\n$a = 1;\n```\n^ The app.\n",
+   "options": {},
+   "expected": {
+    "html": "<figure id=\"c\" class=\"wide\" lang=\"de\" data-x=\"y\">\n  <pre title=\"src/app.php\" class=\"line-numbers\" data-line-start=\"42\" data-highlight=\"1\"><code class=\"language-php\">$a = 1;\n</code></pre>\n  <figcaption>The app.</figcaption>\n</figure>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

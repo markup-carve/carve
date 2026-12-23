@@ -1,0 +1,64 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1358",
+   "clauses": [
+    "C2-T-047",
+    "C2-N-005"
+   ],
+   "why": "C2-T-047: `flatten` writes each file as one Carve document: it expands includes as `render` does (C2-T-018) and writes the expanded tree through the canonical writer (C2-W-100), so every include directive is replaced by the blocks it expanded to. C2-N-005: `carve flatten`, whose product is the expanded tree, is the one command that expands (C2-T-047).",
+   "summary": "flatten replaces an include with the blocks it expands to",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n\nend\n"
+    },
+    "b.crv": {
+     "text": "= B\n\nbody\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "= B\n\nbody\n\nend\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1611",
+   "clauses": [
+    "C2-T-047",
+    "C2-W-052"
+   ],
+   "why": "C2-T-047: Later typed metadata blocks of that file are written in source order, including their attributes (C2-B-232, C2-W-052), though they render nothing.",
+   "summary": "flatten drops an included line-1 block but keeps its later block",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "---\ntitle: B\n---\n\nx\n\n---yaml\nk: v\n---\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "x\n\n---yaml\nk: v\n---\n",
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

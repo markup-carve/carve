@@ -1,0 +1,80 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-428",
+   "clauses": [
+    "C2-L-054"
+   ],
+   "why": "C2-L-054: A comment whose line lacks the mark of its quote has no `markerColumn`.",
+   "summary": "a comment line without the quote mark has no markerColumn",
+   "kind": "layout",
+   "input": "> {.a}\n%% x",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/1",
+       "startOffset": 7,
+       "endOffset": 11
+      }
+     ]
+    },
+    "layoutAbsent": {
+     "/children/0/children/1": [
+      "markerColumn"
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-429",
+   "clauses": [
+    "C2-L-054"
+   ],
+   "why": "C2-L-054: A `figure_group` and a delimited table have no `openerRaw` and no `closerRaw`.",
+   "summary": "a delimited table has no opener and closer facts",
+   "kind": "layout",
+   "input": "{table}\n```csv\na,b\n1,2\n```\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 26
+      }
+     ]
+    },
+    "layoutAbsent": {
+     "/children/0": [
+      "openerRaw",
+      "closerRaw"
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-430",
+   "clauses": [
+    "C2-L-054"
+   ],
+   "why": "C2-L-054: `lineEndings` reports what the source holds, a lone CR included, although a lone CR ends no line (C2-B-010).",
+   "summary": "a lone carriage return is reported as cr",
+   "kind": "layout",
+   "input": "a\rb",
+   "options": {},
+   "expected": {
+    "layout": {
+     "lineEndings": "cr"
+    }
+   },
+   "from": []
+  }
+ ]
+}

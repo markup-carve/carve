@@ -1,0 +1,57 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-535",
+   "clauses": [
+    "C2-T-011"
+   ],
+   "why": "C2-T-011: The files are read in order, and the outputs of the files follow each other on standard output.",
+   "summary": "two files and standard input render in order",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    },
+    "b.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "render",
+    "a.crv",
+    "-",
+    "b.crv"
+   ],
+   "stdin": "c\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a</p>\n<p>c</p>\n<p>b</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-536",
+   "clauses": [
+    "C2-T-011"
+   ],
+   "why": "C2-T-011: A command with no file reads standard input.",
+   "summary": "render with no file reads standard input",
+   "kind": "cli",
+   "args": [
+    "render"
+   ],
+   "stdin": "a\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

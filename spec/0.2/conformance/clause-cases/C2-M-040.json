@@ -1,0 +1,165 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2053",
+  "clauses": [
+   "C2-M-040",
+   "C2-M-055"
+  ],
+  "why": "C2-M-040: The `style` is read as declarations as C2-M-041 reads the `style` of a `<col>`, and on each axis the declaration that applies is the last one marked important, or else the last one. It gives the axis where its value, compared without ASCII case, is `left`, `right` or `center` for `text-align`, and `top`, `middle`, `bottom` or `baseline` for `vertical-align`. C2-M-040: Every declaration of a property that gives its axis is taken out of the `style`, and nothing is reported for it. The declarations left, each without leading and trailing ASCII whitespace and in their order, joined by `; `, are the cell's `style` key; a cell with none left has no `style`.",
+  "summary": "the unspaced markdown-it spelling of a cell alignment gives the alignment and leaves no style (carve#8195)",
+  "kind": "import",
+  "html": "<table><tr><td style=\"text-align:right\">a</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "{aligns=right}\n| a |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2077",
+  "clauses": [
+   "C2-M-040",
+   "C2-B-211"
+  ],
+  "why": "C2-M-040: A column gives it only on an axis where every column before it gives one too, as an `aligns` or `valigns` list has no empty entry (C2-B-211); the cells of the other columns keep their own marks. C2-B-211: an empty or malformed entry makes the whole value invalid, so that it sets no column.",
+  "summary": "a right-aligned second column of a table with no head keeps the cell mark when the first column has no alignment",
+  "kind": "import",
+  "html": "<table><tbody><tr><td>a</td><td style=\"text-align: right;\">b</td></tr></tbody></table>",
+  "options": {},
+  "expected": {
+   "carve": "| a |{>} b |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2078",
+  "clauses": [
+   "C2-M-040",
+   "C2-B-211"
+  ],
+  "why": "C2-M-040: A column gives it only on an axis where every column before it gives one too, as an `aligns` or `valigns` list has no empty entry (C2-B-211); the cells of the other columns keep their own marks. C2-B-211: an empty or malformed entry makes the whole value invalid, so that it sets no column.",
+  "summary": "each axis on its own: both columns take the right alignment, and the bottom mark stays on its cell",
+  "kind": "import",
+  "html": "<table><tr><td align=\"right\">a</td><td align=\"right\" valign=\"bottom\">b</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "{aligns=right,right}\n| a |{?v} b |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8130",
+  "clauses": [
+   "C2-M-040"
+  ],
+  "why": "C2-M-040: The `style` is read as declarations as C2-M-041 reads the `style` of a `<col>`, and on each axis the declaration that applies is the last one marked important, or else the last one. It gives the axis where its value, compared without ASCII case, is `left`, `right` or `center` for `text-align`, and `top`, `middle`, `bottom` or `baseline` for `vertical-align`. C2-M-040: Every declaration of a property that gives its axis is taken out of the `style`, and nothing is reported for it. The declarations left, each without leading and trailing ASCII whitespace and in their order, joined by `; `, are the cell's `style` key; a cell with none left has no `style`.",
+  "summary": "a text-align declaration with a space after the colon and no semicolon gives the cell alignment (carve#8195)",
+  "kind": "import",
+  "html": "<table><tr><td style=\"text-align: right\">a</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "{aligns=right}\n| a |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8131",
+  "clauses": [
+   "C2-M-040"
+  ],
+  "why": "C2-M-040: The `style` is read as declarations as C2-M-041 reads the `style` of a `<col>`, and on each axis the declaration that applies is the last one marked important, or else the last one. It gives the axis where its value, compared without ASCII case, is `left`, `right` or `center` for `text-align`, and `top`, `middle`, `bottom` or `baseline` for `vertical-align`. C2-M-040: Every declaration of a property that gives its axis is taken out of the `style`, and nothing is reported for it. The declarations left, each without leading and trailing ASCII whitespace and in their order, joined by `; `, are the cell's `style` key; a cell with none left has no `style`.",
+  "summary": "an upper-case property name, a mixed-case value and spaces around the colon and semicolon give the cell alignment (carve#8195)",
+  "kind": "import",
+  "html": "<table><tr><td style=\"TEXT-ALIGN : Right ;\">a</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "{aligns=right}\n| a |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8132",
+  "clauses": [
+   "C2-M-040",
+   "C2-M-055"
+  ],
+  "why": "C2-M-040: Every declaration of a property that gives its axis is taken out of the `style`, and nothing is reported for it. The declarations left, each without leading and trailing ASCII whitespace and in their order, joined by `; `, are the cell's `style` key; a cell with none left has no `style`.",
+  "summary": "a mixed cell style gives the alignment and keeps its other declaration as the style key (carve#8195)",
+  "kind": "import",
+  "html": "<table><tr><td style=\"text-align:right; color:red\">a</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "{aligns=right}\n|{style=color:red} a |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8133",
+  "clauses": [
+   "C2-M-040",
+   "C2-M-041"
+  ],
+  "why": "C2-M-040: The `style` is read as declarations as C2-M-041 reads the `style` of a `<col>`, and on each axis the declaration that applies is the last one marked important, or else the last one. It gives the axis where its value, compared without ASCII case, is `left`, `right` or `center` for `text-align`, and `top`, `middle`, `bottom` or `baseline` for `vertical-align`. C2-M-041: A value that ends in `!` and `important`, compared without ASCII case and with optional ASCII whitespace before and after the `!`, is marked important, and the mark is not part of the value.",
+  "summary": "a text-align declaration marked important gives the cell alignment (carve#8195)",
+  "kind": "import",
+  "html": "<table><tr><td style=\"text-align: right !important\">a</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "{aligns=right}\n| a |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8134",
+  "clauses": [
+   "C2-M-040",
+   "C2-M-055"
+  ],
+  "why": "C2-M-040: A `style` that gives neither axis is a key as written, also where it holds a `text-align` or `vertical-align` declaration with another value (C2-M-055). C2-M-055: A `style` is a key with its value as written, except the exact declarations of C2-M-075, the `style` of a table cell, whose alignment declarations C2-M-040 takes out, and the `style` of a `<col>`, whose declarations C2-M-041 reads.",
+  "summary": "a text-align declaration with a value outside the set gives no alignment and the style stays a key as written (carve#8195)",
+  "kind": "import",
+  "html": "<table><tr><td style=\"text-align: justify\">a</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "|{style=\"text-align: justify\"} a |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8135",
+  "clauses": [
+   "C2-M-040"
+  ],
+  "why": "C2-M-040: The `style` is read as declarations as C2-M-041 reads the `style` of a `<col>`, and on each axis the declaration that applies is the last one marked important, or else the last one. It gives the axis where its value, compared without ASCII case, is `left`, `right` or `center` for `text-align`, and `top`, `middle`, `bottom` or `baseline` for `vertical-align`. C2-M-040: Every declaration of a property that gives its axis is taken out of the `style`, and nothing is reported for it. The declarations left, each without leading and trailing ASCII whitespace and in their order, joined by `; `, are the cell's `style` key; a cell with none left has no `style`.",
+  "summary": "a vertical-align declaration after another declaration gives the vertical alignment and the other stays the style key (carve#8195)",
+  "kind": "import",
+  "html": "<table><tr><td style=\"color:red; vertical-align:BOTTOM\">a</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "{valigns=bottom}\n|{style=color:red} a |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
+ ]
+}

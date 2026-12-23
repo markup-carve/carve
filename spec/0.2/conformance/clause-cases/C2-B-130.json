@@ -1,0 +1,319 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-001",
+   "clauses": [
+    "C2-B-130",
+    "C2-B-027",
+    "C2-H-043"
+   ],
+   "why": "C2-B-130: A line of a line block keeps the spaces that lead it after the strip (C2-B-027) as content.",
+   "summary": "indented line block keeps leading space",
+   "input": " ::: |\n x\n :::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>&nbsp;x</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": " x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:R1",
+    "php:R1",
+    "rs:R1"
+   ]
+  },
+  {
+   "id": "CC-002",
+   "clauses": [
+    "C2-B-130",
+    "C2-B-003",
+    "C2-B-007",
+    "C2-B-123",
+    "C2-H-043"
+   ],
+   "why": "C2-B-130: A line of a line block keeps the spaces that lead it after the strip (C2-B-027) as content. C2-B-123: The body of a line block is one leaf that recognizes only prefixes, the closer and a comment block (C2-B-108): every other line is a line of text. C2-H-043: It keeps the whitespace of its lines as 0.1 did: the run of spaces and tabs that leads a line is written as `&nbsp;`, one per column, and so is a run of spaces and tabs inside a line that covers two or more columns, while a run that covers one column is one space.",
+   "summary": "line block in quote in item keeps tab",
+   "input": "- > a\n  > \t::: |\n  > \tx\n  > \t:::",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <blockquote>\n      <p>a</p>\n      <div class=\"line-block\">\n        <p>&nbsp;&nbsp;&nbsp;&nbsp;x</p>\n      </div>\n    </blockquote>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "block_quote",
+          "children": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "a"
+             }
+            ]
+           },
+           {
+            "type": "line_block",
+            "children": [
+             {
+              "type": "line",
+              "children": [
+               {
+                "type": "text",
+                "value": "\tx"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:R2",
+    "php:R2",
+    "rs:R2"
+   ]
+  },
+  {
+  "id": "CC-2081",
+  "clauses": [
+   "C2-B-130",
+   "C2-B-027",
+   "C2-H-174"
+  ],
+  "why": "C2-H-174: When a task item's direct paragraph and heading children give no plain text or only whitespace for C2-H-032, the checkbox name is the plain text of the inline content in its other descendant blocks, in document order, trimmed at each block's edges and joined with one space. C2-B-130: A line of a line block keeps the spaces that lead it after the strip (C2-B-027) as content. C2-B-027: In a task item, the task mark is item text, and the content column is the task mark’s column after the list marker and any spaces before it, regardless of the task state.",
+  "summary": "a line block behind a task box keeps the spaces its line has past the task mark column, not stripped to the opener column (carve#6670)",
+  "input": "- [ ] ::: |\n      a\n  :::",
+  "options": {},
+  "expected": {
+   "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"a\"> \n    <div class=\"line-block\">\n      <p>&nbsp;&nbsp;&nbsp;&nbsp;a</p>\n    </div>\n  </li>\n</ul>",
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "line_block",
+         "children": [
+          {
+           "type": "line",
+           "children": [
+            {
+             "type": "text",
+             "value": "    a"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "task": {
+        "mark": " "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2082",
+  "clauses": [
+   "C2-B-130",
+   "C2-B-027",
+   "C2-H-174"
+  ],
+  "why": "C2-H-174: When a task item's direct paragraph and heading children give no plain text or only whitespace for C2-H-032, the checkbox name is the plain text of the inline content in its other descendant blocks, in document order, trimmed at each block's edges and joined with one space. C2-B-130: A line of a line block keeps the spaces that lead it after the strip (C2-B-027) as content. C2-B-027: In a task item, the task mark is item text, and the content column is the task mark’s column after the list marker and any spaces before it, regardless of the task state.",
+  "summary": "a line block in a div behind a task box keeps the spaces its line has past the task mark column (carve#6670)",
+  "input": "- [ ] ::: note\n      ::: |\n      a\n      :::\n  :::",
+  "options": {},
+  "expected": {
+   "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"a\"> \n    <aside class=\"admonition note\" aria-label=\"Note\">\n      <div class=\"line-block\">\n        <p>&nbsp;&nbsp;&nbsp;&nbsp;a</p>\n      </div>\n    </aside>\n  </li>\n</ul>",
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "admonition",
+         "kind": "note",
+         "children": [
+          {
+           "type": "line_block",
+           "children": [
+            {
+             "type": "line",
+             "children": [
+              {
+               "type": "text",
+               "value": "    a"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "task": {
+        "mark": " "
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2083",
+  "clauses": [
+   "C2-B-130",
+   "C2-B-027",
+   "C2-H-174"
+  ],
+  "why": "C2-H-174: When a task item's direct paragraph and heading children give no plain text or only whitespace for C2-H-032, the checkbox name is the plain text of the inline content in its other descendant blocks, in document order, trimmed at each block's edges and joined with one space. C2-B-130: A line of a line block keeps the spaces that lead it after the strip (C2-B-027) as content. C2-B-027: In a task item, the task mark is item text, and the content column is the task mark’s column after the list marker and any spaces before it, regardless of the task state.",
+  "summary": "a line block behind the task box of a nested item keeps the spaces its line has past that task mark column (carve#6670)",
+  "input": "- a\n  - [ ] ::: |\n        a\n    :::",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>a\n    <ul class=\"task-list\">\n      <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"a\"> \n        <div class=\"line-block\">\n          <p>&nbsp;&nbsp;&nbsp;&nbsp;a</p>\n        </div>\n      </li>\n    </ul>\n  </li>\n</ul>",
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "a"
+          }
+         ]
+        },
+        {
+         "type": "list",
+         "marker": {
+          "kind": "bullet",
+          "char": "-"
+         },
+         "spacing": "tight",
+         "children": [
+          {
+           "type": "list_item",
+           "children": [
+            {
+             "type": "line_block",
+             "children": [
+              {
+               "type": "line",
+               "children": [
+                {
+                 "type": "text",
+                 "value": "    a"
+                }
+               ]
+              }
+             ]
+            }
+           ],
+           "task": {
+            "mark": " "
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2084",
+  "clauses": [
+   "C2-B-130"
+  ],
+  "why": "C2-B-130: A line of a line block keeps the spaces that lead it after the strip (C2-B-027) as content.",
+  "summary": "a top-level line block keeps every space that leads its line, also those under the opener indent (carve#6670)",
+  "input": "  ::: |\n      a\n  :::",
+  "options": {},
+  "expected": {
+   "html": "<div class=\"line-block\">\n  <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a</p>\n</div>",
+   "children": [
+    {
+     "type": "line_block",
+     "children": [
+      {
+       "type": "line",
+       "children": [
+        {
+         "type": "text",
+         "value": "      a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

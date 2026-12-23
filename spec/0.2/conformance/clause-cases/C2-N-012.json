@@ -1,0 +1,137 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-647",
+   "clauses": [
+    "C2-N-012",
+    "C2-N-004",
+    "C2-T-032",
+    "C2-N-013"
+   ],
+   "why": "C2-N-012: returns `outside-root` unless that form lies inside the canonical root C2-N-004: It uses the resolver of C2-N-012 with the containment root set to the directory of the entry file C2-T-032: `diagnostics` writes the entries of the parse channel and ends with status 0 whatever they report.",
+   "summary": "an include path that leaves the directory of the entry file is outside the root",
+   "kind": "cli",
+   "files": {
+    "main.crv": {
+     "text": "{{ ../a.crv }}\n"
+    }
+   },
+   "args": [
+    "diagnostics",
+    "main.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdoutDiagnostics": [
+     {
+      "code": "include-outside-root",
+      "severity": "warning",
+      "line": 1,
+      "column": 1,
+      "file": "main.crv"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-648",
+   "clauses": [
+    "C2-N-012",
+    "C2-N-004",
+    "C2-T-032",
+    "C2-N-013"
+   ],
+   "why": "C2-N-012: returns `outside-root` unless that form lies inside the canonical root C2-N-004: It uses the resolver of C2-N-012 with the containment root set to the directory of the entry file C2-T-032: `diagnostics` writes the entries of the parse channel and ends with status 0 whatever they report.",
+   "summary": "an include path inside the directory of the entry file is not outside the root",
+   "kind": "cli",
+   "files": {
+    "main.crv": {
+     "text": "{{ a.crv }}\n"
+    },
+    "a.crv": {
+     "text": "x\n"
+    }
+   },
+   "args": [
+    "diagnostics",
+    "main.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdoutDiagnostics": [],
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-899",
+   "clauses": [
+    "C2-N-012",
+    "C2-N-004",
+    "C2-T-032"
+   ],
+   "why": "C2-N-012: A `..` segment is allowed when the canonical result stays inside the root C2-N-004: It uses the resolver of C2-N-012 with the containment root set to the directory of the entry file C2-T-032: `diagnostics` writes the entries of the parse channel and ends with status 0 whatever they report.",
+   "summary": "near miss: a dot-dot segment whose canonical path stays inside the root",
+   "kind": "cli",
+   "files": {
+    "main.crv": {
+     "text": "{{ sub/../a.crv }}\n"
+    },
+    "a.crv": {
+     "text": "x\n"
+    },
+    "sub/b.crv": {
+     "text": "y\n"
+    }
+   },
+   "args": [
+    "diagnostics",
+    "main.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1139",
+   "clauses": [
+    "C2-N-012",
+    "C2-N-061"
+   ],
+   "why": "C2-N-012: A path that starts with a URI scheme",
+   "summary": "URI scheme include is outside the command line file resolver root",
+   "kind": "cli",
+   "files": {
+    "main.crv": {
+     "text": "{{ https://example.test/x }}\n"
+    }
+   },
+   "args": [
+    "diagnostics",
+    "main.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdoutDiagnostics": [
+     {
+      "code": "include-outside-root",
+      "file": "main.crv"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

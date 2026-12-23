@@ -1,0 +1,644 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1261",
+   "clauses": [
+    "C2-H-205",
+    "C2-M-082"
+   ],
+   "why": "C2-H-205: The HTML importer reads the option in the same way.",
+   "summary": "maxLosses caps the entries of the importer",
+   "kind": "import",
+   "html": "<p>a<wbr>b<wbr>c</p>",
+   "options": {
+    "maxLosses": 1
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "import-element-dropped",
+      "channel": "render-loss"
+     }
+    ],
+    "suppressed": 1
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1262",
+   "clauses": [
+    "C2-H-205",
+    "C2-T-024"
+   ],
+   "why": "C2-H-205: the first `maxLosses` of them in the order they occur stay, and the number of the others is added to `suppressedDiagnostics` of the result (C2-T-024)",
+   "summary": "maxLosses keeps the first losses and counts the others",
+   "kind": "render",
+   "input": "[a](javascript:x)\n\n[b](javascript:y)\n\n[c](javascript:z)\n",
+   "options": {
+    "maxLosses": 2
+   },
+   "expected": {
+    "html": "<p><a href=\"\">a</a></p>\n<p><a href=\"\">b</a></p>\n<p><a href=\"\">c</a></p>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 5,
+      "channel": "render-loss",
+      "severity": "error"
+     },
+     {
+      "code": "destination-denied",
+      "line": 3,
+      "column": 5,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "suppressed": 1
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1263",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: the number of the others is added to `suppressedDiagnostics` of the result (C2-T-024)",
+   "summary": "maxLosses 0 keeps no loss and counts all",
+   "kind": "render",
+   "input": "[a](javascript:x)\n\n[b](javascript:y)\n\n[c](javascript:z)\n",
+   "options": {
+    "maxLosses": 0
+   },
+   "expected": {
+    "html": "<p><a href=\"\">a</a></p>\n<p><a href=\"\">b</a></p>\n<p><a href=\"\">c</a></p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "suppressed": 3
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1264",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: its default is 100",
+   "summary": "the default cap is 100",
+   "kind": "render",
+   "input": "[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n[a](javascript:x)\n\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 5,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ],
+    "suppressed": 1
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1265",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: the first `maxLosses` of them in the order they occur stay",
+   "summary": "a cap above the number of losses keeps them all",
+   "kind": "render",
+   "input": "[a](javascript:x)\n\n[b](javascript:y)\n\n[c](javascript:z)\n",
+   "options": {
+    "maxLosses": 5
+   },
+   "expected": {
+    "html": "<p><a href=\"\">a</a></p>\n<p><a href=\"\">b</a></p>\n<p><a href=\"\">c</a></p>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 5,
+      "channel": "render-loss",
+      "severity": "error"
+     },
+     {
+      "code": "destination-denied",
+      "line": 3,
+      "column": 5,
+      "channel": "render-loss",
+      "severity": "error"
+     },
+     {
+      "code": "destination-denied",
+      "line": 5,
+      "column": 5,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1266",
+   "clauses": [
+    "C2-H-205",
+    "C2-H-130"
+   ],
+   "why": "C2-H-205: The cap changes no output: `strictLosses` counts every loss that is not allowed, kept or not, so a render under `strictLosses` with `maxLosses` 0 still fails on a loss.",
+   "summary": "a strict render with maxLosses 0 returns empty HTML and counts its suppressed loss",
+   "kind": "render",
+   "input": "[a](javascript:x)\n",
+   "options": {
+    "maxLosses": 0,
+    "strictLosses": true
+   },
+   "expected": {
+    "html": "",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "suppressed": 1
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1267",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: The value is a count, a decimal integer of at least 0 ... any other value is refused with an option error",
+   "summary": "a negative maxLosses is refused",
+   "kind": "render",
+   "input": "[a](javascript:x)\n",
+   "options": {
+    "maxLosses": -1
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/maxLosses"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1268",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: The value is a count, a decimal integer of at least 0 ... any other value is refused with an option error",
+   "summary": "a fractional maxLosses is refused",
+   "kind": "render",
+   "input": "[a](javascript:x)\n",
+   "options": {
+    "maxLosses": 1.5
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/maxLosses"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1269",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: Entries of the parse and lint channels and allowed entries (C2-H-204) are not counted.",
+   "summary": "the cap does not count lint and parse entries",
+   "kind": "render",
+   "input": "```\nx\n",
+   "options": {
+    "maxLosses": 0
+   },
+   "expected": {
+    "html": "<pre><code>x\n</code></pre>",
+    "diagnostics": [
+     {
+      "code": "unclosed-code-fence",
+      "line": 1,
+      "column": 1,
+      "channel": "parse",
+      "severity": "error"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1270",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: The cap changes no output",
+   "summary": "the cap changes no output",
+   "kind": "render",
+   "input": "[a](javascript:x)\n\n[b](javascript:y)\n\n[c](javascript:z)\n",
+   "options": {
+    "maxLosses": 1
+   },
+   "expected": {
+    "html": "<p><a href=\"\">a</a></p>\n<p><a href=\"\">b</a></p>\n<p><a href=\"\">c</a></p>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 5,
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "suppressed": 2
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3290",
+  "clauses": [
+   "C2-H-205",
+   "C2-M-082"
+  ],
+  "why": "C2-H-205: The value is a count, a decimal integer of at least 0, and its default is 100, the default of the 0.1 cap `maxRenderLosses`; any other value is refused with an option error. C2-H-205: The HTML importer reads the option in the same way.",
+  "summary": "an import refuses a negative maxLosses",
+  "kind": "import",
+  "html": "<p>a<wbr>b</p>",
+  "options": {
+   "maxLosses": -1
+  },
+  "expected": {
+   "refusal": {
+    "error": "CarveOptionError",
+    "path": "/maxLosses"
+   }
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8430",
+   "clauses": [
+    "C2-H-205",
+    "C2-X-036"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written. C2-X-036: The render reports what they change in the copy it writes: the `children` and slots that a matching renderer writes, and otherwise the fallback, also after a renderer failure (C2-X-050). The other copy gives no entry and counts for neither `maxLosses` nor `strictLosses`.",
+   "summary": "carve#8415: a details without its renderer reports its fallback first, then the raw inline inside that fallback",
+   "kind": "render",
+   "input": "::: details \"Test\"\n`<b>hi</b>`{=html}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ],
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p><strong>Test</strong></p>\n<p>&lt;b&gt;hi&lt;/b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/fallback/1/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8431",
+   "clauses": [
+    "C2-H-205",
+    "C2-X-036"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written. C2-X-036: The render reports what they change in the copy it writes: the `children` and slots that a matching renderer writes, and otherwise the fallback, also after a renderer failure (C2-X-050). The other copy gives no entry and counts for neither `maxLosses` nor `strictLosses`.",
+   "summary": "carve#8415: maxLosses keeps the entry of the extension and counts one entry inside its fallback",
+   "kind": "render",
+   "input": "::: details \"Test\"\n`<b>hi</b>`{=html}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ],
+    "profile": "article",
+    "maxLosses": 1
+   },
+   "expected": {
+    "html": "<p><strong>Test</strong></p>\n<p>&lt;b&gt;hi&lt;/b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true,
+    "suppressed": 1
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8432",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written.",
+   "summary": "carve#8415: a denied destination before a degraded raw inline is reported first",
+   "kind": "render",
+   "input": "![a](javascript:x)\n\n`<i>`{=html}\n",
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<img src=\"\" alt=\"a\">\n<p>&lt;i&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "channel": "render-loss"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/1/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8433",
+   "clauses": [
+    "C2-H-205",
+    "C2-X-036"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written. C2-X-036: The render reports what they change in the copy it writes: the `children` and slots that a matching renderer writes, and otherwise the fallback, also after a renderer failure (C2-X-050). The other copy gives no entry and counts for neither `maxLosses` nor `strictLosses`.",
+   "summary": "carve#8415: an inline spoiler without its renderer names the raw inline in its fallback",
+   "kind": "render",
+   "input": ":spoiler[a `<b>`{=html}]\n",
+   "options": {
+    "extensions": [
+     "carve.spoiler"
+    ],
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p>a &lt;b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/children/0/fallback/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8434",
+   "clauses": [
+    "C2-H-205",
+    "C2-H-092"
+   ],
+   "why": "C2-H-205: A note that is not written (C2-H-092) gives no entry for its body. C2-H-092: A footnote definition that no reference uses is not written.",
+   "summary": "carve#8415: the body of a note without a reference gives no entry",
+   "kind": "render",
+   "input": "a\n\n[^n]: `<b>`{=html}\n",
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p>a</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8435",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written.",
+   "summary": "carve#8415: a raw inline in a note is reported where the notes are written, behind one in a later paragraph",
+   "kind": "render",
+   "input": "a[^n]\n\n[^n]: `<b>`{=html}\n\n`<i>`{=html}\n",
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<p>&lt;i&gt;</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>&lt;b&gt;<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/2/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/1/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8437",
+   "clauses": [
+    "C2-H-205",
+    "C2-X-036"
+   ],
+   "why": "C2-X-036: The render reports what they change in the copy it writes: the `children` and slots that a matching renderer writes, and otherwise the fallback, also after a renderer failure (C2-X-050). The other copy gives no entry and counts for neither `maxLosses` nor `strictLosses`. C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written.",
+   "summary": "carve#8415: a details with its renderer reports the raw inline in its body and not the one in its fallback",
+   "kind": "render",
+   "input": "::: details \"Test\"\n`<b>hi</b>`{=html}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ],
+    "renderers": {
+     "carve.details": "standard"
+    },
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<details>\n  <summary>Test</summary>\n  <p>&lt;b&gt;hi&lt;/b&gt;</p>\n</details>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/slots/body/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8472",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: the first `maxLosses` of them in the order they occur stay",
+   "summary": "a hidden block behind a denied link in a quote is reported after it (carve#8477)",
+   "kind": "render",
+   "input": "> [x](javascript:a)\n>\n> :::\n> :::\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote><p>x</p></blockquote>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 7,
+      "channel": "render-loss",
+      "severity": "error"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "line": 3,
+      "column": 3,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8473",
+   "clauses": [
+    "C2-H-205"
+   ],
+   "why": "C2-H-205: the first `maxLosses` of them in the order they occur stay",
+   "summary": "a hidden block behind a denied link in an item is reported after it (carve#8477)",
+   "kind": "render",
+   "input": "- [x](javascript:a)\n\n  %%%\n  c\n  %%%\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<ul>\n  <li>x</li>\n</ul>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "line": 1,
+      "column": 7,
+      "channel": "render-loss",
+      "severity": "error"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "line": 3,
+      "column": 3,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8560",
+   "clauses": [
+    "C2-H-205",
+    "C2-H-080"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written. C2-H-080: A `longDescription` writes its blocks as visible HTML after the block that contains the image.",
+   "summary": "a denied image in a long description is reported behind the paragraph that holds the described image (carve-js#6728)",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "x.png",
+        "alt": "a",
+        "longDescription": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "image",
+            "src": "javascript:x",
+            "alt": "b"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "raw_inline",
+        "format": "html",
+        "value": "<b>"
+       }
+      ]
+     }
+    ],
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p><img src=\"x.png\" alt=\"a\">&lt;b&gt;</p>\n<p><img src=\"\" alt=\"b\"></p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "destination-denied",
+      "path": "/children/0/children/0/longDescription/0/children/0/src",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

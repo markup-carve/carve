@@ -1,0 +1,37 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-364",
+   "clauses": [
+    "C2-A-004",
+    "C2-L-017"
+   ],
+   "why": "C2-A-004: Two documents that differ only in sidecar content are the same document. C2-L-017: Both give the same `block_quote`.",
+   "summary": "a quote fence gives the tree of a quote written with marks",
+   "kind": "parse",
+   "input": "::: >\na\n:::\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

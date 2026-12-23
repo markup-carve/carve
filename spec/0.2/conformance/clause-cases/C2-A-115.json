@@ -1,0 +1,108 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2205",
+  "clauses": [
+   "C2-A-115",
+   "C2-I-074"
+  ],
+  "why": "C2-A-115: It always produces `alt`, the empty string for `![](x)`, so the unknown state comes only from an import or a supplied tree.",
+  "summary": "a parse of an image with empty brackets gives an empty alt, not the unknown state",
+  "kind": "parse",
+  "input": "![](x)\n",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "paragraph",
+     "role": "image",
+     "children": [
+      {
+       "type": "image",
+       "src": "x",
+       "alt": ""
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2206",
+  "clauses": [
+   "C2-A-115"
+  ],
+  "why": "C2-A-115: An image is in one of three states: it has alt text, held in `alt`; its alt text is unknown, with neither `alt` nor `decorative`; or it is decorative, with `decorative: true` and no `alt`.",
+  "summary": "a tree with an image that has neither alt nor decorative is accepted",
+  "kind": "tree",
+  "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[{\"type\":\"paragraph\",\"role\":\"image\",\"children\":[{\"type\":\"image\",\"src\":\"x\"}]}]}",
+  "options": {},
+  "expected": {
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "role": "image",
+      "children": [
+       {
+        "type": "image",
+        "src": "x"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2510",
+  "clauses": ["C2-A-115", "C2-A-133"],
+  "why": "C2-A-115: A resolved reference takes its tooltip from its definition.",
+  "summary": "a resolved full reference link carries the tooltip of its definition",
+  "kind": "parse",
+  "input": "See [the guide][g].\n\n[g]: https://example.com \"Guide\"\n",
+  "options": {},
+  "expected": {"children":[{"type":"paragraph","children":[{"type":"text","value":"See "},{"type":"link","key":"g","namespace":"link","refForm":"full","children":[{"type":"text","value":"the guide"}],"href":"https://example.com","tooltip":"Guide"},{"type":"text","value":"."}]},{"type":"link_reference_definition","key":"g","namespace":"link","href":"https://example.com","tooltip":"Guide"}]},
+  "from": []
+ },
+  {
+  "id": "CC-2511",
+  "clauses": ["C2-A-115", "C2-A-133"],
+  "why": "C2-A-115: A resolved reference takes its tooltip from its definition.",
+  "summary": "a resolved collapsed reference link carries the tooltip of its definition",
+  "kind": "parse",
+  "input": "[g][]\n\n[g]: /u \"T\"\n",
+  "options": {},
+  "expected": {"children":[{"type":"paragraph","children":[{"type":"link","key":"g","namespace":"link","refForm":"collapsed","children":[{"type":"text","value":"g"}],"href":"/u","tooltip":"T"}]},{"type":"link_reference_definition","key":"g","namespace":"link","href":"/u","tooltip":"T"}]},
+  "from": []
+ },
+  {
+  "id": "CC-2512",
+  "clauses": ["C2-A-115", "C2-A-133"],
+  "why": "C2-A-115: A resolved reference takes its tooltip from its definition.",
+  "summary": "a resolved shortcut reference link carries the tooltip of its definition",
+  "kind": "parse",
+  "input": "[g]\n\n[g]: /u \"T\"\n",
+  "options": {},
+  "expected": {"children":[{"type":"paragraph","children":[{"type":"link","key":"g","namespace":"link","refForm":"shortcut","children":[{"type":"text","value":"g"}],"href":"/u","tooltip":"T"}]},{"type":"link_reference_definition","key":"g","namespace":"link","href":"/u","tooltip":"T"}]},
+  "from": []
+ },
+  {
+  "id": "CC-2513",
+  "clauses": ["C2-A-115", "C2-A-133"],
+  "why": "C2-A-115: A resolved reference takes its tooltip from its definition.",
+  "summary": "a resolved reference image carries the tooltip of its definition next to src",
+  "kind": "parse",
+  "input": "![a][g]\n\n[g]: x.png \"T\"\n",
+  "options": {},
+  "expected": {"children":[{"type":"paragraph","role":"image","children":[{"type":"image","alt":"a","key":"g","namespace":"link","refForm":"full","src":"x.png","tooltip":"T"}]},{"type":"link_reference_definition","key":"g","namespace":"link","href":"x.png","tooltip":"T"}]},
+  "from": []
+ }
+ ]
+}

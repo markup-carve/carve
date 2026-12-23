@@ -1,0 +1,30 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-427",
+   "clauses": [
+    "C2-L-045"
+   ],
+   "why": "C2-L-045: `markerColumn` on the entry of a `comment` that came from a comment-only line inside a quote is the column of the quote mark on that line.",
+   "summary": "a comment line in a quote records the column of the quote mark",
+   "kind": "layout",
+   "input": " > a\n >\n > %% c",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/1",
+       "startOffset": 11,
+       "endOffset": 15,
+       "markerColumn": 1
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

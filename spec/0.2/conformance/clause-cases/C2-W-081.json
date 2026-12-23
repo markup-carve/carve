@@ -1,0 +1,54 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1040",
+   "clauses": [
+    "C2-W-081",
+    "C2-L-034"
+   ],
+   "why": "C2-W-081: The class form is a div whose classes are written as for any div (C2-W-039): where `hardbreaks` is the first class it is the div name, as `{.x}` above `::: hardbreaks`.",
+   "summary": "the class form of a hard-break block with a further class",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "attrs": {
+       "classes": [
+        "hardbreaks",
+        "x"
+       ]
+      },
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "hard_break"
+         },
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{.x}\n::: hardbreaks\na\\\nb\n:::\n"
+   },
+   "from": []
+  }
+ ]
+}

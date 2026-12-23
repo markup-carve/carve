@@ -1,0 +1,22 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1227",
+   "clauses": [
+    "C2-X-060",
+    "C2-H-020"
+   ],
+   "why": "C2-X-060: Only the `imgFence` sanitizer's own result, passed directly to that `<img>` sink with its provenance intact, receives the URL-policy exception of C2-H-159.",
+   "summary": "an authored SVG data URL remains denied",
+   "kind": "render",
+   "input": "![x](data:image/svg+xml,%3Csvg%2F%3E)\n",
+   "options": {},
+   "expected": {
+    "html": "<img src=\"\" alt=\"x\">"
+   },
+   "from": []
+  }
+ ]
+}

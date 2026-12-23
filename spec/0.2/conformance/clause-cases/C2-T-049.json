@@ -1,0 +1,923 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1352",
+   "clauses": [
+    "C2-T-049",
+    "C2-T-050"
+   ],
+   "why": "C2-T-049: The command `fix` is `lint --fix` with the same flags. ... So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports. C2-T-050: Without `--write`, `lint --fix` writes the fixed source of each file on standard output and the entries that remain as lines on standard error.",
+   "summary": "fix rewrites a double-star strong and a double-tilde strike and keeps a plus bullet, a migration notice that is off",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "a **b** ~~c~~\n\n+ x\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a *b* {~c~}\n\n+ x\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1353",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: A range that two findings with different replacements report stays as written: in `~t~` under `--upgrade`, with `--rules` turning `djot-subscript-tilde` on, it and `deprecated-bare-strike` disagree",
+   "summary": "a tilde pair that two fixes disagree on stays as written (with --rules turning djot-subscript-tilde on)",
+   "kind": "cli",
+   "args": [
+    "lint",
+    "--fix",
+    "--upgrade",
+    "--rules",
+    "{\"djot-subscript-tilde\":\"on\"}"
+   ],
+   "stdin": "a ~s~ b\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "a ~s~ b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1354",
+   "clauses": [
+    "C2-T-049",
+    "C2-T-050"
+   ],
+   "why": "C2-T-049: A range that two findings with different replacements report stays as written: in `~t~` under `--upgrade`, with `--rules` turning `djot-subscript-tilde` on, it and `deprecated-bare-strike` disagree, and `--rules` turning one of them off picks the other. C2-T-050: A file ends with the status that `lint` gives its fixed source (C2-T-031).",
+   "summary": "under upgrade, turning the subscript rule off picks the braced strike, which nothing then reports",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--upgrade",
+    "--rules",
+    "{\"djot-subscript-tilde\":\"off\"}"
+   ],
+   "stdin": "a ~s~ b\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a {~s~} b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1926",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix keeps an equals pair in a 0.2 document, where deprecated-bare-highlight is off",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "a =x= b\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a =x= b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1927",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix rewrites an equals pair in a document that declares carve 0.1",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "---\ncarve: 0.1\n---\na =x= b\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "---\ncarve: 0.1\n---\na {=x=} b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1928",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix --upgrade rewrites an equals pair",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--upgrade"
+   ],
+   "stdin": "a =x= b\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a {=x=} b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1929",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix rewrites an equals pair when --rules names deprecated-bare-highlight",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--rules",
+    "{\"deprecated-bare-highlight\":\"on\"}"
+   ],
+   "stdin": "a =x= b\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a {=x=} b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1930",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix --upgrade keeps an equals pair when --rules turns deprecated-bare-highlight off",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--upgrade",
+    "--rules",
+    "{\"deprecated-bare-highlight\":\"off\"}"
+   ],
+   "stdin": "a =x= b\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a =x= b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1931",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix keeps a Djot underscore emphasis in a 0.2 document, where djot-emphasis-underscore is off",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "a _x_ b\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a _x_ b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1932",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: A `djot-` rule rewrites only where `--rules` turns it on, so a document that declares Carve 0.1 keeps `a_b_c` and `x^2^`.",
+   "summary": "fix keeps a Djot underscore emphasis in a document that declares carve 0.1 (carve#6812)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "---\ncarve: 0.1\n---\na _x_ b\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "---\ncarve: 0.1\n---\na _x_ b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1933",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: A `djot-` rule rewrites only where `--rules` turns it on, so a document that declares Carve 0.1 keeps `a_b_c` and `x^2^`.",
+   "summary": "fix --upgrade keeps a Djot underscore emphasis (carve#6812)",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--upgrade"
+   ],
+   "stdin": "a _x_ b\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "a _x_ b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1934",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix rewrites a Djot underscore emphasis when --rules names djot-emphasis-underscore",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--rules",
+    "{\"djot-emphasis-underscore\":\"on\"}"
+   ],
+   "stdin": "a _x_ b\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a /x/ b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1935",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix --upgrade keeps a Djot underscore emphasis when --rules turns djot-emphasis-underscore off",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--upgrade",
+    "--rules",
+    "{\"djot-emphasis-underscore\":\"off\"}"
+   ],
+   "stdin": "a _x_ b\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "a _x_ b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1936",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix keeps a Djot tilde subscript in a 0.2 document, where djot-subscript-tilde is off",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "H~2~O\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "H~2~O\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1937",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: A `djot-` rule rewrites only where `--rules` turns it on, so a document that declares Carve 0.1 keeps `a_b_c` and `x^2^`.",
+   "summary": "fix keeps a Djot tilde subscript in a document that declares carve 0.1 (carve#6812)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "---\ncarve: 0.1\n---\nH~2~O\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "---\ncarve: 0.1\n---\nH~2~O\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1938",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: A `djot-` rule rewrites only where `--rules` turns it on, so a document that declares Carve 0.1 keeps `a_b_c` and `x^2^`.",
+   "summary": "fix --upgrade keeps a Djot tilde subscript (carve#6812)",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--upgrade"
+   ],
+   "stdin": "H~2~O\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "H~2~O\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1939",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix rewrites a Djot tilde subscript when --rules names djot-subscript-tilde",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--rules",
+    "{\"djot-subscript-tilde\":\"on\"}"
+   ],
+   "stdin": "H~2~O\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "H{,2,}O\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1940",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix --upgrade keeps a Djot tilde subscript when --rules turns djot-subscript-tilde off",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--upgrade",
+    "--rules",
+    "{\"djot-subscript-tilde\":\"off\"}"
+   ],
+   "stdin": "H~2~O\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "H~2~O\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1941",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix keeps a Djot caret superscript in a 0.2 document, where djot-superscript-caret is off",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "x^2^\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "x^2^\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1942",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: A `djot-` rule rewrites only where `--rules` turns it on, so a document that declares Carve 0.1 keeps `a_b_c` and `x^2^`.",
+   "summary": "fix keeps a Djot caret superscript in a document that declares carve 0.1 (carve#6812)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "---\ncarve: 0.1\n---\nx^2^\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "---\ncarve: 0.1\n---\nx^2^\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1943",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: A `djot-` rule rewrites only where `--rules` turns it on, so a document that declares Carve 0.1 keeps `a_b_c` and `x^2^`.",
+   "summary": "fix --upgrade keeps a Djot caret superscript (carve#6812)",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--upgrade"
+   ],
+   "stdin": "x^2^\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "x^2^\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1944",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix rewrites a Djot caret superscript when --rules names djot-superscript-caret",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--rules",
+    "{\"djot-superscript-caret\":\"on\"}"
+   ],
+   "stdin": "x^2^\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "x{^2^}\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1945",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix --upgrade keeps a Djot caret superscript when --rules turns djot-superscript-caret off",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--upgrade",
+    "--rules",
+    "{\"djot-superscript-caret\":\"off\"}"
+   ],
+   "stdin": "x^2^\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "x^2^\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1946",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix keeps a hyphen line in a 0.2 document, where thematic-break-spelling is off",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "a\n\n---\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a\n\n---\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1947",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix rewrites a hyphen line in a document that declares carve 0.1",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "---\ncarve: 0.1\n---\na\n\n---\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "---\ncarve: 0.1\n---\na\n\n***\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1948",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix --upgrade rewrites a hyphen line",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--upgrade"
+   ],
+   "stdin": "a\n\n---\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a\n\n***\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1949",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix rewrites a hyphen line when --rules names thematic-break-spelling",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--rules",
+    "{\"thematic-break-spelling\":\"on\"}"
+   ],
+   "stdin": "a\n\n---\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a\n\n***\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1950",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix --upgrade keeps a hyphen line when --rules turns thematic-break-spelling off",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--upgrade",
+    "--rules",
+    "{\"thematic-break-spelling\":\"off\"}"
+   ],
+   "stdin": "a\n\n---\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a\n\n---\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1951",
+   "clauses": [
+    "C2-T-049",
+    "C2-W-156"
+   ],
+   "why": "C2-T-049: So a migration notice rewrites only a document that declares a Carve version below 0.2, under `--upgrade`, or where `--rules` turns it on, and `--rules` turning it off keeps it off over the declaration and over `--upgrade`; a valid 0.2 document keeps every spelling that a migration notice reports.",
+   "summary": "fix rewrites an equals pair in a document that declares carve-version 0.1.13",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "---\ncarve-version: 0.1.13\n---\na =x= b\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "---\ncarve-version: 0.1.13\n---\na {=x=} b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3333",
+  "clauses": [
+   "C2-T-049",
+   "C2-X-066"
+  ],
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding ... The command `fix` is `lint --fix` with the same flags. C2-X-066: The extension claims no source form: `:abbr[x]`, `:time[x]`, `:kbd[x]`, `:samp[x]`, `:var[x]` and `:dfn[x]` stay unqualified inline extensions (C2-A-124) with or without it, so `:samp[x]` writes `<span class=\"ext-samp\">x</span>`. The 0.1 extension also read that form; `deprecated-semantic-name-form` reports it (C2-W-110).",
+  "summary": "fix under upgrade writes the span key and keeps an authored attribute block glued",
+  "kind": "cli",
+  "args": [
+   "fix",
+   "--upgrade"
+  ],
+  "stdin": "Press :kbd[Tab] and :abbr[HTML]{title=\"x\"}.\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "Press [Tab]{kbd} and [HTML]{abbr}{title=\"x\"}.\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3334",
+  "clauses": [
+   "C2-T-049",
+   "C2-W-156"
+  ],
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding ... The command `fix` is `lint --fix` with the same flags. C2-W-156: Such a rule is off by default. It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
+  "summary": "fix without upgrade keeps the old spelling of a 0.2 document",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "Press :kbd[Tab].\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "Press :kbd[Tab].\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8144",
+  "clauses": [
+   "C2-T-049",
+   "C2-H-211",
+   "C2-B-122"
+  ],
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names C2-H-211: Line options are attributes, not syntax C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
+  "summary": "lint fix moves recognized {1,3-5} line option to code attributes (carve#6948)",
+  "kind": "cli",
+  "args": [
+   "lint",
+   "--fix"
+  ],
+  "stdin": "```js {1,3-5}\na\n```\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "{data-highlight=1,3-5}\n```js\na\n```\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8145",
+  "clauses": [
+   "C2-T-049",
+   "C2-H-211",
+   "C2-B-122"
+  ],
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names C2-H-211: Line options are attributes, not syntax C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
+  "summary": "lint fix moves recognized showLineNumbers line option to code attributes (carve#6948)",
+  "kind": "cli",
+  "args": [
+   "lint",
+   "--fix"
+  ],
+  "stdin": "```js showLineNumbers\na\n```\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "{.line-numbers}\n```js\na\n```\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8146",
+  "clauses": [
+   "C2-T-049",
+   "C2-H-211",
+   "C2-B-122"
+  ],
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names C2-H-211: Line options are attributes, not syntax C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
+  "summary": "lint fix moves recognized showLineNumbers{42} line option to code attributes (carve#6948)",
+  "kind": "cli",
+  "args": [
+   "lint",
+   "--fix"
+  ],
+  "stdin": "```js showLineNumbers{42}\na\n```\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "{.line-numbers data-line-start=42}\n```js\na\n```\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8147",
+  "clauses": [
+   "C2-T-049",
+   "C2-H-211",
+   "C2-B-122"
+  ],
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names C2-H-211: Line options are attributes, not syntax C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
+  "summary": "lint fix moves recognized showLineNumbers=42 line option to code attributes (carve#6948)",
+  "kind": "cli",
+  "args": [
+   "lint",
+   "--fix"
+  ],
+  "stdin": "```js showLineNumbers=42\na\n```\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "{.line-numbers data-line-start=42}\n```js\na\n```\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8148",
+  "clauses": [
+   "C2-T-049",
+   "C2-H-211",
+   "C2-B-122"
+  ],
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names C2-H-211: Line options are attributes, not syntax C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
+  "summary": "lint fix moves recognized :line-numbers line option to code attributes (carve#6948)",
+  "kind": "cli",
+  "args": [
+   "lint",
+   "--fix"
+  ],
+  "stdin": "```js :line-numbers\na\n```\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "{.line-numbers}\n```js\na\n```\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8149",
+  "clauses": [
+   "C2-T-049",
+   "C2-H-211",
+   "C2-B-122"
+  ],
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names C2-H-211: Line options are attributes, not syntax C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
+  "summary": "lint fix moves recognized :line-numbers=42 line option to code attributes (carve#6948)",
+  "kind": "cli",
+  "args": [
+   "lint",
+   "--fix"
+  ],
+  "stdin": "```js :line-numbers=42\na\n```\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "{.line-numbers data-line-start=42}\n```js\na\n```\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8150",
+  "clauses": [
+   "C2-T-049",
+   "C2-B-122"
+  ],
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
+  "summary": "lint fix leaves an unknown info word for review (carve#6948)",
+  "kind": "cli",
+  "args": [
+   "lint",
+   "--fix"
+  ],
+  "stdin": "```js title=unknown\na\n```\n",
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "```js title=unknown\na\n```\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8151",
+  "clauses": [
+   "C2-T-049",
+   "C2-H-211",
+   "C2-B-122"
+  ],
+  "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names C2-H-211: Line options are attributes, not syntax C2-B-122: An unquoted title or further words in the info string do not stop the block from opening, and `fence-title-syntax` reports them.",
+  "summary": "lint fix merges line options without replacing existing attribute values (carve#6948)",
+  "kind": "cli",
+  "args": [
+   "lint",
+   "--fix"
+  ],
+  "stdin": "{data-highlight=9}\n```js {1,3} showLineNumbers\na\n```\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "{data-highlight=9 .line-numbers}\n```js\na\n```\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8312",
+   "clauses": [
+    "C2-T-049",
+    "C2-H-211",
+    "C2-B-122"
+   ],
+   "why": "C2-T-049: This fix may insert the attribute line before the reported range; its replacement construct is the same code block with the translated attributes.",
+   "summary": "Fence option repair preserves keys across stacked code attributes (carve#8344)",
+   "kind": "cli",
+   "args": [
+    "lint",
+    "--fix"
+   ],
+   "stdin": "{data-highlight=2}\n{.x}\n```js {1} showLineNumbers\na\nb\n```\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "{data-highlight=2}\n{.x .line-numbers}\n```js\na\nb\n```\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8313",
+   "clauses": [
+    "C2-T-049",
+    "C2-H-211",
+    "C2-B-122"
+   ],
+   "why": "C2-T-049: This fix may insert the attribute line before the reported range; its replacement construct is the same code block with the translated attributes.",
+   "summary": "Fence option repair continues a bare-dot item under the new attribute line (carve#8344)",
+   "kind": "cli",
+   "args": [
+    "lint",
+    "--fix"
+   ],
+   "stdin": ". ```js showLineNumbers\n  a\n  ```\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": ". {.line-numbers}\n  ```js\n  a\n  ```\n",
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

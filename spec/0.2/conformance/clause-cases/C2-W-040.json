@@ -1,0 +1,250 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1045",
+   "clauses": [
+    "C2-W-040",
+    "C2-I-033"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "a code fence title with an escaped double quote keeps its title",
+   "kind": "format",
+   "input": "```js \"a\\\"b\"\nx\n```\n",
+   "options": {},
+   "expected": {
+    "carve": "```js \"a\\\"b\"\nx\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2682",
+   "clauses": [
+    "C2-W-040",
+    "C2-B-119"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "carve-js#6035: an imported link tooltip in an admonition title keeps its quote escapes",
+   "kind": "import",
+   "html": "<aside class=\"admonition note\"><p class=\"admonition-title\"><a href=\"/x\" title=\"t\">l</a></p><p>b</p></aside>",
+   "options": {},
+   "expected": {
+    "carve": "::: note \"[l](/x \\\"t\\\")\"\nb\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2683",
+   "clauses": [
+    "C2-W-040"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "carve-js#6035: a link tooltip in an admonition title is written with escaped quotes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "title": [
+       {
+        "type": "link",
+        "href": "/x",
+        "tooltip": "t",
+        "children": [
+         {
+          "type": "text",
+          "value": "l"
+         }
+        ]
+       }
+      ],
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: note \"[l](/x \\\"t\\\")\"\nb\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/title/0"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2684",
+   "clauses": [
+    "C2-W-040"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "carve-js#6035: a quoted span attribute value in an admonition title is written with escaped quotes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "title": [
+       {
+        "type": "span",
+        "attrs": {
+         "keyValues": [
+          [
+           "k",
+           "v w"
+          ]
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "s"
+         }
+        ]
+       }
+      ],
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: note \"[s]{k=\\\"v w\\\"}\"\nb\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/title/0"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2685",
+   "clauses": [
+    "C2-W-040",
+    "C2-B-119"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "carve-js#6035: an admonition title with escaped quotes is a fixed point of fmt",
+   "kind": "format",
+   "input": "::: note \"[l](/x \\\"t\\\")\"\nb\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: note \"[l](/x \\\"t\\\")\"\nb\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2734",
+   "clauses": [
+    "C2-W-040",
+    "C2-B-119"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "carve-rs#5244: an admonition title ending in an escaped backslash is a fixed point of fmt",
+   "kind": "format",
+   "input": "::: note \"a\\\\\"\nb\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: note \"a\\\\\"\nb\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2735",
+   "clauses": [
+    "C2-W-040",
+    "C2-B-119"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "carve-rs#5244: an escaped backslash before punctuation in an admonition title is a fixed point of fmt",
+   "kind": "format",
+   "input": "::: note \"x --\\\\> y\"\nb\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: note \"x --\\\\> y\"\nb\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8627",
+   "clauses": [
+    "C2-W-040",
+    "C2-W-117"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073). C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a div title that ends in a comment with a last backslash keeps the space before its closing quote (carve#8514)",
+   "kind": "format",
+   "input": "::: \"a %% b\\ \"\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: \"a %% b\\ \"\nx\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8628",
+   "clauses": [
+    "C2-W-040",
+    "C2-W-117"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073). C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "the title of a named div that ends in a comment with a last backslash keeps the space before its closing quote (carve#8514)",
+   "kind": "format",
+   "input": "::: tip \"a %% b\\ \"\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: tip \"a %% b\\ \"\nx\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

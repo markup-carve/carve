@@ -1,0 +1,21 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2774",
+  "clauses": ["C2-M-020", "C2-M-081"],
+  "why": "C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+  "summary": "a character-reference text diagnostic ends at its own text node (carve#7333)",
+  "kind": "import",
+  "html": "<div> &amp;<p>after</p></div>",
+  "options": {},
+  "expected": {
+   "carve": ":::\n&\n\nafter\n:::\n",
+   "diagnostics": [{"code": "import-whitespace-normalized", "line": 1, "column": 6, "endLine": 1, "endColumn": 12, "severity": "hint", "channel": "render-loss"}],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
+ ]
+}

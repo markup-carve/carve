@@ -1,0 +1,52 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-339",
+   "clauses": [
+    "C2-A-080"
+   ],
+   "why": "C2-A-080: Definitions are nodes with a position, so document order decides which of two definitions wins: the first one (C2-B-085).",
+   "summary": "first definition wins",
+   "input": "[x]: /a\n[x]: /b\n\n[x]",
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"/a\">x</a></p>",
+    "children": [
+     {
+      "type": "link_reference_definition",
+      "key": "x",
+      "namespace": "link",
+      "href": "/a"
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "x",
+      "namespace": "link",
+      "href": "/b"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "x",
+        "namespace": "link",
+        "refForm": "shortcut",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "href": "/a"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

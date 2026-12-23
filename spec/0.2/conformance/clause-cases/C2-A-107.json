@@ -1,0 +1,37 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-343",
+   "clauses": [
+    "C2-A-107"
+   ],
+   "why": "C2-A-107: On a reference use an absent `href` or `src` means unresolved, and the empty string means a destination that is empty. There is no `resolved` field.",
+   "summary": "empty direct destination is distinct from absent",
+   "input": "[a]()",
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">a</a></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

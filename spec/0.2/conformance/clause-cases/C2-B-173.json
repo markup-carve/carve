@@ -1,0 +1,127 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-068",
+   "clauses": [
+    "C2-B-173",
+    "C2-B-178",
+    "C2-H-056"
+   ],
+   "why": "C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it.",
+   "summary": "first-row span mark is text, row not head",
+   "input": "|=|^|\n| 1 | 2 |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><th scope=\"row\"></th><td>^</td></tr>\n    <tr><td>1</td><td>2</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": []
+             }
+            ],
+            "header": true
+           },
+           {
+            "type": "table_cell",
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "^"
+               }
+              ]
+             }
+            ],
+            "header": false
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ],
+            "header": false
+           },
+           {
+            "type": "table_cell",
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ],
+            "header": false
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-B-174-first-row-mark"
+   ]
+  },
+  {
+   "id": "CC-2726",
+   "clauses": [
+    "C2-B-173",
+    "C2-B-176",
+    "C2-B-184",
+    "C2-H-056"
+   ],
+   "why": "C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it. C2-B-176: Such a cell is a header cell when every other cell of its row is one, where a `<` mark counts as the cell it extends and a `^` mark as a data cell.",
+   "summary": "a cell a continuation forms after a blocked first-column mark stays data (carve-rs#5196)",
+   "kind": "render",
+   "input": "| < |= a |\n+ | | c |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>&lt;</td><th scope=\"row\">a</th><td>c</td></tr>\n  </tbody>\n</table>"
+   },
+   "from": []
+  }
+ ]
+}

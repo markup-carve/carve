@@ -4,9 +4,10 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { Ajv2020 } from 'ajv/dist/2020.js'
 import { readerChecks } from '../scripts/lib/spec2-reader.mjs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
-const cases = JSON.parse(read('../spec/0.2/conformance/clause-cases.json')).cases
+const cases = readClauseCases()
 const byId = new Map(cases.map((entry) => [entry.id, entry]))
 const schema = new Ajv2020({ strict: true }).compile(JSON.parse(read('../spec/0.2/data/annotation-ranges.schema.json')))
 

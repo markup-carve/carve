@@ -1,11 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const model = JSON.parse(read('../spec/0.2/data/lint-model.json'))
 const catalog = JSON.parse(read('../spec/0.2/data/lint-rules.json'))
-const cases = new Map(JSON.parse(read('../spec/0.2/conformance/clause-cases.json')).cases.map((entry) => [entry.id, entry]))
+const cases = new Map(readClauseCases().map((entry) => [entry.id, entry]))
 const writer = read('../spec/0.2/writer.md')
 
 test('canonical output passes unattached-caption (carve#6585 A1)', () => {

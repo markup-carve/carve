@@ -1,0 +1,759 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-024",
+   "clauses": [
+    "C2-B-084"
+   ],
+   "why": "C2-B-084: Exactly one space separates the colon from the expansion: every character after it belongs to the expansion, a leading space or tab included, except the spaces and tabs at the end of the line.",
+   "summary": "abbreviation expansion keeps second space",
+   "input": "*[B]:  lead",
+   "options": {},
+   "expected": {
+    "html": "",
+    "children": [
+     {
+      "type": "abbreviation_def",
+      "expansion": " lead",
+      "key": "B",
+      "namespace": "abbr"
+     }
+    ]
+   },
+   "from": [
+    "js:P5",
+    "php:P5",
+    "rs:P5",
+    "rs:A-O9-b",
+    "rs:S7-B-084"
+   ]
+  },
+  {
+   "id": "CC-050",
+   "clauses": [
+    "C2-B-084"
+   ],
+   "why": "C2-B-084: Exactly one space separates the colon from the expansion: every character after it belongs to the expansion, a leading space or tab included, except the spaces and tabs at the end of the line.",
+   "summary": "abbreviation expansion keeps leading tab",
+   "input": "*[HTML]: \tHyper Text\n\nHTML",
+   "options": {},
+   "expected": {
+    "html": "<p><abbr title=\"\tHyper Text\">HTML</abbr></p>",
+    "children": [
+     {
+      "type": "abbreviation_def",
+      "expansion": "\tHyper Text",
+      "key": "HTML",
+      "namespace": "abbr"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "abbreviation",
+        "expansion": "\tHyper Text",
+        "key": "HTML",
+        "namespace": "abbr"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:A-O9-tab"
+   ]
+  },
+  {
+   "id": "CC-1196",
+   "clauses": [
+    "C2-B-084"
+   ],
+   "why": "C2-B-084: An abbreviation definition starts with one line: `*[label]:` with a label of one or more ASCII letters and digits, a space, and a plain-text expansion that is not empty.",
+   "summary": "spaces alone do not make an abbreviation definition",
+   "kind": "render",
+   "input": "*[A]:   \n",
+   "options": {},
+   "expected": {
+    "html": "<p>*[A]:</p>"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-1801",
+  "clauses": [
+   "C2-B-084"
+  ],
+  "why": "C2-B-084: Every line directly below it that is indented past column 0 continues the expansion: it loses its leading and trailing spaces and tabs and is joined on with one space, so an expansion holds no line break.",
+  "summary": "abbreviation expansion over two lines, trailing spaces and tabs dropped",
+  "kind": "render",
+  "input": "*[HTML]: Hyper Text  \n  Markup Language \t\n\nHTML\n",
+  "options": {},
+  "expected": {
+   "html": "<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>",
+   "children": [
+    {
+     "type": "abbreviation_def",
+     "expansion": "Hyper Text Markup Language",
+     "key": "HTML",
+     "namespace": "abbr"
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "abbreviation",
+       "key": "HTML",
+       "namespace": "abbr",
+       "expansion": "Hyper Text Markup Language"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1803",
+  "clauses": [
+   "C2-B-084"
+  ],
+  "why": "C2-B-084: Every line directly below it that is indented past column 0 continues the expansion: it loses its leading and trailing spaces and tabs and is joined on with one space, so an expansion holds no line break.",
+  "summary": "abbreviation expansion over three lines indented by tabs and spaces",
+  "kind": "render",
+  "input": "*[CSS]: Cascading\n\tStyle\t\n \t Sheets\n\nCSS\n",
+  "options": {},
+  "expected": {
+   "html": "<p><abbr title=\"Cascading Style Sheets\">CSS</abbr></p>",
+   "children": [
+    {
+     "type": "abbreviation_def",
+     "expansion": "Cascading Style Sheets",
+     "key": "CSS",
+     "namespace": "abbr"
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "abbreviation",
+       "key": "CSS",
+       "namespace": "abbr",
+       "expansion": "Cascading Style Sheets"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1805",
+  "clauses": [
+   "C2-B-084"
+  ],
+  "why": "C2-B-084: Every line directly below it that is indented past column 0 continues the expansion",
+  "summary": "abbreviation definition: an unindented line below it is a paragraph",
+  "kind": "render",
+  "input": "*[HTML]: Hyper Text\nMarkup Language\n\nHTML\n",
+  "options": {},
+  "expected": {
+   "html": "<p>Markup Language</p>\n<p><abbr title=\"Hyper Text\">HTML</abbr></p>",
+   "children": [
+    {
+     "type": "abbreviation_def",
+     "expansion": "Hyper Text",
+     "key": "HTML",
+     "namespace": "abbr"
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "Markup Language"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "abbreviation",
+       "key": "HTML",
+       "namespace": "abbr",
+       "expansion": "Hyper Text"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-1868",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-014",
+    "C2-B-234"
+   ],
+   "why": "C2-B-084: An indented line that ends a heading continuation (C2-B-154, C2-B-234), a fence line, a table row, a thematic break or a region marker line, ends the definition instead and starts its block, so only text lines continue the expansion",
+   "summary": "abbreviation definition: an indented fence line ends the expansion and opens a code block",
+   "kind": "render",
+   "input": "*[HTML]: Hyper Text\n  ```\n  code\n  ```\n\nHTML\n",
+   "options": {},
+   "expected": {
+    "html": "<pre><code>code\n</code></pre>\n<p><abbr title=\"Hyper Text\">HTML</abbr></p>",
+    "children": [
+     {
+      "type": "abbreviation_def",
+      "expansion": "Hyper Text",
+      "key": "HTML",
+      "namespace": "abbr"
+     },
+     {
+      "type": "code_block",
+      "value": "code\n"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "abbreviation",
+        "key": "HTML",
+        "namespace": "abbr",
+        "expansion": "Hyper Text"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1869",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-014",
+    "C2-B-234"
+   ],
+   "why": "C2-B-084: An indented line that ends a heading continuation (C2-B-154, C2-B-234), a fence line, a table row, a thematic break or a region marker line, ends the definition instead and starts its block, so only text lines continue the expansion",
+   "summary": "fmt: abbreviation definition: an indented fence line ends the expansion and opens a code block",
+   "kind": "format",
+   "input": "*[HTML]: Hyper Text\n  ```\n  code\n  ```\n\nHTML\n",
+   "options": {},
+   "expected": {
+    "carve": "*[HTML]: Hyper Text\n\n```\ncode\n```\n\nHTML\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1870",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-019",
+    "C2-B-234"
+   ],
+   "why": "C2-B-084: An indented line that ends a heading continuation (C2-B-154, C2-B-234), a fence line, a table row, a thematic break or a region marker line, ends the definition instead and starts its block, so only text lines continue the expansion: below `*[A]: x`, `  | a |` is a table",
+   "summary": "abbreviation definition: an indented table row ends the expansion and opens a table",
+   "kind": "render",
+   "input": "*[HTML]: Hyper Text\n  | a |\n\nHTML\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>\n<p><abbr title=\"Hyper Text\">HTML</abbr></p>",
+    "children": [
+     {
+      "type": "abbreviation_def",
+      "expansion": "Hyper Text",
+      "key": "HTML",
+      "namespace": "abbr"
+     },
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "abbreviation",
+        "key": "HTML",
+        "namespace": "abbr",
+        "expansion": "Hyper Text"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1871",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-019",
+    "C2-B-234"
+   ],
+   "why": "C2-B-084: An indented line that ends a heading continuation (C2-B-154, C2-B-234), a fence line, a table row, a thematic break or a region marker line, ends the definition instead and starts its block, so only text lines continue the expansion: below `*[A]: x`, `  | a |` is a table",
+   "summary": "fmt: abbreviation definition: an indented table row ends the expansion and opens a table",
+   "kind": "format",
+   "input": "*[HTML]: Hyper Text\n  | a |\n\nHTML\n",
+   "options": {},
+   "expected": {
+    "carve": "*[HTML]: Hyper Text\n\n| a |\n\nHTML\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1872",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-200",
+    "C2-B-234"
+   ],
+   "why": "C2-B-084: An indented line that ends a heading continuation (C2-B-154, C2-B-234), a fence line, a table row, a thematic break or a region marker line, ends the definition instead and starts its block",
+   "summary": "abbreviation definition: an indented thematic break ends the expansion",
+   "kind": "render",
+   "input": "*[HTML]: Hyper Text\n  ***\n\nHTML\n",
+   "options": {},
+   "expected": {
+    "html": "<hr>\n<p><abbr title=\"Hyper Text\">HTML</abbr></p>",
+    "children": [
+     {
+      "type": "abbreviation_def",
+      "expansion": "Hyper Text",
+      "key": "HTML",
+      "namespace": "abbr"
+     },
+     {
+      "type": "thematic_break"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "abbreviation",
+        "key": "HTML",
+        "namespace": "abbr",
+        "expansion": "Hyper Text"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1873",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-200",
+    "C2-B-234"
+   ],
+   "why": "C2-B-084: An indented line that ends a heading continuation (C2-B-154, C2-B-234), a fence line, a table row, a thematic break or a region marker line, ends the definition instead and starts its block",
+   "summary": "fmt: abbreviation definition: an indented thematic break ends the expansion",
+   "kind": "format",
+   "input": "*[HTML]: Hyper Text\n  ***\n\nHTML\n",
+   "options": {},
+   "expected": {
+    "carve": "*[HTML]: Hyper Text\n\n***\n\nHTML\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1874",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-137",
+    "C2-B-234"
+   ],
+   "why": "C2-B-084: An indented line that ends a heading continuation (C2-B-154, C2-B-234), a fence line, a table row, a thematic break or a region marker line, ends the definition instead and starts its block",
+   "summary": "abbreviation definition: an indented region marker line ends the expansion",
+   "kind": "render",
+   "input": "*[HTML]: Hyper Text\n  %% #region a\n\nHTML\n",
+   "options": {},
+   "expected": {
+    "html": "<p><abbr title=\"Hyper Text\">HTML</abbr></p>",
+    "children": [
+     {
+      "type": "abbreviation_def",
+      "expansion": "Hyper Text",
+      "key": "HTML",
+      "namespace": "abbr"
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "#region a"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "abbreviation",
+        "key": "HTML",
+        "namespace": "abbr",
+        "expansion": "Hyper Text"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1875",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-137",
+    "C2-B-234"
+   ],
+   "why": "C2-B-084: An indented line that ends a heading continuation (C2-B-154, C2-B-234), a fence line, a table row, a thematic break or a region marker line, ends the definition instead and starts its block",
+   "summary": "fmt: abbreviation definition: an indented region marker line ends the expansion",
+   "kind": "format",
+   "input": "*[HTML]: Hyper Text\n  %% #region a\n\nHTML\n",
+   "options": {},
+   "expected": {
+    "carve": "*[HTML]: Hyper Text\n%% #region a\n\nHTML\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1876",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-019",
+    "C2-B-234"
+   ],
+   "why": "C2-B-084: An indented line that ends a heading continuation (C2-B-154, C2-B-234), a fence line, a table row, a thematic break or a region marker line, ends the definition instead and starts its block, so only text lines continue the expansion",
+   "summary": "abbreviation definition: a text line continues the expansion and a table row below it ends the definition",
+   "kind": "render",
+   "input": "*[A]: x\n  y\n  | a |\n\nA\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>\n<p><abbr title=\"x y\">A</abbr></p>",
+    "children": [
+     {
+      "type": "abbreviation_def",
+      "expansion": "x y",
+      "key": "A",
+      "namespace": "abbr"
+     },
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "abbreviation",
+        "key": "A",
+        "namespace": "abbr",
+        "expansion": "x y"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1877",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-019",
+    "C2-B-234"
+   ],
+   "why": "C2-B-084: An indented line that ends a heading continuation (C2-B-154, C2-B-234), a fence line, a table row, a thematic break or a region marker line, ends the definition instead and starts its block, so only text lines continue the expansion",
+   "summary": "fmt: abbreviation definition: a text line continues the expansion and a table row below it ends the definition",
+   "kind": "format",
+   "input": "*[A]: x\n  y\n  | a |\n\nA\n",
+   "options": {},
+   "expected": {
+    "carve": "*[A]: x y\n\n| a |\n\nA\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1878",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-154",
+    "C2-B-234"
+   ],
+   "why": "C2-B-084: An indented line that ends a heading continuation (C2-B-154, C2-B-234), a fence line, a table row, a thematic break or a region marker line, ends the definition instead and starts its block, so only text lines continue the expansion: below `*[A]: x`, `  | a |` is a table, and `  - y` continues the expansion as it continues a heading.",
+   "summary": "abbreviation definition: an indented list marker line is no block line and continues the expansion",
+   "kind": "render",
+   "input": "*[A]: x\n  - y\n\nA\n",
+   "options": {},
+   "expected": {
+    "html": "<p><abbr title=\"x - y\">A</abbr></p>",
+    "children": [
+     {
+      "type": "abbreviation_def",
+      "expansion": "x - y",
+      "key": "A",
+      "namespace": "abbr"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "abbreviation",
+        "key": "A",
+        "namespace": "abbr",
+        "expansion": "x - y"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1879",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-154",
+    "C2-B-234"
+   ],
+   "why": "C2-B-084: An indented line that ends a heading continuation (C2-B-154, C2-B-234), a fence line, a table row, a thematic break or a region marker line, ends the definition instead and starts its block, so only text lines continue the expansion: below `*[A]: x`, `  | a |` is a table, and `  - y` continues the expansion as it continues a heading.",
+   "summary": "fmt: abbreviation definition: an indented list marker line is no block line and continues the expansion",
+   "kind": "format",
+   "input": "*[A]: x\n  - y\n\nA\n",
+   "options": {},
+   "expected": {
+    "carve": "*[A]: x - y\n\nA\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1922",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-137",
+    "C2-B-138"
+   ],
+   "why": "C2-B-084: A comment-only line (C2-B-137) ends the definition as well, whatever its indent, so an indented line below that comment is the next block C2-B-137: The one exception is an open link or abbreviation definition, which has no child to hold the comment: the line ends it",
+   "summary": "abbreviation definition: a comment-only line ends it, and the indented line below the comment is a paragraph",
+   "kind": "render",
+   "input": "*[A]: alpha\n%% note\n  beta\n\nSee A.\n",
+   "options": {},
+   "expected": {
+    "html": "<p>beta</p>\n<p>See <abbr title=\"alpha\">A</abbr>.</p>",
+    "children": [
+     {
+      "type": "abbreviation_def",
+      "expansion": "alpha",
+      "key": "A",
+      "namespace": "abbr"
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "note"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "beta"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "See "
+       },
+       {
+        "type": "abbreviation",
+        "key": "A",
+        "namespace": "abbr",
+        "expansion": "alpha"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1923",
+   "clauses": [
+    "C2-B-084",
+    "C2-B-137",
+    "C2-B-138"
+   ],
+   "why": "C2-B-084: A comment-only line (C2-B-137) ends the definition as well, whatever its indent, so an indented line below that comment is the next block C2-B-137: The one exception is an open link or abbreviation definition, which has no child to hold the comment: the line ends it",
+   "summary": "fmt: abbreviation definition: a comment-only line ends it, and the indented line below the comment is a paragraph",
+   "kind": "format",
+   "input": "*[A]: alpha\n%% note\n  beta\n\nSee A.\n",
+   "options": {},
+   "expected": {
+    "carve": "*[A]: alpha\n%% note\n\nbeta\n\nSee A.\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2105",
+   "clauses": [
+    "C2-B-084"
+   ],
+   "why": "C2-B-084: Every line directly below it that is indented past column 0 continues the expansion",
+   "summary": "the upgrade spelling of a 0.1 paragraph indented below an abbreviation definition (U-443)",
+   "kind": "render",
+   "input": "*[A]: B\n\n  x\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x</p>",
+    "children": [
+     {
+      "type": "abbreviation_def",
+      "expansion": "B",
+      "key": "A",
+      "namespace": "abbr"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2106",
+   "clauses": [
+    "C2-B-084"
+   ],
+   "why": "C2-B-084: Every line directly below it that is indented past column 0 continues the expansion",
+   "summary": "the upgrade spelling of a 0.1 paragraph of two indented lines below an abbreviation definition (U-443)",
+   "kind": "render",
+   "input": "*[A]: B\n\n  x\n  y\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x\ny</p>",
+    "children": [
+     {
+      "type": "abbreviation_def",
+      "expansion": "B",
+      "key": "A",
+      "namespace": "abbr"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "y"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8166",
+   "clauses": [
+    "C2-B-084",
+    "C2-W-088"
+   ],
+   "why": "C2-B-084: An abbreviation definition starts with one line: `*[label]:` with a label of one or more ASCII letters and digits, a space, and a plain-text expansion that is not empty.",
+   "summary": "an empty bracket pair in strong text cannot open an abbreviation definition (carve#8262)",
+   "kind": "format",
+   "input": "*[]:*\n",
+   "options": {},
+   "expected": {
+    "carve": "*[]:*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

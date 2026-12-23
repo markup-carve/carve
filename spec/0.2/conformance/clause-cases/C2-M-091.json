@@ -1,0 +1,133 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2411",
+  "clauses": [
+   "C2-M-091",
+   "C2-M-033"
+  ],
+  "why": "C2-M-091: Without the carrier, each element reads as it stands C2-M-033: A list is loose when an item has a `<p>` with no attribute as its first child, after whitespace and the task box, since a tight list writes that paragraph bare (C2-H-034).",
+  "summary": "import: without the carrier a tight list with a kept <p> reads as loose",
+  "kind": "import",
+  "html": "<ul>\n  <li><p><img src=\"i.png\" alt=\"x\"><img src=\"j.png\" alt=\"y\"></p></li>\n  <li>c</li>\n</ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "loose",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "image",
+           "src": "i.png",
+           "alt": "x"
+          },
+          {
+           "type": "image",
+           "src": "j.png",
+           "alt": "y"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "c"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2449",
+  "clauses": [
+   "C2-M-091",
+   "C2-M-033"
+  ],
+  "why": "C2-M-091: Without the carrier, each element reads as it stands; the rows of `losses` in `data/import-html.json` say what comes back C2-M-033: A list is loose when an item has a `<p>` with no attribute as its first child, after whitespace and the task box, since a tight list writes that paragraph bare (C2-H-034). A list is also loose when an item holds more than one block that is no list. Otherwise it is tight.",
+  "summary": "import: a loose list of quotes without the carrier reads as tight, a listed loss",
+  "kind": "import",
+  "html": "<ul>\n  <li>\n    <blockquote><p>a</p></blockquote>\n  </li>\n  <li>\n    <blockquote><p>b</p></blockquote>\n  </li>\n</ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "block_quote",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "a"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "block_quote",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "b"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight"
+    }
+   ],
+   "carve": "- > a\n- > b\n"
+  },
+  "from": []
+ }
+ ]
+}

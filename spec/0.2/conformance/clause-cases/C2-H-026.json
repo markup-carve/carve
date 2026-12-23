@@ -1,0 +1,30 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1048",
+   "clauses": [
+    "C2-H-026",
+    "C2-H-127",
+    "C2-X-048"
+   ],
+   "why": "C2-H-026: With `sections` on, each top-level heading opens a `<section>` that holds the heading and every following top-level block up to the next heading of the same or a lower level number. C2-H-127: Default on. C2-X-048: Where any authored id or any generated heading id is one of the ids of a group, that group takes the next N whose ids no authored id or generated heading id takes",
+   "summary": "tabs skip a colliding generated heading id",
+   "kind": "render",
+   "input": "= tabs 1 0\n\n:::: tabs\n::: tab \"A\"\nx\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": "standard"
+    }
+   },
+   "expected": {
+    "html": "<section id=\"tabs-1-0\">\n  <h1>tabs 1 0</h1>\n  <div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-2\" id=\"tabs-2-0\" checked><label for=\"tabs-2-0\">A</label><div class=\"tab-panel\" role=\"group\" aria-label=\"A\"><p>x</p></div></div>\n</section>"
+   },
+   "from": []
+  }
+ ]
+}

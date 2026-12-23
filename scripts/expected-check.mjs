@@ -5,15 +5,16 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
+import { CASES_DIR, readClauseCases } from './clause-cases.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
-export const HELP = `Usage: npm run expected:check -- <cases.crv> [--js <carve-js dir>] [--top <n>] [--clause-cases <file>]
+export const HELP = `Usage: npm run expected:check -- <cases.crv> [--js <carve-js dir>] [--top <n>] [--clause-cases <dir>]
 
 Checks the Expected results a lane is about to file against the 0.2 reference
 model, carve-js main (src/index.ts of a checkout: --js, else CARVE_JS_DIR, else
 engines/carve-js), and against the pinned clause cases of
-spec/0.2/conformance/clause-cases.json.
+spec/0.2/conformance/clause-cases/.
 
 The case file is Carve 0.1 (a 0.2 "==" heading works too). Each case is a level-2 heading (its id, usually
 the ticket number and a few words), a list of fields, then two fenced blocks:
@@ -53,7 +54,7 @@ For each case the check reports:
      whether the model passes them now and the clause ids they cite.
 
 --top caps the clause cases listed per case (8). --clause-cases reads another
-clause-cases.json than spec/0.2/conformance/clause-cases.json.
+directory than spec/0.2/conformance/clause-cases/.
 
 Exit status: 0 every case agrees with the model, 1 a conflict, 2 a tool error.`
 
@@ -431,13 +432,13 @@ export async function run(argv, { log = console.log, error = console.error } = {
   const take = flag => { const i = args.indexOf(flag); if (i < 0) return undefined; const [, value] = args.splice(i, 2); return value }
   const jsDir = resolve(take('--js') ?? process.env.CARVE_JS_DIR ?? resolve(root, 'engines/carve-js'))
   const top = Number(take('--top') ?? 8)
-  const clauseFile = resolve(take('--clause-cases') ?? resolve(root, 'spec/0.2/conformance/clause-cases.json'))
+  const clauseDirectory = resolve(take('--clause-cases') ?? resolve(root, CASES_DIR))
   if (args.length !== 1) { error('expected:check: give exactly one case file (see --help)'); return 2 }
   try {
     const cases = parseCaseFile(readFileSync(args[0], 'utf8'))
     const model = await loadModel(jsDir)
     const fields = enumFields(JSON.parse(readFileSync(resolve(root, 'spec/0.2/data/ast-schema.json'), 'utf8')))
-    const index = indexClauseCases(model, JSON.parse(readFileSync(clauseFile, 'utf8')).cases, fields)
+    const index = indexClauseCases(model, readClauseCases(clauseDirectory), fields)
     const { text, conflicts } = report(cases.map(c => checkCase(model, index, fields, c, { top })))
     log(text)
     return conflicts ? 1 : 0

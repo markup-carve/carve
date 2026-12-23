@@ -1,0 +1,158 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-008",
+   "clauses": [
+    "C2-B-163",
+    "C2-A-049",
+    "C2-H-070"
+   ],
+   "why": "C2-A-049: It carries `format`, which is the word on its opener or `\"yaml\"` when there is none, and `value`, the text between the delimiters as written, which ends with a line break after its last line also where the block is unclosed and the source ends there without one (C2-A-046).",
+   "summary": "unclosed frontmatter keeps trailing whitespace line",
+   "input": "---\nx\n  ",
+   "options": {},
+   "expected": {
+    "html": "",
+    "children": [
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "x\n  \n"
+     }
+    ]
+   },
+   "from": [
+    "js:R9",
+    "php:R9",
+    "rs:R9"
+   ]
+  },
+  {
+   "id": "CC-613",
+   "clauses": [
+    "C2-B-163",
+    "C2-B-162"
+   ],
+   "why": "C2-B-163: An unclosed frontmatter block, whether leading or later, runs to the end of the document, and `unclosed-frontmatter` reports it with severity error. C2-B-162: The closer is a line that is exactly `---` plus trailing spaces and tabs.",
+   "summary": "frontmatter with no closer is reported",
+   "kind": "parse",
+   "input": "---\na: 1",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-frontmatter",
+      "channel": "parse",
+      "severity": "error",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-614",
+   "clauses": [
+    "C2-B-163",
+    "C2-B-162"
+   ],
+   "why": "C2-B-163: An unclosed frontmatter block, whether leading or later, runs to the end of the document, and `unclosed-frontmatter` reports it with severity error. C2-B-162: The closer is a line that is exactly `---` plus trailing spaces and tabs.",
+   "summary": "frontmatter with a closer is not reported",
+   "kind": "parse",
+   "input": "---\na: 1\n---",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "unclosed-frontmatter"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1592",
+   "clauses": [
+    "C2-B-163"
+   ],
+   "why": "C2-B-163: An unclosed frontmatter block, whether leading or later, runs to the end of the document, and `unclosed-frontmatter` reports it with severity error.",
+   "summary": "typed metadata: unclosed",
+   "input": "a\n\n---yaml\nk: v\n\n# Lost\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "k: v\n\n# Lost\n"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1600",
+   "clauses": [
+    "C2-B-163"
+   ],
+   "why": "C2-B-163: An unclosed frontmatter block, whether leading or later, runs to the end of the document, and `unclosed-frontmatter` reports it with severity error.",
+   "summary": "typed metadata: later unclosed toml",
+   "input": "a\n\n---toml\nk = 1",
+   "options": {},
+   "expected": {
+    "html": "<p>a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "frontmatter",
+      "format": "toml",
+      "value": "k = 1\n"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1601",
+   "clauses": [
+    "C2-B-163"
+   ],
+   "why": "C2-B-163: An unclosed frontmatter block, whether leading or later, runs to the end of the document, and `unclosed-frontmatter` reports it with severity error.",
+   "summary": "typed metadata: unclosed frontmatter lint",
+   "kind": "parse",
+   "input": "a\n\n---yaml\nk: v\n\n# Lost\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-frontmatter",
+      "channel": "parse",
+      "severity": "error",
+      "line": 3,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

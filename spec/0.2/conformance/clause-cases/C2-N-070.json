@@ -1,0 +1,53 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-657",
+   "clauses": [
+    "C2-N-070",
+    "C2-H-133"
+   ],
+   "why": "C2-N-070: An unexpanded include renders as C2-H-133 states, the directive as text in a paragraph, and the render reports `include-unresolved` in the render-loss channel, whatever the cause.",
+   "summary": "an include rendered with no resolver is reported as a render loss",
+   "kind": "render",
+   "input": "{{ b.crv }}",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-unresolved",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-658",
+   "clauses": [
+    "C2-N-070",
+    "C2-H-133"
+   ],
+   "why": "C2-N-070: An unexpanded include renders as C2-H-133 states, the directive as text in a paragraph, and the render reports `include-unresolved` in the render-loss channel, whatever the cause.",
+   "summary": "an expanded include is not reported as unresolved",
+   "kind": "render",
+   "input": "{{ b.crv }}",
+   "files": {
+    "b.crv": {
+     "text": "x\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-unresolved"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

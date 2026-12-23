@@ -1,0 +1,92 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1273",
+   "clauses": [
+    "C2-H-207"
+   ],
+   "why": "C2-H-207: Nothing writes the default HTML.",
+   "summary": "nothing writes the default HTML",
+   "kind": "render",
+   "input": "```ts\nlet a = 1\n```\n",
+   "options": {
+    "codeBlockRenderer": {
+     "result": null
+    }
+   },
+   "expected": {
+    "html": "<pre><code class=\"language-ts\">let a = 1\n</code></pre>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1276",
+   "clauses": [
+    "C2-H-207"
+   ],
+   "why": "C2-H-207: Nothing writes the default HTML.",
+   "summary": "a block of another language keeps the default HTML",
+   "kind": "render",
+   "input": "```ts\na\n```\n\n```py\nb\n```\n",
+   "options": {
+    "codeBlockRenderer": {
+     "syntax": "py",
+     "result": "<pre>py</pre>"
+    }
+   },
+   "expected": {
+    "html": "<pre><code class=\"language-ts\">a\n</code></pre>\n<pre>py</pre>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1284",
+   "clauses": [
+    "C2-H-207"
+   ],
+   "why": "C2-H-207: it is trusted host HTML, which the URL filter (C2-H-161), the character replacement (C2-H-176) and the profile do not touch",
+   "summary": "the returned HTML is trusted and not filtered",
+   "kind": "render",
+   "input": "```ts\nlet a = 1\n```\n",
+   "options": {
+    "codeBlockRenderer": {
+     "result": "<pre onclick=\"x()\"><a href=\"javascript:x\">hl</a></pre>"
+    }
+   },
+   "expected": {
+    "html": "<pre onclick=\"x()\"><a href=\"javascript:x\">hl</a></pre>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1285",
+   "clauses": [
+    "C2-H-207"
+   ],
+   "why": "C2-H-207: A value that is neither text nor nothing is refused with an option error that names `codeBlockRenderer`, and the render returns no output.",
+   "summary": "a result that is neither text nor nothing is refused",
+   "kind": "render",
+   "input": "```ts\nlet a = 1\n```\n",
+   "options": {
+    "codeBlockRenderer": {
+     "result": 1
+    }
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/codeBlockRenderer"
+    }
+   },
+   "from": []
+  }
+ ]
+}

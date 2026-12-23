@@ -1,0 +1,211 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-017",
+   "clauses": [
+    "C2-I-023",
+    "C2-I-074",
+    "C2-B-197"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010).",
+   "summary": "line comment in image alt ends before the bracket, and the alt is the source",
+   "input": "![a %% b](x)\n^ cap",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <img src=\"x\" alt=\"a %% b\">\n  <figcaption>cap</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "x",
+        "alt": "a %% b"
+       }
+      ],
+      "role": "image",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "cap"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": [
+    "js:R20",
+    "php:R20",
+    "rs:R20"
+   ]
+  },
+  {
+   "id": "CC-145",
+   "clauses": [
+    "C2-I-023",
+    "C2-I-089"
+   ],
+   "why": "C2-I-023: Elsewhere `%%` is text, also directly after the opener of a bracket or a braced form: the start of their content is neither a line start nor whitespace.",
+   "summary": "`%%` directly after the opener of an inline footnote is text in the note",
+   "input": "^[%% c] d",
+   "options": {},
+   "expected": {
+    "html": "<p><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> d</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>%% c<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_footnote",
+        "children": [
+         {
+          "type": "text",
+          "value": "%% c"
+         }
+        ],
+        "number": 1
+       },
+       {
+        "type": "text",
+        "value": " d"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-319",
+   "clauses": [
+    "C2-I-023",
+    "C2-I-024"
+   ],
+   "why": "C2-I-023: Elsewhere `%%` is text, also directly after the opener of a bracket or a braced form: the start of their content is neither a line start nor whitespace.",
+   "summary": "`%%` at the start of extension content is text",
+   "input": ":f[%%]",
+   "options": {},
+   "expected": {
+    "html": "<p><span class=\"ext-f\">%%</span></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "f",
+        "children": [
+         {
+          "type": "text",
+          "value": "%%"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1216",
+   "clauses": [
+    "C2-I-023",
+    "C2-I-055"
+   ],
+   "why": "C2-I-023: Elsewhere `%%` is text, also directly after the opener of a bracket or a braced form: the start of their content is neither a line start nor whitespace.",
+   "summary": "`%%` directly after a braced deletion opener is text",
+   "kind": "render",
+   "input": "{-%% b-}",
+   "options": {},
+   "expected": {
+    "html": "<p><del>%% b</del></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "delete",
+        "children": [
+         {
+          "type": "text",
+          "value": "%% b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1217",
+   "clauses": [
+    "C2-I-023"
+   ],
+   "why": "C2-I-023: Elsewhere `%%` is text, also directly after the opener of a bracket or a braced form: the start of their content is neither a line start nor whitespace.",
+   "summary": "`%%` directly after a bracket is text, so the bracket keeps its closer",
+   "kind": "render",
+   "input": "[%% c] d",
+   "options": {},
+   "expected": {
+    "html": "<p>[%% c] d</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "[%% c] d"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1218",
+   "clauses": [
+    "C2-I-023",
+    "C2-I-024"
+   ],
+   "why": "C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "whitespace after a bracket lets `%%` start a comment that takes the closer",
+   "kind": "render",
+   "input": "[ %% c] d",
+   "options": {},
+   "expected": {
+    "html": "<p>[</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "["
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "c] d"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

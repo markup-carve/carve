@@ -1,0 +1,46 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-308",
+   "clauses": [
+    "C2-I-085"
+   ],
+   "why": "C2-I-085: The attribute blocks glued to it are merged (C2-I-039) and written behind it as text, as one block in the fixed order (C2-H-139), so the HTML is a function of the tree: `[x][no]{.c}{#i}` gives `<p>[x][no]{#i .c}</p>`.",
+   "summary": "an unresolved image reference writes its attribute block in the fixed order",
+   "input": "![a][nope]{ .c  k='v' }",
+   "options": {},
+   "expected": {
+    "html": "<p>![a][nope]{.c k=v}</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "key": "nope",
+        "namespace": "link",
+        "refForm": "full",
+        "alt": "a",
+        "attrs": {
+         "classes": [
+          "c"
+         ],
+         "keyValues": [
+          [
+           "k",
+           "v"
+          ]
+         ]
+        }
+       }
+      ],
+      "role": "image"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

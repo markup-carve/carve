@@ -1,0 +1,100 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2210",
+  "clauses": [
+   "C2-H-080",
+   "C2-A-115"
+  ],
+  "why": "C2-H-080: `alt` is written empty for a decorative image and not at all for an image whose alt text is unknown, which has neither `alt` nor `decorative` (C2-A-115)",
+  "summary": "an image whose alt is unknown renders with no alt attribute",
+  "kind": "render",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "role": "image",
+     "children": [
+      {
+       "type": "image",
+       "src": "x"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "html": "<img src=\"x\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2211",
+  "clauses": [
+   "C2-H-080",
+   "C2-A-115"
+  ],
+  "why": "C2-H-080: `alt` is written empty for a decorative image and not at all for an image whose alt text is unknown, which has neither `alt` nor `decorative` (C2-A-115)",
+  "summary": "a decorative image renders an empty alt attribute",
+  "kind": "render",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "role": "image",
+     "children": [
+      {
+       "type": "image",
+       "src": "x",
+       "decorative": true
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "html": "<img src=\"x\" alt=\"\">"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2212",
+  "clauses": [
+   "C2-H-080",
+   "C2-A-115"
+  ],
+  "why": "C2-H-080: `alt` is written empty for a decorative image and not at all for an image whose alt text is unknown, which has neither `alt` nor `decorative` (C2-A-115) C2-A-115: It always produces `alt`, the empty string for `![](x)`, so the unknown state comes only from an import or a supplied tree.",
+  "summary": "near miss: a source image with empty brackets renders an empty alt attribute",
+  "kind": "render",
+  "input": "a ![](x) b\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a <img src=\"x\" alt=\"\"> b</p>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2294",
+  "clauses": [
+   "C2-H-080"
+  ],
+  "why": "C2-H-080: An image is `<img src=\"URL\" alt=\"ALT\">`",
+  "summary": "an image with alt text, as an import of alt=\"t\" writes it, renders that alt back",
+  "kind": "render",
+  "input": "![t](x)\n",
+  "options": {},
+  "expected": {
+   "html": "<img src=\"x\" alt=\"t\">"
+  },
+  "from": []
+ }
+ ]
+}

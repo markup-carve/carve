@@ -1,0 +1,255 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8291",
+   "clauses": [
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "a strong wrapper disappears while the multiline code inside survives a paragraph split (#8319)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "code",
+            "value": "c\n| d"
+           },
+           {
+            "type": "image",
+            "src": "u",
+            "alt": "a\n\nb"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "astVersion": "3.0"
+   },
+   "options": {},
+   "expected": {
+    "carve": "> *`c\n> | d`![a\n>\n> b](u)*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8290",
+   "clauses": [
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "a blank line interrupts the image after a surviving multiline code span in a quote (carve-js#6642)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "code",
+          "value": "c\n| d"
+         },
+         {
+          "type": "image",
+          "src": "u",
+          "alt": "a\n\nb"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> `c\n> | d`![a\n>\n> b](u)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8295",
+   "clauses": [
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "report the unread shortcut in a term beside intact multiline code (carve-js#6647)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "link",
+          "key": "r",
+          "namespace": "link",
+          "refForm": "shortcut",
+          "children": [
+           {
+            "type": "text",
+            "value": "[r]"
+           }
+          ],
+          "href": "https://r"
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "code",
+            "value": "c\n| d"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "r",
+      "namespace": "link",
+      "href": "https://r"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":: [[r\\]]\n: `c\n  | d`\n\n[r]: https://r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8296",
+   "clauses": [
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "report the unread shortcut absorbed by the preceding text (carve-php#7539)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "a "
+         },
+         {
+          "type": "link",
+          "key": "r",
+          "namespace": "link",
+          "refForm": "shortcut",
+          "children": [
+           {
+            "type": "text",
+            "value": "[r]"
+           }
+          ],
+          "href": "https://r"
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "d"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "r",
+      "namespace": "link",
+      "href": "https://r"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":: a [[r\\]]\n: d\n\n[r]: https://r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "severity": "warning",
+      "path": "/children/0/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

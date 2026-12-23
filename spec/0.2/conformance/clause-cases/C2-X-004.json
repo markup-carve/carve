@@ -1,0 +1,191 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-454",
+   "clauses": [
+    "C2-X-004",
+    "C2-X-035",
+    "C2-W-138"
+   ],
+   "why": "C2-X-004: A reader preserves an unknown optional extension and uses its core fallback. C2-X-035: With no matching renderer, the HTML renderer writes the fallback and reports `extension-fallback-rendered`. ... A node without attributes adds no element. C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
+   "summary": "an unknown optional block extension renders its fallback with no wrapper",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>f</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-467",
+   "clauses": [
+    "C2-X-004"
+   ],
+   "why": "C2-X-004: A reader preserves an unknown optional extension and uses its core fallback.",
+   "summary": "a reader accepts and keeps an unknown optional extension with its slots, props and payload",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       }
+      ],
+      "props": {
+       "k": 1
+      },
+      "slots": {
+       "s": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ]
+      },
+      "payload": [
+       {
+        "format": "ex/json",
+        "value": {
+         "a": 1
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "accepted": true,
+    "tree": {
+     "type": "document",
+     "astVersion": "3.0",
+     "extensions": [
+      {
+       "name": "ex.box",
+       "version": "1",
+       "required": false,
+       "slots": [
+        "s"
+       ]
+      }
+     ],
+     "children": [
+      {
+       "type": "block_extension",
+       "name": "ex.box",
+       "version": "1",
+       "children": [],
+       "fallback": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "f"
+          }
+         ]
+        }
+       ],
+       "props": {
+        "k": 1
+       },
+       "slots": {
+        "s": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ]
+       },
+       "payload": [
+        {
+         "format": "ex/json",
+         "value": {
+          "a": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-8086",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: A shaft of one character is too short: `->`, `<-`, `=>`, `<->` and `<=>` are text, and `<=` is the comparison sign of C2-I-117 only where it stands alone, so `<=>` holds none.",
+  "summary": "the two-character forms `->`, `<-` and `=>` stay text (carve#8096)",
+  "kind": "render",
+  "input": "a -> b, a <- b, a => b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a -&gt; b, a &lt;- b, a =&gt; b</p>"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8088",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: A shaft of one character is too short: `->`, `<-`, `=>`, `<->` and `<=>` are text, and `<=` is the comparison sign of C2-I-117 only where it stands alone, so `<=>` holds none.",
+  "summary": "`<=` stays the comparison sign (carve#8096)",
+  "kind": "render",
+  "input": "a <= b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a ≤ b</p>"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8090",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: Twelve runs become arrows, each with its own glyph: `-->` gives `→`, `<--` gives `←`, `<-->` gives `↔`, `==>` gives `⇒`, `<==` gives `⇐` and `<==>` gives `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "a hyphen run with `>` after it: two hyphens give `→`, three `⟶`, four are text (carve#8096)",
+  "kind": "render",
+  "input": "a --> b, a ---> b, a ----> b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a → b, a ⟶ b, a ----&gt; b</p>"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8092",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: Twelve runs become arrows, each with its own glyph: `-->` gives `→`, `<--` gives `←`, `<-->` gives `↔`, `==>` gives `⇒`, `<==` gives `⇐` and `<==>` gives `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "a hyphen run with `<` before it: two hyphens give `←`, three `⟵`, four are text (carve#8096)",
+  "kind": "render",
+  "input": "a <-- b, a <--- b, a <---- b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a ← b, a ⟵ b, a &lt;---- b</p>"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8094",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: Twelve runs become arrows, each with its own glyph: `-->` gives `→`, `<--` gives `←`, `<-->` gives `↔`, `==>` gives `⇒`, `<==` gives `⇐` and `<==>` gives `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash. A shaft of one character is too short: `->`, `<-`, `=>`, `<->` and `<=>` are text, and `<=` is the comparison sign of C2-I-117 only where it stands alone, so `<=>` holds none.",
+  "summary": "a hyphen run between `<` and `>`: one hyphen is text, two give `↔`, three `⟷`, four are text (carve#8096)",
+  "kind": "render",
+  "input": "a <-> b, a <--> b, a <---> b, a <----> b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a &lt;-&gt; b, a ↔ b, a ⟷ b, a &lt;----&gt; b</p>"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8096",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: Twelve runs become arrows, each with its own glyph: `-->` gives `→`, `<--` gives `←`, `<-->` gives `↔`, `==>` gives `⇒`, `<==` gives `⇐` and `<==>` gives `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "an equals run with `>` after it: two give `⇒`, three `⟹`, four are text (carve#8096)",
+  "kind": "render",
+  "input": "a ==> b, a ===> b, a ====> b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a ⇒ b, a ⟹ b, a ====&gt; b</p>"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8098",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: Twelve runs become arrows, each with its own glyph: `-->` gives `→`, `<--` gives `←`, `<-->` gives `↔`, `==>` gives `⇒`, `<==` gives `⇐` and `<==>` gives `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "an equals run with `<` before it: two give `⇐`, three `⟸`, four are text (carve#8096)",
+  "kind": "render",
+  "input": "a <== b, a <=== b, a <==== b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a ⇐ b, a ⟸ b, a &lt;==== b</p>"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8100",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: Twelve runs become arrows, each with its own glyph: `-->` gives `→`, `<--` gives `←`, `<-->` gives `↔`, `==>` gives `⇒`, `<==` gives `⇐` and `<==>` gives `⇔`; the long arrows `--->`, `<---`, `<--->`, `===>`, `<===` and `<===>` give `⟶`, `⟵`, `⟷`, `⟹`, `⟸` and `⟺`. ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash. A shaft of one character is too short: `->`, `<-`, `=>`, `<->` and `<=>` are text, and `<=` is the comparison sign of C2-I-117 only where it stands alone, so `<=>` holds none.",
+  "summary": "an equals run between `<` and `>`: one is text with no sign, two give `⇔`, three `⟺`, four are text (carve#8096)",
+  "kind": "render",
+  "input": "a <=> b, a <==> b, a <===> b, a <====> b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a &lt;=&gt; b, a ⇔ b, a ⟺ b, a &lt;====&gt; b</p>"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8106",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: The arrow takes the whole run of hyphens or equals signs beside its angle brackets, and it is matched before a hyphen run is split into dashes (C2-I-111). ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "without spaces a run of three is a long arrow and no dash, a run of four is text and no dash (carve#8096)",
+  "kind": "render",
+  "input": "a--->b a<---b a---->b a<----b a<====>b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a⟶b a⟵b a----&gt;b a&lt;----b a&lt;====&gt;b</p>"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8107",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: The arrow takes the whole run of hyphens or equals signs beside its angle brackets, and it is matched before a hyphen run is split into dashes (C2-I-111). ... A run of four or more hyphens or equals signs with `<` before it or `>` after it is text, angle brackets included: `a ----> b` and `a <==== b` hold no arrow, no sign and no dash.",
+  "summary": "only `<` before a run and `>` after it make an arrow: a run beside other angle brackets is split into dashes (carve#8096)",
+  "kind": "render",
+  "input": "a ----< b, a >---- b, a >--< b\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a ––&lt; b, a &gt;–– b, a &gt;–&lt; b</p>"
+  },
+  "from": []
+},
+  {
+  "id": "CC-8108",
+  "clauses": [
+    "C2-I-115"
+  ],
+  "why": "C2-I-115: A shaft of one character is too short: `->`, `<-`, `=>`, `<->` and `<=>` are text, and `<=` is the comparison sign of C2-I-117 only where it stands alone, so `<=>` holds none.",
+  "summary": "`<=>` and `<->` are text, glued or spaced, and `<=>` holds no `≤` (carve#8096)",
+  "kind": "render",
+  "input": "a<=>b, a<->b\n\nx <=> y, x <-> y\n",
+  "options": {},
+  "expected": {
+    "html": "<p>a&lt;=&gt;b, a&lt;-&gt;b</p>\n<p>x &lt;=&gt; y, x &lt;-&gt; y</p>"
+  },
+  "from": []
+},
+  {
+   "id": "CC-8458",
+   "clauses": [
+    "C2-I-115",
+    "C2-I-117"
+   ],
+   "why": "C2-I-115: Only replaced runs take part in the match: `->`, `<-` and `=>` take no characters, so `->=` holds the text `-` and the sign for `>=`.",
+   "summary": "A comparison sign forms behind `<-` (carve-rs#6145)",
+   "kind": "render",
+   "input": "a <->= b\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a &lt;-≥ b</p>"
+   },
+   "from": []
+  }
+ ]
+}

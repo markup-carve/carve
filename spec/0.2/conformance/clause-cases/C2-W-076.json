@@ -1,0 +1,22 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2196",
+  "clauses": [
+   "C2-W-076",
+   "C2-I-063"
+  ],
+  "why": "C2-W-076: An attribute block of an inline host is written glued to the host, as one block in the order of C2-W-048. Glued blocks of the source are merged (C2-I-039).",
+  "summary": "the writer keeps the block glued to an editorial comment and merges two",
+  "kind": "format",
+  "input": "a{#c#}{author=Ann}{datetime=2026-11-21} b\n",
+  "options": {},
+  "expected": {
+   "carve": "a{#c#}{author=Ann datetime=2026-11-21} b\n"
+  },
+  "from": []
+ }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2854",
+   "clauses": [
+    "C2-W-090",
+    "C2-B-046"
+   ],
+   "why": "C2-W-090: The backslash stands before the first ASCII punctuation character of the construct, with two exceptions.",
+   "summary": "a task-shaped pair before another bracket takes the backslash before its bracket, not before its mark (carve#7442)",
+   "kind": "format",
+   "input": "- \\[>] [c] w\n",
+   "options": {},
+   "expected": {
+    "carve": "- \\[>] \\[c] w\n"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3263",
+  "clauses": [
+   "C2-W-090",
+   "C2-W-161"
+  ],
+  "why": "C2-W-161: The writer emits no effective plus form (C2-B-240 to C2-B-245).",
+  "summary": "format removes an unnecessary plus escape after separation",
+  "kind": "format",
+  "input": "- \\+\n\ntext\n",
+  "options": {},
+  "expected": {
+   "carve": "- +\n\ntext\n"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8346",
+   "clauses": [
+    "C2-W-090",
+    "C2-W-095",
+    "C2-I-115"
+   ],
+   "why": "C2-W-090: The unit of an escape is the opener: where a construct opens on a run of characters, the escape is placed so that the whole run reads as text.",
+   "summary": "Keep the literal angle before an em dash so the pair cannot become a long arrow (carve-php#7586).",
+   "kind": "format",
+   "input": "\\<---\n",
+   "options": {},
+   "expected": {
+    "carve": "\\<---\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8610",
+   "clauses": [
+    "C2-W-090",
+    "C2-W-078",
+    "C2-I-115"
+   ],
+   "why": "C2-W-090: In a hyphen run it stands before the second hyphen (C2-W-099), or before the first when the second starts a dash that the tree holds. C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098).",
+   "summary": "a text hyphen before a long arrow takes the backslash without a source to copy (#8537)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "-"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "long_rightwards_arrow",
+        "glyph": "⟶",
+        "source": "--->"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8611",
+   "clauses": [
+    "C2-W-090",
+    "C2-W-078",
+    "C2-I-115"
+   ],
+   "why": "C2-W-090: In a hyphen run it stands before the second hyphen (C2-W-099), or before the first when the second starts a dash that the tree holds. C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098).",
+   "summary": "a text angle bracket before a run of dashes takes the backslash without a source to copy (#8537)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "<"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "en_dash",
+        "glyph": "–",
+        "source": "--"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "en_dash",
+        "glyph": "–",
+        "source": "--"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\<----\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8612",
+   "clauses": [
+    "C2-W-090",
+    "C2-W-078",
+    "C2-W-117"
+   ],
+   "why": "C2-W-090: In a hyphen run it stands before the second hyphen (C2-W-099), or before the first when the second starts a dash that the tree holds. C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). C2-W-117: No such loss is silent.",
+   "summary": "an arrow behind a text hyphen stays beside an alt text that has no spelling (#8537)",
+   "kind": "format",
+   "input": "\\---->\n![x\r\r\ny](u)",
+   "options": {},
+   "expected": {
+    "carve": "\\---->\n![x\r\ny](u)\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/alt",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8613",
+   "clauses": [
+    "C2-W-090",
+    "C2-W-078",
+    "C2-W-117"
+   ],
+   "why": "C2-W-090: In a hyphen run it stands before the second hyphen (C2-W-099), or before the first when the second starts a dash that the tree holds. C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). C2-W-117: No such loss is silent.",
+   "summary": "an arrow behind a text hyphen stays beside a backslash before a lost CR (#8537)",
+   "kind": "format",
+   "input": "\\---->\nx\\\r",
+   "options": {},
+   "expected": {
+    "carve": "\\---->\nx\\\\\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

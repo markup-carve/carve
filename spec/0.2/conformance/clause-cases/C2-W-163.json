@@ -1,0 +1,81 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-3257",
+  "clauses": [
+   "C2-W-163",
+   "C2-B-244"
+  ],
+  "why": "C2-W-163: `plus-refused` reports a plus refused by C2-B-242 or C2-B-244 in or directly after a list item or quote, with the reason. (hand-derived, verify with the reference engine)",
+  "summary": "CC-974 shape receives a complete plus-refused diagnostic",
+  "kind": "lint",
+  "input": "- +\n  b\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "plus-refused",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 4,
+     "range": {
+      "startOffset": 2,
+      "endOffset": 3
+     },
+     "channel": "lint",
+     "severity": "hint",
+     "messageWhen": "the next line is indented"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3258",
+  "clauses": [
+   "C2-W-163",
+   "C2-B-244"
+  ],
+  "why": "C2-W-163: `plus-refused` reports a plus refused by C2-B-242 or C2-B-244 in or directly after a list item or quote, with the reason. (hand-derived, verify with the reference engine)",
+  "summary": "CC-1164 shape receives a complete plus-refused diagnostic",
+  "kind": "lint",
+  "input": "- +\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "plus-refused",
+     "line": 1,
+     "column": 3,
+     "endLine": 1,
+     "endColumn": 4,
+     "range": {
+      "startOffset": 2,
+      "endOffset": 3
+     },
+     "channel": "lint",
+     "severity": "hint",
+     "messageWhen": "another condition refuses the plus"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3275",
+  "clauses": ["C2-W-163"],
+  "why": "C2-W-163: `plus-refused` reports a plus refused by C2-B-242 or C2-B-244 in or directly after a list item or quote, with the reason.",
+  "summary": "plus-refused near miss for effective marker-line plus",
+  "kind": "lint",
+  "input": "- +\ntext\n",
+  "options": {},
+  "expected": {"notReported": ["plus-refused"]},
+  "from": []
+ }
+ ]
+}

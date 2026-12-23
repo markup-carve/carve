@@ -1,0 +1,1079 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+ "id": "CC-1458",
+ "clauses": [
+  "C2-W-146"
+ ],
+ "why": "C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+ "summary": "text that deprecated-bare-strike would report is written with its opening run escaped",
+ "kind": "write",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "~s~"
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "carve": "\\~s~\n",
+  "diagnostics": [],
+  "diagnosticsComplete": true
+ },
+ "from": []
+},
+  {
+ "id": "CC-1459",
+ "clauses": [
+  "C2-W-146"
+ ],
+ "why": "C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+ "summary": "text that deprecated-bare-underline would report is written with its opening run escaped",
+ "kind": "write",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "_u_"
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "carve": "\\_u_\n",
+  "diagnostics": [],
+  "diagnosticsComplete": true
+ },
+ "from": []
+},
+  {
+ "id": "CC-1460",
+ "clauses": [
+  "C2-W-146"
+ ],
+ "why": "C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+ "summary": "text that deprecated-bare-highlight would report is written with its opening run escaped",
+ "kind": "write",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "=x="
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "carve": "\\=x=\n",
+  "diagnostics": [],
+  "diagnosticsComplete": true
+ },
+ "from": []
+},
+  {
+ "id": "CC-1461",
+ "clauses": [
+  "C2-W-146"
+ ],
+ "why": "C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+ "summary": "text that markdown-strikethrough-double-tilde would report is written with its opening run escaped",
+ "kind": "write",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "~~s~~"
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "carve": "\\~\\~s~~\n",
+  "diagnostics": [],
+  "diagnosticsComplete": true
+ },
+ "from": []
+},
+  {
+ "id": "CC-1462",
+ "clauses": [
+  "C2-W-146"
+ ],
+ "why": "C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+ "summary": "text that markdown-strong-double-star would report is written with its opening run escaped",
+ "kind": "write",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "**b**"
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "carve": "\\*\\*b**\n",
+  "diagnostics": [],
+  "diagnosticsComplete": true
+ },
+ "from": []
+},
+  {
+ "id": "CC-1463",
+ "clauses": [
+  "C2-W-146"
+ ],
+ "why": "C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+ "summary": "text that deprecated-bare-underline would report is written with its opening run escaped",
+ "kind": "write",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "a _u_ and =x= b"
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "carve": "a \\_u_ and \\=x= b\n",
+  "diagnostics": [],
+  "diagnosticsComplete": true
+ },
+ "from": []
+},
+  {
+ "id": "CC-1464",
+ "clauses": [
+  "C2-W-146"
+ ],
+ "why": "C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+ "summary": "an underscore pair inside a word is reported by no pair rule and stays bare",
+ "kind": "write",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "children": [
+     {
+      "type": "text",
+      "value": "a_b_c"
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "carve": "a_b_c\n",
+  "diagnostics": [],
+  "diagnosticsComplete": true
+ },
+ "from": []
+},
+  {
+   "id": "CC-2029",
+   "clauses": [
+    "C2-W-146",
+    "C2-B-149"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash C2-B-149: So is a caption line directly below a caption that the same container holds.",
+   "summary": "a second caret line below a table caption is written below a blank line with its caret escaped",
+   "kind": "format",
+   "input": "| a | b |\n^ first\n^ second\n",
+   "options": {},
+   "expected": {
+    "carve": "| a | b |\n^ first\n\n\\^ second\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2030",
+   "clauses": [
+    "C2-W-146",
+    "C2-B-149"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash C2-B-149: After a blank line or below any other block a caption line is text, and `unattached-caption` reports it.",
+   "summary": "a caret line after a blank line below a captioned table keeps no bare caret",
+   "kind": "format",
+   "input": "| a | b |\n^ first\n\n^ second\n",
+   "options": {},
+   "expected": {
+    "carve": "| a | b |\n^ first\n\n\\^ second\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2031",
+   "clauses": [
+    "C2-W-146",
+    "C2-B-149"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash C2-B-149: After a blank line or below any other block a caption line is text, and `unattached-caption` reports it.",
+   "summary": "a caret line that carries the quote's mark inside a quote paragraph takes a backslash",
+   "kind": "format",
+   "input": "> a\n> ^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "> a\n> \\^ cap\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2032",
+   "clauses": [
+    "C2-W-146",
+    "C2-B-149"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash C2-B-149: After a blank line or below any other block a caption line is text, and `unattached-caption` reports it.",
+   "summary": "an escaped caret on a lazy line of a quote paragraph keeps its backslash when the line takes the quote's mark",
+   "kind": "format",
+   "input": "> a\n\\^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "> a\n> \\^ cap\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2033",
+   "clauses": [
+    "C2-W-146",
+    "C2-B-149"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash C2-B-149: After a blank line or below any other block a caption line is text, and `unattached-caption` reports it.",
+   "summary": "a paragraph that starts with a caret after a blank line below a paragraph takes a backslash",
+   "kind": "format",
+   "input": "text\n\n^ x\n",
+   "options": {},
+   "expected": {
+    "carve": "text\n\n\\^ x\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2034",
+   "clauses": [
+    "C2-W-146",
+    "C2-B-149"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash C2-B-149: After a blank line or below any other block a caption line is text, and `unattached-caption` reports it.",
+   "summary": "a caret line inside a paragraph takes a backslash",
+   "kind": "format",
+   "input": "a\n^ b\n",
+   "options": {},
+   "expected": {
+    "carve": "a\n\\^ b\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2035",
+   "clauses": [
+    "C2-W-146",
+    "C2-B-149"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash C2-B-149: So is a caption line directly below a caption that the same container holds.",
+   "summary": "a second caret line below an image caption is written below a blank line with its caret escaped",
+   "kind": "format",
+   "input": "![i](u)\n^ c\n^ d\n",
+   "options": {},
+   "expected": {
+    "carve": "![i](u)\n^ c\n\n\\^ d\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2036",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash",
+   "summary": "near miss: a caption directly below its table is no text and keeps its caret bare",
+   "kind": "format",
+   "input": "| a |\n^ cap\n",
+   "options": {},
+   "expected": {
+    "carve": "| a |\n^ cap\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2037",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash",
+   "summary": "a paragraph of a supplied tree whose text starts with a caret and a space is written with the caret escaped",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^ x"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\^ x\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2921",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+   "summary": "a pair of double tildes in a div title takes its backslashes (carve#7513)",
+   "kind": "format",
+   "input": "::: warning \"a ~~c~~ b\"\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: warning \"a \\~\\~c~~ b\"\nx\n:::\n"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3121",
+  "clauses": [
+   "C2-W-146"
+  ],
+  "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash",
+  "summary": "a caret behind the caption mark is content, not a second caption opener",
+  "kind": "format",
+  "input": "![x](i)\n^ \\^ a* \\*{#i} b* c",
+  "options": {},
+  "expected": {
+   "carve": "![x](i)\n^ ^ a* \\*{#i} b* c\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+ "id": "CC-8110",
+ "clauses": [
+  "C2-W-146",
+  "C2-I-117"
+ ],
+ "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text. C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text",
+ "summary": "operator equals marks stay literal in canonical source (carve#8109)",
+ "kind": "format",
+ "input": "a<=>b, x <=> y\n",
+ "options": {},
+ "expected": {
+  "carve": "a<=>b, x <=> y\n"
+ },
+ "from": []
+},
+  {
+ "id": "CC-8111",
+ "clauses": [
+  "C2-W-146",
+  "C2-I-117"
+ ],
+ "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text. C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text",
+ "summary": "operator equals marks do not report deprecated highlight (carve#8109)",
+ "kind": "lint",
+ "input": "a<=>b, x <=> y\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "notReported": [
+   "deprecated-bare-highlight"
+  ]
+ },
+ "from": []
+},
+  {
+ "id": "CC-8112",
+ "clauses": [
+  "C2-W-146",
+  "C2-I-117"
+ ],
+ "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text. C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text",
+ "summary": "adjacent comparison operators stay literal in canonical source (carve#8109)",
+ "kind": "format",
+ "input": "f >=> g, f <=< g, x =>= y\n",
+ "options": {},
+ "expected": {
+  "carve": "f >=> g, f <=< g, x =>= y\n"
+ },
+ "from": []
+},
+  {
+ "id": "CC-8113",
+ "clauses": [
+  "C2-W-146",
+  "C2-I-117"
+ ],
+ "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text. C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text",
+ "summary": "adjacent comparison operators do not report deprecated highlight (carve#8109)",
+ "kind": "lint",
+ "input": "f >=> g, f <=< g, x =>= y\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "notReported": [
+   "deprecated-bare-highlight"
+  ]
+ },
+ "from": []
+},
+  {
+ "id": "CC-8114",
+ "clauses": [
+  "C2-W-146",
+  "C2-I-117"
+ ],
+ "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text. C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text",
+ "summary": "an opener followed by an angle sign takes no closer (carve#8109)",
+ "kind": "lint",
+ "input": "a =>b= c\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "notReported": [
+   "deprecated-bare-highlight"
+  ]
+ },
+ "from": []
+},
+  {
+ "id": "CC-8115",
+ "clauses": [
+  "C2-W-146",
+  "C2-I-117"
+ ],
+ "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text. C2-I-117: The comparison signs need theirs too: next to `<`, `>`, `=` or `!` they are text",
+ "summary": "an operator equals cannot close but a later ordinary pair reports (carve#8109)",
+ "kind": "lint",
+ "input": "a =b=> c\n\nx =h= c\n",
+ "options": {
+  "upgrade": true
+ },
+ "expected": {
+  "diagnostics": [
+   {
+    "code": "deprecated-bare-highlight",
+    "line": 3,
+    "column": 3,
+    "channel": "lint",
+    "severity": "warning"
+   }
+  ]
+ },
+ "from": []
+},
+  {
+   "id": "CC-8192",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again.",
+   "summary": "a hard break alone after a text caret counts as content with a final newline (#8287)",
+   "kind": "format",
+   "input": "^ \\\n",
+   "options": {},
+   "expected": {
+    "carve": "\\^ \\\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8193",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again.",
+   "summary": "a hard break alone after a text caret counts as content at end of input (#8287)",
+   "kind": "format",
+   "input": "^ \\",
+   "options": {},
+   "expected": {
+    "carve": "\\^ \\\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8194",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again.",
+   "summary": "a hard break alone after a text caret counts as content before another line (#8287)",
+   "kind": "format",
+   "input": "^ \\\nb\n",
+   "options": {},
+   "expected": {
+    "carve": "\\^ \\\nb\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8195",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again.",
+   "summary": "a heading continuation in a hard-break div counts the written backslash as content (#8287)",
+   "kind": "format",
+   "input": "::: \\\n= a\n  ^ \\\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: \\\n= a\n  \\^ \\\n:::\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8196",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: where `unattached-caption` reports a line whose caret is text the procedure wrote, the caret takes a backslash, and both tests run again.",
+   "summary": "a continuation inside an attached caption is outside unattached-caption (#8287)",
+   "kind": "format",
+   "input": "![x](u)\n^ abc\n  ^ \\\n",
+   "options": {},
+   "expected": {
+    "carve": "![x](u)\n^ abc\n  ^ \\\n",
+    "diagnosticsComplete": true,
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8324",
+   "clauses": [
+    "C2-W-146",
+    "C2-B-223"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "A wrapped cell retains the highlight escape after a tag (carve#8367)",
+   "kind": "format",
+   "input": "|#d=k=|\n+b|\n",
+   "options": {},
+   "expected": {
+    "carve": "| #d\\=k= |\n+ b |\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8330",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "A literal HTML tag keeps its opening angle escaped (carve#8355)",
+   "kind": "format",
+   "input": "\\<u\\>\n",
+   "options": {},
+   "expected": {
+    "carve": "\\<u>\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8331",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "An unclosed strong opener before digits stays escaped (carve#8355)",
+   "kind": "format",
+   "input": "\\*2024\n",
+   "options": {},
+   "expected": {
+    "carve": "\\*2024\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8332",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "A text marker before attributes keeps its escape (carve#8355)",
+   "kind": "format",
+   "input": "\\~\\{v\\}\n",
+   "options": {},
+   "expected": {
+    "carve": "\\~{v}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8333",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "A literal block marker keeps its opening brace escaped (carve#8355)",
+   "kind": "format",
+   "input": "\\{v\\}\\%%\n",
+   "options": {},
+   "expected": {
+    "carve": "\\{v}%%\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8334",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "A table-shaped paragraph in a list keeps its first pipe escaped (carve#8355)",
+   "kind": "format",
+   "input": "- \\|..\\%%\n",
+   "options": {},
+   "expected": {
+    "carve": "- \\|..%%\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8335",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "A failed later tag keeps the caret and first tag from the successful round (carve#8355)",
+   "kind": "format",
+   "input": "^ test <b> {k=\"<i>\"}\n",
+   "options": {},
+   "expected": {
+    "carve": "\\^ test \\<b> {k=\"<i>\"}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8336",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "A valid attribute line leaves independent tags and competing tilde pairs eligible (carve#8355)",
+   "kind": "format",
+   "input": "~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a ~a end~ ~~a~~ <i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i>\n{k=x}\n",
+   "options": {},
+   "expected": {
+    "carve": "\\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a \\~a end~ \\~\\~a~~ \\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\\<i>\n{k=x}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8337",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "Unclosed emphasis in separate runs survives competing tilde pairs (carve#8355)",
+   "kind": "format",
+   "input": "~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a ~~a end~~ x ~ [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b [x](u) *b\n",
+   "options": {},
+   "expected": {
+    "carve": "\\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a \\~\\~a end~~ x ~ [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b [x](u) \\*b\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8338",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-090",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "An escaped initial underscore removes the block marker prefix (carve#8355)",
+   "kind": "format",
+   "input": "<b>\n{_=a_}\n",
+   "options": {},
+   "expected": {
+    "carve": "\\<b>\n{\\_=a_}\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8389",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Where one of them reports a pair whose opening run is text the procedure wrote, each mark of that opening run takes a backslash, and both tests run again.",
+   "summary": "The equals sign of a comparison before the text run opens no pair, so the highlight behind it is escaped (carve-php#7563)",
+   "kind": "format",
+   "input": "x >=x =y= z\n",
+   "options": {},
+   "expected": {
+    "carve": "x >=x \\=y= z\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8482",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored paragraph keeps its leading pipe bare (carve#8490)",
+   "kind": "format",
+   "input": "| a\n\\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "| a\n\\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8483",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored heading keeps the leading pipe of its second line bare (carve#8490)",
+   "kind": "format",
+   "input": "= x\n  | \\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "= x\n  | \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8484",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored line of a line block keeps its leading pipe bare (carve#8490)",
+   "kind": "format",
+   "input": "::: |\n| \\---->\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n| \\---->\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8485",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored caption keeps the leading pipe of its second line bare (carve#8490)",
+   "kind": "format",
+   "input": "| a |\n^ x\n  | \\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "| a |\n^ x\n  | \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8486",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "an authored backslash before the leading pipe of a restored paragraph stays (carve#8490)",
+   "kind": "format",
+   "input": "\\| \\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "\\| \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8487",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "lint reports the leading pipe of a line block line that fmt keeps (carve#8490)",
+   "kind": "lint",
+   "input": "::: |\n| \\---->\n:::\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-shaped-paragraph",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8488",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-107"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "lint reports the leading pipe of a caption line that fmt keeps (carve#8490)",
+   "kind": "lint",
+   "input": "| a |\n^ x\n  | \\---->\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-shaped-paragraph",
+      "line": 3,
+      "column": 3,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8489",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored caret line without a final line feed keeps its caret bare (carve#8421)",
+   "kind": "format",
+   "input": "^ \\---->",
+   "options": {},
+   "expected": {
+    "carve": "^ \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8490",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-088"
+   ],
+   "why": "C2-W-146: Where the authored-block fallback of C2-W-088 restores a block, its bytes, also in a caption and in a line of a line block, are not text the procedure wrote: they take no backslash here, for any of these rules, and lint still reports the mark.",
+   "summary": "a restored caret line before an escaped equals-sign arrow keeps its caret bare (carve#8421)",
+   "kind": "format",
+   "input": "^ \\====>\n",
+   "options": {},
+   "expected": {
+    "carve": "^ \\====>\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8518",
+   "clauses": [
+    "C2-W-146",
+    "C2-A-158"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "the writer escapes a reported tag in a joined cell (carve#8433)",
+   "kind": "format",
+   "input": "|<x>|\n+x|",
+   "options": {},
+   "expected": {
+    "carve": "| \\<x> |\n+ x |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8519",
+   "clauses": [
+    "C2-W-146",
+    "C2-A-158"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "the writer escapes a reported tag in the second cell of a joined row (carve#8433)",
+   "kind": "format",
+   "input": "||<x>|\n+|x|",
+   "options": {},
+   "expected": {
+    "carve": "| | \\<x> |\n+ | x |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8524",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "a slash before a word and an em space takes a backslash, as lint reports it (carve#8491)",
+   "kind": "format",
+   "input": "/a ",
+   "options": {},
+   "expected": {
+    "carve": "\\/a \n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8525",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "a slash behind an em space stays bare, as lint reports nothing (carve#8491)",
+   "kind": "format",
+   "input": "x /a b",
+   "options": {},
+   "expected": {
+    "carve": "x /a b\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8526",
+   "clauses": [
+    "C2-W-146"
+   ],
+   "why": "C2-W-146: Canonical output passes the lint rules that report a pair of bare marks that stays text.",
+   "summary": "a colon run before a no-break space takes a backslash, as lint reports it (carve#8491)",
+   "kind": "format",
+   "input": "::: ",
+   "options": {},
+   "expected": {
+    "carve": "\\::: \n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

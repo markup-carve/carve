@@ -1,0 +1,97 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1534",
+   "clauses": [
+    "C2-H-209",
+    "C2-T-003"
+   ],
+   "why": "C2-H-209: The Markdown export (C2-T-003) reads `headingShift` as the render does",
+   "summary": "the Markdown export shifts headings",
+   "kind": "export",
+   "input": "= A\n\n== B\n\ntext\n",
+   "to": "markdown",
+   "options": {
+    "headingShift": 1
+   },
+   "expected": {
+    "output": "## A\n\n### B\n\ntext\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1535",
+   "clauses": [
+    "C2-H-209"
+   ],
+   "why": "C2-H-209: Markdown spells only the levels 1 to 6, so a shifted level above 6 is written as 6, as an include clamps it (C2-N-048). When N is not 0 and at least one shifted level is above 6, the export reports `heading-shift-above-6` once, at the first such heading in document order.",
+   "summary": "the Markdown export clamps a shifted level above 6 to 6 and reports it once",
+   "kind": "export",
+   "input": "===== A\n\n====== B\n",
+   "to": "markdown",
+   "options": {
+    "headingShift": 1
+   },
+   "expected": {
+    "output": "###### A\n\n###### B\n",
+    "diagnostics": [
+     {
+      "code": "heading-shift-above-6",
+      "line": 3,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1536",
+   "clauses": [
+    "C2-H-209",
+    "C2-T-003"
+   ],
+   "why": "C2-H-209: The plain-text and ANSI exports refuse the option, whatever its value, with an option error.",
+   "summary": "the plain-text export refuses headingShift",
+   "kind": "export",
+   "input": "= A\n",
+   "to": "plain",
+   "options": {
+    "headingShift": 1
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/headingShift"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1537",
+   "clauses": [
+    "C2-H-209",
+    "C2-T-003"
+   ],
+   "why": "C2-H-209: The plain-text and ANSI exports refuse the option, whatever its value, with an option error.",
+   "summary": "the ANSI export refuses headingShift, also with the value 0",
+   "kind": "export",
+   "input": "= A\n",
+   "to": "ansi",
+   "options": {
+    "headingShift": 0
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/headingShift"
+    }
+   },
+   "from": []
+  }
+ ]
+}

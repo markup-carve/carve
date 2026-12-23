@@ -1,0 +1,251 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-3341",
+   "clauses": [
+    "C2-X-083",
+    "C2-X-085"
+   ],
+   "why": "C2-X-083: An element is written as `<name`, each attribute, `>`, its children and `</name>`; a text as its value, escaped as core text (C2-H-002) C2-X-085: The host writes an output node that passes the check with no whitespace of its own",
+   "summary": "a block renderer's element output is escaped and serialized by the host",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "renderers": {
+     "ex.box": {
+      "output": {
+       "type": "element",
+       "name": "section",
+       "attributes": [
+        [
+         "class",
+         "box"
+        ],
+        [
+         "title",
+         "a \"q\" & <b>"
+        ]
+       ],
+       "children": [
+        {
+         "type": "text",
+         "value": "x < y & z"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<section class=\"box\" title=\"a &quot;q&quot; &amp; &lt;b&gt;\">x &lt; y &amp; z</section>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3342",
+   "clauses": [
+    "C2-X-083"
+   ],
+   "why": "C2-X-083: An attribute whose value is `true` is written as its bare name, as `checked`",
+   "summary": "a void element writes no end tag, a true attribute its bare name, an empty value its quotes",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.k",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "inline_extension",
+        "name": "ex.k",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " c"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "renderers": {
+     "ex.k": {
+      "output": {
+       "type": "element",
+       "name": "input",
+       "attributes": [
+        [
+         "type",
+         "checkbox"
+        ],
+        [
+         "checked",
+         true
+        ],
+        [
+         "data-x",
+         ""
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<p>a <input type=\"checkbox\" checked data-x=\"\"> c</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-3343",
+   "clauses": [
+    "C2-X-083"
+   ],
+   "why": "C2-X-083: The nodes of a `content` node are core or extension tree nodes of the role it names, rendered with every check of the core renderer",
+   "summary": "fragment and inline content nodes write their children and the core HTML of the nodes",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.k",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "inline_extension",
+        "name": "ex.k",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " c"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "renderers": {
+     "ex.k": {
+      "output": {
+       "type": "fragment",
+       "children": [
+        {
+         "type": "element",
+         "name": "em",
+         "children": [
+          {
+           "type": "content",
+           "block": false,
+           "nodes": [
+            {
+             "type": "text",
+             "value": "b"
+            },
+            {
+             "type": "strong",
+             "children": [
+              {
+               "type": "text",
+               "value": "<c>"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": " & d"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<p>a <em>b<strong>&lt;c&gt;</strong></em> &amp; d c</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

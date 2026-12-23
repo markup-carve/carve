@@ -1,0 +1,23 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-846",
+   "clauses": [
+    "C2-B-147"
+   ],
+   "why": "C2-B-147: A caption attaches to one of six blocks: an image, a table, a code block, a quote, a math block or a figure group.",
+   "summary": "a caption line directly below a quote attaches and is not reported",
+   "kind": "lint",
+   "input": "> a\n^ b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "unattached-caption"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

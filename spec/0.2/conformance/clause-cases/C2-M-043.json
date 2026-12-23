@@ -1,0 +1,310 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2229",
+   "clauses": [
+    "C2-M-043",
+    "C2-H-211"
+   ],
+   "why": "C2-M-043: Any other `<figure>` that holds one block, which C2-A-082 lets carry a caption and which has none yet, and a `<figcaption>` is that block with the caption in its `caption` slot, and with the attributes of the `<figure>` and of the block element as its attributes, merged as consecutive attribute blocks are (C2-A-035), the figure's first: classes add up",
+   "summary": "the HTML importer reads the line options of a captioned <pre> back onto the code block",
+   "kind": "import",
+   "html": "<figure id=\"c\" class=\"wide\">\n  <pre class=\"line-numbers\" data-line-start=\"42\"><code class=\"language-php\">a\n</code></pre>\n  <figcaption>Cap.</figcaption>\n</figure>\n",
+   "options": {},
+   "expected": {
+    "carve": "{#c .wide .line-numbers data-line-start=42}\n```php\na\n```\n^ Cap.\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2736",
+   "clauses": [
+    "C2-M-043"
+   ],
+   "why": "C2-M-043: The blocks C2-A-082 lets carry a caption are an image or math paragraph, a `code_block`, a `block_quote`, a `table` and a `figure_group`, so a figure around one figure group, of Carve's own markup or of this clause, is that group with the attributes merged in, and with the figure's caption where the group has none.",
+   "summary": "a figure around an uncaptioned figure group is that group with the figure's caption",
+   "kind": "import",
+   "html": "<figure><figure><p>x</p></figure><figcaption>z</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "z"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": "::: figure\nx\n:::\n^ z\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2737",
+   "clauses": [
+    "C2-M-043"
+   ],
+   "why": "C2-M-043: The blocks C2-A-082 lets carry a caption are an image or math paragraph, a `code_block`, a `block_quote`, a `table` and a `figure_group`, so a figure around one figure group, of Carve's own markup or of this clause, is that group with the attributes merged in, and with the figure's caption where the group has none.",
+   "summary": "a figure with no caption around a captioned figure group is that group",
+   "kind": "import",
+   "html": "<figure><figure><p>x</p><figcaption>y</figcaption></figure></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "y"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": "::: figure\nx\n:::\n^ y\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2738",
+   "clauses": [
+    "C2-M-043"
+   ],
+   "why": "C2-M-043: The blocks C2-A-082 lets carry a caption are an image or math paragraph, a `code_block`, a `block_quote`, a `table` and a `figure_group`, so a figure around one figure group, of Carve's own markup or of this clause, is that group with the attributes merged in, and with the figure's caption where the group has none.",
+   "summary": "a figure around a figure group of two paragraphs merges its id into the group and gives it its caption",
+   "kind": "import",
+   "html": "<figure id=\"o\"><figure class=\"g\"><p>x</p><p>w</p></figure><figcaption>z</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "w"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "id": "o",
+       "classes": [
+        "g"
+       ]
+      },
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "z"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "carve": "{#o .g}\n::: figure\nx\n\nw\n:::\n^ z\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2926",
+   "clauses": [
+    "C2-M-043",
+    "C2-B-197"
+   ],
+   "why": "C2-M-043: Only a block image takes a caption (C2-B-197), so in a `<figure>` with a `<figcaption>` whose one block is a paragraph of one image, each line feed in its `alt` is one space, reported with `import-whitespace-normalized`, and the block is an image paragraph.",
+   "summary": "the wrapped alt text of a captioned image is written on one line (carve#7516)",
+   "kind": "import",
+   "html": "<figure><img src=\"/o\" alt=\"a\nb\"><figcaption>C</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![a b](/o)\n^ C\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2927",
+   "clauses": [
+    "C2-M-043",
+    "C2-M-023"
+   ],
+   "why": "C2-M-043: In a `<figure>` with no `<figcaption>` that paragraph keeps its line feeds, and the figure is that block as above.",
+   "summary": "a figure without a caption keeps the wrapped alt text (carve#7516)",
+   "kind": "import",
+   "html": "<figure class=\"w\"><img src=\"/o\" alt=\"a\nb\"></figure>",
+   "options": {},
+   "expected": {
+    "carve": "{.w}\n![a\nb](/o)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2950",
+   "clauses": [
+    "C2-M-043",
+    "C2-M-052"
+   ],
+   "why": "C2-M-043: an id, a key, a `lang`, as the language part or as a key, or a `dir` of the block element replaces that of the figure, which is dropped and reported with `import-attribute-dropped`",
+   "summary": "a language tag of a block replaces the key lang of its figure (carve#7533)",
+   "kind": "import",
+   "html": "<figure lang=\"en_US\"><blockquote lang=\"de\"><p>x</p></blockquote><figcaption>c</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "{:de}\n> x\n^ c\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2951",
+   "clauses": [
+    "C2-M-043",
+    "C2-M-052"
+   ],
+   "why": "C2-M-043: an id, a key, a `lang`, as the language part or as a key, or a `dir` of the block element replaces that of the figure, which is dropped and reported with `import-attribute-dropped`",
+   "summary": "the key lang of a block replaces the language part of its figure (carve#7533)",
+   "kind": "import",
+   "html": "<figure lang=\"de\"><blockquote lang=\"en_US\"><p>x</p></blockquote><figcaption>c</figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "{lang=en_US}\n> x\n^ c\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2980",
+   "clauses": [
+    "C2-M-043",
+    "C2-M-068"
+   ],
+   "why": "C2-M-068: The importer returns a tree that the 0.2 reader accepts and that the writer can spell wherever the HTML holds a fact Carve can hold.",
+   "summary": "an image-only figure caption imports without an unspellable role (carve-js#6181)",
+   "kind": "import",
+   "html": "<figure><img src=\"/i\" alt=\"i\"><figcaption><img src=\"/u\" alt=\"r\"></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "carve": "![i](/i)\n^ ![r](/u)\n",
+    "children": [
+     {
+      "caption": {
+       "children": [
+        {
+         "children": [
+          {
+           "alt": "r",
+           "src": "/u",
+           "type": "image"
+          }
+         ],
+         "type": "paragraph"
+        }
+       ],
+       "type": "caption"
+      },
+      "children": [
+       {
+        "alt": "i",
+        "src": "/i",
+        "type": "image"
+       }
+      ],
+      "role": "image",
+      "type": "paragraph"
+     }
+    ],
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

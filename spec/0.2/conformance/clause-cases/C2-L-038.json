@@ -1,0 +1,36 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-409",
+   "clauses": [
+    "C2-L-038"
+   ],
+   "why": "C2-L-038: A heading is written with `=`.",
+   "summary": "a heading with no sidecar is written with equals signs",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 2,
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "== A\n"
+   },
+   "from": []
+  }
+ ]
+}

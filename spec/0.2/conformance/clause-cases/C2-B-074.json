@@ -1,0 +1,36 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1964",
+   "clauses": [
+    "C2-B-074"
+   ],
+   "why": "Catalog djot-definition-list: a later line of a paragraph is left to `markdown-definition-paragraph`",
+   "summary": "a description line below paragraph text is left to markdown-definition-paragraph",
+   "kind": "lint",
+   "input": "p\n: term\n",
+   "options": {
+    "rules": {
+     "djot-definition-list": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-definition-paragraph",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "notReported": [
+     "djot-definition-list"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

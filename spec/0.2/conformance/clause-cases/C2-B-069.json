@@ -1,0 +1,364 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1546",
+   "clauses": [
+    "C2-B-069",
+    "C2-B-234",
+    "C2-B-146"
+   ],
+   "why": "C2-B-069: A term is a label (C2-B-234): it continues only on lines indented past its mark. Catalog caption-looking-paragraph: a paragraph line whose text",
+   "summary": "a caption-looking line that continues a term is term text, not a paragraph line",
+   "kind": "lint",
+   "input": " :: term\n  : | A | B |\n  | x | y |\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "caption-looking-paragraph"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1547",
+   "clauses": [
+    "C2-B-069",
+    "C2-B-234",
+    "C2-B-146"
+   ],
+   "why": "C2-B-069: A term is a label (C2-B-234): it continues only on lines indented past its mark. Catalog caption-looking-paragraph: a paragraph line whose text",
+   "summary": "a caption-looking term continuation below a tab-indented term is not a paragraph line",
+   "kind": "lint",
+   "input": "\t:: t\n     : ## H #\n | 1 | 2 |\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "caption-looking-paragraph"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1826",
+   "clauses": [
+    "C2-B-069",
+    "C2-B-234"
+   ],
+   "why": "C2-B-069: A line that is not indented past the mark ends the term, and because a term owns no lines it closes the list unless it is a description line or a term line at the list's column (C2-B-071).",
+   "summary": "an unindented line below a term is a paragraph, so description-term-multi-line does not report it (carve#6499, carve#6508)",
+   "kind": "lint",
+   "input": ":: a\nb\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "description-term-multi-line"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1827",
+   "clauses": [
+    "C2-B-069",
+    "C2-B-234",
+    "C2-B-231"
+   ],
+   "why": "C2-B-069: A line that is not indented past the mark ends the term, and because a term owns no lines it closes the list unless it is a description line or a term line at the list's column (C2-B-071).",
+   "summary": "in a document that declares Carve 0.1, an unindented line below a term is a paragraph too, and description-term-multi-line is no migration notice (carve#6508)",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n:: a\nb\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "description-term-multi-line"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1857",
+   "clauses": [
+    "C2-B-069",
+    "C2-B-071",
+    "C2-B-234"
+   ],
+   "why": "C2-B-069: A line that is not indented past the mark ends the term, and because a term owns no lines it closes the list unless it is a description line or a term line at the list's column (C2-B-071).",
+   "summary": "an unindented line below a term closes the list and starts a paragraph",
+   "input": ":: Term\nNext.\n",
+   "options": {},
+   "expected": {
+    "html": "<dl>\n  <dt>Term</dt>\n</dl>\n<p>Next.</p>",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "Term"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Next."
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1858",
+   "clauses": [
+    "C2-B-069",
+    "C2-B-071",
+    "C2-B-234"
+   ],
+   "why": "C2-B-069: A line that is not indented past the mark ends the term, and because a term owns no lines it closes the list unless it is a description line or a term line at the list's column (C2-B-071).",
+   "summary": "an unindented line below a term closes the list and starts a heading",
+   "input": ":: Term\n= Heading\n",
+   "options": {},
+   "expected": {
+    "html": "<dl>\n  <dt>Term</dt>\n</dl>\n<section id=\"Heading\">\n  <h1>Heading</h1>\n</section>",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "Term"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "Heading"
+       }
+      ],
+      "generatedId": "Heading"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1859",
+   "clauses": [
+    "C2-B-069",
+    "C2-B-071",
+    "C2-B-234"
+   ],
+   "why": "C2-B-069: A line that is not indented past the mark ends the term, and because a term owns no lines it closes the list unless it is a description line or a term line at the list's column (C2-B-071).",
+   "summary": "an unindented line below a term closes the list and starts a quote",
+   "input": ":: Term\n> q\n",
+   "options": {},
+   "expected": {
+    "html": "<dl>\n  <dt>Term</dt>\n</dl>\n<blockquote><p>q</p></blockquote>",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "Term"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "q"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1860",
+   "clauses": [
+    "C2-B-069",
+    "C2-B-071",
+    "C2-B-234"
+   ],
+   "why": "C2-B-069: A line that is not indented past the mark ends the term, and because a term owns no lines it closes the list unless it is a description line or a term line at the list's column (C2-B-071).",
+   "summary": "an unindented line below a term closes the list and starts a list",
+   "input": ":: Term\n- x\n",
+   "options": {},
+   "expected": {
+    "html": "<dl>\n  <dt>Term</dt>\n</dl>\n<ul>\n  <li>x</li>\n</ul>",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "Term"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1866",
+   "clauses": [
+    "C2-B-069",
+    "C2-B-071",
+    "C2-B-234"
+   ],
+   "why": "C2-B-069: A line that is not indented past the mark ends the term, and because a term owns no lines it closes the list unless it is a description line or a term line at the list's column (C2-B-071). Catalog caption-looking-paragraph: a paragraph line whose text",
+   "summary": "a caption-looking line left of the term mark is a paragraph line",
+   "kind": "lint",
+   "input": " :: term\n: | A | B |\n  | x | y |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "caption-looking-paragraph",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2136",
+   "clauses": [
+    "C2-B-069",
+    "C2-B-071",
+    "C2-B-015"
+   ],
+   "why": "C2-B-069: A line that is not indented past the mark ends the term, and because a term owns no lines it closes the list unless it is a description line or a term line at the list's column (C2-B-071). C2-B-015: A marker indented past an item's, description's or footnote body's marker (inside a div, one opened in the div, C2-B-235), and not between the columns of two open lists (C2-B-055), opens a nested list without a blank line only when it is a bullet, a bare dot or an ordered marker of value 1.",
+   "summary": "control: a bullet at the description list's column below a term in an item closes the list and opens a nested list",
+   "kind": "render",
+   "input": "- :: t\n  - x\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <dl>\n      <dt>t</dt>\n    </dl>\n    <ul>\n      <li>x</li>\n    </ul>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "definition_list",
+          "children": [
+           {
+            "type": "definition_term",
+            "children": [
+             {
+              "type": "text",
+              "value": "t"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "marker": {
+           "kind": "bullet",
+           "char": "-"
+          },
+          "spacing": "tight",
+          "children": [
+           {
+            "type": "list_item",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

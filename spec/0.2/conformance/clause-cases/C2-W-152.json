@@ -1,0 +1,124 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1598",
+   "clauses": [
+    "C2-W-152"
+   ],
+   "why": "C2-W-152: A text run that would open a later typed metadata block is repaired under C2-W-088 and C2-W-092.",
+   "summary": "typed metadata: literal escaped",
+   "input": "a\n\n\\---yaml\nk: v\n\\---\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a</p>\n<p>-–yaml\nk: v\n-–</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "-"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "en_dash",
+        "glyph": "–",
+        "source": "--"
+       },
+       {
+        "type": "text",
+        "value": "yaml"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "k: v"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "-"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "en_dash",
+        "glyph": "–",
+        "source": "--"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1608",
+   "clauses": [
+    "C2-W-152"
+   ],
+   "why": "C2-W-152: A text run that would open a later typed metadata block is repaired under C2-W-088 and C2-W-092.",
+   "summary": "typed metadata: formatter preserves authored first-hyphen escape",
+   "kind": "format",
+   "input": "a\n\n\\---yaml\nk: v\n\\---\n",
+   "options": {},
+   "expected": {
+    "carve": "a\n\n\\---yaml\nk: v\n\\---\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1612",
+   "clauses": [
+    "C2-W-152",
+    "C2-W-091"
+   ],
+   "why": "C2-W-152: For a literal `---yaml` in that position the canonical repaired spelling is `-\\--yaml`, as C2-W-091 keeps the repair after reparsing.",
+   "summary": "writer escapes a supplied plain-text typed opener canonically",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "---yaml"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n\n-\\--yaml\n"
+   },
+   "from": []
+  }
+ ]
+}

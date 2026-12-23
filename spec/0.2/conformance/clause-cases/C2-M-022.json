@@ -1,0 +1,58 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8328",
+   "clauses": [
+    "C2-M-022",
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "a blank continuation ends the paragraph and loses the code node (carve#8372)",
+   "kind": "import",
+   "html": "<p><code>a\n\nb</code></p>",
+   "options": {},
+   "expected": {
+    "carve": "`a\n\nb`\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8329",
+   "clauses": [
+    "C2-M-022",
+    "C2-W-117",
+    "C2-W-016"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a joined code continuation keeps the earlier break when the following break opens a table (carve#8373)",
+   "kind": "import",
+   "html": "<p><code>a\n|x\n y|\nz</code></p>",
+   "options": {},
+   "expected": {
+    "carve": "`a\n|x  y| z`\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

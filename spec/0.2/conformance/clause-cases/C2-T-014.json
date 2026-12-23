@@ -1,0 +1,67 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-541",
+   "clauses": [
+    "C2-T-014",
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: A report flag takes a path, or `-` for standard error. C2-T-014: Standard output carries the product of the command and nothing else.",
+   "summary": "a loss report on standard error leaves standard output to the html",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--report-losses",
+    "-",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-542",
+   "clauses": [
+    "C2-T-014",
+    "C2-T-025"
+   ],
+   "why": "C2-T-014: every other line of a diagnostic, a note or a failure goes to standard error C2-T-025: `render` writes each retained loss as a line on standard error",
+   "summary": "a render loss goes to standard error and the html alone to standard output",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "[a](javascript:x)\n"
+    }
+   },
+   "args": [
+    "render",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p><a href=\"\">a</a></p>\n",
+    "stderrDiagnostics": [
+     {
+      "code": "destination-denied",
+      "file": "a.crv",
+      "severity": "error"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

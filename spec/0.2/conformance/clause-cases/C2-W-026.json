@@ -1,0 +1,23 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2142",
+   "clauses": [
+    "C2-W-026",
+    "C2-W-024",
+    "C2-B-234"
+   ],
+   "why": "C2-W-026: A continuation line whose text would read as a list marker is kept text by an escape, not by a smaller indent. C2-W-024: A continuation line of a caption or of a term is written at the column of the first character of its text, behind the mark and its space.",
+   "summary": "a term continuation in an item that would read as a bullet keeps its escape at the term text column",
+   "kind": "format",
+   "input": "- :: t\n     \\- x\n",
+   "options": {},
+   "expected": {
+    "carve": "- :: t\n     \\- x\n"
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8636",
+   "clauses": [
+    "C2-B-005",
+    "C2-B-234"
+   ],
+   "why": "C2-B-005: Tab stops count from the start of the line, not from a container's content column. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "a tab in a footnote key moves the heading behind it to the tab stop (carve#8547)",
+   "kind": "render",
+   "input": "a[^ab\tc]\n\n[^ab\tc]: == x\n            y\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <h2 id=\"x\">x</h2>\n      <p>y<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  }
+ ]
+}

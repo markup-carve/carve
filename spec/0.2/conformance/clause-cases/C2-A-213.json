@@ -1,0 +1,81 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-495",
+   "clauses": [
+    "C2-A-213"
+   ],
+   "why": "C2-A-213: A supplied `link` or `image` with `refForm` equal to `shortcut` and a key with no definition is valid.",
+   "summary": "a reader accepts a shortcut reference with no definition",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "x",
+        "namespace": "link",
+        "refForm": "shortcut",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "accepted": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-496",
+   "clauses": [
+    "C2-A-213",
+    "C2-H-085"
+   ],
+   "why": "C2-A-213: Resolution leaves it unresolved, and rendering writes the unresolved reference as text. C2-H-085: An unresolved full or collapsed reference renders its brackets and label as literal text: `[`, rendered children, `]`, then `[key]` for `refForm: \"full\"` or `[]` for `refForm: \"collapsed\"`. C2-H-085: an unresolved shortcut of a supplied tree (C2-A-213) renders `[`, its rendered children and `]`, with no label after them.",
+   "summary": "an unresolved supplied shortcut renders as bracketed text",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "x",
+        "namespace": "link",
+        "refForm": "shortcut",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>[x]</p>"
+   },
+   "from": []
+  }
+ ]
+}

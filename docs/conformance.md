@@ -66,7 +66,7 @@ load yet. The main files:
 | File | Holds | Made by |
 |---|---|---|
 | `examples.json` | Every example of the specification documents | Generated from the documents; not edited by hand |
-| `clause-cases.json` | Inputs a clause decides that no example covers | Curated by hand |
+| `clause-cases/*.json` | Inputs a clause decides that no example covers, one file per clause | Curated by hand |
 | `refused-trees.json` | Trees a 3.0 reader must refuse (Carve 0.2.0: 2.0) | Generated from the tree fixtures |
 | `extensions.json` | The HTML of the standard extensions | Curated by hand; outside the schema |
 
@@ -100,7 +100,9 @@ an engine differs, the clause decides, not the engine.
 
 A clause case covers an input that a clause decides and that no example holds.
 Each one quotes the sentence that decides it, so a reader can check the
-expectation against the text. Here is a case from `clause-cases.json`:
+expectation against the text. The case is in the file of the first clause it lists,
+so `clause-cases/C2-B-254.json` holds the cases led by C2-B-254. Up to Carve 0.2.3 all cases
+were in one `clause-cases.json`. Here is one:
 
 ```json
 {
@@ -179,13 +181,15 @@ resolver files, and the cases whose options name host code such as extensions;
 a real runner handles those too, along with the other kinds and refusals:
 
 ```js
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { render } from '@markup-carve/carve'
 
 // Options that hold host code name it in the corpus; a real runner builds it.
 const hostCode = ['extensions', 'renderers', 'codeBlockRenderer']
 
-const { cases } = JSON.parse(readFileSync('spec/0.2/conformance/clause-cases.json', 'utf8'))
+const directory = 'spec/0.2/conformance/clause-cases'
+const cases = readdirSync(directory)
+  .flatMap((name) => JSON.parse(readFileSync(`${directory}/${name}`, 'utf8')).cases)
 for (const c of cases) {
   if ((c.kind ?? 'render') !== 'render' || c.expected.html === undefined) continue
   if (c.tree || c.files || c.host || hostCode.some((name) => name in (c.options ?? {}))) continue

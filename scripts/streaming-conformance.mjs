@@ -4,12 +4,12 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { readClauseCases } from './clause-cases.mjs'
 
 const root = new URL('../', import.meta.url)
 const load = path => JSON.parse(readFileSync(new URL(path, root), 'utf8'))
 
 export const manifest = load('spec/0.2/conformance/streaming.json')
-const catalog = load('spec/0.2/conformance/clause-cases.json')
 const optionNames = new Set(load('spec/0.2/data/options.json').options
   .filter(option => [option.read_by].flat().some(stage => ['parse', 'resolve', 'render'].includes(stage)))
   .map(option => option.name))
@@ -24,7 +24,7 @@ export function adapterFor(engine, status, env = process.env) {
 export function sources() {
   const named = manifest.cases.map(({ id, input, options = {}, expected }) => ({ id, bytes: Buffer.from(input).toString('hex'),
     options, files: {}, ...(expected === undefined ? {} : { expected }) }))
-  const clauses = catalog.cases.flatMap(c => {
+  const clauses = readClauseCases().flatMap(c => {
     if (!Object.hasOwn(c, 'input') && !Object.hasOwn(c, 'inputBytes')) return []
     const bytes = Object.hasOwn(c, 'input') ? Buffer.from(c.input).toString('hex') : c.inputBytes.replaceAll(' ', '').toLowerCase()
     const options = Object.fromEntries(Object.entries(c.options ?? {}).filter(([name]) => optionNames.has(name)))

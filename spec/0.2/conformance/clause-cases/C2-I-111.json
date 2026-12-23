@@ -1,0 +1,57 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-059",
+   "clauses": [
+    "C2-I-111"
+   ],
+   "why": "C2-I-111: A run of two or more hyphens becomes dashes: a length divisible by three gives em dashes, otherwise a length divisible by two gives en dashes, otherwise one em dash followed by the rest under the same rule.",
+   "summary": "eight hyphens become four en dashes",
+   "input": "c--------",
+   "options": {},
+   "expected": {
+    "html": "<p>c––––</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "c"
+       },
+       {
+        "type": "smart_punctuation",
+        "glyph": "–",
+        "kind": "en_dash",
+        "source": "--"
+       },
+       {
+        "type": "smart_punctuation",
+        "glyph": "–",
+        "kind": "en_dash",
+        "source": "--"
+       },
+       {
+        "type": "smart_punctuation",
+        "glyph": "–",
+        "kind": "en_dash",
+        "source": "--"
+       },
+       {
+        "type": "smart_punctuation",
+        "glyph": "–",
+        "kind": "en_dash",
+        "source": "--"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:G-S4-b"
+   ]
+  }
+ ]
+}

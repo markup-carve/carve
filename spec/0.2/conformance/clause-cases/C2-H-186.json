@@ -1,0 +1,876 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1525",
+   "clauses": [
+    "C2-H-186",
+    "C2-H-208"
+   ],
+   "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it.",
+   "summary": "importing a shifted roundtrip render gives back the authored levels",
+   "kind": "import",
+   "html": "<section data-carve-generated-id id=\"A\">\n  <h2 data-carve-source-level=\"1\">A</h2>\n  <section data-carve-generated-id id=\"B\">\n    <h3 data-carve-source-level=\"2\">B</h3>\n  </section>\n</section>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     },
+     {
+      "type": "heading",
+      "level": 2,
+      "children": [
+       {
+        "type": "text",
+        "value": "B"
+       }
+      ]
+     }
+    ],
+    "carve": "= A\n\n== B\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1526",
+   "clauses": [
+    "C2-H-186",
+    "C2-H-208"
+   ],
+   "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it.",
+   "summary": "the source level is read beside the generated-id carrier on a heading that opens no section",
+   "kind": "import",
+   "html": "<h2 data-carve-generated-id data-carve-source-level=\"1\" id=\"A\">A</h2>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     }
+    ],
+    "carve": "= A\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1527",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-024"
+   ],
+   "why": "C2-M-024: `<div role=\"heading\" aria-level=\"N\">` with an integer N above 6 is a heading of level N (C2-H-021), and `role` and `aria-level` are not kept.",
+   "summary": "the source level of a heading written as a div is read",
+   "kind": "import",
+   "html": "<div data-carve-source-level=\"6\" role=\"heading\" aria-level=\"7\">A</div>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "heading",
+      "level": 6,
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     }
+    ],
+    "carve": "====== A\n"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2412",
+  "clauses": [
+   "C2-H-186",
+   "C2-H-018"
+  ],
+  "why": "C2-H-018: A paragraph otherwise written bare by C2-H-034 or C2-H-040 keeps its `<p>` if its bare content would be a run of only `<img>` elements, whitespace and comments (Exception C2-M-013), or if a following bare block image of the same item would join its run (C2-M-012). C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it.",
+  "summary": "import: the tight carrier stands over a kept image-only <p>",
+  "kind": "import",
+  "html": "<ul data-carve-tight>\n  <li><p><img src=\"i.png\" alt=\"x\"><img src=\"j.png\" alt=\"y\"></p></li>\n  <li>c</li>\n</ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "image",
+           "src": "i.png",
+           "alt": "x"
+          },
+          {
+           "type": "image",
+           "src": "j.png",
+           "alt": "y"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "c"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2441",
+  "clauses": [
+   "C2-H-186",
+   "C2-M-033"
+  ],
+  "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-033: These tests apply only to a list on which the importer accepted no spacing carrier, `data-carve-tight` or `data-carve-loose` (C2-H-186).",
+  "summary": "import: the loose carrier keeps a list of block images loose",
+  "kind": "import",
+  "html": "<ul data-carve-loose>\n  <li>\n    <img src=\"j.png\" alt=\"x\">\n  </li>\n  <li>\n    <img src=\"k.png\" alt=\"x\">\n  </li>\n</ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "role": "image",
+         "children": [
+          {
+           "type": "image",
+           "src": "j.png",
+           "alt": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "role": "image",
+         "children": [
+          {
+           "type": "image",
+           "src": "k.png",
+           "alt": "x"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "loose"
+    }
+   ],
+   "carve": "- ![x](j.png)\n\n- ![x](k.png)\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2443",
+  "clauses": [
+   "C2-H-186",
+   "C2-M-033"
+  ],
+  "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-033: These tests apply only to a list on which the importer accepted no spacing carrier, `data-carve-tight` or `data-carve-loose` (C2-H-186).",
+  "summary": "import: the loose carrier keeps a list of quotes loose",
+  "kind": "import",
+  "html": "<ul data-carve-loose>\n  <li>\n    <blockquote><p>a</p></blockquote>\n  </li>\n  <li>\n    <blockquote><p>b</p></blockquote>\n  </li>\n</ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "block_quote",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "a"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "block_quote",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "b"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "loose"
+    }
+   ],
+   "carve": "- > a\n\n- > b\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2446",
+  "clauses": [
+   "C2-H-186",
+   "C2-M-033"
+  ],
+  "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-033: These tests apply only to a list on which the importer accepted no spacing carrier, `data-carve-tight` or `data-carve-loose` (C2-H-186).",
+  "summary": "import: the loose carrier keeps an ordered list of quotes loose",
+  "kind": "import",
+  "html": "<ol start=\"3\" data-carve-loose>\n  <li>\n    <blockquote><p>a</p></blockquote>\n  </li>\n  <li>\n    <blockquote><p>b</p></blockquote>\n  </li>\n</ol>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "block_quote",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "a"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "block_quote",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "b"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "marker": {
+      "kind": "ordered",
+      "style": "1",
+      "delimiter": ".",
+      "start": 3
+     },
+     "spacing": "loose"
+    }
+   ],
+   "carve": "{start=3}\n. > a\n\n. > b\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2450",
+  "clauses": [
+   "C2-H-186",
+   "C2-M-009"
+  ],
+  "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+  "summary": "import: the loose carrier on a one-item list is ignored and the list is tight",
+  "kind": "import",
+  "html": "<ul data-carve-loose>\n  <li>\n    <blockquote><p>a</p></blockquote>\n  </li>\n</ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "block_quote",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "a"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight"
+    }
+   ],
+   "carve": "- > a\n",
+   "diagnostics": [
+    {
+     "code": "import-carrier-ignored",
+     "channel": "render-loss",
+     "severity": "warning",
+     "line": 1,
+     "column": 1
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2451",
+  "clauses": [
+   "C2-H-186",
+   "C2-M-009"
+  ],
+  "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+  "summary": "import: the loose carrier over a bare paragraph run is ignored and the list is tight",
+  "kind": "import",
+  "html": "<ul data-carve-loose>\n  <li>a</li>\n  <li>b</li>\n</ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "a"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "b"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight"
+    }
+   ],
+   "carve": "- a\n- b\n",
+   "diagnostics": [
+    {
+     "code": "import-carrier-ignored",
+     "channel": "render-loss",
+     "severity": "warning",
+     "line": 1,
+     "column": 1
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2453",
+  "clauses": [
+   "C2-H-186",
+   "C2-M-033"
+  ],
+  "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-033: These tests apply only to a list on which the importer accepted no spacing carrier, `data-carve-tight` or `data-carve-loose` (C2-H-186).",
+  "summary": "import: the loose carrier over items that begin with <p> is accepted",
+  "kind": "import",
+  "html": "<ul data-carve-loose>\n  <li><p>a</p></li>\n  <li><p>b</p></li>\n</ul>",
+  "options": {},
+  "expected": {
+   "children": [
+    {
+     "type": "list",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "a"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "b"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "loose"
+    }
+   ],
+   "carve": "- a\n\n- b\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+   "id": "CC-2768",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-009",
+    "C2-I-072"
+   ],
+   "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator. C2-I-072: A collapsed reference whose own text folds to an empty key (C2-I-079) is no reference: its brackets are text.",
+   "summary": "an empty HTML anchor with the collapsed reference carrier imports as a full reference (carve#7341)",
+   "kind": "import",
+   "html": "<p>a <a data-carve-ref=\"u\" data-carve-ref-collapsed href=\"/u\"></a> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "link",
+        "href": "/u",
+        "key": "u",
+        "namespace": "link",
+        "refForm": "full",
+        "children": []
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "a [][u] b\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2769",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-009",
+    "C2-I-072"
+   ],
+   "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator. C2-I-072: A collapsed reference whose own text folds to an empty key (C2-I-079) is no reference: its brackets are text.",
+   "summary": "an empty HTML anchor with the shortcut reference carrier imports as a full reference (carve#7341)",
+   "kind": "import",
+   "html": "<p>a <a data-carve-ref=\"u\" data-carve-ref-shortcut href=\"/u\"></a> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "link",
+        "href": "/u",
+        "key": "u",
+        "namespace": "link",
+        "refForm": "full",
+        "children": []
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "a [][u] b\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2770",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-009",
+    "C2-I-072"
+   ],
+   "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator. C2-I-072: A collapsed reference whose own text folds to an empty key (C2-I-079) is no reference: its brackets are text.",
+   "summary": "an HTML anchor that holds only a space, with the collapsed reference carrier, imports as a full reference in a list item (carve#7341)",
+   "kind": "import",
+   "html": "<ul><li><a data-carve-ref=\"u\" data-carve-ref-collapsed href=\"/u\"> </a></li></ul>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "link",
+            "href": "/u",
+            "key": "u",
+            "namespace": "link",
+            "refForm": "full",
+            "children": [
+             {
+              "type": "text",
+              "value": " "
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "- [ ][u]\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 9
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2771",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-009",
+    "C2-I-072"
+   ],
+   "why": "C2-H-186: An importer never keeps a reserved name as an authored attribute, whether it reads the carrier or ignores it. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator. C2-I-072: A collapsed reference whose own text folds to an empty key (C2-I-079) is no reference: its brackets are text.",
+   "summary": "an HTML image with an empty alt and the shortcut reference carrier imports as a full reference (carve#7341)",
+   "kind": "import",
+   "html": "<p>a <img data-carve-ref=\"u\" data-carve-ref-shortcut src=\"/u\" alt=\"\"> b</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "image",
+        "src": "/u",
+        "decorative": true,
+        "key": "u",
+        "namespace": "link",
+        "refForm": "full"
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "u",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "carve": "a ![][u] b\n\n[u]: /u\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2828",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-015"
+   ],
+   "why": "C2-H-186: In a stanza of a `data-carve-line-block`, a `<br>` and a `soft_break` (C2-M-015) end the `line` at any inline depth: each inline node with `children` that is open there has one copy per line, with its fields. C2-M-015: Each line feed in it is a `soft_break`.",
+   "summary": "a line feed inside an inline element of a line-block stanza ends the line, and each line has its copy of the element (carve#7425)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><em>a\nb</em></p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n/a/\n/b/\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2829",
+   "clauses": [
+    "C2-H-186"
+   ],
+   "why": "C2-H-186: In a stanza of a `data-carve-line-block`, a `<br>` and a `soft_break` (C2-M-015) end the `line` at any inline depth: each inline node with `children` that is open there has one copy per line, with its fields.",
+   "summary": "a <br> inside an inline element of a line-block stanza ends the line, as the line feed of CC-2828 does (carve#7425)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><em>a<br>b</em></p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n/a/\n/b/\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2830",
+   "clauses": [
+    "C2-H-186"
+   ],
+   "why": "C2-H-186: In a stanza of a `data-carve-line-block`, a `<br>` and a `soft_break` (C2-M-015) end the `line` at any inline depth: each inline node with `children` that is open there has one copy per line, with its fields. C2-H-186: A copy that holds nothing is not written, an `attrs.id` stays on the first copy that is written, and a node of which no copy is written reads as one with no content (C2-M-069).",
+   "summary": "a line feed at the end of an inline element of a line-block stanza ends the line, and the copy that holds nothing is not written (carve#7425)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><em>a\n</em>b</p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n/a/\nb\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2831",
+   "clauses": [
+    "C2-H-186",
+    "C2-M-020"
+   ],
+   "why": "C2-H-186: In a stanza of a `data-carve-line-block`, a `<br>` and a `soft_break` (C2-M-015) end the `line` at any inline depth: each inline node with `children` that is open there has one copy per line, with its fields. C2-H-186: A line feed directly after a `<br>` is part of the same line end. C2-M-020: Each application is reported with `import-whitespace-normalized`, whose severity is `hint`.",
+   "summary": "a line feed after a <br> inside an inline element of a line-block stanza is removed and reported once (carve#7425)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p>x <em>a<br>\nb</em> y</p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\nx /a/\n/b/ y\n:::\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "channel": "render-loss",
+      "severity": "hint",
+      "foreignType": "#text",
+      "range": {
+       "startOffset": 63,
+       "endOffset": 65
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2832",
+   "clauses": [
+    "C2-H-186"
+   ],
+   "why": "C2-H-186: In a stanza of a `data-carve-line-block`, a `<br>` and a `soft_break` (C2-M-015) end the `line` at any inline depth: each inline node with `children` that is open there has one copy per line, with its fields. C2-H-186: A copy that holds nothing is not written, an `attrs.id` stays on the first copy that is written, and a node of which no copy is written reads as one with no content (C2-M-069).",
+   "summary": "each copy of an inline element split at a line end of a line-block stanza keeps its fields, and the id stays on the first (carve#7425)",
+   "kind": "import",
+   "html": "<div class=\"line-block\" data-carve-line-block=\"\"><p><em id=\"i\" class=\"c\">a\nb</em></p></div>",
+   "options": {},
+   "expected": {
+    "carve": "::: |\n/a/{#i .c}\n/b/{.c}\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

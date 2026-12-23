@@ -1,0 +1,42 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-368",
+   "clauses": [
+    "C2-L-048"
+   ],
+   "why": "C2-L-048: A cell whose content starts in a continuation row has no joining space: its wrap for that row names its first inline node with `offset` 0.",
+   "summary": "a cell that starts in a continuation row has a wrap at offset 0",
+   "kind": "layout",
+   "input": "| |\n+ b |\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 9,
+       "continuationLines": 1
+      },
+      {
+       "path": "/children/0/children/0/children/0/children/0",
+       "startOffset": 1,
+       "endOffset": 8,
+       "wraps": [
+        {
+         "line": 1,
+         "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+         "offset": 0
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

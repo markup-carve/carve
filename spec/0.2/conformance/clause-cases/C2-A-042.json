@@ -1,0 +1,38 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-334",
+   "clauses": [
+    "C2-A-042"
+   ],
+   "why": "C2-A-042: An escaped space is a `non_breaking_space` node with no value. One node stands for one space.",
+   "summary": "escaped space is a node",
+   "input": "a\\ b",
+   "options": {},
+   "expected": {
+    "html": "<p>a&nbsp;b</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "non_breaking_space"
+       },
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

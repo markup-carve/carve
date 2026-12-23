@@ -1,0 +1,41 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8481",
+   "clauses": [
+    "C2-W-024"
+   ],
+   "why": "C2-W-024: every continuation line of a paragraph in it is written at that column too",
+   "summary": "a restored line of an item below another restored paragraph stands at the content column (carve-php#7664)",
+   "kind": "format",
+   "input": "\\====>\n\n- [^\n      \\---->\n",
+   "options": {},
+   "expected": {
+    "carve": "\\====>\n\n- [^\n  \\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8697",
+   "clauses": [
+    "C2-W-024",
+    "C2-W-088"
+   ],
+   "why": "C2-W-024: every continuation line of a paragraph in it is written at that column too.",
+   "summary": "a lazy line with a list marker is escaped at the content column below a non-ASCII footnote label (carve-js#6744)",
+   "kind": "format",
+   "input": "[^é]: *a\n- b*\n",
+   "options": {},
+   "expected": {
+    "carve": "[^é]: *a\n  \\- b*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

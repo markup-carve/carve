@@ -1,0 +1,171 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-034",
+   "clauses": [
+    "C2-B-209"
+   ],
+   "why": "C2-B-209: A count larger than the number of rows is the number of rows, so every row is in the head, and `table-row-count-clamped` reports the count.",
+   "summary": "delimited table header-rows clamped to row count",
+   "input": "{table header-rows=5}\n```csv\na,b\nc,d\n```",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n    <tr><th scope=\"col\">c</th><th scope=\"col\">d</th></tr>\n  </thead>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "c"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "d"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:S8",
+    "php:S8",
+    "rs:S7-B-209"
+   ]
+  },
+  {
+   "id": "CC-829",
+   "clauses": [
+    "C2-B-209"
+   ],
+   "why": "C2-B-209: A count larger than the number of rows is the number of rows, so every row is in the head, and `table-row-count-clamped` reports the count.",
+   "summary": "header-rows larger than the rows of a delimited table is reported",
+   "kind": "lint",
+   "input": "{table header-rows=3}\n```csv\na\nb\n```\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-row-count-clamped",
+      "line": 1,
+      "column": 8,
+      "channel": "lint",
+      "severity": "hint"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-830",
+   "clauses": [
+    "C2-B-209"
+   ],
+   "why": "C2-B-209: A count N makes the first N rows the head",
+   "summary": "header-rows equal to the rows is not clamped",
+   "kind": "lint",
+   "input": "{table header-rows=2}\n```csv\na\nb\n```\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "table-row-count-clamped"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8208",
+   "clauses": [
+    "C2-B-209",
+    "C2-B-181",
+    "C2-H-056"
+   ],
+   "why": "C2-B-209: The head of a delimited table is its first row unless `header-rows` gives a count (C2-B-210).",
+   "summary": "the empty field of an unclosed quote renders as a column header (carve#8294)",
+   "kind": "render",
+   "input": "{table}\n```csv\n\"",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <thead>\n    <tr><th scope=\"col\"></th></tr>\n  </thead>\n</table>"
+   },
+   "from": []
+  }
+ ]
+}

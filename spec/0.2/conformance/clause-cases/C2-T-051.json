@@ -1,0 +1,69 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1361",
+   "clauses": [
+    "C2-T-051"
+   ],
+   "why": "C2-T-051: `--strict` on `render` and `lint` ends a file that wrote any entry with status 1 and no category, a hint included.",
+   "summary": "lint strict fails a file on a hint",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "= A\n\n# B\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--strict",
+    "--rules",
+    "{\"heading-marker-mixed\":\"on\"}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdoutDiagnostics": [
+     {
+      "code": "heading-marker-mixed",
+      "file": "a.crv",
+      "severity": "hint"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1362",
+   "clauses": [
+    "C2-T-051"
+   ],
+   "why": "C2-T-051: `render --strict` still writes the HTML; `--strict-losses` is the flag that withholds it (C2-T-026).",
+   "summary": "render strict writes the HTML and fails on a loss",
+   "kind": "cli",
+   "args": [
+    "render",
+    "--strict"
+   ],
+   "stdin": "[a](javascript:x)\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "<p><a href=\"\">a</a></p>\n",
+    "stderrDiagnostics": [
+     {
+      "code": "destination-denied",
+      "file": "<stdin>",
+      "line": 1,
+      "column": 5
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

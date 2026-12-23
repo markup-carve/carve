@@ -1,0 +1,24 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2913",
+   "clauses": [
+    "C2-H-198",
+    "C2-M-050"
+   ],
+   "why": "C2-M-050: An element whose reference finds a heading (C2-H-198) keeps the `href` as it stands, with the whitespace of the heading's id.",
+   "summary": "an HTML reference to a heading whose id holds a space needs no definition (carve#7509)",
+   "kind": "import",
+   "html": "<h1 id=\"a b\">Kay</h1><p><a href=\"#a b\" data-carve-ref=\"Kay\">t</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "{id=\"a b\"}\n= Kay\n\n[t][Kay]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

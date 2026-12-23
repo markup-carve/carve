@@ -1,0 +1,47 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-482",
+   "clauses": [
+    "C2-N-081"
+   ],
+   "why": "C2-N-081: Because tree equality skips `children` and `file`, `parse(fmt(x)) == parse(x)` holds for a document with includes whether or not either side was expanded (C2-W-002).",
+   "summary": "an expanded include equals the unexpanded directive under tree equality",
+   "kind": "parse",
+   "input": "{{ a.crv }}\n",
+   "files": {
+    "a.crv": {
+     "text": "A.\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "include",
+      "path": "a.crv"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-483",
+   "clauses": [
+    "C2-N-081",
+    "C2-N-080"
+   ],
+   "why": "C2-N-081: `parse(fmt(x)) == parse(x)` holds for a document with includes whether or not either side was expanded (C2-W-002). C2-N-080: A Carve writer writes an include as its directive (C2-W-058)",
+   "summary": "fmt writes an unexpanded include back as its directive",
+   "kind": "format",
+   "input": "{{ a.crv }}",
+   "options": {},
+   "expected": {
+    "carve": "{{ a.crv }}\n"
+   },
+   "from": []
+  }
+ ]
+}
