@@ -150005,6 +150005,288 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8560",
+   "clauses": [
+    "C2-H-205",
+    "C2-H-080"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written. C2-H-080: A `longDescription` writes its blocks as visible HTML after the block that contains the image.",
+   "summary": "a denied image in a long description is reported behind the paragraph that holds the described image (carve-js#6728)",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "x.png",
+        "alt": "a",
+        "longDescription": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "image",
+            "src": "javascript:x",
+            "alt": "b"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "raw_inline",
+        "format": "html",
+        "value": "<b>"
+       }
+      ]
+     }
+    ],
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p><img src=\"x.png\" alt=\"a\">&lt;b&gt;</p>\n<p><img src=\"\" alt=\"b\"></p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "destination-denied",
+      "path": "/children/0/children/0/longDescription/0/children/0/src",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8561",
+   "clauses": [
+    "C2-X-049",
+    "C2-W-117"
+   ],
+   "why": "C2-X-049: writes the fallback and reports `structure-unspellable`",
+   "summary": "the fallback of a lost wiki is written without the class of the wiki (carve#8505)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a"
+        },
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "carve": "b\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8562",
+   "clauses": [
+    "C2-X-049",
+    "C2-W-117"
+   ],
+   "why": "C2-X-049: writes the fallback and reports `structure-unspellable`",
+   "summary": "the class of a lost wiki with an empty fallback does not attach to the code span before it (carve#8505)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "c"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a"
+        },
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "carve": "`c`\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8563",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "no field is reported inside a fallback that the source does not hold (carve#8505)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       },
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "different",
+          "lang": "de"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a"
+        }
+       },
+       {
+        "type": "text",
+        "value": "B"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "A:wiki[a]B\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
 ]
 }

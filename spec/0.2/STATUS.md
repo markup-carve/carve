@@ -1422,3 +1422,7 @@ CC-8545 to CC-8547 pin [#8511](https://github.com/markup-carve/carve/issues/8511
 ## Engine gap for a brace that swallows a code span
 
 CC-8558 and CC-8559 pin [#8435](https://github.com/markup-carve/carve/issues/8435). The ticket lists the engines that still differ. carve-rs changes with [carve-rs#6164](https://github.com/markup-carve/carve-rs/pull/6164).
+
+## Engine gaps for the order and the count of losses
+
+CC-8560 pins the place of a loss inside a long description ([carve-js#6728](https://github.com/markup-carve/carve-js/issues/6728)). CC-8561 to CC-8563 pin [#8505](https://github.com/markup-carve/carve/issues/8505), which lists the engines that still differ. carve-js changes with [carve-js#6742](https://github.com/markup-carve/carve-js/pull/6742).
