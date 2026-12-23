@@ -154202,6 +154202,141 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8695",
+   "clauses": [
+    "C2-A-151"
+   ],
+   "why": "C2-A-151: Inside a content they belong to the node that drops them (C2-I-002), on the last line of the content as on the others",
+   "summary": "a line comment holds the space before the closing bracket of a leaf extension (carve-js#6726)",
+   "kind": "parse",
+   "input": "::foo[a %% b ]\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "leaf_extension",
+      "name": "foo",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "pos": {
+         "startLine": 1,
+         "endLine": 1,
+         "startColumn": 7,
+         "endColumn": 8,
+         "startOffset": 6,
+         "endOffset": 7
+        }
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "b",
+        "pos": {
+         "startLine": 1,
+         "endLine": 1,
+         "startColumn": 8,
+         "endColumn": 14,
+         "startOffset": 7,
+         "endOffset": 13
+        }
+       }
+      ],
+      "pos": {
+       "startLine": 1,
+       "endLine": 1,
+       "startColumn": 1,
+       "endColumn": 15,
+       "startOffset": 0,
+       "endOffset": 14
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8696",
+   "clauses": [
+    "C2-N-020",
+    "C2-B-122"
+   ],
+   "why": "C2-N-020: A selection by lines or by region (C2-N-034 to C2-N-041) is parsed as a document of its own too, and its positions keep the coordinates of the file: the first selected line is the line it is in the file, not line 1.",
+   "summary": "the further words of an opener in a line selection are placed in the file (carve-js#6732)",
+   "kind": "parse",
+   "input": "{{ a.crv @lines:2-3 }}\n",
+   "files": {
+    "a.crv": {
+     "text": "intro line\n:::note!\n:::\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "file": "a.crv",
+      "line": 2,
+      "column": 8,
+      "endLine": 2,
+      "endColumn": 9
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8697",
+   "clauses": [
+    "C2-W-024",
+    "C2-W-088"
+   ],
+   "why": "C2-W-024: every continuation line of a paragraph in it is written at that column too.",
+   "summary": "a lazy line with a list marker is escaped at the content column below a non-ASCII footnote label (carve-js#6744)",
+   "kind": "format",
+   "input": "[^é]: *a\n- b*\n",
+   "options": {},
+   "expected": {
+    "carve": "[^é]: *a\n  \\- b*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8698",
+   "clauses": [
+    "C2-I-077",
+    "C2-B-169"
+   ],
+   "why": "C2-I-077: Lint reports it as `comment-in-reference-label`. C2-B-169: Cells are split before their content is read: a pipe is not a separator when it is escaped or when it stands between a backtick run and its matching closing run on the same line.",
+   "summary": "a pipe between backticks in a footnote label ends no part of a continued cell (carve-js#6722)",
+   "kind": "lint",
+   "input": "| a |\n+ [x [^`|`]][k %% b] |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unresolved-footnote",
+      "line": 2,
+      "column": 6,
+      "channel": "lint",
+      "severity": "warning"
+     },
+     {
+      "code": "comment-in-reference-label",
+      "line": 2,
+      "column": 15,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
