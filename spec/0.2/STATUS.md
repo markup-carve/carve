@@ -1431,6 +1431,8 @@ CC-8560 pins the place of a loss inside a long description ([carve-js#6728](http
 
 CC-8566 to CC-8568 pin an extension whose inline source stands behind a letter or a colon ([carve-php#7670](https://github.com/markup-carve/carve-php/issues/7670)). carve-php changes with [carve-php#7687](https://github.com/markup-carve/carve-php/pull/7687). CC-8563, CC-8566 and CC-8568 pin the fallback that the writer writes where the source form does not read back, as ruled in [#8532](https://github.com/markup-carve/carve/issues/8532), which lists the engines that still differ.
 
+CC-8604 pins the fallback for a source whose body ends early ([carve-js#6746](https://github.com/markup-carve/carve-js/issues/6746)). carve-js changes with [carve-js#6750](https://github.com/markup-carve/carve-js/pull/6750).
+
 ## Engine gap for the caption of a quote below a plus
 
 CC-8580 pins [carve-rs#6161](https://github.com/markup-carve/carve-rs/issues/6161), where carve-rs ends the region at the caption of the quote. CC-8581 pins the second caption, which ends the region in every engine. carve-rs changes with [carve-rs#6167](https://github.com/markup-carve/carve-rs/pull/6167).
