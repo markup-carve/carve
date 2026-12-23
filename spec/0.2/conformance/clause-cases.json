@@ -149697,6 +149697,264 @@
    "from": []
   },
   {
+   "id": "CC-8591",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: A note that would close only because a caret pair inside it opens is text, and that caret pair is an ordinary bracket.",
+   "summary": "a caret pair whose text note holds a complete reference takes no label (carve#8527)",
+   "kind": "lint",
+   "input": "^[a [^n [x][q][k\nz %% b]]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8592",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "a note behind a closed note holds a full reference cut by a comment (carve#8527)",
+   "kind": "lint",
+   "input": "^[n][a ^[see [^x][label %% b]]]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 1,
+      "column": 24,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8593",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "the same reference with a link tail behind the outer bracket (carve#8527)",
+   "kind": "lint",
+   "input": "^[n][a ^[see [^x][label %% b]]](url)\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 1,
+      "column": 24,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8594",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: A note that would close only because a caret pair inside it opens is text, and that caret pair is an ordinary bracket.",
+   "summary": "a caret bracket behind a text note is an ordinary pair that takes the label (carve#8527)",
+   "kind": "lint",
+   "input": "^[a [^x ^[a [x]][k %% b]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 1,
+      "column": 19,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8595",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: A note that would close only because a caret pair inside it opens is text, and that caret pair is an ordinary bracket.",
+   "summary": "a caret pair in a text note takes the label a comment cuts (carve#8527)",
+   "kind": "lint",
+   "input": "^[a ^[inner][a %% b][a[b]]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 1,
+      "column": 15,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8596",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "a reference that wraps behind a braced comment keeps the note closing (carve#8527)",
+   "kind": "lint",
+   "input": "^[note [^a %% b] {% ]\n%} [x][a\n[b]]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8597",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "outside a quote a quote mark before a comment ends no braced comment (carve#8527)",
+   "kind": "lint",
+   "input": "^[see [^a %% b] {% ]\n> %% remark\n> c %}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 1,
+      "column": 10,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8598",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "a link that wraps behind a braced comment keeps the note closing (carve#8527)",
+   "kind": "lint",
+   "input": "^[note [^a %% b] {% ]\nc %} [x\ny](link) ]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8599",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "a link behind an extension keeps the bracket in its destination (carve#8527)",
+   "kind": "lint",
+   "input": "^[note :s[[^a %% b]][x](a]b)\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 1,
+      "column": 14,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8600",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "a link behind a label keeps the bracket in its destination (carve#8527)",
+   "kind": "lint",
+   "input": "^[note [^a %% b][[x][y](a]b)\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 1,
+      "column": 11,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8601",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "two percent signs and a brace in the comment close a braced comment (carve#8527)",
+   "kind": "lint",
+   "input": "^[note [^a %% b] {% 100%%} ]\nx %}\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8602",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "a quote mark glued to two percent signs is text in a braced comment (carve#8527)",
+   "kind": "lint",
+   "input": "^[note [^a %% b] {% ]\nx %} {% [\n>%% text\nx %} ]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
    "id": "CC-8545",
    "clauses": [
     "C2-A-082",
