@@ -198,10 +198,9 @@ quick fix.
 
 Rendering and writing report their own losses, which lint does not see. The
 JavaScript API offers `parseWithDiagnostics`, `renderWithDiagnostics`,
-`formatWithDiagnostics` and `writeWithDiagnostics` for that.
-`formatWithDiagnostics` lists what the parse found in source order, then what the
-writer could not write. Check the record
-before you accept a conversion. `allowLosses` lists render-loss codes a host
+`formatWithDiagnostics` and `writeWithDiagnostics` for that. In releases after
+0.2.3, `formatWithDiagnostics` lists what the parse found in source order, then
+what the writer could not write. Check the record before you accept a conversion. `allowLosses` lists render-loss codes a host
 accepts: they leave the record and never fail `strictLosses`. `maxLosses`
 (default 100) caps the losses the record keeps and counts the rest in
 `suppressedDiagnostics`. The command line sets them with `--allow-loss` and

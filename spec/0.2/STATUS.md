@@ -1467,5 +1467,5 @@ CC-8678 and CC-8679 pin [#8564](https://github.com/markup-carve/carve/issues/856
 
 The maintainer ruling on [carve-php#7729](https://github.com/markup-carve/carve-php/issues/7729) lists the parse findings of `formatWithDiagnostics` in the source order of C2-W-164, with the losses of the writer after them (C2-W-165). Clause cases CC-8716 and CC-8717 pin it, and [#8598](https://github.com/markup-carve/carve/issues/8598) lists the engines that still differ.
 
-- `carve-js` and `carve-rs`: list the findings about the whole document last (CC-8716).
+- `carve-js` and `carve-rs`: list the findings in the order the parse makes them (CC-8716, CC-8717).
 - `carve-php`: orders by tree path, so two findings of one node keep the order in which they were found (CC-8717).
