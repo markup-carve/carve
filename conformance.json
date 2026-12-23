@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T02:17:06.889Z",
+  "generatedAt": "2026-12-23T02:36:11.134Z",
   "engineHeads": {
     "carve-js": "2a56cf5e14d8ba6cd37f080cbb9865b7021d5c9a",
     "carve-php": "0559092ddfdce258c206fc929f16ca9d129bc44a",
-    "carve-rs": "b4e280a416858d5f573427653b84de1da250a3c2"
+    "carve-rs": "cc43c7daf71b35521f921957f754b791636f94a0"
   },
   "areas": [
     "render",
@@ -73,11 +73,11 @@
         "rate": 100
       },
       "lint": {
-        "pass": 1048,
-        "fail": 1,
+        "pass": 1050,
+        "fail": 2,
         "unsupported": 0,
-        "total": 1049,
-        "rate": 99.9
+        "total": 1052,
+        "rate": 99.81
       },
       "tree": {
         "pass": 865,
@@ -166,10 +166,10 @@
         "rate": 100
       },
       "lint": {
-        "pass": 1047,
+        "pass": 1050,
         "fail": 2,
         "unsupported": 0,
-        "total": 1049,
+        "total": 1052,
         "rate": 99.81
       },
       "tree": {
@@ -204,11 +204,11 @@
     },
     "carve-rs": {
       "render": {
-        "pass": 1068,
-        "fail": 1,
+        "pass": 1069,
+        "fail": 0,
         "unsupported": 0,
         "total": 1069,
-        "rate": 99.91
+        "rate": 100
       },
       "import": {
         "pass": 439,
@@ -232,11 +232,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 243,
-        "fail": 5,
+        "pass": 245,
+        "fail": 3,
         "unsupported": 0,
         "total": 248,
-        "rate": 97.98
+        "rate": 98.79
       },
       "parse": {
         "pass": 283,
@@ -253,10 +253,10 @@
         "rate": 100
       },
       "lint": {
-        "pass": 1042,
+        "pass": 1045,
         "fail": 7,
         "unsupported": 0,
-        "total": 1049,
+        "total": 1052,
         "rate": 99.33
       },
       "tree": {
@@ -281,11 +281,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 186,
-        "fail": 2,
+        "pass": 187,
+        "fail": 1,
         "unsupported": 0,
         "total": 188,
-        "rate": 98.94
+        "rate": 99.47
       },
       "upgrade": null
     }
