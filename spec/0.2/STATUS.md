@@ -1438,3 +1438,7 @@ CC-8580 pins [carve-rs#6161](https://github.com/markup-carve/carve-rs/issues/616
 ## Engine gaps for a literal attribute block, a collapsed label and lines of one CR
 
 CC-8573 pins [#8440](https://github.com/markup-carve/carve/issues/8440), CC-8574 and CC-8575 pin [#8441](https://github.com/markup-carve/carve/issues/8441), and CC-8576 to CC-8579 pin [#8428](https://github.com/markup-carve/carve/issues/8428). The tickets list the engines that still differ. carve-js changes with [carve-js#6747](https://github.com/markup-carve/carve-js/pull/6747).
+
+## Engine gaps for a caret link behind a text note and for a backslash before a lost CR
+
+CC-8582 to CC-8587 pin [#8535](https://github.com/markup-carve/carve/issues/8535) as ruled there: case eight of C2-W-125 applies where the pending `^[` lets the caret pair of the link form, as for `[^](u)`, and not to the link text `^b`: behind a pending `^[`, `[^b](u)` is still no link. CC-8588 pins [#8536](https://github.com/markup-carve/carve/issues/8536). Both tickets list the engines that still differ.
