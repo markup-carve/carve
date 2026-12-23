@@ -628,6 +628,40 @@
     "html": "<p>x^[a<img src=\"u\" alt=\"[^]^[ %%]\n![[^][^][^] %%\">\n![[^b]</p>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8714",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Before any other bracket pair the `!` is text. C2-I-024: A line comment takes the rest of its line, every closer on it included. C2-I-089: A note that would close only because a caret pair inside it opens is text, and that caret pair is an ordinary bracket.",
+   "summary": "percent signs on both lines are comments where the first image opener forms no image with them as text (#8595)",
+   "kind": "render",
+   "input": "x^[[![^[[^][^] %%]\n![[^] %%](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x^[[![^[[^][^]\n![[^]</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8715",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Before any other bracket pair the `!` is text. C2-I-024: A line comment takes the rest of its line, every closer on it included. C2-I-089: A note that would close only because a caret pair inside it opens is text, and that caret pair is an ordinary bracket.",
+   "summary": "percent signs behind an image opener that forms no image are a comment, and the bracket before it is a link (#8595)",
+   "kind": "render",
+   "input": "x^[[![^[[^][^] %%]\n![[^] aa](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x^[<a href=\"u\">![^[[^][^]\n![[^] aa</a></p>"
+   },
+   "from": []
   }
  ]
 }
