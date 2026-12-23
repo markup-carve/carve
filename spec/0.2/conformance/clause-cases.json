@@ -151554,6 +151554,78 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8606",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "an image opener in a code span leaves a comment before a label unreported (carve-php#7692)",
+   "kind": "lint",
+   "input": "^[a [^k %% b][a[b]]\n`![ %%`\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8607",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "an inline image before a note leaves a comment before a label unreported (carve-php#7692)",
+   "kind": "lint",
+   "input": "![a](u) ^[a [^k %% b][a[b]]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8608",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "a comment behind a greater-than sign that is text starts in no label (carve-php#7692)",
+   "kind": "lint",
+   "input": "^[a [^k\n> %% b][a[b]]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8609",
+   "clauses": [
+    "C2-I-077",
+    "C2-I-089"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link. Unclosed, the two characters are text.",
+   "summary": "a comment in the note of a caption starts in no label (carve-php#7692)",
+   "kind": "lint",
+   "input": "| a |\n^ ^[a [^k %% b][a[b]]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
   }
 ]
 }
