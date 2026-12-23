@@ -152211,6 +152211,108 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8632",
+   "clauses": [
+    "C2-B-234",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-B-234: A line that is not indented past the marker ends the label and is read with no label open",
+   "summary": "a comment line at the tab-indented marker of a heading starts in no label (carve#8547)",
+   "kind": "lint",
+   "input": "\t== [x][k\n\t%% b]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8633",
+   "clauses": [
+    "C2-B-234",
+    "C2-I-077",
+    "C2-I-074"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "a comment line past the marker of a heading in a quote inside an item, behind an image that takes the first comment as source (carve#8547)",
+   "kind": "lint",
+   "input": "- > == ![x %% ][\n  >  %% b]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 2,
+      "column": 6,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8634",
+   "clauses": [
+    "C2-B-012",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-B-012: An open paragraph takes every line that is not blank, whatever its indent or prefix, and such a line is a *lazy line*.",
+   "summary": "the quote mark of a lazy line is text, so the comment starts in no label (carve#8547)",
+   "kind": "lint",
+   "input": "- > {% ![x\n> %% foo\n%} %% ][\n%% b]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8635",
+   "clauses": [
+    "C2-B-234",
+    "C2-I-077",
+    "C2-I-074"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "a comment line past the marker of a heading attached with a plus (carve#8547)",
+   "kind": "lint",
+   "input": "- a\n+\n== ![x %% ][\n %% b]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 4,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8636",
+   "clauses": [
+    "C2-B-005",
+    "C2-B-234"
+   ],
+   "why": "C2-B-005: Tab stops count from the start of the line, not from a container's content column. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "a tab in a footnote key moves the heading behind it to the tab stop (carve#8547)",
+   "kind": "render",
+   "input": "a[^ab\tc]\n\n[^ab\tc]: == x\n            y\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <h2 id=\"x\">x</h2>\n      <p>y<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
   }
 ]
 }
