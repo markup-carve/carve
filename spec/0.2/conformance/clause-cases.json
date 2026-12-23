@@ -152848,6 +152848,85 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8651",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089",
+    "C2-I-087",
+    "C2-W-080"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "a caret and a hard break are a label, so the text note before the link takes the backslash at its opener (carve#8554)",
+   "kind": "format",
+   "input": "^[a\\][\\^\\\n](u)",
+   "options": {},
+   "expected": {
+    "carve": "^\\[a][\\^\\\n](u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8652",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089",
+    "C2-I-087",
+    "C2-W-080"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "in a hard-break block the break leaves the caret without a label, so the text note keeps its opener bare (carve#8554)",
+   "kind": "format",
+   "input": "::: \\\n^[a\\][^\n](u)\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: \\\n^[a\\][^\n](u)\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8653",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089",
+    "C2-I-087",
+    "C2-W-088"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "a caret reference with a hard break behind a caret link that no note lets form leaves the backslash at the note opener (carve#8554)",
+   "kind": "format",
+   "input": "^[a\\][\\^b](u)[\\^\\\n][x]",
+   "options": {},
+   "expected": {
+    "carve": "^\\[a][\\^b](u)[\\^\\\n][x]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8654",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089",
+    "C2-I-087"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "a caret link that no note lets form keeps its backslash before a collapsed caret reference (carve#8535)",
+   "kind": "format",
+   "input": "^[a\\][\\^b](u)[\\^][x][^][]",
+   "options": {},
+   "expected": {
+    "carve": "^[a\\][\\^b](u)[\\^][x][^][]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
 ]
 }
