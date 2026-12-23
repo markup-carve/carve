@@ -102,6 +102,56 @@
     "html": "<figure>\n  <img src=\"a\" alt=\"\">\n  <figcaption>cap</figcaption>\n</figure>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8706",
+   "clauses": [
+    "C2-B-197",
+    "C2-B-017",
+    "C2-I-006"
+   ],
+   "why": "C2-B-197: the line consists of exactly one image form, `![alt](destination)`, `![alt][label]` or the collapsed `![alt][]` C2-B-017: a caption line (C2-B-146), only when the paragraph so far is exactly one block image line (C2-B-197) or one display math line (C2-B-198).",
+   "summary": "a line that is no image takes no caption where an extension bracket stands in its alt text",
+   "kind": "render",
+   "input": "![:a[^x[[ aa ]](u)\n^ Caption",
+   "options": {},
+   "expected": {
+    "html": "<p>![:a[^x<a href=\"u\">[ aa ]</a>\n^ Caption</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8707",
+   "clauses": [
+    "C2-B-197",
+    "C2-I-074"
+   ],
+   "why": "C2-B-197: the line consists of exactly one image form, `![alt](destination)`, `![alt][label]` or the collapsed `![alt][]` C2-I-074: A `!` glued before a bracket pair that forms an inline link or a reference makes an image.",
+   "summary": "an image with a closing bracket in a quoted value of its alt text takes a caption",
+   "kind": "render",
+   "input": "![{k=\"]\"} b](u)\n^ Caption",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <img src=\"u\" alt=\"{k=&quot;]&quot;} b\">\n  <figcaption>Caption</figcaption>\n</figure>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8708",
+   "clauses": [
+    "C2-B-197",
+    "C2-B-017",
+    "C2-I-006"
+   ],
+   "why": "C2-B-197: the line consists of exactly one image form, `![alt](destination)`, `![alt][label]` or the collapsed `![alt][]` C2-B-017: a caption line (C2-B-146), only when the paragraph so far is exactly one block image line (C2-B-197) or one display math line (C2-B-198).",
+   "summary": "a link behind an unclosed image opener takes no caption",
+   "kind": "render",
+   "input": "![[{k=\"]\"}](u)\n^ Caption",
+   "options": {},
+   "expected": {
+    "html": "<p>![<a href=\"u\">{k=\"]\"}</a>\n^ Caption</p>"
+   },
+   "from": []
   }
  ]
 }
