@@ -16,6 +16,10 @@ export const formatComparisonKey = view => view.losses.length
 
 export const formatFindingOutput = view => ({ source: view.fmt, losses: view.losses })
 
+/** The line of a UTF-8 byte offset. Only LF ends a line; a lone CR does not (C2-B-010). */
+export const lineOf = (source, offset) =>
+  Buffer.from(source, 'utf8').subarray(0, offset).toString('utf8').split('\n').length
+
 export function rng(seed) {
   let state = seed >>> 0 || 1
   const next = () => (state = (state * 1664525 + 1013904223) >>> 0) / 4294967296

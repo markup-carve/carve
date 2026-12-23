@@ -14,3 +14,9 @@ export const diagnosticLinesMatch = (actual, expected) => Array.isArray(actual) 
   actual.length === expected.length &&
   expected.every((wanted, index) => Object.entries(wanted).every(([key, value]) =>
     isDeepStrictEqual(actual[index]?.[key], value)))
+
+/** The bytes of a fixture file: a string, `{ text }` or `{ bytes }` in hex; undefined where there is none. */
+export function fileSource(file) {
+  if (typeof file === 'string') return file
+  return file?.text ?? (file?.bytes === undefined ? undefined : Buffer.from(file.bytes.replaceAll(' ', ''), 'hex'))
+}

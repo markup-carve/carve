@@ -433,6 +433,17 @@ fn export_case(c: &Value) -> Result<Value, Value> {
     Ok(json!({"output": r["output"], "diagnostics": r["diagnostics"]}))
 }
 
+/// The lint record `carve lint` reads, with the include cap of C2-T-024, which `carve::lint::lint` leaves to its callers.
+fn lint_record(c: &Value, o: &Opts) -> Result<Value, Value> {
+    let options = c["options"].as_object().into_iter().flatten()
+        .filter(|(k, _)| ["extensions", "rules", "platforms", "headingIds"].contains(&k.as_str()))
+        .map(|(k, v)| (k.clone(), v.clone())).collect();
+    INCLUDES.with(|slot| slot.borrow_mut().clone_from(&o.includes));
+    let answer = call(c, "lint", Value::Object(options));
+    INCLUDES.with(|slot| *slot.borrow_mut() = None);
+    Ok(answer?["diagnostics"].take())
+}
+
 fn run(c: &Value) -> Value {
     let kind = c["kind"].as_str().unwrap_or("render");
     let input = c["input"].as_str().or_else(|| c["source"].as_str()).unwrap_or("");
@@ -551,30 +562,18 @@ fn run(c: &Value) -> Value {
                 };
             }
             let output = carve::render_with_diagnostics(input, &o);
-            let mut found = output.diagnostics;
+            let mut found = diagnostics(output.diagnostics);
             if c["area"] == "examples" && c["expected"].get("diagnostics").is_some() {
-                let mut lint = carve::lint::LintOptions::default();
-                lint.includes = o.includes.clone();
-                found.extend(carve::lint::lint(input, &lint));
+                match (lint_record(c, &o), found.as_array_mut()) {
+                    (Ok(Value::Array(lint)), Some(found)) => found.extend(lint),
+                    (Err(refused), _) => return refused,
+                    _ => {}
+                }
             }
-            json!({"tree":tree,"html":output.html,"diagnostics":diagnostics(found)})
+            json!({"tree":tree,"html":output.html,"diagnostics":found})
         }
         "lint" => {
-            let mut opts = carve::lint::LintOptions::default();
-            opts.includes = o.includes.clone();
-            opts.heading_ids = o.heading_ids;
-            #[cfg(carve_typed_extension_fields)]
-            let extensions = c["options"]["extensions"].as_array().into_iter().flatten()
-                .filter_map(Value::as_str)
-                .map(str::parse)
-                .collect::<Result<Vec<_>, carve::api::Error>>();
-            #[cfg(carve_typed_extension_fields)]
-            let extensions = match extensions { Ok(names) => names, Err(error) => return layout_refusal(&error) };
-            #[cfg(not(carve_typed_extension_fields))]
-            let extensions = c["options"]["extensions"].as_array().into_iter().flatten()
-                .filter_map(Value::as_str).map(str::to_owned).collect();
-            opts.extensions = extensions;
-            let mut result = json!({"diagnostics":diagnostics(carve::lint::lint(input, &opts))});
+            let mut result = match lint_record(c, &o) { Ok(found) => json!({"diagnostics":found}), Err(refused) => return refused };
             if c["area"] == "examples" {
                 result["tree"] = match decode(&carve::tree_json(input, &o)) { Ok(tree) => tree, Err(error) => return error };
             }
@@ -621,6 +620,25 @@ fn main() {
 mod tests {
     use super::{run, decode};
     use serde_json::json;
+
+    #[test]
+    fn lint_holds_back_include_entries_past_the_cap() {
+        let input = "{{ a.crv }}\n\n".repeat(101);
+        for files in [None, Some(json!({}))] {
+            let mut case = json!({"kind":"lint", "input":input, "options":{}});
+            if let Some(files) = files { case["files"] = files; }
+            let output = run(&case);
+            assert_eq!(output["diagnostics"].as_array().map(Vec::len), Some(100), "C2-T-024");
+        }
+    }
+
+    #[test]
+    fn lint_reads_fixture_files() {
+        let output = run(&json!({"kind":"lint", "input":"{{ d.crv }}\n",
+            "options":{"includes":{"file":"main.crv"}}, "files":{"d.crv":{"text":"[x][y]\n"}}}));
+        assert_eq!(output["diagnostics"][0]["code"], "unresolved-reference-link", "{output}");
+        assert_eq!(output["diagnostics"][0]["file"], "d.crv", "{output}");
+    }
 
     #[test]
     fn host_transforms_run_with_fixture_files() {
