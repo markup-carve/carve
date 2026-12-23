@@ -1,0 +1,21 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1198",
+   "clauses": [
+    "C2-B-198"
+   ],
+   "why": "C2-B-198: A display math line is decided by its shape and not by inline parsing: the line consists of exactly one display math span, `$$` glued to a code span, optional attribute blocks glued to it, and trailing spaces or tabs.",
+   "summary": "a tab before the line break leaves math captionable",
+   "kind": "render",
+   "input": "$$`x`\t\n^ cap",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <p><span class=\"math display\" role=\"math\">\\[x\\]</span></p>\n  <figcaption>cap</figcaption>\n</figure>"
+   },
+   "from": []
+  }
+ ]
+}

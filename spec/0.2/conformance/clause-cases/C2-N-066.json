@@ -1,0 +1,62 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-627",
+   "clauses": [
+    "C2-N-066",
+    "C2-N-063"
+   ],
+   "why": "C2-N-066: A cycle is an include whose returned id is the id of the top-level document or the `file` of an include around it. It is refused with `include-cycle` C2-N-063: A failure in an included file is reported at the include node in that file.",
+   "summary": "a file that includes itself is reported at its own include",
+   "kind": "parse",
+   "input": "{{ a.crv }}",
+   "files": {
+    "a.crv": {
+     "text": "{{ a.crv }}\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-cycle",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1,
+      "file": "a.crv"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-628",
+   "clauses": [
+    "C2-N-066",
+    "C2-N-063"
+   ],
+   "why": "C2-N-066: A cycle is an include whose returned id is the id of the top-level document or the `file` of an include around it. It is refused with `include-cycle` C2-N-063: A failure in an included file is reported at the include node in that file.",
+   "summary": "a file that includes another file is no cycle",
+   "kind": "parse",
+   "input": "{{ a.crv }}",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "x\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-cycle"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

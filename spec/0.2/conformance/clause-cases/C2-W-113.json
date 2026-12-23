@@ -1,0 +1,68 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-476",
+   "clauses": [
+    "C2-W-113",
+    "C2-A-172",
+    "C2-A-173"
+   ],
+   "why": "C2-W-113: A finding that a syntax chapter calls a diagnostic or a warning is reported by the parser, in the parse channel. C2-A-172: Nothing in the tree marks a node as diagnosed. C2-A-173: Every entry of the record has a code, a severity, a position, a message and a channel (C2-W-103).",
+   "summary": "an unclosed fence is reported by the parser in the parse channel, beside an unmarked tree",
+   "kind": "parse",
+   "input": "```\na\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "a\n"
+     }
+    ],
+    "diagnostics": [
+     {
+      "code": "unclosed-code-fence",
+      "line": 1,
+      "column": 1,
+      "severity": "error",
+      "channel": "parse"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-477",
+   "clauses": [
+    "C2-W-113",
+    "C2-T-031"
+   ],
+   "why": "C2-W-113: A finding that a chapter calls lint, and every other rule of this catalog, is reported in the lint channel. A code keeps its one channel in every tool. C2-T-031: The call `lint` returns the record of its run (C2-W-103): the entries of its parse in the parse channel and its findings in the lint channel (C2-W-113), as 0.1 lint reported an unclosed fence.",
+   "summary": "a lint run reports a lint rule in the lint channel and a parser finding still in the parse channel",
+   "kind": "lint",
+   "input": "a **b** c\n\n```\nx\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-strong-double-star",
+      "line": 1,
+      "column": 3,
+      "severity": "warning",
+      "channel": "lint"
+     },
+     {
+      "code": "unclosed-code-fence",
+      "line": 3,
+      "column": 1,
+      "severity": "error",
+      "channel": "parse"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

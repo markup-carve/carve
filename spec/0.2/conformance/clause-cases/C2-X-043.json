@@ -1,0 +1,58 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1234",
+   "clauses": [
+    "C2-X-043",
+    "C2-X-052"
+   ],
+   "why": "C2-X-043: Its build-time renderer, which a host registers for static mode (C2-X-052), writes no input, no `label` element, no generated id and no script: inside the same wrapper `div` it writes, per item in order, a `<section class=\"tabs-panel\">` holding an `<h3 class=\"tabs-label\">` with the content the label would hold, followed by the panel content. ... The selection does not change static output. C2-X-052: In `static` mode an explicitly registered build-time renderer handles it; registration for interactive mode alone does not select that channel.",
+   "summary": "static mode writes a two-tab set as two sections in order, whatever tab is selected",
+   "kind": "render",
+   "input": ":::: tabs\n::: tab \"Install\"\nRun setup.\n:::\n\n{selected}\n::: tab \"Use\"\nOpen the app.\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "mode": "static",
+    "renderers": {
+     "carve.tabs": "standard"
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><section class=\"tabs-panel\"><h3 class=\"tabs-label\">Install</h3><p>Run setup.</p></section><section class=\"tabs-panel\"><h3 class=\"tabs-label\">Use</h3><p>Open the app.</p></section></div>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1309",
+   "clauses": [
+    "C2-X-043",
+    "C2-X-052"
+   ],
+   "why": "C2-X-043: The selection does not change static output. Nor does the host option `mode`: the build-time renderer writes no button either. C2-X-052: In `static` mode an explicitly registered build-time renderer handles it",
+   "summary": "static tabs output is the same in aria mode",
+   "kind": "render",
+   "input": ":::: tabs\n::: tab \"Install\"\nRun.\n:::\n\n{selected}\n::: tab \"Use\"\nOpen.\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": {
+      "standard": {
+       "mode": "aria"
+      }
+     }
+    },
+    "mode": "static"
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><section class=\"tabs-panel\"><h3 class=\"tabs-label\">Install</h3><p>Run.</p></section><section class=\"tabs-panel\"><h3 class=\"tabs-label\">Use</h3><p>Open.</p></section></div>"
+   },
+   "from": []
+  }
+ ]
+}

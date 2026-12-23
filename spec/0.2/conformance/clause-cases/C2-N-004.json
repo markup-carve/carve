@@ -1,0 +1,41 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1037",
+   "clauses": [
+    "C2-N-004",
+    "C2-N-003"
+   ],
+   "why": "C2-N-004: A tool that expands nothing, with expansion turned off or with standard input and no root, has no resolver, and each include is reported with `include-no-resolver` (C2-N-003).",
+   "summary": "diagnostics with expansion off reports include-no-resolver",
+   "kind": "cli",
+   "files": {
+    "x.crv": {
+     "text": "{{ b.crv }}\n"
+    }
+   },
+   "args": [
+    "diagnostics",
+    "--no-includes",
+    "x.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdoutDiagnostics": [
+     {
+      "code": "include-no-resolver",
+      "file": "x.crv",
+      "line": 1,
+      "column": 1,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1407",
+   "clauses": ["C2-B-010", "C2-B-192"],
+   "why": "C2-B-010: A line ends at LF, a CR directly before that LF is not part of the line, and a lone CR is not a line end. C2-B-192: Consecutive attribute lines that no block takes, because a blank line or the end of their container follows, become one closed paragraph that holds every one of those lines as text.",
+   "summary": "a final line feed after an attribute is document end, not a blank line",
+   "kind": "lint",
+   "input": "{.c}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [{"code": "unattached-block-attribute", "line": 1, "column": 1, "endLine": 1, "endColumn": 5, "messageWhen": "the attribute line reaches the end of its container or document without a following blank line", "channel": "lint", "severity": "warning"}]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2759",
+   "clauses": ["C2-B-010", "C2-W-062", "C2-W-117"],
+   "why": "C2-B-010: A line ends at LF, a CR directly before that LF is not part of the line, and a lone CR is not a line end. C2-W-062: A cell is written as its prefix glued to the opening pipe, one space, its content and one space before the next pipe. C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a lone CR at the end of a pipe cell stays inside the row line without a loss (carve#6714)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [{
+     "type": "table",
+     "columns": [{"type": "table_column"}],
+     "children": [{"type": "table_body", "children": [{"type": "table_row", "children": [{
+      "type": "table_cell", "header": false,
+      "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "b\r"}]}]
+     }]}]}]
+    }]
+   },
+   "options": {},
+   "expected": {"carve": "| b\r |\n", "diagnostics": [], "diagnosticsComplete": true},
+   "from": []
+  },
+  {
+ "id": "CC-8136",
+ "clauses": [
+  "C2-B-010",
+  "C2-W-016",
+  "C2-W-117"
+ ],
+ "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010). A space between the two would keep the CR of a text value, but the writer writes no space at the end of a line (C2-W-022), so `a` and a CR at the end of the input has no canonical spelling. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+ "summary": "a terminal carriage return in a pipe-shaped comment is lost on the comment value (carve#8202)",
+ "kind": "format",
+ "input": "| %%\r",
+ "options": {},
+ "expected": {
+  "carve": "| %% \r\n",
+  "diagnostics": [
+   {
+    "code": "field-unspellable",
+    "path": "/children/0/children/1/value",
+    "channel": "render-loss",
+    "severity": "warning"
+   }
+  ],
+  "diagnosticsComplete": true
+ },
+ "from": []
+},
+  {
+   "id": "CC-8165",
+   "clauses": [
+    "C2-B-010",
+    "C2-B-157",
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-158"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010). A space between the two would keep the CR of a text value, but the writer writes no space at the end of a line (C2-W-022), so `a` and a CR at the end of the input has no canonical spelling. C2-B-157: the paragraph is promoted when it closes as exactly one block image line (C2-B-197).",
+   "summary": "a final CR after an image loses both the paragraph role and the text value (carve#8261)",
+   "kind": "format",
+   "input": "![]()\r",
+   "options": {},
+   "expected": {
+    "carve": "![]()\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8407",
+   "clauses": [
+    "C2-B-010",
+    "C2-B-241"
+   ],
+   "why": "C2-B-010: A line ends at LF, a CR directly before that LF is not part of the line, and a lone CR is not a line end.",
+   "summary": "A lone carriage return at the end of the source is content of the line below a plus (carve-js#6694)",
+   "kind": "render",
+   "input": "- +\n\r",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\r</li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8521",
+   "clauses": [
+    "C2-B-010",
+    "C2-W-016",
+    "C2-W-022",
+    "C2-W-117"
+   ],
+   "why": "C2-B-010: A line ends at LF, a CR directly before that LF is not part of the line, and a lone CR is not a line end.",
+   "summary": "a no-break space before a CR and a CRLF is lost with that CR (carve#8439)",
+   "kind": "format",
+   "input": "\\ \r\r\n",
+   "options": {},
+   "expected": {
+    "carve": " \n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8543",
+   "clauses": [
+    "C2-B-010",
+    "C2-B-236"
+   ],
+   "why": "C2-B-010: A line ends at LF, a CR directly before that LF is not part of the line, and a lone CR is not a line end.",
+   "summary": "A lone carriage return at the end of the source is the value of a snippet definition (carve#8446)",
+   "kind": "render",
+   "input": "{$v}: \r",
+   "options": {},
+   "expected": {
+    "html": ""
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8544",
+   "clauses": [
+    "C2-B-010",
+    "C2-B-237"
+   ],
+   "why": "C2-B-010: A line ends at LF, a CR directly before that LF is not part of the line, and a lone CR is not a line end.",
+   "summary": "A lone carriage return behind a snippet use makes the use inline (carve-rs#6156)",
+   "kind": "render",
+   "input": "{$v}: a\n\n{{ $v }}\r",
+   "options": {},
+   "expected": {
+    "html": "<p>a\r</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8576",
+   "clauses": [
+    "C2-B-010",
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-158"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010).",
+   "summary": "two lines of one CR lose both values (carve#8428)",
+   "kind": "format",
+   "input": "\r\r\n\r",
+   "options": {},
+   "expected": {
+    "carve": "\r\n\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8577",
+   "clauses": [
+    "C2-B-010",
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010).",
+   "summary": "a first line of one CR leaves the lines below it whole (carve#8428)",
+   "kind": "format",
+   "input": "\r\r\na\nb",
+   "options": {},
+   "expected": {
+    "carve": "\r\na\nb\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8578",
+   "clauses": [
+    "C2-B-010",
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-088"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010).",
+   "summary": "a quoted paragraph of one CR leaves the paragraph below it whole (carve#8428)",
+   "kind": "format",
+   "input": "> \r\r\n>\n> !hello",
+   "options": {},
+   "expected": {
+    "carve": "> \r\n>\n> !hello\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8579",
+   "clauses": [
+    "C2-B-010",
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010).",
+   "summary": "a CR in a later item is lost beside the marker text of the first item (carve#8428)",
+   "kind": "format",
+   "input": "- \r\r\n-\n- z\r",
+   "options": {},
+   "expected": {
+    "carve": "- \r\n  -\n- z\r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-497",
+   "clauses": [
+    "C2-A-194",
+    "C2-A-161"
+   ],
+   "why": "C2-A-194: Equality compares all three data values under C2-A-161. C2-A-161: Two trees are equal when their node types, fields, node-list order, `attrs`, typed `metadata` and opaque `data` agree",
+   "summary": "a decoded tree keeps a standard data value, which equality compares",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.source",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "data": {
+       "carve.source": {
+        "format": "docx",
+        "locator": {
+         "part": "word/document.xml",
+         "path": "/document/body/p[1]"
+        },
+        "importer": {
+         "name": "pandoc-carve",
+         "version": "2.0"
+        }
+       }
+      },
+      "children": [
+       {
+        "type": "text",
+        "value": "Hello"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "tree": {
+     "type": "document",
+     "astVersion": "3.0",
+     "extensions": [
+      {
+       "name": "carve.source",
+       "version": "1",
+       "required": false,
+       "slots": []
+      }
+     ],
+     "children": [
+      {
+       "type": "paragraph",
+       "data": {
+        "carve.source": {
+         "format": "docx",
+         "locator": {
+          "part": "word/document.xml",
+          "path": "/document/body/p[1]"
+         },
+         "importer": {
+          "name": "pandoc-carve",
+          "version": "2.0"
+         }
+        }
+       },
+       "children": [
+        {
+         "type": "text",
+         "value": "Hello"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-010",
+   "clauses": [
+    "C2-B-225",
+    "C2-B-127",
+    "C2-B-122",
+    "C2-H-020"
+   ],
+   "why": "C2-B-225: The first character behind the run that is not one of them ends the run; it is part of no name.",
+   "summary": "figure name with glued words gives figure group",
+   "input": "::: figure/*x*/\n![a](a.png)\n:::",
+   "options": {},
+   "expected": {
+    "html": "<figure class=\"carve-figure-group\">\n  <img src=\"a.png\" alt=\"a\">\n</figure>",
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "image",
+          "src": "a.png",
+          "alt": "a"
+         }
+        ],
+        "role": "image"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:R12",
+    "php:R12",
+    "rs:R12"
+   ]
+  },
+  {
+   "id": "CC-058",
+   "clauses": [
+    "C2-B-225",
+    "C2-B-122"
+   ],
+   "why": "C2-B-225: The first character behind the run that is not one of them ends the run; it is part of no name. ... Any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
+   "summary": "div name ends at glued bracket, empty div",
+   "input": "::: e[\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"e\">\n\n</div>",
+    "children": [
+     {
+      "type": "div",
+      "attrs": {
+       "classes": [
+        "e"
+       ]
+      },
+      "children": []
+     }
+    ]
+   },
+   "from": [
+    "rs:G-S4-a"
+   ]
+  },
+  {
+   "id": "CC-074",
+   "clauses": [
+    "C2-B-225",
+    "C2-B-122",
+    "C2-B-200"
+   ],
+   "why": "C2-B-225: The first character behind the run that is not one of them ends the run; it is part of no name. ... Any other character, a brace block that is no valid attribute block included (C2-I-028 to C2-I-034), starts further words (C2-B-122).",
+   "summary": "tab after fence language starts further words",
+   "input": "- ```s\t\"\"\n***",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <pre><code class=\"language-s\"></code></pre>\n  </li>\n</ul>\n<hr>",
+    "children": [
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "code_block",
+          "syntax": "s",
+          "value": ""
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight"
+     },
+     {
+      "type": "thematic_break"
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-B-117-title-tab"
+   ]
+  },
+  {
+   "id": "CC-8236",
+   "clauses": [
+    "C2-B-225",
+    "C2-B-254"
+   ],
+   "why": "C2-B-225: Where it is not a space, the attribute blocks that end the opener may start there (C2-B-254) C2-B-254: Where a part of the opener could start, a brace that opens no such run starts further words (C2-B-122), and nothing behind it is applied",
+   "summary": "text behind a glued attribute block makes both further words (carve#7275)",
+   "kind": "render",
+   "input": "::: note{.x} y\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>a</p>\n</aside>",
+    "diagnostics": [
+     {
+      "code": "fence-title-syntax",
+      "line": 1,
+      "column": 9,
+      "channel": "parse",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

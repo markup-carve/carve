@@ -1,0 +1,36 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1374",
+   "clauses": [
+    "C2-X-050",
+    "C2-X-059"
+   ],
+   "why": "C2-X-050: When a renderer throws, or returns output that fails the check of C2-X-084, the engine renders the extension fallback and reports `extension-renderer-failed` naming the extension. C2-X-059: If it cannot, the renderer writes the fallback and reports its failure under C2-X-050.",
+   "summary": "malformed SVG reports its renderer failure",
+   "kind": "render",
+   "input": "```img\n<svg><script>x</script>\n```\n",
+   "options": {
+    "extensions": [
+     "carve.imgFence.img"
+    ],
+    "renderers": {
+     "carve.imgFence.img": "standard"
+    }
+   },
+   "expected": {
+    "html": "<pre><code class=\"language-img\">&lt;svg&gt;&lt;script&gt;x&lt;/script&gt;\n</code></pre>",
+    "diagnostics": [
+     {
+      "code": "extension-renderer-failed",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

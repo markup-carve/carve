@@ -1,9 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
 const model = JSON.parse(readFileSync(new URL('../spec/0.2/data/lint-model.json', import.meta.url), 'utf8'))
-const cases = JSON.parse(readFileSync(new URL('../spec/0.2/conformance/clause-cases.json', import.meta.url), 'utf8')).cases
+const cases = readClauseCases()
 
 // carve#6382: only lists and paragraphs between two sibling lists keep the deeper one open (C2-B-055).
 test('the prior-list lookup of list-marker-below-content-column stops at a block that closes the list', () => {

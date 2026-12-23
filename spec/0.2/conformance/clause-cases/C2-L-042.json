@@ -1,0 +1,67 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-415",
+   "clauses": [
+    "C2-L-042"
+   ],
+   "why": "C2-L-042: Where 0.2 has two equal forms, the formatter keeps the form the sidecar records: ordered numbering, the quote form, the hard-break form, the table form",
+   "summary": "the formatter keeps a delimited table",
+   "kind": "format",
+   "input": "{table}\n```csv\na,b\n1,2\n```\n",
+   "options": {},
+   "expected": {
+    "carve": "{table}\n```csv\na,b\n1,2\n```\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-416",
+   "clauses": [
+    "C2-L-042"
+   ],
+   "why": "C2-L-042: the formatter keeps the form the sidecar records ... a declared head count and continuation rows.",
+   "summary": "the formatter keeps continuation rows",
+   "kind": "format",
+   "input": "| a |\n+ b |\n",
+   "options": {},
+   "expected": {
+    "carve": "| a |\n+ b |\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-417",
+   "clauses": [
+    "C2-L-042",
+    "C2-W-087"
+   ],
+   "why": "C2-L-042: Where 0.2 has two equal forms, the formatter keeps the form the sidecar records: ordered numbering C2-W-087: `fmt` reads the sidecar of its own parse",
+   "summary": "the formatter keeps written numbers",
+   "kind": "format",
+   "input": "1. a\n2. b\n",
+   "options": {},
+   "expected": {
+    "carve": "1. a\n2. b\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-419",
+   "clauses": [
+    "C2-L-042"
+   ],
+   "why": "C2-L-042: Where 0.2 has two equal forms, the formatter keeps the form the sidecar records ... the hard-break form",
+   "summary": "the formatter keeps the hard-break opener",
+   "kind": "format",
+   "input": "::: \\\na\nb\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: \\\na\nb\n:::\n"
+   },
+   "from": []
+  }
+ ]
+}

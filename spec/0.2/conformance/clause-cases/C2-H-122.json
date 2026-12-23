@@ -1,0 +1,30 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-189",
+   "clauses": [
+    "C2-H-122",
+    "C2-H-168"
+   ],
+   "why": "C2-H-122: Static output is self-contained: an extension renders through its static path, and a diagram without a build-time renderer falls back to its source as a code block. C2-H-168: Static mode writes core math as interactive mode does: an inline math node and a math block keep the `math` span with the TeX delimiters (C2-H-072, C2-H-077), as in 0.1.",
+   "summary": "a code block of the language math is a code block in both modes",
+   "input": "``` math\nx^2\n```",
+   "options": {
+    "mode": "static"
+   },
+   "expected": {
+    "html": "<pre><code class=\"language-math\">x^2\n</code></pre>",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "x^2\n",
+      "syntax": "math"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2377",
+  "clauses": [
+   "C2-N-094",
+   "C2-N-093"
+  ],
+  "why": "C2-N-094: So a text node `X` costs 32 + 4 + 1 = 37 bytes. C2-N-094: A copy whose cost equals what remains fits",
+  "summary": "a copy that costs exactly the remaining budget fits",
+  "kind": "render",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "snippet_use",
+       "name": "v",
+       "mode": "inline"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "host": {
+   "limits": {
+    "derivedTextBytes": 37,
+    "snippetNodes": 1
+   }
+  },
+  "expected": {
+   "html": "<p>X</p>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2378",
+  "clauses": [
+   "C2-N-094",
+   "C2-H-201"
+  ],
+  "why": "C2-N-094: So a text node `X` costs 32 + 4 + 1 = 37 bytes. C2-N-094: one that does not fit reports `derived-text-budget` under C2-H-201.",
+  "summary": "a copy one byte over the budget is written as text",
+  "kind": "render",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "snippet_use",
+       "name": "v",
+       "mode": "inline"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "host": {
+   "limits": {
+    "derivedTextBytes": 36,
+    "snippetNodes": 1
+   }
+  },
+  "expected": {
+   "html": "<p>{{ $v }}</p>",
+   "diagnostics": [
+    {
+     "code": "derived-text-budget",
+     "path": "/children/1/children/0"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2379",
+  "clauses": [
+   "C2-N-094",
+   "C2-N-093"
+  ],
+  "why": "C2-N-094: So a text node `X` costs 32 + 4 + 1 = 37 bytes. C2-N-093: The nodes a copy adds are each copied node, a use inside the copy among them, and the span or paragraph the use adds.",
+  "summary": "two copies draw on one budget",
+  "kind": "render",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "snippet_use",
+       "name": "v",
+       "mode": "inline"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "snippet_use",
+       "name": "v",
+       "mode": "inline"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "host": {
+   "limits": {
+    "derivedTextBytes": 74,
+    "snippetNodes": 2
+   }
+  },
+  "expected": {
+   "html": "<p>X</p>\n<p>X</p>"
+  },
+  "from": []
+ }
+ ]
+}

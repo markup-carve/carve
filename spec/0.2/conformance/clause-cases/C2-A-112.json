@@ -1,0 +1,38 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-337",
+   "clauses": [
+    "C2-A-112",
+    "C2-A-113"
+   ],
+   "why": "C2-A-112: `href`, `src` and every other destination hold what the author wrote. A producer does not blank or rewrite a destination on the way into the tree. C2-A-113: A consumer that puts a destination into a URL sink applies the URL policy itself. The tree may hold `javascript:alert(1)`.",
+   "summary": "unsafe destination stays in tree",
+   "input": "[x](javascript:alert(1))",
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">x</a></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "javascript:alert(1)",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

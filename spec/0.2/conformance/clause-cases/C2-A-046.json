@@ -1,0 +1,26 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-352",
+   "clauses": [
+    "C2-A-046"
+   ],
+   "why": "C2-A-046: The value of a parsed fence ends with a line break after its last line, also where the fence is unclosed and the source ends on that line without one: the end of the source counts as a line ending. A producer adds nothing else.",
+   "summary": "unclosed code fence keeps last line break",
+   "input": "```\nq",
+   "options": {},
+   "expected": {
+    "html": "<pre><code>q\n</code></pre>",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "q\n"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

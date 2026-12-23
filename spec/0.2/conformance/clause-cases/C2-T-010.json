@@ -1,0 +1,737 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-530",
+   "clauses": [
+    "C2-T-010"
+   ],
+   "why": "C2-T-010: an `enum` option takes one of its values ... A value the option refuses is refused with the category `usage`.",
+   "summary": "an enum flag outside its values is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--heading-ids",
+    "upper",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-531",
+   "clauses": [
+    "C2-T-010"
+   ],
+   "why": "C2-T-010: a `list`, `map` or `structure` option takes JSON text ... A value the option refuses is refused with the category `usage`.",
+   "summary": "a structure flag with text that is not JSON is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--url-policy",
+    "{",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-532",
+   "clauses": [
+    "C2-T-010",
+    "C2-H-160"
+   ],
+   "why": "C2-T-010: a `list`, `map` or `structure` option takes JSON text C2-H-160: Under a deny list a destination fails when its scheme is on the list",
+   "summary": "an empty deny list given as JSON text lets a javascript destination through",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "[a](javascript:x)\n"
+    }
+   },
+   "args": [
+    "render",
+    "--url-policy",
+    "{\"deny\":[]}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p><a href=\"javascript:x\">a</a></p>\n",
+    "stderrDiagnostics": [],
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-533",
+   "clauses": [
+    "C2-T-010"
+   ],
+   "why": "C2-T-010: The standard extensions of `data/extensions.json` have names: on `render`, `fmt`, `lint` and `ast`, `--extensions` takes a JSON list of them and registers each, with its standard renderer on `render`",
+   "summary": "an empty list of standard extensions renders the core output",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--extensions",
+    "[]",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-534",
+   "clauses": [
+    "C2-T-010"
+   ],
+   "why": "C2-T-010: An option that the table of a command lists no flag for, or whose flag is not given, has its default",
+   "summary": "without the url policy flag the default deny list blanks a javascript destination",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "[a](javascript:x)\n"
+    }
+   },
+   "args": [
+    "render",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p><a href=\"\">a</a></p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1249",
+   "clauses": [
+    "C2-T-010",
+    "C2-H-203"
+   ],
+   "why": "C2-T-010: an `enum` option takes one of its values",
+   "summary": "carve render --soft-break space joins the lines",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\nb\n"
+    }
+   },
+   "args": [
+    "render",
+    "--soft-break",
+    "space",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a b</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1538",
+   "clauses": [
+    "C2-T-010",
+    "C2-H-208"
+   ],
+   "why": "C2-T-010: a `count` option takes a decimal integer, so `--heading-shift=1`",
+   "summary": "--heading-shift=1 shifts the render",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "= A\n"
+    }
+   },
+   "args": [
+    "render",
+    "--heading-shift=1",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<section id=\"A\">\n  <h2>A</h2>\n</section>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1539",
+   "clauses": [
+    "C2-T-010",
+    "C2-H-208"
+   ],
+   "why": "C2-T-010: A value the option refuses is refused with the category `usage`.",
+   "summary": "--heading-shift=6 is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "= A\n"
+    }
+   },
+   "args": [
+    "render",
+    "--heading-shift=6",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1540",
+   "clauses": [
+    "C2-T-010",
+    "C2-H-208"
+   ],
+   "why": "C2-T-010: A value the option refuses is refused with the category `usage`.",
+   "summary": "--heading-shift=-1 is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "= A\n"
+    }
+   },
+   "args": [
+    "render",
+    "--heading-shift=-1",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1717",
+   "clauses": [
+    "C2-T-010",
+    "C2-X-043"
+   ],
+   "why": "C2-T-010: The standard extensions of `data/extensions.json` have names: on `render`, `fmt`, `lint` and `ast`, `--extensions` takes a JSON list of them and registers each, with its standard renderer on `render`",
+   "summary": "--extensions renders the tabs group with the standard tabs renderer",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": ":::: tabs\n::: tab \"A\"\na\n:::\n::::\n"
+    }
+   },
+   "args": [
+    "render",
+    "--extensions",
+    "[\"carve.tabs\"]",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\">A</label><div class=\"tab-panel\" role=\"group\" aria-label=\"A\"><p>a</p></div></div>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1718",
+   "clauses": [
+    "C2-T-010",
+    "C2-X-056"
+   ],
+   "why": "C2-T-010: `--extension-options` takes a JSON object of their renderer options keyed by extension name, so `--extension-options '{\"carve.tabs\":{\"mode\":\"aria\"}}'`.",
+   "summary": "--extension-options gives the tabs renderer its aria mode",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": ":::: tabs\n::: tab \"A\"\na\n:::\n::::\n"
+    }
+   },
+   "args": [
+    "render",
+    "--extensions",
+    "[\"carve.tabs\"]",
+    "--extension-options",
+    "{\"carve.tabs\":{\"mode\":\"aria\"}}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"tabs-1-0\" aria-selected=\"true\" aria-controls=\"tabs-1-0-panel\">A</button><div class=\"tab-panel\" role=\"tabpanel\" id=\"tabs-1-0-panel\" aria-labelledby=\"tabs-1-0\"><p>a</p></div></div>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1719",
+   "clauses": [
+    "C2-T-010"
+   ],
+   "why": "C2-T-010: A name that is no standard extension is refused with the category `usage`.",
+   "summary": "a name in --extensions that is no standard extension is a usage error",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--extensions",
+    "[\"carve.nope\"]",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1720",
+   "clauses": [
+    "C2-T-010"
+   ],
+   "why": "C2-T-010: A name that is no standard extension is refused with the category `usage`.",
+   "summary": "a name in --extension-options that is no standard extension is a usage error",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--extensions",
+    "[\"carve.tabs\"]",
+    "--extension-options",
+    "{\"carve.nope\":{}}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1721",
+   "clauses": [
+    "C2-T-010"
+   ],
+   "why": "C2-T-010: The standard extensions of `data/extensions.json` have names: on `render`, `fmt`, `lint` and `ast`, `--extensions` takes a JSON list of them and registers each, with its standard renderer on `render`",
+   "summary": "fmt takes --extensions",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--extensions",
+    "[\"carve.tabs\"]",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "a\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1722",
+   "clauses": [
+    "C2-T-010"
+   ],
+   "why": "C2-T-010: The standard extensions of `data/extensions.json` have names: on `render`, `fmt`, `lint` and `ast`, `--extensions` takes a JSON list of them and registers each, with its standard renderer on `render`",
+   "summary": "lint takes --extensions",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--extensions",
+    "[\"carve.tabs\"]",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2127",
+   "clauses": [
+    "C2-T-010",
+    "C2-X-068"
+   ],
+   "why": "C2-T-010: The standard extensions of `data/extensions.json` have names: on `render`, `fmt`, `lint` and `ast`, `--extensions` takes a JSON list of them and registers each, with its standard renderer on `render` C2-X-068: The standard cite renderer takes the host option `mode`, `numbered` or `author-date`, with `numbered` the default",
+   "summary": "--extensions renders citations with the standard cite renderer in its default numbered mode",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "See :cite[doe].\n\n::: bibliography\n:: [doe]{author=\"Doe\" year=\"2020\"}\n: Doe, J. A book.\n:::\n"
+    }
+   },
+   "args": [
+    "render",
+    "--extensions",
+    "[\"carve.cite\"]",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>See [<a href=\"#ref-doe\" data-cite-key=\"doe\">1</a>].</p>\n<div class=\"bibliography\">\n  <ol class=\"references\">\n    <li id=\"ref-doe\">Doe, J. A book.</li>\n  </ol>\n</div>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2128",
+   "clauses": [
+    "C2-T-010",
+    "C2-X-068"
+   ],
+   "why": "C2-T-010: `--extension-options` takes a JSON object of their renderer options keyed by extension name C2-X-068: The standard cite renderer takes the host option `mode`, `numbered` or `author-date`, with `numbered` the default C2-X-068: In `author-date` mode the author and year of a reference entry come from a span around its key in the description term",
+   "summary": "--extension-options gives the cite renderer its author-date mode",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "See :cite[doe].\n\n::: bibliography\n:: [doe]{author=\"Doe\" year=\"2020\"}\n: Doe, J. A book.\n:::\n"
+    }
+   },
+   "args": [
+    "render",
+    "--extensions",
+    "[\"carve.cite\"]",
+    "--extension-options",
+    "{\"carve.cite\":{\"mode\":\"author-date\"}}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>See (<a href=\"#ref-doe\" data-cite-key=\"doe\">Doe 2020</a>).</p>\n<div class=\"bibliography\">\n  <ul class=\"references\">\n    <li id=\"ref-doe\">Doe, J. A book.</li>\n  </ul>\n</div>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2129",
+   "clauses": [
+    "C2-T-010",
+    "C2-X-068"
+   ],
+   "why": "C2-T-010: A value the option refuses is refused with the category `usage`. C2-X-068: creating the renderer with another value fails.",
+   "summary": "a cite mode outside numbered and author-date is a usage error",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "See :cite[doe].\n\n::: bibliography\n:: [doe]{author=\"Doe\" year=\"2020\"}\n: Doe, J. A book.\n:::\n"
+    }
+   },
+   "args": [
+    "render",
+    "--extensions",
+    "[\"carve.cite\"]",
+    "--extension-options",
+    "{\"carve.cite\":{\"mode\":\"other\"}}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2146",
+   "clauses": [
+    "C2-T-010",
+    "C2-X-071",
+    "C2-X-072",
+    "C2-X-073"
+   ],
+   "why": "C2-T-010: The standard extensions of `data/extensions.json` have names: on `render`, `fmt`, `lint` and `ast`, `--extensions` takes a JSON list of them and registers each, with its standard renderer on `render` C2-X-072: `--extensions` registers such a row as it registers any other, with its standard renderer on `render` and the default of each host option it takes (C2-T-010). C2-X-071: `<pre class=\"d2\" role=\"img\" aria-label=\"d2\">a -> b</pre>` C2-X-073: `carve.headingPermalinks` writes, after the content of each heading with an id, one space and `<a href=\"#id\" class=\"permalink\" aria-label=\"Permalink\">¶</a>`",
+   "summary": "--extensions takes a diagram preset and a document extension of the catalog",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "{#a}\n= A\n\n```d2\na -> b\n```\n"
+    }
+   },
+   "args": [
+    "render",
+    "--extensions",
+    "[\"carve.fencedRender.d2\",\"carve.headingPermalinks\"]",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<section id=\"a\">\n  <h1>A <a href=\"#a\" class=\"permalink\" aria-label=\"Permalink\">¶</a></h1>\n  <pre class=\"d2\" role=\"img\" aria-label=\"d2\">a -> b</pre>\n</section>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2147",
+   "clauses": [
+    "C2-T-010",
+    "C2-X-075"
+   ],
+   "why": "C2-T-010: `--extension-options` takes a JSON object of their renderer options keyed by extension name C2-X-075: `carve.smartQuotes` gives smart typography the quote glyphs of the host option `locale`, a string with `en` the default, so that `de` writes `„a“`.",
+   "summary": "--extension-options gives the smart quotes their locale",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "\"a\" b\n"
+    }
+   },
+   "args": [
+    "render",
+    "--smart-typography",
+    "--extensions",
+    "[\"carve.smartQuotes\"]",
+    "--extension-options",
+    "{\"carve.smartQuotes\":{\"locale\":\"de\"}}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>„a“ b</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2148",
+   "clauses": [
+    "C2-T-010",
+    "C2-X-075"
+   ],
+   "why": "C2-X-075: The values of its row are the locales with glyphs of their own, and any other string is taken too: ignoring ASCII case and reading `_` as `-`, a locale takes the glyphs of its value, else of its language, the part before the first `-`, else of `en`.",
+   "summary": "a smart quotes locale outside its row falls back to en on the command line (carve-rs#4838)",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "\"a\" b\n"
+    }
+   },
+   "args": [
+    "render",
+    "--smart-typography",
+    "--extensions",
+    "[\"carve.smartQuotes\"]",
+    "--extension-options",
+    "{\"carve.smartQuotes\":{\"locale\":\"xx\"}}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>“a” b</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2298",
+   "clauses": [
+    "C2-T-010",
+    "C2-X-075"
+   ],
+   "why": "C2-X-075: The values of its row are the locales with glyphs of their own, and any other string is taken too: ignoring ASCII case and reading `_` as `-`, a locale takes the glyphs of its value, else of its language, the part before the first `-`, else of `en`.",
+   "summary": "a region locale outside the row takes the glyphs of its language (carve-rs#4838)",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "\"a\" b\n"
+    }
+   },
+   "args": [
+    "render",
+    "--smart-typography",
+    "--extensions",
+    "[\"carve.smartQuotes\"]",
+    "--extension-options",
+    "{\"carve.smartQuotes\":{\"locale\":\"de-AT\"}}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>„a“ b</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2299",
+   "clauses": [
+    "C2-T-010",
+    "C2-X-075"
+   ],
+   "why": "C2-X-075: The values of its row are the locales with glyphs of their own, and any other string is taken too: ignoring ASCII case and reading `_` as `-`, a locale takes the glyphs of its value, else of its language, the part before the first `-`, else of `en`.",
+   "summary": "a locale matches its row ignoring ASCII case, with _ read as - (carve-rs#4838)",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "\"a\" b\n"
+    }
+   },
+   "args": [
+    "render",
+    "--smart-typography",
+    "--extensions",
+    "[\"carve.smartQuotes\"]",
+    "--extension-options",
+    "{\"carve.smartQuotes\":{\"locale\":\"DE_ch\"}}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>«a» b</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2300",
+   "clauses": [
+    "C2-T-010",
+    "C2-X-075"
+   ],
+   "why": "C2-X-075: `carve.smartQuotes` gives smart typography the quote glyphs of the host option `locale`, a string with `en` the default C2-T-010: A value the option refuses is refused with the category `usage`.",
+   "summary": "a smart quotes locale that is no string is a usage error (carve-rs#4838)",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "\"a\" b\n"
+    }
+   },
+   "args": [
+    "render",
+    "--smart-typography",
+    "--extensions",
+    "[\"carve.smartQuotes\"]",
+    "--extension-options",
+    "{\"carve.smartQuotes\":{\"locale\":1}}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2870",
+   "clauses": [
+    "C2-T-010"
+   ],
+   "why": "C2-T-010: A value the option refuses is refused with the category `usage`.",
+   "summary": "a rule set to false is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "x <b> y\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--rules",
+    "{\"bare-html-tag\":false}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2871",
+   "clauses": [
+    "C2-T-010"
+   ],
+   "why": "C2-T-010: A value the option refuses is refused with the category `usage`.",
+   "summary": "a platform that is a number is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "x <b> y\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--platforms",
+    "[1]",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage"
+   },
+   "from": []
+  }
+ ]
+}

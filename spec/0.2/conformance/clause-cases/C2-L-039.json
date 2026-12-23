@@ -1,0 +1,29 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-410",
+   "clauses": [
+    "C2-L-039"
+   ],
+   "why": "C2-L-039: A thematic break is written as `***`.",
+   "summary": "a thematic break is written as three stars",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "thematic_break"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "***\n"
+   },
+   "from": []
+  }
+ ]
+}

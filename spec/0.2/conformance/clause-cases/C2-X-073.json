@@ -1,0 +1,34 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2297",
+   "clauses": [
+    "C2-X-073",
+    "C2-X-072"
+   ],
+   "why": "C2-X-073: `carve.tabNormalize` replaces each tab in the value of a code block or a code span with two spaces",
+   "summary": "--extensions registers carve.tabNormalize with two spaces (carve#6768)",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "```\n\ta\n```\n"
+    }
+   },
+   "args": [
+    "render",
+    "--extensions",
+    "[\"carve.tabNormalize\"]",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<pre><code>  a\n</code></pre>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

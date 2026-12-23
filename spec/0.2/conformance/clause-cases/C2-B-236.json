@@ -1,0 +1,359 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2347",
+  "clauses": [
+   "C2-B-236",
+   "C2-I-128",
+   "C2-H-214"
+  ],
+  "why": "C2-B-236: A snippet definition is a line at column 0 outside every container that starts with a snippet marker, one space and a value, as `{$ver}: 0.2.3`. C2-I-128: An inline snippet use is `{{`, one or more spaces, `$` and a snippet name (C2-B-236), one or more spaces and `}}`, as `{{ $ver }}`. C2-H-214: A snippet use renders the copy that the expansion put at its place (C2-N-091)",
+  "summary": "an inline use copies the value of a snippet definition, which renders nothing",
+  "kind": "render",
+  "input": "{$v}: X\n\nA {{ $v }}.\n",
+  "options": {},
+  "expected": {
+   "html": "<p>A X.</p>",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "A "
+      },
+      {
+       "type": "snippet_use",
+       "name": "v",
+       "mode": "inline"
+      },
+      {
+       "type": "text",
+       "value": "."
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2351",
+  "clauses": [
+   "C2-B-236",
+   "C2-H-214"
+  ],
+  "why": "C2-B-236: so `{$brand .badge}: x` and `{$brand}{.badge}: x` are one definition with the class `badge`. C2-H-214: an inline use the nodes of the copy, inside a `<span>` that carries the definition's attributes when it has any",
+  "summary": "the attributes of a definition go on a span around an inline copy",
+  "kind": "render",
+  "input": "{$v .c}: X\n\na {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a <span class=\"c\">X</span></p>",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "attrs": {
+      "classes": [
+       "c"
+      ]
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a "
+      },
+      {
+       "type": "snippet_use",
+       "name": "v",
+       "mode": "inline"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2352",
+  "clauses": [
+   "C2-B-236",
+   "C2-H-214"
+  ],
+  "why": "C2-B-236: so `{$brand .badge}: x` and `{$brand}{.badge}: x` are one definition with the class `badge`.",
+  "summary": "a glued attribute block gives the definition its class",
+  "kind": "render",
+  "input": "{$v}{.c}: X\n\na {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a <span class=\"c\">X</span></p>",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "attrs": {
+      "classes": [
+       "c"
+      ]
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a "
+      },
+      {
+       "type": "snippet_use",
+       "name": "v",
+       "mode": "inline"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2355",
+  "clauses": [
+   "C2-B-236",
+   "C2-I-002"
+  ],
+  "why": "C2-B-236: it is read once as the inline content of that one line (C2-I-002), and the line below never continues it.",
+  "summary": "the line below a definition is the next block, not part of the value",
+  "kind": "render",
+  "input": "{$v}: X\n  Y\n\n{{ $v }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>Y</p>\n<p>X</p>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2356",
+  "clauses": [
+   "C2-B-236",
+   "C2-N-091"
+  ],
+  "why": "C2-B-236: it is read once as the inline content of that one line (C2-I-002) C2-N-091: A use that passes all four is replaced by a copy of the definition's inline children",
+  "summary": "the value is parsed inline once, and the copy keeps its code span and link",
+  "kind": "render",
+  "input": "{$v}: `X` [y](/u)\n\na {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a <code>X</code> <a href=\"/u\">y</a></p>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2464",
+  "clauses": [
+   "C2-B-236",
+   "C2-B-095",
+   "C2-B-093"
+  ],
+  "why": "C2-B-236: A definition takes an attribute line (C2-B-095): the line's attributes come first and the marker's parts and glued blocks merge after them C2-B-095: Every block takes an attribute line, a definition and a `%%%` comment block included.",
+  "summary": "a snippet definition takes the attribute line above it, line classes first and then the marker's",
+  "kind": "render",
+  "input": "{.k}\n{$v .c}: X\n\n{{ $v }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p class=\"k c\">X</p>",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "attrs": {
+      "classes": [
+       "k",
+       "c"
+      ]
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "snippet_use",
+     "name": "v",
+     "mode": "block"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2465",
+  "clauses": [
+   "C2-B-236",
+   "C2-B-095"
+  ],
+  "why": "C2-B-236: An id in that attribute line refuses the definition as an id in the marker does: the line below is a paragraph that the attribute line applies to",
+  "summary": "an id in the attribute line above a snippet marker makes the line a paragraph that carries the line's attributes",
+  "kind": "render",
+  "input": "{#i .k}\n{$v .c}: X\n",
+  "options": {},
+  "expected": {
+   "html": "<p id=\"i\" class=\"k\">{$v .c}: X</p>",
+   "children": [
+    {
+     "type": "paragraph",
+     "attrs": {
+      "id": "i",
+      "classes": [
+       "k"
+      ]
+     },
+     "children": [
+      {
+       "type": "text",
+       "value": "{$v .c}: X"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8390",
+   "clauses": [
+    "C2-B-236",
+    "C2-I-028"
+   ],
+   "why": "C2-B-236: The marker is `{$`, a snippet name, optionally one or more spaces and the parts of an attribute block (C2-I-028), `}`, then any number of attribute blocks glued to it, and `:`. C2-I-028: A valid attribute block is `{`, optional spaces, one or more parts separated by spaces, optional spaces and `}`, all on one line.",
+   "summary": "near miss: a space after the snippet name with no attribute part makes no definition, so the line is text (carve-rs#6074)",
+   "kind": "render",
+   "input": "{$v }: x\n",
+   "options": {},
+   "expected": {
+    "html": "<p>{$v }: x</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "{$v }: x"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8391",
+   "clauses": [
+    "C2-B-236",
+    "C2-I-028"
+   ],
+   "why": "C2-B-236: The marker is `{$`, a snippet name, optionally one or more spaces and the parts of an attribute block (C2-I-028), `}`, then any number of attribute blocks glued to it, and `:`. C2-I-028: A valid attribute block is `{`, optional spaces, one or more parts separated by spaces, optional spaces and `}`, all on one line.",
+   "summary": "near miss: an empty block glued to a snippet marker makes no definition, so the line is text and the use stays unresolved (carve-rs#6074)",
+   "kind": "render",
+   "input": "{$v}{}: x\n\nA {{ $v }}.\n",
+   "options": {},
+   "expected": {
+    "html": "<p>{$v}{}: x</p>\n<p>A {{ $v }}.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8522",
+   "clauses": [
+    "C2-B-236",
+    "C2-W-138"
+   ],
+   "why": "C2-B-236: The value is the rest of the line after that space and holds a character other than a space or a tab; it is read once as the inline content of that one line (C2-I-002), and the line below never continues it.",
+   "summary": "a form feed is the value of a snippet definition with an id (carve#8445)",
+   "kind": "lint",
+   "input": "{$v #i}: \f",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "snippet-definition-id",
+      "channel": "lint",
+      "severity": "warning",
+      "path": "/children/0",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 9,
+      "range": {
+       "startOffset": 0,
+       "endOffset": 8
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8523",
+   "clauses": [
+    "C2-B-236",
+    "C2-W-138"
+   ],
+   "why": "C2-B-236: The value is the rest of the line after that space and holds a character other than a space or a tab; it is read once as the inline content of that one line (C2-I-002), and the line below never continues it.",
+   "summary": "a vertical tab is the value of a snippet definition with an id (carve#8445)",
+   "kind": "lint",
+   "input": "{$v #i}: \u000b",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "snippet-definition-id",
+      "channel": "lint",
+      "severity": "warning",
+      "path": "/children/0",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 9,
+      "range": {
+       "startOffset": 0,
+       "endOffset": 8
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

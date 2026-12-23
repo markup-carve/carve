@@ -1,0 +1,106 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1790",
+  "clauses": [
+   "C2-W-047"
+  ],
+  "why": "C2-W-047: The attributes of a block are written as one brace block on one line directly above the block, with no blank line between.",
+  "summary": "fmt: link definition tail: an indented attribute block is the definition's, not an attribute line of the next block",
+  "kind": "format",
+  "input": "[a]: /u\n  {.c}\nPara\n\nSee [a].\n",
+  "options": {},
+  "expected": {
+   "carve": "{.c}\n[a]: /u\n\nPara\n\nSee [a].\n"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8245",
+   "clauses": [
+    "C2-W-047"
+   ],
+   "why": "C2-W-047: Glued blocks, consecutive attribute lines and the attribute blocks of a fence opener in the source are merged into it (C2-B-093, C2-B-102, C2-B-255), so `carve fmt` moves the attributes of an opener to the line above.",
+   "summary": "fmt merges opener attributes into the line above (carve#7275)",
+   "kind": "format",
+   "input": "{#a .x}\n::: warning \"T\" [l]{#b .y k=v}\na\n:::",
+   "options": {},
+   "expected": {
+    "carve": "{#b .x .y k=v}\n::: warning \"T\" [l]\na\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8246",
+   "clauses": [
+    "C2-W-047"
+   ],
+   "why": "C2-W-047: Glued blocks, consecutive attribute lines and the attribute blocks of a fence opener in the source are merged into it (C2-B-093, C2-B-102, C2-B-255), so `carve fmt` moves the attributes of an opener to the line above.",
+   "summary": "fmt writes the attributes of a code fence opener above it (carve#7275)",
+   "kind": "format",
+   "input": "```python {.numberLines}\nx\n```",
+   "options": {},
+   "expected": {
+    "carve": "{.numberLines}\n```python\nx\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8247",
+   "clauses": [
+    "C2-W-047"
+   ],
+   "why": "C2-W-047: Glued blocks, consecutive attribute lines and the attribute blocks of a fence opener in the source are merged into it (C2-B-093, C2-B-102, C2-B-255), so `carve fmt` moves the attributes of an opener to the line above.",
+   "summary": "fmt adds the blank line an attribute line needs below paragraph text (carve#7275)",
+   "kind": "format",
+   "input": "- t\n  ::: e {.x}\n  a\n  :::\n- u",
+   "options": {},
+   "expected": {
+    "carve": "- t\n\n  {.x}\n  ::: e\n  a\n  :::\n- u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8248",
+   "clauses": [
+    "C2-W-047"
+   ],
+   "why": "C2-W-047: Glued blocks, consecutive attribute lines and the attribute blocks of a fence opener in the source are merged into it (C2-B-093, C2-B-102, C2-B-255), so `carve fmt` moves the attributes of an opener to the line above.",
+   "summary": "fmt writes a class on an unnamed opener as the name (carve#7275)",
+   "kind": "format",
+   "input": "::: {.card .x}\na\n:::",
+   "options": {},
+   "expected": {
+    "carve": "{.x}\n::: card\na\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8254",
+   "clauses": [
+    "C2-W-047"
+   ],
+   "why": "C2-W-047: Glued blocks, consecutive attribute lines and the attribute blocks of a fence opener in the source are merged into it (C2-B-093, C2-B-102, C2-B-255), so `carve fmt` moves the attributes of an opener to the line above.",
+   "summary": "fmt keeps the attributes of an opener that starts an item on the marker line (carve#7275)",
+   "kind": "format",
+   "input": "- ::: note {.x}\n  a\n  :::",
+   "options": {},
+   "expected": {
+    "carve": "- {.x}\n  ::: note\n  a\n  :::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

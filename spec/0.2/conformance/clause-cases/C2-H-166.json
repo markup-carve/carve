@@ -1,0 +1,271 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-005",
+   "clauses": [
+    "C2-H-166",
+    "C2-H-165",
+    "C2-W-116"
+   ],
+   "why": "C2-H-166: For `max_nesting`, the document stands at level 0. Each block container, including a list, block quote or div, adds one level; a top-level container stands at level 1.",
+   "summary": "comment profile nesting bound keeps code span",
+   "input": "> > > > `x`",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote>\n  <blockquote>\n    <blockquote>\n      <blockquote><p><code>x</code></p></blockquote>\n    </blockquote>\n  </blockquote>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "block_quote",
+        "children": [
+         {
+          "type": "block_quote",
+          "children": [
+           {
+            "type": "block_quote",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "code",
+                "value": "x"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:R5"
+   ]
+  },
+  {
+   "id": "CC-041",
+   "clauses": [
+    "C2-H-166"
+   ],
+   "why": "C2-H-166: A container at the bound stays with its content; a container that would stand above the bound is outside the profile and is degraded as a whole.",
+   "summary": "comment profile nesting bound at level 4",
+   "input": "> > > > `",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<blockquote>\n  <blockquote>\n    <blockquote>\n      <blockquote><p>`</p></blockquote>\n    </blockquote>\n  </blockquote>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "block_quote",
+        "children": [
+         {
+          "type": "block_quote",
+          "children": [
+           {
+            "type": "block_quote",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "php:R5",
+    "rs:R5"
+   ]
+  },
+  {
+   "id": "CC-046",
+   "clauses": [
+    "C2-H-166",
+    "C2-H-165"
+   ],
+   "why": "C2-H-166: A `list_item` is a member of its list and adds no level.",
+   "summary": "minimal nesting bound in nested list",
+   "input": "- - a `b` <c:d>",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "<ul>\n  <li>\n    <ul>\n      <li>a <code>b</code> c:d</li>\n    </ul>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "list",
+          "children": [
+           {
+            "type": "list_item",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a "
+               },
+               {
+                "type": "code",
+                "value": "b"
+               },
+               {
+                "type": "text",
+                "value": " "
+               },
+               {
+                "type": "autolink",
+                "href": "c:d"
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "marker": {
+           "kind": "bullet",
+           "char": "-"
+          },
+          "spacing": "tight"
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight"
+     }
+    ]
+   },
+   "from": [
+    "rs:N4"
+   ]
+  },
+  {
+   "id": "CC-1069",
+   "clauses": [
+    "C2-H-166"
+   ],
+   "why": "C2-H-166: Paragraphs, other non-container blocks and inline nodes add no level.",
+   "summary": "a code span inside the fourth comment quote stays",
+   "kind": "render",
+   "input": "> > > > `x`\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1100",
+   "clauses": [
+    "C2-H-166"
+   ],
+   "why": "C2-H-166: Paragraphs, other non-container blocks and inline nodes add no level.",
+   "summary": "a code span within the container bound has no profile loss",
+   "kind": "render",
+   "input": "> > > > `x`\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+  "id": "CC-1416",
+  "clauses": [
+   "C2-H-166"
+  ],
+  "why": "C2-H-166: A container at the bound stays with its content; a container that would stand above the bound is outside the profile and is degraded as a whole.",
+  "summary": "minimal nested list at the bound stays",
+  "kind": "render",
+  "input": "- a\n  - b",
+  "options": {
+   "profile": "minimal"
+  },
+  "expected": {
+   "html": "<ul>\n  <li>a\n    <ul>\n      <li>b</li>\n    </ul>\n  </li>\n</ul>",
+   "diagnostics": []
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1417",
+  "clauses": [
+   "C2-H-166"
+  ],
+  "why": "C2-H-166: A container at the bound stays with its content; a container that would stand above the bound is outside the profile and is degraded as a whole.",
+  "summary": "minimal third list exceeds the bound once",
+  "kind": "render",
+  "input": "- a\n  - b\n    - c",
+  "options": {
+   "profile": "minimal"
+  },
+  "expected": {
+   "html": "<ul>\n  <li>a\n    <ul>\n      <li>b\n        <p>- c</p>\n      </li>\n    </ul>\n  </li>\n</ul>",
+   "diagnostics": [
+    "profile-construct-degraded"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1418",
+  "clauses": [
+   "C2-H-166"
+  ],
+  "why": "C2-H-166: A container at the bound stays with its content; a container that would stand above the bound is outside the profile and is degraded as a whole.",
+  "summary": "comment fifth quote exceeds the bound once",
+  "kind": "render",
+  "input": "> > > > > `x`",
+  "options": {
+   "profile": "comment"
+  },
+  "expected": {
+   "html": "<blockquote>\n  <blockquote>\n    <blockquote>\n      <blockquote><p>&gt; x</p></blockquote>\n    </blockquote>\n  </blockquote>\n</blockquote>",
+   "diagnostics": [
+    "profile-construct-degraded"
+   ]
+  },
+  "from": []
+ }
+ ]
+}

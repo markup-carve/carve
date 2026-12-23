@@ -1,0 +1,21 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8462",
+   "clauses": [
+    "C2-B-252"
+   ],
+   "why": "C2-B-252: Prepend `P` to every other nonblank region line and replace each blank region line's content with `B`; keep their terminators.",
+   "summary": "a line of only spaces in an attached fence is an empty code line (carve#8476)",
+   "kind": "render",
+   "input": "- a\n+\n```\n    \nx\n```\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <pre><code>\nx\n</code></pre>\n  </li>\n</ul>"
+   },
+   "from": []
+  }
+ ]
+}

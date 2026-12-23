@@ -1,0 +1,159 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2295",
+   "clauses": [
+    "C2-X-075",
+    "C2-T-010"
+   ],
+   "why": "C2-X-075: `width` and the four glyphs are no renderer options of the rows, so `--extension-options` refuses them (C2-T-010).",
+   "summary": "a quote glyph is no renderer option of carve.smartQuotes on the command line (carve#6768)",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "\"a\" b\n"
+    }
+   },
+   "args": [
+    "render",
+    "--smart-typography",
+    "--extensions",
+    "[\"carve.smartQuotes\"]",
+    "--extension-options",
+    "{\"carve.smartQuotes\":{\"openDoubleQuote\":\"«\"}}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2296",
+   "clauses": [
+    "C2-X-075",
+    "C2-X-073",
+    "C2-T-010"
+   ],
+   "why": "C2-X-075: `width` and the four glyphs are no renderer options of the rows, so `--extension-options` refuses them (C2-T-010).",
+   "summary": "width is no renderer option of carve.tabNormalize on the command line (carve#6768)",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "```\n\ta\n```\n"
+    }
+   },
+   "args": [
+    "render",
+    "--extensions",
+    "[\"carve.tabNormalize\"]",
+    "--extension-options",
+    "{\"carve.tabNormalize\":{\"width\":4}}",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2607",
+  "clauses": [
+   "C2-X-075",
+   "C2-I-105"
+  ],
+  "why": "C2-X-075: A locale gives the glyphs of the four quote kinds; the apostrophe (C2-I-105) is `’` in every locale, so that `de` writes `It’s ‚x‘`. C2-I-105: Both are the apostrophe, a node of the kind `apostrophe` with the glyph `’` (U+2019), which is no quote mark: a locale changes the glyphs of the quotes and not that of the apostrophe (C2-X-075).",
+  "summary": "the apostrophe stays ’ under the smart quotes locale de (carve#7152)",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "It's \"q\" 'x'\n"
+   }
+  },
+  "args": [
+   "render",
+   "--smart-typography",
+   "--extensions",
+   "[\"carve.smartQuotes\"]",
+   "--extension-options",
+   "{\"carve.smartQuotes\":{\"locale\":\"de\"}}",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "<p>It’s „q“ ‚x‘</p>\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2608",
+  "clauses": [
+   "C2-X-075",
+   "C2-I-105"
+  ],
+  "why": "C2-X-075: A locale gives the glyphs of the four quote kinds; the apostrophe (C2-I-105) is `’` in every locale, so that `de` writes `It’s ‚x‘`. C2-I-105: Both are the apostrophe, a node of the kind `apostrophe` with the glyph `’` (U+2019), which is no quote mark: a locale changes the glyphs of the quotes and not that of the apostrophe (C2-X-075).",
+  "summary": "the apostrophe stays ’ under the smart quotes locale fr (carve#7152)",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "It's \"q\" 'x'\n"
+   }
+  },
+  "args": [
+   "render",
+   "--smart-typography",
+   "--extensions",
+   "[\"carve.smartQuotes\"]",
+   "--extension-options",
+   "{\"carve.smartQuotes\":{\"locale\":\"fr\"}}",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "<p>It’s «&nbsp;q&nbsp;» ‹&nbsp;x&nbsp;›</p>\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2609",
+  "clauses": [
+   "C2-X-075",
+   "C2-I-105"
+  ],
+  "why": "C2-X-075: A locale gives the glyphs of the four quote kinds; the apostrophe (C2-I-105) is `’` in every locale, so that `de` writes `It’s ‚x‘`. C2-I-105: Both are the apostrophe, a node of the kind `apostrophe` with the glyph `’` (U+2019), which is no quote mark: a locale changes the glyphs of the quotes and not that of the apostrophe (C2-X-075).",
+  "summary": "the apostrophe stays ’ under the smart quotes locale ja (carve#7152)",
+  "kind": "cli",
+  "files": {
+   "a.crv": {
+    "text": "It's \"q\" 'x'\n"
+   }
+  },
+  "args": [
+   "render",
+   "--smart-typography",
+   "--extensions",
+   "[\"carve.smartQuotes\"]",
+   "--extension-options",
+   "{\"carve.smartQuotes\":{\"locale\":\"ja\"}}",
+   "a.crv"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "<p>It’s 「q」 『x』</p>\n",
+   "stderrCategory": null
+  },
+  "from": []
+ }
+ ]
+}

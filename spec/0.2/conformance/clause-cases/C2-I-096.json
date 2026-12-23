@@ -1,0 +1,29 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1618",
+  "clauses": [
+   "C2-I-096",
+   "C2-I-097",
+   "C2-B-207",
+   "C2-H-022"
+  ],
+  "why": "Catalog broken-crossref: a cross-reference whose id, normalized to NFC, matches no heading id",
+  "summary": "case-only cross-reference to numbered table id",
+  "kind": "lint",
+  "input": "{#tab}\n| a |\n^ #: Cap\n\nSee </#TAB>.",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "broken-crossref",
+     "messageWhen": "no qualifying id matches exactly, but one or more qualifying ids differ only in case"
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-439",
+   "clauses": [
+    "C2-X-008",
+    "C2-X-015",
+    "C2-X-042",
+    "C2-X-045"
+   ],
+   "why": "C2-X-008: A block div matcher claims a `div` by the name after its opener run under C2-B-119. C2-X-015: A transform maps one claimed core node to one extension node of the same inline or block role. It may place further extension nodes that it produces inside the slots of that node, as the tabs transform places each `carve.tab` (C2-X-039). C2-X-042: The transform gives each `carve.tab` a core fallback with its title as a `strong` paragraph, when present, followed by its body blocks. The `carve.tabs` fallback concatenates those sequences in tab order. C2-X-045: The tabs transform keeps the nested `tab` divs as div source in the outer `source.body`, in the canonical spelling of C2-X-026.",
+   "summary": "the tabs div becomes one carve.tabs block extension with a carve.tab per tab and the concatenated fallback",
+   "kind": "parse",
+   "input": ":::: tabs\n::: tab \"Install\"\nRun setup.\n:::\n\n::: tab \"Use\"\nOpen the app.\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.tabs",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "tabs": [
+        {
+         "type": "block_extension",
+         "name": "carve.tab",
+         "version": "1",
+         "children": [],
+         "slots": {
+          "title": [
+           {
+            "type": "text",
+            "value": "Install"
+           }
+          ],
+          "body": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "Run setup."
+             }
+            ]
+           }
+          ]
+         },
+         "fallback": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "strong",
+             "children": [
+              {
+               "type": "text",
+               "value": "Install"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "Run setup."
+            }
+           ]
+          }
+         ],
+         "source": {
+          "form": "div",
+          "name": "tab",
+          "title": "Install",
+          "body": "Run setup.\n"
+         }
+        },
+        {
+         "type": "block_extension",
+         "name": "carve.tab",
+         "version": "1",
+         "children": [],
+         "slots": {
+          "title": [
+           {
+            "type": "text",
+            "value": "Use"
+           }
+          ],
+          "body": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "Open the app."
+             }
+            ]
+           }
+          ]
+         },
+         "fallback": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "strong",
+             "children": [
+              {
+               "type": "text",
+               "value": "Use"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "Open the app."
+            }
+           ]
+          }
+         ],
+         "source": {
+          "form": "div",
+          "name": "tab",
+          "title": "Use",
+          "body": "Open the app.\n"
+         }
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "Install"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "Run setup."
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "Use"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "Open the app."
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "tabs",
+       "body": "::: tab \"Install\"\nRun setup.\n:::\n\n::: tab \"Use\"\nOpen the app.\n:::\n"
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-445",
+   "clauses": [
+    "C2-X-008"
+   ],
+   "why": "C2-X-008: A block div matcher claims a `div` by the name after its opener run under C2-B-119.",
+   "summary": "a div with the class tabs from an attribute line and no name is not claimed",
+   "kind": "parse",
+   "input": "{.tabs}\n::::\n::: tab \"A\"\nx\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "tab"
+         ]
+        },
+        "title": [
+         {
+          "type": "text",
+          "value": "A"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "tabs"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

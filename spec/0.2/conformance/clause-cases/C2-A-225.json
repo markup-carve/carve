@@ -1,0 +1,94 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+ "id": "CC-3031",
+ "clauses": [
+  "C2-A-225"
+ ],
+ "why": "C2-A-225: A reader refuses the second occurrence of one `id` value in a tree at the second node's `id` path, as `/children/1/id`.",
+ "summary": "a second node with the same id is refused",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "paragraph",
+    "id": "p-17",
+    "children": [
+     {
+      "type": "text",
+      "value": "First."
+     }
+    ]
+   },
+   {
+    "type": "paragraph",
+    "id": "p-17",
+    "children": [
+     {
+      "type": "text",
+      "value": "Second."
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "refusal": {
+   "error": "CarveTreeError",
+   "path": "/children/1/id"
+  }
+ },
+ "from": []
+},
+  {
+ "id": "CC-3044",
+ "clauses": [
+  "C2-A-225"
+ ],
+ "why": "C2-A-225: The second occurrence is determined in the structural walk order of C2-A-025, independent of JSON member order.",
+ "summary": "a div child precedes its title for duplicate id refusal",
+ "kind": "tree",
+ "tree": {
+  "type": "document",
+  "astVersion": "3.0",
+  "children": [
+   {
+    "type": "div",
+    "title": [
+     {
+      "type": "text",
+      "id": "x",
+      "value": "Title"
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "id": "x",
+      "children": [
+       {
+        "type": "text",
+        "value": "Body"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "options": {},
+ "expected": {
+  "refusal": {
+   "error": "CarveTreeError",
+   "path": "/children/0/title/0/id"
+  }
+ },
+ "from": []
+}
+ ]
+}

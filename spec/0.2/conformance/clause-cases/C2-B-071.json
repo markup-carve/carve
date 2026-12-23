@@ -1,0 +1,75 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2099",
+   "clauses": [
+    "C2-B-071",
+    "C2-B-234"
+   ],
+   "why": "C2-B-234: A line that is not indented past the marker ends the label and is read with no label open: a caption line among such lines is still tested against its host (C2-B-018, C2-B-146, C2-B-149), and below a term the line closes the list unless it is a description line or a term line at the list's column (C2-B-071).",
+   "summary": "a description mark at the term column across a comment line is a description (#6716)",
+   "input": ":: t\n %% c\n: d\n",
+   "options": {},
+   "expected": {
+    "html": "<dl>\n  <dt>t</dt>\n  <dd>d</dd>\n</dl>",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "c"
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "d"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8414",
+   "clauses": [
+    "C2-B-071",
+    "C2-B-250"
+   ],
+   "why": "C2-B-071: Directly below a term the same holds for a line that is not indented past the term mark (C2-B-234). C2-B-250: Every other line ends the region: a blank line outside an open body, a sibling block in the host, or a line that closes the target without belonging to it.",
+   "summary": "a line below an attached term closes the description list and ends the region (carve-js#6701, carve-js#6702)",
+   "kind": "render",
+   "input": "- +\n:: x\nlazy\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <dl>\n      <dt>x</dt>\n    </dl>\n  </li>\n</ul>\n<p>lazy</p>"
+   },
+   "from": []
+  }
+ ]
+}

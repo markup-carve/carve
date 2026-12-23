@@ -1,0 +1,267 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2700",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A leaf extension line is decided by its shape and not by inline parsing: the line consists of `::`, a name glued to it, `[`, a label, the matching `]`, optional attribute blocks glued to it (C2-I-039, C2-I-040), and trailing spaces or tabs.",
+   "summary": "a leaf extension line with inline content in its label and an empty attribute block",
+   "kind": "render",
+   "input": "::a[x *y*]{}\n",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"ext-a\">x <strong>y</strong></div>",
+    "children": [
+     {
+      "type": "leaf_extension",
+      "name": "a",
+      "children": [
+       {
+        "type": "text",
+        "value": "x "
+       },
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "y"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2701",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A label that does not close on the line, or any other text behind the closing bracket and its attribute blocks, makes the line no leaf extension line.",
+   "summary": "text behind the bracket makes the line a paragraph",
+   "kind": "render",
+   "input": "::a[x] y\n",
+   "options": {},
+   "expected": {
+    "html": "<p>::a[x] y</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "::a[x] y"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2702",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A leaf extension line is decided by its shape and not by inline parsing: the line consists of `::`, a name glued to it, `[`, a label, the matching `]`, optional attribute blocks glued to it (C2-I-039, C2-I-040), and trailing spaces or tabs.",
+   "summary": "a name with no bracket is paragraph text",
+   "kind": "render",
+   "input": "::a\n",
+   "options": {},
+   "expected": {
+    "html": "<p>::a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "::a"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2703",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: The name has the shape of an inline extension name (C2-I-094).",
+   "summary": "a name that ends with a hyphen is no leaf extension name",
+   "kind": "render",
+   "input": "::a-[x]\n",
+   "options": {},
+   "expected": {
+    "html": "<p>::a-[x]</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "::a-[x]"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2727",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A backtick run in the label opens a code span when a backtick run of the same length follows later on the line (C2-I-014, C2-I-015): no escape is read inside it, and the count goes on behind its closing run.",
+   "summary": "a closing bracket inside a code span does not end the label",
+   "kind": "render",
+   "input": "::kbd[`]`]\n",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"ext-kbd\"><code>]</code></div>",
+    "children": [
+     {
+      "type": "leaf_extension",
+      "name": "kbd",
+      "children": [
+       {
+        "type": "code",
+        "value": "]"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2728",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A backtick run in the label opens a code span when a backtick run of the same length follows later on the line (C2-I-014, C2-I-015): no escape is read inside it, and the count goes on behind its closing run.",
+   "summary": "an opening bracket inside a code span needs no partner",
+   "kind": "render",
+   "input": "::a[`x[`]\n",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"ext-a\"><code>x[</code></div>",
+    "children": [
+     {
+      "type": "leaf_extension",
+      "name": "a",
+      "children": [
+       {
+        "type": "code",
+        "value": "x["
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2729",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A run with no such partner is text (C2-I-017), so its brackets count, and a `$` or `!` glued before a span does not change where it ends.",
+   "summary": "a math span keeps its brackets, as the code span it is made of",
+   "kind": "render",
+   "input": "::m[$`a]`]\n",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"ext-m\"><span class=\"math inline\" role=\"math\">\\(a]\\)</span></div>",
+    "children": [
+     {
+      "type": "leaf_extension",
+      "name": "m",
+      "children": [
+       {
+        "type": "math",
+        "display": false,
+        "value": "a]"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2730",
+   "clauses": [
+    "C2-B-238"
+   ],
+   "why": "C2-B-238: A run with no such partner is text (C2-I-017), so its brackets count, and a `$` or `!` glued before a span does not change where it ends.",
+   "summary": "a backtick run with no partner is text and its brackets count",
+   "kind": "render",
+   "input": "::a[`x]\n",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"ext-a\">`x</div>",
+    "children": [
+     {
+      "type": "leaf_extension",
+      "name": "a",
+      "children": [
+       {
+        "type": "text",
+        "value": "`x"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+    "id": "CC-2763",
+    "clauses": [
+      "C2-B-238",
+      "C2-W-160",
+      "C2-W-088"
+    ],
+    "why": "C2-B-238: The label is inline content on that line: a bracket pair inside it nests as in an inline extension, and a bracket that a backslash escapes or that stands inside a code span does not count.",
+    "summary": "a text backtick before a code span in a leaf label keeps its escape (carve-js#6076)",
+    "kind": "write",
+    "tree": {
+      "type": "document",
+      "astVersion": "3.0",
+      "children": [
+        {
+          "type": "leaf_extension",
+          "name": "a",
+          "children": [
+            {
+              "type": "text",
+              "value": "`"
+            },
+            {
+              "type": "code",
+              "value": "]"
+            }
+          ]
+        }
+      ]
+    },
+    "options": {},
+    "expected": {
+      "carve": "::a[\\``]`]\n",
+      "diagnostics": [],
+      "diagnosticsComplete": true
+    },
+    "from": []
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-333",
+   "clauses": [
+    "C2-A-040",
+    "C2-A-041"
+   ],
+   "why": "C2-A-040: A node list holds no two adjacent `text` nodes. Adjacent runs are joined in the tree that `parse` returns, not in the encoder. C2-A-041: A backslash escape is not a node. The escaped character is part of the surrounding `text` value, and a writer computes the escapes it needs.",
+   "summary": "escaped delimiter joins text",
+   "input": "a\\*b",
+   "options": {},
+   "expected": {
+    "html": "<p>a*b</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a*b"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-655",
+   "clauses": [
+    "C2-H-129",
+    "C2-H-163"
+   ],
+   "why": "C2-H-129: A construct outside the profile renders in its degraded form and is reported. The report has the code `profile-construct-degraded`. C2-H-163: `comment` and `minimal` the listed types",
+   "summary": "a quote under the minimal profile, whose block list lacks block_quote, is reported",
+   "kind": "render",
+   "input": "> a",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-656",
+   "clauses": [
+    "C2-H-129",
+    "C2-H-163"
+   ],
+   "why": "C2-H-129: A construct outside the profile renders in its degraded form and is reported. The report has the code `profile-construct-degraded`. C2-H-163: `comment` and `minimal` the listed types",
+   "summary": "a quote under the comment profile, whose block list names block_quote, is not reported",
+   "kind": "render",
+   "input": "> a",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "notReported": [
+     "profile-construct-degraded"
+    ]
+   },
+   "from": []
+  },
+  {
+ "id": "CC-1414",
+ "clauses": [
+  "C2-H-129",
+  "C2-W-138"
+ ],
+ "why": "C2-H-129: A construct outside the profile renders in its degraded form and is reported. The report has the code `profile-construct-degraded`. C2-W-138: An entry of a run on source carries that range, in the render-loss channel too",
+ "summary": "two degraded constructs retain their own positions",
+ "kind": "render",
+ "input": "a\n\n{{ m.crv }}\n\nb\n\n> q\n",
+ "options": {
+  "profile": "minimal"
+ },
+ "expected": {
+  "diagnostics": [
+   {
+    "code": "profile-construct-degraded",
+    "line": 3,
+    "column": 1
+   },
+   {
+    "code": "profile-construct-degraded",
+    "line": 7,
+    "column": 1
+   }
+  ]
+ },
+ "from": []
+}
+ ]
+}

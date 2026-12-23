@@ -1,0 +1,48 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-679",
+   "clauses": [
+    "C2-M-034",
+    "C2-M-081"
+   ],
+   "why": "C2-M-034: A child of a list that is no `<li>` is dropped with its content and reported with `import-structure-repaired`. Text that holds only whitespace is not such a child. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+   "summary": "a paragraph as a child of a list is dropped and reported at the paragraph",
+   "kind": "import",
+   "html": "<ul><p>a</p><li>b</li></ul>",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 5
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-680",
+   "clauses": [
+    "C2-M-034",
+    "C2-M-081"
+   ],
+   "why": "C2-M-034: A child of a list that is no `<li>` is dropped with its content and reported with `import-structure-repaired`. Text that holds only whitespace is not such a child. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+   "summary": "whitespace text in a list is no foreign child",
+   "kind": "import",
+   "html": "<ul> <li>b</li></ul>",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "import-structure-repaired"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

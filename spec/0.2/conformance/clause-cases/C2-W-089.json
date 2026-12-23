@@ -1,0 +1,22 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8677",
+   "clauses": [
+    "C2-W-089",
+    "C2-W-125"
+   ],
+   "why": "C2-W-089: The bare and verify parses of C2-W-088, in the document context, decide the canonical escape bytes.",
+   "summary": "a closed brace pair before a braced emphasis asks for no backslash behind it (carve-js#6741)",
+   "kind": "import",
+   "html": "<p>1 { 2 } <em>{/{/</em>/}</p>",
+   "options": {},
+   "expected": {
+    "carve": "1 { 2 } {/\\{/\\{//}/}\n"
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,350 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-212",
+   "clauses": [
+    "C2-B-146"
+   ],
+   "why": "C2-B-146: The caption text starts at the first character behind those spaces that is not a space or a tab, and a continuation line of a caption loses its indent like every line of a content (C2-I-002).",
+   "summary": "a tab behind the caption mark and the indent of a continuation line are not caption text",
+   "input": "![a](i.png)\n^ \tsecond\n  - b",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <img src=\"i.png\" alt=\"a\">\n  <figcaption>second\n- b</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "i.png",
+        "alt": "a"
+       }
+      ],
+      "role": "image",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "second"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "text",
+           "value": "- b"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1194",
+   "clauses": [
+    "C2-B-146"
+   ],
+   "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape. The host test decides only whether it attaches: the line must be directly below its block with no blank line and owned by the same container as that block, with no column test (C2-B-149).",
+   "summary": "spaces alone do not make a caption",
+   "kind": "render",
+   "input": "![](a)\n^  ",
+   "options": {},
+   "expected": {
+    "html": "<p><img src=\"a\" alt=\"\">\n^</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1371",
+   "clauses": [
+    "C2-B-146",
+    "C2-B-149"
+   ],
+   "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape. The host test decides only whether it attaches C2-B-149: A caption line with no host block is text under the same rule.",
+   "summary": "a hostless caret line stays unattached after an attribute line closes as text",
+   "kind": "render",
+   "input": "{.x}\n^ cap\n",
+   "options": {},
+   "expected": {
+    "html": "<p>{.x}</p>\n<p>^ cap</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2766",
+   "clauses": ["C2-B-146", "C2-W-117", "C2-W-015", "C2-W-011"],
+   "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss C2-W-015: A paragraph promoted to a block image is written as its source spelling, the image alone on its line. C2-W-011: a decorative image, `decorative: true` and no `alt` (C2-A-115), which is written with empty brackets and not reported",
+   "summary": "carve#7345: imported empty figure caption is omitted without losing the image role",
+   "kind": "import",
+   "html": "<figure><img src=\"i.png\" alt=\"\"><figcaption><a></a></figcaption></figure>",
+   "options": {},
+   "expected": {
+    "children": [{"type": "paragraph", "role": "image", "children": [{"type": "image", "src": "i.png", "decorative": true}], "caption": {"type": "caption", "children": []}}],
+    "carve": "![](i.png)\n",
+    "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/caption"}],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2767",
+   "clauses": ["C2-B-146", "C2-W-117"],
+   "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "carve#7345: an empty code caption is omitted with one caption loss",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "code_block", "value": "x\n", "caption": {"type": "caption", "children": []}}]},
+   "options": {},
+   "expected": {
+    "carve": "```\nx\n```\n",
+    "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/caption"}],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3122",
+  "clauses": [
+   "C2-B-146",
+   "C2-W-117"
+  ],
+  "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+  "summary": "a supplied caption leading soft break leaves content on the caption line",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ],
+     "caption": {
+      "type": "caption",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "> x\n^ a\n",
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/0/caption/children/0/children/0"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8141",
+  "clauses": [
+   "C2-B-146",
+   "C2-W-088",
+   "C2-W-117"
+  ],
+  "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape.",
+  "summary": "caption leading soft_break followed by '*a* b' (carve-js#6595)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ],
+     "caption": {
+      "type": "caption",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "*a* b"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "> x\n^ \\*a* b\n",
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/0/caption/children/0/children/0"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8142",
+  "clauses": [
+   "C2-B-146",
+   "C2-W-088",
+   "C2-W-117"
+  ],
+  "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape.",
+  "summary": "caption leading soft_break followed by '# x' (carve-js#6595)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ],
+     "caption": {
+      "type": "caption",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "# x"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "> x\n^ \\# x\n",
+   "diagnostics": [
+    {
+     "code": "structure-unspellable",
+     "path": "/children/0/caption/children/0/children/0"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8143",
+  "clauses": [
+   "C2-B-146",
+   "C2-W-088",
+   "C2-W-117"
+  ],
+  "why": "C2-B-146: A line of `^`, one or more spaces and content is a caption line by its shape.",
+  "summary": "caption leading hard_break followed by 'a' (carve-js#6595)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "block_quote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ],
+     "caption": {
+      "type": "caption",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "hard_break"
+         },
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "> x\n^ \\\n  a\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
+ ]
+}

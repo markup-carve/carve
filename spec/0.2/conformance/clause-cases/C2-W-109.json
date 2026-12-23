@@ -1,0 +1,407 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1046",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: A rule that is off by default is turned on by its id.",
+   "summary": "three opt-in rules stay off without selection",
+   "kind": "lint",
+   "input": "/Title/\n[a]: /u\n[b]: /u\n[here](/u)\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "emphasis-as-heading",
+     "duplicate-reference-url",
+     "non-descriptive-link-text"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2650",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-issue-reference: inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a hash-number in the destination of a link sample inside a code span is masked",
+   "kind": "lint",
+   "input": "Use `[x](#42)` here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "notReported": [
+     "platform-issue-reference"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2651",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-issue-reference: inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a balanced destination after a bracket of the same code span is masked",
+   "kind": "lint",
+   "input": "Use `[a] b ](#12)` here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "notReported": [
+     "platform-issue-reference"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2652",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-issue-reference: with inline code expressly included ... inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a destination in prose after a bracket inside a code span is not masked",
+   "kind": "lint",
+   "input": "Use `[x` then ](#12) here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "platform-issue-reference",
+      "line": 1,
+      "column": 17,
+      "endLine": 1,
+      "endColumn": 20
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2653",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-issue-reference: with inline code expressly included ... inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a destination in a code span after a bracket of another code span is not masked",
+   "kind": "lint",
+   "input": "Use `[x` then `](#12)` here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "platform-issue-reference",
+      "line": 1,
+      "column": 18,
+      "endLine": 1,
+      "endColumn": 21
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2654",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-issue-reference: with inline code expressly included ... inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a destination in a code span with no bracket before it is not masked",
+   "kind": "lint",
+   "input": "Use `x](#12)` here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "platform-issue-reference",
+      "line": 1,
+      "column": 9,
+      "endLine": 1,
+      "endColumn": 12
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2655",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-mention-token: inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a mention token in the destination of a link sample inside a code span is masked",
+   "kind": "lint",
+   "input": "Use `[x](@bob)` here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "notReported": [
+     "platform-mention-token"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2656",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-mention-token: inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a balanced destination after a bracket of the same code span is masked",
+   "kind": "lint",
+   "input": "Use `[a] b ](@bob)` here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "notReported": [
+     "platform-mention-token"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2657",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-mention-token: with inline code expressly included ... inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a destination in prose after a bracket inside a code span is not masked",
+   "kind": "lint",
+   "input": "Use `[x` then ](@bob) here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "platform-mention-token",
+      "line": 1,
+      "column": 17,
+      "endLine": 1,
+      "endColumn": 21
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2658",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-mention-token: with inline code expressly included ... inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a destination in a code span after a bracket of another code span is not masked",
+   "kind": "lint",
+   "input": "Use `[x` then `](@bob)` here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "platform-mention-token",
+      "line": 1,
+      "column": 18,
+      "endLine": 1,
+      "endColumn": 22
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2659",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: `platforms` selects the platform rules. Catalog platform-mention-token: with inline code expressly included ... inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span",
+   "summary": "a destination in a code span with no bracket before it is not masked",
+   "kind": "lint",
+   "input": "Use `x](@bob)` here.\n",
+   "options": {
+    "platforms": [
+     "github"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "platform-mention-token",
+      "line": 1,
+      "column": 9,
+      "endLine": 1,
+      "endColumn": 13
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8264",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: A rule that is off by default is turned on by its id.",
+   "summary": "block-opener-overindented stays silent on this form",
+   "kind": "lint",
+   "input": ":: t\n: d\n\n    > b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "block-opener-overindented"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8265",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: A rule that is off by default is turned on by its id.",
+   "summary": "fence-closer-indented stays silent on this form",
+   "kind": "lint",
+   "input": "```\na\n ```\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "fence-closer-indented"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8266",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: A rule that is off by default is turned on by its id.",
+   "summary": "figure-group-single-panel stays silent on this form",
+   "kind": "lint",
+   "input": "::: figure\n![a](a.png)\n^ A\n:::\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "figure-group-single-panel"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8267",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: A rule that is off by default is turned on by its id.",
+   "summary": "heading-marker-mixed stays silent on this form",
+   "kind": "lint",
+   "input": "= a\n# b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "heading-marker-mixed"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8268",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: A rule that is off by default is turned on by its id.",
+   "summary": "list-item-block-overindented stays silent on this form",
+   "kind": "lint",
+   "input": "- a\n\n   > b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "list-item-block-overindented"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8269",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: A rule that is off by default is turned on by its id.",
+   "summary": "plus-attach stays silent on this form",
+   "kind": "lint",
+   "input": "- +\ntext\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "plus-attach"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8270",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: A rule that is off by default is turned on by its id.",
+   "summary": "slash-emphasis-across-lines stays silent on this form",
+   "kind": "lint",
+   "input": "open /help\nand his/ her account\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "slash-emphasis-across-lines"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8271",
+   "clauses": [
+    "C2-W-109"
+   ],
+   "why": "C2-W-109: A rule that is off by default is turned on by its id.",
+   "summary": "table-column-arity stays silent on this form",
+   "kind": "lint",
+   "input": "{aligns=left}\n| a | b |\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "table-column-arity"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

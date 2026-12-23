@@ -1,0 +1,118 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-3427",
+  "clauses": [
+   "C2-L-058"
+  ],
+  "why": "C2-L-058: A reader also refuses a record that breaks C2-L-011, C2-L-012, C2-L-020, C2-L-027 or C2-L-056, judging a fact only on an entry whose node type defines it. ... A writer ignores an entry whose path names no node of the tree, and a fact that is not defined for the type of the node its entry names (C2-L-006).",
+  "summary": "a write call ignores unsorted wraps on a paragraph entry, since a paragraph defines no wraps",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "a",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startOffset": 0,
+     "endOffset": 1,
+     "wraps": [
+      {
+       "line": 2,
+       "path": "/children/0",
+       "offset": 0
+      },
+      {
+       "line": 1,
+       "path": "/children/0",
+       "offset": 0
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "a\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3428",
+  "clauses": [
+   "C2-L-058"
+  ],
+  "why": "C2-L-058: an entry whose path names no node of that tree is judged only by C2-L-011, C2-L-012 and the schema. ... A writer ignores an entry whose path names no node of the tree,",
+  "summary": "a write call ignores an unpaired openerRaw on an entry that names no node",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    "referenceResolution",
+    "tableAlignment"
+   ]
+  },
+  "layout": {
+   "version": 2,
+   "encoding": "utf-8",
+   "source": "a",
+   "lineEndings": "none",
+   "bom": false,
+   "nodes": [
+    {
+     "path": "/children/0",
+     "startOffset": 0,
+     "endOffset": 1
+    },
+    {
+     "path": "/children/3",
+     "startOffset": 0,
+     "endOffset": 1,
+     "openerRaw": "```"
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "a\n"
+  },
+  "from": []
+ }
+ ]
+}

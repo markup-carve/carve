@@ -1,0 +1,142 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2189",
+  "clauses": [
+   "C2-I-063",
+   "C2-I-036",
+   "C2-H-210"
+  ],
+  "why": "C2-I-063: It is an atom and a host: a glued attribute block attaches to it (C2-I-036). C2-H-210: On the span of a `critic_comment`, `author` and `datetime` are written as `data-author` and `data-datetime`.",
+  "summary": "an attribute block glued to an editorial comment attaches; author and datetime go out as data attributes",
+  "kind": "render",
+  "input": "The fee is 12{# check with finance #}{author=bob@example.org datetime=2026-11-21T09:30Z} euros.\n",
+  "options": {},
+  "expected": {
+   "html": "<p>The fee is 12<span class=\"critic-comment\" data-author=\"bob@example.org\" data-datetime=\"2026-11-21T09:30Z\"> check with finance </span> euros.</p>",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "The fee is 12"
+      },
+      {
+       "type": "critic_comment",
+       "value": " check with finance ",
+       "attrs": {
+        "keyValues": [
+         [
+          "author",
+          "bob@example.org"
+         ],
+         [
+          "datetime",
+          "2026-11-21T09:30Z"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "value": " euros."
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2190",
+  "clauses": [
+   "C2-I-063"
+  ],
+  "why": "C2-I-063: `{#` opens an editorial comment that closes at the first `#}` in the content.",
+  "summary": "control: an editorial comment without an attribute block carries no attrs",
+  "kind": "render",
+  "input": "The fee is 12{# check with finance #} euros.\n",
+  "options": {},
+  "expected": {
+   "html": "<p>The fee is 12<span class=\"critic-comment\"> check with finance </span> euros.</p>",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "The fee is 12"
+      },
+      {
+       "type": "critic_comment",
+       "value": " check with finance "
+      },
+      {
+       "type": "text",
+       "value": " euros."
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2191",
+  "clauses": [
+   "C2-I-063",
+   "C2-I-036"
+  ],
+  "why": "C2-I-063: It is an atom and a host: a glued attribute block attaches to it (C2-I-036). C2-I-036: A valid attribute block attaches when it is glued to the end of a formed host, and is literal text otherwise.",
+  "summary": "the block after an editorial comment that 0.1 left as text now attaches as a class",
+  "kind": "render",
+  "input": "{#note#}{.k} c\n",
+  "options": {},
+  "expected": {
+   "html": "<p><span class=\"critic-comment k\">note</span> c</p>",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "critic_comment",
+       "value": "note",
+       "attrs": {
+        "classes": [
+         "k"
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "value": " c"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2192",
+  "clauses": [
+   "C2-I-063",
+   "C2-I-036"
+  ],
+  "why": "C2-I-063: It is an atom and a host: a glued attribute block attaches to it (C2-I-036).",
+  "summary": "an attribute block glued to an editorial comment is not unattached",
+  "kind": "lint",
+  "input": "The fee is 12{# check with finance #}{author=bob@example.org datetime=2026-11-21T09:30Z} euros.\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "unattached-inline-attribute"
+   ]
+  },
+  "from": []
+ }
+ ]
+}

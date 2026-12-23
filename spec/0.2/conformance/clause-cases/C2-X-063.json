@@ -1,0 +1,28 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1343",
+   "clauses": [
+    "C2-X-063"
+   ],
+   "why": "C2-X-063: a body with another block stays a core div, as a `tabs` body does (C2-X-040), so no block is lost.",
+   "summary": "a code group with a paragraph stays a core div",
+   "kind": "render",
+   "input": "::: code-group\n```js\na\n```\n\nb\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.codeGroup"
+    ]
+   },
+   "expected": {
+    "html": "<div class=\"code-group\">\n  <pre><code class=\"language-js\">a\n</code></pre>\n  <p>b</p>\n</div>",
+    "notReported": [
+     "extension-fallback-rendered"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

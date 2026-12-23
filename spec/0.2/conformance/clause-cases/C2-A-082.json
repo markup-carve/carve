@@ -1,0 +1,320 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-036",
+   "clauses": [
+    "C2-A-082",
+    "C2-A-145"
+   ],
+   "why": "C2-A-082: Below a code block, which holds no children, it is the sibling after the block (C2-A-145).",
+   "summary": "comment between code block and caption",
+   "input": "```js\nx\n```\n%% c\n^ Listing #: L",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <pre><code class=\"language-js\">x\n</code></pre>\n  <figcaption>Listing 1: L</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "x\n",
+      "syntax": "js",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Listing "
+          },
+          {
+           "type": "caption_number",
+           "n": 1
+          },
+          {
+           "type": "text",
+           "value": ": L"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "c"
+     }
+    ]
+   },
+   "from": [
+    "js:C2"
+   ]
+  },
+  {
+   "id": "CC-037",
+   "clauses": [
+    "C2-A-082",
+    "C2-B-138",
+    "C2-B-018"
+   ],
+   "why": "C2-B-138: The comment of a comment-only line, and a comment that stands alone after a marker or a quote mark, is a child of the open leaf when one is open, and otherwise a comment node of the innermost open container, whatever the line's indent.",
+   "summary": "comment between quote and its caption",
+   "input": "> q\n%% c\n^ Someone",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <blockquote><p>q</p></blockquote>\n  <figcaption>Someone</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "q"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "c"
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Someone"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": [
+    "js:C3"
+   ]
+  },
+  {
+  "id": "CC-2094",
+  "clauses": [
+   "C2-A-082",
+   "C2-A-145"
+  ],
+  "why": "C2-A-082: Below a delimited table, whose closing fence stands before the comment line and which holds no comment children, it is likewise the sibling after the table (C2-A-145).",
+  "summary": "comment between delimited table and caption (carve#6702)",
+  "input": "{table}\n```csv\nName\nAda\n```\n%% source: survey\n^ Members",
+  "options": {},
+  "expected": {
+   "html": "<table>\n  <caption>Members</caption>\n  <thead>\n    <tr><th scope=\"col\">Name</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Ada</td></tr>\n  </tbody>\n</table>",
+   "children": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "type": "table_column"
+      }
+     ],
+     "children": [
+      {
+       "type": "table_head",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": true,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "Name"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "table_body",
+       "children": [
+        {
+         "type": "table_row",
+         "children": [
+          {
+           "type": "table_cell",
+           "header": false,
+           "children": [
+            {
+             "type": "cell_paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "Ada"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "caption": {
+      "type": "caption",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "Members"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "comment",
+     "form": "line",
+     "value": "source: survey"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8545",
+   "clauses": [
+    "C2-A-082",
+    "C2-B-138"
+   ],
+   "why": "C2-A-082: below a quote a child of the quote's open leaf or of the quote. C2-B-138: The comment of a comment-only line, and a comment that stands alone after a marker or a quote mark, is a child of the open leaf when one is open, and otherwise a comment node of the innermost open container, whatever the line's indent.",
+   "summary": "the comment that closes a quote with its open fence is the last child of the captioned quote (carve#8511)",
+   "input": "> ```\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <blockquote>\n    <pre><code></code></pre>\n  </blockquote>\n  <figcaption>c</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "code_block",
+        "value": ""
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "k"
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "c"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8546",
+   "clauses": [
+    "C2-A-082",
+    "C2-B-138"
+   ],
+   "why": "C2-A-082: below a quote a child of the quote's open leaf or of the quote. C2-B-138: The comment of a comment-only line, and a comment that stands alone after a marker or a quote mark, is a child of the open leaf when one is open, and otherwise a comment node of the innermost open container, whatever the line's indent.",
+   "summary": "the comment between a closed quote fence and its caption is the last child of the quote (carve#8511)",
+   "input": "::: >\nx\n:::\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <blockquote><p>x</p></blockquote>\n  <figcaption>c</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "k"
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "c"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8557",
+   "clauses": [
+    "C2-A-082",
+    "C2-B-138"
+   ],
+   "why": "C2-A-082: below a quote a child of the quote's open leaf or of the quote. C2-B-138: The comment of a comment-only line, and a comment that stands alone after a marker or a quote mark, is a child of the open leaf when one is open, and otherwise a comment node of the innermost open container, whatever the line's indent.",
+   "summary": "below a quote fence that ends in a list the comment keeps its place between the closer and the caption (carve-js#6740)",
+   "kind": "format",
+   "input": "::: >\n- x\n:::\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "carve": "::: >\n- x\n:::\n%% k\n^ c\n"
+   },
+   "from": []
+  }
+ ]
+}

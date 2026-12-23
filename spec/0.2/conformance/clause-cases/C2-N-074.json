@@ -1,0 +1,56 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8357",
+   "clauses": [
+    "C2-N-074",
+    "C2-H-165",
+    "C2-H-096"
+   ],
+   "why": "C2-N-074: The caption of an unexpanded include is numbered where it stands and written after the directive's paragraph as one more paragraph, as C2-H-165 writes the caption of a degraded block.",
+   "summary": "An unexpanded include keeps cross-reference text (carve#8390)",
+   "kind": "render",
+   "input": "{{ b @code }}\n^ </#a>",
+   "options": {},
+   "expected": {
+    "html": "<p>{{ b @code }}</p>\n<p>&lt;/#a&gt;</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8399",
+   "clauses": [
+    "C2-N-074",
+    "C2-H-165",
+    "C2-H-019"
+   ],
+   "why": "C2-N-074: The caption of an unexpanded include is numbered where it stands and written after the directive's paragraph as one more paragraph, as C2-H-165 writes the caption of a degraded block.",
+   "summary": "An unexpanded include drops a caption that holds only a comment (carve-php#7650)",
+   "kind": "render",
+   "input": "{{ a.txt @code }}\n^ {%c%}\n",
+   "options": {},
+   "expected": {
+    "html": "<p>{{ a.txt @code }}</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8400",
+   "clauses": [
+    "C2-N-074",
+    "C2-H-165"
+   ],
+   "why": "C2-N-074: The caption of an unexpanded include is numbered where it stands and written after the directive's paragraph as one more paragraph, as C2-H-165 writes the caption of a degraded block.",
+   "summary": "An unexpanded include keeps the image and raw text of its caption (carve-php#7650)",
+   "kind": "render",
+   "input": "{{ a.txt @code }}\n^ ![b](i.png) `<i>`{=html}\n",
+   "options": {},
+   "expected": {
+    "html": "<p>{{ a.txt @code }}</p>\n<p>[img: b] &lt;i&gt;</p>"
+   },
+   "from": []
+  }
+ ]
+}

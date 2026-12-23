@@ -1,0 +1,31 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-335",
+   "clauses": [
+    "C2-A-043"
+   ],
+   "why": "C2-A-043: Every string field holds literal Unicode. No private-use character has a special meaning, and a temporary marker of a parser or writer is never published.",
+   "summary": "private-use character stays literal",
+   "input": "ab",
+   "options": {},
+   "expected": {
+    "html": "<p>ab</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "ab"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

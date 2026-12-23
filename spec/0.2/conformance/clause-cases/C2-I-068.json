@@ -1,0 +1,64 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-019",
+   "clauses": [
+    "C2-I-068",
+    "C2-I-069",
+    "C2-I-104"
+   ],
+   "why": "C2-I-069: A tail with a space in the destination, a broken title or a line break is no tail: the bracket pair is text and the parenthesis is text.",
+   "summary": "tab after title breaks image tail",
+   "input": "![i](a \"t\"\t)\n^ cap",
+   "options": {},
+   "expected": {
+    "html": "<p>![i](a “t”\t)\n^ cap</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "![i](a "
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "left_double_quote",
+        "glyph": "“",
+        "source": "\""
+       },
+       {
+        "type": "text",
+        "value": "t"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "right_double_quote",
+        "glyph": "”",
+        "source": "\""
+       },
+       {
+        "type": "text",
+        "value": "\t)"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "^ cap"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:R22",
+    "php:R22",
+    "rs:R22"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8498",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column",
+   "summary": "a second plus ends a fence that stands left of the content of its item (carve#8476)",
+   "kind": "render",
+   "input": "> a\n+\n- ***\n%% x\n ```\n+\nx\n",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <p>a</p>\n  <ul>\n    <li>\n      <hr>\n      <pre><code></code></pre>\n      <p>x</p>\n    </li>\n  </ul>\n</blockquote>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8499",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column",
+   "summary": "a plus ends a fence with a line of code that stands left of the content of its item (carve#8476)",
+   "kind": "render",
+   "input": "- a\n\n ```\n y\n+\nx\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <pre><code>y\n</code></pre>\n    <p>x</p>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8500",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column",
+   "summary": "a plus ends a comment block that stands left of the content of its item (carve#8476)",
+   "kind": "render",
+   "input": "1. a\n\n  %%%%\n+\nx\n",
+   "options": {},
+   "expected": {
+    "html": "<ol>\n  <li>a\n    <p>x</p>\n  </li>\n</ol>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8509",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: The body ends unclosed (C2-B-111), and the plus then reads as the blank line of C2-B-245.",
+   "summary": "a fence that a plus ends is reported as unclosed, and its range ends above the plus (carve#8476)",
+   "kind": "parse",
+   "input": "- a\n\n ```\n y\n+\nx\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-code-fence",
+      "line": 3,
+      "column": 2,
+      "endLine": 4,
+      "endColumn": 3
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8510",
+   "clauses": [
+    "C2-B-256"
+   ],
+   "why": "C2-B-256: The body ends unclosed (C2-B-111), and the plus then reads as the blank line of C2-B-245.",
+   "summary": "a comment block that a plus ends is reported with the message for a plus (carve#8476)",
+   "kind": "parse",
+   "input": "- a\n\n %%%\n+\nx\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-comment-fence",
+      "line": 3,
+      "column": 2,
+      "endLine": 3,
+      "endColumn": 5,
+      "messageWhen": "a plus on line `${line}` ends the block (C2-B-256)"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8662",
+   "clauses": [
+    "C2-B-256",
+    "C2-B-123"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column C2-B-123: The body of a line block is one leaf that recognizes only prefixes, the closer and a comment block (C2-B-108)",
+   "summary": "a plus ends a comment block that stands in a line block left of the content of its item (#8525)",
+   "kind": "render",
+   "input": "- ::: |\n %%%\n+\nx\n  :::\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <div class=\"line-block\">\n      <p>x</p>\n    </div>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8663",
+   "clauses": [
+    "C2-B-256",
+    "C2-B-123"
+   ],
+   "why": "C2-B-256: An effective standalone plus whose host is a list item ends an open code fence or comment block whose opener stands left of the item's content column C2-B-123: The body of a line block is one leaf that recognizes only prefixes, the closer and a comment block (C2-B-108)",
+   "summary": "a comment block in a line block that a plus ends is reported with the message for a plus (#8525)",
+   "kind": "parse",
+   "input": "- ::: |\n %%%\n+\nx\n  :::\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unclosed-comment-fence",
+      "line": 2,
+      "column": 2,
+      "endLine": 2,
+      "endColumn": 5,
+      "messageWhen": "a plus on line `${line}` ends the block (C2-B-256)"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

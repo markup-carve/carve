@@ -1,0 +1,155 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-435",
+   "clauses": [
+    "C2-L-046"
+   ],
+   "why": "C2-L-046: The measured facts of the section \"Measured facts carried over\" have no reader in the 0.2 documents.",
+   "summary": "the writer ignores a recorded hash marker",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     }
+    ]
+   },
+   "layout": {
+    "version": 2,
+    "encoding": "utf-8",
+    "source": "# A\n",
+    "lineEndings": "lf",
+    "bom": false,
+    "nodes": [
+     {
+      "path": "/children/0",
+      "startOffset": 0,
+      "endOffset": 3,
+      "markerRaw": "#",
+      "markerColumn": 0
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "= A\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-436",
+   "clauses": [
+    "C2-L-046",
+    "C2-L-026"
+   ],
+   "why": "C2-L-046: The measured facts of the section \"Measured facts carried over\" have no reader in the 0.2 documents.",
+   "summary": "the writer ignores recorded blank line counts",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "layout": {
+    "version": 2,
+    "encoding": "utf-8",
+    "source": "a\n\n\n\nb\n",
+    "lineEndings": "lf",
+    "bom": false,
+    "nodes": [
+     {
+      "path": "/children/0",
+      "startOffset": 0,
+      "endOffset": 1,
+      "blankLinesBefore": 0,
+      "blankLinesAfter": 3
+     },
+     {
+      "path": "/children/1",
+      "startOffset": 5,
+      "endOffset": 6,
+      "blankLinesBefore": 3,
+      "blankLinesAfter": 0
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n\nb\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-437",
+   "clauses": [
+    "C2-L-046",
+    "C2-L-037"
+   ],
+   "why": "C2-L-046: The measured facts of the section \"Measured facts carried over\" have no reader in the 0.2 documents. C2-L-037: A code block is written with the shortest run of at least three backticks",
+   "summary": "the writer ignores a recorded fence length",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "code_block",
+      "value": "x\n"
+     }
+    ]
+   },
+   "layout": {
+    "version": 2,
+    "encoding": "utf-8",
+    "source": "````\nx\n````\n",
+    "lineEndings": "lf",
+    "bom": false,
+    "nodes": [
+     {
+      "path": "/children/0",
+      "startOffset": 0,
+      "endOffset": 11,
+      "openerRaw": "````",
+      "closerRaw": "````"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "```\nx\n```\n"
+   },
+   "from": []
+  }
+ ]
+}

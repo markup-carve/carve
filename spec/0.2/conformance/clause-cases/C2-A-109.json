@@ -1,0 +1,57 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-351",
+   "clauses": [
+    "C2-A-109"
+   ],
+   "why": "C2-A-109: A link reference is looked up in the link definitions first and then in the headings (C2-I-081, C2-I-083, C2-I-084). The heading lookup applies to link references only, not to images and not to footnotes. It compares plain text that the tree alone gives, so it needs no source. Its result is an `href` on the link, like any other resolution.",
+   "summary": "link definition wins over heading lookup",
+   "input": "# x\n\n[x]: /u\n\n[x]",
+   "options": {},
+   "expected": {
+    "html": "<section id=\"x\">\n  <h1>x</h1>\n  <p><a href=\"/u\">x</a></p>\n</section>",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       }
+      ],
+      "generatedId": "x"
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "x",
+      "namespace": "link",
+      "href": "/u"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "x",
+        "namespace": "link",
+        "refForm": "shortcut",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "href": "/u"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

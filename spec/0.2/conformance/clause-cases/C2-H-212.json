@@ -1,0 +1,56 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2222",
+   "clauses": [
+    "C2-H-212"
+   ],
+   "why": "C2-H-212: a value outside this shape highlights no line. The renderer and lint check neither value.",
+   "summary": "values outside the shape of the line options are written as they are",
+   "kind": "render",
+   "input": "{.line-numbers data-line-start=042 data-highlight=\"3-1,0,x,1, 2\"}\n```js\na\n```\n",
+   "options": {},
+   "expected": {
+    "html": "<pre class=\"line-numbers\" data-line-start=\"042\" data-highlight=\"3-1,0,x,1, 2\"><code class=\"language-js\">a\n</code></pre>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2223",
+   "clauses": [
+    "C2-H-212"
+   ],
+   "why": "C2-H-212: The renderer and lint check neither value.",
+   "summary": "lint reports no value of the line options",
+   "kind": "lint",
+   "input": "{.line-numbers data-line-start=0 data-highlight=\"5-2,1, 2\"}\n```js\na\n```\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2224",
+   "clauses": [
+    "C2-H-212"
+   ],
+   "why": "C2-H-212: Items may overlap and stand in any order, a line past the last line of the block is not highlighted",
+   "summary": "overlapping, unordered and past-the-end ranges are written as they are",
+   "kind": "render",
+   "input": "{data-highlight=2,1-2,1-99}\n```\na\nb\n```\n",
+   "options": {},
+   "expected": {
+    "html": "<pre data-highlight=\"2,1-2,1-99\"><code>a\nb\n</code></pre>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8250",
+   "clauses": [
+    "C2-W-148"
+   ],
+   "why": "C2-W-148: A block takes the blocks of its attribute lines (C2-B-090, C2-B-091) and those of its fence opener (C2-B-254)",
+   "summary": "an attribute rule reads a part on a fence opener and ranges over its key (carve#7275)",
+   "kind": "lint",
+   "input": "::: note {kbd=x}\na\n:::\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "semantic-attribute-outside-span",
+      "line": 1,
+      "column": 11,
+      "endLine": 1,
+      "endColumn": 14
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

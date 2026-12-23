@@ -125,9 +125,9 @@ test('PHP data provider evidence stays with the named test', () => {
 test('optioned and hosted conformance cases do not pin default rendering', () => {
   const root = mkdtempSync(join(tmpdir(), 'compat01-spec-'))
   const dir = join(root, 'spec/0.2/conformance')
-  mkdirSync(dir, { recursive: true })
+  mkdirSync(join(dir, 'clause-cases'), { recursive: true })
   const item = (id, extras = {}) => ({ id, input: 'a\nb', options: {}, expected: { html: '<p>a\nb</p>' }, ...extras })
-  writeFileSync(join(dir, 'clause-cases.json'), JSON.stringify({ cases: [
+  writeFileSync(join(dir, 'clause-cases/C2-B-001.json'), JSON.stringify({ cases: [
     item('CC-1'),
     item('CC-2', { options: { softBreak: 'br' } }),
     item('CC-3', { files: { 'a.crv': { text: 'a' } } }),
@@ -135,7 +135,7 @@ test('optioned and hosted conformance cases do not pin default rendering', () =>
   ] }))
   writeFileSync(join(dir, 'examples.json'), JSON.stringify({ examples: [item('example-1', { kind: 'render' })] }))
   assert.deepEqual(specCases(root).map((entry) => entry.ref), [
-    'carve:spec/0.2/conformance/clause-cases.json#CC-1',
+    'carve:spec/0.2/conformance/clause-cases/C2-B-001.json#CC-1',
     'carve:spec/0.2/conformance/examples.json#example-1',
   ])
 })

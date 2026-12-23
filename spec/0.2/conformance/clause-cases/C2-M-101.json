@@ -1,0 +1,92 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1347",
+   "clauses": [
+    "C2-M-101",
+    "C2-M-100"
+   ],
+   "why": "C2-M-101: An accessible name or text that the renderer writes from a label string, and that equals the string of that key, is generated: it gives no node and no attribute, and the importer reports nothing for it",
+   "summary": "import reads labels and keeps no generated accessible name",
+   "kind": "import",
+   "html": "<aside class=\"admonition note\" aria-label=\"Hinweis\"><p>Text.</p></aside>",
+   "options": {
+    "labels": {
+     "admonitionNote": "Hinweis"
+    }
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "Text."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "notReported": [
+     "import-attribute-dropped"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2721",
+   "clauses": [
+    "C2-M-101",
+    "C2-H-155"
+   ],
+   "why": "C2-M-101: An accessible name or text that the renderer writes from a label string, and that equals the string of that key, is generated: it gives no node and no attribute, and the importer reports nothing for it, as for the `aria-label` of an admonition without a title (C2-H-155).",
+   "summary": "an admonition keeps an authored aria-label that differs from its generated name (carve-rs#5193)",
+   "kind": "import",
+   "html": "<aside class=\"admonition note\" aria-label=\"Mine\"><p class=\"admonition-title\">Careful</p><p>Body</p></aside>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "title": [
+       {
+        "type": "text",
+        "value": "Careful"
+       }
+      ],
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "Body"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "aria-label",
+         "Mine"
+        ]
+       ]
+      }
+     }
+    ],
+    "carve": "{aria-label=Mine}\n::: note \"Careful\"\nBody\n:::\n"
+   },
+   "from": []
+  }
+ ]
+}

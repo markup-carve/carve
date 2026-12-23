@@ -1,0 +1,23 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8380",
+   "clauses": [
+    "C2-B-207",
+    "C2-I-092",
+    "C2-H-066"
+   ],
+   "why": "C2-B-207: The mark is the first `#` in the top-level inline content of a caption that is followed by whitespace, `:`, `.`, the end of the caption or a character that cannot start a tag name (C2-I-092).",
+   "summary": "A caption hash before a smart dash stays literal (carve-js#6691)",
+   "kind": "render",
+   "input": "| a |\n^ #--",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <caption>#–</caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>"
+   },
+   "from": []
+  }
+ ]
+}

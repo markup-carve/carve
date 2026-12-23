@@ -1,0 +1,62 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-406",
+   "clauses": [
+    "C2-L-035",
+    "C2-L-036"
+   ],
+   "why": "C2-L-035: A table row is written on one line, with no continuation rows. C2-L-036: A table is written as a pipe table.",
+   "summary": "a table with no sidecar is a pipe table of one-line rows",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| a b |\n"
+   },
+   "from": []
+  }
+ ]
+}

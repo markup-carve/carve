@@ -1,0 +1,24 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-8102",
+  "clauses": [
+    "C2-W-099",
+    "C2-B-161"
+  ],
+  "why": "C2-W-099: Where the first block of the document would read as another tree on line 1 and reads as itself below a blank line, as a paragraph that holds only an em dash node with the source `---` does (C2-B-161), the output starts with one blank line. C2-B-161: Line 1 opens frontmatter when it is exactly three hyphens at column 0",
+  "summary": "the first paragraph of carve#8090 starts below a blank line to avoid frontmatter",
+  "kind": "format",
+  "input": " ---\n---\n= ading that\n",
+  "options": {},
+  "expected": {
+    "carve": "\n---\n---\n= ading that\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+  },
+  "from": []
+}
+ ]
+}

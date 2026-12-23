@@ -1,0 +1,68 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1802",
+  "clauses": [
+   "C2-W-055"
+  ],
+  "why": "C2-W-055: An abbreviation definition is `*[key]:`, one space and the expansion, whose leading spaces and tabs are written after that space.",
+  "summary": "fmt: abbreviation expansion over two lines, trailing spaces and tabs dropped",
+  "kind": "format",
+  "input": "*[HTML]: Hyper Text  \n  Markup Language \t\n\nHTML\n",
+  "options": {},
+  "expected": {
+   "carve": "*[HTML]: Hyper Text Markup Language\n\nHTML\n"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1804",
+  "clauses": [
+   "C2-W-055"
+  ],
+  "why": "C2-W-055: An abbreviation definition is `*[key]:`, one space and the expansion, whose leading spaces and tabs are written after that space.",
+  "summary": "fmt: abbreviation expansion over three lines indented by tabs and spaces",
+  "kind": "format",
+  "input": "*[CSS]: Cascading\n\tStyle\t\n \t Sheets\n\nCSS\n",
+  "options": {},
+  "expected": {
+   "carve": "*[CSS]: Cascading Style Sheets\n\nCSS\n"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-2874",
+   "clauses": [
+    "C2-W-055",
+    "C2-W-002"
+   ],
+   "why": "C2-W-055: A key that ends in an odd run of backslashes takes one space behind it, as in a reference (C2-W-075).",
+   "summary": "a footnote definition keeps the space behind the last backslash of its label (carve#7496)",
+   "kind": "format",
+   "input": "x[^a\\ ]\n\n[^a\\ ]: n\n",
+   "options": {},
+   "expected": {
+    "carve": "x[^a\\ ]\n\n[^a\\ ]: n\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2875",
+   "clauses": [
+    "C2-W-055",
+    "C2-W-075"
+   ],
+   "why": "C2-W-055: A key that ends in an odd run of backslashes takes one space behind it, as in a reference (C2-W-075).",
+   "summary": "a footnote label that ends in an escaped backslash takes no space (carve#7496)",
+   "kind": "format",
+   "input": "x[^a\\\\]\n\n[^a\\\\]: n\n",
+   "options": {},
+   "expected": {
+    "carve": "x[^a\\\\]\n\n[^a\\\\]: n\n"
+   },
+   "from": []
+  }
+ ]
+}

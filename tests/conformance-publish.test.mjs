@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
 import { areaOf, areas, summarize, badges, table, replaceTable } from '../scripts/conformance-publish.mjs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
 const tally = (pass, fail = 0, unsupported = 0) => ({ pass, fail, unsupported, excluded: 0, engineLocal: 0 })
 const report = {
@@ -20,7 +20,7 @@ const report = {
 }
 
 test('every runner area and clause case kind has a published area', () => {
-  const kinds = new Set(JSON.parse(readFileSync(new URL('../spec/0.2/conformance/clause-cases.json', import.meta.url), 'utf8')).cases.map(c => c.kind ?? 'render'))
+  const kinds = new Set(readClauseCases().map(c => c.kind ?? 'render'))
   for (const kind of kinds) assert.ok(areas.includes(areaOf(`clauses/${kind}`)), kind)
   assert.equal(areaOf('clauses/layout'), 'parse')
   assert.equal(areaOf('clauses/migrate'), 'tree')

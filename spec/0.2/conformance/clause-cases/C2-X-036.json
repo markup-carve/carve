@@ -1,0 +1,199 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-458",
+   "clauses": [
+    "C2-X-036",
+    "C2-W-138"
+   ],
+   "why": "C2-X-036: Every profile restriction and URL policy check applies inside slots and fallback. C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
+   "summary": "a raw block in a fallback is degraded under the article profile",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "raw_block",
+        "format": "html",
+        "value": "<b>x</b>\n"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<p>&lt;b&gt;x&lt;/b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/fallback/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-459",
+   "clauses": [
+    "C2-X-036",
+    "C2-W-138"
+   ],
+   "why": "C2-X-036: Every profile restriction and URL policy check applies inside slots and fallback. C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
+   "summary": "a denied link destination in a fallback is blanked",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.box",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.box",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "link",
+          "href": "javascript:x",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"\">a</a></p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "destination-denied",
+      "path": "/children/0/fallback/0/children/0/href",
+      "channel": "render-loss",
+      "severity": "error"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8436",
+   "clauses": [
+    "C2-X-036",
+    "C2-H-165"
+   ],
+   "why": "C2-X-036: An extension node that the profile refuses is reported once, at the node (C2-H-165).",
+   "summary": "carve#8415: an extension that the profile refuses gives one entry and none inside it",
+   "kind": "render",
+   "input": "::: details \"Test\"\n`<b>hi</b>`{=html}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ],
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>Test</p>\n<p>&lt;b&gt;hi&lt;/b&gt;</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8438",
+   "clauses": [
+    "C2-X-036",
+    "C2-X-082"
+   ],
+   "why": "C2-X-036: The caption of a claimed code block, which the host writes from the fallback in either case (C2-X-082), is part of the copy it writes.",
+   "summary": "carve#8415: a diagram with its renderer reports the raw inline in the caption that the host writes from the fallback",
+   "kind": "render",
+   "input": "```mermaid\ng\n```\n^ a `<b>`{=html}\n",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.mermaid"
+    ],
+    "renderers": {
+     "carve.fencedRender.mermaid": "standard"
+    },
+    "profile": "article"
+   },
+   "expected": {
+    "html": "<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">g</pre>\n  <figcaption>a &lt;b&gt;</figcaption>\n</figure>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "path": "/children/0/fallback/0/caption/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

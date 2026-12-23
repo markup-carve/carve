@@ -1,0 +1,99 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2349",
+  "clauses": [
+   "C2-B-237",
+   "C2-H-214"
+  ],
+  "why": "C2-B-237: A block snippet use is a snippet use (C2-I-128) alone on its line, with only spaces and tabs after it, as `{{ $intro }}`: a block of one line and not an interrupter, a `snippet_use` with `mode` `block` (C2-A-221). C2-H-214: and a block use one `<p>` that holds the copy and carries those attributes.",
+  "summary": "a use alone on its line is a block use, written as one paragraph",
+  "kind": "render",
+  "input": "{$v}: X\n\n{{ $v }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>X</p>",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "snippet_use",
+     "name": "v",
+     "mode": "block"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2350",
+  "clauses": [
+   "C2-B-237",
+   "C2-B-024"
+  ],
+  "why": "C2-B-237: A line that an open paragraph or stanza takes as a lazy line (C2-B-024), and a line of a line block, is text, and its use is an inline use.",
+  "summary": "a use on a lazy line of a paragraph is an inline use",
+  "kind": "render",
+  "input": "{$v}: X\n\na\n{{ $v }}\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a\nX</p>",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "v",
+     "children": [
+      {
+       "type": "text",
+       "value": "X"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "snippet_use",
+       "name": "v",
+       "mode": "inline"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2390",
+  "clauses": [
+   "C2-B-237"
+  ],
+  "why": "C2-B-237: A table row is read as inline content, so a use in a cell of a source table is always an inline use",
+  "summary": "a use in a table cell is an inline use",
+  "kind": "render",
+  "input": "{$v}: X\n\n{body-rows=0,1}\n| {{ $v }} |\n",
+  "options": {},
+  "expected": {
+   "html": "<table>\n  <tbody>\n    <tr><td>X</td></tr>\n  </tbody>\n</table>"
+  },
+  "from": []
+ }
+ ]
+}

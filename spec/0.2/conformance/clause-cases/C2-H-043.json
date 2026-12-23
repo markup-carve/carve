@@ -1,0 +1,465 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-154",
+   "clauses": [
+    "C2-H-043"
+   ],
+   "why": "C2-H-043: A hard break that ends a line which another line of its stanza follows writes nothing: the `<br>` of that line end stands for it, as in 0.1.",
+   "summary": "a hard break at a line end inside a quoted line block writes one break",
+   "input": "> ::: |\n> a\\\n> b\n> :::",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <div class=\"line-block\">\n    <p>a<br>\nb</p>\n  </div>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "line_block",
+        "children": [
+         {
+          "type": "line",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           },
+           {
+            "type": "hard_break"
+           }
+          ]
+         },
+         {
+          "type": "line",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-155",
+   "clauses": [
+    "C2-H-043"
+   ],
+   "why": "C2-H-043: A hard break that ends a line which another line of its stanza follows writes nothing: the `<br>` of that line end stands for it, as in 0.1.",
+   "summary": "a hard break at a line end inside a line block in an item writes one break",
+   "input": "- ::: |\n  a\\\n  b\n  :::",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <div class=\"line-block\">\n      <p>a<br>\nb</p>\n    </div>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "line_block",
+          "children": [
+           {
+            "type": "line",
+            "children": [
+             {
+              "type": "text",
+              "value": "a"
+             },
+             {
+              "type": "hard_break"
+             }
+            ]
+           },
+           {
+            "type": "line",
+            "children": [
+             {
+              "type": "text",
+              "value": "b"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-156",
+   "clauses": [
+    "C2-H-043"
+   ],
+   "why": "C2-H-043: A hard break that ends a line which another line of its stanza follows writes nothing: the `<br>` of that line end stands for it, as in 0.1.",
+   "summary": "the space before the backslash stays and the break is still one",
+   "input": "::: |\na \\\nb\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>a <br>\nb</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a "
+         },
+         {
+          "type": "hard_break"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-157",
+   "clauses": [
+    "C2-H-043"
+   ],
+   "why": "C2-H-043: A hard break that ends a line which another line of its stanza follows writes nothing: the `<br>` of that line end stands for it, as in 0.1.",
+   "summary": "a backslash alone on a line gives one empty line",
+   "input": "::: |\na\n\\\nb\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>a<br>\n<br>\nb</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "hard_break"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-158",
+   "clauses": [
+    "C2-H-043"
+   ],
+   "why": "C2-H-043: A hard break that ends a line which another line of its stanza follows writes nothing: the `<br>` of that line end stands for it, as in 0.1.",
+   "summary": "an escaped backslash before the line end is no hard break",
+   "input": "::: |\na\\\\\nb\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>a\\<br>\nb</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a\\"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-159",
+   "clauses": [
+    "C2-H-043"
+   ],
+   "why": "C2-H-043: A hard break that ends a line which another line of its stanza follows writes nothing: the `<br>` of that line end stands for it, as in 0.1.",
+   "summary": "an escaped backslash and then a hard break write one break",
+   "input": "::: |\na\\\\\\\nb\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>a\\<br>\nb</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a\\"
+         },
+         {
+          "type": "hard_break"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-160",
+   "clauses": [
+    "C2-H-043"
+   ],
+   "why": "C2-H-043: A hard break that ends a line which another line of its stanza follows writes nothing: the `<br>` of that line end stands for it, as in 0.1.",
+   "summary": "the hard break of the last line of a stanza is still written",
+   "input": "::: |\na\\\n\nb\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>a<br>\n</p>\n  <p>b</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "hard_break"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": []
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2143",
+   "clauses": [
+    "C2-H-043"
+   ],
+   "why": "C2-H-043: It keeps the whitespace of its lines as 0.1 did: the run of spaces and tabs that leads a line is written as `&nbsp;`, one per column, and so is a run of spaces and tabs inside a line that covers two or more columns, while a run that covers one column is one space.",
+   "summary": "tabs and space runs in a line block keep their columns",
+   "input": "::: |\ntab\tgap\nwide\t\tgap\n\tlead\nwide  two\na b\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p>tab gap<br>\nwide&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gap<br>\n&nbsp;&nbsp;&nbsp;&nbsp;lead<br>\nwide&nbsp;&nbsp;two<br>\na b</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "tab\tgap"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "wide\t\tgap"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "\tlead"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "wide  two"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2144",
+   "clauses": [
+    "C2-H-043"
+   ],
+   "why": "C2-H-043: Runs and columns are taken within one text node of the line, at any inline depth.",
+   "summary": "a space run inside emphasis in a line block keeps its columns",
+   "input": "::: |\n/a  b/ c\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p><em>a&nbsp;&nbsp;b</em> c</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "emphasis",
+          "children": [
+           {
+            "type": "text",
+            "value": "a  b"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": " c"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2145",
+   "clauses": [
+    "C2-H-043"
+   ],
+   "why": "C2-H-043: The text of a code, math, raw or literal span is written as it stands.",
+   "summary": "a code span in a line block keeps its spaces and tab",
+   "input": "::: |\n`a  b\tc`  d\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p><code>a  b\tc</code>&nbsp;&nbsp;d</p>\n</div>",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "code",
+          "value": "a  b\tc"
+         },
+         {
+          "type": "text",
+          "value": "  d"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

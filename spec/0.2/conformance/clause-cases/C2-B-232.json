@@ -1,0 +1,1484 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1581",
+   "clauses": [
+    "C2-B-232"
+   ],
+   "why": "C2-B-232: After line 1, a typed opener of C2-B-164 at column 0 opens a top-level metadata block when a blank line stands directly above it, or when one or more pending top-level attribute lines stand directly above it.",
+   "summary": "typed metadata: later yaml",
+   "input": "a\n\n---yaml\nk: v\n---\n\nb\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a</p>\n<p>b</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "k: v\n"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1582",
+   "clauses": [
+    "C2-B-232"
+   ],
+   "why": "C2-B-232: After line 1, a typed opener of C2-B-164 at column 0 opens a top-level metadata block when a blank line stands directly above it, or when one or more pending top-level attribute lines stand directly above it.",
+   "summary": "typed metadata: later space toml",
+   "input": "a\n\n--- toml\nk = 1\n---\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "frontmatter",
+      "format": "toml",
+      "value": "k = 1\n"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1583",
+   "clauses": [
+    "C2-B-232"
+   ],
+   "why": "C2-B-232: After line 1, a typed opener of C2-B-164 at column 0 opens a top-level metadata block when a blank line stands directly above it, or when one or more pending top-level attribute lines stand directly above it.",
+   "summary": "typed metadata: first and later",
+   "input": "---\nt: 1\n---\n\nbody\n\n---json\n{}\n---\n",
+   "options": {},
+   "expected": {
+    "html": "<p>body</p>",
+    "children": [
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "t: 1\n"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "body"
+       }
+      ]
+     },
+     {
+      "type": "frontmatter",
+      "format": "json",
+      "value": "{}\n"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1585",
+   "clauses": [
+    "C2-B-232"
+   ],
+   "why": "C2-B-232: Indent or an enclosing quote, list item, description, footnote or div leaves it as text.",
+   "summary": "typed metadata: indented",
+   "input": "a\n\n ---yaml\nk: v\n---\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a</p>\n<p>—yaml\nk: v\n—</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       },
+       {
+        "type": "text",
+        "value": "yaml"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "k: v"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1586",
+   "clauses": [
+    "C2-B-232"
+   ],
+   "why": "C2-B-232: It does not interrupt a paragraph without that separation.",
+   "summary": "typed metadata: no blank",
+   "input": "a\n---yaml\nk: v\n---\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a\n—yaml\nk: v\n—</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       },
+       {
+        "type": "text",
+        "value": "yaml"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "k: v"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1587",
+   "clauses": [
+    "C2-B-232"
+   ],
+   "why": "C2-B-232: Indent or an enclosing quote, list item, description, footnote or div leaves it as text.",
+   "summary": "typed metadata: div",
+   "input": "::: note\n\n---yaml\nk: v\n---\n\n:::\n",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition note\" aria-label=\"Note\">\n  <p>—yaml\nk: v\n—</p>\n</aside>",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "note",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "smart_punctuation",
+          "kind": "em_dash",
+          "glyph": "—",
+          "source": "---"
+         },
+         {
+          "type": "text",
+          "value": "yaml"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "k: v"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "smart_punctuation",
+          "kind": "em_dash",
+          "glyph": "—",
+          "source": "---"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1588",
+   "clauses": [
+    "C2-B-232"
+   ],
+   "why": "C2-B-232: Indent or an enclosing quote, list item, description, footnote or div leaves it as text.",
+   "summary": "typed metadata: quote",
+   "input": "> a\n>\n> ---yaml\n> k: v\n> ---\n",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <p>a</p>\n  <p>—yaml\nk: v\n—</p>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "smart_punctuation",
+          "kind": "em_dash",
+          "glyph": "—",
+          "source": "---"
+         },
+         {
+          "type": "text",
+          "value": "yaml"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "k: v"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "smart_punctuation",
+          "kind": "em_dash",
+          "glyph": "—",
+          "source": "---"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1589",
+   "clauses": [
+    "C2-B-232"
+   ],
+   "why": "C2-B-232: Indent or an enclosing quote, list item, description, footnote or div leaves it as text.",
+   "summary": "typed metadata: list item",
+   "input": "- a\n\n  ---yaml\n  k: v\n  ---\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <p>—yaml\nk: v\n—</p>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "smart_punctuation",
+            "kind": "em_dash",
+            "glyph": "—",
+            "source": "---"
+           },
+           {
+            "type": "text",
+            "value": "yaml"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "k: v"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "smart_punctuation",
+            "kind": "em_dash",
+            "glyph": "—",
+            "source": "---"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1590",
+   "clauses": [
+    "C2-B-232"
+   ],
+   "why": "C2-B-232: After line 1, a typed opener of C2-B-164 at column 0 opens a top-level metadata block when a blank line stands directly above it",
+   "summary": "typed metadata: list closes",
+   "input": "- a\n- b\n\n---toml\nk = 1\n---\n\nx\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>\n<p>x</p>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "frontmatter",
+      "format": "toml",
+      "value": "k = 1\n"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1594",
+   "clauses": [
+    "C2-B-232"
+   ],
+   "why": "C2-B-232: It does not interrupt a paragraph without that separation.",
+   "summary": "typed metadata: attr no blank",
+   "input": "a\n{#m}\n---yaml\nk: v\n---\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a\n{#m}\n—yaml\nk: v\n—</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "{#m}"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       },
+       {
+        "type": "text",
+        "value": "yaml"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "k: v"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "em_dash",
+        "glyph": "—",
+        "source": "---"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1613",
+   "clauses": [
+    "C2-B-232",
+    "C2-B-024"
+   ],
+   "why": "C2-B-232: A column-0 opener after a list does not close the list while a paragraph is open: without that separation it is a lazy line of that paragraph, like a heading or a quote (C2-B-024).",
+   "summary": "column-zero typed opener after a list is a lazy line of its paragraph",
+   "input": "- a\n---yaml\nk: v\n---\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n—yaml\nk: v\n—</li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "smart_punctuation",
+            "kind": "em_dash",
+            "glyph": "—",
+            "source": "---"
+           },
+           {
+            "type": "text",
+            "value": "yaml"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "k: v"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "smart_punctuation",
+            "kind": "em_dash",
+            "glyph": "—",
+            "source": "---"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+  "id": "CC-1654",
+  "clauses": [
+   "C2-B-232"
+  ],
+  "why": "C2-B-232: After line 1, a typed opener of C2-B-164 at column 0 opens a top-level metadata block when a blank line stands directly above it",
+  "summary": "typed opener after a list and a blank line opens a metadata block",
+  "input": "- a\n\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>a</li>\n</ul>",
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "a"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "frontmatter",
+     "format": "yaml",
+     "value": "k: v\n"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1655",
+  "clauses": [
+   "C2-B-232",
+   "C2-B-026"
+  ],
+  "why": "C2-B-232: With no paragraph open, the list closes as for any column-0 line (C2-B-026), and the opener still needs that separation.",
+  "summary": "typed opener after a list ending in a fence closes the list and stays text",
+  "input": "- ```\n  x\n  ```\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>\n    <pre><code>x\n</code></pre>\n  </li>\n</ul>\n<p>—yaml\nk: v\n—</p>",
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "code_block",
+         "value": "x\n"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "yaml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1661",
+  "clauses": [
+   "C2-B-232",
+   "C2-B-024"
+  ],
+  "why": "C2-B-232: A column-0 opener after a list does not close the list while a paragraph is open: without that separation it is a lazy line of that paragraph, like a heading or a quote (C2-B-024).",
+  "summary": "typed opener after a list ending in a quote is a lazy line of the quote's paragraph",
+  "input": "- > q\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>\n    <blockquote><p>q\n—yaml\nk: v\n—</p></blockquote>\n  </li>\n</ul>",
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "block_quote",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "q"
+            },
+            {
+             "type": "soft_break"
+            },
+            {
+             "type": "smart_punctuation",
+             "kind": "em_dash",
+             "glyph": "—",
+             "source": "---"
+            },
+            {
+             "type": "text",
+             "value": "yaml"
+            },
+            {
+             "type": "soft_break"
+            },
+            {
+             "type": "text",
+             "value": "k: v"
+            },
+            {
+             "type": "soft_break"
+            },
+            {
+             "type": "smart_punctuation",
+             "kind": "em_dash",
+             "glyph": "—",
+             "source": "---"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1666",
+  "clauses": [
+   "C2-B-232",
+   "C2-B-026"
+  ],
+  "why": "C2-B-232: With no paragraph open, the list closes as for any column-0 line (C2-B-026), and the opener still needs that separation.",
+  "summary": "typed opener after a footnote ending in a fence closes the footnote and stays text",
+  "input": "a[^n]\n\n[^n]: x\n\n  ```\n  y\n  ```\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<p>—yaml\nk: v\n—</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>x</p>\n      <pre><code>y\n</code></pre>\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      },
+      {
+       "type": "footnote_ref",
+       "key": "n",
+       "namespace": "footnote",
+       "number": 1
+      }
+     ]
+    },
+    {
+     "type": "footnote",
+     "key": "n",
+     "namespace": "footnote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      },
+      {
+       "type": "code_block",
+       "value": "y\n"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "yaml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1668",
+  "clauses": [
+   "C2-B-232",
+   "C2-B-026"
+  ],
+  "why": "C2-B-232: With no paragraph open, the list closes as for any column-0 line (C2-B-026), and the opener still needs that separation.",
+  "summary": "typed opener after a description ending in a fence closes the description list and stays text",
+  "input": ":: t\n: ```\n  y\n  ```\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<dl>\n  <dt>t</dt>\n  <dd>\n    <pre><code>y\n</code></pre>\n  </dd>\n</dl>\n<p>—yaml\nk: v\n—</p>",
+   "children": [
+    {
+     "type": "definition_list",
+     "children": [
+      {
+       "type": "definition_term",
+       "children": [
+        {
+         "type": "text",
+         "value": "t"
+        }
+       ]
+      },
+      {
+       "type": "definition_description",
+       "children": [
+        {
+         "type": "code_block",
+         "value": "y\n"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "yaml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1670",
+  "clauses": [
+   "C2-B-232",
+   "C2-B-024"
+  ],
+  "why": "C2-B-232: It does not interrupt a paragraph without that separation.",
+  "summary": "typed opener after a footnote ending in a paragraph is a lazy line of that paragraph",
+  "input": "a[^n]\n\n[^n]: x\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>x\n—yaml\nk: v\n—<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      },
+      {
+       "type": "footnote_ref",
+       "key": "n",
+       "namespace": "footnote",
+       "number": 1
+      }
+     ]
+    },
+    {
+     "type": "footnote",
+     "key": "n",
+     "namespace": "footnote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        },
+        {
+         "type": "soft_break"
+        },
+        {
+         "type": "smart_punctuation",
+         "kind": "em_dash",
+         "glyph": "—",
+         "source": "---"
+        },
+        {
+         "type": "text",
+         "value": "yaml"
+        },
+        {
+         "type": "soft_break"
+        },
+        {
+         "type": "text",
+         "value": "k: v"
+        },
+        {
+         "type": "soft_break"
+        },
+        {
+         "type": "smart_punctuation",
+         "kind": "em_dash",
+         "glyph": "—",
+         "source": "---"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1671",
+  "clauses": [
+   "C2-B-232",
+   "C2-B-024"
+  ],
+  "why": "C2-B-232: It does not interrupt a paragraph without that separation.",
+  "summary": "typed opener after a description ending in a paragraph is a lazy line of that paragraph",
+  "input": ":: t\n: x\n---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<dl>\n  <dt>t</dt>\n  <dd>x\n—yaml\nk: v\n—</dd>\n</dl>",
+   "children": [
+    {
+     "type": "definition_list",
+     "children": [
+      {
+       "type": "definition_term",
+       "children": [
+        {
+         "type": "text",
+         "value": "t"
+        }
+       ]
+      },
+      {
+       "type": "definition_description",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "smart_punctuation",
+           "kind": "em_dash",
+           "glyph": "—",
+           "source": "---"
+          },
+          {
+           "type": "text",
+           "value": "yaml"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "text",
+           "value": "k: v"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "smart_punctuation",
+           "kind": "em_dash",
+           "glyph": "—",
+           "source": "---"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1673",
+  "clauses": [
+   "C2-B-232",
+   "C2-B-026"
+  ],
+  "why": "C2-B-232: Indent or an enclosing quote, list item, description, footnote or div leaves it as text. C2-B-026: A container that does not own the line closes, with every container inside it.",
+  "summary": "typed opener below an indented list marker and a blank line closes the list and stays text",
+  "input": " - b\n\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>b</li>\n</ul>\n<p>—yaml\nk: v\n—</p>",
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "b"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "yaml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1675",
+  "clauses": [
+   "C2-B-232",
+   "C2-B-026"
+  ],
+  "why": "C2-B-232: Indent or an enclosing quote, list item, description, footnote or div leaves it as text. C2-B-026: A container that does not own the line closes, with every container inside it.",
+  "summary": "typed opener below an indented ordered list ending in a quote closes the list and stays text",
+  "input": " 1. a\n 2. > q\n\n ---toml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<ol>\n  <li>a</li>\n  <li>\n    <blockquote><p>q</p></blockquote>\n  </li>\n</ol>\n<p>—toml\nk: v\n—</p>",
+   "children": [
+    {
+     "type": "list",
+     "marker": {
+      "kind": "ordered",
+      "style": "1",
+      "delimiter": "."
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "a"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "block_quote",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "q"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "toml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1679",
+  "clauses": [
+   "C2-B-232",
+   "C2-B-026"
+  ],
+  "why": "C2-B-232: Indent or an enclosing quote, list item, description, footnote or div leaves it as text. C2-B-026: A container that does not own the line closes, with every container inside it.",
+  "summary": "typed opener below an indented description list and a blank line closes the list and stays text",
+  "input": " :: t\n : d\n\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<dl>\n  <dt>t</dt>\n  <dd>d</dd>\n</dl>\n<p>—yaml\nk: v\n—</p>",
+   "children": [
+    {
+     "type": "definition_list",
+     "children": [
+      {
+       "type": "definition_term",
+       "children": [
+        {
+         "type": "text",
+         "value": "t"
+        }
+       ]
+      },
+      {
+       "type": "definition_description",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "d"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "yaml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1681",
+  "clauses": [
+   "C2-B-232",
+   "C2-B-026"
+  ],
+  "why": "C2-B-232: Indent or an enclosing quote, list item, description, footnote or div leaves it as text. C2-B-026: A container that does not own the line closes, with every container inside it.",
+  "summary": "typed opener below an indented two-entry description list ending in a two-line paragraph closes the list and stays text",
+  "input": " :: t\n : a\n :: u\n : b\n   c\n\n ---toml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<dl>\n  <dt>t</dt>\n  <dd>a</dd>\n  <dt>u</dt>\n  <dd>b\nc</dd>\n</dl>\n<p>—toml\nk: v\n—</p>",
+   "children": [
+    {
+     "type": "definition_list",
+     "children": [
+      {
+       "type": "definition_term",
+       "children": [
+        {
+         "type": "text",
+         "value": "t"
+        }
+       ]
+      },
+      {
+       "type": "definition_description",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "a"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "definition_term",
+       "children": [
+        {
+         "type": "text",
+         "value": "u"
+        }
+       ]
+      },
+      {
+       "type": "definition_description",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "b"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "text",
+           "value": "c"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "toml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8314",
+   "clauses": [
+    "C2-B-232",
+    "C2-B-113",
+    "C2-B-111"
+   ],
+   "why": "C2-B-232: After line 1, a typed opener of C2-B-164 at column 0 opens a top-level metadata block when a blank line stands directly above it, or when one or more pending top-level attribute lines stand directly above it.",
+   "summary": "A held blank separates metadata from an unclosed item fence (#8347, #8348)",
+   "input": "- ```\n\n---l",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <pre><code></code></pre>\n  </li>\n</ul>",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "type": "code_block",
+          "value": ""
+         }
+        ],
+        "type": "list_item"
+       }
+      ],
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "spacing": "tight",
+      "type": "list"
+     },
+     {
+      "format": "l",
+      "type": "frontmatter",
+      "value": ""
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

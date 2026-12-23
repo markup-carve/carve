@@ -1,0 +1,293 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1235",
+   "clauses": [
+    "C2-H-203"
+   ],
+   "why": "C2-H-203: `space` writes one space",
+   "summary": "softBreak space writes a soft break as one space",
+   "kind": "render",
+   "input": "a\nb\n",
+   "options": {
+    "softBreak": "space"
+   },
+   "expected": {
+    "html": "<p>a b</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1236",
+   "clauses": [
+    "C2-H-203",
+    "C2-H-045"
+   ],
+   "why": "C2-H-203: `br` writes `<br>` followed by a line break, the form of a hard break (C2-H-045)",
+   "summary": "softBreak br writes a soft break as a br and a line break",
+   "kind": "render",
+   "input": "a\nb\n",
+   "options": {
+    "softBreak": "br"
+   },
+   "expected": {
+    "html": "<p>a<br>\nb</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1237",
+   "clauses": [
+    "C2-H-203",
+    "C2-H-045"
+   ],
+   "why": "C2-H-203: `newline`, the default, writes a line break C2-H-045: A soft break is written as `softBreak` says (C2-H-203): a line break by default.",
+   "summary": "softBreak newline is the default line break",
+   "kind": "render",
+   "input": "a\nb\nc\n",
+   "options": {
+    "softBreak": "newline"
+   },
+   "expected": {
+    "html": "<p>a\nb\nc</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1238",
+   "clauses": [
+    "C2-H-203"
+   ],
+   "why": "C2-H-203: The option holds wherever a soft break is written, in a paragraph, a heading and a caption (C2-H-065)",
+   "summary": "softBreak space joins the lines of a continued heading",
+   "kind": "render",
+   "input": "# a\n  b\n",
+   "options": {
+    "softBreak": "space"
+   },
+   "expected": {
+    "html": "<section id=\"a-b\">\n  <h1>a b</h1>\n</section>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1239",
+   "clauses": [
+    "C2-H-203",
+    "C2-H-065"
+   ],
+   "why": "C2-H-203: The option holds wherever a soft break is written, in a paragraph, a heading and a caption (C2-H-065) C2-H-065: and line breaks in it are soft breaks, written as `softBreak` says (C2-H-203)",
+   "summary": "softBreak br in a caption",
+   "kind": "render",
+   "input": "```ts\nx\n```\n^ cap\n  more\n",
+   "options": {
+    "softBreak": "br"
+   },
+   "expected": {
+    "html": "<figure>\n  <pre><code class=\"language-ts\">x\n</code></pre>\n  <figcaption>cap<br>\nmore</figcaption>\n</figure>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1240",
+   "clauses": [
+    "C2-H-203",
+    "C2-H-045"
+   ],
+   "why": "C2-H-203: `br` writes `<br>` followed by a line break, the form of a hard break (C2-H-045)",
+   "summary": "softBreak leaves a hard break as it is",
+   "kind": "render",
+   "input": "a\\\nb\n",
+   "options": {
+    "softBreak": "space"
+   },
+   "expected": {
+    "html": "<p>a<br>\nb</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1241",
+   "clauses": [
+    "C2-H-203",
+    "C2-H-069"
+   ],
+   "why": "C2-H-203: It does not change a break that C2-H-069 leaves out beside a comment line",
+   "summary": "softBreak br writes the one break a comment line leaves",
+   "kind": "render",
+   "input": "a\n%% c\nb\n",
+   "options": {
+    "softBreak": "br"
+   },
+   "expected": {
+    "html": "<p>a<br>\nb</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1242",
+   "clauses": [
+    "C2-H-203"
+   ],
+   "why": "C2-H-203: The option holds wherever a soft break is written",
+   "summary": "softBreak br inside emphasis",
+   "kind": "render",
+   "input": "/a\nb/\n",
+   "options": {
+    "softBreak": "br"
+   },
+   "expected": {
+    "html": "<p><em>a<br>\nb</em></p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1243",
+   "clauses": [
+    "C2-H-203"
+   ],
+   "why": "C2-H-203: The option holds wherever a soft break is written",
+   "summary": "softBreak space in a list item",
+   "kind": "render",
+   "input": "- a\n  b\n",
+   "options": {
+    "softBreak": "space"
+   },
+   "expected": {
+    "html": "<ul>\n  <li>a b</li>\n</ul>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1244",
+   "clauses": [
+    "C2-H-203",
+    "C2-H-122"
+   ],
+   "why": "C2-H-203: in both modes",
+   "summary": "softBreak br holds in static mode",
+   "kind": "render",
+   "input": "a\nb\n",
+   "options": {
+    "softBreak": "br",
+    "mode": "static"
+   },
+   "expected": {
+    "html": "<p>a<br>\nb</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1245",
+   "clauses": [
+    "C2-H-203",
+    "C2-H-163"
+   ],
+   "why": "C2-H-203: Every profile admits `soft_break` (C2-H-163), so it holds under each of them",
+   "summary": "softBreak br holds under the minimal profile",
+   "kind": "render",
+   "input": "a\nb\n",
+   "options": {
+    "softBreak": "br",
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "<p>a<br>\nb</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1246",
+   "clauses": [
+    "C2-H-203",
+    "C2-H-165"
+   ],
+   "why": "C2-H-203: nor the one space that a soft break gives in a degraded form (C2-H-165) and in plain text (C2-H-143)",
+   "summary": "a degraded heading writes its soft break as one space under softBreak br",
+   "kind": "render",
+   "input": "# a\n  b\n",
+   "options": {
+    "softBreak": "br",
+    "profile": "minimal"
+   },
+   "expected": {
+    "html": "<p># a b</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "line": 1,
+      "column": 1,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1247",
+   "clauses": [
+    "C2-H-203",
+    "C2-H-143"
+   ],
+   "why": "C2-H-203: nor the one space that a soft break gives in a degraded form (C2-H-165) and in plain text (C2-H-143)",
+   "summary": "the generated id of a continued heading does not follow softBreak br",
+   "kind": "render",
+   "input": "# a\n  b\n",
+   "options": {
+    "softBreak": "br"
+   },
+   "expected": {
+    "html": "<section id=\"a-b\">\n  <h1>a<br>\nb</h1>\n</section>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1248",
+   "clauses": [
+    "C2-H-203"
+   ],
+   "why": "C2-H-203: An unknown value is refused.",
+   "summary": "an unknown softBreak value is refused",
+   "kind": "render",
+   "input": "a\nb\n",
+   "options": {
+    "softBreak": "tab"
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/softBreak"
+    }
+   },
+   "from": []
+  }
+ ]
+}

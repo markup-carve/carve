@@ -1,8 +1,8 @@
 // The shared conformance corpus of spec/0.2/conformance.
 //   node scripts/spec2-conformance.mjs --write   regenerates examples.json and refused-trees.json
 //   node scripts/spec2-conformance.mjs --check   fails when either file is stale, and checks every file
-//                                                 against schema.json and clause-cases.json against the documents
-// examples.json and refused-trees.json are generated from the documents and the tree fixtures; clause-cases.json
+//                                                 against schema.json and clause-cases/ against the documents
+// examples.json and refused-trees.json are generated from the documents and the tree fixtures; clause-cases/
 // is curated by hand. See spec/0.2/conformance/README.md.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { Ajv2020 } from 'ajv/dist/2020.js'
 import { allExamples } from './lib/spec2-examples.mjs'
 import { readerChecks, refusedNodePath } from './lib/spec2-reader.mjs'
+import { caseFileProblems, readCaseFiles, readClauseCases } from './clause-cases.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const spec = join(root, 'spec/0.2')
@@ -152,9 +153,12 @@ for (const [name, value] of Object.entries(built)) {
 // Every file against the one schema.
 const ajv = new Ajv2020({ strict: true, allErrors: false })
 const validate = ajv.compile(readJson(join(dir, 'schema.json')))
-const cases = existsSync(join(dir, 'clause-cases.json')) ? readJson(join(dir, 'clause-cases.json')) : (fail('clause-cases.json: missing'), { cases: [] })
+if (existsSync(join(dir, 'clause-cases.json'))) fail('clause-cases.json: the clause cases live in clause-cases/, one file per lead clause; run node scripts/cc-merge.mjs during a rebase, or move the cases by hand')
+const caseFiles = readCaseFiles(join(dir, 'clause-cases'))
+for (const problem of caseFileProblems(caseFiles)) fail(`clause-cases/${problem}`)
+const cases = { cases: readClauseCases(join(dir, 'clause-cases')) }
 const equivalent = existsSync(join(dir, 'equivalent.json')) ? readJson(join(dir, 'equivalent.json')) : (fail('equivalent.json: missing'), { cases: [] })
-for (const [name, value] of [...Object.entries(built), ['clause-cases.json', cases], ['equivalent.json', equivalent]]) {
+for (const [name, value] of [...Object.entries(built), ...[...caseFiles].map(([name, text]) => [`clause-cases/${name}`, JSON.parse(text)]), ['equivalent.json', equivalent]]) {
   if (!validate(value)) fail(`${name}: the schema refuses it at ${validate.errors[0].instancePath || '/'}: ${validate.errors[0].message}`)
 }
 
@@ -428,9 +432,9 @@ for (const entry of equivalent.cases) {
   for (const name of badOptions(entry.options)) fail(`equivalent.json ${entry.id}: option ${name} has a value data/options.json does not allow`)
 }
 for (const entry of cases.cases) {
-  if (ids.has(entry.id)) fail(`clause-cases.json ${entry.id}: duplicate id`)
+  if (ids.has(entry.id)) fail(`clause case ${entry.id}: duplicate id`)
   ids.add(entry.id)
-  for (const clause of entry.clauses) if (!clauseText.has(clause)) fail(`clause-cases.json ${entry.id}: cites ${clause}, which no document defines`)
+  for (const clause of entry.clauses) if (!clauseText.has(clause)) fail(`clause case ${entry.id}: cites ${clause}, which no document defines`)
   // `why` quotes clauses and, when a catalog trigger decides the case, a fragment of its range or reports.
   const quotes = entry.why.split(/ (?=C2-[A-Z]-\d{3}: |Catalog [a-z0-9/-]+: )/)
   const norm = (text) => text.replaceAll(/\s+/g, ' ').trim()
@@ -438,27 +442,27 @@ for (const entry of cases.cases) {
     const clause = /^(C2-[A-Z]-\d{3}): (.+)$/.exec(part)
     const catalog = /^Catalog ([a-z0-9/-]+): (.+)$/.exec(part)
     if (clause) {
-      if (!entry.clauses.includes(clause[1])) fail(`clause-cases.json ${entry.id}: why quotes ${clause[1]}, which clauses does not list`)
-      else if (!clause[2].replace(/ \(hand-derived, verify with the reference engine\)$/, '').split(' ... ').map(norm).every(piece => norm(clauseText.get(clause[1]) ?? '').includes(piece))) fail(`clause-cases.json ${entry.id}: why is not text of ${clause[1]}`)
+      if (!entry.clauses.includes(clause[1])) fail(`clause case ${entry.id}: why quotes ${clause[1]}, which clauses does not list`)
+      else if (!clause[2].replace(/ \(hand-derived, verify with the reference engine\)$/, '').split(' ... ').map(norm).every(piece => norm(clauseText.get(clause[1]) ?? '').includes(piece))) fail(`clause case ${entry.id}: why is not text of ${clause[1]}`)
     } else if (catalog) {
       const report = [ruleOf.get(catalog[1])?.range, ruleOf.get(catalog[1])?.reports].filter(Boolean).join(' ')
-      if (!catalog[2].split(' ... ').map(norm).every(piece => norm(report).includes(piece))) fail(`clause-cases.json ${entry.id}: why is not reports text of ${catalog[1]}`)
-    } else fail(`clause-cases.json ${entry.id}: why does not start with a clause or Catalog id`)
+      if (!catalog[2].split(' ... ').map(norm).every(piece => norm(report).includes(piece))) fail(`clause case ${entry.id}: why is not reports text of ${catalog[1]}`)
+    } else fail(`clause case ${entry.id}: why does not start with a clause or Catalog id`)
   }
   if (entry.expected.children) {
     const validate = entry.kind === 'view' ? validateView : validateTree
-    if (!validate({ type: 'document', astVersion: '3.0', children: entry.expected.children })) fail(`clause-cases.json ${entry.id}: the ${entry.kind === 'view' ? 'render view' : 'AST'} schema refuses the expected children at ${validate.errors[0].instancePath || '/'}: ${validate.errors[0].message}`)
+    if (!validate({ type: 'document', astVersion: '3.0', children: entry.expected.children })) fail(`clause case ${entry.id}: the ${entry.kind === 'view' ? 'render view' : 'AST'} schema refuses the expected children at ${validate.errors[0].instancePath || '/'}: ${validate.errors[0].message}`)
   }
-  if ((entry.kind ?? 'render') === 'render' && entry.input !== undefined && !entry.files && exampleInputs.has(JSON.stringify([entry.input, entry.options]))) fail(`clause-cases.json ${entry.id}: duplicates an example`)
-  for (const problem of diagnosticProblems(entry)) fail(`clause-cases.json ${entry.id}: ${problem}`)
-  for (const problem of refusalProblems(entry)) fail(`clause-cases.json ${entry.id}: ${problem}`)
-  for (const problem of layoutProblems(entry)) fail(`clause-cases.json ${entry.id}: ${problem}`)
-  for (const problem of commandProblems(entry)) fail(`clause-cases.json ${entry.id}: ${problem}`)
-  for (const problem of positionProblems(entry)) fail(`clause-cases.json ${entry.id}: ${problem}`)
-  for (const problem of treeCallProblems(entry)) fail(`clause-cases.json ${entry.id}: ${problem}`)
-  for (const problem of exportProblems(entry)) fail(`clause-cases.json ${entry.id}: ${problem}`)
+  if ((entry.kind ?? 'render') === 'render' && entry.input !== undefined && !entry.files && exampleInputs.has(JSON.stringify([entry.input, entry.options]))) fail(`clause case ${entry.id}: duplicates an example`)
+  for (const problem of diagnosticProblems(entry)) fail(`clause case ${entry.id}: ${problem}`)
+  for (const problem of refusalProblems(entry)) fail(`clause case ${entry.id}: ${problem}`)
+  for (const problem of layoutProblems(entry)) fail(`clause case ${entry.id}: ${problem}`)
+  for (const problem of commandProblems(entry)) fail(`clause case ${entry.id}: ${problem}`)
+  for (const problem of positionProblems(entry)) fail(`clause case ${entry.id}: ${problem}`)
+  for (const problem of treeCallProblems(entry)) fail(`clause case ${entry.id}: ${problem}`)
+  for (const problem of exportProblems(entry)) fail(`clause case ${entry.id}: ${problem}`)
   const refusedOption = entry.expected.refusal?.error === 'CarveOptionError' ? entry.expected.refusal.path?.split('/')[1] : undefined
-  for (const name of badOptions(entry.options)) if (name !== refusedOption) fail(`clause-cases.json ${entry.id}: option ${name} has a value data/options.json does not allow`)
+  for (const name of badOptions(entry.options)) if (name !== refusedOption) fail(`clause case ${entry.id}: option ${name} has a value data/options.json does not allow`)
 }
 
 // Staged merge and source-patch cases reserve their clause IDs without making

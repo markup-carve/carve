@@ -1,0 +1,168 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8198",
+   "clauses": [
+    "C2-M-003",
+    "C2-H-195",
+    "C2-H-227"
+   ],
+   "why": "C2-M-003: The importer reads the tree the parser builds, not the input text.",
+   "summary": "read a line feed in the frontmatter value (carve#8286)",
+   "kind": "import",
+   "html": "<template data-carve-frontmatter>---\nkey: a\rb\n---</template>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "key: a\nb\n"
+     }
+    ],
+    "carve": "---\nkey: a\nb\n---\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8200",
+   "clauses": [
+    "C2-M-003",
+    "C2-H-195",
+    "C2-H-227",
+    "C2-M-009",
+    "C2-M-066"
+   ],
+   "why": "C2-M-003: The importer reads the tree the parser builds, not the input text.",
+   "summary": "reject the mixed document after a new closing delimiter (carve#8286)",
+   "kind": "import",
+   "html": "<template data-carve-frontmatter>---\nkey: a\r---\rb\n---</template>",
+   "options": {},
+   "expected": {
+    "children": [],
+    "carve": "\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     },
+     {
+      "code": "import-element-dropped",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8202",
+   "clauses": [
+    "C2-M-003",
+    "C2-H-195",
+    "C2-H-227"
+   ],
+   "why": "C2-M-003: The importer reads the tree the parser builds, not the input text.",
+   "summary": "read two frontmatter blocks after line normalization (carve#8286)",
+   "kind": "import",
+   "html": "<template data-carve-frontmatter>---\nkey: a\r---\r\r---yaml\rb\n---</template>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "key: a\n"
+     },
+     {
+      "type": "frontmatter",
+      "format": "yaml",
+      "value": "b\n"
+     }
+    ],
+    "carve": "---\nkey: a\n---\n\n---yaml\nb\n---\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8204",
+   "clauses": [
+    "C2-M-003",
+    "C2-H-195",
+    "C2-M-050"
+   ],
+   "why": "C2-M-003: The importer reads the tree the parser builds, not the input text.",
+   "summary": "percent-encode the line feed inside the destination (carve#8286)",
+   "kind": "import",
+   "html": "<p><a href=\"/u\rb\">x</a></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ],
+        "href": "/u%0Ab"
+       }
+      ]
+     }
+    ],
+    "carve": "[x](/u%0Ab)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8300",
+   "clauses": [
+    "C2-M-003",
+    "C2-M-022",
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: Where that line would open a block (C2-B-014 to C2-B-019), or would be a comment-only line because it starts with `%%` after its spaces and tabs (C2-B-137, C2-B-138), no spelling keeps the value, and the writer refuses it with `field-unspellable`.",
+   "summary": "an imported code span replaces only the break before a comment line (carve#8333, carve#7991)",
+   "kind": "import",
+   "html": "<p><code>\r%% not a comment\r</code>\r</p>",
+   "options": {},
+   "expected": {
+    "carve": "` %% not a comment\n`\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "severity": "hint",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

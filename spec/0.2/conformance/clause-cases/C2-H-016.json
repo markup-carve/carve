@@ -1,0 +1,111 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-066",
+   "clauses": [
+    "C2-H-016",
+    "C2-H-166",
+    "C2-B-033"
+   ],
+   "why": "C2-H-166: A container at the bound stays with its content; a container that would stand above the bound is outside the profile and is degraded as a whole. A `list_item` keeps its `<li>` when its list stays, including when another construct inside it degrades.",
+   "summary": "nested list source lines under minimal profile nesting",
+   "input": "- - -C2-A-034",
+   "options": {
+    "profile": "minimal",
+    "sourceLines": true
+   },
+   "expected": {
+    "html": "<ul data-source-line=\"1\">\n  <li data-source-line=\"1\">\n    <ul data-source-line=\"1\">\n      <li data-source-line=\"1\">-C2-A-034</li>\n    </ul>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "list",
+          "children": [
+           {
+            "type": "list_item",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "-C2-A-034"
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "marker": {
+           "kind": "bullet",
+           "char": "-"
+          },
+          "spacing": "tight"
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight"
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-H-016"
+   ]
+  },
+  {
+   "id": "CC-216",
+   "clauses": [
+    "C2-H-016"
+   ],
+   "why": "C2-H-016: A bare block image (C2-H-020) and the `<p>` of a stanza of a line block (C2-H-043) are the element of no block node and carry none.",
+   "summary": "a bare block image and a stanza paragraph carry no source line",
+   "input": "![x](a.png)\n\n::: |\na\n:::",
+   "options": {
+    "sourceLines": true
+   },
+   "expected": {
+    "html": "<img src=\"a.png\" alt=\"x\">\n<div class=\"line-block\" data-source-line=\"3\">\n  <p>a</p>\n</div>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "a.png",
+        "alt": "x"
+       }
+      ],
+      "role": "image"
+     },
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

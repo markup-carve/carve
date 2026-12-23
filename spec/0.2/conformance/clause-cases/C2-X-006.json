@@ -1,0 +1,30 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2996",
+   "clauses": [
+    "C2-X-006"
+   ],
+   "why": "C2-X-006: An inline matcher claims `:name[content]{attributes}` under C2-I-094 by its source name.",
+   "summary": "inline matchers claim title and caption content (carve-php#6603)",
+   "kind": "render",
+   "input": "::: note \"Title :spoiler[a]\"\nBody :spoiler[b]\n:::\n\n![i](a.png)\n^ Caption :spoiler[c]\n",
+   "options": {
+    "extensions": [
+     "carve.spoiler",
+     "carve.spoilerBlock"
+    ],
+    "renderers": {
+     "carve.spoiler": "standard",
+     "carve.spoilerBlock": "standard"
+    }
+   },
+   "expected": {
+    "html": "<aside class=\"admonition note\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\">Title <span class=\"spoiler\">a</span></p>\n  <p>Body <span class=\"spoiler\">b</span></p>\n</aside>\n<figure>\n  <img src=\"a.png\" alt=\"i\">\n  <figcaption>Caption <span class=\"spoiler\">c</span></figcaption>\n</figure>"
+   },
+   "from": []
+  }
+ ]
+}

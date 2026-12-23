@@ -1,0 +1,61 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-061",
+   "clauses": [
+    "C2-B-206",
+    "C2-H-133"
+   ],
+   "why": "C2-B-206: An option is invalid when its key is not one of the six, when its value is outside the shape of its key, when it has no value and `data/include-options.json` needs one, or when its key stood earlier in the directive. An invalid option has no effect on the tree: the node keeps it as written (C2-A-181), `include-option-invalid` reports it, and the expansion leaves an include that holds one unexpanded (C2-N-025).",
+   "summary": "invalid include options kept and rendered as text",
+   "input": "{{ x.crv @shift:x @size:2 }}",
+   "options": {},
+   "expected": {
+    "html": "<p>{{ x.crv @shift:x @size:2 }}</p>",
+    "children": [
+     {
+      "type": "include",
+      "invalid": [
+       "@shift:x",
+       "@size:2"
+      ],
+      "path": "x.crv"
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-B-206"
+   ]
+  },
+  {
+   "id": "CC-071",
+   "clauses": [
+    "C2-B-206",
+    "C2-B-204",
+    "C2-H-171"
+   ],
+   "why": "C2-B-206: An option is invalid when its key is not one of the six, when its value is outside the shape of its key, when it has no value and `data/include-options.json` needs one, or when its key stood earlier in the directive.",
+   "summary": "repeated and malformed shift options invalid",
+   "input": "{{ r@shift:v@shift:9 }}",
+   "options": {},
+   "expected": {
+    "html": "<p>{{ r @shift:v @shift:9 }}</p>",
+    "children": [
+     {
+      "type": "include",
+      "invalid": [
+       "@shift:v",
+       "@shift:9"
+      ],
+      "path": "r"
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-B-206-repeat-invalid"
+   ]
+  }
+ ]
+}

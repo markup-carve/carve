@@ -1,0 +1,49 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-434",
+   "clauses": [
+    "C2-L-053"
+   ],
+   "why": "C2-L-053: Blank lines behind the last content of a quote that still carry its mark are counted as `blankLinesAfter` of the last block of the quote; a blank line without the mark is outside the quote and counts for the blocks around the quote.",
+   "summary": "marked blank lines count inside the quote and unmarked ones outside",
+   "kind": "layout",
+   "input": "> a\n>\n> b\n>\n\nc\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0",
+       "startOffset": 0,
+       "endOffset": 9,
+       "blankLinesAfter": 1
+      },
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 2,
+       "endOffset": 3,
+       "blankLinesAfter": 1
+      },
+      {
+       "path": "/children/0/children/1",
+       "startOffset": 8,
+       "endOffset": 9,
+       "blankLinesBefore": 1,
+       "blankLinesAfter": 1
+      },
+      {
+       "path": "/children/1",
+       "startOffset": 13,
+       "endOffset": 14,
+       "blankLinesBefore": 1
+      }
+     ]
+    }
+   },
+   "from": []
+  }
+ ]
+}

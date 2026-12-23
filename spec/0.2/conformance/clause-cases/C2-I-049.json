@@ -1,0 +1,46 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-797",
+   "clauses": [
+    "C2-I-049"
+   ],
+   "why": "C2-I-049: `**bold**` is literal, and lint reports it as `markdown-strong-double-star`.",
+   "summary": "a doubled star pair at the start of a line is reported",
+   "kind": "lint",
+   "input": "**b**\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-strong-double-star",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-798",
+   "clauses": [
+    "C2-I-049"
+   ],
+   "why": "C2-I-049: A run of two or more of one bare delimiter character is not a delimiter",
+   "summary": "a single star pair is strong, not a doubled run",
+   "kind": "lint",
+   "input": "*b*\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "markdown-strong-double-star"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

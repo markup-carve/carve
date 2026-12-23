@@ -1,0 +1,139 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-593",
+   "clauses": [
+    "C2-B-180",
+    "C2-B-181",
+    "C2-W-138"
+   ],
+   "why": "C2-B-181: An unclosed quote in a delimited table runs to the end of the fence body, and `delimited-table-malformed` reports it with severity error C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "an unclosed quote in a csv table is reported",
+   "kind": "parse",
+   "input": "{table}\n```csv\na,\"b\n```",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "delimited-table-malformed",
+      "line": 3,
+      "column": 3,
+      "channel": "parse",
+      "severity": "error"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-594",
+   "clauses": [
+    "C2-B-180",
+    "C2-B-181"
+   ],
+   "why": "C2-B-181: An unclosed quote in a delimited table runs to the end of the fence body, and `delimited-table-malformed` reports it with severity error",
+   "summary": "a closed quote in a csv table is not reported",
+   "kind": "parse",
+   "input": "{table}\n```csv\na,\"b\"\n```",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "delimited-table-malformed"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1163",
+   "clauses": [
+    "C2-B-180",
+    "C2-B-226",
+    "C2-W-138"
+   ],
+   "why": "Catalog delimited-table-wide-row: a delimited table, a `csv` or `tsv` fence that the `table` attribute marks, in which any record has more fields than the first record; once per table (C2-B-180, C2-B-226) C2-W-138: The range of an entry is the source span of the construct that the catalog row of its code names",
+   "summary": "wide delimited table ranges whole table",
+   "kind": "lint",
+   "input": "{table}\n```csv\na,b\n1\n2,3,4\n```\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "delimited-table-wide-row",
+      "line": 1,
+      "column": 1,
+      "endLine": 6,
+      "endColumn": 4
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1552",
+   "clauses": [
+    "C2-B-180",
+    "C2-B-226",
+    "C2-B-230"
+   ],
+   "why": "Catalog delimited-table-wide-row: a delimited table, a `csv` or `tsv` fence that the `table` attribute marks, in which any record has more fields than the first record",
+   "summary": "records of equal width behind an empty first body are not wide",
+   "kind": "lint",
+   "input": "{table header-rows=0 body-rows=0,2}\n```csv\na,b\nc,d\n```\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "delimited-table-wide-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1553",
+   "clauses": [
+    "C2-B-180",
+    "C2-B-226",
+    "C2-B-230"
+   ],
+   "why": "Catalog delimited-table-wide-row: a delimited table, a `csv` or `tsv` fence that the `table` attribute marks, in which any record has more fields than the first record",
+   "summary": "the first record behind an empty first body sets the width",
+   "kind": "lint",
+   "input": "{table header-rows=0 body-rows=0,2}\n```csv\na,b\nc,d,e\n```\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "delimited-table-wide-row",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning",
+      "endLine": 5,
+      "endColumn": 4
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1554",
+   "clauses": [
+    "C2-B-180",
+    "C2-B-226",
+    "C2-B-230"
+   ],
+   "why": "Catalog delimited-table-wide-row: a delimited table, a `csv` or `tsv` fence that the `table` attribute marks, in which any record has more fields than the first record",
+   "summary": "records of equal width behind two empty bodies are not wide",
+   "kind": "lint",
+   "input": "{table header-rows=0 body-rows=0,0,1,1}\n```tsv\na\tb\nc\td\n```\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "delimited-table-wide-row"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-801",
+   "clauses": [
+    "C2-B-030"
+   ],
+   "why": "C2-B-030: A marker left of the list's column, directly after item text, is a sibling item (C2-B-015, C2-B-054), so markers that are right-aligned, as ` 9.` above `10.`, form one list.",
+   "summary": "a right-aligned ordered marker left of its list is reported",
+   "kind": "lint",
+   "input": " 9. a\n10. b\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "ordered-marker-right-aligned",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-802",
+   "clauses": [
+    "C2-B-030"
+   ],
+   "why": "C2-B-030: A marker left of the list's column, directly after item text, is a sibling item (C2-B-015, C2-B-054), so markers that are right-aligned, as ` 9.` above `10.`, form one list.",
+   "summary": "left-aligned ordered markers are not reported",
+   "kind": "lint",
+   "input": "9. a\n10. b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "ordered-marker-right-aligned"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

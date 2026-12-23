@@ -1,0 +1,40 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8344",
+   "clauses": [
+    "C2-H-114",
+    "C2-H-016"
+   ],
+   "why": "C2-H-016: With `sourceLines` on, each block element carries `data-source-line`, the number of the source line it starts on, counted from 1, as its last attribute.",
+   "summary": "A generated source line leaves no place for the bare div carrier (carve-php#7583).",
+   "input": ":::\nx\n:::\n",
+   "options": {
+    "roundtrip": true,
+    "sourceLines": true
+   },
+   "expected": {
+    "html": "<div data-source-line=\"1\">\n  <p data-source-line=\"2\">x</p>\n</div>",
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

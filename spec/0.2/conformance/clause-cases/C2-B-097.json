@@ -1,0 +1,115 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1685",
+  "clauses": [
+   "C2-B-097",
+   "C2-B-091",
+   "C2-B-232"
+  ],
+  "why": "C2-B-097: An attribute line is a line like any other for ownership, so one that its container does not own closes that container (C2-B-026). C2-B-091: An attribute line applies to the block that starts on the next line and is owned by the same container, with no column test. C2-B-232: Indent or an enclosing quote, list item, description, footnote or div leaves it as text.",
+  "summary": "a column-0 attribute line after a footnote closes it and applies to the indented list below, and the typed opener stays text",
+  "input": "a[^n]\n\n[^n]: x\n\n{.c}\n - b\n\n ---yaml\nk: v\n---\n",
+  "options": {},
+  "expected": {
+   "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<ul class=\"c\">\n  <li>b</li>\n</ul>\n<p>—yaml\nk: v\n—</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>x<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "a"
+      },
+      {
+       "type": "footnote_ref",
+       "key": "n",
+       "namespace": "footnote",
+       "number": 1
+      }
+     ]
+    },
+    {
+     "type": "footnote",
+     "key": "n",
+     "namespace": "footnote",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "marker": {
+      "kind": "bullet",
+      "char": "-"
+     },
+     "spacing": "tight",
+     "children": [
+      {
+       "type": "list_item",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "b"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "attrs": {
+      "classes": [
+       "c"
+      ]
+     }
+    },
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      },
+      {
+       "type": "text",
+       "value": "yaml"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "text",
+       "value": "k: v"
+      },
+      {
+       "type": "soft_break"
+      },
+      {
+       "type": "smart_punctuation",
+       "kind": "em_dash",
+       "glyph": "—",
+       "source": "---"
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

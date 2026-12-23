@@ -1,0 +1,27 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1610",
+   "clauses": [
+    "C2-N-021",
+    "C2-H-070"
+   ],
+   "why": "C2-N-021: Later typed metadata blocks taken by the selection remain among the include children in source order.",
+   "summary": "included later metadata renders nothing",
+   "kind": "render",
+   "input": "{{ a.crv @lines:2-7 }}",
+   "files": {
+    "a.crv": {
+     "text": "intro\n\n---yaml\nk: v\n---\n\nend\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>end</p>"
+   },
+   "from": []
+  }
+ ]
+}

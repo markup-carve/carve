@@ -1,0 +1,54 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1126",
+   "clauses": [
+    "C2-B-105"
+   ],
+   "why": "C2-B-105: An attribute block, or a run of glued ones, behind a raw fence format and glued to it does not stop the block from opening and is not applied, since a raw fence opener takes no attributes (C2-B-254), and `fence-opener-fallback` reports it with severity error.",
+   "summary": "glued attribute after raw fence format is reported",
+   "kind": "lint",
+   "input": "```=html{.x}\nx\n```\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "fence-opener-fallback"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8252",
+   "clauses": [
+    "C2-B-105",
+    "C2-B-122"
+   ],
+   "why": "C2-B-105: An attribute block, or a run of glued ones, behind a raw fence format and glued to it does not stop the block from opening and is not applied, since a raw fence opener takes no attributes (C2-B-254), and `fence-opener-fallback` reports it with severity error. C2-B-122: Where a valid attribute block is glued to the format, C2-B-105 reports that block and this clause reports nothing.",
+   "summary": "a block glued to a raw format with text behind it gives one finding (carve#7275)",
+   "kind": "render",
+   "input": "```=html{.x} y\na\n```",
+   "options": {},
+   "expected": {
+    "html": "<pre><code class=\"language-html\">a\n</code></pre>",
+    "diagnostics": [
+     {
+      "code": "fence-opener-fallback",
+      "line": 1,
+      "column": 9,
+      "endLine": 1,
+      "endColumn": 13,
+      "channel": "parse",
+      "severity": "error"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

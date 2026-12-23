@@ -1,0 +1,1048 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2054",
+  "clauses": [
+   "C2-M-037"
+  ],
+  "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped.",
+  "summary": "a leading row of th cells in a table with no thead imports as the head",
+  "kind": "import",
+  "html": "<table><tr><th>Name</th><th>Value</th></tr><tr><td>Alpha</td><td>b</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "|= Name |= Value |\n| Alpha | b |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2055",
+  "clauses": [
+   "C2-M-037",
+   "C2-M-040"
+  ],
+  "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped. C2-M-040: `scope` is kept unless it is the one a render writes on every header cell: `col` in the head and `row` outside it.",
+  "summary": "a leading row of th cells with scope col imports as the head and drops the scope",
+  "kind": "import",
+  "html": "<table><tr><th scope=\"col\">Name</th><th scope=\"col\">Value</th></tr><tr><td>Alpha</td><td>b</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "|= Name |= Value |\n| Alpha | b |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2056",
+  "clauses": [
+   "C2-M-037",
+   "C2-M-040"
+  ],
+  "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped. C2-M-040: `scope` is kept unless it is the one a render writes on every header cell: `col` in the head and `row` outside it.",
+  "summary": "a leading row of th cells with scope row stays a body header row",
+  "kind": "import",
+  "html": "<table><tr><th scope=\"row\">Name</th><th scope=\"row\">Value</th></tr><tr><td>Alpha</td><td>b</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "{body-rows=1 body-header-rows=1}\n| Name | Value |\n| Alpha | b |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2057",
+  "clauses": [
+   "C2-M-037"
+  ],
+  "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped.",
+  "summary": "two leading rows of th cells both import as head rows",
+  "kind": "import",
+  "html": "<table><tr><th>A</th><th>B</th></tr><tr><th>C</th><th>D</th></tr><tr><td>1</td><td>2</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "|= A |= B |\n|= C |= D |\n| 1 | 2 |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2058",
+  "clauses": [
+   "C2-M-037"
+  ],
+  "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped.",
+  "summary": "a row of th cells below a body row stays in the body",
+  "kind": "import",
+  "html": "<table><tr><td>1</td><td>2</td></tr><tr><th>A</th><th>B</th></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "| 1 | 2 |\n|= A |= B |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2059",
+  "clauses": [
+   "C2-M-037"
+  ],
+  "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped.",
+  "summary": "a leading row of th and td cells stays in the body",
+  "kind": "import",
+  "html": "<table><tr><th>A</th><td>B</td></tr><tr><td>1</td><td>2</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "|= A | B |\n| 1 | 2 |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2060",
+  "clauses": [
+   "C2-M-037"
+  ],
+  "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped.",
+  "summary": "a leading row of th cells in an explicit tbody imports as the head",
+  "kind": "import",
+  "html": "<table><tbody><tr><th>A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr></tbody></table>",
+  "options": {},
+  "expected": {
+   "carve": "|= A |= B |\n| 1 | 2 |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2061",
+  "clauses": [
+   "C2-M-037"
+  ],
+  "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped.",
+  "summary": "a row of th cells that leads the second tbody stays in that body",
+  "kind": "import",
+  "html": "<table><tbody><tr><td>1</td><td>2</td></tr></tbody><tbody><tr><th>A</th><th>B</th></tr><tr><td>3</td><td>4</td></tr></tbody></table>",
+  "options": {},
+  "expected": {
+   "carve": "{body-rows=1,1 body-header-rows=0,1}\n| 1 | 2 |\n| A | B |\n| 3 | 4 |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2062",
+  "clauses": [
+   "C2-M-037"
+  ],
+  "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped.",
+  "summary": "a table of th rows only imports as a head with no body",
+  "kind": "import",
+  "html": "<table><tr><th>A</th><th>B</th></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "|= A |= B |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2063",
+  "clauses": [
+   "C2-M-037",
+   "C2-M-040",
+   "C2-W-011"
+  ],
+  "why": "C2-M-037: In such a table each `<th>` with no `scope` in the leading rows of the first `table_body` whose cells are all `<th>` and that stay in it takes the `scope` `col`, the column header HTML makes it; no source spells a `scope`, so the writer reports it (C2-W-011). C2-M-040: `scope` is kept unless it is the one a render writes on every header cell: `col` in the head and `row` outside it.",
+  "summary": "a leading th row with one scope row cell stays a body header row, and its unscoped cell takes scope col, reported",
+  "kind": "import",
+  "html": "<table><tr><th>A</th><th scope=\"row\">B</th></tr><tr><td>1</td><td>2</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "{body-rows=1 body-header-rows=1}\n| A | B |\n| 1 | 2 |\n",
+   "diagnostics": [
+    {
+     "code": "field-unspellable",
+     "path": "/children/0/children/0/children/0/children/0/scope",
+     "channel": "render-loss",
+     "severity": "warning"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2064",
+  "clauses": [
+   "C2-M-037",
+   "C2-M-040"
+  ],
+  "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped. C2-M-040: `scope` is kept unless it is the one a render writes on every header cell: `col` in the head and `row` outside it. ... The values of `scope`, `align` and `valign` compare without ASCII case and are kept in lower case",
+  "summary": "a leading th row of unscoped and scope COL cells imports as the head",
+  "kind": "import",
+  "html": "<table><tr><th>A</th><th scope=\"COL\">B</th></tr><tr><td>1</td><td>2</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "|= A |= B |\n| 1 | 2 |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2073",
+  "clauses": [
+   "C2-M-037",
+   "C2-W-136",
+   "C2-B-187"
+  ],
+  "why": "C2-M-037: `<thead>` is a `table_head`, `<tbody>` a `table_body` and `<tfoot>` a `table_foot`. C2-W-136: A table with a foot and no body whose first foot row has header cells only, with a head or without one, is written with `footer-rows` and an empty `body-rows`, which ends the head above the foot (C2-B-187) C2-B-187: An empty `body-rows` (C2-B-230) is the one exception: where it stands and the head of C2-B-178 would take one of the last N rows of a count N not larger than the number of rows, the head ends above those rows, they are the footer, and the table has no body; a count of all the rows leaves no head.",
+  "summary": "a thead and a tfoot of th cells with no tbody import as a head and a footer",
+  "kind": "import",
+  "html": "<table><thead><tr><th>A</th><th>B</th></tr></thead><tfoot><tr><th>F</th><th>G</th></tr></tfoot></table>",
+  "options": {},
+  "expected": {
+   "carve": "{footer-rows=1 body-rows}\n|= A |= B |\n|= F |= G |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2074",
+  "clauses": [
+   "C2-M-037",
+   "C2-W-136",
+   "C2-B-187"
+  ],
+  "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped. C2-W-136: A table with a foot and no body whose first foot row has header cells only, with a head or without one, is written with `footer-rows` and an empty `body-rows`, which ends the head above the foot (C2-B-187) C2-B-187: An empty `body-rows` (C2-B-230) is the one exception: where it stands and the head of C2-B-178 would take one of the last N rows of a count N not larger than the number of rows, the head ends above those rows, they are the footer, and the table has no body; a count of all the rows leaves no head.",
+  "summary": "a leading th row and a tfoot of th cells import as a head and a footer",
+  "kind": "import",
+  "html": "<table><tr><th>A</th><th>B</th></tr><tfoot><tr><th>F</th><th>G</th></tr></tfoot></table>",
+  "options": {},
+  "expected": {
+   "carve": "{footer-rows=1 body-rows}\n|= A |= B |\n|= F |= G |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2075",
+  "clauses": [
+   "C2-M-037",
+   "C2-M-082"
+  ],
+  "why": "C2-M-037: The attributes of a body dropped that way are dropped with it and reported with one `import-attribute-dropped` entry at its `<tbody>` (C2-M-082). C2-M-082: Every fact of the input that the tree does not hold, and every change of a fact, is reported, except where a clause says the drop is not reported.",
+  "summary": "the class of a tbody that the head move empties is dropped and reported",
+  "kind": "import",
+  "html": "<table><tbody class=\"x\"><tr><th>A</th><th>B</th></tr></tbody></table>",
+  "options": {},
+  "expected": {
+   "carve": "|= A |= B |\n",
+   "diagnostics": [
+    {
+     "code": "import-attribute-dropped",
+     "line": 1,
+     "column": 8,
+     "severity": "warning",
+     "channel": "render-loss"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2076",
+  "clauses": [
+   "C2-M-037",
+   "C2-M-082"
+  ],
+  "why": "C2-M-037: The attributes of a body dropped that way are dropped with it and reported with one `import-attribute-dropped` entry at its `<tbody>` (C2-M-082). C2-M-082: Every fact of the input that the tree does not hold, and every change of a fact, is reported, except where a clause says the drop is not reported.",
+  "summary": "the id and class of a tbody that the head move empties give one entry",
+  "kind": "import",
+  "html": "<table><tbody id=\"a\" class=\"x\"><tr><th>A</th></tr></tbody></table>",
+  "options": {},
+  "expected": {
+   "carve": "|= A |\n",
+   "diagnostics": [
+    {
+     "code": "import-attribute-dropped",
+     "line": 1,
+     "column": 8,
+     "severity": "warning",
+     "channel": "render-loss"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+   "id": "CC-2100",
+   "clauses": [
+    "C2-M-037",
+    "C2-W-066"
+   ],
+   "why": "C2-M-037: `<tr>` is a `table_row`, and `<th>` and `<td>` are a `table_cell` with `header` true and false, in the head as well: `header-rows` spells a head that holds data cells (C2-B-186). C2-W-066: A pipe table takes the attribute, the number of rows of its head, 0 included, wherever the rows and keys the writer writes would give, without it, a head other than the tree's. ... A head row that holds a data cell is one such case (C2-B-186)",
+   "summary": "a thead row of td cells imports as a head of data cells, written with header-rows",
+   "kind": "import",
+   "html": "<table><thead><tr><td>a</td><td>b</td></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table>",
+   "options": {},
+   "expected": {
+    "carve": "{header-rows=1}\n| a | b |\n| 1 | 2 |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2101",
+   "clauses": [
+    "C2-M-037",
+    "C2-W-066"
+   ],
+   "why": "C2-M-037: `<tr>` is a `table_row`, and `<th>` and `<td>` are a `table_cell` with `header` true and false, in the head as well: `header-rows` spells a head that holds data cells (C2-B-186). C2-W-066: A pipe table takes the attribute, the number of rows of its head, 0 included, wherever the rows and keys the writer writes would give, without it, a head other than the tree's. ... A head row that holds a data cell is one such case (C2-B-186)",
+   "summary": "an empty td corner cell and td column labels in the thead stay data cells of the head",
+   "kind": "import",
+   "html": "<table><thead><tr><td></td><td>Q1</td><td>Q2</td></tr></thead><tbody><tr><th>North</th><td>1</td><td>2</td></tr></tbody></table>",
+   "options": {},
+   "expected": {
+    "carve": "{header-rows=1}\n| | Q1 | Q2 |\n|= North | 1 | 2 |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2102",
+   "clauses": [
+    "C2-M-037",
+    "C2-W-066"
+   ],
+   "why": "C2-M-037: `<tr>` is a `table_row`, and `<th>` and `<td>` are a `table_cell` with `header` true and false, in the head as well: `header-rows` spells a head that holds data cells (C2-B-186). C2-W-066: A pipe table takes the attribute, the number of rows of its head, 0 included, wherever the rows and keys the writer writes would give, without it, a head other than the tree's. ... A head row that holds a data cell is one such case (C2-B-186)",
+   "summary": "an empty td corner cell beside th column labels in the thead stays a data cell of the head",
+   "kind": "import",
+   "html": "<table><thead><tr><td></td><th>Q1</th><th>Q2</th></tr></thead><tbody><tr><th>North</th><td>1</td><td>2</td></tr></tbody></table>",
+   "options": {},
+   "expected": {
+    "carve": "{header-rows=1}\n| |= Q1 |= Q2 |\n|= North | 1 | 2 |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2103",
+   "clauses": [
+    "C2-M-037",
+    "C2-W-066"
+   ],
+   "why": "C2-M-037: `<tr>` is a `table_row`, and `<th>` and `<td>` are a `table_cell` with `header` true and false, in the head as well: `header-rows` spells a head that holds data cells (C2-B-186). C2-W-066: A pipe table takes the attribute, the number of rows of its head, 0 included, wherever the rows and keys the writer writes would give, without it, a head other than the tree's. ... A head row that holds a data cell is one such case (C2-B-186)",
+   "summary": "td cells in two rows of one thead give a head of two rows of data cells",
+   "kind": "import",
+   "html": "<table><thead><tr><td>a</td></tr><tr><td>b</td></tr></thead><tbody><tr><td>1</td></tr></tbody></table>",
+   "options": {},
+   "expected": {
+    "carve": "{header-rows=2}\n| a |\n| b |\n| 1 |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2104",
+   "clauses": [
+    "C2-M-037"
+   ],
+   "why": "C2-M-037: each further `<thead>` or `<tfoot>` is a `table_body` at its place and is reported with `import-structure-repaired`.",
+   "summary": "a td of a further thead, which is read as a body, stays a data cell of that body",
+   "kind": "import",
+   "html": "<table><thead><tr><th>h</th></tr></thead><thead><tr><td>x</td></tr></thead><tbody><tr><td>1</td></tr></tbody></table>",
+   "options": {},
+   "expected": {
+    "carve": "{body-rows=1,1}\n|= h |\n| x |\n| 1 |\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 42
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2244",
+  "clauses": [
+   "C2-M-037",
+   "C2-W-136",
+   "C2-B-187"
+  ],
+  "why": "C2-M-037: `<thead>` is a `table_head`, `<tbody>` a `table_body` and `<tfoot>` a `table_foot`. C2-W-136: A table with a foot and no body whose first foot row has header cells only, with a head or without one, is written with `footer-rows` and an empty `body-rows`, which ends the head above the foot (C2-B-187)",
+  "summary": "a table of only a tfoot led by a th row imports as a foot and reads back",
+  "kind": "import",
+  "html": "<table><tfoot><tr><th>F</th><th>G</th></tr><tr><td>x</td><td>y</td></tr></tfoot></table>",
+  "options": {},
+  "expected": {
+   "carve": "{footer-rows=2 body-rows}\n|= F |= G |\n| x | y |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2245",
+  "clauses": [
+   "C2-M-037",
+   "C2-W-136",
+   "C2-B-187"
+  ],
+  "why": "C2-M-037: `<thead>` is a `table_head`, `<tbody>` a `table_body` and `<tfoot>` a `table_foot`. C2-W-136: A table with a foot and no body whose first foot row has header cells only, with a head or without one, is written with `footer-rows` and an empty `body-rows`, which ends the head above the foot (C2-B-187)",
+  "summary": "a table of only a tfoot of one th row imports as a foot",
+  "kind": "import",
+  "html": "<table><tfoot><tr><th>F</th><th>G</th></tr></tfoot></table>",
+  "options": {},
+  "expected": {
+   "carve": "{footer-rows=1 body-rows}\n|= F |= G |\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2250",
+  "clauses": [
+   "C2-M-037",
+   "C2-W-011"
+  ],
+  "why": "C2-M-037: In such a table each `<th>` with no `scope` in the leading rows of the first `table_body` whose cells are all `<th>` and that stay in it takes the `scope` `col`, the column header HTML makes it; no source spells a `scope`, so the writer reports it (C2-W-011).",
+  "summary": "an unscoped th row below a scope row th row stays in the body, and each of its cells takes scope col, reported",
+  "kind": "import",
+  "html": "<table><tr><th scope=\"row\">A</th><th scope=\"row\">B</th></tr><tr><th>C</th><th>D</th></tr><tr><td>1</td><td>2</td></tr></table>",
+  "options": {},
+  "expected": {
+   "carve": "{body-rows=1 body-header-rows=2}\n| A | B |\n| C | D |\n| 1 | 2 |\n",
+   "diagnostics": [
+    {
+     "code": "field-unspellable",
+     "path": "/children/0/children/0/children/1/children/0/scope",
+     "channel": "render-loss",
+     "severity": "warning"
+    },
+    {
+     "code": "field-unspellable",
+     "path": "/children/0/children/0/children/1/children/1/scope",
+     "channel": "render-loss",
+     "severity": "warning"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2251",
+  "clauses": [
+   "C2-M-037",
+   "C2-T-034"
+  ],
+  "why": "C2-M-037: In such a table each `<th>` with no `scope` in the leading rows of the first `table_body` whose cells are all `<th>` and that stay in it takes the `scope` `col`, the column header HTML makes it; no source spells a `scope`, so the writer reports it (C2-W-011). C2-T-034: Nor does any other `field-unspellable` or `structure-unspellable` entry: the source is the nearest form of C2-W-117, and the file ends with status 0.",
+  "summary": "carve import writes a leading th row whose unscoped cell takes scope col and reports the scope (carve#7524)",
+  "kind": "cli",
+  "files": {
+   "t.html": {
+    "text": "<table><tr><th>A</th><th scope=\"row\">B</th></tr><tr><td>1</td><td>2</td></tr></table>\n"
+   }
+  },
+  "args": [
+   "import",
+   "--from",
+   "html",
+   "t.html"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "{body-rows=1 body-header-rows=1}\n| A | B |\n| 1 | 2 |\n",
+   "stderrCategory": null,
+   "stderrDiagnostics": [
+    {
+     "code": "field-unspellable",
+     "file": "t.html",
+     "severity": "warning"
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-2833",
+   "clauses": [
+    "C2-M-037",
+    "C2-M-039",
+    "C2-W-145"
+   ],
+   "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped. C2-M-039: A `rowspan` of 0 spans to the last row of the cell's HTML row group. C2-W-145: A `rowspan` of n adds one cell `| ^ |` in each of the next n - 1 rows of the cell's group, at the place that puts it in the cell's column, counted as a parse counts the columns of a row with spans (C2-B-172).",
+   "summary": "rowspan zero in an implied body spans its remaining rows after the leading header row moves to the head (carve#7438)",
+   "kind": "import",
+   "html": "<table><tr><th>A</th><th>B</th></tr><tr><td rowspan=\"0\">x</td><td>1</td></tr><tr><td>2</td></tr></table>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "B"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               }
+              ]
+             }
+            ],
+            "rowspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ],
+    "carve": "|= A |= B |\n| x | 1 |\n| ^ | 2 |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2835",
+   "clauses": [
+    "C2-M-037",
+    "C2-M-039",
+    "C2-W-145"
+   ],
+   "why": "C2-M-037: `<thead>` is a `table_head`, `<tbody>` a `table_body` and `<tfoot>` a `table_foot`. C2-M-039: A `rowspan` of 0 spans to the last row of the cell's HTML row group. C2-W-145: A `rowspan` of n adds one cell `| ^ |` in each of the next n - 1 rows of the cell's group, at the place that puts it in the cell's column, counted as a parse counts the columns of a row with spans (C2-B-172).",
+   "summary": "rowspan zero in the thead ends at the last head row and does not enter the body (carve#7438)",
+   "kind": "import",
+   "html": "<table><thead><tr><th rowspan=\"0\">A</th><th>B</th></tr><tr><th>C</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ],
+            "rowspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "B"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "C"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ],
+    "carve": "|= A |= B |\n|= ^ |= C |\n| 1 | 2 |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2836",
+   "clauses": [
+    "C2-M-037",
+    "C2-M-039",
+    "C2-A-093"
+   ],
+   "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped. C2-M-039: Where C2-M-037 moves leading rows of that group into the `table_head`, the span is clamped to the last row of the Carve group that holds the cell and reported with `import-structure-repaired`, like any span that reaches past its group. C2-A-093: A `rowspan` that reaches past the last row of its cell's group, head, body or foot, is refused too, since no span crosses a group (C2-B-174).",
+   "summary": "rowspan zero on a promoted header cell is clamped from three rows to two and reported (carve#7438)",
+   "kind": "import",
+   "html": "<table><tbody><tr><th rowspan=\"0\">A</th><th>B</th></tr><tr><th>C</th></tr><tr><td>1</td><td>2</td></tr></tbody></table>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ],
+            "rowspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "B"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "C"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ],
+    "carve": "|= A |= B |\n|= ^ |= C |\n| 1 | 2 |\n",
+    "diagnostics": [
+     "import-structure-repaired"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2837",
+   "clauses": [
+    "C2-M-037",
+    "C2-M-039",
+    "C2-A-093"
+   ],
+   "why": "C2-M-037: In a table with no `<thead>`, the leading rows of the first `table_body` whose cells are all `<th>` with no `scope` or with `scope` `col` become the `table_head`, also unreported, and a body they leave empty is dropped. C2-M-039: Where C2-M-037 moves leading rows of that group into the `table_head`, the span is clamped to the last row of the Carve group that holds the cell and reported with `import-structure-repaired`, like any span that reaches past its group. C2-A-093: A `rowspan` that reaches past the last row of its cell's group, head, body or foot, is refused too, since no span crosses a group (C2-B-174).",
+   "summary": "rowspan zero on a promoted header cell is clamped to one row, which drops the span, and still reported (carve#7438)",
+   "kind": "import",
+   "html": "<table><tbody><tr><th rowspan=\"0\">A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr></tbody></table>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "B"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ],
+    "carve": "|= A |= B |\n| 1 | 2 |\n",
+    "diagnostics": [
+     "import-structure-repaired"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3340",
+  "clauses": [
+   "C2-M-037",
+   "C2-T-034"
+  ],
+  "why": "C2-T-034: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source. C2-M-037: no source spells a `scope`, so the writer reports it (C2-W-011).",
+  "summary": "carve import --strict-losses still fails the file whose unscoped th takes scope col (carve#7524)",
+  "kind": "cli",
+  "files": {
+   "t.html": {
+    "text": "<table><tr><th>A</th><th scope=\"row\">B</th></tr><tr><td>1</td><td>2</td></tr></table>\n"
+   }
+  },
+  "args": [
+   "import",
+   "--strict-losses",
+   "--from",
+   "html",
+   "t.html"
+  ],
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "",
+   "stderrCategory": "render-loss"
+  },
+  "from": []
+ }
+ ]
+}

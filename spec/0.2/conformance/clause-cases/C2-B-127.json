@@ -1,0 +1,395 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-007",
+   "clauses": [
+    "C2-B-127",
+    "C2-A-066"
+   ],
+   "why": "C2-B-127: Figure groups do not nest: anywhere inside a figure group, also in a quote, a list item or any other container of its body, `figure` with no title and no label gives a plain div with the class `figure` too, and `figure-group-nested` reports it (as in 0.1). C2-A-066: The name of a div opener decides its node type as C2-B-127 and `data/div-names.json` say: an admonition name gives an `admonition` and a directive name a `directive`, each with the name as its `kind`, a figure group a `figure_group`, and every other name, or none, a `div`, with its classes in the order of C2-B-128.",
+   "summary": "a figure div inside a figure group is a plain div",
+   "input": "::: figure\n::: figure\n![a](a.png)\n^ (a) First\n:::\n^ Figure #: Both",
+   "options": {},
+   "expected": {
+    "html": "<figure class=\"carve-figure-group\">\n  <div class=\"figure\">\n    <figure>\n      <img src=\"a.png\" alt=\"a\">\n      <figcaption>(a) First</figcaption>\n    </figure>\n  </div>\n  <p>^ Figure #: Both</p>\n</figure>",
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "image",
+            "src": "a.png",
+            "alt": "a"
+           }
+          ],
+          "role": "image",
+          "caption": {
+           "type": "caption",
+           "children": [
+            {
+             "type": "paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "(a) First"
+              }
+             ]
+            }
+           ]
+          }
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "figure"
+         ]
+        }
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "^ Figure #: Both"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-295",
+   "clauses": [
+    "C2-B-127"
+   ],
+   "why": "C2-B-127: Figure groups do not nest: anywhere inside a figure group, also in a quote, a list item or any other container of its body, `figure` with no title and no label gives a plain div with the class `figure` too, and `figure-group-nested` reports it (as in 0.1).",
+   "summary": "an empty figure div inside a group is an empty plain div",
+   "input": "::: figure\n:::: figure\n::::\n:::",
+   "options": {},
+   "expected": {
+    "html": "<figure class=\"carve-figure-group\">\n  <div class=\"figure\">\n\n  </div>\n</figure>",
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "div",
+        "children": [],
+        "attrs": {
+         "classes": [
+          "figure"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-296",
+   "clauses": [
+    "C2-B-127"
+   ],
+   "why": "C2-B-127: Figure groups do not nest: anywhere inside a figure group, also in a quote, a list item or any other container of its body, `figure` with no title and no label gives a plain div with the class `figure` too, and `figure-group-nested` reports it (as in 0.1).",
+   "summary": "a figure div in a quote inside a group is a plain div",
+   "input": "::: figure\n> ::: figure\n> ![a](a.png)\n> :::\n:::",
+   "options": {},
+   "expected": {
+    "html": "<figure class=\"carve-figure-group\">\n  <blockquote>\n    <div class=\"figure\">\n      <img src=\"a.png\" alt=\"a\">\n    </div>\n  </blockquote>\n</figure>",
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "block_quote",
+        "children": [
+         {
+          "type": "div",
+          "children": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "image",
+              "src": "a.png",
+              "alt": "a"
+             }
+            ],
+            "role": "image"
+           }
+          ],
+          "attrs": {
+           "classes": [
+            "figure"
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-297",
+   "clauses": [
+    "C2-B-127"
+   ],
+   "why": "C2-B-127: Figure groups do not nest: anywhere inside a figure group, also in a quote, a list item or any other container of its body, `figure` with no title and no label gives a plain div with the class `figure` too, and `figure-group-nested` reports it (as in 0.1).",
+   "summary": "a figure div in a list item inside a group is a plain div",
+   "input": "::: figure\n- ::: figure\n  ![a](a.png)\n  :::\n:::",
+   "options": {},
+   "expected": {
+    "html": "<figure class=\"carve-figure-group\">\n  <ul>\n    <li>\n      <div class=\"figure\">\n        <img src=\"a.png\" alt=\"a\">\n      </div>\n    </li>\n  </ul>\n</figure>",
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "list",
+        "marker": {
+         "kind": "bullet",
+         "char": "-"
+        },
+        "spacing": "tight",
+        "children": [
+         {
+          "type": "list_item",
+          "children": [
+           {
+            "type": "div",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "image",
+                "src": "a.png",
+                "alt": "a"
+               }
+              ],
+              "role": "image"
+             }
+            ],
+            "attrs": {
+             "classes": [
+              "figure"
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-298",
+   "clauses": [
+    "C2-B-127"
+   ],
+   "why": "C2-B-127: Figure groups do not nest: anywhere inside a figure group, also in a quote, a list item or any other container of its body, `figure` with no title and no label gives a plain div with the class `figure` too, and `figure-group-nested` reports it (as in 0.1).",
+   "summary": "a figure div in an admonition inside a group is a plain div",
+   "input": "::: figure\n:::: note\n::::: figure\n![a](a.png)\n:::::\n::::\n:::",
+   "options": {},
+   "expected": {
+    "html": "<figure class=\"carve-figure-group\">\n  <aside class=\"admonition note\" aria-label=\"Note\">\n    <div class=\"figure\">\n      <img src=\"a.png\" alt=\"a\">\n    </div>\n  </aside>\n</figure>",
+    "children": [
+     {
+      "type": "figure_group",
+      "children": [
+       {
+        "type": "admonition",
+        "kind": "note",
+        "children": [
+         {
+          "type": "div",
+          "children": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "image",
+              "src": "a.png",
+              "alt": "a"
+             }
+            ],
+            "role": "image"
+           }
+          ],
+          "attrs": {
+           "classes": [
+            "figure"
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-299",
+   "clauses": [
+    "C2-B-127"
+   ],
+   "why": "C2-B-127: Figure groups do not nest: anywhere inside a figure group, also in a quote, a list item or any other container of its body, `figure` with no title and no label gives a plain div with the class `figure` too, and `figure-group-nested` reports it (as in 0.1).",
+   "summary": "a group inside a quote demotes the figure div in it",
+   "input": "> ::: figure\n> :::: figure\n> ::::\n> :::",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <figure class=\"carve-figure-group\">\n    <div class=\"figure\">\n\n    </div>\n  </figure>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "figure_group",
+        "children": [
+         {
+          "type": "div",
+          "children": [],
+          "attrs": {
+           "classes": [
+            "figure"
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-300",
+   "clauses": [
+    "C2-B-127"
+   ],
+   "why": "C2-B-127: Figure groups do not nest: anywhere inside a figure group, also in a quote, a list item or any other container of its body, `figure` with no title and no label gives a plain div with the class `figure` too, and `figure-group-nested` reports it (as in 0.1).",
+   "summary": "after the group closes a figure div is a group again",
+   "input": "::: figure\n:::\n\n::: figure\n:::",
+   "options": {},
+   "expected": {
+    "html": "<figure class=\"carve-figure-group\">\n\n</figure>\n<figure class=\"carve-figure-group\">\n\n</figure>",
+    "children": [
+     {
+      "type": "figure_group",
+      "children": []
+     },
+     {
+      "type": "figure_group",
+      "children": []
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-751",
+   "clauses": [
+    "C2-B-127"
+   ],
+   "why": "C2-B-127: Figure groups do not nest: anywhere inside a figure group, also in a quote, a list item or any other container of its body, `figure` with no title and no label gives a plain div with the class `figure` too, and `figure-group-nested` reports it (as in 0.1).",
+   "summary": "a figure div in a quote inside a figure group",
+   "kind": "lint",
+   "input": "::: figure\n> ::: figure\n> :::\n:::\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "figure-group-nested",
+      "line": 2,
+      "column": 3,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-752",
+   "clauses": [
+    "C2-B-127"
+   ],
+   "why": "C2-B-127: Figure groups do not nest: anywhere inside a figure group, also in a quote, a list item or any other container of its body, `figure` with no title and no label gives a plain div with the class `figure` too, and `figure-group-nested` reports it (as in 0.1).",
+   "summary": "near miss: the outer div is a note",
+   "kind": "lint",
+   "input": "::: note\n> ::: figure\n> :::\n:::\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "figure-group-nested"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1380",
+   "clauses": [
+    "C2-B-127",
+    "C2-B-125"
+   ],
+   "why": "Catalog colon-fence-length-mismatch: inside an open colon container (a div of any name, a line block or a hard-break block) whose innermost opener run has another length C2-B-127: The name of a div decides what it is: ... `references` and `toc` give a directive",
+   "summary": "a three-colon run under an open four-colon directive is reported",
+   "kind": "lint",
+   "input": ":::: references\n:::\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "colon-fence-length-mismatch",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1381",
+   "clauses": [
+    "C2-B-127",
+    "C2-B-125"
+   ],
+   "why": "Catalog colon-fence-length-mismatch: inside an open colon container (a div of any name, a line block or a hard-break block) whose innermost opener run has another length C2-B-125: A bare colon run closes the innermost open div it is long enough for",
+   "summary": "near miss: a three-colon run closes the three-colon directive inside a four-colon div",
+   "kind": "lint",
+   "input": "::::\n::: glossary\n:::\n::::\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "colon-fence-length-mismatch"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

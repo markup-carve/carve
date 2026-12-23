@@ -1,0 +1,89 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1355",
+   "clauses": [
+    "C2-T-050",
+    "C2-T-016"
+   ],
+   "why": "C2-T-050: With `--write` it replaces each file whose fixed source differs from it (C2-T-016), and the entries that remain are its product, as lines or, with `--json`, as a report.",
+   "summary": "fix with write replaces the file",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a **b**\n"
+    }
+   },
+   "args": [
+    "fix",
+    "--write",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "",
+    "filesAfter": {
+     "a.crv": {
+      "text": "a *b*\n"
+     }
+    },
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1356",
+   "clauses": [
+    "C2-T-050"
+   ],
+   "why": "C2-T-050: `--write` without `--fix`, and `--json` with `--fix` but without `--write`, are refused with the category `usage`.",
+   "summary": "lint fix with json but without write is refused",
+   "kind": "cli",
+   "args": [
+    "lint",
+    "--fix",
+    "--json"
+   ],
+   "stdin": "a **b**\n",
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1357",
+   "clauses": [
+    "C2-T-050"
+   ],
+   "why": "C2-T-050: `--write` without `--fix`, and `--json` with `--fix` but without `--write`, are refused with the category `usage`.",
+   "summary": "lint write without fix is refused",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a **b**\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--write",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "a.crv": {
+      "text": "a **b**\n"
+     }
+    }
+   },
+   "from": []
+  }
+ ]
+}

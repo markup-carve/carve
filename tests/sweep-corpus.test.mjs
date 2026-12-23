@@ -87,8 +87,8 @@ test('prune drops only the allow entries of the engine whose cases match again',
 })
 
 test('writer, escape data and conformance changes need the full replay; other changes keep the sample', () => {
-  assert.deepEqual(fullReplayFiles('carve', ['spec/0.2/writer.md', 'spec/0.2/data/escape-contexts.json', 'spec/0.2/conformance/clause-cases.json', 'tests/sweep-corpus/allow.json', 'docs/conformance.md', 'spec/0.2/html.md', 'spec/0.2/data/limits.json']),
-    ['spec/0.2/writer.md', 'spec/0.2/data/escape-contexts.json', 'spec/0.2/conformance/clause-cases.json', 'tests/sweep-corpus/allow.json'])
+  assert.deepEqual(fullReplayFiles('carve', ['spec/0.2/writer.md', 'spec/0.2/data/escape-contexts.json', 'spec/0.2/conformance/clause-cases/C2-B-001.json', 'tests/sweep-corpus/allow.json', 'docs/conformance.md', 'spec/0.2/html.md', 'spec/0.2/data/limits.json']),
+    ['spec/0.2/writer.md', 'spec/0.2/data/escape-contexts.json', 'spec/0.2/conformance/clause-cases/C2-B-001.json', 'tests/sweep-corpus/allow.json'])
   assert.deepEqual(fullReplayFiles('js', ['src/write-blocks.ts', 'src/format.ts', 'spec', 'data/escape-contexts.json', 'src/html.ts', 'src/formatting.ts', 'data/limits.json']),
     ['src/write-blocks.ts', 'src/format.ts', 'spec', 'data/escape-contexts.json'])
   assert.deepEqual(fullReplayFiles('php', ['src/Writer/Blocks.php', 'spec/conformance/writer-escape-tables.json', 'src/Html/Escape.php', 'tests/WriterTest.php']),

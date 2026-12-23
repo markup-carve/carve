@@ -1,0 +1,144 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-043",
+   "clauses": [
+    "C2-B-015",
+    "C2-B-228"
+   ],
+   "why": "C2-B-015: A marker left of every open list continues the outermost open list when its marker matches under C2-B-049 and the container that holds that list owns the line (C2-B-025); otherwise it closes the open lists and opens a new one, whatever its value, in the innermost container that owns the line (C2-B-228).",
+   "summary": "list marker at column 0 closes footnote list",
+   "input": "[^n]: note\n  - one\n- x",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>x</li>\n</ul>",
+    "children": [
+     {
+      "type": "footnote",
+      "key": "n",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "note"
+         }
+        ]
+       },
+       {
+        "type": "list",
+        "marker": {
+         "kind": "bullet",
+         "char": "-"
+        },
+        "spacing": "tight",
+        "children": [
+         {
+          "type": "list_item",
+          "children": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "one"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "php:R8"
+   ]
+  },
+  {
+   "id": "CC-2134",
+   "clauses": [
+    "C2-B-015",
+    "C2-B-234",
+    "C2-B-024"
+   ],
+   "why": "C2-B-015: A marker indented past an item's, description's or footnote body's marker (inside a div, one opened in the div, C2-B-235), and not between the columns of two open lists (C2-B-055), opens a nested list without a blank line only when it is a bullet, a bare dot or an ordered marker of value 1.",
+   "summary": "near miss: an ordered marker of another value indented past the term mark in an item stays term text",
+   "kind": "render",
+   "input": "- :: t\n     2. x\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <dl>\n      <dt>t\n2. x</dt>\n    </dl>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "definition_list",
+          "children": [
+           {
+            "type": "definition_term",
+            "children": [
+             {
+              "type": "text",
+              "value": "t"
+             },
+             {
+              "type": "soft_break"
+             },
+             {
+              "type": "text",
+              "value": "2. x"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1319",
+   "clauses": [
+    "C2-T-043"
+   ],
+   "why": "C2-T-043: a list of operations that, applied in order by `applyPatch` to the first tree, give a tree whose JSON value is that of the second.",
+   "summary": "the patch of a changed word gives the second tree",
+   "kind": "diff",
+   "input": "a b\n",
+   "inputAfter": "a c\n",
+   "options": {},
+   "expected": {
+    "applies": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1320",
+   "clauses": [
+    "C2-T-043"
+   ],
+   "why": "C2-T-043: a list of operations that, applied in order by `applyPatch` to the first tree, give a tree whose JSON value is that of the second.",
+   "summary": "the patch of an added paragraph gives the second tree",
+   "kind": "diff",
+   "input": "a\n",
+   "inputAfter": "a\n\nb\n",
+   "options": {},
+   "expected": {
+    "applies": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1321",
+   "clauses": [
+    "C2-T-043"
+   ],
+   "why": "C2-T-043: a list of operations that, applied in order by `applyPatch` to the first tree, give a tree whose JSON value is that of the second.",
+   "summary": "the patch of a removed paragraph gives the second tree",
+   "kind": "diff",
+   "input": "a\n\nb\n",
+   "inputAfter": "b\n",
+   "options": {},
+   "expected": {
+    "applies": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1322",
+   "clauses": [
+    "C2-T-043"
+   ],
+   "why": "C2-T-043: a list of operations that, applied in order by `applyPatch` to the first tree, give a tree whose JSON value is that of the second.",
+   "summary": "the patch of emphasis that becomes strong gives the second tree",
+   "kind": "diff",
+   "input": "Some /it/ text.\n",
+   "inputAfter": "Some *it* text.\n",
+   "options": {},
+   "expected": {
+    "applies": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1323",
+   "clauses": [
+    "C2-T-043"
+   ],
+   "why": "C2-T-043: a list of operations that, applied in order by `applyPatch` to the first tree, give a tree whose JSON value is that of the second.",
+   "summary": "the patch of a heading level gives the second tree",
+   "kind": "diff",
+   "input": "= T\n",
+   "inputAfter": "== T\n",
+   "options": {},
+   "expected": {
+    "applies": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1324",
+   "clauses": [
+    "C2-T-043"
+   ],
+   "why": "C2-T-043: Two trees whose JSON values are equal give the empty list.",
+   "summary": "two equal trees give the empty patch",
+   "kind": "diff",
+   "input": "a\n",
+   "inputAfter": "a\n",
+   "options": {},
+   "expected": {
+    "applies": true,
+    "patch": []
+   },
+   "from": []
+  }
+ ]
+}

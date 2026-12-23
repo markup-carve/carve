@@ -1,0 +1,69 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-051",
+   "clauses": [
+    "C2-H-051",
+    "C2-H-053"
+   ],
+   "why": "C2-H-051: The carrier is written for no other raw span: with `rawHtml` on a raw span with the format `html` is verbatim (C2-H-053), and a raw span in any other format renders nothing (C2-H-054), also under `roundtrip`.",
+   "summary": "raw html span verbatim under roundtrip with rawHtml on",
+   "input": "`<b>x</b>`{=html}",
+   "options": {
+    "roundtrip": true,
+    "rawHtml": true
+   },
+   "expected": {
+    "html": "<p><b>x</b></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "raw_inline",
+        "format": "html",
+        "value": "<b>x</b>"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:C-2-on"
+   ]
+  },
+  {
+   "id": "CC-052",
+   "clauses": [
+    "C2-H-051",
+    "C2-H-054"
+   ],
+   "why": "C2-H-051: The carrier is written for no other raw span: with `rawHtml` on a raw span with the format `html` is verbatim (C2-H-053), and a raw span in any other format renders nothing (C2-H-054), also under `roundtrip`.",
+   "summary": "latex raw span dropped under roundtrip",
+   "input": "`x`{=latex}",
+   "options": {
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<p></p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "raw_inline",
+        "format": "latex",
+        "value": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:C-2-latex"
+   ]
+  }
+ ]
+}

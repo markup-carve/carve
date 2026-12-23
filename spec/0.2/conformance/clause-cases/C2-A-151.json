@@ -1,0 +1,160 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8323",
+   "clauses": [
+    "C2-A-151",
+    "C2-A-154"
+   ],
+   "why": "C2-A-151: A span ends directly after the last source character the construct owns.",
+   "summary": "Trailing blanks leave the lazy comment inside the line block and its list (carve#8366)",
+   "kind": "parse",
+   "input": "- ::: |\n }\n%%\n\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "pos": {
+               "endColumn": 3,
+               "endLine": 2,
+               "endOffset": 10,
+               "startColumn": 2,
+               "startLine": 2,
+               "startOffset": 9
+              },
+              "type": "text",
+              "value": "}"
+             },
+             {
+              "form": "line",
+              "pos": {
+               "endColumn": 3,
+               "endLine": 3,
+               "endOffset": 13,
+               "startColumn": 1,
+               "startLine": 3,
+               "startOffset": 11
+              },
+              "type": "comment",
+              "value": ""
+             }
+            ],
+            "pos": {
+             "endColumn": 3,
+             "endLine": 3,
+             "endOffset": 13,
+             "startColumn": 2,
+             "startLine": 2,
+             "startOffset": 9
+            },
+            "type": "line"
+           }
+          ],
+          "pos": {
+           "endColumn": 3,
+           "endLine": 3,
+           "endOffset": 13,
+           "startColumn": 3,
+           "startLine": 1,
+           "startOffset": 2
+          },
+          "type": "line_block"
+         }
+        ],
+        "pos": {
+         "endColumn": 3,
+         "endLine": 3,
+         "endOffset": 13,
+         "startColumn": 1,
+         "startLine": 1,
+         "startOffset": 0
+        },
+        "type": "list_item"
+       }
+      ],
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "pos": {
+       "endColumn": 3,
+       "endLine": 3,
+       "endOffset": 13,
+       "startColumn": 1,
+       "startLine": 1,
+       "startOffset": 0
+      },
+      "spacing": "tight",
+      "type": "list"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8695",
+   "clauses": [
+    "C2-A-151"
+   ],
+   "why": "C2-A-151: Inside a content they belong to the node that drops them (C2-I-002), on the last line of the content as on the others",
+   "summary": "a line comment holds the space before the closing bracket of a leaf extension (carve-js#6726)",
+   "kind": "parse",
+   "input": "::foo[a %% b ]\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "leaf_extension",
+      "name": "foo",
+      "children": [
+       {
+        "type": "text",
+        "value": "a",
+        "pos": {
+         "startLine": 1,
+         "endLine": 1,
+         "startColumn": 7,
+         "endColumn": 8,
+         "startOffset": 6,
+         "endOffset": 7
+        }
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "b",
+        "pos": {
+         "startLine": 1,
+         "endLine": 1,
+         "startColumn": 8,
+         "endColumn": 14,
+         "startOffset": 7,
+         "endOffset": 13
+        }
+       }
+      ],
+      "pos": {
+       "startLine": 1,
+       "endLine": 1,
+       "startColumn": 1,
+       "endColumn": 15,
+       "startOffset": 0,
+       "endOffset": 14
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1408",
+   "clauses": ["C2-B-003", "C2-B-004", "C2-B-027"],
+   "why": "C2-B-003: Columns count code points from 0, starting after the quote marks of the open quotes: column 0 of quoted content is the column directly behind the innermost quote mark and its one space. C2-B-004: A leading tab advances the column to the next multiple of 4, for counting only: the bytes are kept as written, also in code.",
+   "summary": "a tab before a quote mark does not overindent a term in the quoted item",
+   "kind": "lint",
+   "input": "> i) :::\n\t>   :: term\n",
+   "options": {},
+   "expected": {
+    "notReported": ["list-item-block-overindented"]
+   },
+   "from": []
+  },
+  {
+ "id": "CC-1411",
+ "clauses": [
+  "C2-B-003",
+  "C2-B-025"
+ ],
+ "why": "C2-B-003: Columns count code points from 0, starting after the quote marks of the open quotes",
+ "summary": "indent before a quote mark does not overindent its item block",
+ "kind": "lint",
+ "input": "> - a\n>\n  >   # H\n",
+ "options": {},
+ "expected": {
+  "notReported": [
+   "list-item-block-overindented"
+  ]
+ },
+ "from": []
+}
+ ]
+}

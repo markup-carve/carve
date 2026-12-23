@@ -1,11 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { readerChecks } from '../scripts/lib/spec2-reader.mjs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
-const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
-const byId = new Map(JSON.parse(read('../spec/0.2/conformance/clause-cases.json')).cases.map((entry) => [entry.id, entry]))
+const byId = new Map(readClauseCases().map((entry) => [entry.id, entry]))
 const readerProblems = readerChecks(fileURLToPath(new URL('../spec/0.2', import.meta.url)))
 
 test('decodeTree of an envelope lifts the envelope-only declarations onto the root (carve#6888)', () => {

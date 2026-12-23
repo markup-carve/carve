@@ -1,0 +1,270 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-3494",
+  "clauses": [
+   "C2-B-249",
+   "C2-B-250"
+  ],
+  "why": "C2-B-249: A member line whose virtual reading places it in the target or its descendant also belongs to the region. C2-B-250: Every other line ends the region: a blank line outside an open body, a sibling block in the host, or a line that closes the target without belonging to it.",
+  "summary": "a marker of the target list's own kind adds an item to the target and stays in the region (carve#7921)",
+  "kind": "render",
+  "input": "- a\n+\n1. b\n2. c\n",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>a\n    <ol>\n      <li>b</li>\n      <li>c</li>\n    </ol>\n  </li>\n</ul>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3497",
+  "clauses": [
+   "C2-B-249",
+   "C2-B-250"
+  ],
+  "why": "C2-B-249: A member line whose virtual reading places it in the target or its descendant also belongs to the region. C2-B-250: Every other line ends the region: a blank line outside an open body, a sibling block in the host, or a line that closes the target without belonging to it.",
+  "summary": "a line of quote marks reads as a blank line of the target quote and stays in the region (carve#7921)",
+  "kind": "render",
+  "input": "- a\n+\n> q\n>\n",
+  "options": {},
+  "expected": {
+   "html": "<ul>\n  <li>a\n    <blockquote><p>q</p></blockquote>\n  </li>\n</ul>"
+  },
+  "from": []
+ },
+  {
+   "id": "CC-8394",
+   "clauses": [
+    "C2-B-249"
+   ],
+   "why": "C2-B-249: A member line whose virtual reading places it in the target or its descendant also belongs to the region.",
+   "summary": "a description line stays with its term in a description list attached by a marker-line plus (carve-php#7581)",
+   "kind": "render",
+   "input": "- +\n:: x\n: y\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <dl>\n      <dt>x</dt>\n      <dd>y</dd>\n    </dl>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8471",
+   "clauses": [
+    "C2-B-249"
+   ],
+   "why": "C2-B-249: A member line whose virtual reading places it in the target or its descendant also belongs to the region.",
+   "summary": "a lazy line of an attached line block keeps its own space (carve#8475)",
+   "kind": "render",
+   "input": "- +\n> ::: |\n> q\n : i\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <blockquote>\n      <div class=\"line-block\">\n        <p>q<br>\n&nbsp;: i</p>\n      </div>\n    </blockquote>\n  </li>\n</ul>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8580",
+   "clauses": [
+    "C2-B-249",
+    "C2-B-253"
+   ],
+   "why": "C2-B-249: A caption of the target and its continuation lines belong to the region (C2-B-146).",
+   "summary": "the caption of a quote below a plus stays in the region when the last block in the quote has a caption (carve-rs#6161)",
+   "input": "- a\n+\n> | a |\n> ^ i\n^ c\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <figure>\n      <blockquote>\n        <table>\n          <caption>i</caption>\n          <tbody>\n            <tr><td>a</td></tr>\n          </tbody>\n        </table>\n      </blockquote>\n      <figcaption>c</figcaption>\n    </figure>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         },
+         {
+          "type": "block_quote",
+          "children": [
+           {
+            "type": "table",
+            "columns": [
+             {
+              "type": "table_column"
+             }
+            ],
+            "children": [
+             {
+              "type": "table_body",
+              "children": [
+               {
+                "type": "table_row",
+                "children": [
+                 {
+                  "type": "table_cell",
+                  "header": false,
+                  "children": [
+                   {
+                    "type": "cell_paragraph",
+                    "children": [
+                     {
+                      "type": "text",
+                      "value": "a"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ],
+            "caption": {
+             "type": "caption",
+             "children": [
+              {
+               "type": "paragraph",
+               "children": [
+                {
+                 "type": "text",
+                 "value": "i"
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ],
+          "caption": {
+           "type": "caption",
+           "children": [
+            {
+             "type": "paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "c"
+              }
+             ]
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8581",
+   "clauses": [
+    "C2-B-249",
+    "C2-B-250"
+   ],
+   "why": "C2-B-249: A caption of the target and its continuation lines belong to the region (C2-B-146). C2-B-250: Every other line ends the region: a blank line outside an open body, a sibling block in the host, or a line that closes the target without belonging to it.",
+   "summary": "a second caption behind the caption of the target quote ends the plus region (carve-rs#6161)",
+   "input": "- a\n+\n> - x\n^ c\n^ d\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <figure>\n      <blockquote>\n        <ul>\n          <li>x</li>\n        </ul>\n      </blockquote>\n      <figcaption>c</figcaption>\n    </figure>\n  </li>\n</ul>\n<p>^ d</p>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         },
+         {
+          "type": "block_quote",
+          "children": [
+           {
+            "type": "list",
+            "marker": {
+             "char": "-",
+             "kind": "bullet"
+            },
+            "spacing": "tight",
+            "children": [
+             {
+              "type": "list_item",
+              "children": [
+               {
+                "type": "paragraph",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "x"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "caption": {
+           "type": "caption",
+           "children": [
+            {
+             "type": "paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "c"
+              }
+             ]
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^ d"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

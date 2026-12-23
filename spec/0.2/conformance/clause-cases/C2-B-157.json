@@ -1,0 +1,40 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1864",
+   "clauses": [
+    "C2-B-157",
+    "C2-B-234"
+   ],
+   "why": "C2-B-157: A block image stays a paragraph while its lines are read, and the paragraph is promoted when it closes as exactly one block image line (C2-B-197).",
+   "summary": "a block image line followed by unindented prose stays one paragraph",
+   "input": "![a](a.png)\nNext prose.\n",
+   "options": {},
+   "expected": {
+    "html": "<p><img src=\"a.png\" alt=\"a\">\nNext prose.</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "a.png",
+        "alt": "a"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "Next prose."
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

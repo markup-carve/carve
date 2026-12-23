@@ -1,0 +1,191 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-033",
+   "clauses": [
+    "C2-B-172",
+    "C2-B-174",
+    "C2-B-187"
+   ],
+   "why": "C2-B-172: A `<` in the first column, a `<` whose left cell is covered by a row span from above, a `^` in the first row of its group and a `^` below a cell that spans more than one column join nothing (C2-B-173): in `|a|<|` above `|^|b|`, the `^` is the text of its cell.",
+   "summary": "span mark at first row of body and foot",
+   "input": "{footer-rows=1}\n|=|^|\n| 1 | 2 |\n| ^ | 3 |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><th scope=\"row\"></th><td>^</td></tr>\n    <tr><td>1</td><td>2</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td>^</td><td>3</td></tr>\n  </tfoot>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": []
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "^"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_foot",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "^"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "3"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:S7",
+    "php:S7"
+   ]
+  },
+  {
+   "id": "CC-835",
+   "clauses": [
+    "C2-B-172",
+    "C2-B-173"
+   ],
+   "why": "C2-B-172: A `<` in the first column, a `<` whose left cell is covered by a row span from above, a `^` in the first row of its group and a `^` below a cell that spans more than one column join nothing (C2-B-173) C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it.",
+   "summary": "a column span mark in the first column is reported at its cell",
+   "kind": "lint",
+   "input": "| < |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-span-marker-blocked",
+      "line": 1,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-836",
+   "clauses": [
+    "C2-B-172"
+   ],
+   "why": "C2-B-172: A cell that holds only a span mark, `<` or `^`, joins the cell to its left or the cell above when that cell stands in the same group of the table (C2-B-174).",
+   "summary": "a column span mark with a cell to its left joins and is not reported",
+   "kind": "lint",
+   "input": "| a | < |\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "table-span-marker-blocked"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

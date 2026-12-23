@@ -1,0 +1,34 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2917",
+   "clauses": [
+    "C2-H-192"
+   ],
+   "why": "C2-H-192: A later element is still read as a reference with the key, so it resolves through that definition: its own `href` and `title` are not read.",
+   "summary": "a later HTML reference does not read its own destination (carve#7510)",
+   "kind": "import",
+   "html": "<p><a href=\"/u\" data-carve-ref=\"r\">a</a> <a href=\"/v\" data-carve-ref=\"r\">b</a> <a href=\"\" data-carve-ref=\"r\">c</a></p>",
+   "options": {},
+   "expected": {
+    "carve": "[a][r] [b][r] [c][r]\n\n[r]: /u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3286",
+  "clauses": ["C2-H-192", "C2-H-186", "C2-M-009"],
+  "why": "C2-H-192: The first element decides the definition. C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+  "summary": "a later element whose definition attributes carrier differs from the first element of its key is read without it (carve#7441)",
+  "kind": "import",
+  "html": "<p><a href=\"/u\" data-carve-ref=\"b\" data-carve-ref-attrs=\"{.c}\" class=\"c\">x</a> <a href=\"/u\" data-carve-ref=\"b\" data-carve-ref-attrs=\"{.d}\" class=\"d\">y</a></p>",
+  "options": {},
+  "expected": {"children": [{"type": "paragraph", "children": [{"type": "link", "children": [{"type": "text", "value": "x"}], "href": "/u", "key": "b", "namespace": "link", "refForm": "full"}, {"type": "text", "value": " "}, {"type": "link", "children": [{"type": "text", "value": "y"}], "href": "/u", "key": "b", "namespace": "link", "refForm": "full", "attrs": {"classes": ["d"]}}]}, {"type": "link_reference_definition", "key": "b", "namespace": "link", "href": "/u", "attrs": {"classes": ["c"]}}], "carve": "[x][b] [y][b]{.d}\n\n{.c}\n[b]: /u\n", "diagnostics": [{"code": "import-carrier-ignored", "channel": "render-loss", "severity": "warning", "line": 1, "column": 80}], "diagnosticsComplete": true},
+  "from": []
+ }
+ ]
+}

@@ -1,0 +1,485 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-082",
+   "clauses": [
+    "C2-B-182",
+    "C2-B-213"
+   ],
+   "why": "C2-B-182: In place of the horizontal mark, `?` sets no horizontal alignment; it stands only before a vertical mark, so `{?v}` sets the vertical axis alone.",
+   "summary": "vertical mark with the header mark and attributes",
+   "input": "|={?v .c #i} A |\n| a |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <thead>\n    <tr><th scope=\"col\" id=\"i\" class=\"c\" style=\"vertical-align: bottom;\">A</th></tr>\n  </thead>\n  <tbody>\n    <tr><td style=\"vertical-align: bottom;\">a</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column",
+        "resolvedValign": "bottom"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ],
+            "valign": "bottom",
+            "attrs": {
+             "id": "i",
+             "classes": [
+              "c"
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-083",
+   "clauses": [
+    "C2-B-182",
+    "C2-B-171"
+   ],
+   "why": "C2-B-182: A vertical mark with no horizontal mark or `?` before it is no mark: `{^}` is no attribute block, and `{v}` holds the bare key `v`.",
+   "summary": "a lone vertical mark is cell text",
+   "input": "|={^} a |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">{^} a</th></tr>\n  </thead>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "{^} a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-084",
+   "clauses": [
+    "C2-B-182"
+   ],
+   "why": "C2-B-182: The character directly after the horizontal mark or `?` is the vertical mark whenever it is one of the three, so `{>v}` is right and bottom",
+   "summary": "v after a horizontal mark is the vertical mark, not a key",
+   "input": "| a |{>vx} b |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a</td><td x=\"\" style=\"text-align: right; vertical-align: bottom;\">b</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ],
+            "align": "right",
+            "valign": "bottom",
+            "attrs": {
+             "keyValues": [
+              [
+               "x",
+               ""
+              ]
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-244",
+   "clauses": [
+    "C2-B-182"
+   ],
+   "why": "C2-B-182: A part may follow the marks directly, with no space between: `|{>.c} a |` is right with the class `c`, and `|{>^.c} a |` right and top with the class `c`.",
+   "summary": "a class glued to the horizontal mark applies with the mark",
+   "input": "|{>.c} a |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td class=\"c\" style=\"text-align: right;\">a</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ],
+            "align": "right",
+            "attrs": {
+             "classes": [
+              "c"
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-245",
+   "clauses": [
+    "C2-B-182"
+   ],
+   "why": "C2-B-182: A bare key that starts with `v` stands after a space behind the marks: `{> vx}` is right with the bare key `vx`.",
+   "summary": "a space keeps a bare key that starts with v from being the vertical mark",
+   "input": "| a |{> vx} b |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a</td><td vx=\"\" style=\"text-align: right;\">b</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ],
+            "align": "right",
+            "attrs": {
+             "keyValues": [
+              [
+               "vx",
+               ""
+              ]
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-248",
+   "clauses": [
+    "C2-B-182",
+    "C2-B-171",
+    "C2-B-093"
+   ],
+   "why": "C2-B-182: The marks stand only at the start of the first block of the run of glued blocks (C2-B-171, C2-B-093); every later block is read by the attribute grammar alone, and the first one that is no valid attribute block ends the run, so it and what follows are the cell's text.",
+   "summary": "a vertical mark in the second glued block is no mark and starts the cell text",
+   "input": "|{>}{^} a |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td style=\"text-align: right;\">{^} a</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "{^} a"
+               }
+              ]
+             }
+            ],
+            "align": "right"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-249",
+   "clauses": [
+    "C2-B-182",
+    "C2-B-171"
+   ],
+   "why": "C2-B-182: The marks stand only at the start of the first block of the run of glued blocks (C2-B-171, C2-B-093); every later block is read by the attribute grammar alone, and the first one that is no valid attribute block ends the run, so it and what follows are the cell's text.",
+   "summary": "a horizontal mark in a later glued block is no mark and starts the cell text",
+   "input": "|{.a}{>} a |",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td class=\"a\">{&gt;} a</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "{>} a"
+               }
+              ]
+             }
+            ],
+            "attrs": {
+             "classes": [
+              "a"
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8350",
+   "clauses": [
+    "C2-B-182",
+    "C2-B-171",
+    "C2-I-028"
+   ],
+   "why": "C2-B-182: A part may follow the marks directly, with no space between: `|{>.c} a |` is right with the class `c`, and `|{>^.c} a |` right and top with the class `c`.",
+   "summary": "Cell alignment excludes a trailing tab (carve-js#6686)",
+   "kind": "render",
+   "input": "|{>\t}|",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>{&gt;\t}</td></tr>\n  </tbody>\n</table>"
+   },
+   "from": []
+  }
+ ]
+}

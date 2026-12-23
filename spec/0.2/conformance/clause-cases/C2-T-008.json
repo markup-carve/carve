@@ -1,0 +1,288 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-522",
+   "clauses": [
+    "C2-T-008"
+   ],
+   "why": "C2-T-008: A flag that the table of its command does not list is refused with the category `usage`, unless the engine offers it as a further flag (C2-T-003).",
+   "summary": "an unknown flag is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--bogus",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-523",
+   "clauses": [
+    "C2-T-008"
+   ],
+   "why": "C2-T-008: A flag that the table of its command does not list is refused with the category `usage`, unless the engine offers it as a further flag (C2-T-003).",
+   "summary": "a flag of fmt given to render is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--check",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-524",
+   "clauses": [
+    "C2-T-008"
+   ],
+   "why": "C2-T-008: `--` ends the flags, and every argument after it is a file.",
+   "summary": "an argument after the double hyphen is a file even when it starts with hyphens",
+   "kind": "cli",
+   "files": {
+    "--a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--",
+    "--a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-525",
+   "clauses": [
+    "C2-T-008"
+   ],
+   "why": "C2-T-008: A flag is `--name value` or `--name=value`.",
+   "summary": "a flag value glued with an equals sign",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--heading-ids=off",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-526",
+   "clauses": [
+    "C2-T-008"
+   ],
+   "why": "C2-T-008: A flag is `--name value` or `--name=value`.",
+   "summary": "a flag value as the next argument",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--profile",
+    "minimal",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-527",
+   "clauses": [
+    "C2-T-008",
+    "C2-T-009",
+    "C2-T-019"
+   ],
+   "why": "C2-T-008: `--no-name` turns it off. C2-T-009: A flag given twice takes its last value",
+   "summary": "no-json after json turns the report off and lint writes lines",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a **b** c\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--json",
+    "--no-json",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdoutDiagnostics": [
+     {
+      "code": "markdown-strong-double-star",
+      "file": "a.crv",
+      "line": 1,
+      "column": 3,
+      "severity": "warning"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1541",
+   "clauses": [
+    "C2-T-008",
+    "C2-H-208"
+   ],
+   "why": "C2-T-008: A flag that the table of its command does not list is refused with the category `usage`, unless the engine offers it as a further flag (C2-T-003).",
+   "summary": "ast does not take --heading-shift",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "= A\n"
+    }
+   },
+   "args": [
+    "ast",
+    "--heading-shift=1",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2941",
+   "clauses": [
+    "C2-T-008"
+   ],
+   "why": "C2-T-008: A flag that the table of its command does not list is refused with the category `usage`, unless the engine offers it as a further flag (C2-T-003).",
+   "summary": "carve-php#6538: fmt does not take --rules",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "x <b> y\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "--rules",
+    "{\"bare-html-tag\":\"off\"}",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2942",
+   "clauses": [
+    "C2-T-008"
+   ],
+   "why": "C2-T-008: A flag that the table of its command does not list is refused with the category `usage`, unless the engine offers it as a further flag (C2-T-003).",
+   "summary": "carve-php#6538: lint does not take --url-policy",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "x <b> y\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--url-policy",
+    "{}",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3410",
+  "clauses": [
+   "C2-T-008",
+   "C2-T-081"
+  ],
+  "why": "C2-T-008: `-h` is `--help` and `-V` is `--version`, on every command.",
+  "summary": "-V writes the version line and exits with status 0",
+  "kind": "cli",
+  "args": [
+   "-V"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-3411",
+  "clauses": [
+   "C2-T-008"
+  ],
+  "why": "C2-T-008: `-h` is `--help` and `-V` is `--version`, on every command.",
+  "summary": "-h on lint writes the usage and exits with status 0",
+  "kind": "cli",
+  "args": [
+   "lint",
+   "-h"
+  ],
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stderrCategory": null
+  },
+  "from": []
+ }
+ ]
+}

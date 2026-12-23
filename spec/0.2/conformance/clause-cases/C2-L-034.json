@@ -1,0 +1,53 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-405",
+   "clauses": [
+    "C2-L-034",
+    "C2-W-080"
+   ],
+   "why": "C2-L-034: A div with the class `hardbreaks` is written with the hard-break opener when every line break inside it is a `hard_break` and `hardbreaks` is the last of its classes C2-W-080: inside a hard-break block written with its opener, a hard break is written as the bare line ending",
+   "summary": "a hard-break div with no sidecar is written with the opener",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "attrs": {
+       "classes": [
+        "hardbreaks"
+       ]
+      },
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "hard_break"
+         },
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: \\\na\nb\n:::\n"
+   },
+   "from": []
+  }
+ ]
+}

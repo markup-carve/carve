@@ -1,0 +1,44 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-022",
+   "clauses": [
+    "C2-I-033",
+    "C2-B-090"
+   ],
+   "why": "C2-I-033: A quoted value stands in `\"` or `'`.",
+   "summary": "single-quoted value holding double quote",
+   "input": "{x='\"'}\na",
+   "options": {},
+   "expected": {
+    "html": "<p x=\"&quot;\">a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "x",
+         "\""
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "from": [
+    "js:P3",
+    "php:P3",
+    "rs:P3"
+   ]
+  }
+ ]
+}

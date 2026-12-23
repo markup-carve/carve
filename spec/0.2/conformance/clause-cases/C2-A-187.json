@@ -1,0 +1,38 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-353",
+   "clauses": [
+    "C2-A-187"
+   ],
+   "why": "C2-A-187: The bracket label of a div, an admonition, a directive and a code block is the string `groupLabel`, the text between the brackets as written, with no inline parsing: in `::: tip [Tab *x*]` it is `Tab *x*`. In 0.1 the label was inline content.",
+   "summary": "group label stays raw text",
+   "input": "::: tip [Tab *x*]\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<aside class=\"admonition tip\" aria-label=\"Tip\">\n  <p class=\"div-label\">Tab *x*</p>\n  <p>a</p>\n</aside>",
+    "children": [
+     {
+      "type": "admonition",
+      "kind": "tip",
+      "groupLabel": "Tab *x*",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1363",
+   "clauses": [
+    "C2-T-052",
+    "C2-T-009"
+   ],
+   "why": "C2-T-052: `lint --ignore` takes a file and drops every entry whose `file` (C2-N-063) is that id, and every entry of an entry file whose name as given (C2-T-013) is that value.",
+   "summary": "lint ignore drops the entries of the named entry file",
+   "kind": "cli",
+   "files": {
+    "i.crv": {
+     "text": "x **y**\n"
+    },
+    "s.crv": {
+     "text": "a **b**\n"
+    }
+   },
+   "args": [
+    "lint",
+    "--ignore",
+    "i.crv",
+    "i.crv",
+    "s.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdoutDiagnostics": [
+     {
+      "code": "markdown-strong-double-star",
+      "file": "s.crv",
+      "line": 1,
+      "column": 3
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

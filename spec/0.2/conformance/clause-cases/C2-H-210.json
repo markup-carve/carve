@@ -1,0 +1,162 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-2188",
+  "clauses": [
+   "C2-H-210",
+   "C2-I-062"
+  ],
+  "why": "C2-H-210: On `<ins>` and `<del>`, `author` is written as `data-author`, and `datetime` and `cite`, which are HTML attributes of these elements, are written as they are.",
+  "summary": "a replacement annotated with author and datetime on both nodes: author is data-author, datetime stays native",
+  "kind": "render",
+  "input": "The fee is {-10-}{author=Ann datetime=2026-11-20T10:00Z}{+12+}{author=Ann datetime=2026-11-20T10:00Z} euros.\n",
+  "options": {},
+  "expected": {
+   "html": "<p>The fee is <del data-author=\"Ann\" datetime=\"2026-11-20T10:00Z\">10</del><ins data-author=\"Ann\" datetime=\"2026-11-20T10:00Z\">12</ins> euros.</p>",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "The fee is "
+      },
+      {
+       "type": "delete",
+       "children": [
+        {
+         "type": "text",
+         "value": "10"
+        }
+       ],
+       "attrs": {
+        "keyValues": [
+         [
+          "author",
+          "Ann"
+         ],
+         [
+          "datetime",
+          "2026-11-20T10:00Z"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "insert",
+       "children": [
+        {
+         "type": "text",
+         "value": "12"
+        }
+       ],
+       "attrs": {
+        "keyValues": [
+         [
+          "author",
+          "Ann"
+         ],
+         [
+          "datetime",
+          "2026-11-20T10:00Z"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "value": " euros."
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2194",
+  "clauses": [
+   "C2-H-210",
+   "C2-H-013"
+  ],
+  "why": "C2-H-210: An authored `data-author` or `data-datetime` wins over the derived one, which is then not written (C2-H-013).",
+  "summary": "an authored data-author wins over the one author derives",
+  "kind": "render",
+  "input": "{+x+}{author=Ann data-author=Bob}\n",
+  "options": {},
+  "expected": {
+   "html": "<p><ins data-author=\"Bob\">x</ins></p>",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "insert",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ],
+       "attrs": {
+        "keyValues": [
+         [
+          "author",
+          "Ann"
+         ],
+         [
+          "data-author",
+          "Bob"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-2195",
+  "clauses": [
+   "C2-H-210"
+  ],
+  "why": "C2-H-210: On every other node they are ordinary attributes.",
+  "summary": "control: author on a span is an ordinary attribute",
+  "kind": "render",
+  "input": "[x]{author=Ann}\n",
+  "options": {},
+  "expected": {
+   "html": "<p><span author=\"Ann\">x</span></p>",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "span",
+       "children": [
+        {
+         "type": "text",
+         "value": "x"
+        }
+       ],
+       "attrs": {
+        "keyValues": [
+         [
+          "author",
+          "Ann"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-1619",
+  "clauses": [
+   "C2-I-066",
+   "C2-H-088",
+   "C2-H-089"
+  ],
+  "why": "Catalog broken-fragment-link: a link whose destination starts with `#`",
+  "summary": "footnote and note mark ids are rendered fragment targets",
+  "kind": "lint",
+  "input": "Text[^n].\n\n[^n]: note\n\n[x](#fn1) [y](#fnref1)\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "broken-fragment-link"
+   ]
+  },
+  "from": []
+ },
+  {
+  "id": "CC-1627",
+  "clauses": [
+   "C2-I-066",
+   "C2-W-139"
+  ],
+  "why": "Catalog broken-fragment-link: a link whose destination starts with `#` and whose fragment, the part before any `:~:` and tested both as written and percent-decoded",
+  "summary": "normalization-only fragment miss gets generic advice",
+  "kind": "lint",
+  "input": "{id=\"Café\"}\n# H\n\n[x](#Café)\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "broken-fragment-link",
+     "messageWhen": "no rendered id differs only in case from either the fragment as written or percent-decoded"
+    }
+   ]
+  },
+  "from": []
+ }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-493",
+   "clauses": [
+    "C2-A-167",
+    "C2-A-058"
+   ],
+   "why": "C2-A-167: Where this document says a reader refuses, it fails with a typed, documented error that names what was wrong and the path of the node. C2-A-058: a reader refuses `mode: \"normal\"` on a citation (C2-A-120), an autolink `text` equal to its `href` (C2-A-216)",
+   "summary": "a reader check refuses with a typed error at the path of the node",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "autolink",
+        "href": "https://x.org",
+        "text": "https://x.org"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/children/0"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-494",
+   "clauses": [
+    "C2-A-167"
+   ],
+   "why": "C2-A-167: It does not truncate, repair, drop or crash, and it does not surface the error of a JSON library.",
+   "summary": "JSON text that does not parse is refused with the typed tree error",
+   "kind": "tree",
+   "json": "{\"type\":\"document\",\"astVersion\":\"3.0\",\"children\":[",
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError"
+    }
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,828 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-070",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234",
+    "C2-B-018",
+    "C2-H-008",
+    "C2-H-062"
+   ],
+   "why": "C2-B-234: A line that is not indented past the marker ends the label and is read with no label open C2-B-018: A caption line that does not carry the mark of an open quote, directly below a line of that quote, and owned by the container that holds the quote (C2-B-146), closes the quote and captions it, whatever the quote's last block is",
+   "summary": "a caret line without the outer quote's mark below a caption of a nested quote captions the outer quote",
+   "input": "> >\n> ^ c\n^ c",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <blockquote>\n    <figure>\n      <blockquote>\n\n      </blockquote>\n      <figcaption>c</figcaption>\n    </figure>\n  </blockquote>\n  <figcaption>c</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "block_quote",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "c"
+          }
+         ]
+        }
+       ]
+      },
+      "children": [
+       {
+        "type": "block_quote",
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "c"
+            }
+           ]
+          }
+         ]
+        },
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "rs:S7-B-148-lazy-caption"
+   ]
+  },
+  {
+  "id": "CC-1617",
+  "clauses": [
+   "C2-B-148",
+   "C2-B-234",
+   "C2-B-149",
+   "C2-B-166",
+   "C2-B-081",
+   "C2-W-139"
+  ],
+  "why": "C2-B-148: A caption is a label (C2-B-234): its text continues only on lines indented past its `^` and ends as a heading does. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+  "summary": "indented caption continuation is not a definition",
+  "kind": "lint",
+  "input": " | w | w |\n ^ w\n  [^w]: %%\n",
+  "options": {},
+  "expected": {
+   "notReported": [
+    "definition-in-container"
+   ]
+  },
+  "from": []
+ },
+  {
+   "id": "CC-1851",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "C2-B-148: A caption is a label (C2-B-234): its text continues only on lines indented past its `^` and ends as a heading does. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "a caption continues on one line indented past its caret",
+   "input": "![a](a.png)\n^ The caption\n  goes on\n",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <img src=\"a.png\" alt=\"a\">\n  <figcaption>The caption\ngoes on</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "a.png",
+        "alt": "a"
+       }
+      ],
+      "role": "image",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "The caption"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "text",
+           "value": "goes on"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1852",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "C2-B-148: A caption is a label (C2-B-234): its text continues only on lines indented past its `^` and ends as a heading does. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "a caption continues on two lines indented past its caret",
+   "input": "| a |\n^ The caption\n  goes on\n  and on\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <caption>The caption\ngoes on\nand on</caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "The caption"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "text",
+           "value": "goes on"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "text",
+           "value": "and on"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1853",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "C2-B-234: A line that is not indented past the marker ends the label and is read with no label open",
+   "summary": "an unindented line below a caption starts prose",
+   "input": "| a |\n^ Cap\nNext.\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <caption>Cap</caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>\n<p>Next.</p>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Cap"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Next."
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1854",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "C2-B-234: A line that is not indented past the marker ends the label and is read with no label open",
+   "summary": "an unindented line below a caption starts a heading",
+   "input": "| a |\n^ Cap\n= Heading\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <caption>Cap</caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>\n<section id=\"Heading\">\n  <h1>Heading</h1>\n</section>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Cap"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "Heading"
+       }
+      ],
+      "generatedId": "Heading"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1855",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "C2-B-234: A line that is not indented past the marker ends the label and is read with no label open",
+   "summary": "an unindented line below a caption starts a quote",
+   "input": "| a |\n^ Cap\n> q\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <caption>Cap</caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>\n<blockquote><p>q</p></blockquote>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Cap"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "q"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1856",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "C2-B-234: A line that is not indented past the marker ends the label and is read with no label open",
+   "summary": "an unindented line below a caption starts a list",
+   "input": "| a |\n^ Cap\n- x\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <caption>Cap</caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>\n<ul>\n  <li>x</li>\n</ul>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Cap"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1861",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-149"
+   ],
+   "why": "C2-B-148: A line that is not indented past the `^` starts the next block, so a caret line directly below a caption in the same container is a caption line of its own, which is text (C2-B-149). C2-B-149: A caption line with no host block is text under the same rule. So is a caption line directly below a caption that the same container holds.",
+   "summary": "a second caret line directly below a caption is unattached text",
+   "kind": "lint",
+   "input": "![a](a.png)\n^ one\n^ two\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "unattached-caption",
+      "line": 3,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1865",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234",
+    "C2-B-081"
+   ],
+   "why": "C2-B-234: A line that is not indented past the marker ends the label and is read with no label open",
+   "summary": "a definition-shaped line at the caret's column below a caption is not caption text",
+   "kind": "lint",
+   "input": " | w | w |\n ^ w\n [^w]: %%\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "definition-in-container",
+      "line": 3,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1867",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "C2-B-234: A line that is not indented past the marker ends the label and is read with no label open",
+   "summary": "a heading line at the caret's column below a caption is a heading, not caption text",
+   "kind": "lint",
+   "input": "| a |\n^ cap\n# h\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "block-opener-without-blank-line"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2095",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "C2-B-148: A caption of two lines indents its second line. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "the upgrade spelling of a 0.1 image caption of two lines (U-442)",
+   "input": "![a](a.png)\n^ cap one\n  continued\n",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <img src=\"a.png\" alt=\"a\">\n  <figcaption>cap one\ncontinued</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "a.png",
+        "alt": "a"
+       }
+      ],
+      "role": "image",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "cap one"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "text",
+           "value": "continued"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2096",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "C2-B-148: A caption of two lines indents its second line. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "the upgrade spelling of a 0.1 table caption of two lines (U-442)",
+   "input": "| a |\n^ cap\n  Next prose.\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <caption>cap\nNext prose.</caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "cap"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "text",
+           "value": "Next prose."
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2097",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "C2-B-148: A caption of two lines indents its second line. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "the upgrade spelling of a 0.1 quote attribution of two lines (U-442)",
+   "input": "> q\n^ Author\n  more\n",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <blockquote><p>q</p></blockquote>\n  <figcaption>Author\nmore</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "q"
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "Author"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "text",
+           "value": "more"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2098",
+   "clauses": [
+    "C2-B-148",
+    "C2-B-234"
+   ],
+   "why": "C2-B-148: A caption of two lines indents its second line. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "a list marker indented past the caret outside an item is caption text (U-442)",
+   "input": "![a](a.png)\n^ cap\n  - c\n",
+   "options": {},
+   "expected": {
+    "html": "<figure>\n  <img src=\"a.png\" alt=\"a\">\n  <figcaption>cap\n- c</figcaption>\n</figure>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "a.png",
+        "alt": "a"
+       }
+      ],
+      "role": "image",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "cap"
+          },
+          {
+           "type": "soft_break"
+          },
+          {
+           "type": "text",
+           "value": "- c"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

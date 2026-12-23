@@ -1,0 +1,149 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-671",
+   "clauses": [
+    "C2-M-009",
+    "C2-H-186",
+    "C2-H-185"
+   ],
+   "why": "C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator. C2-H-185: A carrier whose value is malformed, which contradicts the HTML around it or which contradicts another carrier of its element is ignored. The column \"Ignored when\" of C2-H-186 lists these cases for each name.",
+   "summary": "a list marker carrier with a value other than - or * is ignored and reported",
+   "kind": "import",
+   "html": "<ul data-marker=\"+\"><li>a</li></ul>",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-672",
+   "clauses": [
+    "C2-M-009",
+    "C2-H-186",
+    "C2-H-185"
+   ],
+   "why": "C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator. C2-H-185: A carrier whose value is malformed, which contradicts the HTML around it or which contradicts another carrier of its element is ignored. The column \"Ignored when\" of C2-H-186 lists these cases for each name.",
+   "summary": "a list marker carrier with the value * is read and not reported",
+   "kind": "import",
+   "html": "<ul data-marker=\"*\"><li>a</li></ul>",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "import-carrier-ignored"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1528",
+   "clauses": [
+    "C2-M-009",
+    "C2-H-186"
+   ],
+   "why": "C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "a source level that is not lower than the level of the element is ignored",
+   "kind": "import",
+   "html": "<h2 data-carve-source-level=\"2\">A</h2>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "heading",
+      "level": 2,
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     }
+    ],
+    "carve": "== A\n",
+    "diagnostics": [
+     {
+      "code": "import-carrier-ignored",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1529",
+   "clauses": [
+    "C2-M-009",
+    "C2-H-186"
+   ],
+   "why": "C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "a source level with a leading zero is ignored",
+   "kind": "import",
+   "html": "<h3 data-carve-source-level=\"01\">A</h3>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "heading",
+      "level": 3,
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     }
+    ],
+    "carve": "=== A\n",
+    "diagnostics": [
+     "import-carrier-ignored"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1530",
+   "clauses": [
+    "C2-M-009",
+    "C2-H-184"
+   ],
+   "why": "C2-H-184: A carrier is read only on an element that the importer reads as structure: an element of the kind and at the place the table of C2-H-186 names. On any other element the carrier is ignored.",
+   "summary": "a source level on a paragraph is ignored",
+   "kind": "import",
+   "html": "<p data-carve-source-level=\"1\">a</p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ]
+     }
+    ],
+    "carve": "a\n",
+    "diagnostics": [
+     "import-carrier-ignored"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

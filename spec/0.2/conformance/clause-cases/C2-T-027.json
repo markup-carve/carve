@@ -1,0 +1,60 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-561",
+   "clauses": [
+    "C2-T-027"
+   ],
+   "why": "C2-T-027: `--allow-loss` takes a code of the render-loss channel of `data/lint-rules.json`; any other value is refused with the category `usage`.",
+   "summary": "allow-loss with a lint code is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--allow-loss",
+    "markdown-strong-double-star",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+  "id": "CC-2215",
+  "clauses": [
+   "C2-T-027",
+   "C2-T-034",
+   "C2-M-050"
+  ],
+  "why": "C2-T-027: An allowed code is neither written on standard error nor in the report. C2-T-034: Every other loss is written on standard error while the file writes its source, so `image-alt-unknown`, an image whose alt text is unknown (C2-W-011), never fails a file alone. C2-M-050: an `<img>` with no `alt` attribute has neither field, its alt text unknown (C2-A-115)",
+  "summary": "import of an img with no alt and image-alt-unknown allowed writes empty brackets and nothing on standard error",
+  "kind": "cli",
+  "args": [
+   "import",
+   "--from",
+   "html",
+   "--allow-loss",
+   "image-alt-unknown",
+   "-"
+  ],
+  "stdin": "<p><img src=\"x\"></p>",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "![](x)\n",
+   "stderrDiagnostics": [],
+   "stderrCategory": null
+  },
+  "from": []
+ }
+ ]
+}

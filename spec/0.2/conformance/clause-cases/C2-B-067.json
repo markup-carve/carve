@@ -1,0 +1,27 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1963",
+   "clauses": [
+    "C2-B-067"
+   ],
+   "why": "Catalog djot-definition-list: the first line of a paragraph",
+   "summary": "a Carve description list is not reported",
+   "kind": "lint",
+   "input": ":: term\n: def\n",
+   "options": {
+    "rules": {
+     "djot-definition-list": "on"
+    }
+   },
+   "expected": {
+    "notReported": [
+     "djot-definition-list"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

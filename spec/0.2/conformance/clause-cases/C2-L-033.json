@@ -1,0 +1,40 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-404",
+   "clauses": [
+    "C2-L-033"
+   ],
+   "why": "C2-L-033: A quote is written with `>` lines.",
+   "summary": "a quote with no sidecar is written with marks",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> a\n"
+   },
+   "from": []
+  }
+ ]
+}

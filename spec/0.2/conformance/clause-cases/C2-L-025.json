@@ -1,0 +1,108 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-386",
+   "clauses": [
+    "C2-L-025",
+    "C2-L-052"
+   ],
+   "why": "C2-L-025: `lazy` when a paragraph line stands left of the content column",
+   "summary": "a lazy line gives continuationStyle lazy",
+   "kind": "layout",
+   "input": "- a\nb\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 5,
+       "continuationStyle": "lazy"
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-387",
+   "clauses": [
+    "C2-L-025",
+    "C2-L-052"
+   ],
+   "why": "C2-L-025: else `indent` when a later line reaches the content column",
+   "summary": "an indented line gives continuationStyle indent",
+   "kind": "layout",
+   "input": "- a\n  b\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 7,
+       "continuationStyle": "indent"
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-388",
+   "clauses": [
+    "C2-L-025"
+   ],
+   "why": "C2-L-025: `continuationStyle` has one value, chosen in this order: `lazy` when a paragraph line stands left of the content column, else `indent`",
+   "summary": "a lazy line wins over a later indented block",
+   "kind": "layout",
+   "input": "- a\nb\n\n  c\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 10,
+       "continuationStyle": "lazy"
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+  "id": "CC-3264",
+  "clauses": [
+   "C2-L-025",
+   "C2-L-028"
+  ],
+  "why": "C2-L-025: For an effective plus, use the virtual continuation lines of C2-B-251 to choose the value, not their authored columns. (hand-derived, verify with the reference engine)",
+  "summary": "attached standalone paragraph uses virtual indent with authored source",
+  "kind": "layout",
+  "input": "- a\n+\nText\n",
+  "options": {},
+  "expected": {
+   "layout": {
+    "source": "- a\n+\nText\n",
+    "nodes": [
+     {
+      "path": "/children/0/children/0",
+      "startOffset": 0,
+      "endOffset": 10,
+      "continuationStyle": "indent",
+      "blankLinesBefore": 0,
+      "blankLinesAfter": 0
+     }
+    ]
+   }
+  },
+  "from": []
+ }
+ ]
+}

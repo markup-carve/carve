@@ -1,0 +1,70 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-338",
+   "clauses": [
+    "C2-B-035"
+   ],
+   "why": "C2-B-035: The bullet character is part of the list's kind, so an item with the other character starts another list (C2-B-049).",
+   "summary": "changing bullet character starts a new list",
+   "input": "- red\n* blue",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>red</li>\n</ul>\n<ul>\n  <li>blue</li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "red"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "*"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "blue"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

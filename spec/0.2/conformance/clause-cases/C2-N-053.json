@@ -1,0 +1,27 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2969",
+   "clauses": [
+    "C2-N-053",
+    "C2-N-055"
+   ],
+   "why": "C2-N-053: The file of a node is the file whose parse produced it: the top-level document, or the included file of the nearest expanded include around the node. C2-N-055: A footnote reference and an abbreviation look up their definition the same way: their own file first, then outward to the top-level document.",
+   "summary": "two expansions of one file give each footnote its own number and backlink (carve-php#6605)",
+   "kind": "render",
+   "input": "{{ n.crv }}\n\n{{ n.crv }}\n",
+   "files": {
+    "n.crv": {
+     "text": "x[^n]\n\n[^n]: Note.\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<p>x<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Note.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>Note.<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  }
+ ]
+}

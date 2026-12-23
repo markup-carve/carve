@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { CaseFileError, agrees, matchDiagnostics, checkCase, enumFields, indexClauseCases, loadModel, parseCaseFile, run } from '../scripts/expected-check.mjs'
+import { readClauseCases } from '../scripts/clause-cases.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const fixtures = resolve(root, 'tests/fixtures/expected-check')
@@ -36,7 +37,7 @@ const jsDir = resolve(process.env.CARVE_JS_DIR ?? resolve(root, 'engines/carve-j
 const engine = existsSync(resolve(jsDir, 'src/index.ts')) || existsSync(resolve(jsDir, 'v2/src/index.ts'))
 const skip = engine ? false : `needs a carve-js main checkout at CARVE_JS_DIR or engines/carve-js (the readiness workflow has one)`
 
-async function setup(clauseCases = readJson('spec/0.2/conformance/clause-cases.json').cases) {
+async function setup(clauseCases = readClauseCases()) {
   const model = await loadModel(jsDir)
   const fields = enumFields(readJson('spec/0.2/data/ast-schema.json'))
   return { model, fields, index: indexClauseCases(model, clauseCases, fields) }
@@ -54,7 +55,7 @@ test('carve#6569 as filed conflicts with the model and lists the C2-B-138 clause
 
 test('carve#6561 as filed lists CC-1568 as it was pinned then', { skip }, async () => {
   const old = readJson('tests/fixtures/expected-check/cc-1568-before-6572.json').case
-  const { model, fields, index } = await setup(readJson('spec/0.2/conformance/clause-cases.json').cases.map(c => c.id === old.id ? old : c))
+  const { model, fields, index } = await setup(readClauseCases().map(c => c.id === old.id ? old : c))
   const c = caseNamed('6561')
   // The carve-js output the ticket recorded (8b8792cd); a later carve-js gives the Expected form.
   const recorded = { ...model, run: (op, input, options) => op === 'fmt' && input === c.input ? { output: '- ^a{\\{^}^},,{{^,,\n' } : model.run(op, input, options) }

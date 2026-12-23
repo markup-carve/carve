@@ -1,0 +1,636 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-2130",
+   "clauses": [
+    "C2-B-234",
+    "C2-B-015",
+    "C2-B-069"
+   ],
+   "why": "C2-B-234: Each such line is tested in this order: ownership first, as for every line (C2-B-025, C2-B-026), with the column counted behind the marks of the open quotes (C2-B-003); then a comment-only line, which is not seen (C2-B-137); then a blank line, a region marker line (C2-B-137) and every interrupter (C2-B-014 to C2-B-020, C2-B-200), which end the label as they end a paragraph (C2-B-013): a fence line, a table row and a thematic break anywhere, and inside an item a list marker that is indented past the item's marker. C2-B-015: A marker indented past an item's, description's or footnote body's marker (inside a div, one opened in the div, C2-B-235), and not between the columns of two open lists (C2-B-055), opens a nested list without a blank line only when it is a bullet, a bare dot or an ordered marker of value 1.",
+   "summary": "a bullet indented past the term mark in an item ends the term and opens a nested list, as below a heading",
+   "kind": "render",
+   "input": "- :: t\n     - x\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <dl>\n      <dt>t</dt>\n    </dl>\n    <ul>\n      <li>x</li>\n    </ul>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "definition_list",
+          "children": [
+           {
+            "type": "definition_term",
+            "children": [
+             {
+              "type": "text",
+              "value": "t"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "marker": {
+           "kind": "bullet",
+           "char": "-"
+          },
+          "spacing": "tight",
+          "children": [
+           {
+            "type": "list_item",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2131",
+   "clauses": [
+    "C2-B-234",
+    "C2-B-015",
+    "C2-B-069"
+   ],
+   "why": "C2-B-234: Each such line is tested in this order: ownership first, as for every line (C2-B-025, C2-B-026), with the column counted behind the marks of the open quotes (C2-B-003); then a comment-only line, which is not seen (C2-B-137); then a blank line, a region marker line (C2-B-137) and every interrupter (C2-B-014 to C2-B-020, C2-B-200), which end the label as they end a paragraph (C2-B-013): a fence line, a table row and a thematic break anywhere, and inside an item a list marker that is indented past the item's marker. C2-B-015: A marker indented past an item's, description's or footnote body's marker (inside a div, one opened in the div, C2-B-235), and not between the columns of two open lists (C2-B-055), opens a nested list without a blank line only when it is a bullet, a bare dot or an ordered marker of value 1.",
+   "summary": "an ordered marker of value 1 indented past the term mark in an ordered item ends the term and opens a nested list",
+   "kind": "render",
+   "input": "1. :: t\n      1. x\n",
+   "options": {},
+   "expected": {
+    "html": "<ol>\n  <li>\n    <dl>\n      <dt>t</dt>\n    </dl>\n    <ol>\n      <li>x</li>\n    </ol>\n  </li>\n</ol>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "ordered",
+       "style": "1",
+       "delimiter": "."
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "definition_list",
+          "children": [
+           {
+            "type": "definition_term",
+            "children": [
+             {
+              "type": "text",
+              "value": "t"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "marker": {
+           "kind": "ordered",
+           "style": "1",
+           "delimiter": "."
+          },
+          "spacing": "tight",
+          "children": [
+           {
+            "type": "list_item",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2132",
+   "clauses": [
+    "C2-B-234",
+    "C2-B-015",
+    "C2-B-069"
+   ],
+   "why": "C2-B-234: Each such line is tested in this order: ownership first, as for every line (C2-B-025, C2-B-026), with the column counted behind the marks of the open quotes (C2-B-003); then a comment-only line, which is not seen (C2-B-137); then a blank line, a region marker line (C2-B-137) and every interrupter (C2-B-014 to C2-B-020, C2-B-200), which end the label as they end a paragraph (C2-B-013): a fence line, a table row and a thematic break anywhere, and inside an item a list marker that is indented past the item's marker. C2-B-015: A marker indented past an item's, description's or footnote body's marker (inside a div, one opened in the div, C2-B-235), and not between the columns of two open lists (C2-B-055), opens a nested list without a blank line only when it is a bullet, a bare dot or an ordered marker of value 1.",
+   "summary": "a bullet indented past the term mark in a footnote body ends the term and opens a nested list",
+   "kind": "render",
+   "input": "a[^1]\n\n[^1]: :: t\n       - x\n",
+   "options": {},
+   "expected": {
+    "html": "<p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <dl>\n        <dt>t</dt>\n      </dl>\n      <ul>\n        <li>x</li>\n      </ul>\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "footnote_ref",
+        "key": "1",
+        "namespace": "footnote",
+        "number": 1
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "1",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "definition_list",
+        "children": [
+         {
+          "type": "definition_term",
+          "children": [
+           {
+            "type": "text",
+            "value": "t"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "list",
+        "marker": {
+         "kind": "bullet",
+         "char": "-"
+        },
+        "spacing": "tight",
+        "children": [
+         {
+          "type": "list_item",
+          "children": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "x"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2133",
+   "clauses": [
+    "C2-B-234",
+    "C2-B-015",
+    "C2-B-003"
+   ],
+   "why": "C2-B-234: Each such line is tested in this order: ownership first, as for every line (C2-B-025, C2-B-026), with the column counted behind the marks of the open quotes (C2-B-003); then a comment-only line, which is not seen (C2-B-137); then a blank line, a region marker line (C2-B-137) and every interrupter (C2-B-014 to C2-B-020, C2-B-200), which end the label as they end a paragraph (C2-B-013): a fence line, a table row and a thematic break anywhere, and inside an item a list marker that is indented past the item's marker. C2-B-015: A marker indented past an item's, description's or footnote body's marker (inside a div, one opened in the div, C2-B-235), and not between the columns of two open lists (C2-B-055), opens a nested list without a blank line only when it is a bullet, a bare dot or an ordered marker of value 1.",
+   "summary": "a bullet indented past the term mark in an item inside a quote ends the term and opens a nested list",
+   "kind": "render",
+   "input": "> - :: t\n>      - x\n",
+   "options": {},
+   "expected": {
+    "html": "<blockquote>\n  <ul>\n    <li>\n      <dl>\n        <dt>t</dt>\n      </dl>\n      <ul>\n        <li>x</li>\n      </ul>\n    </li>\n  </ul>\n</blockquote>",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "list",
+        "marker": {
+         "kind": "bullet",
+         "char": "-"
+        },
+        "spacing": "tight",
+        "children": [
+         {
+          "type": "list_item",
+          "children": [
+           {
+            "type": "definition_list",
+            "children": [
+             {
+              "type": "definition_term",
+              "children": [
+               {
+                "type": "text",
+                "value": "t"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "list",
+            "marker": {
+             "kind": "bullet",
+             "char": "-"
+            },
+            "spacing": "tight",
+            "children": [
+             {
+              "type": "list_item",
+              "children": [
+               {
+                "type": "paragraph",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "x"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2137",
+   "clauses": [
+    "C2-B-234",
+    "C2-B-015"
+   ],
+   "why": "C2-B-234: Each such line is tested in this order: ownership first, as for every line (C2-B-025, C2-B-026), with the column counted behind the marks of the open quotes (C2-B-003); then a comment-only line, which is not seen (C2-B-137); then a blank line, a region marker line (C2-B-137) and every interrupter (C2-B-014 to C2-B-020, C2-B-200), which end the label as they end a paragraph (C2-B-013): a fence line, a table row and a thematic break anywhere, and inside an item a list marker that is indented past the item's marker.",
+   "summary": "control: a blank line ends the term and the bullet past the term mark opens a nested list",
+   "kind": "render",
+   "input": "- :: t\n\n     - x\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <dl>\n      <dt>t</dt>\n    </dl>\n    <ul>\n      <li>x</li>\n    </ul>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "definition_list",
+          "children": [
+           {
+            "type": "definition_term",
+            "children": [
+             {
+              "type": "text",
+              "value": "t"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "marker": {
+           "kind": "bullet",
+           "char": "-"
+          },
+          "spacing": "tight",
+          "children": [
+           {
+            "type": "list_item",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2138",
+   "clauses": [
+    "C2-B-234",
+    "C2-B-154",
+    "C2-B-015"
+   ],
+   "why": "C2-B-234: Each such line is tested in this order: ownership first, as for every line (C2-B-025, C2-B-026), with the column counted behind the marks of the open quotes (C2-B-003); then a comment-only line, which is not seen (C2-B-137); then a blank line, a region marker line (C2-B-137) and every interrupter (C2-B-014 to C2-B-020, C2-B-200), which end the label as they end a paragraph (C2-B-013): a fence line, a table row and a thematic break anywhere, and inside an item a list marker that is indented past the item's marker. C2-B-015: A marker indented past an item's, description's or footnote body's marker (inside a div, one opened in the div, C2-B-235), and not between the columns of two open lists (C2-B-055), opens a nested list without a blank line only when it is a bullet, a bare dot or an ordered marker of value 1.",
+   "summary": "control: the same bullet below a heading in an item ends the heading and opens a nested list",
+   "kind": "render",
+   "input": "- = t\n     - x\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <h1 id=\"t\">t</h1>\n    <ul>\n      <li>x</li>\n    </ul>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "heading",
+          "level": 1,
+          "children": [
+           {
+            "type": "text",
+            "value": "t"
+           }
+          ],
+          "generatedId": "t"
+         },
+         {
+          "type": "list",
+          "marker": {
+           "kind": "bullet",
+           "char": "-"
+          },
+          "spacing": "tight",
+          "children": [
+           {
+            "type": "list_item",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2139",
+   "clauses": [
+    "C2-B-234",
+    "C2-B-148",
+    "C2-B-015"
+   ],
+   "why": "C2-B-234: Each such line is tested in this order: ownership first, as for every line (C2-B-025, C2-B-026), with the column counted behind the marks of the open quotes (C2-B-003); then a comment-only line, which is not seen (C2-B-137); then a blank line, a region marker line (C2-B-137) and every interrupter (C2-B-014 to C2-B-020, C2-B-200), which end the label as they end a paragraph (C2-B-013): a fence line, a table row and a thematic break anywhere, and inside an item a list marker that is indented past the item's marker. C2-B-015: A marker indented past an item's, description's or footnote body's marker (inside a div, one opened in the div, C2-B-235), and not between the columns of two open lists (C2-B-055), opens a nested list without a blank line only when it is a bullet, a bare dot or an ordered marker of value 1.",
+   "summary": "control: the same bullet below a caption in an item ends the caption and opens a nested list",
+   "kind": "render",
+   "input": "- ![a](a.png)\n  ^ c\n    - x\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>\n    <figure>\n      <img src=\"a.png\" alt=\"a\">\n      <figcaption>c</figcaption>\n    </figure>\n    <ul>\n      <li>x</li>\n    </ul>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "image",
+            "src": "a.png",
+            "alt": "a"
+           }
+          ],
+          "role": "image",
+          "caption": {
+           "type": "caption",
+           "children": [
+            {
+             "type": "paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "c"
+              }
+             ]
+            }
+           ]
+          }
+         },
+         {
+          "type": "list",
+          "marker": {
+           "kind": "bullet",
+           "char": "-"
+          },
+          "spacing": "tight",
+          "children": [
+           {
+            "type": "list_item",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-2140",
+   "clauses": [
+    "C2-B-234",
+    "C2-B-015",
+    "C2-B-022"
+   ],
+   "why": "C2-B-234: Each such line is tested in this order: ownership first, as for every line (C2-B-025, C2-B-026), with the column counted behind the marks of the open quotes (C2-B-003); then a comment-only line, which is not seen (C2-B-137); then a blank line, a region marker line (C2-B-137) and every interrupter (C2-B-014 to C2-B-020, C2-B-200), which end the label as they end a paragraph (C2-B-013): a fence line, a table row and a thematic break anywhere, and inside an item a list marker that is indented past the item's marker. C2-B-015: A marker indented past an item's, description's or footnote body's marker (inside a div, one opened in the div, C2-B-235), and not between the columns of two open lists (C2-B-055), opens a nested list without a blank line only when it is a bullet, a bare dot or an ordered marker of value 1.",
+   "summary": "a bullet past the term mark in an item opens a list, so it takes no term advice",
+   "kind": "lint",
+   "input": "- :: t\n     - x\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "list-marker-without-blank-line"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8626",
+   "clauses": [
+    "C2-B-234",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-B-234: A line that is not indented past the marker ends the label and is read with no label open",
+   "summary": "a comment line that would end the caption as text starts in no label (carve-php#7695)",
+   "kind": "lint",
+   "input": "| a |\n^ [x][k\n%% b]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8632",
+   "clauses": [
+    "C2-B-234",
+    "C2-I-077"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-B-234: A line that is not indented past the marker ends the label and is read with no label open",
+   "summary": "a comment line at the tab-indented marker of a heading starts in no label (carve#8547)",
+   "kind": "lint",
+   "input": "\t== [x][k\n\t%% b]\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "comment-in-reference-label"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8633",
+   "clauses": [
+    "C2-B-234",
+    "C2-I-077",
+    "C2-I-074"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "a comment line past the marker of a heading in a quote inside an item, behind an image that takes the first comment as source (carve#8547)",
+   "kind": "lint",
+   "input": "- > == ![x %% ][\n  >  %% b]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 2,
+      "column": 6,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8635",
+   "clauses": [
+    "C2-B-234",
+    "C2-I-077",
+    "C2-I-074"
+   ],
+   "why": "C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text. Lint reports it as `comment-in-reference-label`. C2-B-234: A label holds its marker line and every line directly below it that is indented past the column of its marker",
+   "summary": "a comment line past the marker of a heading attached with a plus (carve#8547)",
+   "kind": "lint",
+   "input": "- a\n+\n== ![x %% ][\n %% b]\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "comment-in-reference-label",
+      "line": 4,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

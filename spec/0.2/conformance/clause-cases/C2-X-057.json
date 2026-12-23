@@ -1,0 +1,210 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-1222",
+   "clauses": [
+    "C2-X-057"
+   ],
+   "why": "C2-X-057: A registered `wiki` inline matcher claims `:wiki[Page]` as an inline extension with the parsed content as its target and core-text fallback.",
+   "summary": "wiki source uses the core fallback without a renderer",
+   "kind": "render",
+   "input": ":wiki[Page]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "html": "<p>Page</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1346",
+   "clauses": [
+    "C2-X-057"
+   ],
+   "why": "C2-X-057: In `:wiki[Page|Display]` the content before the first `|` is the target and the content after it the display text, which is the fallback: `:wiki[Main Page|home]` falls back to `home`.",
+   "summary": "a wiki display text is the fallback",
+   "kind": "render",
+   "input": ":wiki[Main Page|home]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "html": "<p>home</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8416",
+   "clauses": [
+    "C2-X-057"
+   ],
+   "why": "C2-X-057: The fallback is always one `text` node whose value is the display text, also where that text is empty: `:wiki[]` and `:wiki[Page|]` both have the fallback `[{\"type\": \"text\", \"value\": \"\"}]`.",
+   "summary": "carve#8408: an empty wiki has one empty text node as its fallback",
+   "kind": "parse",
+   "input": ":wiki[]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": ""
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": ""
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": ""
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8417",
+   "clauses": [
+    "C2-X-057"
+   ],
+   "why": "C2-X-057: The fallback is always one `text` node whose value is the display text, also where that text is empty: `:wiki[]` and `:wiki[Page|]` both have the fallback `[{\"type\": \"text\", \"value\": \"\"}]`.",
+   "summary": "carve#8408: a wiki with an empty display text keeps its target and one empty text node",
+   "kind": "parse",
+   "input": ":wiki[a|]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": ""
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a|"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8418",
+   "clauses": [
+    "C2-X-057"
+   ],
+   "why": "C2-X-057: The fallback is always one `text` node whose value is the display text, also where that text is empty: `:wiki[]` and `:wiki[Page|]` both have the fallback `[{\"type\": \"text\", \"value\": \"\"}]`.",
+   "summary": "carve#8408: a wiki of a lone separator has an empty target and one empty text node",
+   "kind": "parse",
+   "input": ":wiki[|]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": ""
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": ""
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "|"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8479",
+   "clauses": [
+    "C2-X-057",
+    "C2-W-107"
+   ],
+   "why": "C2-X-057: In `:wiki[Page|Display]` the content before the first `|` is the target and the content after it the display text",
+   "summary": "Link text from a wiki label in an index entry is the display text (carve-rs#6136)",
+   "kind": "lint",
+   "input": ":index[[:wiki[X|here]](u)]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki",
+     "carve.indexTerm"
+    ],
+    "rules": {
+     "non-descriptive-link-text": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "non-descriptive-link-text",
+      "line": 1,
+      "column": 8
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

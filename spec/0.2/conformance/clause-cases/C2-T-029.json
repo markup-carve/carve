@@ -1,0 +1,144 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-562",
+   "clauses": [
+    "C2-T-029",
+    "C2-T-021"
+   ],
+   "why": "C2-T-029: Each file retains its first losses up to that count; the others are counted in `suppressed` and written on no line.",
+   "summary": "a count of 0 writes no loss line and counts both in the report",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "[a](javascript:x) [b](javascript:y)\n"
+    }
+   },
+   "args": [
+    "render",
+    "--max-render-losses",
+    "0",
+    "--report-losses",
+    "r.json",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p><a href=\"\">a</a> <a href=\"\">b</a></p>\n",
+    "stderrDiagnostics": [],
+    "filesAfter": {
+     "r.json": {
+      "json": {
+       "files": [
+        {
+         "file": "a.crv",
+         "diagnostics": [],
+         "suppressed": 2
+        }
+       ]
+      }
+     }
+    },
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-563",
+   "clauses": [
+    "C2-T-029",
+    "C2-T-025"
+   ],
+   "why": "C2-T-029: Each file retains its first losses up to that count; the others are counted in `suppressed` and written on no line.",
+   "summary": "a count of 1 writes one of two loss lines",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "[a](javascript:x) [b](javascript:y)\n"
+    }
+   },
+   "args": [
+    "render",
+    "--max-render-losses",
+    "1",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stderrDiagnostics": [
+     {
+      "code": "destination-denied",
+      "file": "a.crv",
+      "severity": "error"
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-564",
+   "clauses": [
+    "C2-T-029"
+   ],
+   "why": "C2-T-029: `--max-render-losses` takes a count, a decimal integer of at least 0",
+   "summary": "a count that is no decimal integer is refused with usage",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "--max-render-losses=x",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stderrCategory": "usage"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-1271",
+   "clauses": [
+    "C2-T-029",
+    "C2-H-205"
+   ],
+   "why": "C2-T-029: It sets the option `maxLosses` (C2-H-205).",
+   "summary": "max-render-losses 1 reports one loss and counts the other",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "[a](javascript:x)\n\n[b](javascript:y)\n"
+    }
+   },
+   "args": [
+    "render",
+    "--max-render-losses",
+    "1",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stderrDiagnostics": [
+     {
+      "code": "destination-denied",
+      "file": "a.crv",
+      "line": 1,
+      "column": 5
+     }
+    ],
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

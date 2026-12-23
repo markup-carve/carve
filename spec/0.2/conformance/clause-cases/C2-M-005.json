@@ -1,0 +1,65 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-675",
+   "clauses": [
+    "C2-M-005",
+    "C2-M-081"
+   ],
+   "why": "C2-M-005: The doctype is dropped and reported in the same way. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+   "summary": "a doctype is dropped and reported",
+   "kind": "import",
+   "html": "<!DOCTYPE html><p>a</p>",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "import-element-dropped",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-676",
+   "clauses": [
+    "C2-M-005",
+    "C2-M-081"
+   ],
+   "why": "C2-M-005: The doctype is dropped and reported in the same way. C2-M-081: The position of an importer entry is a range in UTF-8 bytes of the HTML input: the start and the end of the element, attribute owner or text node the entry is about, as the HTML parser locates them.",
+   "summary": "a paragraph alone drops nothing",
+   "kind": "import",
+   "html": "<p>a</p>",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "import-element-dropped"
+    ]
+   },
+   "from": []
+  },
+  {
+ "id": "CC-1446",
+ "clauses": [
+  "C2-M-005"
+ ],
+ "why": "C2-M-005: `<head>` and everything in it are dropped and reported once with `import-element-dropped`:",
+ "summary": "a full document without an authored head reports no dropped head",
+ "kind": "import",
+ "html": "<html><body><p>x</p></body></html>",
+ "options": {},
+ "expected": {
+  "notReported": [
+   "import-element-dropped"
+  ]
+ },
+ "from": []
+}
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-517",
+   "clauses": [
+    "C2-T-007"
+   ],
+   "why": "C2-T-007: With no command it is `render`.",
+   "summary": "a command line with no command renders",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-518",
+   "clauses": [
+    "C2-T-007"
+   ],
+   "why": "C2-T-007: its commands are the rows of this table",
+   "summary": "render writes the html and a line feed",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>a</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-521",
+   "clauses": [
+    "C2-T-007",
+    "C2-A-012"
+   ],
+   "why": "C2-T-007: its commands are the rows of this table C2-A-012: An in-memory handoff and `carve ast` without `--envelope` use the bare tree.",
+   "summary": "ast writes the bare tree of a one-word paragraph",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "ast",
+    "--no-positions",
+    "--no-includes",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdoutJson": {
+     "type": "document",
+     "astVersion": "3.0",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "a"
+        }
+       ]
+      }
+     ],
+     "srcByteLength": 2,
+     "stages": [
+      "referenceResolution",
+      "tableAlignment"
+     ]
+    },
+    "stderrCategory": null
+   },
+   "from": []
+  }
+ ]
+}

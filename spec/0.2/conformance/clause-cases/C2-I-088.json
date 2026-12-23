@@ -1,0 +1,42 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-262",
+   "clauses": [
+    "C2-I-088"
+   ],
+   "why": "C2-I-088: The attribute blocks glued to it follow as C2-I-085 says, in the fixed order: `[^x]{.c}{#i}` gives `<p>[^x]{#i .c}</p>`, where 0.1 wrote them as typed (U-207).",
+   "summary": "an unresolved footnote reference writes its attribute blocks in the fixed order",
+   "input": "a [^x]{ .c }{#i}",
+   "options": {},
+   "expected": {
+    "html": "<p>a [^x]{#i .c}</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "footnote_ref",
+        "key": "x",
+        "namespace": "footnote",
+        "attrs": {
+         "id": "i",
+         "classes": [
+          "c"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-444",
+   "clauses": [
+    "C2-X-005"
+   ],
+   "why": "C2-X-005: The matcher claims only an existing core node after core source parsing has finished.",
+   "summary": "a tabs div spelled inside a code block is code text, which no matcher claims",
+   "kind": "parse",
+   "input": "```\n:::: tabs\n::: tab \"A\"\nx\n:::\n::::\n```\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": ":::: tabs\n::: tab \"A\"\nx\n:::\n::::\n"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

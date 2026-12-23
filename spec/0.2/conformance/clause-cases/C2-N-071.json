@@ -1,0 +1,58 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-779",
+   "clauses": [
+    "C2-N-071",
+    "C2-N-072"
+   ],
+   "why": "C2-N-071: The attribute line above a directive attaches to the include node (C2-B-095) C2-N-072: On an include without `code`, `include-attributes-unused` reports them.",
+   "summary": "an attribute line on a carve include",
+   "kind": "lint",
+   "input": "{.c}\n{{ a.crv }}\n",
+   "files": {
+    "a.crv": {
+     "text": "b\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-attributes-unused",
+      "line": 1,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-780",
+   "clauses": [
+    "C2-N-071",
+    "C2-N-072"
+   ],
+   "why": "C2-N-071: The attribute line above a directive attaches to the include node (C2-B-095) C2-N-072: On an include without `code`, `include-attributes-unused` reports them.",
+   "summary": "near miss: an attribute line on a code include",
+   "kind": "lint",
+   "input": "{.c}\n{{ a.crv @code }}\n",
+   "files": {
+    "a.crv": {
+     "text": "b\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-attributes-unused"
+    ]
+   },
+   "from": []
+  }
+ ]
+}

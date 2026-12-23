@@ -1,0 +1,35 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-011",
+   "clauses": [
+    "C2-B-043"
+   ],
+   "why": "C2-B-043: A bare dot is no marker when the text behind its required space starts with another dot and a space, so `. . . and then silence` is a paragraph.",
+   "summary": "bare dot before spaced dot is text",
+   "input": ".  . a",
+   "options": {},
+   "expected": {
+    "html": "<p>.  . a</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": ".  . a"
+       }
+      ]
+     }
+    ]
+   },
+   "from": [
+    "js:R14",
+    "php:R14",
+    "rs:R14"
+   ]
+  }
+ ]
+}

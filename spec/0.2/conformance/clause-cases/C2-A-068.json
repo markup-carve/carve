@@ -1,0 +1,41 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-348",
+   "clauses": [
+    "C2-A-068"
+   ],
+   "why": "C2-A-068: A hard-break block is not a node type and not a field. It is a `div` with the class `hardbreaks` in which every line end is a `hard_break` node. The opener form adds the class after the classes the author wrote, so it comes last in `attrs.classes`; the class form has it where it was written. The two forms give the same tree when `hardbreaks` is the last class. Which form the author wrote is in the sidecar.",
+   "summary": "hard-break opener is a div",
+   "input": "::: \\\na\n:::",
+   "options": {},
+   "expected": {
+    "html": "<div class=\"hardbreaks\">\n  <p>a</p>\n</div>",
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "hardbreaks"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}
