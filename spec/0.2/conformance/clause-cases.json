@@ -150498,6 +150498,208 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8580",
+   "clauses": [
+    "C2-B-249",
+    "C2-B-253"
+   ],
+   "why": "C2-B-249: A caption of the target and its continuation lines belong to the region (C2-B-146).",
+   "summary": "the caption of a quote below a plus stays in the region when the last block in the quote has a caption (carve-rs#6161)",
+   "input": "- a\n+\n> | a |\n> ^ i\n^ c\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <figure>\n      <blockquote>\n        <table>\n          <caption>i</caption>\n          <tbody>\n            <tr><td>a</td></tr>\n          </tbody>\n        </table>\n      </blockquote>\n      <figcaption>c</figcaption>\n    </figure>\n  </li>\n</ul>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         },
+         {
+          "type": "block_quote",
+          "children": [
+           {
+            "type": "table",
+            "columns": [
+             {
+              "type": "table_column"
+             }
+            ],
+            "children": [
+             {
+              "type": "table_body",
+              "children": [
+               {
+                "type": "table_row",
+                "children": [
+                 {
+                  "type": "table_cell",
+                  "header": false,
+                  "children": [
+                   {
+                    "type": "cell_paragraph",
+                    "children": [
+                     {
+                      "type": "text",
+                      "value": "a"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ],
+            "caption": {
+             "type": "caption",
+             "children": [
+              {
+               "type": "paragraph",
+               "children": [
+                {
+                 "type": "text",
+                 "value": "i"
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ],
+          "caption": {
+           "type": "caption",
+           "children": [
+            {
+             "type": "paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "c"
+              }
+             ]
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8581",
+   "clauses": [
+    "C2-B-249",
+    "C2-B-250"
+   ],
+   "why": "C2-B-249: A caption of the target and its continuation lines belong to the region (C2-B-146). C2-B-250: Every other line ends the region: a blank line outside an open body, a sibling block in the host, or a line that closes the target without belonging to it.",
+   "summary": "a second caption behind the caption of the target quote ends the plus region (carve-rs#6161)",
+   "input": "- a\n+\n> - x\n^ c\n^ d\n",
+   "options": {},
+   "expected": {
+    "html": "<ul>\n  <li>a\n    <figure>\n      <blockquote>\n        <ul>\n          <li>x</li>\n        </ul>\n      </blockquote>\n      <figcaption>c</figcaption>\n    </figure>\n  </li>\n</ul>\n<p>^ d</p>",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         },
+         {
+          "type": "block_quote",
+          "children": [
+           {
+            "type": "list",
+            "marker": {
+             "char": "-",
+             "kind": "bullet"
+            },
+            "spacing": "tight",
+            "children": [
+             {
+              "type": "list_item",
+              "children": [
+               {
+                "type": "paragraph",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "x"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "caption": {
+           "type": "caption",
+           "children": [
+            {
+             "type": "paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "c"
+              }
+             ]
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^ d"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
   }
 ]
 }
