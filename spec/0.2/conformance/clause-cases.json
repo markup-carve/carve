@@ -154511,9 +154511,25 @@
     "C2-W-117"
    ],
    "why": "C2-W-117: No such loss is silent.",
-   "summary": "an alt text with percent signs that no escaped spelling keeps is written as authored (carve-js#6763)",
-   "kind": "format",
-   "input": "![[^ %% ] [{#x}] #}](u)\n",
+   "summary": "an image is kept where no escaped spelling of its alt text reads back (carve-js#6763)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "image",
+        "src": "u",
+        "alt": "[^ %% ] [{#x}] #}"
+       }
+      ],
+      "role": "image"
+     }
+    ]
+   },
    "options": {},
    "expected": {
     "carve": "![[^ %% ] [{#x}] #}](u)\n",
