@@ -151990,6 +151990,71 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8627",
+   "clauses": [
+    "C2-W-040",
+    "C2-W-117"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073). C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a div title that ends in a comment with a last backslash keeps the space before its closing quote (carve#8514)",
+   "kind": "format",
+   "input": "::: \"a %% b\\ \"\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: \"a %% b\\ \"\nx\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8628",
+   "clauses": [
+    "C2-W-040",
+    "C2-W-117"
+   ],
+   "why": "C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073). C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "the title of a named div that ends in a comment with a last backslash keeps the space before its closing quote (carve#8514)",
+   "kind": "format",
+   "input": "::: tip \"a %% b\\ \"\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: tip \"a %% b\\ \"\nx\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8629",
+   "clauses": [
+    "C2-W-035",
+    "C2-W-088",
+    "C2-W-117"
+   ],
+   "why": "C2-W-035: A heading is written with `=`, one per level, and one space. C2-W-088: If the kind rescue does not succeed either, the group keeps the state the authored-block fallback left, and the writer reports the remaining loss (C2-W-117) or refuses the group under C2-W-133. C2-W-117: No such loss is silent.",
+   "summary": "a heading that loses the CR at its end keeps its authored escape before a tag and an arrow (carve#8521)",
+   "kind": "format",
+   "input": "=  \\<u> \\---->\r",
+   "options": {},
+   "expected": {
+    "carve": "= \\<u> \\---->\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
 ]
 }
