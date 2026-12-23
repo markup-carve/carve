@@ -970,6 +970,48 @@
         "C2-B-256"
       ],
       "why": "fence-at-content: a fence at the content column goes on below the plus (C2-B-256, carve#8476)."
+    },
+    {
+      "id": "EQ-85",
+      "input": "> - +\n[ ] x\n",
+      "equivalentInput": "> - [ ] x\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-046",
+        "C2-B-245",
+        "C2-B-252",
+        "C2-B-253"
+      ],
+      "why": "box-below-marker-plus: a task box that starts the target's first line stands directly behind the marker of the merged line, so the item is a task (C2-B-245, carve#8586)."
+    },
+    {
+      "id": "EQ-86",
+      "input": "- +\n[x] foo\n\n[x]: /u\n",
+      "equivalentInput": "- [x] foo\n\n[x]: /u\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-046",
+        "C2-B-245",
+        "C2-B-253",
+        "C2-I-125"
+      ],
+      "why": "box-before-shortcut: the box of the merged line keeps its reading over a defined shortcut (C2-I-125, carve#8586)."
+    },
+    {
+      "id": "EQ-87",
+      "input": "- [ ] +\n[x] y\n",
+      "equivalentInput": "- [ ] [x] y\n",
+      "options": {},
+      "from": "hand",
+      "clauses": [
+        "C2-B-046",
+        "C2-B-241",
+        "C2-B-252",
+        "C2-B-253"
+      ],
+      "why": "box-behind-box: an item has one box, so a second one on the target line is text (C2-B-241, carve#8586)."
     }
   ]
 }
