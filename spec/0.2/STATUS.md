@@ -1434,3 +1434,7 @@ CC-8566 to CC-8568 pin an extension whose inline source stands behind a letter o
 ## Engine gap for the caption of a quote below a plus
 
 CC-8580 pins [carve-rs#6161](https://github.com/markup-carve/carve-rs/issues/6161), where carve-rs ends the region at the caption of the quote. CC-8581 pins the second caption, which ends the region in every engine. carve-rs changes with [carve-rs#6167](https://github.com/markup-carve/carve-rs/pull/6167).
+
+## Engine gaps for a literal attribute block, a collapsed label and lines of one CR
+
+CC-8573 pins [#8440](https://github.com/markup-carve/carve/issues/8440), CC-8574 and CC-8575 pin [#8441](https://github.com/markup-carve/carve/issues/8441), and CC-8576 to CC-8579 pin [#8428](https://github.com/markup-carve/carve/issues/8428). The tickets list the engines that still differ. carve-js changes with [carve-js#6747](https://github.com/markup-carve/carve-js/pull/6747).
