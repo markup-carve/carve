@@ -1447,7 +1447,13 @@ CC-8582 to CC-8587 pin [#8535](https://github.com/markup-carve/carve/issues/8535
 
 CC-8627 and CC-8628 pin [#8514](https://github.com/markup-carve/carve/issues/8514). CC-8629 pins the input of [#8521](https://github.com/markup-carve/carve/issues/8521) that its ruling keeps. carve-js passes all three; carve-php passes them with [carve-php#7701](https://github.com/markup-carve/carve-php/pull/7701).
 
-CC-8651 to CC-8653 pin item 3 of [#8554](https://github.com/markup-carve/carve/issues/8554): a hard break behind the caret is written with a backslash, which is a label (C2-I-087), so a pending `^[` does not let that link form. In a hard-break block the break is the bare line ending and the label stays empty. CC-8654 pins the caret of a link that no note lets form. carve-js and carve-php still differ in CC-8651 and CC-8653, and carve-rs in CC-8651, CC-8653 and CC-8654.
+CC-8651 to CC-8653 pin item 3 of [#8554](https://github.com/markup-carve/carve/issues/8554): a hard break behind the caret is written with a backslash, which is a label (C2-I-087), so a pending `^[` does not let that link form. In a hard-break block the break is the bare line ending and the label stays empty. CC-8654 pins the caret of a link that no note lets form. carve-php still differs in CC-8651 and CC-8653, and carve-rs in CC-8651, CC-8653 and CC-8654. carve-js passes them with [carve-js#6767](https://github.com/markup-carve/carve-js/pull/6767).
+
+CC-8666 to CC-8669 pin items 1, 2, 4 and 5 of [#8554](https://github.com/markup-carve/carve/issues/8554): a no-break space or a CR lost at a line end does not change the escapes of its line, every closer behind a caret reference takes its backslash, and a caret that no note lets form keeps its own. carve-js passes them with [carve-js#6767](https://github.com/markup-carve/carve-js/pull/6767). carve-php differs in CC-8666 to CC-8668. The ticket lists the engines that still differ.
+
+## Engine gaps for needless braces, joined signs and unreported texts
+
+CC-8664 and CC-8665 pin [#8557](https://github.com/markup-carve/carve/issues/8557), CC-8670 and CC-8671 [#8524](https://github.com/markup-carve/carve/issues/8524), CC-8672 [#8523](https://github.com/markup-carve/carve/issues/8523), CC-8673 [#8519](https://github.com/markup-carve/carve/issues/8519), CC-8674 [#8518](https://github.com/markup-carve/carve/issues/8518), CC-8675 and CC-8676 [#8542](https://github.com/markup-carve/carve/issues/8542), and CC-8677 [carve-js#6741](https://github.com/markup-carve/carve-js/issues/6741). carve-js passes them with [carve-js#6767](https://github.com/markup-carve/carve-js/pull/6767). carve-php differs in CC-8664, CC-8665, CC-8670, CC-8671, CC-8675 and CC-8676. The tickets list the engines that still differ.
 
 ## Engine gaps for text beside a lost node
 

@@ -153293,6 +153293,594 @@
    "from": []
   },
   {
+   "id": "CC-8664",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-088"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`. C2-W-088: where that parse shows a bare pair's own delimiter in its content pairing, or its content reading on past it, write that pair braced and parse the bare text again, and take that parse as the bare parse where it reads back or still reports a kind or asks for a form; otherwise the pair stays unbraced and the first parse stands.",
+   "summary": "a strong stays bare before a second line that starts with an escaped marker (carve#8557)",
+   "kind": "format",
+   "input": "- *a\n  \\- b*\n  \\- c\n",
+   "options": {},
+   "expected": {
+    "carve": "- *a\n  \\- b*\n  \\- c\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8665",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-088"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`. C2-W-088: where that parse shows a bare pair's own delimiter in its content pairing, or its content reading on past it, write that pair braced and parse the bare text again, and take that parse as the bare parse where it reads back or still reports a kind or asks for a form; otherwise the pair stays unbraced and the first parse stands.",
+   "summary": "an emphasis in a footnote body stays bare before a second line that starts with an escaped marker (carve#8557)",
+   "kind": "format",
+   "input": "[^a]: /a\n  \\- b/\n  \\- c\n",
+   "options": {},
+   "expected": {
+    "carve": "[^a]: /a\n  \\- b/\n  \\- c\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8666",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-022"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report. C2-W-022: its nearest form writes the character U+00A0, and the writer reports `structure-unspellable` (C2-W-117).",
+   "summary": "a text caret bracket before a lost line-end space takes its backslash on the first pass (carve#8554)",
+   "kind": "format",
+   "input": "^\\[a] [^]\\ \r",
+   "options": {},
+   "expected": {
+    "carve": "^\\[a] \\[^] \n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8667",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089",
+    "C2-W-022"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener C2-W-022: its nearest form writes the character U+00A0, and the writer reports `structure-unspellable` (C2-W-117).",
+   "summary": "a caret reference behind a text note keeps its form before a lost line-end space (carve#8554)",
+   "kind": "format",
+   "input": "^[a\\][\\]\\]`]`[^][]\\][b](u)[^][]\\ \r",
+   "options": {},
+   "expected": {
+    "carve": "^[a\\][\\]\\]`]`[^][]\\][b](u)[^][] \n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/6",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/7/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8668",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "closers behind a caret reference and an underline all take the backslash (carve#8554)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "underline",
+        "children": [
+         {
+          "type": "text",
+          "value": "a["
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "^[c]"
+       },
+       {
+        "type": "link",
+        "key": "^[x]",
+        "namespace": "link",
+        "refForm": "collapsed",
+        "children": [
+         {
+          "type": "text",
+          "value": "^[x]"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "]]"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{_a\\[_}^[c\\][^[x]][]\\]\\]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8669",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "a caret that no note lets form keeps its backslash when written from the tree (carve#8554)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[a]"
+       },
+       {
+        "type": "link",
+        "href": "u",
+        "children": [
+         {
+          "type": "text",
+          "value": "^b"
+         }
+        ]
+       },
+       {
+        "type": "link",
+        "key": "x",
+        "namespace": "link",
+        "refForm": "full",
+        "children": [
+         {
+          "type": "text",
+          "value": "^"
+         }
+        ]
+       },
+       {
+        "type": "link",
+        "key": "^",
+        "namespace": "link",
+        "refForm": "collapsed",
+        "children": [
+         {
+          "type": "text",
+          "value": "^"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "^[a\\][\\^b](u)[\\^][x][^][]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8670",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-117"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`. C2-W-117: No such loss is silent.",
+   "summary": "a raw citation that ends with the mark of its strong is braced (carve#8524)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "citation_group",
+          "raw": "x*",
+          "children": []
+         },
+         {
+          "type": "strike",
+          "children": [
+           {
+            "type": "text",
+            "value": "} z"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{*x*{~} z~}*}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8671",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-117"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`. C2-W-117: No such loss is silent.",
+   "summary": "a ruby annotation that ends with the mark of its strong is braced (carve#8524)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "ruby",
+          "pairs": [
+           {
+            "type": "ruby_pair",
+            "base": [
+             {
+              "type": "text",
+              "value": "x"
+             }
+            ],
+            "annotation": [
+             {
+              "type": "text",
+              "value": "y*"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": "} z"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{*x(y*)} z*}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8672",
+   "clauses": [
+    "C2-W-117",
+    "C2-A-175"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a line feed in the text of small caps is reported beside the lost node (carve#8523)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "text",
+          "value": "xy\nz"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "xy\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8673",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "each text that a line comment takes in is reported (carve#8519)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "note"
+       },
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "text",
+        "value": "^[abc]"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a %% notex^[abc]\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8674",
+   "clauses": [
+    "C2-X-023"
+   ],
+   "why": "C2-X-023: The source form it writes reports no loss: it reads back as that core node, which a reader with the extension claims again, and it is an exception to the equality of C2-W-002.",
+   "summary": "the source form of an unknown extension keeps a space at its end without a loss (carve#8518)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.wiki",
+        "version": "1",
+        "props": {
+         "target": "a"
+        },
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "a "
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":wiki[a ]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8675",
+   "clauses": [
+    "C2-W-078",
+    "C2-W-090"
+   ],
+   "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). C2-W-090: In a hyphen run it stands before the second hyphen (C2-W-099), or before the first when the second starts a dash that the tree holds.",
+   "summary": "a dash behind a long hyphen run that a bracket opens keeps its backslash (carve#8542)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "<-----"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "en_dash",
+        "glyph": "–",
+        "source": "--"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "<----\\---\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8676",
+   "clauses": [
+    "C2-W-078",
+    "C2-W-090",
+    "C2-W-117"
+   ],
+   "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). C2-W-090: In a hyphen run it stands before the second hyphen (C2-W-099), or before the first when the second starts a dash that the tree holds. C2-W-117: No such loss is silent.",
+   "summary": "an arrow stays beside a lost alt text and a lost CR (carve#8542)",
+   "kind": "format",
+   "input": "![x\r\r\ny](u)\\---->x\r",
+   "options": {},
+   "expected": {
+    "carve": "![x\r\ny](u)\\---->x\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/alt",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8677",
+   "clauses": [
+    "C2-W-089",
+    "C2-W-125"
+   ],
+   "why": "C2-W-089: The bare and verify parses of C2-W-088, in the document context, decide the canonical escape bytes.",
+   "summary": "a closed brace pair before a braced emphasis asks for no backslash behind it (carve-js#6741)",
+   "kind": "import",
+   "html": "<p>1 { 2 } <em>{/{/</em>/}</p>",
+   "options": {},
+   "expected": {
+    "carve": "1 { 2 } {/\\{/\\{//}/}\n"
+   },
+   "from": []
+  },
+  {
    "id": "CC-8678",
    "clauses": [
     "C2-I-026",
