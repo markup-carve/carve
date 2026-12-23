@@ -1452,3 +1452,5 @@ CC-8651 to CC-8653 pin item 3 of [#8554](https://github.com/markup-carve/carve/i
 ## Engine gaps for text beside a lost node
 
 CC-8655 and CC-8656 pin [#8556](https://github.com/markup-carve/carve/issues/8556), which lists the engines that still differ. carve-php passes both with [carve-php#7708](https://github.com/markup-carve/carve-php/pull/7708). CC-8657 and CC-8658 pin [carve-php#7707](https://github.com/markup-carve/carve-php/issues/7707) and CC-8659 pins [carve-php#7689](https://github.com/markup-carve/carve-php/issues/7689). Every engine passes these three.
+
+CC-8678 and CC-8679 pin [#8564](https://github.com/markup-carve/carve/issues/8564), which lists the engines that still differ. carve-js and carve-rs also end CC-8679 with blank lines ([#8566](https://github.com/markup-carve/carve/issues/8566)). carve-php passes both with [carve-php#7717](https://github.com/markup-carve/carve-php/pull/7717). CC-8680 pins the ruling on [carve-php#7689](https://github.com/markup-carve/carve-php/issues/7689): a strong inside a recorded extension braces the strong around it (C2-W-070). carve-js and carve-rs pass it, and carve-php does with the same pull request.

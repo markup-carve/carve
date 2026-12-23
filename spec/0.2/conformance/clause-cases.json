@@ -153291,6 +153291,193 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8678",
+   "clauses": [
+    "C2-I-026",
+    "C2-W-069"
+   ],
+   "why": "C2-I-026: the characters on its two sides are tested as if they were glued, for delimiter conditions (C2-I-047) C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`.",
+   "summary": "a strong behind a letter and a braced comment is braced (#8564)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "D"
+       },
+       {
+        "type": "comment",
+        "form": "braced",
+        "value": "x"
+       },
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "D{% x %}{*b*}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8679",
+   "clauses": [
+    "C2-I-026",
+    "C2-W-069"
+   ],
+   "why": "C2-I-026: the characters on its two sides are tested as if they were glued, for delimiter conditions (C2-I-047) C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written: `{/usr/local/}`.",
+   "summary": "a strong before a braced comment and a letter is braced beside a loss in another paragraph (#8564)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       },
+       {
+        "type": "comment",
+        "form": "braced",
+        "value": "x"
+       },
+       {
+        "type": "text",
+        "value": "D"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{*b*}{% x %}D\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8680",
+   "clauses": [
+    "C2-W-070",
+    "C2-X-064"
+   ],
+   "why": "C2-W-070: An emphasis or strong node with an ancestor or a descendant of its own kind is written in the braced form. C2-X-064: The `carve.spoiler` node holds the bracket content in `children`",
+   "summary": "a strong around a recorded spoiler that holds a strong is braced (carve-php#7689)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.spoiler",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "inline_extension",
+          "name": "carve.spoiler",
+          "version": "1",
+          "children": [
+           {
+            "type": "strong",
+            "children": [
+             {
+              "type": "text",
+              "value": "b"
+             }
+            ]
+           }
+          ],
+          "fallback": [
+           {
+            "type": "strong",
+            "children": [
+             {
+              "type": "text",
+              "value": "b"
+             }
+            ]
+           }
+          ],
+          "source": {
+           "form": "inline",
+           "name": "spoiler",
+           "body": "*b*"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.spoiler"
+    ]
+   },
+   "expected": {
+    "carve": "{*:spoiler[*b*]*}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
 ]
 }
