@@ -3488,6 +3488,109 @@
       "expected": {
         "html": "<p>See <a href=\"#gloss-API\" class=\"term\"><span class=\"ext-b\">API</span></a>.</p>\n<div class=\"glossary\">\n  <dl class=\"glossary\">\n    <dt id=\"gloss-API\">API</dt>\n    <dd>An.</dd>\n  </dl>\n</div>"
       }
+    },
+    {
+      "id": "EXT-166",
+      "extension": "carve.indexTerm",
+      "summary": "an index entry that holds only a snippet use takes its id from the text of the snippet",
+      "clauses": [
+        "C2-N-091",
+        "C2-N-095",
+        "C2-X-072"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{$s}: :b[API]\n\nSee :index[{{ $s }}].\n",
+      "options": {
+        "extensions": [
+          "carve.index",
+          "carve.indexTerm"
+        ],
+        "renderers": {
+          "carve.index": "standard",
+          "carve.indexTerm": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>See <span id=\"idx-api-1\" class=\"index-term\"></span>.</p>"
+      }
+    },
+    {
+      "id": "EXT-167",
+      "extension": "carve.tabs",
+      "summary": "an index entry in a tab title is numbered before the one in the tab body",
+      "clauses": [
+        "C2-X-020",
+        "C2-X-072"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": ":::: tabs\n::: tab \"C *:index[API]*\"\n:index[API]\n:::\n::::\n",
+      "options": {
+        "extensions": [
+          "carve.index",
+          "carve.indexTerm",
+          "carve.tabs"
+        ],
+        "renderers": {
+          "carve.index": "standard",
+          "carve.indexTerm": "standard",
+          "carve.tabs": "standard"
+        }
+      },
+      "expected": {
+        "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\">C <strong><span id=\"idx-api-1\" class=\"index-term\"></span></strong></label><div class=\"tab-panel\" role=\"group\" aria-label=\"C \"><p><span id=\"idx-api-2\" class=\"index-term\"></span></p></div></div>"
+      }
+    },
+    {
+      "id": "EXT-168",
+      "extension": "carve.term",
+      "summary": "a link in a term in link text writes no anchor, and a note mark there stands behind the link",
+      "clauses": [
+        "C2-H-081",
+        "C2-H-088",
+        "C2-X-083"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "See [:term[[x](/u) b[^n]]](/v).\n\n[^n]: Note.\n",
+      "options": {
+        "extensions": [
+          "carve.term"
+        ],
+        "renderers": {
+          "carve.term": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>See <a href=\"/v\"><span class=\"term\">x b</span></a><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>.</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Note.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+      }
+    },
+    {
+      "id": "EXT-169",
+      "extension": "carve.fencedRender.mermaid",
+      "summary": "a term from a snippet in the caption of a claimed fence is written in its core form",
+      "clauses": [
+        "C2-X-022",
+        "C2-X-082",
+        "C2-N-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{$s}: :term[API]\n\n```mermaid\ngraph\n```\n^ Cap {{ $s }}\n",
+      "options": {
+        "extensions": [
+          "carve.term",
+          "carve.fencedRender.mermaid"
+        ],
+        "renderers": {
+          "carve.term": "standard",
+          "carve.fencedRender.mermaid": "standard"
+        }
+      },
+      "expected": {
+        "html": "<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption>Cap <span class=\"ext-term\">API</span></figcaption>\n</figure>"
+      }
     }
   ]
 }
