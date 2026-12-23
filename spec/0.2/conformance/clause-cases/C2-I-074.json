@@ -580,6 +580,54 @@
     "html": "<p>^[<img src=\"u\" alt=\"[^] %% \"></p>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8711",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link.",
+   "summary": "percent signs on both lines stay in the alt text of an image over two lines behind an unclosed note (#8595)",
+   "kind": "render",
+   "input": "^[![^[[^][^] %%]\n![[^] %%](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>^[<img src=\"u\" alt=\"^[[^][^] %%]\n![[^] %%\"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8712",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link.",
+   "summary": "percent signs on both lines stay in the alt text of an image over two lines with bracket pairs in it (#8595)",
+   "kind": "render",
+   "input": "x^[![[^[^][^] %% a]\n![[^]^[ %%]](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x^[<img src=\"u\" alt=\"[^[^][^] %% a]\n![[^]^[ %%]\"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8713",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link.",
+   "summary": "percent signs stay in the alt text of an image over two lines and start a comment on the line below it (#8595)",
+   "kind": "render",
+   "input": "x^[a![[^]^[ %%]\n![[^][^][^] %%](u)\n![[^b] %%]\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x^[a<img src=\"u\" alt=\"[^]^[ %%]\n![[^][^][^] %%\">\n![[^b]</p>"
+   },
+   "from": []
   }
  ]
 }
