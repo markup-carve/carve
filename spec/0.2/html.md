@@ -1509,7 +1509,7 @@ See [*a*][nope]{.c #i} and [/b/][].
 
 **C2-H-139** An attribute block that is attached to an unresolved reference is written after it as text, as one brace block in the fixed order: id, classes, language, keys. A key with an empty value is written as its name alone. A value that holds whitespace, `"`, `'`, a backslash, `|` or `}` stands in double quotes, with a backslash before each `"` and each backslash in it; every other value stands bare.
 
-**C2-H-141** The attributes of a link definition are merged into every link and image that resolves through it. The classes of the definition come first and the classes of the reference follow. An id and a key of the reference win over those of the definition. The keys of the definition that the reference does not carry come first, in the definition's order, then the keys of the reference in its order: a definition `{j=2 k=1}` and a reference `{m=4 j=3}` give `k="1" m="4" j="3"`.
+**C2-H-141** The attributes of a link definition are merged into every link and image that resolves through it. The classes of the definition come first and the classes of the reference follow. An id, a language and a key of the reference win over those of the definition. The language of either side is its language part or, without one, its `lang` key, also an empty one: a definition `{:en}` and a reference `{lang=fr}` give `lang="fr"`. The keys of the definition that the reference does not carry come first, in the definition's order, then the keys of the reference in its order: a definition `{j=2 k=1}` and a reference `{m=4 j=3}` give `k="1" m="4" j="3"`.
 
 ## Footnotes
 
