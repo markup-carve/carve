@@ -367,6 +367,170 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8815",
+   "clauses": [
+    "C2-W-138",
+    "C2-W-011",
+    "C2-B-046"
+   ],
+   "why": "C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "the range of a lost task field is the box of a bullet item (carve#8634)",
+   "kind": "format",
+   "input": "- [ ] \r",
+   "options": {},
+   "expected": {
+    "carve": "- [ ] \r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/task",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 2,
+       "endOffset": 5
+      }
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 6,
+       "endOffset": 7
+      }
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8816",
+   "clauses": [
+    "C2-W-138",
+    "C2-W-011",
+    "C2-B-046"
+   ],
+   "why": "C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "the range of a lost task field is the box of an ordered item (carve#8634)",
+   "kind": "format",
+   "input": "1. [x] \r",
+   "options": {},
+   "expected": {
+    "carve": "1. [x] \r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/task",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 3,
+       "endOffset": 6
+      }
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 7,
+       "endOffset": 8
+      }
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8817",
+   "clauses": [
+    "C2-W-138",
+    "C2-W-011",
+    "C2-B-046"
+   ],
+   "why": "C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "the range of a lost task field is the box of an item in a quote (carve#8634)",
+   "kind": "format",
+   "input": "> - [-] \r",
+   "options": {},
+   "expected": {
+    "carve": "> - [-] \r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/task",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 4,
+       "endOffset": 7
+      }
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 8,
+       "endOffset": 9
+      }
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8818",
+   "clauses": [
+    "C2-W-138",
+    "C2-W-011",
+    "C2-B-046"
+   ],
+   "why": "C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "the range of a lost task field starts behind the attributes of the marker (carve#8634)",
+   "kind": "format",
+   "input": "-{k=\"[ ]\"} [x] \r",
+   "options": {},
+   "expected": {
+    "carve": "-{k=\"[ ]\"} [x] \r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/task",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 11,
+       "endOffset": 14
+      }
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/value",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 15,
+       "endOffset": 16
+      }
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }

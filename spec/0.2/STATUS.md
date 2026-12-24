@@ -1497,3 +1497,11 @@ CC-8798 to CC-8800 pin the ruling on [#8630](https://github.com/markup-carve/car
 The ruling on [#8616](https://github.com/markup-carve/carve/issues/8616) settles each `%%` behind an image opener from left to right, and C2-I-074 now states the whole rule. CC-8805 to CC-8809 pin it. Every engine at the baseline heads differs in each of them but CC-8809. The ticket lists the engines that still differ.
 
 CC-8810 to CC-8814 pin the recorded source of nested claimed divs: two cuts of markup-carve/carve-js#6796 and the three shapes of [#8629](https://github.com/markup-carve/carve/issues/8629). carve-js differs in CC-8810 and CC-8811 at the baseline head, and #8629 lists the engines that differ in the rest.
+
+## Engine gaps for the range of a lost task field and the layout of a shifted heading
+
+CC-8815 to CC-8818 pin [#8634](https://github.com/markup-carve/carve/issues/8634): the range of a lost `task` field is the box. carve-php passes all four. carve-js and carve-rs give the range of the whole item, and carve-js changes with [carve-js#6818](https://github.com/markup-carve/carve-js/pull/6818).
+
+CC-8819 pins [carve-js#6805](https://github.com/markup-carve/carve-js/issues/6805) and CC-8820 pins [carve-js#6806](https://github.com/markup-carve/carve-js/issues/6806). CC-8821 pins the same order under `maxLosses` 1. Only carve-js differs, and it changes with the same pull request.
+
+DR-045 pins [#8635](https://github.com/markup-carve/carve/issues/8635): `renderDiff` writes the soft-break line of a heading below level six with no indent. carve-js and carve-php differ, and carve-js changes with the same pull request. The ticket and [carve-rs#6197](https://github.com/markup-carve/carve-rs/issues/6197) list the engines that still differ.
