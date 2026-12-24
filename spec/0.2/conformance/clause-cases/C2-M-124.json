@@ -477,6 +477,89 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8918",
+   "clauses": [
+    "C2-M-124",
+    "C2-H-186"
+   ],
+   "why": "C2-M-124: An element whose `data-carve-snippet` the importer reads (C2-H-186) is not empty.",
+   "summary": "a `<br>` with a page break that carries an inline snippet use keeps the use behind the break",
+   "kind": "import",
+   "html": "<br data-carve-snippet=\"1:inline:$a\" style=\"break-before:page\">",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "snippet_use",
+        "name": "a",
+        "mode": "inline"
+       }
+      ]
+     }
+    ],
+    "carve": "{.page-break}\n***\n\n{{ $a }}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8919",
+   "clauses": [
+    "C2-M-124",
+    "C2-H-186"
+   ],
+   "why": "C2-M-124: An element whose `data-carve-snippet` the importer reads (C2-H-186) is not empty.",
+   "summary": "a carrier inside `<pre>` is not read and claims no ordinal, so the block copy behind it stays",
+   "kind": "import",
+   "html": "<pre><span data-carve-snippet=\"1:inline:$a\">code</span></pre><p data-carve-snippet=\"1:block:$g\" style=\"break-before:page\"></p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "code\n"
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "snippet_use",
+      "name": "g",
+      "mode": "block"
+     }
+    ],
+    "carve": "```\ncode\n```\n\n{.page-break}\n***\n\n{{ $g }}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

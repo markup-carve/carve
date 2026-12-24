@@ -1022,6 +1022,379 @@
    "stderrCategory": "usage"
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-8917",
+   "clauses": [
+    "C2-M-102",
+    "C2-M-107"
+   ],
+   "why": "C2-M-102: an input with a paragraph or heading carrying `mso-list`",
+   "summary": "the input is read before the note pass, so a note that is its only `mso-list` paragraph still has the `mso-` declarations removed",
+   "kind": "import",
+   "html": "<p>x<a href=\"#_ftn1\" name=\"_ftnref1\">[1]</a></p><p style=\"mso-list:l0 level1 lfo1\"><span style=\"mso-list:Ignore\">1.</span><a href=\"#_ftnref1\" name=\"_ftn1\">[1]</a> Note.</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "footnote_ref",
+        "key": "1",
+        "namespace": "footnote"
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "1",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "span",
+          "children": [
+           {
+            "type": "text",
+            "value": "1."
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": " Note."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "x[^1]\n\n[^1]: [1.]{} Note.\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8920",
+   "clauses": [
+    "C2-M-102"
+   ],
+   "why": "C2-M-102: it holds no declaration, a semicolon in it ends none",
+   "summary": "a declaration inside a CSS comment stays in the comment as written",
+   "kind": "import",
+   "html": "<!--StartFragment--><p style=\"color:red;/* a;font-size:12pt; */\">b</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "color: red; /* a;font-size:12pt; */"
+        ]
+       ]
+      }
+     }
+    ],
+    "carve": "{style=\"color: red; /* a;font-size:12pt; */\"}\nb\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped",
+      "foreignType": "#comment"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8921",
+   "clauses": [
+    "C2-M-102"
+   ],
+   "why": "C2-M-102: a semicolon in it ends none",
+   "summary": "a semicolon in a comment inside a value does not end the value",
+   "kind": "import",
+   "html": "<!--StartFragment--><p style=\"color:/* a;b */red;mso-y:1\">b</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "color: /* a;b */red"
+        ]
+       ]
+      }
+     }
+    ],
+    "carve": "{style=\"color: /* a;b */red\"}\nb\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped",
+      "foreignType": "#comment"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8922",
+   "clauses": [
+    "C2-M-102"
+   ],
+   "why": "C2-M-102: A comment stays as written, also when it stands alone",
+   "summary": "a comment behind the last semicolon is kept",
+   "kind": "import",
+   "html": "<!--StartFragment--><p style=\"color:red;/* note */\">b</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "color: red; /* note */"
+        ]
+       ]
+      }
+     }
+    ],
+    "carve": "{style=\"color: red; /* note */\"}\nb\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped",
+      "foreignType": "#comment"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8923",
+   "clauses": [
+    "C2-M-102"
+   ],
+   "why": "C2-M-102: it holds no declaration",
+   "summary": "a `font-weight` inside a CSS comment makes no strong",
+   "kind": "import",
+   "html": "<p>x <span style=\"color:red;/* a;font-weight:bold; */\">b</span></p>",
+   "options": {
+    "adapter": "google-docs"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x "
+       },
+       {
+        "type": "span",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ],
+        "attrs": {
+         "keyValues": [
+          [
+           "style",
+           "color: red; /* a;font-weight:bold; */"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "carve": "x [b]{style=\"color: red; /* a;font-weight:bold; */\"}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8924",
+   "clauses": [
+    "C2-M-102"
+   ],
+   "why": "C2-M-102: it is no part of a property name or a value when a declaration is compared",
+   "summary": "a `font-weight` with a comment behind its name makes a strong",
+   "kind": "import",
+   "html": "<p>x <span style=\"font-weight/* a */:bold;color:red\">b</span></p>",
+   "options": {
+    "adapter": "google-docs"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x "
+       },
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ],
+        "attrs": {
+         "keyValues": [
+          [
+           "style",
+           "color: red"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "carve": "x *b*{style=\"color: red\"}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8925",
+   "clauses": [
+    "C2-M-102"
+   ],
+   "why": "C2-M-102: unless it is inside a declaration that is removed",
+   "summary": "a comment inside a removed `mso-` declaration goes with it, and the comment behind it stays",
+   "kind": "import",
+   "html": "<!--StartFragment--><p style=\"mso-/* a;b */y:1;/* c */\">b</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "/* c */"
+        ]
+       ]
+      }
+     }
+    ],
+    "carve": "{style=\"/* c */\"}\nb\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped",
+      "foreignType": "#comment"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8926",
+   "clauses": [
+    "C2-M-102"
+   ],
+   "why": "C2-M-102: it is no part of a property name or a value when a declaration is compared",
+   "summary": "a `mso-list` with a comment in it still makes a list item",
+   "kind": "import",
+   "html": "<p style=\"mso-list:l0 level1/* a;b */ lfo1\"><span style=\"mso-list:/* c */Ignore\">1.</span>a</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "ordered",
+       "style": "1",
+       "delimiter": "."
+      },
+      "spacing": "tight"
+     }
+    ],
+    "carve": ". a\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
  ]
 }
