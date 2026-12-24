@@ -511,6 +511,7 @@
           "meaning": "An extension declaration or node that breaks its rules: a repeated name, no declaration, another version, a bad fallback.",
           "clauses": [
             "C2-A-017",
+            "C2-A-058",
             "C2-A-122",
             "C2-A-123",
             "C2-X-018",
