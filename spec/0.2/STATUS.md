@@ -1531,3 +1531,7 @@ CC-8905 to CC-8912 pin the ruling on [#8684](https://github.com/markup-carve/car
 ## Engine gaps for a div around a lazy line and a bracket before a caret
 
 CC-8913 and CC-8914 pin the nested shapes of [#8666](https://github.com/markup-carve/carve/issues/8666), a div in a list item and in a quote whose lazy line leaves out a quote mark. CC-8915 pins [carve-php#7780](https://github.com/markup-carve/carve-php/issues/7780), a text bracket before the caret of link text. carve-js `6395cb41` and carve-php `3adda712` differ in all three, carve-rs `9c4e1f1e` in CC-8913 and CC-8914. carve-js `2d9014f6` and carve-php `e1e81e06c` ([carve-php#7793](https://github.com/markup-carve/carve-php/pull/7793)) write all three.
+
+## Engine gaps for the range of a dropped attribute, copies in a claimed caption and a deep heading in a diff
+
+CC-8934 to CC-8936 pin the range of a dropped reserved attribute ([carve-js#6826](https://github.com/markup-carve/carve-js/issues/6826)). CC-8940 pins the claim of a code block behind a caption with a snippet ([carve-php#7783](https://github.com/markup-carve/carve-php/issues/7783)). CC-8941 and DR-047 pin points 4 and 3 of [#8682](https://github.com/markup-carve/carve/issues/8682). DR-048 keeps the layout of an empty div with the attributes of such a heading. The ticket lists the engines that still differ.

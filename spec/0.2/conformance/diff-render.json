@@ -447,6 +447,40 @@
       "expected": {
         "html": "<del class=\"carve-diff\">\n  <p>p</p>\n</del>\n<section id=\"New\">\n  <ins class=\"carve-diff\">\n    <div role=\"heading\" aria-level=\"7\">\n<strong>New</strong></div>\n  </ins>\n</section>"
       }
+    },
+    {
+      "id": "DR-047",
+      "summary": "a heading shifted below level six whose first and last lines write nothing keeps its lines unindented (carve#8682)",
+      "clauses": [
+        "C2-H-219",
+        "C2-H-005",
+        "C2-H-021"
+      ],
+      "before": "p\n",
+      "after": "====== `x`{=tex}\n       *b*\n       `y`{=tex}\n",
+      "options": {
+        "headingShift": 1
+      },
+      "expected": {
+        "html": "<del class=\"carve-diff\">\n  <p>p</p>\n</del>\n<section id=\"b\">\n  <ins class=\"carve-diff\">\n    <div role=\"heading\" aria-level=\"7\">\n<strong>b</strong>\n</div>\n  </ins>\n</section>"
+      }
+    },
+    {
+      "id": "DR-048",
+      "summary": "an empty div with the attributes of a heading below level six stays a block",
+      "clauses": [
+        "C2-H-219",
+        "C2-H-005",
+        "C2-H-021"
+      ],
+      "before": "p\n",
+      "after": "{role=heading aria-level=7}\n:::\n:::\n",
+      "options": {
+        "headingShift": 1
+      },
+      "expected": {
+        "html": "<del class=\"carve-diff\">\n  <p>p</p>\n</del>\n<ins class=\"carve-diff\">\n  <div role=\"heading\" aria-level=\"7\">\n\n  </div>\n</ins>"
+      }
     }
   ]
 }
