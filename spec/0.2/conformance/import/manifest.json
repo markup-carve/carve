@@ -96,12 +96,7 @@
           "ticket-carve-8233-normal-style",
           "row-losses-data-carve-raw",
           "sweep-35",
-          "test-html-f774f02cca",
-          "example-17",
-          "test-html-8484e8b355",
-          "test-html-a0453a2faf",
-          "test-html-e530b3a080",
-          "test-html-e84c849526-joined"
+          "test-html-f774f02cca"
         ],
         "rs": [
           "ticket-carve-7609-paragraph",
@@ -164,7 +159,7 @@
           ],
           "fails": {
             "js": 0,
-            "php": 5,
+            "php": 0,
             "rs": 5
           }
         },
