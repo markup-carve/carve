@@ -1,9 +1,7 @@
 #!/usr/bin/env node
-// Counts the clause inventory of the 0.2 chapters for the "Documents" table of spec/0.2/STATUS.md.
+// Prints the clause inventory of the 0.2 chapters. It is not checked in, because parallel spec changes would conflict on it.
 //
 //   node scripts/spec2-status-counts.mjs            print the counts
-//   node scripts/spec2-status-counts.mjs --check    fail when the table differs
-//   node scripts/spec2-status-counts.mjs --write    rewrite the table rows
 //   --ref <commit>                                  count the chapters at a commit instead of the working tree
 //
 // Clauses and Labeled follow the chapters' own count sections (scripts/spec2-data-check.mjs): a clause is a
@@ -13,12 +11,11 @@
 // (except, unless, other than, but not, otherwise, whatever, only when, only if, instead of, may). Sentences split
 // after a semicolon and after an end mark or colon before a capital, a digit or a code span.
 import { execFileSync } from 'node:child_process'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const STATUS = join(root, 'spec/0.2/STATUS.md')
 const CHAPTERS = [
   ['syntax-blocks', 'C2-B'], ['syntax-inline', 'C2-I'], ['ast', 'C2-A'], ['html', 'C2-H'], ['writer', 'C2-W'],
   ['source-layout', 'C2-L'], ['includes', 'C2-N'], ['extensions', 'C2-X'], ['import-html', 'C2-M'], ['tooling', 'C2-T'],
@@ -77,32 +74,7 @@ const KEYS = ['clauses', 'rules', 'exceptions', 'labeled', 'examples']
 const rows = CHAPTERS.map(([name, prefix]) => ({ name, prefix, ...count(read(name)) }))
 const total = Object.fromEntries(KEYS.map(key => [key, rows.reduce((sum, row) => sum + row[key], 0)]))
 const number = value => value.toLocaleString('en-US')
-const table = [
-  ...rows.map(row => `| \`${row.name}.md\` | ${row.prefix} | ${KEYS.map(key => number(row[key])).join(' | ')} |`),
-  `| **Total** | | ${KEYS.map(key => `**${number(total[key])}**`).join(' | ')} |`,
-]
-
-if (!args.includes('--check') && !args.includes('--write')) {
-  console.log(table.join('\n'))
-  process.exit(0)
-}
-const status = readFileSync(STATUS, 'utf8')
-const lines = status.split('\n')
-const first = lines.findIndex(line => line.startsWith('| `syntax-blocks.md` |'))
-const last = lines.findIndex((line, at) => at > first && line.startsWith('| **Total** |'))
-if (first < 0 || last < 0) {
-  console.error('STATUS.md: the Documents table is missing')
-  process.exit(1)
-}
-const current = lines.slice(first, last + 1)
-if (args.includes('--write')) {
-  lines.splice(first, last - first + 1, ...table)
-  writeFileSync(STATUS, lines.join('\n'))
-  process.exit(0)
-}
-const stale = table.filter((line, at) => line !== current[at])
-if (stale.length || current.length !== table.length) {
-  console.error(`STATUS.md: the Documents table differs from the chapters; run node scripts/spec2-status-counts.mjs --write\n${stale.join('\n')}`)
-  process.exit(1)
-}
-console.log('STATUS.md Documents table matches the chapters')
+console.log('| Document | Prefix | Clauses | Rules | Exceptions | Labeled | Examples |')
+console.log('|---|---|---|---|---|---|---|')
+for (const row of rows) console.log(`| \`${row.name}.md\` | ${row.prefix} | ${KEYS.map(key => number(row[key])).join(' | ')} |`)
+console.log(`| **Total** | | ${KEYS.map(key => `**${number(total[key])}**`).join(' | ')} |`)
