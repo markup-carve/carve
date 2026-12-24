@@ -11590,6 +11590,78 @@
    "diagnosticsComplete": true
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-8873",
+   "clauses": [
+    "C2-W-088",
+    "C2-I-089"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "a caret link keeps no backslash that only the next link needs (carve#8608)",
+   "kind": "format",
+   "input": "^[a [\\^[b]](u) [\\^[b]](u) z",
+   "options": {},
+   "expected": {
+    "carve": "^[a [^[b]](u) [\\^[b]](u) z\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8874",
+   "clauses": [
+    "C2-W-088",
+    "C2-I-089"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "two caret links lose their backslashes before a third that keeps its own (carve#8608)",
+   "kind": "format",
+   "input": "^[a [\\^b](u) [\\^[b]](/u) [\\^c](t)",
+   "options": {},
+   "expected": {
+    "carve": "^[a [^b](u) [^[b]](/u) [\\^c](t)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8875",
+   "clauses": [
+    "C2-W-088",
+    "C2-I-089"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "a caret link in one list item loses its backslash beside an escaped bracket in another (carve#8608)",
+   "kind": "format",
+   "input": "- [x\\]y](u)\n- ^[a [\\^[b]](/u) \\*t*",
+   "options": {},
+   "expected": {
+    "carve": "- [x\\]y](u)\n- ^[a [^[b]](/u) \\*t*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8876",
+   "clauses": [
+    "C2-W-088",
+    "C2-I-089"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "two attribute blocks behind a caret span join beside a pending text note (carve-rs#6196)",
+   "kind": "format",
+   "input": "^[[\\^]{.c}{.c}[^][]{[{}",
+   "options": {},
+   "expected": {
+    "carve": "^[[\\^]{.c .c}[^][]{[{}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
  ]
 }
