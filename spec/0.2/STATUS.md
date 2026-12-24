@@ -1496,6 +1496,8 @@ CC-8798 to CC-8800 pin the ruling on [#8630](https://github.com/markup-carve/car
 
 The ruling on [#8616](https://github.com/markup-carve/carve/issues/8616) settles each `%%` behind an image opener from left to right, and C2-I-074 now states the whole rule. CC-8805 to CC-8809 pin it. Every engine at the baseline heads differs in each of them but CC-8809. The ticket lists the engines that still differ.
 
+CC-8861 and CC-8862 pin [#8652](https://github.com/markup-carve/carve/issues/8652): the reading of an image with percent signs does not depend on the number of lines in front of it. Every engine at the baseline heads differs in both. The ticket lists the engines that still differ.
+
 CC-8810 to CC-8814 pin the recorded source of nested claimed divs: two cuts of markup-carve/carve-js#6796 and the three shapes of [#8629](https://github.com/markup-carve/carve/issues/8629). carve-js differs in CC-8810 and CC-8811 at the baseline head, and #8629 lists the engines that differ in the rest.
 
 ## Engine gaps for the range of a lost task field and the layout of a shifted heading
