@@ -11831,6 +11831,484 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8975",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-092"
+   ],
+   "why": "C2-W-092: A paragraph line is tested for reading as a block opener or as an interrupter",
+   "summary": "the row below a heading marker takes the backslash in a span of a heading (carve#8698)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "# h"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "| x |"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ],
+        "type": "span"
+       }
+      ],
+      "generatedId": "a-h-x-b",
+      "level": 2,
+      "type": "heading"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "== [a\n   # h\n   \\| x |\n   b]{.k}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8976",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-092"
+   ],
+   "why": "C2-W-092: A paragraph line is tested for reading as a block opener or as an interrupter",
+   "summary": "the row below a list marker takes the backslash in a span of a term (carve#8698)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "attrs": {
+           "classes": [
+            "k"
+           ]
+          },
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "- r"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "| x |"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ],
+          "type": "span"
+         }
+        ],
+        "type": "definition_term"
+       }
+      ],
+      "type": "definition_list"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": ":: [a\n   - r\n   \\| x |\n   b]{.k}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8977",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: covers the whole group: behind a difference it goes on from the next line of the leaf block where the parse and the tree start the same node again",
+   "summary": "only the closers that end a strong early take a backslash in a long line (carve-php#7792)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": ". "
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": ". "
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": ". "
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": ". "
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": ". "
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": ". "
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": ". "
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": ",}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": ". "
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": ",}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": ",}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": ". "
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": ",}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": ",}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": ",}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": ",}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": ". "
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": ",}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": ",}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": ". "
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "y *}"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": ",}"
+         }
+        ],
+        "type": "strong"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "{*y \\*}*}. {*y \\*}*}. {*y \\*}*}. {*y \\*}*}. {*y \\*}*}. {*y \\*}*}. {*y \\*}*}. *,}*. {*y \\*}*}{*y \\*}*}*\\,}*{*,}*}{*y \\*}*}{*y \\*}*}{*y \\*}*}. *,}*{*y \\*}*}*\\,}*{*\\,}*}{*y \\*}*}*\\,}*{*y \\*}*}. {*y \\*}*}{*y \\*}*}*\\,}*{*,}*}. {*y \\*}*} {*y \\*}*}{*y \\*}*}*\\,}*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

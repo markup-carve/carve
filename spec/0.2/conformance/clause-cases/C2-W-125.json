@@ -1180,6 +1180,108 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8974",
+   "clauses": [
+    "C2-W-125",
+    "C2-W-088"
+   ],
+   "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash",
+   "summary": "a kind rescue goes on past a brace of an earlier round, so a strong and a strike keep their text (carve-php#7795)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "type": "text",
+        "value": "|="
+       },
+       {
+        "attrs": {
+         "keyValues": [
+          [
+           "see",
+           ""
+          ]
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "."
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "{=x "
+         },
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "*}"
+           }
+          ],
+          "type": "strong"
+         },
+         {
+          "type": "text",
+          "value": ". "
+         },
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "~}"
+           }
+          ],
+          "type": "strike"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "|= A |= B |"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "|={>^} A |"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "> ![a](a.png)"
+         },
+         {
+          "type": "soft_break"
+         }
+        ],
+        "type": "span"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\|=[.\n\\{=x {*\\*}*}. {~\\~}~}\n\\|= A |= B |\n\\|=\\{>^} A |\n\\> !\\[a\\](a.png)\n]{see}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
