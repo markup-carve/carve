@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-24T02:08:02.750Z",
+  "generatedAt": "2026-12-24T02:32:34.454Z",
   "engineHeads": {
-    "carve-js": "58bfcb4f343c0254fc6ec34f2789352810c65c67",
-    "carve-php": "1fec4d4a12b82411de0ae6f23261247b911a8df4",
+    "carve-js": "b54ac602619d3876954978c6efc938b9ee642898",
+    "carve-php": "b4f1e3176c49ebc2adaf291f1acd21b74dd6f7a3",
     "carve-rs": "e5f2000020c9e2010648a2e3420970cdd6c64707"
   },
   "areas": [
@@ -24,10 +24,10 @@
   "engines": {
     "carve-js": {
       "render": {
-        "pass": 1100,
+        "pass": 1103,
         "fail": 1,
         "unsupported": 0,
-        "total": 1101,
+        "total": 1104,
         "rate": 99.91
       },
       "import": {
@@ -94,10 +94,10 @@
         "rate": 100
       },
       "extensions": {
-        "pass": 171,
+        "pass": 175,
         "fail": 0,
         "unsupported": 0,
-        "total": 171,
+        "total": 175,
         "rate": 100
       },
       "catalog": {
@@ -117,10 +117,10 @@
     },
     "carve-php": {
       "render": {
-        "pass": 1101,
+        "pass": 1104,
         "fail": 0,
         "unsupported": 0,
-        "total": 1101,
+        "total": 1104,
         "rate": 100
       },
       "import": {
@@ -187,11 +187,11 @@
         "rate": 100
       },
       "extensions": {
-        "pass": 169,
-        "fail": 2,
+        "pass": 171,
+        "fail": 4,
         "unsupported": 0,
-        "total": 171,
-        "rate": 98.83
+        "total": 175,
+        "rate": 97.71
       },
       "catalog": {
         "pass": 186,
@@ -204,11 +204,11 @@
     },
     "carve-rs": {
       "render": {
-        "pass": 1096,
-        "fail": 5,
+        "pass": 1098,
+        "fail": 6,
         "unsupported": 0,
-        "total": 1101,
-        "rate": 99.55
+        "total": 1104,
+        "rate": 99.46
       },
       "import": {
         "pass": 447,
@@ -274,11 +274,11 @@
         "rate": 100
       },
       "extensions": {
-        "pass": 171,
-        "fail": 0,
+        "pass": 172,
+        "fail": 3,
         "unsupported": 0,
-        "total": 171,
-        "rate": 100
+        "total": 175,
+        "rate": 98.29
       },
       "catalog": {
         "pass": 186,
