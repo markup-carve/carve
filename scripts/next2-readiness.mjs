@@ -10,6 +10,7 @@ import { caseKey, caseFingerprint, classify, settle, classifyUpgrade, groupDiges
 import { catalogRole, forbiddenCatalogReports } from './next2-readiness-catalog.mjs'
 import { verifyPreparedHeads } from './next2-readiness-heads.mjs'
 import { extensionFailures, extensionGate, extensionReport } from './next2-readiness-extensions.mjs'
+import { allowOtherBackslashes } from './next2-readiness-backslashes.mjs'
 import { diagnosticLinesMatch, fileSource, positionsAsExpected } from './next2-readiness-match.mjs'
 import { runWriterEscapeDivergence } from './writer-escape-divergence.mjs'
 import { readClauseCases } from './clause-cases.mjs'
@@ -560,20 +561,23 @@ function spawnAsync(file, argv, { cwd, input, timeout }) {
     else child.stdin.end()
   })
 }
-function batch(command, cmdArgs, env) {
-  const run = spawnSync(command, cmdArgs, { input: JSON.stringify(work), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: 18 * 60_000, env: { ...process.env, ...env } })
+function batch(command, cmdArgs, env, cases) {
+  const run = spawnSync(command, cmdArgs, { input: JSON.stringify(cases), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: 18 * 60_000, env: { ...process.env, ...env } })
   if (run.error || run.status !== 0) throw new Error(`${command} failed: ${run.error ?? run.stderr.slice(0, 3000)}`)
   const output = JSON.parse(run.stdout)
-  if (!Array.isArray(output) || output.length !== work.length) throw new Error(`${command}: expected ${work.length} records, got ${output.length}`)
+  if (!Array.isArray(output) || output.length !== cases.length) throw new Error(`${command}: expected ${cases.length} records, got ${output.length}`)
   return output
 }
 // Fingerprint before the replay: the JS run decorates supplied trees, and a fingerprint must not depend on which engines ran.
 const currentCases = Object.fromEntries(work.map(c => [caseKey(c), caseFingerprint(c, ruleById)]))
 const started = Date.now()
+const runners = {
+  js: cases => cases.map(jsRun),
+  php: cases => batch('php', [resolve(root, 'scripts/next2-readiness-php.php')], { CARVE_PHP_DIR: phpDir }, cases),
+  rs: cases => batch(resolve(process.env.CARVE_RS_READINESS_BIN ?? resolve(root, 'target/debug/carve-next2-readiness')), [], {}, cases),
+}
 const outputs = {}
-if (useJs) outputs.js = work.map(jsRun)
-if (engineList.includes('php')) outputs.php = batch('php', [resolve(root, 'scripts/next2-readiness-php.php')], { CARVE_PHP_DIR: phpDir })
-if (engineList.includes('rs')) outputs.rs = batch(resolve(process.env.CARVE_RS_READINESS_BIN ?? resolve(root, 'target/debug/carve-next2-readiness')), [], {})
+for (const engine of ['js', 'php', 'rs']) if (engineList.includes(engine)) outputs[engine] = runners[engine](work)
 // Older Rust hosts refuse the unrecognized hook at /host. Keep that as unsupported,
 // while a host that accepts limits keeps its actual result for comparison.
 if (outputs.rs) work.forEach((c, i) => {
@@ -600,7 +604,12 @@ const forbiddenReports = forbiddenCatalogReports(work, outputs, rules)
 const results = {}
 const extensionResults = {}
 for (const [engine, output] of Object.entries(outputs)) {
-  const rows = work.map((c, i) => ({ area: c.area, kind: c.kind, id: c.id, extension: c.extension, ...settle(c, compare(c, output[i])) }))
+  const compared = allowOtherBackslashes({
+    cases: work, outputs: output, compared: work.map((c, i) => compare(c, output[i])),
+    matches: (d, wanted, c) => diagMatches(d, typeof wanted === 'string' ? { code: wanted } : wanted, c),
+    ask: runners[engine],
+  })
+  const rows = work.map((c, i) => ({ area: c.area, kind: c.kind, id: c.id, extension: c.extension, ...settle(c, compared[i]) }))
   results[engine] = rows.filter(row => row.area !== 'extensions')
   // A failing extension case keeps the engine's HTML, so a ticket can quote it.
   extensionResults[engine] = rows.flatMap((row, i) => row.area !== 'extensions' ? []
