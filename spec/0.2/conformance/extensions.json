@@ -3618,6 +3618,104 @@
       "expected": {
         "html": "<template data-carve-snippets>{$s}: :term[API]</template>\n<p>See <span data-carve-snippet=\"1:inline:$s\"><a href=\"#gloss-API\" class=\"term\">API</a></span>.</p>\n<div class=\"glossary\">\n  <dl class=\"glossary\">\n    <dt id=\"gloss-API\">API</dt>\n    <dd>An.</dd>\n  </dl>\n</div>"
       }
+    },
+    {
+      "id": "EXT-171",
+      "extension": "carve.tabs",
+      "summary": "the language of a tab stands on its label and its panel",
+      "clauses": [
+        "C2-X-044",
+        "C2-X-047",
+        "C2-H-009"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{:en}\n:::: tabs\n{:fr}\n::: tab \"Titre\"\ncorps\n:::\n::::\n",
+      "options": {
+        "extensions": [
+          "carve.tabs"
+        ],
+        "renderers": {
+          "carve.tabs": "standard"
+        }
+      },
+      "expected": {
+        "html": "<div class=\"tabs\" lang=\"en\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\" lang=\"fr\">Titre</label><div class=\"tab-panel\" role=\"group\" aria-label=\"Titre\" lang=\"fr\"><p>corps</p></div></div>"
+      }
+    },
+    {
+      "id": "EXT-172",
+      "extension": "carve.tocPlacement",
+      "summary": "the fallback keeps the attributes of an inline extension in the placement",
+      "clauses": [
+        "C2-X-022",
+        "C2-X-035",
+        "C2-H-009"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": ":::: toc\nq :spoiler[*b*]{#s .c lang=de}\n::::\n\n= H\n",
+      "options": {
+        "extensions": [
+          "carve.tocPlacement",
+          "carve.spoiler"
+        ]
+      },
+      "expected": {
+        "htmlIncludes": "<p>q <span id=\"s\" class=\"c\" lang=\"de\"><strong>b</strong></span></p>",
+        "diagnostics": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-173",
+      "extension": "carve.tocPlacement",
+      "summary": "the fallback reports a reserved attribute of a block extension in the placement",
+      "clauses": [
+        "C2-X-022",
+        "C2-H-116"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": ":::: toc\n{data-marker=x}\n::: details\nd\n:::\n::::\n\n= H\n",
+      "options": {
+        "extensions": [
+          "carve.tocPlacement",
+          "carve.details"
+        ]
+      },
+      "expected": {
+        "htmlIncludes": "<div class=\"toc\">\n  <p>d</p>\n",
+        "diagnostics": [
+          "extension-fallback-rendered",
+          "carrier-attribute-dropped"
+        ]
+      }
+    },
+    {
+      "id": "EXT-174",
+      "extension": "carve.index",
+      "summary": "an index entry keeps the class of its term and leaves the id at the marker",
+      "clauses": [
+        "C2-X-055",
+        "C2-X-072",
+        "C2-H-076"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "A :index[:foo[cat]{#c .k}] here.\n\n::: index\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.index"
+        ],
+        "renderers": {
+          "carve.index": "standard"
+        }
+      },
+      "expected": {
+        "htmlIncludes": "<li><span class=\"ext-foo k\">cat</span> <a href=\"#idx-cat-1\" class=\"index-backref\" aria-label=\"Back to cat\">↩</a></li>"
+      }
     }
   ]
 }
