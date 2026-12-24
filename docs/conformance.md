@@ -246,8 +246,12 @@ catalog). A case that passes on main and does not pass in the pull request is a
 drop, and any drop fails the check. Cases that are new or changed since the main
 replay are exempt and listed: a carve pull request that adds readiness cases
 expects them to fail until the engines port them. The main replay is stored by
-each push to the engine's main; a pull request without a stored replay builds
-and replays main itself. The upgrade replay stays in the readiness gate.
+each push to the engine's main together with the carve commit it used, and a pull
+request replays on that carve commit. Without a stored replay, or with one that is
+older than a day and from another commit than the head of carve, the pull request
+builds and replays main itself on that head. A drop found on an older carve commit
+is measured again on the head and counts only there. The sweep corpus always comes from the
+head of carve. The upgrade replay stays in the readiness gate.
 
 **Frozen sweep corpus.** `tests/sweep-corpus/corpus.jsonl.gz` holds format,
 import (GFM, Markdown, Djot, HTML and ProseMirror HTML) and export (Markdown,
@@ -261,10 +265,12 @@ requests and main pushes replay a fixed sample of 2,000 cases, and the nightly r
 and a manual run on main replay all of them. A case that matched when frozen and
 differs now fails the check.
 
-A carve pull request that changes writer clauses (`writer.md`), escape data or
-conformance expectations (`spec/0.2/conformance/`, `tests/sweep-corpus/`, the
-replay scripts) runs the required **Sweep corpus full replay** check: the whole
-corpus against each engine's main, one job per engine. Other carve pull requests
+A carve pull request that changes the corpus (`tests/sweep-corpus/`), the replay
+scripts or the lint rule data they read runs the required **Sweep corpus full
+replay** check: the whole corpus against each engine's main, one job per engine.
+Clauses and conformance cases cannot move that result, since each engine's main
+holds its own copy of the spec; the engine pull request that ports them replays
+the corpus. Other carve pull requests
 pass the check at once. `node scripts/sweep-corpus.mjs scope` decides which pull
 requests need the full replay, from the paths they change; its path list is
 `fullReplayPaths` in `scripts/sweep-corpus.mjs`. A pull request that moves
