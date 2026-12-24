@@ -1491,3 +1491,9 @@ CC-8793 to CC-8795 pin the ruling on [#8621](https://github.com/markup-carve/car
 ## Engine gaps for a fallback that a standard renderer chooses
 
 CC-8798 to CC-8800 pin the ruling on [#8630](https://github.com/markup-carve/carve/issues/8630): the element of C2-X-035 also stands around a fallback that the wiki, cite or list-table renderer chooses. All three engines write the bare fallback today. carve-js changes with [carve-js#6810](https://github.com/markup-carve/carve-js/pull/6810).
+
+## Engine gaps for percent signs behind image openers and for nested claimed divs
+
+The ruling on [#8616](https://github.com/markup-carve/carve/issues/8616) settles each `%%` behind an image opener from left to right, and C2-I-074 now states the whole rule. CC-8805 to CC-8809 pin it. Every engine at the baseline heads differs in each of them but CC-8809. The ticket lists the engines that still differ.
+
+CC-8810 to CC-8814 pin the recorded source of nested claimed divs: two cuts of markup-carve/carve-js#6796 and the three shapes of [#8629](https://github.com/markup-carve/carve/issues/8629). carve-js differs in CC-8810 and CC-8811 at the baseline head, and #8629 lists the engines that differ in the rest.
