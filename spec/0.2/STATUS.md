@@ -110,13 +110,13 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `syntax-inline.md` | C2-I | 110 | 345 | 64 | 14 | 135 |
 | `ast.md` | C2-A | 212 | 661 | 76 | 3 | 0 |
 | `html.md` | C2-H | 219 | 976 | 63 | 6 | 87 |
-| `writer.md` | C2-W | 156 | 869 | 74 | 6 | 52 |
+| `writer.md` | C2-W | 156 | 872 | 74 | 6 | 52 |
 | `source-layout.md` | C2-L | 54 | 155 | 8 | 0 | 0 |
 | `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
 | `extensions.md` | C2-X | 87 | 381 | 29 | 0 | 0 |
 | `import-html.md` | C2-M | 107 | 475 | 31 | 1 | 69 |
 | `tooling.md` | C2-T | 83 | 554 | 42 | 0 | 0 |
-| **Total** | | **1,360** | **5,451** | **500** | **40** | **684** |
+| **Total** | | **1,360** | **5,454** | **500** | **40** | **684** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1481,3 +1481,7 @@ CC-8739 to CC-8743 pin the ruling on [#8615](https://github.com/markup-carve/car
 ## Engine gaps for CSS page breaks in Word and Google Docs HTML
 
 The maintainer ruling of 24 December on [#8617](https://github.com/markup-carve/carve/issues/8617) reads CSS page breaks as page breaks with the adapters `word` and `google-docs` only: the page pass of C2-M-122 to C2-M-124. CC-8748 to CC-8765 and CC-8775 to CC-8777 pin it. The Word inputs are typed by hand in the shape Word writes. A captured Word page break is still missing from the import corpus. No engine at the baseline heads runs the pass, and the ticket lists the engines that still differ.
+
+## Engine gaps for a line feed in a line comment and a soft break in a line of a line block
+
+CC-8785 to CC-8792 pin the ruling on [#8620](https://github.com/markup-carve/carve/issues/8620): each line feed in the value of a line comment is written as one space. CC-8790 to CC-8792 are three examples of [#8461](https://github.com/markup-carve/carve/issues/8461). carve-js differs in all but CC-8787 and changes with [carve-js#6808](https://github.com/markup-carve/carve-js/pull/6808). carve-php differs in CC-8787 and CC-8788, where it leaves a space at the end of the line, and changes with [carve-php#7762](https://github.com/markup-carve/carve-php/pull/7762). carve-rs differs in all eight.
