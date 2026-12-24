@@ -554,6 +554,124 @@
     "accepted": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9027",
+   "clauses": [
+    "C2-X-038",
+    "C2-X-046"
+   ],
+   "why": "C2-X-038: A reader validates extension props and slot content kinds against its registered extension schema when it knows the extension.",
+   "summary": "a `tabs` slot without a tab is refused at the slot",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.tab",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     },
+     {
+      "name": "carve.tabs",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "tabs"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.tabs",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "slots": {
+       "tabs": []
+      }
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/slots/tabs",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9029",
+   "clauses": [
+    "C2-X-038",
+    "C2-X-004",
+    "C2-T-005"
+   ],
+   "why": "C2-X-038: A reader validates extension props and slot content kinds against its registered extension schema when it knows the extension.",
+   "summary": "carve.details without its `body` slot is accepted when the extension is not registered",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "accepted": true
+   },
+   "from": []
   }
  ]
 }

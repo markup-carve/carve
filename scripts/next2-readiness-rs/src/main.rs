@@ -589,6 +589,8 @@ fn run(c: &Value) -> Value {
             let source = c["json"].as_str().map(str::to_owned).unwrap_or_else(|| c["tree"].to_string());
             let mut request = json!({"call":"decodeTree","json":source});
             if let Some(annotations) = c.get("annotations") { request["annotations"] = annotations.clone(); }
+            // C2-T-005: the registered extensions are what the reader knows.
+            if let Some(extensions) = c["options"].get("extensions") { request["options"] = json!({"extensions": extensions}); }
             match invoke(request) {
                 Ok(answer) => json!({"accepted":true,"tree":answer["tree"]}),
                 Err(error) => error,

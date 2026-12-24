@@ -3640,7 +3640,7 @@
         }
       },
       "expected": {
-        "html": "<div class=\"tabs\" lang=\"en\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\" lang=\"fr\">Titre</label><div class=\"tab-panel\" role=\"group\" aria-label=\"Titre\" lang=\"fr\"><p>corps</p></div></div>"
+        "html": "<div class=\"tabs\" lang=\"en\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\" lang=\"fr\">Titre</label><div class=\"tab-panel\" lang=\"fr\" role=\"group\" aria-label=\"Titre\"><p>corps</p></div></div>"
       }
     },
     {
@@ -3674,6 +3674,7 @@
       "summary": "the fallback reports a reserved attribute of a block extension in the placement",
       "clauses": [
         "C2-X-022",
+        "C2-X-035",
         "C2-H-116"
       ],
       "expectedFrom": "0.2",
@@ -3686,7 +3687,7 @@
         ]
       },
       "expected": {
-        "htmlIncludes": "<div class=\"toc\">\n  <p>d</p>\n",
+        "htmlIncludes": "<div class=\"toc\">\n  <div>\n    <p>d</p>\n  </div>\n",
         "diagnostics": [
           "extension-fallback-rendered",
           "carrier-attribute-dropped"

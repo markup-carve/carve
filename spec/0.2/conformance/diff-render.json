@@ -395,7 +395,8 @@
       "summary": "a note reference and a glossary term in a changed link keep their targets",
       "clauses": [
         "C2-H-219",
-        "C2-H-081"
+        "C2-H-081",
+        "C2-H-088"
       ],
       "before": "[l x[^1] :term[API]](/v)\n\n[^1]: n\n\n::: glossary\n:: API\n: An.\n:::\n",
       "after": "[l n x[^1] :term[API]](/v)\n\n[^1]: n\n\n::: glossary\n:: API\n: An.\n:::\n",
@@ -409,7 +410,7 @@
         }
       },
       "expected": {
-        "htmlIncludes": "l <ins class=\"carve-diff\">n </ins>x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a> <a href=\"#gloss-API\" class=\"term\">API</a>"
+        "html": "<p><a href=\"/v\">l <ins class=\"carve-diff\">n </ins>x <a href=\"#gloss-API\" class=\"term\">API</a></a><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<div class=\"glossary\">\n  <dl class=\"glossary\">\n    <dt id=\"gloss-API\">API</dt>\n    <dd>An.</dd>\n  </dl>\n</div>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
       }
     },
     {
@@ -480,6 +481,62 @@
       },
       "expected": {
         "html": "<del class=\"carve-diff\">\n  <p>p</p>\n</del>\n<ins class=\"carve-diff\">\n  <div role=\"heading\" aria-level=\"7\">\n\n  </div>\n</ins>"
+      }
+    },
+    {
+      "id": "DR-049",
+      "summary": "a note reference in a changed link in a list item stands behind the link",
+      "clauses": [
+        "C2-H-219",
+        "C2-H-088"
+      ],
+      "before": "- [l x[^1]](/v)\n\n[^1]: n\n",
+      "after": "- [l n x[^1]](/v)\n\n[^1]: n\n",
+      "options": {},
+      "expected": {
+        "html": "<ul>\n  <li><a href=\"/v\">l <ins class=\"carve-diff\">n </ins>x</a><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></li>\n</ul>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+      }
+    },
+    {
+      "id": "DR-050",
+      "summary": "a note reference in a changed link in a quote stands behind the link",
+      "clauses": [
+        "C2-H-219",
+        "C2-H-088"
+      ],
+      "before": "> [l x[^1]](/v)\n\n[^1]: n\n",
+      "after": "> [l n x[^1]](/v)\n\n[^1]: n\n",
+      "options": {},
+      "expected": {
+        "html": "<blockquote><p><a href=\"/v\">l <ins class=\"carve-diff\">n </ins>x</a><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p></blockquote>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+      }
+    },
+    {
+      "id": "DR-051",
+      "summary": "a note reference in a changed link in a table cell stands behind the link",
+      "clauses": [
+        "C2-H-219",
+        "C2-H-088"
+      ],
+      "before": "|= H |\n| [l x[^1]](/v) |\n\n[^1]: n\n",
+      "after": "|= H |\n| [l n x[^1]](/v) |\n\n[^1]: n\n",
+      "options": {},
+      "expected": {
+        "html": "<table>\n  <thead>\n    <tr><th scope=\"col\">H</th></tr>\n  </thead>\n  <tbody>\n    <tr><td><a href=\"/v\">l <ins class=\"carve-diff\">n </ins>x</a><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></td></tr>\n  </tbody>\n</table>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+      }
+    },
+    {
+      "id": "DR-052",
+      "summary": "a changed link in a changed link writes its text and no second anchor",
+      "clauses": [
+        "C2-H-219",
+        "C2-H-081"
+      ],
+      "before": "[a [b](/w)](/v)\n",
+      "after": "[a [c](/w)](/v)\n",
+      "options": {},
+      "expected": {
+        "html": "<p><a href=\"/v\">a <del class=\"carve-diff\">b</del><ins class=\"carve-diff\">c</ins></a></p>"
       }
     }
   ]

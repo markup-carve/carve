@@ -233,12 +233,13 @@ export function readerChecks (spec) {
           if (items !== undefined && items.length < (rule.minItems ?? 0)) add(`${path}/slots/${slot}`, 'C2-X-038', `too few items in the ${slot} slot`)
         }
       }
-      // C2-X-046: the standard tabs extension.
-      if (type === 'block_extension' && node.name === 'carve.tab') {
+      // C2-X-046: the standard tabs extension, for a reader that knows it.
+      const knowsTabs = registered.includes('carve.tabs')
+      if (knowsTabs && type === 'block_extension' && node.name === 'carve.tab') {
         if (!(key === 'tabs' && parent?.type === 'block_extension' && parent.name === 'carve.tabs')) add(path, 'C2-X-046', 'a carve.tab outside carve.tabs.slots.tabs')
         if (!Array.isArray(node.slots?.body)) add(path, 'C2-X-046', 'a tab without its body slot')
       }
-      if (type === 'block_extension' && node.name === 'carve.tabs') {
+      if (knowsTabs && type === 'block_extension' && node.name === 'carve.tabs') {
         for (const [at, item] of (node.slots?.tabs ?? []).entries()) if (item.type !== 'block_extension' || item.name !== 'carve.tab') add(`${path}/slots/tabs/${at}`, 'C2-X-046', 'an item of the tabs slot that is not carve.tab')
       }
       // C2-A-171: nesting within one file.

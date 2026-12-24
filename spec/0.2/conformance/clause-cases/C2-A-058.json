@@ -1,0 +1,686 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9018",
+   "clauses": [
+    "C2-A-058",
+    "C2-X-037"
+   ],
+   "why": "C2-A-058: a reader refuses ... an empty `attrs`, `classes` or `keyValues`, and an empty `props`, `slots`, `payload` or `resourceIds` of an extension node (C2-X-037).",
+   "summary": "an empty `slots` of an unregistered extension is refused at the field",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "slots": {}
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/slots",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9019",
+   "clauses": [
+    "C2-A-058",
+    "C2-X-037"
+   ],
+   "why": "C2-A-058: a reader refuses ... an empty `attrs`, `classes` or `keyValues`, and an empty `props`, `slots`, `payload` or `resourceIds` of an extension node (C2-X-037).",
+   "summary": "an empty `slots` of a registered extension is refused at the field",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "slots": {}
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/slots",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9020",
+   "clauses": [
+    "C2-A-058",
+    "C2-X-037"
+   ],
+   "why": "C2-A-058: a reader refuses ... an empty `attrs`, `classes` or `keyValues`, and an empty `props`, `slots`, `payload` or `resourceIds` of an extension node (C2-X-037).",
+   "summary": "an empty `props` of an unregistered extension is refused at the field",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "slots": {
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ]
+      },
+      "props": {}
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/props",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9021",
+   "clauses": [
+    "C2-A-058",
+    "C2-X-037"
+   ],
+   "why": "C2-A-058: a reader refuses ... an empty `attrs`, `classes` or `keyValues`, and an empty `props`, `slots`, `payload` or `resourceIds` of an extension node (C2-X-037).",
+   "summary": "an empty `props` of a registered extension is refused at the field",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "slots": {
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ]
+      },
+      "props": {}
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/props",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9022",
+   "clauses": [
+    "C2-A-058",
+    "C2-X-037"
+   ],
+   "why": "C2-A-058: a reader refuses ... an empty `attrs`, `classes` or `keyValues`, and an empty `props`, `slots`, `payload` or `resourceIds` of an extension node (C2-X-037).",
+   "summary": "an empty `payload` of an unregistered extension is refused at the field",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "slots": {
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ]
+      },
+      "payload": []
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/payload",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9023",
+   "clauses": [
+    "C2-A-058",
+    "C2-X-037"
+   ],
+   "why": "C2-A-058: a reader refuses ... an empty `attrs`, `classes` or `keyValues`, and an empty `props`, `slots`, `payload` or `resourceIds` of an extension node (C2-X-037).",
+   "summary": "an empty `payload` of a registered extension is refused at the field",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "slots": {
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ]
+      },
+      "payload": []
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/payload",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9024",
+   "clauses": [
+    "C2-A-058",
+    "C2-X-037"
+   ],
+   "why": "C2-A-058: a reader refuses ... an empty `attrs`, `classes` or `keyValues`, and an empty `props`, `slots`, `payload` or `resourceIds` of an extension node (C2-X-037).",
+   "summary": "an empty `resourceIds` of an unregistered extension is refused at the field",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "slots": {
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ]
+      },
+      "resourceIds": []
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/resourceIds",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9025",
+   "clauses": [
+    "C2-A-058",
+    "C2-X-037"
+   ],
+   "why": "C2-A-058: a reader refuses ... an empty `attrs`, `classes` or `keyValues`, and an empty `props`, `slots`, `payload` or `resourceIds` of an extension node (C2-X-037).",
+   "summary": "an empty `resourceIds` of a registered extension is refused at the field",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "slots": {
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ]
+      },
+      "resourceIds": []
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/resourceIds",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9026",
+   "clauses": [
+    "C2-A-058",
+    "C2-X-037",
+    "C2-X-046"
+   ],
+   "why": "C2-A-058: a reader refuses ... an empty `attrs`, `classes` or `keyValues`, and an empty `props`, `slots`, `payload` or `resourceIds` of an extension node (C2-X-037).",
+   "summary": "an empty `slots` of a tab is refused at the field",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.tab",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     },
+     {
+      "name": "carve.tabs",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "tabs"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.tabs",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "slots": {
+       "tabs": [
+        {
+         "type": "block_extension",
+         "name": "carve.tab",
+         "version": "1",
+         "children": [],
+         "fallback": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "x"
+            }
+           ]
+          }
+         ],
+         "slots": {}
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/slots/tabs/0/slots",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9028",
+   "clauses": [
+    "C2-A-058"
+   ],
+   "why": "C2-A-058: a reader refuses ... an empty `attrs`, `classes` or `keyValues`, and an empty `props`, `slots`, `payload` or `resourceIds` of an extension node (C2-X-037).",
+   "summary": "an empty `attrs` of an extension node is an invalid value",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ],
+      "slots": {
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "x"
+          }
+         ]
+        }
+       ]
+      },
+      "attrs": {}
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/attrs",
+     "reason": "invalid-value"
+    }
+   },
+   "from": []
+  }
+ ]
+}
