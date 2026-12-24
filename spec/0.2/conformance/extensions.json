@@ -3912,6 +3912,55 @@
       "expected": {
         "html": "<div class=\"toc\" data-source-line=\"1\">\n  <ul>\n    <li><a href=\"#A\">A</a></li>\n  </ul>\n</div>\n<section id=\"A\">\n  <h1 data-source-line=\"4\">A</h1>\n</section>"
       }
+    },
+    {
+      "id": "EXT-183",
+      "extension": "carve.index",
+      "summary": "an id in the slot of an index term without a renderer is no duplicate",
+      "clauses": [
+        "C2-A-039",
+        "C2-X-032"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "A :index[*x*{#i}] here :index[*x*{#i}].\n\n::: index\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.index"
+        ]
+      },
+      "expected": {
+        "html": "<p>A  here .</p>\n<div class=\"index\">\n\n</div>",
+        "diagnostics": [
+          "extension-fallback-rendered",
+          "extension-fallback-rendered",
+          "extension-fallback-rendered"
+        ],
+        "diagnosticsComplete": true
+      }
+    },
+    {
+      "id": "EXT-184",
+      "extension": "carve.tocPlacement",
+      "summary": "a note in the title of a placed table of contents is numbered before a note in its body",
+      "clauses": [
+        "C2-A-025",
+        "C2-X-020"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "::: toc \"x^[n]\"\ny^[m]\n:::\n\n= A\n",
+      "options": {
+        "extensions": [
+          "carve.tocPlacement"
+        ],
+        "renderers": {
+          "carve.tocPlacement": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>y<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a></p>\n<nav class=\"toc\" aria-labelledby=\"toc-title-1\">\n  <p class=\"admonition-title\" id=\"toc-title-1\">x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n  <ul>\n    <li><a href=\"#A\">A</a></li>\n  </ul>\n</nav>\n<section id=\"A\">\n  <h1>A</h1>\n</section>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>m<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+      }
     }
   ]
 }
