@@ -878,7 +878,7 @@ a
 ```
 ````
 
-**C2-W-067** Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020). With no fact a row is one line (C2-L-035). A node in a pipe table cell whose value holds a line feed, which only a supplied tree gives, has no spelling there: the writer writes a space in place of each line feed and reports `field-unspellable` (C2-W-117). A delimited table writes a cell that holds a line break in double quotes (C2-W-066).
+**C2-W-067** Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020). With no fact a row breaks only behind a hard break (C2-L-035). Since no inline form crosses a row (C2-B-223), a hard break of a `cell_paragraph` inside emphasis, strong, underline, strike, highlight, superscript, subscript, insert, delete, a span or a link closes that form before the break and opens it again behind it, at every depth, and the writer reports `structure-unspellable` at each form it closed, not at the break. A form with nothing to hold on one side of the break is not written on that side, and only the first part keeps an `id`. Inside an inline footnote or an inline extension a hard break of a cell has no spelling and is reported (C2-W-117). A soft break in a cell has none either: the writer writes a space and reports `structure-unspellable` at the break. A node in a pipe table cell whose value holds a line feed, which only a supplied tree gives, has no spelling there: the writer writes a space in place of each line feed and reports `field-unspellable` (C2-W-117). A delimited table writes a cell that holds a line break in double quotes (C2-W-066).
 
 **C2-W-068** The option `alignTables` pads the cells of each column to one display width. It is off by default, the tree is the same with it on, and the two gates hold in that mode too. As in 0.1 (CARVE-P11-071). C2-W-118 and C2-W-119 state the padding and the width.
 
@@ -1012,7 +1012,7 @@ a
 | hard-break block | `hardBreakOpener` | opener or class form | opener when every break is hard, the class is last and the classes before it give no name, else class form |
 | table form | `sourceFormat` | pipe or delimited | pipe; delimited when the table has no rows |
 | declared head count | `headerRows` | `header-rows` on a delimited table, also where it equals the default | `header-rows` only where the head is not the first row |
-| continuation rows | `continuationLines`, `wraps` | rows broken at the recorded places | one line per row |
+| continuation rows | `continuationLines`, `wraps` | rows broken at the recorded places | one line per row, and a continuation row behind each hard break that has content after it (C2-L-035) |
 
 **C2-W-084** The writer also takes `rawRef` (C2-W-075) and `optionSpelling` (C2-W-058).
 

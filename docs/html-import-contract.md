@@ -737,17 +737,31 @@ Reported: `import-element-dropped` on `<caption>`, `import-attribute-dropped` on
 
 ### Cells and line breaks
 
-A cell that holds no block holds one cell paragraph. A `<br>` or a line feed in it becomes one space, reported as a hint, because a pipe-table row is one line. A cell that holds blocks keeps them in the tree; the pipe form cannot spell them, so the writer joins their text and reports the cell:
+A cell that holds no block holds one cell paragraph. A `<br>` in it is a hard break, which the writer spells with a continuation row. A `<br>` at the start or the end of the cell is dropped, and a line feed becomes one space; both are reported as a hint. A cell that holds blocks keeps them in the tree; the pipe form cannot spell them, so the writer joins their text and reports the cell:
 
 ```html
 <table><tr><td>a<br>b</td><td><p>one</p><p>two</p></td></tr></table>
 ```
 
 ```crv
-| a b | one two |
+| a\ | one two |
++ b | |
 ```
 
-Reported: `import-whitespace-normalized` on `<td>`, `structure-unspellable`.
+Reported: `structure-unspellable` on the second cell.
+
+No mark crosses a row, so a `<br>` inside a mark closes the mark before the break and opens it again behind it:
+
+```html
+<table><tr><td><b>a<br>b</b></td></tr></table>
+```
+
+```crv
+| *a*\ |
++ *b* |
+```
+
+Reported: `structure-unspellable` on the strong.
 
 ### Tables whose cells hold blocks
 

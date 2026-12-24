@@ -646,7 +646,7 @@ Example 50 (unverified)
 
 HTML 4 wrote the foot before the body; the foot is the last group of the tree, where a browser shows it.
 
-**C2-M-038** A cell that holds no block element holds one `cell_paragraph` of its inline content. A `soft_break` or `hard_break` in it becomes one space (C2-H-195 row 6) and is reported with `import-whitespace-normalized`. So does each line feed in the `alt` of an image in it, reported in the same way. A cell that holds a block element holds those blocks, and one empty `cell_paragraph` when every one of them is dropped (C2-M-069, C2-M-070, C2-A-091).
+**C2-M-038** A cell that holds no block element holds one `cell_paragraph` of its inline content. A `<br>` in it is a `hard_break`, with no report of its own, and the writer gives it a continuation row (C2-L-035). At the start of the cell a `<br>` is dropped and reported with `import-whitespace-normalized`, as C2-M-019 drops one at the end. A `soft_break` in it becomes one space (C2-H-195 row 6) and is reported with `import-whitespace-normalized`. So does each line feed in the `alt` of an image in it, reported in the same way. A cell that holds a block element holds those blocks, and one empty `cell_paragraph` when every one of them is dropped (C2-M-069, C2-M-070, C2-A-091).
 
 Example 49 (unverified)
 
@@ -793,12 +793,13 @@ Example 17 (verified)
 
 ```json
 [
-  {"type":"table","children":[{"type":"table_body","children":[{"type":"table_row","children":[{"type":"table_cell","header":false,"children":[{"type":"cell_paragraph","children":[{"type":"text","value":"a b"}]}]}]}]}],"columns":[{"type":"table_column"}]}
+  {"type":"table","children":[{"type":"table_body","children":[{"type":"table_row","children":[{"type":"table_cell","header":false,"children":[{"type":"cell_paragraph","children":[{"type":"text","value":"a"},{"type":"hard_break"},{"type":"text","value":"b"}]}]}]}]}],"columns":[{"type":"table_column"}]}
 ]
 ```
 
 ```carve
-| a b |
+| a\ |
++ b |
 ```
 
 :::

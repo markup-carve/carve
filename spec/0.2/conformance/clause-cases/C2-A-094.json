@@ -7,7 +7,7 @@
    "clauses": [
     "C2-A-094"
    ],
-   "why": "C2-A-094: A continuation row leaves no node and no field. Each fragment is read as inline content by itself, and the cell holds the nodes of its fragments in order with one space of ordinary text between two fragments (C2-B-184). Where the row broke is spelling and is in the sidecar.",
+   "why": "C2-A-094: A continuation row leaves no node and no field. Each fragment is read as inline content by itself, and the cell holds the nodes of its fragments in order with one space of ordinary text between two fragments, or with none where the earlier fragment ends in a hard break (C2-B-184). Where the row broke is spelling and is in the sidecar.",
    "summary": "continuation row adds a space and no node",
    "input": "| a |\n+ b |",
    "options": {},

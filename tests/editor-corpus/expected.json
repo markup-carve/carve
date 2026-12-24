@@ -4875,9 +4875,10 @@
   "ignored": []
  },
  "run/table-body/hard-break": {
-  "refused": [
-   "structure-unspellable"
-  ]
+  "saved": "| line one\\ | b |\n+ line two | |\n| c | d |\n",
+  "textLength": 19,
+  "marks": {},
+  "ignored": []
  },
  "run/table-body/hard-break-marked": {
   "refused": [
@@ -5545,9 +5546,10 @@
   "ignored": []
  },
  "run/table-head/hard-break": {
-  "refused": [
-   "structure-unspellable"
-  ]
+  "saved": "|= H1 |= H2 |\n| line one\\ | d |\n+ line two | |\n",
+  "textLength": 21,
+  "marks": {},
+  "ignored": []
  },
  "run/table-head/hard-break-marked": {
   "refused": [

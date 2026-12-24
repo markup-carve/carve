@@ -96,7 +96,12 @@
           "ticket-carve-8233-normal-style",
           "row-losses-data-carve-raw",
           "sweep-35",
-          "test-html-f774f02cca"
+          "test-html-f774f02cca",
+          "example-17",
+          "test-html-8484e8b355",
+          "test-html-a0453a2faf",
+          "test-html-e530b3a080",
+          "test-html-e84c849526-joined"
         ],
         "rs": [
           "ticket-carve-7609-paragraph",
@@ -135,10 +140,34 @@
           "row-losses-data-carve-raw",
           "sweep-35",
           "test-html-f774f02cca",
-          "ticket-carve-7876-content-brace"
+          "ticket-carve-7876-content-brace",
+          "example-17",
+          "test-html-8484e8b355",
+          "test-html-a0453a2faf",
+          "test-html-e530b3a080",
+          "test-html-e84c849526-joined"
         ]
       },
       "causes": [
+        {
+          "id": "cell-line-break",
+          "summary": "HTML table cells: a <br> is a hard break and gets a continuation row (C2-M-038, C2-L-035)",
+          "cases": [
+            "example-17",
+            "test-html-8484e8b355",
+            "test-html-a0453a2faf",
+            "test-html-e530b3a080",
+            "test-html-e84c849526-joined"
+          ],
+          "tickets": [
+            "markup-carve/carve#8724"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 5,
+            "rs": 5
+          }
+        },
         {
           "id": "html-writer-lint-8355",
           "summary": "Canonical escapes on reported text (carve#8355)",
@@ -282,8 +311,7 @@
           "cases": [
             "ticket-carve-js-6319",
             "test-html-77a3521329-joined",
-            "test-html-7846a436e8-joined",
-            "test-html-e84c849526-joined"
+            "test-html-7846a436e8-joined"
           ],
           "tickets": [
             "markup-carve/carve-js#6319",
