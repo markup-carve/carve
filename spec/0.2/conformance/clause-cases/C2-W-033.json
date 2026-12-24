@@ -73,6 +73,52 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8913",
+   "clauses": [
+    "C2-W-033",
+    "C2-W-088",
+    "C2-B-024"
+   ],
+   "why": "C2-W-033: Every fence, div and comment block is written with its closer, also when the source left it unclosed, except the fence of C2-W-123.",
+   "summary": "a div in a list item closes below a lazy line that leaves out a quote mark (carve#8666)",
+   "kind": "format",
+   "input": "- ::: foo\n  > - [\n  - ][]\n- b\n",
+   "options": {},
+   "expected": {
+    "carve": "- ::: foo\n  > - [\n  - ][]\n  :::\n- b\n",
+    "diagnostics": [
+     {
+      "code": "unclosed-container-fence"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8914",
+   "clauses": [
+    "C2-W-033",
+    "C2-W-088",
+    "C2-B-024"
+   ],
+   "why": "C2-W-033: Every fence, div and comment block is written with its closer, also when the source left it unclosed, except the fence of C2-W-123.",
+   "summary": "a div in a quote closes below a lazy line that leaves out a quote mark (carve#8666)",
+   "kind": "format",
+   "input": "> ::: foo\n> > - [\n> - ][]\n",
+   "options": {},
+   "expected": {
+    "carve": "> ::: foo\n> > - [\n> - ][]\n> :::\n",
+    "diagnostics": [
+     {
+      "code": "unclosed-container-fence"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

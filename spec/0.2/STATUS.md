@@ -1527,3 +1527,7 @@ CC-8859 pins [carve-js#6820](https://github.com/markup-carve/carve-js/issues/682
 ## Engine gaps for a hard-break div with a name
 
 CC-8905 to CC-8912 pin the ruling on [#8684](https://github.com/markup-carve/carve/issues/8684): with no sidecar fact a hard-break div that has a name is written with the name on its opener and a backslash at each line end. CC-8814 changes with it in both records, and CC-8891 takes the backslash of C2-W-079. carve-js `d6181b88` differs in CC-8814, CC-8891 and CC-8905 to CC-8907. The ticket lists the engines that still differ.
+
+## Engine gaps for a div around a lazy line and a bracket before a caret
+
+CC-8913 and CC-8914 pin the nested shapes of [#8666](https://github.com/markup-carve/carve/issues/8666), a div in a list item and in a quote whose lazy line leaves out a quote mark. CC-8915 pins [carve-php#7780](https://github.com/markup-carve/carve-php/issues/7780), a text bracket before the caret of link text. carve-js `6395cb41` and carve-php `3adda712` differ in all three, carve-rs `9c4e1f1e` in CC-8913 and CC-8914. carve-js `2d9014f6` and carve-php `e1e81e06c` ([carve-php#7793](https://github.com/markup-carve/carve-php/pull/7793)) write all three.

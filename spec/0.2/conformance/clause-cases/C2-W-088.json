@@ -11814,6 +11814,23 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8915",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Thus a bare footnote containing an emphasis and a code span reports all three kinds when none is on the tree, and their potential openers are escaped together before the verify parse.",
+   "summary": "a bracket before the caret of link text takes its backslash where the bare text opens a reference in front of the link (carve-php#7780)",
+   "kind": "format",
+   "input": "[\\][x[^](u)\n",
+   "options": {},
+   "expected": {
+    "carve": "\\[][x\\[^](u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
