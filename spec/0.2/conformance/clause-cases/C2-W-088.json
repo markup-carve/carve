@@ -11517,6 +11517,79 @@
     "diagnosticsComplete": true
    },
    "from": []
-  }
+  },
+  {
+  "id": "CC-8869",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Thus an escape placed only by the bulk-kind step is absent",
+  "summary": "a balanced bracket pair in link text behind an escaped caret stays bare when only the reported openers are escaped (carve#8659)",
+  "kind": "format",
+  "input": "\\^[[x] [^](/u) [^b](/u)\n",
+  "options": {},
+  "expected": {
+   "carve": "\\^[[x] \\[^](/u) [^b](/u)\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8870",
+  "clauses": [
+   "C2-W-088",
+   "C2-W-125"
+  ],
+  "why": "C2-W-088: Thus an escape placed only by the bulk-kind step is absent",
+  "summary": "the writer leaves a balanced bracket pair in link text behind a caret bare when only the reported openers are escaped (carve#8659)",
+  "kind": "write",
+  "tree": {
+   "type": "document",
+   "astVersion": "3.0",
+   "children": [
+    {
+     "type": "paragraph",
+     "children": [
+      {
+       "type": "text",
+       "value": "^"
+      },
+      {
+       "type": "link",
+       "href": "/u",
+       "children": [
+        {
+         "type": "text",
+         "value": "[x] [^"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "value": " "
+      },
+      {
+       "type": "footnote_ref",
+       "key": "b",
+       "namespace": "footnote"
+      },
+      {
+       "type": "text",
+       "value": "(/u)"
+      }
+     ]
+    }
+   ]
+  },
+  "options": {},
+  "expected": {
+   "carve": "\\^[[x] \\[^](/u) [^b](/u)\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
  ]
 }
