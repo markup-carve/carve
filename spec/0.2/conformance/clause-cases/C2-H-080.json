@@ -95,6 +95,85 @@
    "html": "<img src=\"x\" alt=\"t\">"
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-8802",
+   "clauses": [
+    "C2-H-080",
+    "C2-X-085"
+   ],
+   "why": "C2-H-080: A `longDescription` writes its blocks as visible HTML after the block that contains the image.",
+   "summary": "the long description of an image in the slot of a term follows the paragraph (carve-rs#6209)",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.term",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "text"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.term",
+        "version": "1",
+        "children": [],
+        "slots": {
+         "text": [
+          {
+           "type": "text",
+           "value": "p"
+          },
+          {
+           "type": "image",
+           "src": "x",
+           "alt": "h",
+           "longDescription": [
+            {
+             "type": "paragraph",
+             "children": [
+              {
+               "type": "text",
+               "value": "description"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "fallback": [
+         {
+          "type": "text",
+          "value": "z"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.term"
+    ],
+    "renderers": {
+     "carve.term": "standard"
+    }
+   },
+   "expected": {
+    "html": "<p><span class=\"term\">p<img src=\"x\" alt=\"h\"></span></p>\n<p>description</p>"
+   },
+   "from": []
+  }
  ]
 }
