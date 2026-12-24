@@ -585,6 +585,30 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9046",
+   "clauses": [
+    "C2-M-124",
+    "C2-H-186"
+   ],
+   "why": "C2-M-124: An element whose `data-carve-snippet` the importer reads (C2-H-186) is not empty.",
+   "summary": "a carrier in a `<pre>` of a table cell is not read and takes no ordinal, so the use behind the page break stays",
+   "kind": "import",
+   "html": "<table><tr><td><pre><span data-carve-snippet=\"1:inline:$a\">c</span>x</pre></td></tr></table><p data-carve-snippet=\"1:block:$b\" style=\"break-before:page\"></p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "carve": "| cx |\n\n{.page-break}\n***\n\n{{ $b }}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
