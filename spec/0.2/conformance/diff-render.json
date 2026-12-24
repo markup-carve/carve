@@ -429,6 +429,24 @@
       "expected": {
         "html": "<del class=\"carve-diff\">\n  <p>p</p>\n</del>\n<section id=\"New-b\">\n  <ins class=\"carve-diff\">\n    <div role=\"heading\" aria-level=\"7\">New\n<strong>b</strong></div>\n  </ins>\n</section>"
       }
+    },
+    {
+      "id": "DR-046",
+      "summary": "a heading shifted below level six whose first line writes nothing keeps its next line unindented (carve#8656)",
+      "clauses": [
+        "C2-H-219",
+        "C2-H-005",
+        "C2-H-021",
+        "C2-H-208"
+      ],
+      "before": "p\n",
+      "after": "====== `x`{=tex}\n       *New*\n",
+      "options": {
+        "headingShift": 1
+      },
+      "expected": {
+        "html": "<del class=\"carve-diff\">\n  <p>p</p>\n</del>\n<section id=\"New\">\n  <ins class=\"carve-diff\">\n    <div role=\"heading\" aria-level=\"7\">\n<strong>New</strong></div>\n  </ins>\n</section>"
+      }
     }
   ]
 }

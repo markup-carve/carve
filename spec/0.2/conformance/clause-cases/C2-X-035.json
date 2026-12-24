@@ -1051,6 +1051,32 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8857",
+   "clauses": [
+    "C2-X-035",
+    "C2-X-057",
+    "C2-H-043"
+   ],
+   "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... or where a working standard renderer chooses the fallback itself ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... A node with none of these adds no element.",
+   "summary": "a fallback that the wiki renderer chooses does not lead a line of a line block (carve#8656)",
+   "kind": "render",
+   "input": "::: |\n:wiki[| x]{.k}\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ],
+    "renderers": {
+     "carve.wiki": "standard"
+    }
+   },
+   "expected": {
+    "html": "<div class=\"line-block\">\n  <p><span class=\"k\"> x</span></p>\n</div>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

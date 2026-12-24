@@ -117,6 +117,53 @@
    ]
   },
   "from": []
+ },
+  {
+  "id": "CC-8859",
+  "clauses": [
+   "C2-H-116",
+   "C2-X-064",
+   "C2-X-074"
+  ],
+  "why": "C2-H-116: An authored attribute with a reserved name is dropped on every element, with `roundtrip` on or off, and reported as the render loss `carrier-attribute-dropped`.",
+  "summary": "the color and spoiler renderers drop a reserved name and report it (carve-js#6820)",
+  "kind": "render",
+  "input": ":color[red]{data-marker=x} :spoiler[a]{data-marker=x}\n",
+  "options": {
+   "extensions": [
+    "carve.colorSwatch",
+    "carve.spoiler"
+   ],
+   "renderers": {
+    "carve.colorSwatch": "standard",
+    "carve.spoiler": "standard"
+   }
+  },
+  "expected": {
+   "html": "<p><span class=\"swatch\"><span class=\"swatch-chip\" style=\"background-color:red\"></span> red</span> <span class=\"spoiler\">a</span></p>",
+   "diagnostics": [
+    {
+     "code": "carrier-attribute-dropped",
+     "channel": "render-loss",
+     "severity": "warning",
+     "line": 1,
+     "column": 13,
+     "endLine": 1,
+     "endColumn": 26
+    },
+    {
+     "code": "carrier-attribute-dropped",
+     "channel": "render-loss",
+     "severity": "warning",
+     "line": 1,
+     "column": 40,
+     "endLine": 1,
+     "endColumn": 53
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
