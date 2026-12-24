@@ -12818,6 +12818,230 @@
    "options": {},
    "expected": {"carve": "| \\^[ [^[%%]](/u) *t*\n", "diagnostics": [], "diagnosticsComplete": true},
    "from": []
+  },
+  {
+   "id": "CC-9057",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-092"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report",
+   "summary": "a code fence and a colon fence behind it in a span of a heading both take a backslash (carve#8727)",
+   "kind": "import",
+   "html": "<h2><span class=k>a\n```\n::: d</span></h2>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "heading",
+      "level": 2,
+      "children": [
+       {
+        "type": "span",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "```"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "::: d"
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "carve": "== [a\n   \\```\n   \\::: d]{.k}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9058",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-092"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report",
+   "summary": "two list markers in a span of a heading in an item both take a backslash (carve#8727)",
+   "kind": "import",
+   "html": "<ul><li><h3><span class=k>a\n1. r\n1. r</span></h3></li></ul>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "heading",
+          "level": 3,
+          "children": [
+           {
+            "type": "span",
+            "children": [
+             {
+              "type": "text",
+              "value": "a"
+             },
+             {
+              "type": "soft_break"
+             },
+             {
+              "type": "text",
+              "value": "1. r"
+             },
+             {
+              "type": "soft_break"
+             },
+             {
+              "type": "text",
+              "value": "1. r"
+             }
+            ],
+            "attrs": {
+             "classes": [
+              "k"
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight"
+     }
+    ],
+    "carve": "- === [a\n      1\\. r\n      1\\. r]{.k}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9059",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report",
+   "summary": "two emphases that each hold a slash behind an unclosed brace keep their text (carve#8732)",
+   "kind": "import",
+   "html": "|=<a|\nSee </#fig-x-a>.\n{*x <em>/}</em> <em>/}</em>\n|= A |= B |\n|={>^} A |\n\n> ![a](a.png)",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "|="
+       },
+       {
+        "type": "span",
+        "children": [
+         {
+          "type": "text",
+          "value": "."
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "{*x "
+         },
+         {
+          "type": "emphasis",
+          "children": [
+           {
+            "type": "text",
+            "value": "/}"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": " "
+         },
+         {
+          "type": "emphasis",
+          "children": [
+           {
+            "type": "text",
+            "value": "/}"
+           }
+          ]
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "|= A |= B |"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "|={>^} A |"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "> ![a](a.png)"
+         }
+        ],
+        "attrs": {
+         "keyValues": [
+          [
+           "see",
+           ""
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "carve": "\\|=[.\n\\{\\*x {/\\/}/} {/\\/}/}\n\\|= A |= B |\n\\|=\\{>^} A |\n\\> !\\[a\\](a.png)]{see}\n",
+    "diagnostics": [
+     "import-attribute-dropped",
+     "import-attribute-dropped",
+     "import-element-mapped",
+     "import-whitespace-normalized"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
