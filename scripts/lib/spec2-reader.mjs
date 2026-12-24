@@ -40,7 +40,7 @@ export function readerChecks (spec) {
     return Object.values(value).some(nodeShaped)
   }
 
-  return function readerProblems (tree, { envelope, annotations } = {}) {
+  return function readerProblems (tree, { envelope, annotations, registered = [] } = {}) {
     const problems = []
     const add = (path, clause, what) => problems.push({ path: path || '/', clause, what })
     const declarations = [...(tree.extensions ?? []), ...(envelope?.extensions ?? [])]
@@ -224,6 +224,15 @@ export function readerChecks (spec) {
           if (ctx.fallbackDepth + 1 > limits.extension_fallback_depth) add(path, 'C2-X-030', 'more than 32 nested unqualified inline extension nodes')
         }
       }
+      // C2-X-038: the required slots of a registered standard extension; another version is unknown (C2-X-004).
+      const extension = type === 'block_extension' || type === 'inline_extension' ? standard.get(node.name) : undefined
+      if (extension && extension.version === node.version && registered.includes(node.name)) {
+        for (const [slot, rule] of Object.entries(extension.slots)) {
+          const items = node.slots?.[slot]
+          if (items === undefined && !rule.optional) add(path, 'C2-X-038', `${node.name} without its ${slot} slot`)
+          if (items !== undefined && items.length < (rule.minItems ?? 0)) add(`${path}/slots/${slot}`, 'C2-X-038', `too few items in the ${slot} slot`)
+        }
+      }
       // C2-X-046: the standard tabs extension.
       if (type === 'block_extension' && node.name === 'carve.tab') {
         if (!(key === 'tabs' && parent?.type === 'block_extension' && parent.name === 'carve.tabs')) add(path, 'C2-X-046', 'a carve.tab outside carve.tabs.slots.tabs')
@@ -360,7 +369,8 @@ export function readerChecks (spec) {
  */
 export function refusedNodePath (entry, readerProblems) {
   const isEnvelope = entry.tree.type === undefined && entry.tree.document !== undefined
-  const found = isEnvelope ? readerProblems(entry.tree.document, { envelope: entry.tree, annotations: entry.annotations }) : readerProblems(entry.tree, { annotations: entry.annotations })
+  const checks = { annotations: entry.annotations, registered: entry.options?.extensions }
+  const found = isEnvelope ? readerProblems(entry.tree.document, { envelope: entry.tree, ...checks }) : readerProblems(entry.tree, checks)
   const problem = found.find(item => entry.clauses.includes(item.clause))
   if (!problem) return undefined
   const path = problem.path === '/' ? '' : problem.path

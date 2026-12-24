@@ -202,6 +202,358 @@
     }
    },
    "from": []
+  },
+  {
+   "id": "CC-8894",
+   "clauses": [
+    "C2-X-038"
+   ],
+   "why": "C2-X-038: A reader validates extension props and slot content kinds against its registered extension schema when it knows the extension.",
+   "summary": "a color swatch without `slots` is refused at the node",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.colorSwatch",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "value"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.colorSwatch",
+        "version": "1",
+        "children": [],
+        "props": {
+         "value": "red"
+        },
+        "fallback": [
+         {
+          "type": "text",
+          "value": "red"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.colorSwatch"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/children/0",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8895",
+   "clauses": [
+    "C2-X-038"
+   ],
+   "why": "C2-X-038: A reader validates extension props and slot content kinds against its registered extension schema when it knows the extension.",
+   "summary": "a details node with a title and no `body` slot is refused at the node",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [
+        {
+         "type": "text",
+         "value": "A"
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8896",
+   "clauses": [
+    "C2-X-038"
+   ],
+   "why": "C2-X-038: A reader validates extension props and slot content kinds against its registered extension schema when it knows the extension.",
+   "summary": "a tabs node without `slots` is refused at the node",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.tabs",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "tabs"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.tabs",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8897",
+   "clauses": [
+    "C2-X-038"
+   ],
+   "why": "C2-X-038: A reader validates extension props and slot content kinds against its registered extension schema when it knows the extension.",
+   "summary": "a details node with an empty `body` slot is accepted",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "body": []
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "accepted": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8898",
+   "clauses": [
+    "C2-X-038"
+   ],
+   "why": "C2-X-038: A reader validates extension props and slot content kinds against its registered extension schema when it knows the extension.",
+   "summary": "a list table with no item in its `rows` slot is refused at the slot",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.listTable",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "rows",
+       "caption"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.listTable",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "rows": []
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.listTable"
+    ]
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0/slots/rows",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8900",
+   "clauses": [
+    "C2-X-038",
+    "C2-X-004"
+   ],
+   "why": "C2-X-038: A reader validates extension props and slot content kinds against its registered extension schema when it knows the extension. C2-X-004: A reader preserves an unknown optional extension and uses its core fallback.",
+   "summary": "a details node of another version without its `body` slot is accepted",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "2",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "2",
+      "children": [],
+      "slots": {
+       "title": [
+        {
+         "type": "text",
+         "value": "A"
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "accepted": true
+   },
+   "from": []
   }
  ]
 }
