@@ -225,8 +225,9 @@ export function readerChecks (spec) {
         }
       }
       // C2-X-038: the required slots of a registered standard extension; another version is unknown (C2-X-004).
-      if ((type === 'block_extension' || type === 'inline_extension') && registered.includes(node.name) && standard.get(node.name)?.version === node.version) {
-        for (const [slot, rule] of Object.entries(standard.get(node.name).slots)) {
+      const extension = type === 'block_extension' || type === 'inline_extension' ? standard.get(node.name) : undefined
+      if (extension && extension.version === node.version && registered.includes(node.name)) {
+        for (const [slot, rule] of Object.entries(extension.slots)) {
           const items = node.slots?.[slot]
           if (items === undefined && !rule.optional) add(path, 'C2-X-038', `${node.name} without its ${slot} slot`)
           if (items !== undefined && items.length < (rule.minItems ?? 0)) add(`${path}/slots/${slot}`, 'C2-X-038', `too few items in the ${slot} slot`)
