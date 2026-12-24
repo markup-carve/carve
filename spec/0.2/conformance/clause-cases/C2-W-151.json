@@ -534,7 +534,7 @@
     "C2-W-022",
     "C2-A-175"
    ],
-   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), writes no characters and does not count as something behind them: the spaces and tabs before it are dropped where the line ends in it or directly behind it, and so are those at the end of its own content, and only the wrapper is reported. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
+   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), does not count as something behind them. The spaces and tabs before it are dropped where its content writes nothing between them and the line ending, those at the end of its own content are dropped where the line ends there, and dropping them is no loss. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
    "summary": "a blank before lost small caps that hold a soft break is dropped, and only the small caps are reported (carve#8641)",
    "kind": "write",
    "tree": {
@@ -585,7 +585,7 @@
     "C2-W-022",
     "C2-A-175"
    ],
-   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), writes no characters and does not count as something behind them: the spaces and tabs before it are dropped where the line ends in it or directly behind it, and so are those at the end of its own content, and only the wrapper is reported. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
+   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), does not count as something behind them. The spaces and tabs before it are dropped where its content writes nothing between them and the line ending, those at the end of its own content are dropped where the line ends there, and dropping them is no loss. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
    "summary": "a blank before empty lost small caps at the end of a paragraph is dropped (carve#8641)",
    "kind": "write",
    "tree": {
@@ -628,7 +628,7 @@
     "C2-W-022",
     "C2-A-175"
    ],
-   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), writes no characters and does not count as something behind them: the spaces and tabs before it are dropped where the line ends in it or directly behind it, and so are those at the end of its own content, and only the wrapper is reported. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
+   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), does not count as something behind them. The spaces and tabs before it are dropped where its content writes nothing between them and the line ending, those at the end of its own content are dropped where the line ends there, and dropping them is no loss. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
    "summary": "a blank before empty lost small caps and an empty text is dropped (carve#8641)",
    "kind": "write",
    "tree": {
@@ -675,7 +675,7 @@
     "C2-W-022",
     "C2-A-175"
    ],
-   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), writes no characters and does not count as something behind them: the spaces and tabs before it are dropped where the line ends in it or directly behind it, and so are those at the end of its own content, and only the wrapper is reported. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
+   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), does not count as something behind them. The spaces and tabs before it are dropped where its content writes nothing between them and the line ending, those at the end of its own content are dropped where the line ends there, and dropping them is no loss. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
    "summary": "a blank at the end of lost small caps before a soft break is dropped (carve#8641)",
    "kind": "write",
    "tree": {

@@ -144,7 +144,7 @@ All four are warnings that appear when you render (`carve render` prints them to
 
 ## How fmt writes it
 
-`carve fmt` never expands a use. It writes a definition on one line as `{$`, the name, the attributes as one attribute block's parts, `}: ` and the value, so `{$rel}{.badge}: …` becomes `{$rel .badge}: …`. A value that ends in a backslash ends in a hard break, and `fmt` keeps it: `{$v}: a\` stays as it is. Definitions are separated by blank lines like other blocks. A use is written as <code v-pre>{{ $name }}</code>, alone on its line for a block use.
+`carve fmt` never expands a use. It writes a definition on one line as `{$`, the name, the attributes as one attribute block's parts, `}: ` and the value, so `{$rel}{.badge}: …` becomes `{$rel .badge}: …`. A single backslash at the end of the value is a hard break, and `fmt` keeps it: `{$v}: a\` stays as it is. Definitions are separated by blank lines like other blocks. A use is written as <code v-pre>{{ $name }}</code>, alone on its line for a block use.
 
 ## Lint
 
