@@ -760,6 +760,55 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8734",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-024: A line comment takes the rest of its line, every closer on it included. C2-I-089: Unclosed, the two characters are text.",
+   "summary": "percent signs in a label behind an image opener that forms no image are a comment, and the image stands on the next line (#8600)",
+   "kind": "render",
+   "input": "^[![^[^][^][[^][^ %%]\n![[^] %%](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>^[![^[^][^][[^][^\n<img src=\"u\" alt=\"[^] %%\"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8735",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-089: Unclosed, the two characters are text.",
+   "summary": "percent signs cut no caret label in the alt text of an image behind an unclosed note (#8600)",
+   "kind": "render",
+   "input": "^[![[^][^ %% ][^](v)](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>^[<img src=\"u\" alt=\"[^][^ %% ][^](v)\"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8736",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-089: Unclosed, the two characters are text.",
+   "summary": "percent signs cut no label behind an empty caret pair in the alt text of an image (#8600)",
+   "kind": "render",
+   "input": "^[![[^][![  %% a]](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>^[<img src=\"u\" alt=\"[^][![  %% a]\"></p>"
+   },
+   "from": []
   }
  ]
 }
