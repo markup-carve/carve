@@ -52,7 +52,7 @@ Each entry:
 | `status`, `reason` | `verified` or `unverified`, and why, as the conventions of the document define it |
 | `note` | where the example states its input in prose (blocks Example 247) |
 
-Comparing: HTML is compared byte for byte, and so is Carve source (`expected.carve`). A tree is compared under the equality of C2-A-162, or with positions where the engine claims C2-A-165. An include example is parsed with a resolver that serves exactly `files` and returns each name as its id (`includes.md`, conventions).
+Comparing: HTML is compared byte for byte, and so is Carve source (`expected.carve`), except for the backslashes of a repair (see "Backslashes of a repair"). A tree is compared under the equality of C2-A-162, or with positions where the engine claims C2-A-165. An include example is parsed with a resolver that serves exactly `files` and returns each name as its id (`includes.md`, conventions).
 
 What the status means:
 
@@ -166,6 +166,17 @@ A `layout` case compares the sidecar that `parseWithLayout` returns with `expect
 ```
 
 The check fails a sidecar the layout schema refuses (a supplied one, unless the case expects `CarveLayoutError`), an expected sidecar whose `source` is not the input or whose ranges lie outside it, and a fact both expected and excluded.
+
+### Backslashes of a repair
+
+A `format`, `write` or `import` case, or a `write` example, whose written source differs from `expected.carve` still passes where C2-W-166 allows the difference. A runner asks this only when everything else the case states holds:
+
+1. Take out each backslash before ASCII punctuation on both sides. The two sources are now equal.
+2. The call reports each loss of `expected.diagnostics` once and no other loss. A case that states no `diagnostics` allows none here. For `format` and `write` the losses are the three codes of C2-W-134, so a parse warning does not count. For `import` every entry counts.
+3. `parse` of the written source gives the tree of `parse` of `expected.carve` (C2-W-002), and `format` of the written source returns it unchanged without a loss. Both take the options of the case that they read: `extensions`, and for `format` also `alignTables` and `normalize`.
+4. The text does not read back bare. Split `expected.carve` at its blank lines, where a line of quote marks alone is blank, and again before each line that starts a list item after its indentation and quote marks. For each part in which the two sources differ, take the escapes out of that part only, and once more out of the whole source. None of these sources parses to the tree of `expected.carve`. Reading from the left, these stay: two backslashes in a row, a code span, a link destination from `](` to its `)`, a quoted attribute value from `="` to its `"`, and a line that starts with `%%` after its indentation and quote marks. Any other backslash before ASCII punctuation goes. A run of backticks that no run of the same length closes in the same part is ordinary text.
+
+A `cli` case and the formatter comparison over real `.crv` files compare bytes.
 
 ### Command lines
 
