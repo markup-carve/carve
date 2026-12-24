@@ -1517,3 +1517,9 @@ CC-8826 to CC-8828 pin the ruling on [#8612](https://github.com/markup-carve/car
 ## Engine gaps for a hard break at the end of a snippet value
 
 CC-8829 to CC-8835 pin the ruling on [#8655](https://github.com/markup-carve/carve/issues/8655): C2-W-159 writes a hard break that is the last child of the definition as a backslash, and every other line break as one space with a loss (CC-8834, CC-8835). carve-js `ded484aaa` differs in CC-8829 and CC-8830. carve-php `64cb033b6` differs in CC-8829, CC-8830 and CC-8832. The ticket lists the engines that still differ.
+
+## Engine gaps for renderer text in a line block, a bare heading line in a diff and reserved names
+
+CC-8857 and DR-046 pin [#8656](https://github.com/markup-carve/carve/issues/8656). A fallback that a renderer chooses does not lead a line of a line block, and `renderDiff` writes no indent behind the first line of a heading below level six that writes nothing. CC-8858 pins the first rule for the content of a renderer's own element. carve-js changes with [carve-js#6823](https://github.com/markup-carve/carve-js/pull/6823) and carve-php with [carve-php#7778](https://github.com/markup-carve/carve-php/pull/7778). The ticket lists the engines that still differ.
+
+CC-8859 pins [carve-js#6820](https://github.com/markup-carve/carve-js/issues/6820), and EXT-176 pins one `duplicate-id` for a description that the glossary copies. Only carve-js differs, and it changes with the same pull request.

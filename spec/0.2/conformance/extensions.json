@@ -3742,6 +3742,38 @@
       "expected": {
         "html": "<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption>Cap <span class=\"ext-term\"><span class=\"ext-b\" lang=\"fr\">text</span></span></figcaption>\n</figure>\n<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption>Cap <span class=\"ext-term\"></span></figcaption>\n</figure>"
       }
+    },
+    {
+      "id": "EXT-176",
+      "extension": "carve.glossary",
+      "summary": "a duplicate id in a description that the glossary copies is reported once",
+      "clauses": [
+        "C2-A-039",
+        "C2-X-055"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "::: glossary\n:: a\n: [x]{#o}\n:: b\n: [y]{#o}\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.glossary"
+        ],
+        "renderers": {
+          "carve.glossary": "standard",
+          "carve.term": "standard"
+        }
+      },
+      "expected": {
+        "html": "<div class=\"glossary\">\n  <dl class=\"glossary\">\n    <dt id=\"gloss-a\">a</dt>\n    <dd><span id=\"o\">x</span></dd>\n    <dt id=\"gloss-b\">b</dt>\n    <dd><span id=\"o\">y</span></dd>\n  </dl>\n</div>",
+        "diagnostics": [
+          {
+            "code": "duplicate-id",
+            "line": 5,
+            "column": 7
+          }
+        ],
+        "diagnosticsComplete": true
+      }
     }
   ]
 }
