@@ -1972,6 +1972,52 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8891",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-080"
+   ],
+   "why": "C2-X-023: The source form it writes reports no loss: it reads back as that core node, which a reader with the extension claims again C2-W-080: inside a hard-break block written with its opener, a hard break is written as the bare line ending where reading that line ending gives the same tree.",
+   "summary": "a claimed hard-break div keeps a titled hard-break div in it and its bare line endings (#8674)",
+   "kind": "format",
+   "input": "{.hardbreaks}\n:::: details\n{.hardbreaks}\n::: box \"t\"\na\nb\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.details",
+     "carve.spoilerBlock"
+    ]
+   },
+   "expected": {
+    "carve": "{.hardbreaks}\n:::: details\n{.hardbreaks}\n::: box \"t\"\na\nb\n:::\n::::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8893",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-005"
+   ],
+   "why": "C2-X-023: The source form it writes reports no loss: it reads back as that core node, which a reader with the extension claims again C2-W-005: Where the spelling a clause names would not parse back to the tree it was written from, the writer takes the smallest departure that restores the tree",
+   "summary": "a claimed titled hard-break div keeps the bare line ending behind a line comment (#8674)",
+   "kind": "format",
+   "input": "{.hardbreaks}\n::: spoiler \"t\"\na %% hi\nb\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details",
+     "carve.spoilerBlock"
+    ]
+   },
+   "expected": {
+    "carve": "{.hardbreaks}\n::: spoiler \"t\"\na %% hi\nb\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
