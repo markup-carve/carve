@@ -122,6 +122,126 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9012",
+   "clauses": [
+    "C2-W-081",
+    "C2-L-034",
+    "C2-W-117"
+   ],
+   "why": "C2-W-081: With no fact the opener is used when every line break in the div is a hard break, `hardbreaks` is the last of its classes and the classes before it give the div no name (C2-W-039), and the class form otherwise (C2-L-034).",
+   "summary": "a hard-break div that holds a soft break takes the class form, and the break is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "attrs": {
+       "classes": [
+        "hardbreaks"
+       ]
+      },
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: hardbreaks\na\nb\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9013",
+   "clauses": [
+    "C2-W-081",
+    "C2-L-034",
+    "C2-W-117"
+   ],
+   "why": "C2-W-081: With no fact the opener is used when every line break in the div is a hard break, `hardbreaks` is the last of its classes and the classes before it give the div no name (C2-W-039), and the class form otherwise (C2-L-034).",
+   "summary": "one soft break behind a hard break is enough for the class form, where the hard break keeps its backslash",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "attrs": {
+       "classes": [
+        "note",
+        "hardbreaks"
+       ]
+      },
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "hard_break"
+         },
+         {
+          "type": "text",
+          "value": "b"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "c"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{.note .hardbreaks}\n:::\na\\\nb\nc\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/3",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
