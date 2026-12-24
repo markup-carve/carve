@@ -158,7 +158,7 @@ export class CountingRegExp {
 
   /** `counter` is `{ steps, limit }`; passing the limit throws a StepLimitError. */
   exec(text, counter, from = 0) {
-    for (let start = from; start <= text.length; start++) {
+    for (let start = from; start <= text.length; start += this.#charAt(text, start)?.length ?? 1) {
       const slots = this.#matchAt(text, start, counter)
       if (slots) return this.#checked(text, from, this.#result(text, slots))
     }

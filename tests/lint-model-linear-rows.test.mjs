@@ -137,3 +137,9 @@ test('the step counter refuses syntax it does not model', () => {
     assert.throws(() => new CountingRegExp(source), /unsupported syntax/, source)
   }
 })
+
+test('the step counter searches by code point with the u flag', () => {
+  const counter = { steps: 0, limit: 100 }
+  assert.equal(new CountingRegExp('[^\\p{L}]', 'u').exec('𝒜', counter), null)
+  assert.equal(new CountingRegExp('[^\\p{L}]', 'u').exec('𝒜!', counter).index, 2)
+})
