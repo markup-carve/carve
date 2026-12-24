@@ -2687,7 +2687,12 @@
           "test-gfm-f18500f6c5",
           "test-gfm-f2fa2d0126",
           "ticket-carve-8604",
-          "ticket-carve-8604-places"
+          "ticket-carve-8604-places",
+          "test-gfm-0233ab4105",
+          "test-gfm-3d9afcef27",
+          "test-gfm-5caf2d879f",
+          "test-gfm-f004f76fa3",
+          "test-gfm-f42725d1b9"
         ],
         "rs": [
           "test-gfm-2db1294593",
@@ -2737,7 +2742,13 @@
           "ticket-carve-php-6626",
           "ticket-carve-8604",
           "ticket-carve-8604-places",
-          "ticket-carve-js-6793-tags"
+          "ticket-carve-js-6793-tags",
+          "test-gfm-0233ab4105",
+          "test-gfm-3d9afcef27",
+          "test-gfm-5caf2d879f",
+          "test-gfm-662ab9bfd1",
+          "test-gfm-f004f76fa3",
+          "test-gfm-f42725d1b9"
         ]
       },
       "causes": [
@@ -2746,15 +2757,20 @@
           "summary": "GFM code spans directly before raw HTML",
           "cases": [
             "ticket-carve-8604",
-            "ticket-carve-8604-places"
+            "ticket-carve-8604-places",
+            "test-gfm-0233ab4105",
+            "test-gfm-3d9afcef27",
+            "test-gfm-5caf2d879f",
+            "test-gfm-f004f76fa3",
+            "test-gfm-f42725d1b9"
           ],
           "tickets": [
             "markup-carve/carve#8604"
           ],
           "fails": {
             "js": 0,
-            "php": 2,
-            "rs": 2
+            "php": 7,
+            "rs": 7
           }
         },
         {
@@ -3470,7 +3486,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 0
+            "rs": 1
           }
         },
         {
