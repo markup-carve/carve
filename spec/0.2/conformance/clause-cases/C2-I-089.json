@@ -467,6 +467,37 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8945",
+   "clauses": [
+    "C2-I-089",
+    "C2-I-118"
+   ],
+   "why": "C2-I-089: `^[` opens an inline footnote that closes at its matching bracket on the bracket stack.",
+   "summary": "a note closes behind 197 open brackets and an open note in which its extension bracket had no room (carve-js#6837)",
+   "kind": "render",
+   "input": "x [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\n^[[^x[] ^[a :n[b](])\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\n^[[^x[] <a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>)</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>a <span class=\"ext-n\">b</span>(<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8946",
+   "clauses": [
+    "C2-I-089"
+   ],
+   "why": "C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link.",
+   "summary": "a note holds no note behind seven notes that a code span leaves open (carve-js#6837)",
+   "kind": "render",
+   "input": "^[[^`]]`\n^[[^`]]`\n^[[^`]]`\n^[[^`]]`\n^[[^`]]`\n^[[^`]]`\n^[[^`]]`\n^[a ^[b]]`\n",
+   "options": {},
+   "expected": {
+    "html": "<p>^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>`</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>a ^[b]<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
   }
  ]
 }
