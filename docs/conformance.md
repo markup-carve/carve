@@ -246,8 +246,11 @@ catalog). A case that passes on main and does not pass in the pull request is a
 drop, and any drop fails the check. Cases that are new or changed since the main
 replay are exempt and listed: a carve pull request that adds readiness cases
 expects them to fail until the engines port them. The main replay is stored by
-each push to the engine's main; a pull request without a stored replay builds
-and replays main itself. The upgrade replay stays in the readiness gate.
+each push to the engine's main together with the carve commit it used, and a pull
+request replays on that carve commit. Without a stored replay, or with one that is
+older than a day and from another commit than the head of carve, the pull request
+builds and replays main itself on that head. The sweep corpus always comes from the
+head of carve. The upgrade replay stays in the readiness gate.
 
 **Frozen sweep corpus.** `tests/sweep-corpus/corpus.jsonl.gz` holds format,
 import (GFM, Markdown, Djot, HTML and ProseMirror HTML) and export (Markdown,
