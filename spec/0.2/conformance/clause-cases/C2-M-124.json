@@ -560,6 +560,31 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9032",
+   "clauses": [
+    "C2-M-124",
+    "C2-M-014",
+    "C2-H-186"
+   ],
+   "why": "C2-M-124: An element whose `data-carve-snippet` the importer reads (C2-H-186) is not empty.",
+   "summary": "a carrier in a `<pre>` inside a link is read and takes the ordinal, so the paragraph with the second one is empty",
+   "kind": "import",
+   "html": "<a href=\"x\"><pre><span data-carve-snippet=\"1:inline:$a\"></span></pre></a><p><span data-carve-snippet=\"1:inline:$a\"></span><br style=\"break-before:page\"></p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "carve": "[[{{ $a }}]{}](x)\n\n{.page-break}\n***\n",
+    "diagnostics": [
+     {
+      "code": "import-element-mapped"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
