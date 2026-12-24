@@ -1,0 +1,27 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+      "id": "CC-9045",
+      "clauses": [
+        "C2-N-054",
+        "C2-H-141"
+      ],
+      "why": "C2-N-054: The first file that defines the key decides. C2-H-141: The attributes of a link definition are merged into every link and image that resolves through it.",
+      "summary": "a reference in an included file takes the attributes of the definition that gives it its destination, not those of the including file (carve#8748)",
+      "kind": "render",
+      "input": "[r]: /root {title=root}\n\n{{ child.crv }}\n",
+      "files": {
+        "child.crv": {
+          "text": "[a][r]\n\n[r]: /child {title=child}\n"
+        }
+      },
+      "options": {},
+      "expected": {
+        "html": "<p><a href=\"/child\" title=\"child\">a</a></p>"
+      },
+      "from": []
+    }
+ ]
+}
