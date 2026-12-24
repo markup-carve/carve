@@ -148,21 +148,6 @@ jobs:
           git -C carve fetch --no-tags --depth=1 origin "$REF"
           git -C carve checkout --force --detach FETCH_HEAD
           if test "$ENGINE" = rs; then carve/scripts/engine-gates.sh build; fi
-      # carve may have corrected an expectation since the stored replay, so a drop counts only on the head of carve.
-      - name: Repeat a failed ratchet on the head of carve
-        if: env.IS_PR == 'true' && steps.ratchet.outcome == 'failure' && steps.carve.outputs.ref != inputs.carve-ref
-        id: repeat
-        continue-on-error: true
-        run: |
-          carve/scripts/engine-gates.sh replay "$GATES/head"
-          git -C "$ENGINE_DIR" checkout --force --detach "$BASE_SHA"
-          git -C "$ENGINE_DIR" submodule update --init --recursive
-          carve/scripts/engine-gates.sh build
-          carve/scripts/engine-gates.sh replay "$GATES/ratchet-base"
-          git -C "$ENGINE_DIR" checkout --force --detach "$GITHUB_SHA"
-          git -C "$ENGINE_DIR" submodule update --init --recursive
-          carve/scripts/engine-gates.sh build
-          node carve/scripts/conformance-ratchet.mjs --base="$GATES/ratchet-base.json" --head="$GATES/head.json" --engine="$ENGINE" --markdown="$GATES/ratchet.md" --json="$GATES/ratchet.json"
       # The full corpus on the schedule, a manual run on main, and pull requests that touch the writer or its spec data.
       - name: Choose the sweep corpus size
         id: size
@@ -179,6 +164,20 @@ jobs:
         id: sweep
         continue-on-error: true
         run: carve/scripts/engine-gates.sh sweep "${{ steps.size.outputs.size }}"
+      # carve may have corrected an expectation since the stored replay, so a drop counts only on the head of carve.
+      # After the sweep corpus, since it leaves the engine on its base.
+      - name: Repeat a failed ratchet on the head of carve
+        if: env.IS_PR == 'true' && steps.ratchet.outcome == 'failure' && steps.carve.outputs.ref != inputs.carve-ref
+        id: repeat
+        continue-on-error: true
+        run: |
+          rm -f "$GATES/ratchet.md" "$GATES/ratchet.json"
+          carve/scripts/engine-gates.sh replay "$GATES/head"
+          git -C "$ENGINE_DIR" checkout --force --detach "$BASE_SHA"
+          git -C "$ENGINE_DIR" submodule update --init --recursive
+          carve/scripts/engine-gates.sh build
+          carve/scripts/engine-gates.sh replay "$GATES/ratchet-base"
+          node carve/scripts/conformance-ratchet.mjs --base="$GATES/ratchet-base.json" --head="$GATES/head.json" --engine="$ENGINE" --markdown="$GATES/ratchet.md" --json="$GATES/ratchet.json"
       - name: Store the main replay for pull requests
         if: env.IS_PR != 'true'
         run: |
