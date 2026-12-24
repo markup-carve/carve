@@ -1395,6 +1395,25 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9033",
+   "clauses": [
+    "C2-M-102"
+   ],
+   "why": "C2-M-102: the declarations that stay are written as `name: value`, the name in lower case and without the ASCII whitespace around name and value, joined by `; `.",
+   "summary": "a form feed beside a property name is whitespace",
+   "kind": "import",
+   "html": "<p>x <span style=\"color:red;&#12;font-weight&#12;:bold\">b</span></p>",
+   "options": {
+    "adapter": "google-docs"
+   },
+   "expected": {
+    "carve": "x *b*{style=\"color: red\"}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
