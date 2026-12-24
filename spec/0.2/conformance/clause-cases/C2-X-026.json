@@ -257,6 +257,621 @@
     "carve": "*[API]: Application Programming Interface\n\n::: details \"The API\"\nx\n:::\n\n::: details \"It's a \\\"test\\\" -- or not\"\nx\n:::\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8810",
+   "clauses": [
+    "C2-X-026",
+    "C2-W-161"
+   ],
+   "why": "C2-X-026: `source.body` is the canonical Carve spelling of the claimed node's content, without its opener, closer or attached outer attributes. C2-W-161: It escapes a plus that would attach a block at column 0 or behind an item marker, using C2-W-090.",
+   "summary": "a claimed div inside an item escapes the plus that attaches a block once the div stands alone (carve-js#6796)",
+   "kind": "parse",
+   "input": ":::: details\n- ::: details\n  - +\n  :::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [],
+       "body": [
+        {
+         "type": "list",
+         "marker": {
+          "kind": "bullet",
+          "char": "-"
+         },
+         "spacing": "tight",
+         "children": [
+          {
+           "type": "list_item",
+           "children": [
+            {
+             "type": "block_extension",
+             "name": "carve.details",
+             "version": "1",
+             "children": [],
+             "slots": {
+              "title": [],
+              "body": [
+               {
+                "type": "list",
+                "marker": {
+                 "kind": "bullet",
+                 "char": "-"
+                },
+                "spacing": "tight",
+                "children": [
+                 {
+                  "type": "list_item",
+                  "children": [
+                   {
+                    "type": "paragraph",
+                    "children": [
+                     {
+                      "type": "text",
+                      "value": "+"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             "fallback": [
+              {
+               "type": "list",
+               "marker": {
+                "kind": "bullet",
+                "char": "-"
+               },
+               "spacing": "tight",
+               "children": [
+                {
+                 "type": "list_item",
+                 "children": [
+                  {
+                   "type": "paragraph",
+                   "children": [
+                    {
+                     "type": "text",
+                     "value": "+"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ],
+             "source": {
+              "form": "div",
+              "name": "details",
+              "body": "- \\+\n"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "list",
+        "marker": {
+         "kind": "bullet",
+         "char": "-"
+        },
+        "spacing": "tight",
+        "children": [
+         {
+          "type": "list_item",
+          "children": [
+           {
+            "type": "div",
+            "children": [
+             {
+              "type": "list",
+              "marker": {
+               "kind": "bullet",
+               "char": "-"
+              },
+              "spacing": "tight",
+              "children": [
+               {
+                "type": "list_item",
+                "children": [
+                 {
+                  "type": "paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "+"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ],
+            "attrs": {
+             "classes": [
+              "details"
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "details",
+       "body": "- ::: details\n  - +\n  :::\n"
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8811",
+   "clauses": [
+    "C2-X-026"
+   ],
+   "why": "C2-X-026: `source.body` is the canonical Carve spelling of the claimed node's content, without its opener, closer or attached outer attributes.",
+   "summary": "a colon run in a fence that a comment leaves open belongs to the source of the claimed div (carve-js#6796)",
+   "kind": "parse",
+   "input": "::::: details\n- ::: details\n  ```\n  x\n  :::\n%% c\n:::::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [],
+       "body": [
+        {
+         "type": "list",
+         "marker": {
+          "kind": "bullet",
+          "char": "-"
+         },
+         "spacing": "tight",
+         "children": [
+          {
+           "type": "list_item",
+           "children": [
+            {
+             "type": "block_extension",
+             "name": "carve.details",
+             "version": "1",
+             "children": [],
+             "slots": {
+              "title": [],
+              "body": [
+               {
+                "type": "code_block",
+                "value": "x\n:::\n"
+               }
+              ]
+             },
+             "fallback": [
+              {
+               "type": "code_block",
+               "value": "x\n:::\n"
+              }
+             ],
+             "source": {
+              "form": "div",
+              "name": "details",
+              "body": "```\nx\n:::\n```\n"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "comment",
+         "form": "line",
+         "value": "c"
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "list",
+        "marker": {
+         "kind": "bullet",
+         "char": "-"
+        },
+        "spacing": "tight",
+        "children": [
+         {
+          "type": "list_item",
+          "children": [
+           {
+            "type": "div",
+            "children": [
+             {
+              "type": "code_block",
+              "value": "x\n:::\n"
+             }
+            ],
+            "attrs": {
+             "classes": [
+              "details"
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "c"
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "details",
+       "body": "- ::: details\n  ```\n  x\n  :::\n%% c\n"
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8812",
+   "clauses": [
+    "C2-X-026"
+   ],
+   "why": "C2-X-026: `source.body` is the canonical Carve spelling of the claimed node's content, without its opener, closer or attached outer attributes.",
+   "summary": "a claimed div that references a heading outside it is claimed and keeps the reference in its source (#8629)",
+   "kind": "parse",
+   "input": "= Hello\n\n::: details\n[see][Hello]\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "Hello"
+       }
+      ],
+      "generatedId": "Hello"
+     },
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [],
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "link",
+           "key": "Hello",
+           "namespace": "link",
+           "refForm": "full",
+           "children": [
+            {
+             "type": "text",
+             "value": "see"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "link",
+          "key": "Hello",
+          "namespace": "link",
+          "refForm": "full",
+          "children": [
+           {
+            "type": "text",
+            "value": "see"
+           }
+          ],
+          "href": "#Hello"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "details",
+       "body": "[see][Hello]\n"
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8813",
+   "clauses": [
+    "C2-X-026",
+    "C2-W-081"
+   ],
+   "why": "C2-X-026: `source.body` is the canonical Carve spelling of the claimed node's content, without its opener, closer or attached outer attributes. C2-W-081: With no fact the opener is used when every line break in the div is a hard break and `hardbreaks` is the last of its classes, and the class form otherwise (C2-L-034).",
+   "summary": "a claimed div with a title in hard-break lines keeps the backslash in its source (#8629)",
+   "kind": "parse",
+   "input": "{.hardbreaks}\n:::: spoiler \"a *b* c\"\nterm\n: |= A |= B |\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.spoilerBlock"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.spoilerBlock",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [
+        {
+         "type": "text",
+         "value": "a "
+        },
+        {
+         "type": "strong",
+         "children": [
+          {
+           "type": "text",
+           "value": "b"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "value": " c"
+        }
+       ],
+       "body": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "term"
+          },
+          {
+           "type": "hard_break"
+          },
+          {
+           "type": "text",
+           "value": ": |= A |= B |"
+          }
+         ]
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "a "
+           },
+           {
+            "type": "strong",
+            "children": [
+             {
+              "type": "text",
+              "value": "b"
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "value": " c"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "term"
+         },
+         {
+          "type": "hard_break"
+         },
+         {
+          "type": "text",
+          "value": ": |= A |= B |"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "spoiler",
+       "body": "term\\\n: |= A |= B |\n",
+       "title": "a *b* c"
+      },
+      "attrs": {
+       "classes": [
+        "hardbreaks"
+       ]
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8814",
+   "clauses": [
+    "C2-X-026",
+    "C2-W-081"
+   ],
+   "why": "C2-X-026: `source.body` is the canonical Carve spelling of the claimed node's content, without its opener, closer or attached outer attributes. C2-W-081: With no fact the opener is used when every line break in the div is a hard break and `hardbreaks` is the last of its classes, and the class form otherwise (C2-L-034).",
+   "summary": "a claimed hard-break div inside a claimed div records its line ends bare (#8629)",
+   "kind": "parse",
+   "input": ":::: spoiler\n{.hardbreaks}\n::: details\nterm\n: para\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.spoilerBlock",
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.spoilerBlock",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [],
+       "body": [
+        {
+         "type": "block_extension",
+         "name": "carve.details",
+         "version": "1",
+         "children": [],
+         "slots": {
+          "title": [],
+          "body": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "term"
+             },
+             {
+              "type": "hard_break"
+             },
+             {
+              "type": "text",
+              "value": ": para"
+             }
+            ]
+           }
+          ]
+         },
+         "fallback": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "term"
+            },
+            {
+             "type": "hard_break"
+            },
+            {
+             "type": "text",
+             "value": ": para"
+            }
+           ]
+          }
+         ],
+         "source": {
+          "form": "div",
+          "name": "details",
+          "body": "term\n: para\n"
+         },
+         "attrs": {
+          "classes": [
+           "hardbreaks"
+          ]
+         }
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "term"
+           },
+           {
+            "type": "hard_break"
+           },
+           {
+            "type": "text",
+            "value": ": para"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "details",
+          "hardbreaks"
+         ]
+        }
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "spoiler",
+       "body": "{.details}\n::: \\\nterm\n: para\n:::\n"
+      }
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }

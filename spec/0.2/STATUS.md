@@ -107,7 +107,7 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | Document | Prefix | Clauses | Rules | Exceptions | Labeled | Examples |
 |---|---|---|---|---|---|---|
 | `syntax-blocks.md` | C2-B | 235 | 702 | 89 | 8 | 300 |
-| `syntax-inline.md` | C2-I | 110 | 345 | 64 | 14 | 135 |
+| `syntax-inline.md` | C2-I | 110 | 352 | 64 | 14 | 135 |
 | `ast.md` | C2-A | 212 | 661 | 76 | 3 | 0 |
 | `html.md` | C2-H | 219 | 976 | 63 | 6 | 87 |
 | `writer.md` | C2-W | 156 | 875 | 75 | 6 | 52 |
@@ -116,7 +116,7 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `extensions.md` | C2-X | 87 | 383 | 29 | 0 | 0 |
 | `import-html.md` | C2-M | 107 | 475 | 31 | 1 | 69 |
 | `tooling.md` | C2-T | 83 | 554 | 42 | 0 | 0 |
-| **Total** | | **1,360** | **5,459** | **502** | **40** | **684** |
+| **Total** | | **1,360** | **5,466** | **502** | **40** | **684** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1491,3 +1491,9 @@ CC-8793 to CC-8795 pin the ruling on [#8621](https://github.com/markup-carve/car
 ## Engine gaps for a fallback that a standard renderer chooses
 
 CC-8798 to CC-8800 pin the ruling on [#8630](https://github.com/markup-carve/carve/issues/8630): the element of C2-X-035 also stands around a fallback that the wiki, cite or list-table renderer chooses. All three engines write the bare fallback today. carve-js changes with [carve-js#6810](https://github.com/markup-carve/carve-js/pull/6810).
+
+## Engine gaps for percent signs behind image openers and for nested claimed divs
+
+The ruling on [#8616](https://github.com/markup-carve/carve/issues/8616) settles each `%%` behind an image opener from left to right, and C2-I-074 now states the whole rule. CC-8805 to CC-8809 pin it. Every engine at the baseline heads differs in each of them but CC-8809. The ticket lists the engines that still differ.
+
+CC-8810 to CC-8814 pin the recorded source of nested claimed divs: two cuts of markup-carve/carve-js#6796 and the three shapes of [#8629](https://github.com/markup-carve/carve/issues/8629). carve-js differs in CC-8810 and CC-8811 at the baseline head, and #8629 lists the engines that differ in the rest.

@@ -380,7 +380,7 @@ Carve has three comment forms. The block form `%%%` is defined in the block chap
 
 **C2-I-023** `%%` at the start of a line of the content or after whitespace starts a line comment. It runs to the end of that line and renders nothing, and the spaces before it are dropped with it. Elsewhere `%%` is text, also directly after the opener of a bracket or a braced form: the start of their content is neither a line start nor whitespace.
 
-**C2-I-024** A line comment takes the rest of its line, every closer on it included. A form that is open at the comment stays open: a matching closer on a later line of the same paragraph closes it, and an opener that never closes is text.
+**C2-I-024** A line comment takes the rest of its line, every closer on it included. A form that is open at the comment stays open: a matching closer on a later line of the same paragraph closes it, and an opener that never closes is text. C2-I-074 states which `%%` behind an image opener is a comment and which is alt text.
 
 Example 128 (unverified)
 
@@ -1219,7 +1219,9 @@ Example 60 (generated)
 
 **C2-I-073** `<`, a URL or an email address, and `>` form an autolink. A URL is a scheme (a letter, then letters, digits, `+`, `-` and `.`), a colon and one or more URL characters. An email address is a local part, an at-sign, a domain, a dot and letters. The visible text is the body as written. It is an atom. C2-I-122 to C2-I-124 state the characters.
 
-**C2-I-074** A `!` glued before a bracket pair that forms an inline link or a reference makes an image. Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). Before any other bracket pair the `!` is text.
+**C2-I-074** A `!` glued before a bracket pair that forms an inline link or a reference makes an image. Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). Before any other bracket pair the `!` is text. No line comment starts in alt text. Which `%%` of C2-I-023 behind an `![` stand in alt text is settled from left to right: the content is read with each of them as text. The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image. A `%%` in a reference or footnote label stands in alt text only where an image covers the whole label. One that is a comment in a label is a comment behind the opener in that label too. A settled comment stays a comment for the pairing of brackets, and an image that forms over it later has it in its alt text as source.
+
+For example, no image forms in `![a %% ]` above `![b %% ]` and `](u)` with both `%%` as text, so the first is a comment and takes the `]` on its line. The first `![` then closes at `](u)`, and the second `%%` is alt text: one image covers the three lines (CC-8806).
 
 Example 129 (unverified)
 
