@@ -12583,6 +12583,104 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9042",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "the first of two braces before a letter stays bare between braces that take the backslash (carve#8709)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "{=x {t {t {=x {=x {=x {=x {=x {=x "
+         },
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ],
+          "type": "strong"
+         },
+         {
+          "type": "text",
+          "value": " {=x {=x {=x z"
+         }
+        ],
+        "type": "highlight"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "{=\\{=x {t \\{t \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x *a* \\{=x \\{=x \\{=x z=}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9043",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "the first of two superscript braces stays bare between braces that take the backslash (carve#8709)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "{=x {=x {=x {=x {=x {=x "
+         },
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ],
+          "type": "superscript"
+         },
+         {
+          "type": "text",
+          "value": " {=x {=x {=x {^a {^a {=x {=x {=x {=x {=x {=x z"
+         }
+        ],
+        "type": "highlight"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "{=\\{=x \\{=x \\{=x \\{=x \\{=x \\{=x {^a^} \\{=x \\{=x \\{=x {^a \\{^a \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x z=}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
