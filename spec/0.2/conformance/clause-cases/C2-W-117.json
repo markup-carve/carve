@@ -2958,7 +2958,7 @@
     "C2-W-117"
    ],
    "why": "C2-W-117: No such loss is silent.",
-   "summary": "a soft break behind a line comment of a pipe cell is reported (carve#8668)",
+   "summary": "a soft break behind a line comment of a pipe cell is reported, and the text behind it at its value (carve#8668)",
    "kind": "write",
    "tree": {
     "type": "document",
@@ -3029,8 +3029,8 @@
       "channel": "render-loss"
      },
      {
-      "code": "structure-unspellable",
-      "path": "/children/0/children/0/children/0/children/0/children/0/children/2",
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/2/value",
       "channel": "render-loss"
      }
     ],
