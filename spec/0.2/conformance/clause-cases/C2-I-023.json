@@ -206,6 +206,132 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8778",
+   "clauses": [
+    "C2-I-023",
+    "C2-W-117"
+   ],
+   "why": "C2-I-023: `%%` at the start of a line of the content or after whitespace starts a line comment.",
+   "summary": "a line comment that stands first in a strong gets a space before it (carve#8619)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "hi"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "z"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{* %% hi\nz*}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8779",
+   "clauses": [
+    "C2-I-023",
+    "C2-W-117"
+   ],
+   "why": "C2-I-023: `%%` at the start of a line of the content or after whitespace starts a line comment.",
+   "summary": "two line comments at the start of a strong: the first takes the second and the texts behind it (carve#8619)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "hi"
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "hi"
+         },
+         {
+          "type": "text",
+          "value": "x"
+         },
+         {
+          "type": "text",
+          "value": " y"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "z"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{* %% hi %% hix y\nz*}\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/2/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/3/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }

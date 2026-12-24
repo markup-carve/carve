@@ -3716,6 +3716,32 @@
       "expected": {
         "htmlIncludes": "<li><span class=\"ext-foo k\">cat</span> <a href=\"#idx-cat-1\" class=\"index-backref\" aria-label=\"Back to cat\">↩</a></li>"
       }
+    },
+    {
+      "id": "EXT-175",
+      "extension": "carve.glossary",
+      "summary": "a snippet copy in the caption of a claimed fence keeps a language and an empty extension",
+      "clauses": [
+        "C2-X-022",
+        "C2-N-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{$s}: :term[:b[text]{:fr}]\n\n{$e}: :term[]\n\n```mermaid\ngraph\n```\n^ Cap {{ $s }}\n\n```mermaid\ngraph\n```\n^ Cap {{ $e }}\n",
+      "options": {
+        "extensions": [
+          "carve.glossary",
+          "carve.fencedRender.mermaid"
+        ],
+        "renderers": {
+          "carve.glossary": "standard",
+          "carve.term": "standard",
+          "carve.fencedRender.mermaid": "standard"
+        }
+      },
+      "expected": {
+        "html": "<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption>Cap <span class=\"ext-term\"><span class=\"ext-b\" lang=\"fr\">text</span></span></figcaption>\n</figure>\n<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption>Cap <span class=\"ext-term\"></span></figcaption>\n</figure>"
+      }
     }
   ]
 }

@@ -136,6 +136,114 @@
    "diagnosticsComplete": true
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-8783",
+   "clauses": [
+    "C2-W-022"
+   ],
+   "why": "C2-W-022: the output ends with one line ending.",
+   "summary": "a last paragraph that holds only empty strongs leaves no blank line at the end (carve#8566)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "d"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": []
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "d\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/2/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8784",
+   "clauses": [
+    "C2-W-022"
+   ],
+   "why": "C2-W-022: the output ends with one line ending.",
+   "summary": "a last paragraph that holds only an empty text leaves no blank line at the end (carve#8566)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "d"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": ""
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "d\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
  ]
 }
