@@ -1,0 +1,23 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-8867",
+  "clauses": [
+   "C2-I-018",
+   "C2-H-017",
+   "C2-H-128"
+  ],
+  "why": "C2-I-018: With an attribute block it is written as a span element that carries the attributes. C2-H-017: It never removes an element.",
+  "summary": "a literal-text span whose only pair the renderer drops keeps its span (carve#8658)",
+  "kind": "render",
+  "input": "!`lit`{onclick=x}\n",
+  "options": {},
+  "expected": {
+   "html": "<p><span>lit</span></p>"
+  },
+  "from": []
+ }
+ ]
+}
