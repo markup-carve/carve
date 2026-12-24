@@ -1584,7 +1584,9 @@ No engine release up to 0.2.3 has this pass, and the example below shows the spe
 A word processor writes a page break as CSS, often on an empty `<br>`. After the note pass, the page pass turns it into a thematic break with the class `page-break`:
 
 - `page-break-before: always` and `break-before: page` put the page break in front of the element, `page-break-after: always` and `break-after: page` behind it. The declaration is removed, and other declarations stay.
-- An element that is empty apart from the page break is dropped, such as the `<br>` and the paragraph or `<span>` around it. An element with an `id` or a `name` stays.
+- An element that is empty apart from the page break is dropped, such as the `<br>` and the paragraph or `<span>` around it. An element with an `id` or a `name` stays, and so does the copy of a snippet use.
+- A page break in front of the heading that opens a `<section>` stands in front of the section, which still reads as the heading and its blocks.
+- A declaration inside a CSS comment gives no page break.
 - An `<hr>` with the declaration becomes the page break itself.
 - Where a thematic break cannot stand, such as a table cell or a paragraph with other text, the input is read as without the pass.
 

@@ -368,6 +368,49 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8838",
+   "clauses": [
+    "C2-M-123",
+    "C2-M-026"
+   ],
+   "why": "C2-M-123: A break in front of the heading that opens a section (C2-M-026) stands in front of the `<section>`.",
+   "summary": "the section still reads as the heading, and its id as the id of the heading",
+   "kind": "import",
+   "html": "<section id=\"s\"><h1 style=\"break-before:page\">A</h1></section>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ],
+      "attrs": {
+       "id": "s"
+      }
+     }
+    ],
+    "carve": "{.page-break}\n***\n\n{#s}\n= A\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

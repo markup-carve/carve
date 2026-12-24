@@ -556,6 +556,176 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8836",
+   "clauses": [
+    "C2-M-122",
+    "C2-M-107"
+   ],
+   "why": "C2-M-122: It runs after the note pass",
+   "summary": "a note in a Word list leaves its place before the list items are built, also without a page break, so the item below it stays in the body",
+   "kind": "import",
+   "html": "<p>x<a href=\"#_ftn1\" name=\"_ftnref1\">[1]</a></p><p style=\"mso-list:l0 level1 lfo1\"><span style=\"mso-list:Ignore\">1.</span><a href=\"#_ftnref1\" name=\"_ftn1\">[1]</a> Note.</p><p style=\"mso-list:l0 level2 lfo1\"><span style=\"mso-list:Ignore\">a.</span>Sub</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "footnote_ref",
+        "key": "1",
+        "namespace": "footnote"
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "Sub"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "ordered",
+       "style": "a",
+       "delimiter": "."
+      },
+      "spacing": "tight"
+     },
+     {
+      "type": "footnote",
+      "key": "1",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "span",
+          "children": [
+           {
+            "type": "text",
+            "value": "1."
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": " Note."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "x[^1]\n\na. Sub\n\n[^1]: [1.]{} Note.\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8837",
+   "clauses": [
+    "C2-M-122"
+   ],
+   "why": "C2-M-122: Outside them, a CSS comment, from `/*` to the next `*/` or to the end of the value, holds no declaration",
+   "summary": "a page break in a CSS comment is no declaration, and the semicolon before it does not end the comment",
+   "kind": "import",
+   "html": "<p style=\"color:red;/* font-size:12pt;page-break-before:always; */\">a</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "color:red;/* font-size:12pt;page-break-before:always; */"
+        ]
+       ]
+      }
+     }
+    ],
+    "carve": "{style=\"color:red;/* font-size:12pt;page-break-before:always; */\"}\na\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8841",
+   "clauses": [
+    "C2-M-122"
+   ],
+   "why": "C2-M-122: It is no part of a property name or a value when a declaration is compared.",
+   "summary": "comments beside a property name and a value leave the page break as it is",
+   "kind": "import",
+   "html": "<p style=\"page-break-before/* a;b */:/* c */always;color:red\">a</p>",
+   "options": {
+    "adapter": "google-docs"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "color:red"
+        ]
+       ]
+      }
+     }
+    ],
+    "carve": "{.page-break}\n***\n\n{style=color:red}\na\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

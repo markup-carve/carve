@@ -398,6 +398,85 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8839",
+   "clauses": [
+    "C2-M-124",
+    "C2-H-217"
+   ],
+   "why": "C2-M-124: An element whose `data-carve-snippet` the importer reads (C2-H-186) is not empty.",
+   "summary": "an empty block copy of a snippet keeps its use behind the page break",
+   "kind": "import",
+   "html": "<p data-carve-snippet=\"1:block:$greeting\" style=\"break-before:page\"></p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "snippet_use",
+      "name": "greeting",
+      "mode": "block"
+     }
+    ],
+    "carve": "{.page-break}\n***\n\n{{ $greeting }}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8840",
+   "clauses": [
+    "C2-M-124",
+    "C2-H-217"
+   ],
+   "why": "C2-M-124: An element whose `data-carve-snippet` the importer reads (C2-H-186) is not empty.",
+   "summary": "an empty inline copy of a snippet keeps the paragraph around it",
+   "kind": "import",
+   "html": "<p style=\"break-before:page\"><span data-carve-snippet=\"1:inline:$g\"></span></p>",
+   "options": {
+    "adapter": "google-docs"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "snippet_use",
+        "name": "g",
+        "mode": "inline"
+       }
+      ]
+     }
+    ],
+    "carve": "{.page-break}\n***\n\n{{ $g }}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
