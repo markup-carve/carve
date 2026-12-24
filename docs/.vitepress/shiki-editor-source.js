@@ -5,6 +5,19 @@ export function sourceForShiki(source) {
   return source.split('\n').map((line) => line === '' ? ' ' : line).join('\n')
 }
 
+// Shiki's default stops a line after 500 ms and returns it with wrong colors, which
+// a slow device hits while the grammar compiles. The length cap bounds the work instead:
+// some inline forms tokenize in quadratic time on one very long line.
+export const HIGHLIGHT_LIMITS = { tokenizeTimeLimit: 0, tokenizeMaxLineLength: 20000 }
+
+export function editorTokens(highlighter, source) {
+  return highlighter.codeToTokens(sourceForShiki(source), {
+    lang: 'carve',
+    themes: { light: 'github-light', dark: 'github-dark' },
+    ...HIGHLIGHT_LIMITS,
+  }).tokens
+}
+
 export function editorTokenRanges(source, tokenLines) {
   const sourceLines = source.split('\n')
   const ranges = []

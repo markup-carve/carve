@@ -7,6 +7,8 @@ import { PLAYGROUND_CODE_LANGUAGES, playgroundDataGrammars } from '../../playgro
 // @ts-expect-error - local ESM helper without TS resolution context
 import { renderMathIn } from '../../render-math.js'
 // @ts-expect-error - local ESM helper without TS resolution context
+import { HIGHLIGHT_LIMITS } from '../../shiki-editor-source.js'
+// @ts-expect-error - local ESM helper without TS resolution context
 import { encodeShare, decodeShare } from '../../share-link.js'
 import { render, parse, lint, format, fix, fixEdits, encodeTree, VERSION } from '../../engine.js'
 import { WASM_VERSION } from '../../carve-wasm/version.js'
@@ -848,6 +850,7 @@ async function highlightCode(): Promise<void> {
       const out = hl.codeToHtml((code.textContent ?? '').replace(/\n$/, ''), {
         lang,
         themes: { light: 'github-light', dark: 'github-dark' },
+        ...HIGHLIGHT_LIMITS,
         transformers: [
           ...(isLanguageDiff ? [diffCodeTransformer()] : []),
           ...(['carve', 'crv'].includes(lang.toLowerCase()) ? [carveBlankLineTransformer] : []),
