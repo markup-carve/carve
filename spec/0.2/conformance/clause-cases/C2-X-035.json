@@ -8,7 +8,7 @@
     "C2-X-035",
     "C2-W-138"
    ],
-   "why": "C2-X-035: it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension, and that element carries the attributes by the rules of every element (C2-H-010 to C2-H-014). C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
+   "why": "C2-X-035: it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension, and that element carries them by the rules of every element (C2-H-009 to C2-H-014). C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
    "summary": "the fallback of a block extension with an id and a class stands in a div that carries them",
    "kind": "render",
    "tree": {
@@ -70,7 +70,7 @@
     "C2-X-035",
     "C2-W-138"
    ],
-   "why": "C2-X-035: it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension, and that element carries the attributes by the rules of every element (C2-H-010 to C2-H-014). C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
+   "why": "C2-X-035: it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension, and that element carries them by the rules of every element (C2-H-009 to C2-H-014). C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
    "summary": "the fallback of an inline extension with an id stands in a span that carries it",
    "kind": "render",
    "tree": {
@@ -437,6 +437,462 @@
    },
    "expected": {
     "html": "<p><strong>Install</strong></p>\n<p>Run setup.</p>\n<p><strong>Use</strong></p>\n<p>Open the app.</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8739",
+   "clauses": [
+    "C2-X-035",
+    "C2-H-009",
+    "C2-H-014",
+    "C2-W-138"
+   ],
+   "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... An empty `lang` counts. A node with none of these adds no element. C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
+   "summary": "the fallback of a block extension with a language or a direction stands in a div that carries them (carve#8615)",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.test",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "ex.test",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "lang": "de"
+     },
+     {
+      "type": "block_extension",
+      "name": "ex.test",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "dir": "rtl"
+     },
+     {
+      "type": "block_extension",
+      "name": "ex.test",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "lang": "de",
+      "dir": "rtl"
+     },
+     {
+      "type": "block_extension",
+      "name": "ex.test",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "lang": ""
+     },
+     {
+      "type": "block_extension",
+      "name": "ex.test",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<div lang=\"de\">\n  <p>a</p>\n</div>\n<div dir=\"rtl\">\n  <p>a</p>\n</div>\n<div lang=\"de\" dir=\"rtl\">\n  <p>a</p>\n</div>\n<div lang=\"\">\n  <p>a</p>\n</div>\n<p>a</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/1",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/2",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/3",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/4",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8740",
+   "clauses": [
+    "C2-X-035",
+    "C2-H-009",
+    "C2-H-014",
+    "C2-W-138"
+   ],
+   "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... An empty `lang` counts. A node with none of these adds no element. C2-W-138: An entry on a supplied tree has the path alone (C2-W-103); where its construct is a field, the path names the field, as `/children/1/href`.",
+   "summary": "the fallback of an inline extension with a language or a direction stands in a span that carries them (carve#8615)",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "ex.test",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "ex.test",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "lang": "de"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "ex.test",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "dir": "rtl"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "ex.test",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "lang": "de",
+        "dir": "rtl"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "ex.test",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "lang": ""
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "ex.test",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "html": "<p><span lang=\"de\">a</span></p>\n<p><span dir=\"rtl\">a</span></p>\n<p><span lang=\"de\" dir=\"rtl\">a</span></p>\n<p><span lang=\"\">a</span></p>\n<p>a</p>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/1/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/2/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/3/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/4/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8741",
+   "clauses": [
+    "C2-X-035",
+    "C2-X-074"
+   ],
+   "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... An empty `lang` counts. A node with none of these adds no element. C2-X-074: any other value writes the fallback.",
+   "summary": "a color value that is no color keeps its language, also an empty one (carve#8615)",
+   "kind": "render",
+   "input": ":color[nope]{:fr} :color[nope]{:} :color[nope]\n",
+   "options": {
+    "extensions": [
+     "carve.colorSwatch"
+    ],
+    "renderers": {
+     "carve.colorSwatch": "standard"
+    }
+   },
+   "expected": {
+    "html": "<p><span lang=\"fr\">nope</span> <span lang=\"\">nope</span> nope</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8742",
+   "clauses": [
+    "C2-X-035",
+    "C2-X-061"
+   ],
+   "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... An empty `lang` counts. A node with none of these adds no element. C2-X-061: In `static` mode without one, C2-X-035 writes the fallback, the plain code block `<pre><code class=\"language-mermaid\">`",
+   "summary": "the language above a mermaid fence stands on the div around its fallback in static mode (carve#8615)",
+   "kind": "render",
+   "input": "{:fr}\n```mermaid\ngraph\n```\n",
+   "options": {
+    "extensions": [
+     "carve.fencedRender.mermaid"
+    ],
+    "renderers": {
+     "carve.fencedRender.mermaid": "standard"
+    },
+    "mode": "static"
+   },
+   "expected": {
+    "html": "<div lang=\"fr\">\n  <pre><code class=\"language-mermaid\">graph\n</code></pre>\n</div>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8743",
+   "clauses": [
+    "C2-X-035",
+    "C2-H-009",
+    "C2-X-074"
+   ],
+   "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... An empty `lang` counts. A node with none of these adds no element. C2-X-074: any other value writes the fallback.",
+   "summary": "the fallback that the color renderer writes keeps the direction of a supplied node (carve#8615)",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.colorSwatch",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "value"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.colorSwatch",
+        "version": "1",
+        "children": [],
+        "props": {
+         "value": "nope"
+        },
+        "slots": {
+         "value": [
+          {
+           "type": "text",
+           "value": "nope"
+          }
+         ]
+        },
+        "fallback": [
+         {
+          "type": "text",
+          "value": "nope"
+         }
+        ],
+        "dir": "rtl"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.colorSwatch",
+        "version": "1",
+        "children": [],
+        "props": {
+         "value": "nope"
+        },
+        "slots": {
+         "value": [
+          {
+           "type": "text",
+           "value": "nope"
+          }
+         ]
+        },
+        "fallback": [
+         {
+          "type": "text",
+          "value": "nope"
+         }
+        ],
+        "lang": "de",
+        "dir": "rtl"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.colorSwatch"
+    ],
+    "renderers": {
+     "carve.colorSwatch": "standard"
+    }
+   },
+   "expected": {
+    "html": "<p><span dir=\"rtl\">nope</span></p>\n<p><span lang=\"de\" dir=\"rtl\">nope</span></p>"
    },
    "from": []
   }

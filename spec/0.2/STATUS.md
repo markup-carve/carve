@@ -113,10 +113,10 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `writer.md` | C2-W | 156 | 869 | 74 | 6 | 52 |
 | `source-layout.md` | C2-L | 54 | 155 | 8 | 0 | 0 |
 | `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
-| `extensions.md` | C2-X | 87 | 380 | 29 | 0 | 0 |
+| `extensions.md` | C2-X | 87 | 381 | 29 | 0 | 0 |
 | `import-html.md` | C2-M | 104 | 448 | 29 | 1 | 69 |
 | `tooling.md` | C2-T | 83 | 554 | 42 | 0 | 0 |
-| **Total** | | **1,357** | **5,423** | **498** | **40** | **684** |
+| **Total** | | **1,357** | **5,424** | **498** | **40** | **684** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -1471,3 +1471,7 @@ The maintainer ruling on [carve-php#7729](https://github.com/markup-carve/carve-
 
 - `carve-js` and `carve-rs`: list the findings in the order the parse makes them (CC-8716, CC-8717).
 - `carve-php`: orders by tree path, so two findings of one node keep the order in which they were found (CC-8717).
+
+## Engine gaps for the language and direction of an extension fallback
+
+CC-8739 to CC-8743 pin the ruling on [#8615](https://github.com/markup-carve/carve/issues/8615): a `lang` or a `dir` on an extension node wraps the fallback in the element of C2-X-035, as an `id`, a class or a pair does. An empty `lang` counts. carve-js differs in CC-8743, a supplied `dir` on a node that the color renderer writes. carve-php differs in CC-8741 and CC-8743. The ticket lists the engines that still differ.
