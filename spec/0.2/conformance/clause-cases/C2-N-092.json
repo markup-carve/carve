@@ -38,6 +38,37 @@
    "html": "<p><a href=\"/child\">x</a></p>"
   },
   "from": []
+ },
+  {
+  "id": "CC-8971",
+  "clauses": [
+   "C2-N-092",
+   "C2-N-054",
+   "C2-X-082"
+  ],
+  "why": "C2-N-092: A link, an image and a footnote reference in a copy resolve against the definitions of the file that holds the snippet definition",
+  "summary": "a wiki link copied into the caption of a claimed fence reads no definition of an unrelated included file (carve-rs#6255)",
+  "kind": "render",
+  "input": "{$s}: :wiki[P|HTML]\n\n{{ b.crv }}\n\n```mermaid\ngraph\n```\n^ Cap {{ $s }}\n\n```mermaid\ngraph\n```\n^ Cap :wiki[P|HTML]\n",
+  "options": {
+   "extensions": [
+    "carve.fencedRender.mermaid",
+    "carve.wiki"
+   ],
+   "renderers": {
+    "carve.fencedRender.mermaid": "standard",
+    "carve.wiki": "standard"
+   }
+  },
+  "files": {
+   "b.crv": {
+    "text": "*[HTML]: Other\n"
+   }
+  },
+  "expected": {
+   "html": "<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption>Cap <span class=\"ext-wiki\">P|HTML</span></figcaption>\n</figure>\n<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption>Cap <span class=\"ext-wiki\">P|HTML</span></figcaption>\n</figure>"
+  },
+  "from": []
  }
  ]
 }
