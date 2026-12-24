@@ -703,7 +703,7 @@ function runCase(array $case): array
             case 'tree':
             case 'refused-tree':
             case 'supplied-tree':
-                $tree = $case['json'] ?? json_encode($case['tree'], JSON_THROW_ON_ERROR);
+                $tree = $case['json'] ?? $case['treeJson'];
                 $doc = \MarkupCarve\Carve2\Json\TreeReader::read($tree, [
                     ...$options,
                     ...(array_key_exists('annotations', $case) ? ['annotations' => $case['annotations']] : []),
@@ -807,7 +807,7 @@ function runCase(array $case): array
 
 $input = stream_get_contents(STDIN);
 $cases = json_decode($input, true, 4096, JSON_THROW_ON_ERROR);
-// Reversible and source patches are read as JSON text, where an array decode would turn `{}` into a list.
+// Trees, reversible and source patches are read as JSON text, where an array decode would turn `{}` into a list.
 foreach ($cases as $i => $case) {
     if (($case['kind'] ?? null) === 'reversible-patch') {
         $objects ??= json_decode($input, false, 4096, JSON_THROW_ON_ERROR);
@@ -818,6 +818,9 @@ foreach ($cases as $i => $case) {
     } elseif (($case['kind'] ?? null) === 'patch' && isset($case['patch'])) {
         $objects ??= json_decode($input, false, 4096, JSON_THROW_ON_ERROR);
         $cases[$i]['patchJson'] = json_encode($objects[$i]->patch, JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR);
+    } elseif (in_array($case['kind'] ?? null, ['tree', 'refused-tree', 'supplied-tree'], true) && isset($case['tree'])) {
+        $objects ??= json_decode($input, false, 4096, JSON_THROW_ON_ERROR);
+        $cases[$i]['treeJson'] = json_encode($objects[$i]->tree, JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR);
     }
 }
 $out = array_map('runCase', $cases);
