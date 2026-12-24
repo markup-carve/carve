@@ -12528,6 +12528,61 @@
     "carve": "[\\[x](u) [y\\[^](u)\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8989",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "the rounds of one paragraph leave a brace bare that the other paragraph has asked for (carve#8709)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "{=x {_u {=x {^a {^a {=x {=x {=x {=x {=x {=x {=x {=x {=x z"
+           }
+          ],
+          "type": "highlight"
+         }
+        ],
+        "type": "paragraph"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "{^a {^a {^a {^a {^a {^a {^a {=x {^a {^a {^a {^a {^a {^a z"
+           }
+          ],
+          "type": "superscript"
+         }
+        ],
+        "type": "paragraph"
+       }
+      ],
+      "type": "block_quote"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "> {=\\{=x {_u \\{=x {^a \\{^a \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x z=}\n>\n> {^\\{^a \\{^a \\{^a \\{^a \\{^a \\{^a \\{^a \\{=x \\{^a \\{^a \\{^a \\{^a \\{^a \\{^a z^}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
