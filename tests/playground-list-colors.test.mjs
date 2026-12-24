@@ -3,14 +3,14 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { createHighlighter } from 'shiki'
 import { carveGrammar, carveLightTheme, carveDarkTheme, carvePalette } from '@markup-carve/carve-grammars/shiki'
-import { HIGHLIGHT_LIMITS, editorTokens, editorTokenRanges } from '../docs/.vitepress/shiki-editor-source.js'
+import { editorTokens, editorTokenRanges, finishShortLines } from '../docs/.vitepress/shiki-editor-source.js'
 
 test('playground colors list markers after prose labels and keeps source offsets', async () => {
   const source = readFileSync(new URL('../docs/.vitepress/examples/demo.crv', import.meta.url), 'utf8')
-  const highlighter = await createHighlighter({
+  const highlighter = finishShortLines(await createHighlighter({
     themes: [carveLightTheme, carveDarkTheme],
     langs: [carveGrammar],
-  })
+  }))
   try {
     const lines = editorTokens(highlighter, source)
     const ranges = editorTokenRanges(source, lines)
@@ -36,12 +36,12 @@ test('playground colors list markers after prose labels and keeps source offsets
 })
 
 test('playground colors do not depend on how fast the machine is', async (t) => {
-  const highlighter = await createHighlighter({
+  const highlighter = finishShortLines(await createHighlighter({
     themes: [carveLightTheme, carveDarkTheme],
     langs: [carveGrammar],
-  })
+  }))
   try {
-    // Every clock read is a second later, so any time limit cuts every line short.
+    // Every clock read is a second later, so a time limit cuts a line short at once.
     let now = 0
     t.mock.method(Date, 'now', () => (now += 1000))
     const source = '- apples\n- [x] done'
@@ -51,9 +51,10 @@ test('playground colors do not depend on how fast the machine is', async (t) => 
     const html = highlighter.codeToHtml('- apples', {
       lang: 'carve',
       themes: { light: 'github-light', dark: 'github-dark' },
-      ...HIGHLIGHT_LIMITS,
     })
     assert.ok(html.toLowerCase().includes(`color:${carvePalette.light.list}`))
+    // A long line can take quadratic time, so it must still stop at the limit.
+    assert.equal(editorTokens(highlighter, '{.class} '.repeat(300))[0].length, 1)
   } finally {
     highlighter.dispose()
   }

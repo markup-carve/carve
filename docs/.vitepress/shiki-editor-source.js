@@ -5,16 +5,28 @@ export function sourceForShiki(source) {
   return source.split('\n').map((line) => line === '' ? ' ' : line).join('\n')
 }
 
-// Shiki's default stops a line after 500 ms and returns it with wrong colors, which
-// a slow device hits while the grammar compiles. The length cap bounds the work instead:
-// some inline forms tokenize in quadratic time on one very long line.
-export const HIGHLIGHT_LIMITS = { tokenizeTimeLimit: 0, tokenizeMaxLineLength: 20000 }
+// Shiki stops a line after 500 ms and returns it with wrong colors, which a slow device
+// hits on any line while the grammar compiles. A short line is cheap once compiled, so it
+// always finishes; a longer one keeps the limit, as some forms take quadratic time.
+const ALWAYS_FINISH_LENGTH = 2000
+
+export function finishShortLines(highlighter) {
+  const grammars = new Set(highlighter.getLoadedLanguages().map((name) => highlighter.getLanguage(name)))
+  for (const grammar of grammars) {
+    for (const method of ['tokenizeLine', 'tokenizeLine2']) {
+      const tokenize = grammar[method].bind(grammar)
+      grammar[method] = (line, state, limit) => tokenize(line, state, line.length <= ALWAYS_FINISH_LENGTH ? 0 : limit)
+    }
+  }
+  return highlighter
+}
 
 export function editorTokens(highlighter, source) {
   return highlighter.codeToTokens(sourceForShiki(source), {
     lang: 'carve',
     themes: { light: 'github-light', dark: 'github-dark' },
-    ...HIGHLIGHT_LIMITS,
+    // VS Code stops at the same length.
+    tokenizeMaxLineLength: 20000,
   }).tokens
 }
 
