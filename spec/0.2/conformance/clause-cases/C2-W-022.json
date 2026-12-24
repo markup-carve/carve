@@ -244,6 +244,45 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8878",
+   "clauses": [
+    "C2-W-022",
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-022: No space or tab is written at the end of a line outside verbatim content",
+   "summary": "a blank before a line feed inside a supplied text is not written, and the line feed is the loss (carve#8641)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b \nz"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "b\nz\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
