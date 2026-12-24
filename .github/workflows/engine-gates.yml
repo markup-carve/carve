@@ -144,7 +144,9 @@ jobs:
         if: steps.carve.outputs.ref != inputs.carve-ref
         env:
           REF: ${{ inputs.carve-ref }}
+        # The drops of a failed comparison are unconfirmed until it is repeated below.
         run: |
+          if test "${{ steps.ratchet.outcome }}" = failure; then rm -f "$GATES/ratchet.md" "$GATES/ratchet.json"; fi
           git -C carve fetch --no-tags --depth=1 origin "$REF"
           git -C carve checkout --force --detach FETCH_HEAD
           if test "$ENGINE" = rs; then carve/scripts/engine-gates.sh build; fi
@@ -171,7 +173,6 @@ jobs:
         id: repeat
         continue-on-error: true
         run: |
-          rm -f "$GATES/ratchet.md" "$GATES/ratchet.json"
           carve/scripts/engine-gates.sh replay "$GATES/head"
           git -C "$ENGINE_DIR" checkout --force --detach "$BASE_SHA"
           git -C "$ENGINE_DIR" submodule update --init --recursive
