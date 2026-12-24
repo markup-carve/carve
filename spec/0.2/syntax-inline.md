@@ -1366,7 +1366,7 @@ Example 108 (generated)
 
 **C2-I-081** The stored key of a full or collapsed link reference is looked up first in the link definitions, where it matches a key that is the same string. Only where no definition matches is it looked up in the headings (C2-I-084). A shortcut forms and resolves only from a definition: a heading alone never forms a shortcut reference.
 
-**C2-I-082** The attributes of a link definition merge into every reference that resolves to it: the classes of the definition and of the reference add up, the definition's first, and the reference's own id and keys win over the definition's.
+**C2-I-082** The attributes of a link definition merge into every reference that resolves to it: the classes of the definition and of the reference add up, the definition's first, and the reference's own id, language and keys win over the definition's, whether the language is written as the language part or as a `lang` key.
 
 **Exception C2-I-083** The heading lookup is for link references only: an image reference that matches no definition is unresolved.
 

@@ -1547,3 +1547,7 @@ CC-8980 to CC-8988 pin the ruling on [#8728](https://github.com/markup-carve/car
 ## Engine gap for a line kind that reaches the lines before a table row
 
 CC-8979 pins part 1 of [#8698](https://github.com/markup-carve/carve/issues/8698). A line behind a table row in a span reports its line kind, and the line of that kind above the row takes the backslash too. carve-js `6900166c` and carve-php write it. carve-rs `27c9a4cc` leaves the first line bare, and `a89b0713` ([carve-rs#6262](https://github.com/markup-carve/carve-rs/pull/6262)) writes the backslash.
+
+## Engine gaps for the language of a reference and its definition
+
+The ruling on [#8749](https://github.com/markup-carve/carve/issues/8749) lets the language of a reference win over that of its link definition, whichever side writes the language part and whichever the `lang` key (C2-H-141, C2-I-082). Clause cases CC-9060 to CC-9065 pin it. Measured on the engine `main` heads of 24 December: carve-php `129a251a` passes all six; carve-js `9e04fa80` and carve-rs `96b3a3cf` write the language of the definition in all but CC-9063.

@@ -1,0 +1,66 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-9060",
+  "clauses": ["C2-H-141", "C2-I-082"],
+  "why": "C2-H-141: An id, a language and a key of the reference win over those of the definition. The language of either side is its language part or, without one, its `lang` key, also an empty one: a definition `{:en}` and a reference `{lang=fr}` give `lang=\"fr\"`.",
+  "summary": "a `lang` key of a reference replaces the language part of its definition (carve#8749)",
+  "input": "[a][l]{lang=fr}\n\n[l]: /u {:en}",
+  "options": {},
+  "expected": {"html": "<p><a href=\"/u\" lang=\"fr\">a</a></p>", "children": [{"type": "paragraph", "children": [{"type": "link", "key": "l", "namespace": "link", "refForm": "full", "children": [{"type": "text", "value": "a"}], "href": "/u", "attrs": {"keyValues": [["lang", "fr"]]}}]}, {"type": "link_reference_definition", "key": "l", "namespace": "link", "href": "/u", "lang": "en"}]},
+  "from": []
+ },
+  {
+  "id": "CC-9061",
+  "clauses": ["C2-H-141", "C2-I-082"],
+  "why": "C2-H-141: An id, a language and a key of the reference win over those of the definition. The language of either side is its language part or, without one, its `lang` key, also an empty one: a definition `{:en}` and a reference `{lang=fr}` give `lang=\"fr\"`.",
+  "summary": "a `lang` key of an image reference replaces the language part of its definition (carve#8749)",
+  "input": "x ![a][l]{lang=fr}\n\n[l]: /u {:en}",
+  "options": {},
+  "expected": {"html": "<p>x <img src=\"/u\" alt=\"a\" lang=\"fr\"></p>", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "x "}, {"type": "image", "key": "l", "namespace": "link", "refForm": "full", "alt": "a", "src": "/u", "attrs": {"keyValues": [["lang", "fr"]]}}]}, {"type": "link_reference_definition", "key": "l", "namespace": "link", "href": "/u", "lang": "en"}]},
+  "from": []
+ },
+  {
+  "id": "CC-9062",
+  "clauses": ["C2-H-141", "C2-I-082"],
+  "why": "C2-H-141: An id, a language and a key of the reference win over those of the definition. The language of either side is its language part or, without one, its `lang` key, also an empty one: a definition `{:en}` and a reference `{lang=fr}` give `lang=\"fr\"`.",
+  "summary": "an empty `lang` key of a reference replaces the language part of its definition (carve#8749)",
+  "input": "[a][l]{lang}\n\n[l]: /u {:en}",
+  "options": {},
+  "expected": {"html": "<p><a href=\"/u\" lang=\"\">a</a></p>", "children": [{"type": "paragraph", "children": [{"type": "link", "key": "l", "namespace": "link", "refForm": "full", "children": [{"type": "text", "value": "a"}], "href": "/u", "attrs": {"keyValues": [["lang", ""]]}}]}, {"type": "link_reference_definition", "key": "l", "namespace": "link", "href": "/u", "lang": "en"}]},
+  "from": []
+ },
+  {
+  "id": "CC-9063",
+  "clauses": ["C2-H-141", "C2-I-082"],
+  "why": "C2-H-141: An id, a language and a key of the reference win over those of the definition. The language of either side is its language part or, without one, its `lang` key, also an empty one: a definition `{:en}` and a reference `{lang=fr}` give `lang=\"fr\"`.",
+  "summary": "the language part of a reference replaces the `lang` key of its definition (carve#8749)",
+  "input": "[a][l]{:fr}\n\n[l]: /u {lang=en}",
+  "options": {},
+  "expected": {"html": "<p><a href=\"/u\" lang=\"fr\">a</a></p>", "children": [{"type": "paragraph", "children": [{"type": "link", "key": "l", "namespace": "link", "refForm": "full", "children": [{"type": "text", "value": "a"}], "href": "/u", "lang": "fr"}]}, {"type": "link_reference_definition", "key": "l", "namespace": "link", "href": "/u", "attrs": {"keyValues": [["lang", "en"]]}}]},
+  "from": []
+ },
+  {
+  "id": "CC-9064",
+  "clauses": ["C2-H-141", "C2-I-082", "C2-H-020"],
+  "why": "C2-H-141: An id, a language and a key of the reference win over those of the definition. The language of either side is its language part or, without one, its `lang` key, also an empty one: a definition `{:en}` and a reference `{lang=fr}` give `lang=\"fr\"`.",
+  "summary": "a `lang` key above a block image replaces the language part of the image's definition (carve#8749)",
+  "input": "{lang=fr}\n![a][l]\n\n[l]: /u {:en}",
+  "options": {},
+  "expected": {"html": "<img src=\"/u\" alt=\"a\" lang=\"fr\">", "children": [{"type": "paragraph", "children": [{"type": "image", "key": "l", "namespace": "link", "refForm": "full", "alt": "a", "src": "/u"}], "role": "image", "attrs": {"keyValues": [["lang", "fr"]]}}, {"type": "link_reference_definition", "key": "l", "namespace": "link", "href": "/u", "lang": "en"}]},
+  "from": []
+ },
+  {
+  "id": "CC-9065",
+  "clauses": ["C2-H-141", "C2-I-082", "C2-H-224"],
+  "why": "C2-H-141: An id, a language and a key of the reference win over those of the definition. The language of either side is its language part or, without one, its `lang` key, also an empty one: a definition `{:en}` and a reference `{lang=fr}` give `lang=\"fr\"`.",
+  "summary": "the definition carrier keeps the language that the reference replaces (carve#8749)",
+  "input": "[a][l]{lang=fr}\n\n[l]: /u {:en}",
+  "options": {"roundtrip": true},
+  "expected": {"html": "<p><a href=\"/u\" data-carve-ref=\"l\" data-carve-ref-attrs=\"{:en}\" lang=\"fr\">a</a></p>", "children": [{"type": "paragraph", "children": [{"type": "link", "key": "l", "namespace": "link", "refForm": "full", "children": [{"type": "text", "value": "a"}], "href": "/u", "attrs": {"keyValues": [["lang", "fr"]]}}]}, {"type": "link_reference_definition", "key": "l", "namespace": "link", "href": "/u", "lang": "en"}]},
+  "from": []
+ }
+ ]
+}
