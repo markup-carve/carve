@@ -1,0 +1,561 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8748",
+   "clauses": [
+    "C2-M-122",
+    "C2-M-124",
+    "C2-A-199"
+   ],
+   "why": "C2-M-122: The *page pass* reads a CSS page break as a page break (C2-A-199).",
+   "summary": "typed by hand in the shape Word writes, not captured from Word: word reads the page break <br> between two paragraphs as a page break",
+   "kind": "import",
+   "html": "<!--StartFragment--><p class=MsoNormal>One</p><span><br clear=all style=\"mso-special-character:line-break;page-break-before:always\"></span><p class=MsoNormal>Two</p><!--EndFragment-->",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ]
+     }
+    ],
+    "carve": "One\n\n{.page-break}\n***\n\nTwo\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped",
+      "foreignType": "#comment"
+     },
+     {
+      "code": "import-element-dropped",
+      "foreignType": "#comment"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8750",
+   "clauses": [
+    "C2-M-122",
+    "C2-M-055"
+   ],
+   "why": "C2-M-122: It puts a page break in front of the element when it is `page-break-before: always` or `break-before: page`, the value compared without ASCII case.",
+   "summary": "google-docs writes the page break in front of the element and keeps its other declarations",
+   "kind": "import",
+   "html": "<b id=\"docs-internal-guid-1\" style=\"font-weight:normal\"><p>One</p><p style=\"break-before:page;line-height:1.38\">Two</p></b>",
+   "options": {
+    "adapter": "google-docs"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "line-height:1.38"
+        ]
+       ]
+      }
+     }
+    ],
+    "carve": "One\n\n{.page-break}\n***\n\n{style=line-height:1.38}\nTwo\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8751",
+   "clauses": [
+    "C2-M-122",
+    "C2-M-055"
+   ],
+   "why": "C2-M-122: The *page pass* reads a CSS page break as a page break (C2-A-199).",
+   "summary": "generic keeps break-before: page as a style key",
+   "kind": "import",
+   "html": "<p>One</p><p style=\"break-before:page\">Two</p>",
+   "options": {
+    "adapter": "generic"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "break-before:page"
+        ]
+       ]
+      }
+     }
+    ],
+    "carve": "One\n\n{style=break-before:page}\nTwo\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8752",
+   "clauses": [
+    "C2-M-122"
+   ],
+   "why": "C2-M-122: In the same way the declarations `page-break-after` and `break-after` put one behind the element.",
+   "summary": "page-break-after and break-after put the page break behind the element",
+   "kind": "import",
+   "html": "<h1 style=\"page-break-after:always\">One</h1><p style=\"break-after:page\">Two</p><p>Three</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Three"
+       }
+      ]
+     }
+    ],
+    "carve": "= One\n\n{.page-break}\n***\n\nTwo\n\n{.page-break}\n***\n\nThree\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8753",
+   "clauses": [
+    "C2-M-122"
+   ],
+   "why": "C2-M-122: the one that applies is the last one marked important, or else the last one.",
+   "summary": "the last page break declaration of a side applies, an important one before the others, and another value gives no break",
+   "kind": "import",
+   "html": "<p style=\"page-break-before:always;page-break-before:auto\">One</p><p style=\"BREAK-BEFORE: Page ! important; break-before:auto; color:red\">Two</p><p style=\"page-break-before:left\">Three</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "page-break-before:always;page-break-before:auto"
+        ]
+       ]
+      }
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "color:red"
+        ]
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Three"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "page-break-before:left"
+        ]
+       ]
+      }
+     }
+    ],
+    "carve": "{style=page-break-before:always;page-break-before:auto}\nOne\n\n{.page-break}\n***\n\n{style=color:red}\nTwo\n\n{style=page-break-before:left}\nThree\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8758",
+   "clauses": [
+    "C2-M-122",
+    "C2-M-102",
+    "C2-M-124"
+   ],
+   "why": "C2-M-122: for `word` before the list items are built and the `mso-` declarations are removed",
+   "summary": "typed by hand in the shape Word writes, not captured from Word: a page break in front of a list paragraph ends the list, and the next one goes on at its marker",
+   "kind": "import",
+   "html": "<p style=\"mso-list:l0 level1 lfo1\"><span style=\"mso-list:Ignore\">1.</span>a</p><p style=\"page-break-before:always;mso-list:l0 level1 lfo1\"><span style=\"mso-list:Ignore\">2.</span>b</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "ordered",
+       "style": "1",
+       "delimiter": "."
+      },
+      "spacing": "tight"
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "ordered",
+       "style": "1",
+       "delimiter": ".",
+       "start": 2
+      },
+      "spacing": "tight"
+     }
+    ],
+    "carve": ". a\n\n{.page-break}\n***\n\n{start=2}\n. b\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8761",
+   "clauses": [
+    "C2-M-122",
+    "C2-M-108"
+   ],
+   "why": "C2-M-122: It runs after the note pass",
+   "summary": "typed by hand in the shape Word writes, not captured from Word: the note pass drops the separator before the notes before the page pass reads it",
+   "kind": "import",
+   "html": "<p>Data<a href=\"#_ftn1\" name=\"_ftnref1\">[1]</a></p><br style=\"page-break-before:always\"><hr><div id=\"ftn1\"><p><a href=\"#_ftnref1\" name=\"_ftn1\">[1]</a> Note.</p></div>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Data"
+       },
+       {
+        "type": "footnote_ref",
+        "key": "1",
+        "namespace": "footnote"
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "1",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "Note."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "Data[^1]\n\n[^1]: Note.\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8764",
+   "clauses": [
+    "C2-M-122"
+   ],
+   "why": "C2-M-122: a semicolon inside CSS quotes or parentheses ends no declaration.",
+   "summary": "a semicolon in quotes or parentheses ends no declaration",
+   "kind": "import",
+   "html": "<p style=\"background:url(a;page-break-before:always;b);color:red\">One</p><p style=\"font-family:'a;b';page-break-before:always\">Two</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "background:url(a;page-break-before:always;b);color:red"
+        ]
+       ]
+      }
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ],
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "font-family:'a;b'"
+        ]
+       ]
+      }
+     }
+    ],
+    "carve": "{style=background:url(a;page-break-before:always;b);color:red}\nOne\n\n{.page-break}\n***\n\n{style=\"font-family:'a;b'\"}\nTwo\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8776",
+   "clauses": [
+    "C2-M-122",
+    "C2-M-124"
+   ],
+   "why": "C2-M-122: A side with any other value gets no break and keeps its declarations.",
+   "summary": "an <hr> whose last declaration gives no break stays a plain thematic break",
+   "kind": "import",
+   "html": "<p>One</p><hr style=\"break-before:page;break-before:auto\"><p>Two</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "break-before:page;break-before:auto"
+        ]
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ]
+     }
+    ],
+    "carve": "One\n\n{style=break-before:page;break-before:auto}\n***\n\nTwo\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

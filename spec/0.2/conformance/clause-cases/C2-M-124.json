@@ -1,0 +1,403 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8749",
+   "clauses": [
+    "C2-M-124",
+    "C2-M-122"
+   ],
+   "why": "C2-M-124: So the paragraph around a `<br>` that Word writes for a page break is dropped with it.",
+   "summary": "typed by hand in the shape Word writes, not captured from Word: the paragraph and the inline wrappers that hold only the page break <br> are dropped with it",
+   "kind": "import",
+   "html": "<p>One</p><p class=MsoNormal><b><span lang=EN-US style=\"font-size:12.0pt\"><br clear=all style=\"mso-special-character:line-break;page-break-before:always\"></span></b><o:p></o:p></p><p>Two</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ]
+     }
+    ],
+    "carve": "One\n\n{.page-break}\n***\n\nTwo\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8754",
+   "clauses": [
+    "C2-M-124",
+    "C2-M-122",
+    "C2-M-029"
+   ],
+   "why": "C2-M-124: it takes the class `page-break` after its own classes, unless it has it.",
+   "summary": "an <hr> that carries the declaration takes the class page-break itself",
+   "kind": "import",
+   "html": "<p>A</p><hr style=\"page-break-before:always\"><p>B</p><hr class=\"x\" style=\"page-break-before:always;page-break-after:always;color:red\"><p>C</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "B"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "color:red"
+        ]
+       ],
+       "classes": [
+        "x",
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "C"
+       }
+      ]
+     }
+    ],
+    "carve": "A\n\n{.page-break}\n***\n\nB\n\n{.x .page-break style=color:red}\n***\n\nC\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8759",
+   "clauses": [
+    "C2-M-124"
+   ],
+   "why": "C2-M-124: Where only ASCII whitespace and comments stand between the break behind one element and the break in front of the next, the second is not written.",
+   "summary": "the break behind one element and the break in front of the next are one",
+   "kind": "import",
+   "html": "<p style=\"page-break-after:always\">One</p>\n<p style=\"page-break-before:always\">Two</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ]
+     }
+    ],
+    "carve": "One\n\n{.page-break}\n***\n\nTwo\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8760",
+   "clauses": [
+    "C2-M-124"
+   ],
+   "why": "C2-M-124: An element is *empty* when it has neither an `id` nor a `name`",
+   "summary": "an empty element with an id stays behind its page break",
+   "kind": "import",
+   "html": "<p>One</p><div id=\"x\" style=\"page-break-before:always\"></div><p>Two</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "div",
+      "children": [],
+      "attrs": {
+       "id": "x"
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ]
+     }
+    ],
+    "carve": "One\n\n{.page-break}\n***\n\n{#x}\n:::\n\n:::\n\nTwo\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8762",
+   "clauses": [
+    "C2-M-124",
+    "C2-M-065"
+   ],
+   "why": "C2-M-124: its breaks and comments take its place, in their order.",
+   "summary": "a comment of a dropped element takes its place behind the page break in front of it",
+   "kind": "import",
+   "html": "<p>One</p><div style=\"page-break-before:always\"><!-- keep --></div><p>Two</p>",
+   "options": {
+    "adapter": "word",
+    "rawHtml": true
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "raw_block",
+      "format": "html",
+      "value": "<!-- keep -->\n"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ]
+     }
+    ],
+    "carve": "One\n\n{.page-break}\n***\n\n```=html\n<!-- keep -->\n```\n\nTwo\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8765",
+   "clauses": [
+    "C2-M-124",
+    "C2-M-123"
+   ],
+   "why": "C2-M-124: its breaks and comments take its place, in their order.",
+   "summary": "the page breaks of an empty wrapper of blocks take its place, in their order",
+   "kind": "import",
+   "html": "<div><p>One</p></div><div class=\"WordSection2\"><p style=\"page-break-before:always\"></p><p><br style=\"page-break-before:always\"></p></div><blockquote><p style=\"page-break-before:always\">Two</p></blockquote>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "One"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "thematic_break",
+        "attrs": {
+         "classes": [
+          "page-break"
+         ]
+        }
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "Two"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": ":::\nOne\n:::\n\n{.page-break}\n***\n\n{.page-break}\n***\n\n> {.page-break}\n> ***\n>\n> Two\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8775",
+   "clauses": [
+    "C2-M-124"
+   ],
+   "why": "C2-M-124: An `<hr>` that is a break counts as one on each side its declarations name, and the other break is the one not written.",
+   "summary": "an <hr> that is a break replaces the break of the element beside it",
+   "kind": "import",
+   "html": "<p style=\"break-after:page\">One</p><hr style=\"break-before:page;break-after:page\"><p style=\"break-before:page\">Two</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ]
+     }
+    ],
+    "carve": "One\n\n{.page-break}\n***\n\nTwo\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}
