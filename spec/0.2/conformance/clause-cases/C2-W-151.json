@@ -718,6 +718,56 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8879",
+   "clauses": [
+    "C2-W-151",
+    "C2-W-022",
+    "C2-W-116"
+   ],
+   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), does not count as something behind them. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
+   "summary": "a blank before an empty strong at a soft break is dropped, and only the strong is reported (carve#8641)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b "
+       },
+       {
+        "type": "strong",
+        "children": []
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "b\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

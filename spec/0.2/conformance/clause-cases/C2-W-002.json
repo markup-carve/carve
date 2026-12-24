@@ -76,6 +76,53 @@
     "carve": "{*[guide]: x*} y\n\n[guide]: /guide\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8880",
+   "clauses": [
+    "C2-W-002",
+    "C2-W-006",
+    "C2-W-125"
+   ],
+   "why": "C2-W-002: For a supplied tree `t`, `parse(write(t)) == t` holds when the writer reports no loss (C2-W-011)",
+   "summary": "a closing bracket behind a backslash in a span inside a strong takes its backslash (carve-js#6825)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "c"
+         },
+         {
+          "type": "span",
+          "children": [
+           {
+            "type": "text",
+            "value": "d\\z]"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "*c[d\\z\\]]{}*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

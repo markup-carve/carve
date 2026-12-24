@@ -1516,6 +1516,8 @@ DR-045 pins [#8635](https://github.com/markup-carve/carve/issues/8635): `renderD
 
 CC-8822 to CC-8825 pin the ruling on [#8641](https://github.com/markup-carve/carve/issues/8641): a wrapper that is not written does not count as something behind a blank, so C2-W-151 drops the blank with no loss. CC-8795 changes with it. It has no blank at the end of `b c` and no loss for that text. In carve-js `ded484aaa` CC-8822, CC-8823, CC-8825 and CC-8795 differ, in carve-php `64cb033b6` all five. The ticket lists the engines that still differ.
 
+CC-8878 and CC-8879 pin two more shapes of the same rule: a blank before a line feed inside a supplied text (C2-W-022) and a blank before an empty strong. carve-js `8d31bf8c` differs in both.
+
 ## Engine gaps for a line comment in a line block
 
 CC-8842 to CC-8847 pin the ruling on [#8649](https://github.com/markup-carve/carve/issues/8649): a line comment that stands alone in a line of a line block is left out and reported. carve-js writes the `%%` line in all six. carve-php and carve-rs differ inside the list item only (CC-8844 and CC-8847). The ticket lists the engines that still differ.
@@ -1523,6 +1525,8 @@ CC-8842 to CC-8847 pin the ruling on [#8649](https://github.com/markup-carve/car
 ## Engine gaps for text in lost small caps
 
 CC-8826 to CC-8828 pin the ruling on [#8612](https://github.com/markup-carve/carve/issues/8612): text below a wrapper that is not written takes the backslash it takes without the wrapper. CC-8382 changes with it: the slash before the code span takes its backslash. carve-js `ded484aaa` and carve-php `64cb033b6` differ in all four. The ticket records that carve-rs `2f8a1fa5` writes CC-8826 to CC-8828.
+
+CC-8881 pins the same for the pair text of a lost ruby. CC-8880 pins [carve-js#6825](https://github.com/markup-carve/carve-js/issues/6825), a closing bracket behind a backslash. carve-js `8d31bf8c` differs in both.
 
 ## Engine gaps for a hard break at the end of a snippet value
 
