@@ -1282,6 +1282,117 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9014",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089",
+    "C2-W-088"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "two text notes behind the last caret pair take the kind `[`, and the one before it stays bare (carve#8716)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[[^"
+       },
+       {
+        "type": "link",
+        "key": "^[]",
+        "namespace": "link",
+        "refForm": "collapsed",
+        "children": [
+         {
+          "type": "text",
+          "value": "^[]"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "^[]"
+       },
+       {
+        "type": "link",
+        "href": "u",
+        "children": [
+         {
+          "type": "text",
+          "value": "^a"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "^[a]"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "^[[^[^[]][]^\\[\\][\\^a](u)^\\[a\\]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9015",
+   "clauses": [
+    "C2-W-125",
+    "C2-W-088"
+   ],
+   "why": "C2-W-125: Eight: where the opener a round would escape is a text `^[` whose span is what makes a caret pair of the tree ordinary (C2-I-089), the bare `]` that closed the note early gets the backslash, not the opener",
+   "summary": "the kind `[` of a text note behind the last caret pair reaches the bracket pair of a plain text (carve#8716)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[a] [x] "
+       },
+       {
+        "type": "link",
+        "key": "^[b]",
+        "namespace": "link",
+        "refForm": "collapsed",
+        "children": [
+         {
+          "type": "text",
+          "value": "^[b]"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "[^[a]"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "^[a\\] \\[x\\] [^[b]][]\\[^\\[a\\]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
