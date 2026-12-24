@@ -742,26 +742,22 @@
    "input": "^[![[^] %%]()",
    "options": {},
    "expected": {
-    "tree": {
-     "type": "document",
-     "astVersion": "3.0",
-     "children": [
-      {
-       "type": "paragraph",
-       "children": [
-        {
-         "type": "text",
-         "value": "^["
-        },
-        {
-         "type": "image",
-         "src": "",
-         "alt": "[^] %%"
-        }
-       ]
-      }
-     ]
-    }
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^["
+       },
+       {
+        "type": "image",
+        "src": "",
+        "alt": "[^] %%"
+       }
+      ]
+     }
+    ]
    },
    "from": []
   }
