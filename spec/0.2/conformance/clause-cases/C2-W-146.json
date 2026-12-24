@@ -1144,6 +1144,24 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8877",
+   "clauses": [
+    "C2-W-146",
+    "C2-W-157"
+   ],
+   "why": "C2-W-146: Where one of these five rules reports a shape whose first mark is text the procedure wrote, that mark takes a backslash at the position of C2-W-090, and both tests run again.",
+   "summary": "a tag on the continuation line of a joined table row is escaped (carve-rs#6157)",
+   "kind": "format",
+   "input": "|x|\n+<x>|",
+   "options": {},
+   "expected": {
+    "carve": "| x |\n+ \\<x> |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
