@@ -377,7 +377,7 @@ The program prints:
 [ 'extension-fallback-rendered' ]
 ```
 
-The second render is in static mode, and the renderer has no `buildTime` method, so the fallback renders (section 2.5). The fallback carries an id, so the host wraps it in a `<div>` that holds the attributes; a fallback of a node without attributes adds no element. The class `aside` that core gives the div does not appear: the class a div takes from its name is not an attribute of the extension node. Without the extension registered at all, the same source renders as core:
+The second render is in static mode, and the renderer has no `buildTime` method, so the fallback renders (section 2.5). The fallback carries an id, so the host wraps it in a `<div>` that holds the attributes; a language or a direction on the node has the same effect, and a node with none of these adds no element. The class `aside` that core gives the div does not appear: the class a div takes from its name is not an attribute of the extension node. Without the extension registered at all, the same source renders as core:
 
 ```html
 <div id="tip" class="aside">
