@@ -940,6 +940,55 @@
     "html": "<p>x ![\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx <img src=\"u\" alt=\"a %% [\ny %% \"></p>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8902",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image.",
+   "summary": "a comment takes the bracket that closes a note, so the note reaches into the next line and holds an image with percent signs (#8672)",
+   "kind": "render",
+   "input": "![^[ %% ]\n![[^x][[ %% ]](u)]\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p><img src=\"u\" alt=\"[^x][[ %% ]\"><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8903",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024"
+   ],
+   "why": "C2-I-074: The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image.",
+   "summary": "the comment behind the first opener makes the percent signs of the second line alt text, and the footnote label behind them ends on the third (#8672)",
+   "kind": "render",
+   "input": "![a %% ]\nx %% [^\n![b %% [[]](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p><img src=\"u\" alt=\"a %% ]\nx %% [^\n![b %% [[]\"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8904",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024"
+   ],
+   "why": "C2-I-074: The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image.",
+   "summary": "a label that was cut at its percent signs ends on the next line once they are alt text (#8672)",
+   "kind": "render",
+   "input": "![a %% ]\nx [k][ %%\n[]![b %% ]](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p><img src=\"u\" alt=\"a %% ]\nx [k][ %%\n[]![b %% ]\"></p>"
+   },
+   "from": []
   }
  ]
 }
