@@ -809,6 +809,89 @@
     "html": "<p>^[<img src=\"u\" alt=\"[^][![  %% a]\"></p>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8805",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024"
+   ],
+   "why": "C2-I-074: The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image. C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "a second pair of percent signs stays in the alt text of an image that forms once the first is a comment (#8616)",
+   "kind": "render",
+   "input": "![ %% ^[\n![ %% ^[\n]\n]\n](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p><img src=\"u\" alt=\" %% ^[\n![ %% ^[\n]\n]\n\"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8806",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024"
+   ],
+   "why": "C2-I-074: The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image. C2-I-024: A line comment takes the rest of its line, every closer on it included.",
+   "summary": "the comment behind the first image opener takes its bracket, and one image covers both lines (#8616)",
+   "kind": "render",
+   "input": "![a %% ]\n![b %% ]\n](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p><img src=\"u\" alt=\"a %% ]\n![b %% ]\n\"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8807",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024",
+    "C2-I-077"
+   ],
+   "why": "C2-I-074: The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image. C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text.",
+   "summary": "percent signs behind an image opener in the label of a full reference are a comment (#8616)",
+   "kind": "render",
+   "input": "[x][![ %%](v)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>[x][![</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8808",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024",
+    "C2-I-077"
+   ],
+   "why": "C2-I-074: The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image. C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text.",
+   "summary": "percent signs behind an image opener in a footnote label are a comment behind the label too (#8616)",
+   "kind": "render",
+   "input": "x^[[![[^![ %%](u)\n[! %](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x^[[![[^![\n<a href=\"u\">! %</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8809",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024",
+    "C2-I-077"
+   ],
+   "why": "C2-I-074: The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image. C2-I-077: Atoms are read first, so a line comment that starts inside a label takes the rest of its line (C2-I-024): the label is unclosed and the brackets are text.",
+   "summary": "percent signs in the label of an image stay a comment once the image has failed (#8616)",
+   "kind": "render",
+   "input": "![ %%][\n![ %%]](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![\n![</p>"
+   },
+   "from": []
   }
  ]
 }
