@@ -8,7 +8,7 @@
     "C2-L-034",
     "C2-W-080"
    ],
-   "why": "C2-L-034: A div with the class `hardbreaks` is written with the hard-break opener when every line break inside it is a `hard_break` and `hardbreaks` is the last of its classes C2-W-080: inside a hard-break block written with its opener, a hard break is written as the bare line ending",
+   "why": "C2-L-034: A div with the class `hardbreaks` is written with the hard-break opener when every line break inside it is a `hard_break`, `hardbreaks` is the last of its classes and the classes before it give the div no name (C2-W-039) C2-W-080: inside a hard-break block written with its opener, a hard break is written as the bare line ending",
    "summary": "a hard-break div with no sidecar is written with the opener",
    "kind": "write",
    "tree": {
@@ -46,6 +46,57 @@
    "options": {},
    "expected": {
     "carve": "::: \\\na\nb\n:::\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8907",
+   "clauses": [
+    "C2-L-034",
+    "C2-W-081",
+    "C2-W-079"
+   ],
+   "why": "C2-L-034: A div with the class `hardbreaks` is written with the hard-break opener when every line break inside it is a `hard_break`, `hardbreaks` is the last of its classes and the classes before it give the div no name (C2-W-039) C2-W-079: A hard break is written as a backslash at the end of the line.",
+   "summary": "a hard-break div with a name and no sidecar is written in the class form (#8684)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "attrs": {
+       "classes": [
+        "box",
+        "hardbreaks"
+       ]
+      },
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "hard_break"
+         },
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{.hardbreaks}\n::: box\na\\\nb\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
    },
    "from": []
   }

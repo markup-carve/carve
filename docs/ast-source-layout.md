@@ -135,7 +135,7 @@ The writer reads these facts: `bare`, `fenced`, `hardBreakOpener`, `wraps`, `con
 | --- | --- | --- |
 | ordered numbering | bare dot for a decimal list with `.`, written numbers otherwise | kept |
 | quote | `>` lines | kept |
-| hard-break block | opener when every break is hard and the class is last, else the class form | kept when the tree allows it |
+| hard-break block | opener when every break is hard, the class is last and the classes before it give no name, else the class form | kept when the tree allows it |
 | table row | one line | continuation rows kept at the recorded places |
 | table form | pipe table; delimited when it has no rows | kept when the tree allows it |
 | head count of a delimited table | `header-rows` only where the head is not the first row | kept when it equals the head |

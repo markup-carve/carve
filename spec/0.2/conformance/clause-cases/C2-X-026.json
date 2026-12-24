@@ -635,7 +635,7 @@
     "C2-X-026",
     "C2-W-081"
    ],
-   "why": "C2-X-026: `source.body` is the canonical Carve spelling of the claimed node's content, without its opener, closer or attached outer attributes. C2-W-081: With no fact the opener is used when every line break in the div is a hard break and `hardbreaks` is the last of its classes, and the class form otherwise (C2-L-034).",
+   "why": "C2-X-026: `source.body` is the canonical Carve spelling of the claimed node's content, without its opener, closer or attached outer attributes. C2-W-081: With no fact the opener is used when every line break in the div is a hard break, `hardbreaks` is the last of its classes and the classes before it give the div no name (C2-W-039), and the class form otherwise (C2-L-034).",
    "summary": "a claimed div with a title in hard-break lines keeps the backslash in its source (#8629)",
    "kind": "parse",
    "input": "{.hardbreaks}\n:::: spoiler \"a *b* c\"\nterm\n: |= A |= B |\n::::\n",
@@ -757,8 +757,8 @@
     "C2-X-026",
     "C2-W-081"
    ],
-   "why": "C2-X-026: `source.body` is the canonical Carve spelling of the claimed node's content, without its opener, closer or attached outer attributes. C2-W-081: With no fact the opener is used when every line break in the div is a hard break and `hardbreaks` is the last of its classes, and the class form otherwise (C2-L-034).",
-   "summary": "a claimed hard-break div inside a claimed div records its line ends bare (#8629)",
+   "why": "C2-X-026: `source.body` is the canonical Carve spelling of the claimed node's content, without its opener, closer or attached outer attributes. C2-W-081: With no fact the opener is used when every line break in the div is a hard break, `hardbreaks` is the last of its classes and the classes before it give the div no name (C2-W-039), and the class form otherwise (C2-L-034).",
+   "summary": "a claimed hard-break div inside a claimed div keeps its name on the opener in the record (#8684)",
    "kind": "parse",
    "input": ":::: spoiler\n{.hardbreaks}\n::: details\nterm\n: para\n:::\n::::\n",
    "options": {
@@ -824,7 +824,7 @@
          "source": {
           "form": "div",
           "name": "details",
-          "body": "term\n: para\n"
+          "body": "term\\\n: para\n"
          },
          "attrs": {
           "classes": [
@@ -866,7 +866,129 @@
       "source": {
        "form": "div",
        "name": "spoiler",
-       "body": "{.details}\n::: \\\nterm\n: para\n:::\n"
+       "body": "{.hardbreaks}\n::: details\nterm\\\n: para\n:::\n"
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8906",
+   "clauses": [
+    "C2-X-026",
+    "C2-W-081",
+    "C2-W-079"
+   ],
+   "why": "C2-X-026: `source.body` is the canonical Carve spelling of the claimed node's content, without its opener, closer or attached outer attributes. C2-W-081: With no fact the opener is used when every line break in the div is a hard break, `hardbreaks` is the last of its classes and the classes before it give the div no name (C2-W-039), and the class form otherwise (C2-L-034). C2-W-079: A hard break is written as a backslash at the end of the line.",
+   "summary": "a claimed hard-break div inside a claimed div of the same name keeps its name in the record (#8684)",
+   "kind": "parse",
+   "input": ":::: details\n{.hardbreaks}\n::: details\nterm\n: para\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [],
+       "body": [
+        {
+         "type": "block_extension",
+         "name": "carve.details",
+         "version": "1",
+         "children": [],
+         "slots": {
+          "title": [],
+          "body": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "term"
+             },
+             {
+              "type": "hard_break"
+             },
+             {
+              "type": "text",
+              "value": ": para"
+             }
+            ]
+           }
+          ]
+         },
+         "fallback": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "term"
+            },
+            {
+             "type": "hard_break"
+            },
+            {
+             "type": "text",
+             "value": ": para"
+            }
+           ]
+          }
+         ],
+         "source": {
+          "form": "div",
+          "name": "details",
+          "body": "term\\\n: para\n"
+         },
+         "attrs": {
+          "classes": [
+           "hardbreaks"
+          ]
+         }
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "term"
+           },
+           {
+            "type": "hard_break"
+           },
+           {
+            "type": "text",
+            "value": ": para"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "details",
+          "hardbreaks"
+         ]
+        }
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "details",
+       "body": "{.hardbreaks}\n::: details\nterm\\\n: para\n:::\n"
       }
      }
     ]

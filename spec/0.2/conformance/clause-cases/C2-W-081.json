@@ -49,6 +49,79 @@
     "carve": "{.x}\n::: hardbreaks\na\\\nb\n:::\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8905",
+   "clauses": [
+    "C2-W-081",
+    "C2-W-079",
+    "C2-W-002"
+   ],
+   "why": "C2-W-081: With no fact the opener is used when every line break in the div is a hard break, `hardbreaks` is the last of its classes and the classes before it give the div no name (C2-W-039), and the class form otherwise (C2-L-034). C2-W-079: A hard break is written as a backslash at the end of the line.",
+   "summary": "a claimed hard-break div in a claimed div keeps its name and takes backslashes (#8684)",
+   "kind": "format",
+   "input": ":::: details\n{.hardbreaks}\n::: details\nterm\n: para\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "carve": ":::: details\n{.hardbreaks}\n::: details\nterm\\\n: para\n:::\n::::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8908",
+   "clauses": [
+    "C2-W-081",
+    "C2-W-039"
+   ],
+   "why": "C2-W-081: With no fact the opener is used when every line break in the div is a hard break, `hardbreaks` is the last of its classes and the classes before it give the div no name (C2-W-039), and the class form otherwise (C2-L-034).",
+   "summary": "a hard-break div whose first class is no div name takes the opener (#8684)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "attrs": {
+       "classes": [
+        "note",
+        "hardbreaks"
+       ]
+      },
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "hard_break"
+         },
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{.note}\n::: \\\na\nb\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
