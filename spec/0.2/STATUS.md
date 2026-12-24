@@ -1498,6 +1498,8 @@ The ruling on [#8616](https://github.com/markup-carve/carve/issues/8616) settles
 
 CC-8861 and CC-8862 pin [#8652](https://github.com/markup-carve/carve/issues/8652): the reading of an image with percent signs does not depend on the number of lines in front of it. Every engine at the baseline heads differs in both. The ticket lists the engines that still differ.
 
+CC-8871 pins the shape of [#8652](https://github.com/markup-carve/carve/issues/8652) with an image opener in front that never closes. CC-8872 pins how a note reads that takes the last free entry behind many notes that never close ([#8599](https://github.com/markup-carve/carve/issues/8599)). carve-js differs in both at the baseline head.
+
 CC-8810 to CC-8814 pin the recorded source of nested claimed divs: two cuts of markup-carve/carve-js#6796 and the three shapes of [#8629](https://github.com/markup-carve/carve/issues/8629). carve-js differs in CC-8810 and CC-8811 at the baseline head, and #8629 lists the engines that differ in the rest.
 
 ## Engine gaps for the range of a lost task field and the layout of a shifted heading
