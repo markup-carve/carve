@@ -1,6 +1,6 @@
 name: Sweep corpus
 
-# A pull request that changes writer clauses, escape data or conformance expectations (sweep-corpus.mjs scope) replays
+# A pull request that changes the corpus, the replay scripts or the data they read (sweep-corpus.mjs scope) replays
 # the whole frozen sweep corpus against each engine's main. Other pull requests pass at once, so the check can be
 # required. See docs/conformance.md, "Engine CI gates".
 

@@ -46,14 +46,12 @@ const engineSpecData = (conformance, data, trees) => [
 ]
 // Pull requests that change these paths replay the whole corpus, not the sample (docs/conformance.md).
 export const fullReplayPaths = {
+  // A carve pull request replays each engine's main, which holds its own copy of the spec: only what the replay itself
+  // reads can move the result. Clauses and conformance cases take effect in the engine pull request that ports them.
   carve: [
-    /^spec\/0\.2\/writer\.md$/,
-    /^spec\/0\.2\/data\/(escape-contexts|writer-repairs)\.json$/,
-    /^spec\/0\.2\/data\/schemas\/(escape-contexts|writer-repairs)\./,
-    /^spec\/0\.2\/trees\/examples-writer\.json$/,
-    /^spec\/0\.2\/conformance\//,
+    /^spec\/0\.2\/data\/lint-rules\.json$/,
     /^tests\/sweep-corpus\//,
-    /^scripts\/(sweep-corpus\.mjs|engine-gates\.sh|generate-writer-escape-tables\.mjs|next2-readiness[^/]*)$/,
+    /^scripts\/(sweep-corpus\.mjs|engine-gates\.sh|clause-cases\.mjs|writer-escape-divergence\.mjs|next2-readiness[^/]*)$/,
     /^scripts\/next2-readiness-rs\//,
     /^\.github\/workflows\/(sweep-corpus|engine-gates)\.yml$/
   ],

@@ -265,10 +265,12 @@ requests and main pushes replay a fixed sample of 2,000 cases, and the nightly r
 and a manual run on main replay all of them. A case that matched when frozen and
 differs now fails the check.
 
-A carve pull request that changes writer clauses (`writer.md`), escape data or
-conformance expectations (`spec/0.2/conformance/`, `tests/sweep-corpus/`, the
-replay scripts) runs the required **Sweep corpus full replay** check: the whole
-corpus against each engine's main, one job per engine. Other carve pull requests
+A carve pull request that changes the corpus (`tests/sweep-corpus/`), the replay
+scripts or the lint rule data they read runs the required **Sweep corpus full
+replay** check: the whole corpus against each engine's main, one job per engine.
+Clauses and conformance cases cannot move that result, since each engine's main
+holds its own copy of the spec; the engine pull request that ports them replays
+the corpus. Other carve pull requests
 pass the check at once. `node scripts/sweep-corpus.mjs scope` decides which pull
 requests need the full replay, from the paths they change; its path list is
 `fullReplayPaths` in `scripts/sweep-corpus.mjs`. A pull request that moves
