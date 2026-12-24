@@ -359,7 +359,7 @@ two</p>
 ```
 :::
 
-A cell that holds only `^` merges upward (rowspan), and one that holds only `<` merges leftward (colspan). A `+` row continues the row above it, cell by cell, joined with a space. A GFM separator row such as `|---|` is an ordinary data row.
+A cell that holds only `^` merges upward (rowspan), and one that holds only `<` merges leftward (colspan). A `+` row continues the row above it, cell by cell, joined with a space. A backslash at the end of a cell keeps a line break in it: `| a\ |` above `+ b |`. A GFM separator row such as `|---|` is an ordinary data row.
 
 ::: compare
 ```crv

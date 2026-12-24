@@ -1,5 +1,14 @@
 {
- "js": {},
- "php": {},
- "rs": {}
+ "js": {
+  "run/table-body/hard-break": "markup-carve/carve#8724",
+  "run/table-head/hard-break": "markup-carve/carve#8724"
+ },
+ "php": {
+  "run/table-body/hard-break": "markup-carve/carve#8724",
+  "run/table-head/hard-break": "markup-carve/carve#8724"
+ },
+ "rs": {
+  "run/table-body/hard-break": "markup-carve/carve#8724",
+  "run/table-head/hard-break": "markup-carve/carve#8724"
+ }
 }

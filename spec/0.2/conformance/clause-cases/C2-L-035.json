@@ -8,7 +8,7 @@
     "C2-L-035",
     "C2-L-036"
    ],
-   "why": "C2-L-035: A table row is written on one line, with no continuation rows. C2-L-036: A table is written as a pipe table.",
+   "why": "C2-L-035: A table row is written on one line, except behind a hard break. C2-L-036: A table is written as a pipe table.",
    "summary": "a table with no sidecar is a pipe table of one-line rows",
    "kind": "write",
    "tree": {
@@ -55,6 +55,461 @@
    "options": {},
    "expected": {
     "carve": "| a b |\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8995",
+   "clauses": [
+    "C2-L-035",
+    "C2-W-067"
+   ],
+   "why": "C2-L-035: A row gets as many continuation rows as its cell with the most such breaks, and a cell with fewer has empty fragments in the rest.",
+   "summary": "two cells with two breaks and one (carve#8724)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "b"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "c"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "y"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 6,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| a\\ | x\\ |\n+ b\\ | y |\n+ c | |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8996",
+   "clauses": [
+    "C2-L-035",
+    "C2-W-067"
+   ],
+   "why": "C2-L-035: Each `hard_break` that is a direct child of a cell's paragraph and has content after it ends its fragment with its backslash, and that content starts the fragment of the cell in the next continuation row.",
+   "summary": "a hard break in the second column of a head row (carve#8724)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "y"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 6,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "|= a |= x\\ |\n+ | y |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8997",
+   "clauses": [
+    "C2-L-035",
+    "C2-W-067"
+   ],
+   "why": "C2-L-035: Each `hard_break` that is a direct child of a cell's paragraph and has content after it ends its fragment with its backslash, and that content starts the fragment of the cell in the next continuation row.",
+   "summary": "a hard break at the start of the cell and two in a row (carve#8724)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "a"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 6,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| \\ |\n+ a\\ |\n+ \\ |\n+ b |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8998",
+   "clauses": [
+    "C2-L-035",
+    "C2-W-067"
+   ],
+   "why": "C2-L-035: A hard break with no content after it is written before the padding of the cell and adds no row.",
+   "summary": "a hard break at the end of the cell adds no row (carve#8724)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "b"
+               },
+               {
+                "type": "hard_break"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 6,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| a\\ |\n+ b\\  |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8999",
+   "clauses": [
+    "C2-L-035",
+    "C2-W-091"
+   ],
+   "why": "C2-L-035: Each `hard_break` that is a direct child of a cell's paragraph and has content after it ends its fragment with its backslash, and that content starts the fragment of the cell in the next continuation row.",
+   "summary": "openers on two sides of a hard break need no escape (carve#8724)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "*a"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "b*"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`c"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "d`"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 6,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| *a\\ | `c\\ |\n+ b* | d` |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9009",
+   "clauses": [
+    "C2-L-035",
+    "C2-W-067"
+   ],
+   "why": "C2-L-035: Each `hard_break` that is a direct child of a cell's paragraph and has content after it ends its fragment with its backslash, and that content starts the fragment of the cell in the next continuation row.",
+   "summary": "a cell in a hard-break block keeps the backslash of its hard break (carve#8724)",
+   "kind": "format",
+   "input": "::: \\\n| a\\ |\n+ b |\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: \\\n| a\\ |\n+ b |\n:::\n"
    },
    "from": []
   }

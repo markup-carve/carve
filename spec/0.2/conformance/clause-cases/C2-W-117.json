@@ -2652,7 +2652,7 @@
     "C2-W-117"
    ],
    "why": "C2-W-117: No such loss is silent.",
-   "summary": "a soft and a hard break of a pipe cell are both reported (carve#8668)",
+   "summary": "the soft break of a pipe cell is reported and the hard break behind it is not (carve#8668, carve#8724)",
    "kind": "write",
    "tree": {
     "type": "document",
@@ -2716,16 +2716,11 @@
    },
    "options": {},
    "expected": {
-    "carve": "| a b\\ c |\n",
+    "carve": "| a b\\ |\n+ c |\n",
     "diagnostics": [
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0/children/0/children/0/children/0/children/1",
-      "channel": "render-loss"
-     },
-     {
-      "code": "structure-unspellable",
-      "path": "/children/0/children/0/children/0/children/0/children/0/children/3",
       "channel": "render-loss"
      }
     ],

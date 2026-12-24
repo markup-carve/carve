@@ -113,6 +113,488 @@
    "diagnosticsComplete": true
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-9000",
+   "clauses": [
+    "C2-W-067",
+    "C2-B-223"
+   ],
+   "why": "C2-W-067: closes that form before the break and opens it again behind it, at every depth, and the writer reports `structure-unspellable` at each form it closed, not at the break.",
+   "summary": "a hard break inside a strong splits it (carve#8724)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "strong",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "a"
+                 },
+                 {
+                  "type": "hard_break"
+                 },
+                 {
+                  "type": "text",
+                  "value": "b"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "value": " c"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 6,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| *a*\\ |\n+ *b* c |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9001",
+   "clauses": [
+    "C2-W-067",
+    "C2-B-223"
+   ],
+   "why": "C2-W-067: closes that form before the break and opens it again behind it, at every depth, and the writer reports `structure-unspellable` at each form it closed, not at the break.",
+   "summary": "a hard break inside two marks splits both (carve#8724)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "strong",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "x "
+                 },
+                 {
+                  "type": "emphasis",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "a"
+                   },
+                   {
+                    "type": "hard_break"
+                   },
+                   {
+                    "type": "text",
+                    "value": "b"
+                   }
+                  ]
+                 },
+                 {
+                  "type": "text",
+                  "value": " y"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 6,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| *x /a/*\\ |\n+ */b/ y* |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9002",
+   "clauses": [
+    "C2-W-067",
+    "C2-B-223"
+   ],
+   "why": "C2-W-067: A form with nothing to hold on one side of the break is not written on that side, and only the first part keeps an `id`.",
+   "summary": "the parts of a span with an id, and a strong that ends in a hard break (carve#8724)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "span",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "a"
+                 },
+                 {
+                  "type": "hard_break"
+                 },
+                 {
+                  "type": "text",
+                  "value": "b"
+                 }
+                ],
+                "attrs": {
+                 "id": "i",
+                 "classes": [
+                  "c"
+                 ]
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "strong",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "a"
+                 },
+                 {
+                  "type": "hard_break"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 6,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| [a]{#i .c}\\ | *a*\\ |\n+ [b]{.c} | b |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/1/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9003",
+   "clauses": [
+    "C2-W-067",
+    "C2-W-117"
+   ],
+   "why": "C2-W-067: Inside an inline footnote or an inline extension a hard break of a cell has no spelling and is reported (C2-W-117).",
+   "summary": "a hard break in a note of a cell is lost and one behind the note is kept (carve#8724)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "inline_footnote",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "a"
+                 },
+                 {
+                  "type": "hard_break"
+                 },
+                 {
+                  "type": "text",
+                  "value": "b"
+                 }
+                ]
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "c"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 6,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| ^[a\\ b]\\ |\n+ c |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9004",
+   "clauses": [
+    "C2-W-067",
+    "C2-W-117"
+   ],
+   "why": "C2-W-067: A soft break in a cell has none either: the writer writes a space and reports `structure-unspellable` at the break.",
+   "summary": "a soft break is lost beside a hard break that is kept (carve#8724)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "b"
+               },
+               {
+                "type": "soft_break"
+               },
+               {
+                "type": "text",
+                "value": "c"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 6,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| a\\ |\n+ b c |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/3",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
  ]
 }

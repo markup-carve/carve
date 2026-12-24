@@ -1528,6 +1528,10 @@ CC-8859 pins [carve-js#6820](https://github.com/markup-carve/carve-js/issues/682
 
 CC-8905 to CC-8912 pin the ruling on [#8684](https://github.com/markup-carve/carve/issues/8684): with no sidecar fact a hard-break div that has a name is written with the name on its opener and a backslash at each line end. CC-8814 changes with it in both records, and CC-8891 takes the backslash of C2-W-079. carve-js `d6181b88` differs in CC-8814, CC-8891 and CC-8905 to CC-8907. The ticket lists the engines that still differ.
 
+## Engine gaps for a hard break in a pipe table cell
+
+CC-8990 to CC-9010 pin the ruling on [#8724](https://github.com/markup-carve/carve/issues/8724): a hard break of a pipe table cell is written as a continuation row (C2-L-035), no space joins the fragment behind it (C2-B-184), its wrap has offset 0 (C2-L-020), and the HTML importer keeps a `<br>` of a cell without blocks (C2-M-038). CC-8953, the example of C2-M-038 and five shared import fixtures change with it. carve-js `38e52e45` writes the break as a space. The ticket lists the engines that still differ. The two editor documents `run/table-body/hard-break` and `run/table-head/hard-break` are saved now, and `tests/editor-corpus/known.json` lists them per engine until each engine has the change.
+
 ## Engine gaps for a div around a lazy line and a bracket before a caret
 
 CC-8913 and CC-8914 pin the nested shapes of [#8666](https://github.com/markup-carve/carve/issues/8666), a div in a list item and in a quote whose lazy line leaves out a quote mark. CC-8915 pins [carve-php#7780](https://github.com/markup-carve/carve-php/issues/7780), a text bracket before the caret of link text. carve-js `6395cb41` and carve-php `3adda712` differ in all three, carve-rs `9c4e1f1e` in CC-8913 and CC-8914. carve-js `2d9014f6` and carve-php `e1e81e06c` ([carve-php#7793](https://github.com/markup-carve/carve-php/pull/7793)) write all three.

@@ -93979,7 +93979,14 @@
               "children": [
                {
                 "type": "text",
-                "value": "a b"
+                "value": "a"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "b"
                }
               ]
              }
@@ -93997,7 +94004,7 @@
       ]
      }
     ],
-    "carve": "| a b |\n"
+    "carve": "| a\\ |\n+ b |\n"
    },
    "status": "verified",
    "reason": "the reference importer at carve-js next2 commit 0266e137 gives this tree and this source and reports the codes of the Reported line (import-html.md, conventions)"

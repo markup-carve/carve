@@ -70,6 +70,220 @@
    "html": "<table>\n  <tbody>\n    <tr><td colspan=\"2\">a b d c e</td></tr>\n  </tbody>\n</table>"
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-8990",
+   "clauses": [
+    "C2-B-184",
+    "C2-I-102"
+   ],
+   "why": "C2-B-184: Where the earlier fragment ends in a hard break (C2-I-102), no space stands between the two",
+   "summary": "no space joins the fragments around a hard break (carve#8724)",
+   "input": "| a\\ | x |\n+ b | |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a<br>\nb</td><td>x</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8991",
+   "clauses": [
+    "C2-B-184",
+    "C2-I-102"
+   ],
+   "why": "C2-B-184: Where the earlier fragment ends in a hard break (C2-I-102), no space stands between the two",
+   "summary": "the hard break joins without a space and the next fragment with one (carve#8724)",
+   "input": "| a\\ |\n+ *b* |\n+ c |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a<br>\n<strong>b</strong> c</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "strong",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "b"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "value": " c"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8992",
+   "clauses": [
+    "C2-B-184",
+    "C2-I-102"
+   ],
+   "why": "C2-B-184: Where the earlier fragment ends in a hard break (C2-I-102), no space stands between the two",
+   "summary": "a covered column starts behind the hard break of the first (carve#8724)",
+   "input": "| a\\ | < |\n+ | b |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td colspan=\"2\">a<br>\nb</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ],
+            "colspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
  ]
 }

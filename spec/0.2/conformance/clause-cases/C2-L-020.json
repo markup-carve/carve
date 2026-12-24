@@ -8,7 +8,7 @@
     "C2-L-020",
     "C2-L-048"
    ],
-   "why": "C2-L-020: The one exception is the wrap of the row where the first fragment that is not empty stands, for a cell whose fragments before it are empty: no space joins that fragment, and its wrap has `path`, the pointer of the first inline node of the cell's paragraph, of any type, and `offset` 0 (C2-L-048).",
+   "why": "C2-L-020: The other is the wrap of the row where the first fragment that is not empty stands, for a cell whose fragments before it are empty: no space joins that fragment, and its wrap has `path`, the pointer of the first inline node of the cell's paragraph, of any type, and `offset` 0 (C2-L-048).",
    "summary": "a cell first filled in a continuation row has a first-fragment wrap",
    "kind": "layout",
    "input": "| x | y |\n+ p | q | r |",
@@ -40,7 +40,7 @@
     "C2-L-058",
     "C2-W-067"
    ],
-   "why": "C2-L-020: The one exception is the wrap of the row where the first fragment that is not empty stands, for a cell whose fragments before it are empty: no space joins that fragment, and its wrap has `path`, the pointer of the first inline node of the cell's paragraph, of any type, and `offset` 0 (C2-L-048). C2-L-058: The first-fragment wrap of C2-L-048 meets C2-L-020. C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020).",
+   "why": "C2-L-020: The other is the wrap of the row where the first fragment that is not empty stands, for a cell whose fragments before it are empty: no space joins that fragment, and its wrap has `path`, the pointer of the first inline node of the cell's paragraph, of any type, and `offset` 0 (C2-L-048). C2-L-058: The first-fragment wrap of C2-L-048 meets C2-L-020. C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020).",
    "summary": "a sidecar with a first-fragment wrap is read and the cell keeps its content on the continuation row",
    "kind": "write",
    "tree": {
@@ -388,6 +388,90 @@
    "carve": "| a | < |\n+ b | c |\n"
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-8993",
+   "clauses": [
+    "C2-L-020",
+    "C2-L-048"
+   ],
+   "why": "C2-L-020: its wrap has `path`, the pointer of the first node behind that hard break, of any type, and `offset` 0.",
+   "summary": "a wrap behind a hard break names the text behind it (carve#8724)",
+   "kind": "layout",
+   "input": "| a\\ |\n+ b |\n+ c |\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 18,
+       "continuationLines": 2
+      },
+      {
+       "path": "/children/0/children/0/children/0/children/0",
+       "startOffset": 1,
+       "endOffset": 17,
+       "wraps": [
+        {
+         "line": 1,
+         "path": "/children/0/children/0/children/0/children/0/children/0/children/2",
+         "offset": 0
+        },
+        {
+         "line": 2,
+         "path": "/children/0/children/0/children/0/children/0/children/0/children/2",
+         "offset": 2
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8994",
+   "clauses": [
+    "C2-L-020",
+    "C2-L-048"
+   ],
+   "why": "C2-L-020: its wrap has `path`, the pointer of the first node behind that hard break, of any type, and `offset` 0.",
+   "summary": "a wrap behind a hard break names a strong or the next hard break (carve#8724)",
+   "kind": "layout",
+   "input": "| a\\ |\n+ \\ |\n+ *b* |\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0/children/0",
+       "startOffset": 0,
+       "endOffset": 20,
+       "continuationLines": 2
+      },
+      {
+       "path": "/children/0/children/0/children/0/children/0",
+       "startOffset": 1,
+       "endOffset": 19,
+       "wraps": [
+        {
+         "line": 1,
+         "path": "/children/0/children/0/children/0/children/0/children/0/children/2",
+         "offset": 0
+        },
+        {
+         "line": 2,
+         "path": "/children/0/children/0/children/0/children/0/children/0/children/3",
+         "offset": 0
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "from": []
+  }
  ]
 }
