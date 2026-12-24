@@ -14202,6 +14202,23 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9049",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-024",
+    "C2-W-033"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "a plain lazy line below two lazy item lines keeps its authored form",
+   "kind": "format",
+   "input": "::: foo\n> - [\n- ][]\n- b\n",
+   "options": {},
+   "expected": {
+    "carve": "::: foo\n> - [\n- ][]\n- b\n:::\n"
+   },
+   "from": []
   }
  ]
 }
