@@ -11662,6 +11662,140 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8927",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-092"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "a heading sign that cannot interrupt the paragraph stays bare above an escaped row in a span (carve-rs#6240)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        },
+        "children": [
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "# h"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "| x |"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "e"
+           }
+          ],
+          "type": "emphasis"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "[[]]"
+         }
+        ],
+        "type": "span"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "[\n# h\n\\| x |\n/e/\n\\[\\[\\]\\]]{.k}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8928",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-092"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "a heading sign directly behind a row starts a block in the bare parse and takes the backslash in a span (carve-rs#6240)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "| x |"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "# h"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "[[]]"
+         }
+        ],
+        "type": "span"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "[a\n\\| x |\n\\# h\n\\[\\[\\]\\]]{.k}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
