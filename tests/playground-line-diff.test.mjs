@@ -37,11 +37,11 @@ test('long unchanged runs fold, keeping context around changes', () => {
 })
 
 test('a large, fully changed document falls back to one removed and one added block', () => {
-  const before = Array.from({ length: 3000 }, (_, i) => `line ${i}  `).join('\n') + '\n'
+  const before = Array.from({ length: 3000 }, (_, i) => i === 1500 ? 'shared' : `line ${i}  `).join('\n') + '\n'
   const after = before.replace(/ {2}\n/g, '\n')
-  const started = performance.now()
   const entries = diffLines(before, after)
-  assert.ok(performance.now() - started < 2000)
+  // An unbounded search would find the shared line; missing it proves the edit cap stopped the work.
+  assert.ok(entries.every((e) => e.kind !== 'same'))
   assert.deepEqual(side(entries, 'del'), before.slice(0, -1).split('\n'))
   assert.deepEqual(side(entries, 'add'), after.slice(0, -1).split('\n'))
 })

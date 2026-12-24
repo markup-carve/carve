@@ -7,6 +7,8 @@ import { PLAYGROUND_CODE_LANGUAGES, playgroundDataGrammars } from '../../playgro
 // @ts-expect-error - local ESM helper without TS resolution context
 import { renderMathIn } from '../../render-math.js'
 // @ts-expect-error - local ESM helper without TS resolution context
+import { finishShortLines } from '../../shiki-editor-source.js'
+// @ts-expect-error - local ESM helper without TS resolution context
 import { encodeShare, decodeShare } from '../../share-link.js'
 import { render, parse, lint, format, fix, fixEdits, encodeTree, VERSION } from '../../engine.js'
 import { WASM_VERSION } from '../../carve-wasm/version.js'
@@ -816,10 +818,10 @@ function getHighlighter(): Promise<unknown> {
       const tsvGrammar = (await import('@markup-carve/carve-grammars/textmate/tsv.tmLanguage.json')).default
       // The same Carve theme rules the docs code blocks get from carveMarkdown().
       const { carveLightTheme, carveDarkTheme } = await import('@markup-carve/carve-grammars/shiki/themes')
-      return createHighlighter({
+      return finishShortLines(await createHighlighter({
         themes: [carveLightTheme, carveDarkTheme],
         langs: [...PLAYGROUND_CODE_LANGUAGES, carveGrammar as never, ...playgroundDataGrammars(csvGrammar, tsvGrammar) as never[]],
-      })
+      }))
     })()
   }
   return highlighterPromise

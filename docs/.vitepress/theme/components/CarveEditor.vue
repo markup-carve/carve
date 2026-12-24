@@ -28,7 +28,7 @@ import { carveCompletion, carveDiagnostics, carveHover, carveLanguageTheme, carv
 import { endTableAt, formatTable, isBlankRow, isTableRow, nextCell, previousCell } from '../editor/carve-tables'
 import { searchKeymap, highlightSelectionMatches } from '@codemirror/search'
 // @ts-expect-error - local ESM helper without TS resolution context
-import { sourceForShiki, editorTokenRanges, insertMarkerOverride } from '../../shiki-editor-source.js'
+import { editorTokens, editorTokenRanges, insertMarkerOverride } from '../../shiki-editor-source.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { standaloneContinuationOffsets } from '../../semantic-continuations.js'
 import { isDiffCodeBlock } from '../../diff-fences.js'
@@ -148,12 +148,7 @@ async function highlight(): Promise<void> {
   if (seq !== highlightSeq || !view.value || view.value.state.doc.toString() !== text) return
   let lines
   try {
-    lines = hl.codeToTokens(sourceForShiki(text), {
-      lang: 'carve',
-      themes: { light: 'github-light', dark: 'github-dark' },
-      // Some inline forms tokenize in quadratic time on one very long line; VS Code stops at the same length.
-      tokenizeMaxLineLength: 20000,
-    }).tokens
+    lines = editorTokens(hl, text)
   } catch {
     return
   }
@@ -174,10 +169,7 @@ async function highlight(): Promise<void> {
   if (continuations.length) {
     let style = ''
     try {
-      const marker = hl.codeToTokens('- +', {
-        lang: 'carve',
-        themes: { light: 'github-light', dark: 'github-dark' },
-      }).tokens[0].find((token: { content: string }) => token.content === '+')
+      const marker = editorTokens(hl, '- +')[0].find((token: { content: string }) => token.content === '+')
       style = styleString(marker?.htmlStyle)
     } catch {
       // A failed extra highlight must not discard the document's tokens.
