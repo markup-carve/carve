@@ -245,6 +245,261 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8882",
+   "clauses": [
+    "C2-W-040",
+    "C2-W-002",
+    "C2-I-102"
+   ],
+   "why": "C2-W-040: The title of a div or an admonition whose last node is a hard break, and that holds no other line break, is written with that break as a backslash and one space before the closing quote, with no loss",
+   "summary": "a title that is one hard break keeps it through the formatter (#8455)",
+   "kind": "format",
+   "input": "::: \"\\ \"\na",
+   "options": {},
+   "expected": {
+    "carve": "::: \"\\ \"\na\n:::\n",
+    "diagnostics": [
+     {
+      "code": "unclosed-container-fence"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8883",
+   "clauses": [
+    "C2-W-040",
+    "C2-I-102"
+   ],
+   "why": "C2-W-040: The title of a div or an admonition whose last node is a hard break, and that holds no other line break, is written with that break as a backslash and one space before the closing quote, with no loss",
+   "summary": "several spaces behind the last hard break of a title are written as one (#8455)",
+   "kind": "format",
+   "input": "::: warning \"x\\   \"\na\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: warning \"x\\ \"\na\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8884",
+   "clauses": [
+    "C2-W-040",
+    "C2-I-102"
+   ],
+   "why": "C2-W-040: The title of a div or an admonition whose last node is a hard break, and that holds no other line break, is written with that break as a backslash and one space before the closing quote, with no loss",
+   "summary": "a tab behind the last hard break of a title is written as one space (#8455)",
+   "kind": "format",
+   "input": "::: warning \"x\\\t\"\na\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: warning \"x\\ \"\na\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8885",
+   "clauses": [
+    "C2-W-040",
+    "C2-I-102"
+   ],
+   "why": "C2-W-040: The title of a div or an admonition whose last node is a hard break, and that holds no other line break, is written with that break as a backslash and one space before the closing quote, with no loss",
+   "summary": "a title that is one hard break is written from a tree without source (#8455)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "title": [
+       {
+        "type": "hard_break"
+       }
+      ],
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: \"\\ \"\na\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8886",
+   "clauses": [
+    "C2-W-040",
+    "C2-I-102"
+   ],
+   "why": "C2-W-040: The title of a div or an admonition whose last node is a hard break, and that holds no other line break, is written with that break as a backslash and one space before the closing quote, with no loss",
+   "summary": "a title that ends in a hard break is written from a tree without source (#8455)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "title": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "hard_break"
+       }
+      ],
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: \"x\\ \"\na\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8887",
+   "clauses": [
+    "C2-W-040",
+    "C2-W-117"
+   ],
+   "why": "C2-W-040: Any other title that holds a line break and a label that holds a closing bracket or a line break have no spelling on an opener (C2-B-117, C2-B-119): the writer leaves that field out and reports `field-unspellable` for it.",
+   "summary": "a title with text behind its hard break has no spelling (#8455)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "title": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "hard_break"
+       },
+       {
+        "type": "text",
+        "value": "y"
+       }
+      ],
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":::\na\n:::\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/title",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8888",
+   "clauses": [
+    "C2-W-040",
+    "C2-W-117"
+   ],
+   "why": "C2-W-040: Any other title that holds a line break and a label that holds a closing bracket or a line break have no spelling on an opener (C2-B-117, C2-B-119): the writer leaves that field out and reports `field-unspellable` for it.",
+   "summary": "a title that ends in a soft break has no spelling (#8455)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "title": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "soft_break"
+       }
+      ],
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":::\na\n:::\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/title",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
