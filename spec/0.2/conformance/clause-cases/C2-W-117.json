@@ -428,7 +428,7 @@
     "C2-A-175"
    ],
    "why": "C2-W-117: The table of C2-A-175 is not the whole list.",
-   "summary": "A nested highlight survives its lost outer wrapper (carve#8417)",
+   "summary": "A nested highlight survives its lost outer wrapper, and the slash before the code span takes its backslash (carve#8417, carve#8612)",
    "kind": "write",
    "tree": {
     "type": "document",
@@ -483,7 +483,7 @@
    },
    "options": {},
    "expected": {
-    "carve": "a{_a{=\\/{_/`x`_}=}_}\n",
+    "carve": "a{_a{=\\/{_\\/`x`_}=}_}\n",
     "diagnostics": [
      {
       "code": "structure-unspellable",
@@ -2034,6 +2034,150 @@
     ],
     "diagnosticsComplete": true,
     "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8826",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-006",
+    "C2-A-175"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "text in lost small caps that spells a strong takes a backslash (carve#8612)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "text",
+          "value": "*b*"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\*b*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8827",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-006",
+    "C2-A-175"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "text in lost small caps that spells an extension takes a backslash (carve#8612)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a "
+       },
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "text",
+          "value": ":wiki[x]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a \\:wiki[x]\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8828",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-006",
+    "C2-A-175"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "text in lost small caps between two texts takes the backslash of an extension (carve#8612)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "q#"
+       },
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "text",
+          "value": ":wiki[x]"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "q#\\:wiki[x]z\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
    },
    "from": []
   }
