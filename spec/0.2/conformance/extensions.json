@@ -3800,6 +3800,118 @@
       "expected": {
         "html": "<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption>Cap <span class=\"ext-index\">a</span> z</figcaption>\n</figure>\n<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption>Cap <span class=\"ext-index\">a</span> z</figcaption>\n</figure>"
       }
+    },
+    {
+      "id": "EXT-178",
+      "extension": "carve.listTable",
+      "summary": "a note in a cell is numbered behind the note of the caption",
+      "clauses": [
+        "C2-X-083",
+        "C2-X-032",
+        "C2-H-087"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "::: list-table \"x^[n]\"\n- - pre x^[m] post\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.listTable"
+        ],
+        "renderers": {
+          "carve.listTable": "standard"
+        }
+      },
+      "expected": {
+        "html": "<table>\n  <caption>x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></caption>\n  <tbody>\n    <tr><td>pre x<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a> post</td></tr>\n  </tbody>\n</table>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>m<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+      }
+    },
+    {
+      "id": "EXT-179",
+      "extension": "carve.listTable",
+      "summary": "a reference in a cell of several blocks and a note inside a link in a cell",
+      "clauses": [
+        "C2-X-083",
+        "C2-X-032"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "::: list-table\n- - a[^k]\n\n    b\n  - [q^[z]](/u)\n:::\n\n[^k]: note\n",
+      "options": {
+        "extensions": [
+          "carve.listTable"
+        ],
+        "renderers": {
+          "carve.listTable": "standard"
+        }
+      },
+      "expected": {
+        "html": "<table>\n  <tbody>\n    <tr><td><p>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<p>b</p></td><td><a href=\"/u\">q</a><a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a></td></tr>\n  </tbody>\n</table>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>note<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>z<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+      }
+    },
+    {
+      "id": "EXT-180",
+      "extension": "carve.listTable",
+      "summary": "the title of an admonition in a cell names it",
+      "clauses": [
+        "C2-X-083",
+        "C2-X-032"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "::: list-table\n- - ::: note \"T\"\n    :::\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.listTable"
+        ],
+        "renderers": {
+          "carve.listTable": "standard"
+        }
+      },
+      "expected": {
+        "html": "<table>\n  <tbody>\n    <tr><td><aside class=\"admonition note\" aria-labelledby=\"adm-1\">\n  <p class=\"admonition-title\" id=\"adm-1\">T</p>\n</aside></td></tr>\n  </tbody>\n</table>"
+      }
+    },
+    {
+      "id": "EXT-181",
+      "extension": "carve.details",
+      "summary": "the div around the fallback carries the source line of the node",
+      "clauses": [
+        "C2-H-016",
+        "C2-X-035"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{.c}\n::: details\nd\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.details"
+        ],
+        "sourceLines": true
+      },
+      "expected": {
+        "html": "<div class=\"c\" data-source-line=\"1\">\n  <p data-source-line=\"3\">d</p>\n</div>"
+      }
+    },
+    {
+      "id": "EXT-182",
+      "extension": "carve.tocPlacement",
+      "summary": "the div around the fallback of a placed table of contents carries its source line",
+      "clauses": [
+        "C2-H-016",
+        "C2-X-035"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "::: toc\n:::\n\n= A\n",
+      "options": {
+        "extensions": [
+          "carve.tocPlacement"
+        ],
+        "sourceLines": true
+      },
+      "expected": {
+        "html": "<div class=\"toc\" data-source-line=\"1\">\n  <ul>\n    <li><a href=\"#A\">A</a></li>\n  </ul>\n</div>\n<section id=\"A\">\n  <h1 data-source-line=\"4\">A</h1>\n</section>"
+      }
     }
   ]
 }
