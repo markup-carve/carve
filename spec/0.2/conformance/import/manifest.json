@@ -2742,6 +2742,7 @@
           "cases": [
             "ticket-carve-8604",
             "ticket-carve-8604-places",
+            "ticket-carve-js-6813",
             "test-gfm-0233ab4105",
             "test-gfm-3d9afcef27",
             "test-gfm-5caf2d879f",
@@ -2749,7 +2750,8 @@
             "test-gfm-f42725d1b9"
           ],
           "tickets": [
-            "markup-carve/carve#8604"
+            "markup-carve/carve#8604",
+            "markup-carve/carve-js#6813"
           ],
           "fails": {
             "js": 0,
