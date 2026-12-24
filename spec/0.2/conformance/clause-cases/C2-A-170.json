@@ -1,0 +1,67 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9030",
+   "clauses": [
+    "C2-A-170",
+    "C2-A-188"
+   ],
+   "why": "C2-A-170: A reader validates a tree against `spec/0.2/data/ast-schema.json` at decode and refuses a failure.",
+   "summary": "carve.tabs without its `tabs` slot fails the schema when the extension is not registered",
+   "kind": "tree",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.tab",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     },
+     {
+      "name": "carve.tabs",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "tabs"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.tabs",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "x"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "refusal": {
+     "error": "CarveTreeError",
+     "path": "/children/0",
+     "reason": "invalid-extension"
+    }
+   },
+   "from": []
+  }
+ ]
+}
