@@ -11340,6 +11340,75 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8766",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: A block opener at the start of a line has a line kind: its first character, or the delimiter behind an ordered marker's digits or letters.",
+   "summary": "a leading pipe below a code span over two lines takes its backslash (#8606)",
+   "kind": "format",
+   "input": "`\n>`*[\n|*[^\n{]|",
+   "options": {},
+   "expected": {
+    "carve": "`\n>`*[\n\\|*[^{]|\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8767",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: A block opener at the start of a line has a line kind: its first character, or the delimiter behind an ordered marker's digits or letters.",
+   "summary": "the pipe below a code span over two lines takes its backslash in a quote (#8606)",
+   "kind": "format",
+   "input": "> `\n> >`*[\n> |*[^\n> {]|",
+   "options": {},
+   "expected": {
+    "carve": "> `\n> >`*[\n> \\|*[^{]|\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8768",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-075"
+   ],
+   "why": "C2-W-088: A block opener at the start of a line has a line kind: its first character, or the delimiter behind an ordered marker's digits or letters.",
+   "summary": "the pipe takes its backslash below a full reference whose text keeps a bare pipe (#8606)",
+   "kind": "format",
+   "input": "[x\n| abc][ k]\n`\n>`*[\n|*[^\n{]|\n\n[k]: /u\n",
+   "options": {},
+   "expected": {
+    "carve": "[x\n| abc][ k]\n`\n>`*[\n\\|*[^{]|\n\n[k]: /u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8769",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: A block opener at the start of a line has a line kind: its first character, or the delimiter behind an ordered marker's digits or letters.",
+   "summary": "a leading pipe below a math span over two lines takes its backslash (#8606)",
+   "kind": "format",
+   "input": "$`\nx`*[\n|*[^\n{]|",
+   "options": {},
+   "expected": {
+    "carve": "$`\nx`*[\n\\|*[^{]|\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
