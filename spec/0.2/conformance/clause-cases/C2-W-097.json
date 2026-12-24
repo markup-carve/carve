@@ -379,6 +379,78 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8929",
+   "clauses": [
+    "C2-W-097",
+    "C2-W-088"
+   ],
+   "why": "C2-W-097: a bracket that has no partner in the alt text takes a backslash",
+   "summary": "a balanced caret pair that holds percent signs stays bare in alt text (carve#8690)",
+   "kind": "format",
+   "input": "![[^ %%]]()\n",
+   "options": {},
+   "expected": {
+    "carve": "![[^ %%]]()\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8930",
+   "clauses": [
+    "C2-W-097",
+    "C2-I-074"
+   ],
+   "why": "C2-W-097: a bracket that has no partner in the alt text takes a backslash",
+   "summary": "behind a pending text note only the bracket without a partner takes a backslash in alt text with percent signs (carve#8691)",
+   "kind": "format",
+   "input": "^[![[^ %%][^]()\n",
+   "options": {},
+   "expected": {
+    "carve": "^[![[^ %%]\\[^]()\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8931",
+   "clauses": [
+    "C2-W-097",
+    "C2-I-074"
+   ],
+   "why": "C2-W-097: a bracket that has no partner in the alt text takes a backslash ... A `[` directly followed by `^` opens a footnote label (C2-I-087) and would end the image text early, so the writer escapes the `]` directly after `[^`",
+   "summary": "alt text over three lines behind a pending text note keeps its two balanced pairs bare (carve#8693)",
+   "kind": "format",
+   "input": "^[![[][[^ %%]\n![[^] %%](u)\n![[^] %%](u)\n",
+   "options": {},
+   "expected": {
+    "carve": "^[![[]\\[[^ %%]\n!\\[[^\\] %%](u)\n!\\[\\[^\\] %%](u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8932",
+   "clauses": [
+    "C2-W-097",
+    "C2-I-089"
+   ],
+   "why": "C2-W-097: a bracket that has no partner in the alt text takes a backslash",
+   "summary": "a lone bracket in alt text takes its backslash behind a pending text note too (carve#8694)",
+   "kind": "format",
+   "input": "^[![[^]()\n",
+   "options": {},
+   "expected": {
+    "carve": "^[![\\[^]()\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

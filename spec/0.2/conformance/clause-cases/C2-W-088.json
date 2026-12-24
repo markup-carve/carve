@@ -11796,6 +11796,24 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8933",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125"
+   ],
+   "why": "C2-W-088: escape only the individual openers reported by either the bare or the failed verify parse, not every potential opener of their kinds ... Thus an escape placed only by the bulk-kind step is absent, while an opener exposed by that step can still take its backslash.",
+   "summary": "an empty bracket pair in link text behind an escaped caret stays bare, and the lone caret bracket after it takes the backslash (carve#8692)",
+   "kind": "format",
+   "input": "\\^[[][^]()(/u){.clsk=\"a b\"=}\n",
+   "options": {},
+   "expected": {
+    "carve": "\\^[[]\\[^]()(\\/u){.clsk=\"a b\"=}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
