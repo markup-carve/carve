@@ -518,6 +518,152 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8964",
+   "clauses": [
+    "C2-W-124",
+    "C2-A-069"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it. C2-A-069: A line block is a `line_block` whose `children` are `line` nodes, one per line of its body in order",
+   "summary": "a strong around a soft break in a line of a line block is reported with the break",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "c"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\n*a\nb*\nc\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8966",
+   "clauses": [
+    "C2-W-124",
+    "C2-A-069"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it. C2-A-069: A line block is a `line_block` whose `children` are `line` nodes, one per line of its body in order",
+   "summary": "a link around a strong around a soft break in a line of a line block: all three are reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "link",
+          "href": "/u",
+          "children": [
+           {
+            "type": "text",
+            "value": "k"
+           },
+           {
+            "type": "strong",
+            "children": [
+             {
+              "type": "text",
+              "value": "a"
+             },
+             {
+              "type": "soft_break"
+             },
+             {
+              "type": "text",
+              "value": "b"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\n[k{*a\nb*}](/u)\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/1/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }

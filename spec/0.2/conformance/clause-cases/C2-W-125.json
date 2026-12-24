@@ -1121,6 +1121,65 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8962",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089"
+   ],
+   "why": "C2-W-125: A node of the tree may fail to form in the bare parse of C2-W-088 because text that opens nothing there keeps the node from forming or ends it early. C2-I-089: A note that would close only because a caret pair inside it opens is text, and that caret pair is an ordinary bracket.",
+   "summary": "a collapsed reference with the key ^ keeps its key behind a text note opener and before an arrow",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "^[]"
+       },
+       {
+        "type": "link",
+        "key": "^",
+        "namespace": "link",
+        "refForm": "collapsed",
+        "children": [
+         {
+          "type": "text",
+          "value": "^"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "-"
+       },
+       {
+        "type": "smart_punctuation",
+        "kind": "long_rightwards_arrow",
+        "glyph": "⟶",
+        "source": "--->"
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 16,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "^[\\][^][]\\---->\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

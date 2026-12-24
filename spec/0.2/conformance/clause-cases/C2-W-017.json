@@ -16,6 +16,175 @@
     "carve": "[^n]\\: y\n[^n]\\: # H\n\n---\n[H][]\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8949",
+   "clauses": [
+    "C2-W-017",
+    "C2-W-117"
+   ],
+   "why": "C2-W-017: One blank line stands between two sibling blocks. C2-W-117: No such loss is silent.",
+   "summary": "one blank line stands below a heading that ends with a hard break and an empty text (carve#8667)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "hard_break"
+       },
+       {
+        "type": "text",
+        "value": ""
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "= a\\\n\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8950",
+   "clauses": [
+    "C2-W-017",
+    "C2-W-117"
+   ],
+   "why": "C2-W-017: One blank line stands between two sibling blocks. C2-W-117: No such loss is silent.",
+   "summary": "one blank line stands below a paragraph that ends with a hard break and an empty text (carve#8667)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "hard_break"
+       },
+       {
+        "type": "text",
+        "value": ""
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\\\n\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8951",
+   "clauses": [
+    "C2-W-017",
+    "C2-W-117"
+   ],
+   "why": "C2-W-017: One blank line stands between two sibling blocks. C2-W-117: No such loss is silent.",
+   "summary": "one blank line stands below a paragraph that ends with a soft break and an empty text, and both are reported (carve#8667)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": ""
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }

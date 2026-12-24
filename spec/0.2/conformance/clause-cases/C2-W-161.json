@@ -115,6 +115,23 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8963",
+   "clauses": [
+    "C2-W-161"
+   ],
+   "why": "C2-W-161: The writer emits no effective plus form",
+   "summary": "a plus form below a braced comment over two lines and a lazy line is written without its plus (carve-rs#6160)",
+   "kind": "format",
+   "input": "[^a]: *a \\----> {% b\n  c %}\n{*\n- (*\n\n  - +\nx\n",
+   "options": {},
+   "expected": {
+    "carve": "[^a]: *a \\----> {% b\n  c %}\n{*\n- (*\n\n  - x\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
