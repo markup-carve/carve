@@ -1513,3 +1513,7 @@ CC-8822 to CC-8825 pin the ruling on [#8641](https://github.com/markup-carve/car
 ## Engine gaps for text in lost small caps
 
 CC-8826 to CC-8828 pin the ruling on [#8612](https://github.com/markup-carve/carve/issues/8612): text below a wrapper that is not written takes the backslash it takes without the wrapper. CC-8382 changes with it: the slash before the code span takes its backslash. carve-js `ded484aaa` and carve-php `64cb033b6` differ in all four. The ticket records that carve-rs `2f8a1fa5` writes CC-8826 to CC-8828.
+
+## Engine gaps for a hard break at the end of a snippet value
+
+CC-8829 to CC-8835 pin the ruling on [#8655](https://github.com/markup-carve/carve/issues/8655): C2-W-159 writes a hard break that is the last child of the definition as a backslash, and every other line break as one space with a loss (CC-8834, CC-8835). carve-js `ded484aaa` differs in CC-8829 and CC-8830. carve-php `64cb033b6` differs in CC-8829, CC-8830 and CC-8832. The ticket lists the engines that still differ.
