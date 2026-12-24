@@ -121,6 +121,25 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8899",
+   "clauses": [
+    "C2-W-005",
+    "C2-W-079",
+    "C2-B-133"
+   ],
+   "why": "C2-W-005: Where the spelling a clause names would not parse back to the tree it was written from, the writer takes the smallest departure that restores the tree",
+   "summary": "a hard break behind a line comment in a titled hard-break div is a bare line ending (#8674)",
+   "kind": "format",
+   "input": "{.hardbreaks}\n::: spoiler \"t\"\na %% hi\nb\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "{.hardbreaks}\n::: spoiler \"t\"\na %% hi\nb\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
