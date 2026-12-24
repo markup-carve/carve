@@ -10,8 +10,9 @@ case "${1:-}" in
   build)
     case "$ENGINE" in
       js) (cd "$ENGINE_DIR" && npm ci --no-audit --no-fund && npm run build) ;;
-      # Dev dependencies carry the Markdown and Djot libraries the importers need.
-      php) (cd "$ENGINE_DIR" && composer install --no-interaction --no-progress) ;;
+      # Dev dependencies carry the Markdown and Djot libraries the importers need. `update`, since the lock file is
+      # untracked and a second build may be of a commit with other constraints.
+      php) (cd "$ENGINE_DIR" && composer update --no-interaction --no-progress) ;;
       rs) cargo build --manifest-path "$ENGINE_DIR/Cargo.toml" --bin carve
           cargo build --manifest-path "$carve/scripts/next2-readiness-rs/Cargo.toml" ;;
     esac ;;
