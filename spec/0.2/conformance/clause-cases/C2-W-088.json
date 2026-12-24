@@ -12309,6 +12309,66 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8979",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-092"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report",
+   "summary": "a heading sign behind a table row in a span reports its kind, so the one above the row takes a backslash too (carve#8698)",
+   "kind": "import",
+   "html": "<span class=k>a\n# h\n| x |\n# t</span>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "span",
+        "attrs": {
+         "classes": [
+          "k"
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "# h"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "| x |"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "# t"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "carve": "[a\n\\# h\n\\| x |\n\\# t]{.k}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
