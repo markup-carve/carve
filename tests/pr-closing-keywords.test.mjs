@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { findSharedClosingKeywords } from '../scripts/check-pr-closing-keywords.mjs'
 
 test('rejects a shared closing keyword with each listed separator', () => {
@@ -62,4 +63,11 @@ test('does not treat a list continuation as indented code', () => {
     ['Closes #123 and #456'],
   )
   assert.deepEqual(findSharedClosingKeywords('```\nexample\n```\n    Closes #123 and #456'), [])
+})
+
+test('the workflow cancels no run and reads the live body', () => {
+  const workflow = readFileSync(new URL('../.github/workflows/pr-closing-keywords.yml', import.meta.url), 'utf8')
+  assert.doesNotMatch(workflow, /^\s*concurrency:/m)
+  assert.doesNotMatch(workflow, /github\.event\.pull_request\.body/)
+  assert.match(workflow, /gh api "repos\/\$GITHUB_REPOSITORY\/pulls\/\$PR_NUMBER"/)
 })
