@@ -36,6 +36,55 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8796",
+   "clauses": [
+    "C2-W-024",
+    "C2-W-055"
+   ],
+   "why": "C2-W-024: In a footnote body, whose key has any length, these blocks and lines stand two columns right of the footnote marker instead",
+   "summary": "the later lines of a footnote body stand two columns in below a long key (carve#8592)",
+   "kind": "format",
+   "input": "r[^longkey]\n\n[^longkey]: a\n            b\n\n            - c\n            - d\n",
+   "options": {},
+   "expected": {
+    "carve": "r[^longkey]\n\n[^longkey]: a\n  b\n\n  - c\n  - d\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8797",
+   "clauses": [
+    "C2-W-024",
+    "C2-W-055",
+    "C2-B-067"
+   ],
+   "why": "C2-W-024: A footnote body that starts with a description list keeps them at the content column",
+   "summary": "a footnote body that starts with a description list stays at the content column (carve#8592)",
+   "kind": "format",
+   "input": "r[^n]\n\n[^n]: :: t\n      : d\n\n      after\n",
+   "options": {},
+   "expected": {
+    "carve": "r[^n]\n\n[^n]: :: t\n      : d\n\n      after\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8804",
+   "clauses": [
+    "C2-W-024",
+    "C2-B-030"
+   ],
+   "why": "C2-W-024: a list on the marker line of a footnote has its first marker there and the others two columns right of the footnote marker",
+   "summary": "the later items of a list on the marker line of a footnote stand two columns in (carve#8592)",
+   "kind": "format",
+   "input": "r[^n]\n\n[^n]: - a\n\n        p\n      - b\n        c\n",
+   "options": {},
+   "expected": {
+    "carve": "r[^n]\n\n[^n]: - a\n\n        p\n  - b\n    c\n"
+   },
+   "from": []
   }
  ]
 }
