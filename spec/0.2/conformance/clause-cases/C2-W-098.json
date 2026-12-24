@@ -1,0 +1,85 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8724",
+   "clauses": [
+    "C2-W-098",
+    "C2-X-023"
+   ],
+   "why": "C2-W-098: In a table cell every pipe is written with a backslash, in text, a destination, a title, a label and a quoted attribute value alike, except a pipe between a backtick run and its closing run, as in a code span, which needs none (C2-B-169, C2-B-224). C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`.",
+   "summary": "a pipe in an extension source takes a backslash in a table cell (carve-js#6751)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.wiki",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "inline_extension",
+                "name": "carve.wiki",
+                "version": "1",
+                "children": [],
+                "fallback": [
+                 {
+                  "type": "text",
+                  "value": "b"
+                 }
+                ],
+                "source": {
+                 "form": "inline",
+                 "name": "wiki",
+                 "body": "a|b"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| :wiki[a\\|b] |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}
