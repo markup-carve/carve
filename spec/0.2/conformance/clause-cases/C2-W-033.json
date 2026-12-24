@@ -1,0 +1,24 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8774",
+   "clauses": [
+    "C2-W-033",
+    "C2-W-088"
+   ],
+   "why": "C2-W-033: Every fence, div and comment block is written with its closer, also when the source left it unclosed, except the fence of C2-W-123.",
+   "summary": "a div left open around lazy reference text restored from its source takes its closer (#8459)",
+   "kind": "format",
+   "input": ":::\n> - [\n- ][]",
+   "options": {},
+   "expected": {
+    "carve": ":::\n> - [\n- ][]\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

@@ -11409,6 +11409,78 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8770",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125"
+   ],
+   "why": "C2-W-088: In the same candidate, apply the nine ordered C2-W-125 repair rows once to tree nodes the bare parse missed or ended early, and to nodes that the proposed bulk escapes would change.",
+   "summary": "a star and a brace are escaped in one candidate around a dash, and the authored closing escapes go (#8444)",
+   "kind": "format",
+   "input": "*--{k=\"v\"\\}\\*",
+   "options": {},
+   "expected": {
+    "carve": "\\*--\\{k=\"v\"}*\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8771",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-092"
+   ],
+   "why": "C2-W-088: A block opener behind another block's marker on the same line and a C2-W-125 backslash take their own escape and give no kind.",
+   "summary": "a quote mark behind a list marker takes its own backslash below a code span over two lines (#8449)",
+   "kind": "format",
+   "input": "> - `\n`\n- >",
+   "options": {},
+   "expected": {
+    "carve": "> - `\n>   `\n>   \\- \\>\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8772",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-092"
+   ],
+   "why": "C2-W-088: A block opener behind another block's marker on the same line and a C2-W-125 backslash take their own escape and give no kind.",
+   "summary": "in a footnote the quote mark behind the list marker is escaped and the hash below stays bare (#8449)",
+   "kind": "format",
+   "input": "[^x]: n`\n`\n- >\n#",
+   "options": {},
+   "expected": {
+    "carve": "[^x]: n`\n  `\n  \\- \\>\n  #\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8773",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-091"
+   ],
+   "why": "C2-W-088: A block opener behind another block's marker on the same line and a C2-W-125 backslash take their own escape and give no kind.",
+   "summary": "a list marker behind a quote mark takes its own backslash below an attribute line (#8456)",
+   "kind": "format",
+   "input": "{a}\n [x]: u\n>\n> - a",
+   "options": {},
+   "expected": {
+    "carve": "{a}\n\\[x]: u\n\\>\n\\> \\- a\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
