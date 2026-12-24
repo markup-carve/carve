@@ -1505,3 +1505,7 @@ CC-8815 to CC-8818 pin [#8634](https://github.com/markup-carve/carve/issues/8634
 CC-8819 pins [carve-js#6805](https://github.com/markup-carve/carve-js/issues/6805) and CC-8820 pins [carve-js#6806](https://github.com/markup-carve/carve-js/issues/6806). CC-8821 pins the same order under `maxLosses` 1. Only carve-js differs, and it changes with the same pull request.
 
 DR-045 pins [#8635](https://github.com/markup-carve/carve/issues/8635): `renderDiff` writes the soft-break line of a heading below level six with no indent. carve-js and carve-php differ, and carve-js changes with the same pull request. The ticket and [carve-rs#6197](https://github.com/markup-carve/carve-rs/issues/6197) list the engines that still differ.
+
+## Engine gaps for a blank before a line ending behind a lost wrapper
+
+CC-8822 to CC-8825 pin the ruling on [#8641](https://github.com/markup-carve/carve/issues/8641): a wrapper that is not written does not count as something behind a blank, so C2-W-151 drops the blank with no loss. CC-8795 changes with it. It has no blank at the end of `b c` and no loss for that text. In carve-js `ded484aaa` CC-8822, CC-8823, CC-8825 and CC-8795 differ, in carve-php `64cb033b6` all five. The ticket lists the engines that still differ.
