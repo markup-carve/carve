@@ -989,6 +989,54 @@
     "html": "<p><img src=\"u\" alt=\"a %% ]\nx [k][ %%\n[]![b %% ]\"></p>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8937",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024"
+   ],
+   "why": "C2-I-074: The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image.",
+   "summary": "an image over two lines starts at its first opener behind 48 lines whose comment holds a whole note (#8652)",
+   "kind": "render",
+   "input": "![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![ %% ^[n]\n![a %% [\n![b %% ]](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n![\n<img src=\"u\" alt=\"a %% [\n![b %% ]\"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8938",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024"
+   ],
+   "why": "C2-I-074: The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image.",
+   "summary": "an image over two lines starts at its first opener behind 48 groups of lines with a label cut at its percent signs (#8652)",
+   "kind": "render",
+   "input": "![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![ %% ]\nx [k][ %%\ny []\n![a %% [\n![b %% ]](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n![\nx [k][\ny []\n<img src=\"u\" alt=\"a %% [\n![b %% ]\"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8939",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024"
+   ],
+   "why": "C2-I-074: The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image.",
+   "summary": "an image over two lines starts at its first opener behind 48 groups of lines with a caret bracket in a comment (#8652)",
+   "kind": "render",
+   "input": "![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![ %% ]\nx %% [^\ny []\n![a %% [\n![b %% ]](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n![\nx\ny []\n<img src=\"u\" alt=\"a %% [\n![b %% ]\"></p>"
+   },
+   "from": []
   }
  ]
 }
