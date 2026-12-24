@@ -2685,7 +2685,14 @@
           "test-gfm-ce950ec423",
           "test-gfm-e742748ce1",
           "test-gfm-f18500f6c5",
-          "test-gfm-f2fa2d0126"
+          "test-gfm-f2fa2d0126",
+          "ticket-carve-8604",
+          "ticket-carve-8604-places",
+          "test-gfm-0233ab4105",
+          "test-gfm-3d9afcef27",
+          "test-gfm-5caf2d879f",
+          "test-gfm-f004f76fa3",
+          "test-gfm-f42725d1b9"
         ],
         "rs": [
           "test-gfm-2db1294593",
@@ -2732,10 +2739,57 @@
           "test-gfm-e742748ce1",
           "test-gfm-f18500f6c5",
           "test-gfm-f2fa2d0126",
-          "ticket-carve-php-6626"
+          "ticket-carve-php-6626",
+          "ticket-carve-8604",
+          "ticket-carve-8604-places",
+          "ticket-carve-js-6793-tags",
+          "test-gfm-0233ab4105",
+          "test-gfm-3d9afcef27",
+          "test-gfm-5caf2d879f",
+          "test-gfm-662ab9bfd1",
+          "test-gfm-f004f76fa3",
+          "test-gfm-f42725d1b9"
         ]
       },
       "causes": [
+        {
+          "id": "gfm-code-before-tag",
+          "summary": "GFM code spans directly before raw HTML",
+          "cases": [
+            "ticket-carve-8604",
+            "ticket-carve-8604-places",
+            "test-gfm-0233ab4105",
+            "test-gfm-3d9afcef27",
+            "test-gfm-5caf2d879f",
+            "test-gfm-f004f76fa3",
+            "test-gfm-f42725d1b9"
+          ],
+          "tickets": [
+            "markup-carve/carve#8604"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 7,
+            "rs": 7
+          }
+        },
+        {
+          "id": "gfm-reference-tag-labels",
+          "summary": "GFM references whose text holds a tag, in code or raw",
+          "cases": [
+            "ticket-carve-js-6793",
+            "ticket-carve-js-6793-tags"
+          ],
+          "tickets": [
+            "markup-carve/carve-js#6793",
+            "markup-carve/carve-rs#6212"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
         {
           "id": "gfm-writer-lint-8355",
           "summary": "Canonical escapes on reported text (carve#8355)",
@@ -3432,7 +3486,7 @@
           "fails": {
             "js": 0,
             "php": 1,
-            "rs": 0
+            "rs": 1
           }
         },
         {
@@ -3990,7 +4044,8 @@
           "shared-import-markdown-angle-autolink-template-7476",
           "test-commonmark-3ced2076f3",
           "test-commonmark-879172c835",
-          "ticket-carve-rs-5377"
+          "ticket-carve-rs-5377",
+          "ticket-carve-8604-commonmark"
         ],
         "rs": [
           "test-commonmark-3896038f78",
@@ -4001,10 +4056,26 @@
           "test-commonmark-47697409d9",
           "test-commonmark-7f9beff535",
           "test-commonmark-879172c835",
-          "ticket-carve-rs-5377"
+          "ticket-carve-rs-5377",
+          "ticket-carve-8604-commonmark"
         ]
       },
       "causes": [
+        {
+          "id": "commonmark-code-before-tag",
+          "summary": "CommonMark code spans directly before raw HTML",
+          "cases": [
+            "ticket-carve-8604-commonmark"
+          ],
+          "tickets": [
+            "markup-carve/carve#8604"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 1,
+            "rs": 1
+          }
+        },
         {
           "id": "commonmark-writer-lint-8355",
           "summary": "Canonical escapes on reported text (carve#8355)",
