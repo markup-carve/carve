@@ -491,6 +491,37 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8819",
+   "clauses": [
+    "C2-W-124",
+    "C2-B-236",
+    "C2-B-010"
+   ],
+   "why": "C2-W-124: Where a field that cannot be spelled makes its whole node read back as another type, as a frontmatter `format` that is no format name does, the report is `structure-unspellable` at that node.",
+   "summary": "a snippet definition whose value is one CR has one loss, at the definition (carve-js#6805)",
+   "kind": "format",
+   "input": "{$v}: \r",
+   "options": {},
+   "expected": {
+    "carve": "{$v}: \r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 0,
+       "endOffset": 7
+      }
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }

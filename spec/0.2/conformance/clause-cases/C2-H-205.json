@@ -639,6 +639,75 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8820",
+   "clauses": [
+    "C2-H-205",
+    "C2-H-006"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written.",
+   "summary": "dropped raw blocks around the paragraph of a quote are reported at their places (carve-js#6806)",
+   "kind": "render",
+   "input": "> ```=latex\n> y\n> ```\n>\n> [x](javascript:a)\n>\n> ```=latex\n> x\n> ```\n",
+   "options": {},
+   "expected": {
+    "html": "<blockquote><p><a href=\"\">x</a></p></blockquote>",
+    "diagnostics": [
+     {
+      "code": "raw-format-dropped",
+      "channel": "render-loss",
+      "range": {
+       "startOffset": 2,
+       "endOffset": 21
+      }
+     },
+     {
+      "code": "destination-denied",
+      "path": "/children/0/children/1/children/0/href",
+      "channel": "render-loss"
+     },
+     {
+      "code": "raw-format-dropped",
+      "channel": "render-loss",
+      "range": {
+       "startOffset": 48,
+       "endOffset": 67
+      }
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8821",
+   "clauses": [
+    "C2-H-205",
+    "C2-H-006"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback, and an entry inside a footnote body stands where the notes are written.",
+   "summary": "maxLosses keeps the loss of the paragraph before that of a dropped raw block in a quote (carve-js#6806)",
+   "kind": "render",
+   "input": "> [x](javascript:a)\n>\n> ```=latex\n> x\n> ```\n",
+   "options": {
+    "maxLosses": 1
+   },
+   "expected": {
+    "html": "<blockquote><p><a href=\"\">x</a></p></blockquote>",
+    "diagnostics": [
+     {
+      "code": "destination-denied",
+      "path": "/children/0/children/0/children/0/href",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true,
+    "suppressed": 1
+   },
+   "from": []
   }
  ]
 }
