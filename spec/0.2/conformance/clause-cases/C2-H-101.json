@@ -1,0 +1,23 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+  "id": "CC-8866",
+  "clauses": [
+   "C2-H-101",
+   "C2-H-017",
+   "C2-H-128"
+  ],
+  "why": "C2-H-101: A symbol that carries attributes is wrapped in a `<span>` that carries them, around the value or the source. C2-H-017: It never removes an element.",
+  "summary": "a symbol whose only pair the renderer drops keeps its span (carve#8658)",
+  "kind": "render",
+  "input": ":nosym:{onclick=x}\n",
+  "options": {},
+  "expected": {
+   "html": "<p><span>:nosym:</span></p>"
+  },
+  "from": []
+ }
+ ]
+}
