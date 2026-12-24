@@ -1513,8 +1513,8 @@ The `adapter` option names the editor that wrote the HTML: `generic` (the defaul
 | --- | --- |
 | `generic` | nothing; any HTML |
 | `tiptap`, `prosemirror`, `ckeditor`, `tinymce` | nothing; the mapping already reads what these editors write |
-| `word` | the note pass, for Word "Save as Web Page" and its filtered form, LibreOffice and Pandoc 1 exports |
-| `google-docs` | the same note pass, for Google Docs "Download as HTML" |
+| `word` | the note pass and the page pass, for Word "Save as Web Page" and its filtered form, LibreOffice and Pandoc 1 exports |
+| `google-docs` | the same two passes, for Google Docs "Download as HTML" |
 
 Naming the editor still helps: it records where the input came from, and a later engine can add a pass for that editor without a change on your side.
 
@@ -1575,7 +1575,42 @@ Data[^1] centre.
 
 Reported: nothing.
 
-Changed in 0.2: 0.1 accepted the same adapter names and normalized editor markup in its `semantic` mode. 0.2 defines one pass, the note pass, and runs it for `word` and `google-docs` only.
+Changed in 0.2: 0.1 accepted the same adapter names and normalized editor markup in its `semantic` mode. 0.2 runs the note pass for `word` and `google-docs` only.
+
+### The page pass of `word` and `google-docs`
+
+A word processor writes a page break as CSS, often on an empty `<br>`. After the note pass, the page pass turns it into a thematic break with the class `page-break`:
+
+- `page-break-before: always` and `break-before: page` put the page break in front of the element, `page-break-after: always` and `break-after: page` behind it. The declaration is removed, and other declarations stay.
+- An element that is empty apart from the page break is dropped, such as the `<br>` and the paragraph or `<span>` around it. An element with an `id` or a `name` stays.
+- An `<hr>` with the declaration becomes the page break itself.
+- Where a thematic break cannot stand, such as a table cell or a paragraph with other text, the input is read as without the pass.
+
+```html
+<p>One</p>
+<p><span><br style="page-break-before:always"></span></p>
+<p>Two</p>
+<p style="break-before:page;color:red">Three</p>
+```
+
+```crv
+One
+
+{.page-break}
+***
+
+Two
+
+{.page-break}
+***
+
+{style=color:red}
+Three
+```
+
+Reported: nothing.
+
+With any other adapter the declaration stays in the `style` attribute, so Carve HTML that carries one imports unchanged.
 
 ## What a render without roundtrip loses
 

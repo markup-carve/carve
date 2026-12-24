@@ -114,9 +114,9 @@ The recount of #7395 replaces the hand readings of candidates 1 to 18, so its Ru
 | `source-layout.md` | C2-L | 54 | 155 | 8 | 0 | 0 |
 | `includes.md` | C2-N | 97 | 333 | 25 | 2 | 41 |
 | `extensions.md` | C2-X | 87 | 381 | 29 | 0 | 0 |
-| `import-html.md` | C2-M | 104 | 448 | 29 | 1 | 69 |
+| `import-html.md` | C2-M | 107 | 472 | 31 | 1 | 69 |
 | `tooling.md` | C2-T | 83 | 554 | 42 | 0 | 0 |
-| **Total** | | **1,357** | **5,424** | **498** | **40** | **684** |
+| **Total** | | **1,360** | **5,448** | **500** | **40** | **684** |
 
 In candidates 4 and 5 the columns Rules and Exceptions are the counts of the candidate before moved by the change of each commit of the round, not a recount. Revision 1 of candidate 5 adds no clause and does not move these two columns. Candidate 6 adds one clause, C2-B-230, and amends others; it does not move these two columns either, so they wait for a recount. Candidate 7 adds C2-H-201 and the forty clauses of `tooling.md`; its row of Rules and Exceptions is the count of that document's author, not a rubric reading, and the other rows do not move. The reduction of 17 November 2026 deletes clauses whose rule other clauses state or give; it moves the columns Clauses and Labeled, not Rules and Exceptions, since the rules stay. Candidate 8 recounts the row of `tooling.md`: one rule per sentence of its clauses and one exception per carve-out (C2-T-002, C2-T-009, C2-T-010, C2-T-016, C2-T-031, C2-T-032, C2-T-038), which corrects the author's count of candidate 7. Candidate 9 adds C2-W-138 and C2-L-059 and amends other clauses; it moves the column Clauses, and Rules and Exceptions wait for a recount.
 
@@ -221,7 +221,7 @@ What stays unverified: the 328 unverified examples (written by hand from the cla
 - **O10.** Annotation ranges (C2-A-204) are anchored for an unchanged tree only; how their paths follow an edit is not part of 0.2.0.
 - **O12 resolved.** The renderer output is structured and checked by the host (C2-X-034, C2-X-083 to C2-X-086, ruling of 8 December on #7839). The slots of a supplied node are walked in declaration order (C2-X-020), and the annotation ids are checked when the range sidecar is supplied (C2-A-203, C2-T-005, CC-1447 to CC-1449).
 - **O22.** Points the restore round of candidate 6 left for a ruling, each restored as narrowly as the ruling required: header rows inside a body take `scope="row"` (U-271, against T-053 and C2-A-092), and a pipe table with `body-rows` keeps its 0.2 head (C2-B-178, U-058); inside a code span a backslash and a trailing space stay (the ruling of 16 November, C2-I-002); and the writer half of F33 (C2-W-098) now writes a row attribute value with a pipe in quotes, which the maintainer should confirm.
-- **O24.** The editor adapters of the importer are the import option `adapter` (C2-M-102 to C2-M-110, rows `adapters` of `data/import-html.json`, ruling of 20 November on #6235): `word` and `google-docs` run the note pass, the other values change nothing, as in 0.1. `allowAbsolute` (C2-N-012) has no clause case: the corpus resolver serves names, not paths.
+- **O24.** The editor adapters of the importer are the import option `adapter` (C2-M-102 to C2-M-110 and C2-M-122 to C2-M-124, rows `adapters` of `data/import-html.json`, rulings of 20 November on #6235 and of 24 December on #8617): `word` and `google-docs` run the note pass and the page pass, the other values change nothing, as in 0.1. `allowAbsolute` (C2-N-012) has no clause case: the corpus resolver serves names, not paths.
 - **O25 resolved.** The 19 November rulings classify a caret line by shape before its host test (C2-B-146), write authored tabs wrapper attributes and give code groups their own id scheme (C2-X-047, C2-X-048), render every entry of a claimed references directive (C2-X-058), carry the three export targets with engine-defined output and loss codes (C2-T-003, C2-W-106), and merge renderer-generated style through the host helper (C2-X-033). See #6121 to #6125.
 
 The O25 cases on the 19 November `next2` engine heads have no readiness regression. CC-1371 passes all three engines. CC-1372 passes `carve-js` and differs in the `carve-php` and `carve-rs` HTML wrappers. CC-1373 passes `carve-rs`; the `carve.codeGroup` registration used by that case is refused by `carve-js` and `carve-php`.
@@ -779,7 +779,7 @@ The amendment of the same day (#6788) reads a ranged comment, the `comment-start
 
 The ruling on #6793, as amended the same day, makes a page break a thematic break with the class `page-break` (`html.md`, "Page breaks", non-normative) and adds one sentence to C2-A-199: an importer that reads a page break from its source writes that thematic break, not `carve.style.pageBreakBefore`. The writer does not convert `pageBreakBefore`; C2-A-193 and CC-499 are unchanged. The convention already works in `carve-js` `next2` `71e03e1`, `carve-php` `next2` `6d209bb` and `carve-rs` `next2` `df4b350` (attach, `fmt`, render, HTML import of `<hr class="page-break">`).
 
-- No engine port remains from the spec side. HTML import of `break-before: page` and `page-break-before: always` has no clause yet.
+- No engine port remains from the spec side. HTML import of `break-before: page` and `page-break-before: always` is C2-M-122 (#8617).
 
 ## Engine gaps from the unknown image alt ruling of 26 November (#6804)
 
@@ -1477,3 +1477,7 @@ The maintainer ruling on [carve-php#7729](https://github.com/markup-carve/carve-
 ## Engine gaps for the language and direction of an extension fallback
 
 CC-8739 to CC-8743 pin the ruling on [#8615](https://github.com/markup-carve/carve/issues/8615): a `lang` or a `dir` on an extension node wraps the fallback in the element of C2-X-035, as an `id`, a class or a pair does. An empty `lang` counts. carve-js differs in CC-8743, a supplied `dir` on a node that the color renderer writes. carve-php differs in CC-8741 and CC-8743. The ticket lists the engines that still differ.
+
+## Engine gaps for CSS page breaks in Word and Google Docs HTML
+
+The maintainer ruling of 24 December on [#8617](https://github.com/markup-carve/carve/issues/8617) reads CSS page breaks as page breaks with the adapters `word` and `google-docs` only: the page pass of C2-M-122 to C2-M-124. CC-8748 to CC-8765 pin it. The Word inputs are typed by hand in the shape Word writes. A captured Word page break is still missing from the import corpus. No engine at the baseline heads runs the pass, and the ticket lists the engines that still differ.

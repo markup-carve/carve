@@ -1,0 +1,290 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-8755",
+   "clauses": [
+    "C2-M-123"
+   ],
+   "why": "C2-M-123: In every other place, as in a paragraph with other content, a table cell or a figure, the pass changes nothing",
+   "summary": "a table cell keeps its content and gives no page break",
+   "kind": "import",
+   "html": "<table><tr><td><p style=\"page-break-before:always\">a</p></td><td>b</td></tr></table>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ],
+              "attrs": {
+               "keyValues": [
+                [
+                 "style",
+                 "page-break-before:always"
+                ]
+               ]
+              }
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ],
+    "carve": "| a | b |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8756",
+   "clauses": [
+    "C2-M-123"
+   ],
+   "why": "C2-M-123: In every other place, as in a paragraph with other content, a table cell or a figure, the pass changes nothing",
+   "summary": "a page break inside a paragraph with other content stays a hard break",
+   "kind": "import",
+   "html": "<p>One<br style=\"page-break-before:always\">Two</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       },
+       {
+        "type": "hard_break",
+        "attrs": {
+         "keyValues": [
+          [
+           "style",
+           "page-break-before:always"
+          ]
+         ]
+        }
+       },
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ]
+     }
+    ],
+    "carve": "One\\\nTwo\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/attrs"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8757",
+   "clauses": [
+    "C2-M-123"
+   ],
+   "why": "C2-M-123: An `<li>`, `<dt>`, `<dd>`, `<caption>`, `<figcaption>`, `<summary>` or `<legend>` gets no break beside it",
+   "summary": "a list item takes no page break itself, and a paragraph in one does",
+   "kind": "import",
+   "html": "<ol><li>a</li><li style=\"page-break-before:always\">b</li><li><p>c</p><p style=\"page-break-before:always\">d</p></li></ol>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "keyValues": [
+          [
+           "style",
+           "page-break-before:always"
+          ]
+         ]
+        }
+       },
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "c"
+           }
+          ]
+         },
+         {
+          "type": "thematic_break",
+          "attrs": {
+           "classes": [
+            "page-break"
+           ]
+          }
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "d"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "ordered",
+       "style": "1",
+       "delimiter": "."
+      },
+      "spacing": "loose"
+     }
+    ],
+    "carve": ". a\n\n.{style=page-break-before:always} b\n\n. c\n\n  {.page-break}\n  ***\n\n  d\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8763",
+   "clauses": [
+    "C2-M-123",
+    "C2-M-124"
+   ],
+   "why": "C2-M-123: A page break stands among the children of the document",
+   "summary": "a <br> between text of the document splits the text at the page break",
+   "kind": "import",
+   "html": "One<br style=\"page-break-before:always\">Two",
+   "options": {
+    "adapter": "google-docs"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ]
+     }
+    ],
+    "carve": "One\n\n{.page-break}\n***\n\nTwo\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

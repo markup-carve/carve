@@ -671,7 +671,7 @@ different job at a different stage: it reads editor HTML, not a ProseMirror
 document. The `tiptap`, `prosemirror`, `ckeditor` and `tinymce` values read the
 input like `generic`, because the mapping already covers what these editors
 write; `word` and `google-docs` also rebuild footnotes from the anchors those
-exports write. carve-php has a ProseMirror bridge of its own; see its
+exports write, and page breaks from their CSS. carve-php has a ProseMirror bridge of its own; see its
 documentation for its 0.2 status.
 
 :::: details Bridge implementer notes
