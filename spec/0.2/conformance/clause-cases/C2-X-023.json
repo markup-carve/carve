@@ -1499,6 +1499,479 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8854",
+   "clauses": [
+    "C2-X-023"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`",
+   "summary": "a core extension with the same source does not hide one that does not read back (#8645)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "x.w",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "`a"
+        }
+       },
+       {
+        "type": "code",
+        "value": "c"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "wiki",
+        "children": [
+         {
+          "type": "text",
+          "value": "`a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "f`c`\n\n:wiki[`a]\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8855",
+   "clauses": [
+    "C2-X-023"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`",
+   "summary": "a source that reads back once the one before it is replaced stays (#8645)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "x.w",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "!"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "`a"
+        }
+       },
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "d"
+        }
+       },
+       {
+        "type": "code",
+        "value": "c"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "!"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "`a"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "!:wiki[d]`c`\n\n:wiki[`a]\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8856",
+   "clauses": [
+    "C2-X-023"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`",
+   "summary": "nine sources that do not read back in one paragraph beside a long one (#8645)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "x.w",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "`a"
+        }
+       },
+       {
+        "type": "code",
+        "value": "c"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "`a"
+        }
+       },
+       {
+        "type": "code",
+        "value": "c"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "`a"
+        }
+       },
+       {
+        "type": "code",
+        "value": "c"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "`a"
+        }
+       },
+       {
+        "type": "code",
+        "value": "c"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "`a"
+        }
+       },
+       {
+        "type": "code",
+        "value": "c"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "`a"
+        }
+       },
+       {
+        "type": "code",
+        "value": "c"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "`a"
+        }
+       },
+       {
+        "type": "code",
+        "value": "c"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "`a"
+        }
+       },
+       {
+        "type": "code",
+        "value": "c"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "inline_extension",
+        "name": "x.w",
+        "version": "1",
+        "children": [],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "`a"
+        }
+       },
+       {
+        "type": "code",
+        "value": "c"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word x"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "f`c`\nf`c`\nf`c`\nf`c`\nf`c`\nf`c`\nf`c`\nf`c`\nf`c`\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word x\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/3"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/6"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/9"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/12"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/15"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/18"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/21"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/24"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
