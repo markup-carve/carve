@@ -500,6 +500,49 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8961",
+   "clauses": [
+    "C2-W-040",
+    "C2-W-117"
+   ],
+   "why": "C2-W-040: Any other title that holds a line break and a label that holds a closing bracket or a line break have no spelling on an opener (C2-B-117, C2-B-119): the writer leaves that field out and reports `field-unspellable` for it. C2-W-117: No such loss is silent.",
+   "summary": "the title of a code fence that ends with a hard break is left out",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "code_block",
+      "syntax": "php",
+      "title": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "hard_break"
+       }
+      ],
+      "value": "a\n"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "```php\na\n```\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/title",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
