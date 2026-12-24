@@ -713,6 +713,57 @@
     "html": "<p>x^[[<img src=\"u\" alt=\"[^] %% \">\n![[^][^]</p>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8737",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link.",
+   "summary": "percent signs directly before the closing bracket stay in the alt text of an image with an empty destination (#8580)",
+   "kind": "render",
+   "input": "^[![[^] %%]()",
+   "options": {},
+   "expected": {
+    "html": "<p>^[<img src=\"\" alt=\"[^] %%\"></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8738",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-089"
+   ],
+   "why": "C2-I-074: Its alt text is the source of the bracket content, not parsed, except that a backslash before an ASCII punctuation character is removed (C2-I-010). C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text and `[^1](u)` is a link.",
+   "summary": "an image with an empty destination and percent signs in its alt text is one node behind the text of an unclosed note (#8579)",
+   "kind": "parse",
+   "input": "^[![[^] %%]()",
+   "options": {},
+   "expected": {
+    "tree": {
+     "type": "document",
+     "astVersion": "3.0",
+     "children": [
+      {
+       "type": "paragraph",
+       "children": [
+        {
+         "type": "text",
+         "value": "^["
+        },
+        {
+         "type": "image",
+         "src": "",
+         "alt": "[^] %%"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "from": []
   }
  ]
 }
