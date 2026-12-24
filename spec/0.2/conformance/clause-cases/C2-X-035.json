@@ -833,6 +833,14 @@
         "props": {
          "value": "nope"
         },
+        "slots": {
+         "value": [
+          {
+           "type": "text",
+           "value": "nope"
+          }
+         ]
+        },
         "fallback": [
          {
           "type": "text",
@@ -853,6 +861,14 @@
         "children": [],
         "props": {
          "value": "nope"
+        },
+        "slots": {
+         "value": [
+          {
+           "type": "text",
+           "value": "nope"
+          }
+         ]
         },
         "fallback": [
          {
