@@ -662,6 +662,17 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9068",
+   "clauses": ["C2-W-069", "C2-I-048", "C2-I-055"],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written",
+   "summary": "a strong keeps its braces around a key that holds a braced strong and ends in the mark (carve-rs#6144)",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "strong", "children": [{"type": "abbreviation", "namespace": "abbr", "key": "x{*abc*}b*", "lang": "fr"}]}]}]},
+   "options": {},
+   "expected": {"carve": "{*x{*abc*}b*{:fr}*}\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/0", "channel": "render-loss"}], "diagnosticsComplete": true},
+   "from": []
   }
  ]
 }

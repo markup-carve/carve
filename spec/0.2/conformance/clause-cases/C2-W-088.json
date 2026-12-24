@@ -12796,6 +12796,28 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9066",
+   "clauses": ["C2-W-088"],
+   "why": "C2-W-088: it runs for a group that still does not read back after the authored-block fallback",
+   "summary": "an authored block with a caret bracket behind an escaped note opener keeps its blank (carve-rs#6208)",
+   "kind": "format",
+   "input": "\\^[a [^ *b*](/u) [^[b]](/u)\n",
+   "options": {},
+   "expected": {"carve": "\\^[a [^ *b*](/u) [^[b]](/u)\n", "diagnostics": [], "diagnosticsComplete": true},
+   "from": []
+  },
+  {
+   "id": "CC-9067",
+   "clauses": ["C2-W-088", "C2-W-146"],
+   "why": "C2-W-088: it runs for a group that still does not read back after the authored-block fallback",
+   "summary": "a restored block that starts with a pipe takes no backslash on it (carve-rs#6208)",
+   "kind": "format",
+   "input": "| \\^[ [^[%%]](/u) *t*\n",
+   "options": {},
+   "expected": {"carve": "| \\^[ [^[%%]](/u) *t*\n", "diagnostics": [], "diagnosticsComplete": true},
+   "from": []
   }
  ]
 }

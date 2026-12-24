@@ -3460,6 +3460,17 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9071",
+   "clauses": ["C2-W-117"],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a strong that holds only an empty text is left out, since its delimiters alone are text",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "a"}, {"type": "strong", "children": [{"type": "text", "value": ""}]}, {"type": "text", "value": "b"}]}]},
+   "options": {},
+   "expected": {"carve": "ab\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/1", "channel": "render-loss"}], "diagnosticsComplete": true},
+   "from": []
   }
  ]
 }

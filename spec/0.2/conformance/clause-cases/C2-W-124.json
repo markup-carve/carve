@@ -746,6 +746,17 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9072",
+   "clauses": ["C2-W-124", "C2-W-117"],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "a div title that holds only an empty text reports the text, since an empty title reads back",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "div", "title": [{"type": "text", "value": ""}], "children": [{"type": "paragraph", "children": [{"type": "text", "value": "a"}]}]}]},
+   "options": {},
+   "expected": {"carve": "::: \"\"\na\n:::\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/title/0", "channel": "render-loss"}], "diagnosticsComplete": true},
+   "from": []
   }
  ]
 }
