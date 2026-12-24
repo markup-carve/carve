@@ -119,6 +119,22 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9016",
+   "clauses": [
+    "C2-W-033",
+    "C2-B-024"
+   ],
+   "why": "C2-W-033: Every fence, div and comment block is written with its closer, also when the source left it unclosed, except the fence of C2-W-123.",
+   "summary": "a div over two groups of quotes with lazy lines takes its closer (carve#8716)",
+   "kind": "format",
+   "input": "::::: foo\n> - [\n- ][]\n> - [\n- ][]\n",
+   "options": {},
+   "expected": {
+    "carve": "::: foo\n> - [\n- ][]\n> - [\n- ][]\n:::\n"
+   },
+   "from": []
   }
  ]
 }

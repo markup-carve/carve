@@ -12369,6 +12369,382 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9037",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "a brace of another sort in front of the reported ones stays bare (carve#8709)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "{=x {t {t {=x {=x {=x {=x {=x {=x "
+         },
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ],
+          "type": "strong"
+         },
+         {
+          "type": "text",
+          "value": " {=x {=x {=x z"
+         }
+        ],
+        "type": "highlight"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "{=\\{=x {t \\{t \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x *a* \\{=x \\{=x \\{=x z=}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9038",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "the first brace of another sort stays bare between the reported ones (carve#8709)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "{=x {=x {=x {=x {=x {=x "
+         },
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ],
+          "type": "superscript"
+         },
+         {
+          "type": "text",
+          "value": " {=x {=x {=x {^a {^a {=x {=x {=x {=x {=x {=x z"
+         }
+        ],
+        "type": "highlight"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "{=\\{=x \\{=x \\{=x \\{=x \\{=x \\{=x {^a^} \\{=x \\{=x \\{=x {^a \\{^a \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x z=}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9039",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "a bracket that no round asks for stays bare in a run of brackets (carve#8702)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "type": "text",
+        "value": "[[^[[[^[[[^[[[^[[[^[*/}^[x]"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\[\\[^\\[[\\[^\\[[\\[^\\[[\\[^\\[[\\[^\\[*/}^\\[x]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9040",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block",
+   "summary": "the kind of a reported bracket takes the caret label at the end of the same link (carve-js#6839)",
+   "kind": "format",
+   "input": "[\\[x[^](u)\n",
+   "options": {},
+   "expected": {
+    "carve": "[\\[x\\[^](u)\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9041",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block",
+   "summary": "the kind of a reported bracket takes the caret label of another link in the block (carve-js#6839)",
+   "kind": "format",
+   "input": "[\\[x](u) [y[^](u)\n",
+   "options": {},
+   "expected": {
+    "carve": "[\\[x](u) [y\\[^](u)\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8989",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "the rounds of one paragraph leave a brace bare that the other paragraph has asked for (carve#8709)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "{=x {_u {=x {^a {^a {=x {=x {=x {=x {=x {=x {=x {=x {=x z"
+           }
+          ],
+          "type": "highlight"
+         }
+        ],
+        "type": "paragraph"
+       },
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "{^a {^a {^a {^a {^a {^a {^a {=x {^a {^a {^a {^a {^a {^a z"
+           }
+          ],
+          "type": "superscript"
+         }
+        ],
+        "type": "paragraph"
+       }
+      ],
+      "type": "block_quote"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "> {=\\{=x {_u \\{=x {^a \\{^a \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x z=}\n>\n> {^\\{^a \\{^a \\{^a \\{^a \\{^a \\{^a \\{^a \\{=x \\{^a \\{^a \\{^a \\{^a \\{^a \\{^a z^}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9042",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "the first of two braces before a letter stays bare between braces that take the backslash (carve#8709)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "{=x {t {t {=x {=x {=x {=x {=x {=x "
+         },
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ],
+          "type": "strong"
+         },
+         {
+          "type": "text",
+          "value": " {=x {=x {=x z"
+         }
+        ],
+        "type": "highlight"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "{=\\{=x {t \\{t \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x *a* \\{=x \\{=x \\{=x z=}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9043",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "the first of two superscript braces stays bare between braces that take the backslash (carve#8709)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "{=x {=x {=x {=x {=x {=x "
+         },
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ],
+          "type": "superscript"
+         },
+         {
+          "type": "text",
+          "value": " {=x {=x {=x {^a {^a {=x {=x {=x {=x {=x {=x z"
+         }
+        ],
+        "type": "highlight"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "{=\\{=x \\{=x \\{=x \\{=x \\{=x \\{=x {^a^} \\{=x \\{=x \\{=x {^a \\{^a \\{=x \\{=x \\{=x \\{=x \\{=x \\{=x z=}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9017",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-067",
+    "C2-W-117"
+   ],
+   "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
+   "summary": "the text of a description list that no term opens keeps its escapes (carve#8716)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": ""
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "*b*"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ": \\*b*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
