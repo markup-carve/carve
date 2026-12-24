@@ -505,6 +505,57 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8776",
+   "clauses": [
+    "C2-M-122",
+    "C2-M-124"
+   ],
+   "why": "C2-M-122: A side with any other value gets no break and keeps its declarations.",
+   "summary": "an <hr> whose last declaration gives no break stays a plain thematic break",
+   "kind": "import",
+   "html": "<p>One</p><hr style=\"break-before:page;break-before:auto\"><p>Two</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "keyValues": [
+        [
+         "style",
+         "break-before:page;break-before:auto"
+        ]
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ]
+     }
+    ],
+    "carve": "One\n\n{style=break-before:page;break-before:auto}\n***\n\nTwo\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

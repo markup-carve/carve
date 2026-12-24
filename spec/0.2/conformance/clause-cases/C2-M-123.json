@@ -285,6 +285,89 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8777",
+   "clauses": [
+    "C2-M-123",
+    "C2-M-124"
+   ],
+   "why": "C2-M-123: In every other place, as in a paragraph with other content, a table cell or a figure, the pass changes nothing",
+   "summary": "a cell with a paragraph that holds only the page break <br> gives no page break",
+   "kind": "import",
+   "html": "<table><tr><td>a</td><td><p><br style=\"page-break-before:always\"></p></td></tr></table>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "table",
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": []
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ]
+     }
+    ],
+    "carve": "| a | |\n",
+    "diagnostics": [
+     {
+      "code": "import-whitespace-normalized",
+      "foreignType": "br"
+     },
+     {
+      "code": "import-attribute-dropped",
+      "foreignType": "br"
+     },
+     {
+      "code": "import-structure-repaired",
+      "foreignType": "td"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

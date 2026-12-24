@@ -351,6 +351,53 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8775",
+   "clauses": [
+    "C2-M-124"
+   ],
+   "why": "C2-M-124: An `<hr>` that is a break counts as one on each side its declarations name, and the other break is the one not written.",
+   "summary": "an <hr> that is a break replaces the break of the element beside it",
+   "kind": "import",
+   "html": "<p style=\"break-after:page\">One</p><hr style=\"break-before:page;break-after:page\"><p style=\"break-before:page\">Two</p>",
+   "options": {
+    "adapter": "word"
+   },
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "One"
+       }
+      ]
+     },
+     {
+      "type": "thematic_break",
+      "attrs": {
+       "classes": [
+        "page-break"
+       ]
+      }
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "Two"
+       }
+      ]
+     }
+    ],
+    "carve": "One\n\n{.page-break}\n***\n\nTwo\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

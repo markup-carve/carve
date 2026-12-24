@@ -1579,6 +1579,8 @@ Changed in 0.2: 0.1 accepted the same adapter names and normalized editor markup
 
 ### The page pass of `word` and `google-docs`
 
+No engine release up to 0.2.3 has this pass, and the example below shows the specified result.
+
 A word processor writes a page break as CSS, often on an empty `<br>`. After the note pass, the page pass turns it into a thematic break with the class `page-break`:
 
 - `page-break-before: always` and `break-before: page` put the page break in front of the element, `page-break-after: always` and `break-after: page` behind it. The declaration is removed, and other declarations stay.
