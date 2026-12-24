@@ -2,7 +2,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/markup-carve/carve/ci.yml?branch=main&label=CI)](https://github.com/markup-carve/carve/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/markup-carve/carve)](https://github.com/markup-carve/carve/releases/latest)
-[![License](https://img.shields.io/github/license/markup-carve/carve)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Carve is a lightweight markup language for documents and the web. Its file extension is `.crv`.
 
