@@ -924,6 +924,22 @@
     "html": "<p>x ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx <img src=\"u\" alt=\"a %% ]\ny ![b %% ]\n\"></p>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8871",
+   "clauses": [
+    "C2-I-074",
+    "C2-I-024"
+   ],
+   "why": "C2-I-074: The leftmost one that stands in the alt text of no image is a line comment (C2-I-024), and the content is read again with that comment in place, until each one that is left stands in the alt text of an image.",
+   "summary": "an image over two lines with percent signs forms behind an image opener that never closes and 60 pairs of lines with comments (#8652)",
+   "kind": "render",
+   "input": "x ![\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![ %% ]\ny ]\nx ![a %% [\ny %% ](u)\n",
+   "options": {},
+   "expected": {
+    "html": "<p>x ![\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx ![\ny ]\nx <img src=\"u\" alt=\"a %% [\ny %% \"></p>"
+   },
+   "from": []
   }
  ]
 }
