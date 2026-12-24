@@ -36,6 +36,30 @@
    "html": "<template data-carve-snippets>{$v}: X</template>\n<p data-carve-snippet=\"1:block:$v\">X</p>"
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-8803",
+   "clauses": [
+    "C2-H-215",
+    "C2-X-085"
+   ],
+   "why": "C2-H-215: With `roundtrip` on, each expanded snippet use carries `data-carve-snippet` with the value `N:MODE:$NAME`",
+   "summary": "a snippet use in the slot of a claimed term keeps its carrier with roundtrip (carve-rs#6205)",
+   "kind": "render",
+   "input": "{$s}: API\n\nSee :term[{{ $s }}].\n",
+   "options": {
+    "extensions": [
+     "carve.term"
+    ],
+    "renderers": {
+     "carve.term": "standard"
+    },
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<template data-carve-snippets>{$s}: API</template>\n<p>See <span class=\"term\"><span data-carve-snippet=\"1:inline:$s\">API</span></span>.</p>"
+   },
+   "from": []
+  }
  ]
 }
