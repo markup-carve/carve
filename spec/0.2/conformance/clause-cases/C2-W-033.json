@@ -19,6 +19,60 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8850",
+   "clauses": [
+    "C2-W-033",
+    "C2-W-088"
+   ],
+   "why": "C2-W-033: Every fence, div and comment block is written with its closer, also when the source left it unclosed, except the fence of C2-W-123.",
+   "summary": "two nested divs around a restored lazy line keep canonical fences (carve-js#6815)",
+   "kind": "format",
+   "input": "::: foo\n::: bar\n> - [\n- ][]\n",
+   "options": {},
+   "expected": {
+    "carve": ":::: foo\n::: bar\n> - [\n- ][]\n:::\n::::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8851",
+   "clauses": [
+    "C2-W-033",
+    "C2-W-088"
+   ],
+   "why": "C2-W-033: Every fence, div and comment block is written with its closer, also when the source left it unclosed, except the fence of C2-W-123.",
+   "summary": "an opener of five colons around a restored lazy line (carve-js#6815)",
+   "kind": "format",
+   "input": "::::: foo\n> - [\n- ][]\n",
+   "options": {},
+   "expected": {
+    "carve": "::: foo\n> - [\n- ][]\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8852",
+   "clauses": [
+    "C2-W-033",
+    "C2-W-088"
+   ],
+   "why": "C2-W-033: Every fence, div and comment block is written with its closer, also when the source left it unclosed, except the fence of C2-W-123.",
+   "summary": "an empty div below a restored lazy line keeps its own closer (carve-js#6815)",
+   "kind": "format",
+   "input": "::::\n> - [\n- ][]\n\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::::\n> - [\n- ][]\n\n:::\n\n:::\n::::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
