@@ -16,6 +16,57 @@
    "html": "<p>X</p>"
   },
   "from": []
+ },
+  {
+  "id": "CC-8940",
+  "clauses": [
+   "C2-N-091",
+   "C2-X-061"
+  ],
+  "why": "C2-N-091: A use that passes all four is replaced by a copy of the definition's inline children, and the walk goes on inside the copy, so a use in a copy is expanded when the walk reaches it and charged then.",
+  "summary": "a code block keeps its claim behind a caption with a snippet that holds the same directive (carve-php#7783)",
+  "kind": "render",
+  "input": "{$s}: :x[a]\n\n```mermaid\ngraph\n```\n^ {{ $s }}\n\n```mermaid\ngraph\n```\n^ :x[a]\n",
+  "options": {
+   "extensions": [
+    "carve.fencedRender.mermaid"
+   ],
+   "renderers": {
+    "carve.fencedRender.mermaid": "standard"
+   }
+  },
+  "expected": {
+   "html": "<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption><span class=\"ext-x\">a</span></figcaption>\n</figure>\n<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption><span class=\"ext-x\">a</span></figcaption>\n</figure>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-8941",
+  "clauses": [
+   "C2-N-091",
+   "C2-X-082",
+   "C2-X-072"
+  ],
+  "why": "C2-N-091: A use that passes all four is replaced by a copy of the definition's inline children, and the walk goes on inside the copy, so a use in a copy is expanded when the walk reaches it and charged then.",
+  "summary": "a wiki link in an index entry copied from a snippet into the caption of a claimed code block reads as one written there (carve#8682)",
+  "kind": "render",
+  "input": "{$s}: :index[:wiki[P|*T*]]\n\n```mermaid\ngraph\n```\n^ Cap {{ $s }} z\n\n```mermaid\ngraph\n```\n^ Cap :index[:wiki[P|*T*]] z\n",
+  "options": {
+   "extensions": [
+    "carve.fencedRender.mermaid",
+    "carve.indexTerm",
+    "carve.wiki"
+   ],
+   "renderers": {
+    "carve.fencedRender.mermaid": "standard",
+    "carve.indexTerm": "standard",
+    "carve.wiki": "standard"
+   }
+  },
+  "expected": {
+   "html": "<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption>Cap <span class=\"ext-index\"><span class=\"ext-wiki\">P|<strong>T</strong></span></span> z</figcaption>\n</figure>\n<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">graph</pre>\n  <figcaption>Cap <span class=\"ext-index\"><span class=\"ext-wiki\">P|<strong>T</strong></span></span> z</figcaption>\n</figure>"
+  },
+  "from": []
  }
  ]
 }

@@ -531,6 +531,120 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8934",
+   "clauses": [
+    "C2-W-138",
+    "C2-H-116"
+   ],
+   "why": "C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "a dropped reserved attribute is located at the attribute and not at its name in the content (carve-js#6826)",
+   "kind": "render",
+   "input": ":spoiler[data-marker]{data-marker=x}\n",
+   "options": {
+    "extensions": [
+     "carve.spoiler"
+    ],
+    "renderers": {
+     "carve.spoiler": "standard"
+    }
+   },
+   "expected": {
+    "html": "<p><span class=\"spoiler\">data-marker</span></p>",
+    "diagnostics": [
+     {
+      "code": "carrier-attribute-dropped",
+      "path": "/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 22,
+       "endOffset": 35
+      }
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8935",
+   "clauses": [
+    "C2-W-138",
+    "C2-H-116"
+   ],
+   "why": "C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "two dropped reserved attributes are each located at their key and value (carve-js#6826)",
+   "kind": "render",
+   "input": ":spoiler[a]{data-marker=\"x\" data-carve-raw=y}\n",
+   "options": {
+    "extensions": [
+     "carve.spoiler"
+    ],
+    "renderers": {
+     "carve.spoiler": "standard"
+    }
+   },
+   "expected": {
+    "html": "<p><span class=\"spoiler\">a</span></p>",
+    "diagnostics": [
+     {
+      "code": "carrier-attribute-dropped",
+      "path": "/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 12,
+       "endOffset": 27
+      }
+     },
+     {
+      "code": "carrier-attribute-dropped",
+      "path": "/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 28,
+       "endOffset": 44
+      }
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8936",
+   "clauses": [
+    "C2-W-138",
+    "C2-H-116"
+   ],
+   "why": "C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "summary": "a dropped reserved attribute behind code is not located in the equal text of the code (carve-js#6826)",
+   "kind": "render",
+   "input": "`{data-marker=x}`{data-marker=x}\n",
+   "options": {},
+   "expected": {
+    "html": "<p><code>{data-marker=x}</code></p>",
+    "diagnostics": [
+     {
+      "code": "carrier-attribute-dropped",
+      "path": "/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning",
+      "range": {
+       "startOffset": 18,
+       "endOffset": 31
+      }
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
