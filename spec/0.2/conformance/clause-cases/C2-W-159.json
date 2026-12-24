@@ -103,7 +103,7 @@
    "C2-W-159",
    "C2-W-088"
   ],
-  "why": "C2-W-159: `}: ` and its children as the inline content of that line ... A line break in its children is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`. C2-W-088: Text written from the tree rather than verbatim reference text (C2-W-075) takes one ordered escape procedure",
+  "why": "C2-W-159: `}: ` and its children as the inline content of that line ... Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`. C2-W-088: Text written from the tree rather than verbatim reference text (C2-W-075) takes one ordered escape procedure",
   "summary": "a bracket in a snippet definition's text is escaped and written without a loss (carve#7847)",
   "kind": "write",
   "tree": {
@@ -173,6 +173,220 @@
    "diagnosticsComplete": true
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-8829",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-079",
+    "C2-I-102",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "a hard break at the end of a supplied snippet value is a backslash, without a loss (carve#8655)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "hard_break"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{$v}: a\\\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8830",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-079",
+    "C2-I-102",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "a supplied snippet value of one hard break is one backslash, without a loss (carve#8655)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "hard_break"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{$v}: \\\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8831",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-079",
+    "C2-I-102",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "formatting keeps a hard break at the end of a snippet value (carve#8655)",
+   "kind": "format",
+   "input": "{$v}: a\\\n",
+   "options": {},
+   "expected": {
+    "carve": "{$v}: a\\\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8832",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-079",
+    "C2-I-102",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "formatting a snippet value of one hard break drops the space behind the backslash (carve#8655)",
+   "kind": "format",
+   "input": "{$v}: \\ \n",
+   "options": {},
+   "expected": {
+    "carve": "{$v}: \\\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8833",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-079",
+    "C2-I-102",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "a snippet value that ends in a hard break takes a blank line before the paragraph directly below (carve#8655)",
+   "kind": "format",
+   "input": "{$v}: a\\\nb\n",
+   "options": {},
+   "expected": {
+    "carve": "{$v}: a\\\n\nb\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8834",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-079",
+    "C2-I-102",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "a hard break with content behind it in a snippet value is one space and a loss (carve#8655)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "hard_break"
+       },
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{$v}: a b\n",
+    "diagnostics": [
+     "structure-unspellable"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8835",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-079",
+    "C2-I-102",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "a soft break at the end of a snippet value is not written and is a loss (carve#8655)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "soft_break"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{$v}: a\n",
+    "diagnostics": [
+     "structure-unspellable"
+    ]
+   },
+   "from": []
+  }
  ]
 }

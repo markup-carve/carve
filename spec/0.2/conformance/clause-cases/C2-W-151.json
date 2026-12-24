@@ -526,6 +526,198 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8822",
+   "clauses": [
+    "C2-W-151",
+    "C2-W-022",
+    "C2-A-175"
+   ],
+   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), does not count as something behind them. The spaces and tabs before it are dropped where its content writes nothing between them and the line ending, those at the end of its own content are dropped where the line ends there, and dropping them is no loss. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
+   "summary": "a blank before lost small caps that hold a soft break is dropped, and only the small caps are reported (carve#8641)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b "
+       },
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "soft_break"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "b\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8823",
+   "clauses": [
+    "C2-W-151",
+    "C2-W-022",
+    "C2-A-175"
+   ],
+   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), does not count as something behind them. The spaces and tabs before it are dropped where its content writes nothing between them and the line ending, those at the end of its own content are dropped where the line ends there, and dropping them is no loss. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
+   "summary": "a blank before empty lost small caps at the end of a paragraph is dropped (carve#8641)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b "
+       },
+       {
+        "type": "small_caps",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "b\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8824",
+   "clauses": [
+    "C2-W-151",
+    "C2-W-022",
+    "C2-A-175"
+   ],
+   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), does not count as something behind them. The spaces and tabs before it are dropped where its content writes nothing between them and the line ending, those at the end of its own content are dropped where the line ends there, and dropping them is no loss. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
+   "summary": "a blank before empty lost small caps and an empty text is dropped (carve#8641)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b "
+       },
+       {
+        "type": "small_caps",
+        "children": []
+       },
+       {
+        "type": "text",
+        "value": ""
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "b\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8825",
+   "clauses": [
+    "C2-W-151",
+    "C2-W-022",
+    "C2-A-175"
+   ],
+   "why": "C2-W-151: A wrapper that is not written, such as `small_caps` (C2-A-175), does not count as something behind them. The spaces and tabs before it are dropped where its content writes nothing between them and the line ending, those at the end of its own content are dropped where the line ends there, and dropping them is no loss. C2-W-022: No space or tab is written at the end of a line outside verbatim content",
+   "summary": "a blank at the end of lost small caps before a soft break is dropped (carve#8641)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "text",
+          "value": "b "
+         }
+        ]
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "b\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
