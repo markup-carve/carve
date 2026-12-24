@@ -39,7 +39,7 @@
       "forYou": "`***` is the only thematic break in 0.2. A line of hyphens or underscores that was a break in 0.1 is read as text, and hyphen runs in text follow the dash rule. A few smart quotes open or close differently, and an arrow or comparison run that 0.1 read differently is written as the characters 0.1 wrote.",
       "todo": "run `carve upgrade --check`, then `--write`: it rewrites the breaks to `***` and respells the affected quotes. Nothing on this page needs a decision by hand.",
       "summary": "`***` is the only thematic break; hyphen runs follow the dash rule, and smart quotes follow one opening rule.",
-      "why": "A line of hyphens could be a thematic break, a heading underline or text in 0.1. 0.2 has one break spelling, `***`, so a hyphen run is read by the dash rule alone ([technical rationale](./technical-rationale#reduce-punctuation-collisions), C2-B-159, C2-I-111). Smart quotes follow one opening rule (C2-I-104).",
+      "why": "A line of hyphens could be a thematic break, a heading underline or text in 0.1. 0.2 has one break spelling, `***`, so a hyphen run is read by the dash rule alone ([technical rationale](./technical-rationale#reduce-punctuation-collisions), C2-B-159, C2-I-111). Smart quotes follow one opening rule (C2-I-104): behind `:` or `=` a quote closes before whitespace, closing punctuation or the end of the content, so `\"Note:\"` ends in a closing quote.",
       "rows": ["U-044", "U-045", "U-046", "U-071", "U-190", "U-233", "U-363", "U-375", "U-431", "U-450"]
     },
     {

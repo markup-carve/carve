@@ -27,9 +27,9 @@
     "split": 9
   },
   "allowed": {
-    "js": 23,
-    "php": 2633,
-    "rs": 2639
+    "js": 26,
+    "php": 2636,
+    "rs": 2642
   },
   "pending": {
     "js": [
@@ -49,11 +49,21 @@
       "format/pack/inline-01.json/inline-e6745c45c974",
       "import/pack/guards-01.json/guards-204ff6c33b47/rendered-html",
       "import/pack/inline-01.json/inline-419601d8ce55/rendered-html",
-      "import/pack/inline-01.json/inline-942c657582d4/rendered-html"
+      "import/pack/inline-01.json/inline-942c657582d4/rendered-html",
+      "export-ansi/pack/attributes-01.json/attributes-326d7931cabd",
+      "export-markdown/pack/attributes-01.json/attributes-326d7931cabd",
+      "export-plain/pack/attributes-01.json/attributes-326d7931cabd"
     ],
-    "php": [],
+    "php": [
+      "export-ansi/pack/attributes-01.json/attributes-326d7931cabd",
+      "export-markdown/pack/attributes-01.json/attributes-326d7931cabd",
+      "export-plain/pack/attributes-01.json/attributes-326d7931cabd"
+    ],
     "rs": [
-      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html"
+      "import/pack/inline-01.json/inline-bbc7211d3bae/rendered-html",
+      "export-ansi/pack/attributes-01.json/attributes-326d7931cabd",
+      "export-markdown/pack/attributes-01.json/attributes-326d7931cabd",
+      "export-plain/pack/attributes-01.json/attributes-326d7931cabd"
     ]
   },
   "sample": 2000,

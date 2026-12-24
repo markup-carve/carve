@@ -1535,3 +1535,7 @@ CC-8913 and CC-8914 pin the nested shapes of [#8666](https://github.com/markup-c
 ## Engine gaps for the range of a dropped attribute, copies in a claimed caption and a deep heading in a diff
 
 CC-8934 to CC-8936 pin the range of a dropped reserved attribute ([carve-js#6826](https://github.com/markup-carve/carve-js/issues/6826)). CC-8940 pins the claim of a code block behind a caption with a snippet ([carve-php#7783](https://github.com/markup-carve/carve-php/issues/7783)). CC-8941 and DR-047 pin points 4 and 3 of [#8682](https://github.com/markup-carve/carve/issues/8682). DR-048 keeps the layout of an empty div with the attributes of such a heading. The ticket lists the engines that still differ.
+
+## Engine gaps for a quote behind a colon or an equals sign
+
+CC-8980 to CC-8988 pin the ruling on [#8728](https://github.com/markup-carve/carve/issues/8728) for C2-I-104, and `tree-typography.json` has a case for the same rule in the call of C2-T-061. carve-js `6395cb41`, carve-php `3adda712` and carve-rs `9c4e1f1e` differ in CC-8980 to CC-8982, CC-8987 and CC-8988 and in the tree case. The ticket lists the engines that still differ.

@@ -100,7 +100,7 @@ A note.<a id="fnref1" href="#fn1" role="doc-noteref"><sup>1</sup></a> An <span c
 | `\ ` (backslash, space) mid-line | no-break space | |
 | `` `<small>fine print</small>`{=html} `` | raw inline HTML | written only when your site or tool allows raw HTML, else shown as text; for a line break use `\` at the end of the line |
 
-Every run of two or more hyphens becomes a dash, also in front of a word: write a command-line flag in a code span, `` `--verbose` ``, or escape it, `-\-verbose`. Straight quotes become curly quotes from their neighbors; type the curly character where the guess is wrong. Your site or tool can turn smart typography off.
+Every run of two or more hyphens becomes a dash, also in front of a word: write a command-line flag in a code span, `` `--verbose` ``, or escape it, `-\-verbose`. Straight quotes become curly quotes from their neighbors: `"Note:"` ends in a closing quote and `key:"value"` opens one. Type the curly character where the guess is wrong. Your site or tool can turn smart typography off.
 
 ## Blocks
 

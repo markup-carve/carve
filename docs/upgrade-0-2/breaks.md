@@ -12,7 +12,7 @@ description: "Upgrading from 0.1: *** is the only thematic break; hyphen runs fo
 **What to do:** Run `carve upgrade --check`, then `--write`: it rewrites the breaks to `***` and respells the affected quotes. Nothing on this page needs a decision by hand.
 :::
 
-A line of hyphens could be a thematic break, a heading underline or text in 0.1. 0.2 has one break spelling, `***`, so a hyphen run is read by the dash rule alone ([technical rationale](../technical-rationale#reduce-punctuation-collisions)). Smart quotes follow one opening rule.
+A line of hyphens could be a thematic break, a heading underline or text in 0.1. 0.2 has one break spelling, `***`, so a hyphen run is read by the dash rule alone ([technical rationale](../technical-rationale#reduce-punctuation-collisions)). Smart quotes follow one opening rule: behind `:` or `=` a quote closes before whitespace, closing punctuation or the end of the content, so `"Note:"` ends in a closing quote.
 
 <small>Spec: C2-B-159, C2-I-111, C2-I-104</small>
 

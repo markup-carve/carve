@@ -790,6 +790,20 @@ The opener of a code fence, and of a div with a name or with none, may end with 
 
 Where the old output is meant, delete the attribute block.
 
+### Ruling of 24 December 2026: a quote behind a colon or an equals sign can close
+
+0.1 and the engines up to 0.2.3 opened every straight quote behind `:` or `=`, so `"Note:"` ended in an opening glyph. Now the quote closes when whitespace, a hard break, the end of the content, a closing mark or bracket, or one of `.` `,` `;` `:` `!` `?` `)` `]` follows it directly (C2-I-104). Otherwise it opens as before. **SILENT**
+
+| You write | 0.1 and up to 0.2.3 | Now |
+| --- | --- | --- |
+| `"Note:" before` | `“Note:“ before` | `“Note:” before` |
+| `"Note:", he said` | `“Note:“, he said` | `“Note:”, he said` |
+| `("Tip:")` | `(“Tip:“)` | `(“Tip:”)` |
+| `key:"value"`, `a="b"` | `key:“value”`, `a=“b”` | unchanged |
+| `'He said "Note:"'` | `‘He said “Note:“‘` | unchanged; type `”` and `’` at the end |
+
+`smartTypographyTree` follows the same rule (C2-T-061). Where the opening glyph is meant, type `“` or `‘`. `carve upgrade` keeps the 0.1 HTML and writes that glyph into a 0.1 document, `"Note:“`; type `"` again to get the closing quote. Djot import is unchanged: it keeps the glyph Djot gives.
+
 ### Ruling audit of 26 November 2026: lint
 
 The ruling audit of 26 November (#6812, group 6) settles four lint points for 0.2.0:

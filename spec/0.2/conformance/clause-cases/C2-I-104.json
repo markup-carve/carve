@@ -174,6 +174,560 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8980",
+   "clauses": [
+    "C2-I-104"
+   ],
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "summary": "a quote behind a colon closes before a space",
+   "input": "\"Note:\" before\n",
+   "options": {},
+   "expected": {
+    "html": "<p>“Note:” before</p>",
+    "children": [
+     {
+      "children": [
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "Note:"
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": " before"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8981",
+   "clauses": [
+    "C2-I-104"
+   ],
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "summary": "a quote behind a colon closes before a comma",
+   "input": "\"Note:\", he said\n",
+   "options": {},
+   "expected": {
+    "html": "<p>“Note:”, he said</p>",
+    "children": [
+     {
+      "children": [
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "Note:"
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": ", he said"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8982",
+   "clauses": [
+    "C2-I-104"
+   ],
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "summary": "a quote behind a colon closes before a closing parenthesis",
+   "input": "(\"Tip:\")\n",
+   "options": {},
+   "expected": {
+    "html": "<p>(“Tip:”)</p>",
+    "children": [
+     {
+      "children": [
+       {
+        "type": "text",
+        "value": "("
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "Tip:"
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": ")"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8983",
+   "clauses": [
+    "C2-I-104"
+   ],
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "summary": "a quote behind a colon opens before a word",
+   "input": "key:\"value\"\n",
+   "options": {},
+   "expected": {
+    "html": "<p>key:“value”</p>",
+    "children": [
+     {
+      "children": [
+       {
+        "type": "text",
+        "value": "key:"
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "value"
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8984",
+   "clauses": [
+    "C2-I-104"
+   ],
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "summary": "a quote behind a colon opens before an opening mark",
+   "input": "key:\"*value*\"\n",
+   "options": {},
+   "expected": {
+    "html": "<p>key:“<strong>value</strong>”</p>",
+    "children": [
+     {
+      "children": [
+       {
+        "type": "text",
+        "value": "key:"
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "value"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8985",
+   "clauses": [
+    "C2-I-104"
+   ],
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "summary": "a quote behind a colon opens before an atom",
+   "input": "key:\"`code`\"\n",
+   "options": {},
+   "expected": {
+    "html": "<p>key:“<code>code</code>”</p>",
+    "children": [
+     {
+      "children": [
+       {
+        "type": "text",
+        "value": "key:"
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "code",
+        "value": "code"
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8986",
+   "clauses": [
+    "C2-I-104"
+   ],
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "summary": "a quote behind a colon opens before a straight quote",
+   "input": "'He said \"Note:\"'\n",
+   "options": {},
+   "expected": {
+    "html": "<p>‘He said “Note:“‘</p>",
+    "children": [
+     {
+      "children": [
+       {
+        "glyph": "‘",
+        "kind": "left_single_quote",
+        "source": "'",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "He said "
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "Note:"
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "glyph": "‘",
+        "kind": "left_single_quote",
+        "source": "'",
+        "type": "smart_punctuation"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8987",
+   "clauses": [
+    "C2-I-104"
+   ],
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "summary": "both kinds of quote close behind a colon",
+   "input": "Write \"Note:\" before it, or 'Tip:' instead.\n",
+   "options": {},
+   "expected": {
+    "html": "<p>Write “Note:” before it, or ‘Tip:’ instead.</p>",
+    "children": [
+     {
+      "children": [
+       {
+        "type": "text",
+        "value": "Write "
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "Note:"
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": " before it, or "
+       },
+       {
+        "glyph": "‘",
+        "kind": "left_single_quote",
+        "source": "'",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "Tip:"
+       },
+       {
+        "glyph": "’",
+        "kind": "right_single_quote",
+        "source": "'",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": " instead."
+       }
+      ],
+      "type": "paragraph"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8988",
+   "clauses": [
+    "C2-I-104"
+   ],
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "summary": "a quote behind a colon or an equals sign before a closing mark or bracket, a comment, a no-break space, an opening bracket, a hard break and the end",
+   "input": "*\"a:\"* [\"b=\"](/u) \"c:\"{%n%} \"d=\"\\ e:\"[f](/v)\" \"g:\"\\\n\"h=\"\n",
+   "options": {},
+   "expected": {
+    "html": "<p><strong>“a:”</strong> <a href=\"/u\">“b=”</a> “c:” “d=”&nbsp;e:“<a href=\"/v\">f</a>” “g:”<br>\n“h=”</p>",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "glyph": "“",
+          "kind": "left_double_quote",
+          "source": "\"",
+          "type": "smart_punctuation"
+         },
+         {
+          "type": "text",
+          "value": "a:"
+         },
+         {
+          "glyph": "”",
+          "kind": "right_double_quote",
+          "source": "\"",
+          "type": "smart_punctuation"
+         }
+        ],
+        "type": "strong"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "children": [
+         {
+          "glyph": "“",
+          "kind": "left_double_quote",
+          "source": "\"",
+          "type": "smart_punctuation"
+         },
+         {
+          "type": "text",
+          "value": "b="
+         },
+         {
+          "glyph": "”",
+          "kind": "right_double_quote",
+          "source": "\"",
+          "type": "smart_punctuation"
+         }
+        ],
+        "href": "/u",
+        "type": "link"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "c:"
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "form": "braced",
+        "type": "comment",
+        "value": "n"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "d="
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "non_breaking_space"
+       },
+       {
+        "type": "text",
+        "value": "e:"
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ],
+        "href": "/v",
+        "type": "link"
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "g:"
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "hard_break"
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "h="
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }
