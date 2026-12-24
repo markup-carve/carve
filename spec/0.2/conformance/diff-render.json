@@ -380,6 +380,15 @@
       "after": "====== New\n\nbody\n",
       "options": {"headingShift": 1},
       "expected": {"html": "<section id=\"New\">\n  <div role=\"heading\" aria-level=\"7\"><del class=\"carve-diff\">Old</del><ins class=\"carve-diff\">New</ins></div>\n  <p>body</p>\n</section>"}
+    },
+    {
+      "id": "DR-043",
+      "summary": "a link whose title changed is deleted and inserted as a whole",
+      "clauses": ["C2-H-219", "C2-H-221"],
+      "before": "See [x](/u \"a\").\n",
+      "after": "See [x](/u \"b\").\n",
+      "options": {},
+      "expected": {"html": "<p>See <del class=\"carve-diff\"><a href=\"/u\" title=\"a\">x</a></del><ins class=\"carve-diff\"><a href=\"/u\" title=\"b\">x</a></ins>.</p>"}
     }
   ]
 }
