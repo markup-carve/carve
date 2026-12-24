@@ -291,7 +291,8 @@ function refusalProblems(entry) {
   if (entry.tree && kind !== 'migrate') {
     const isEnvelope = entry.tree.type === undefined && entry.tree.document !== undefined
     const schemaAccepts = validateTree(entry.tree)
-    const found = schemaAccepts ? (isEnvelope ? readerProblems(entry.tree.document, { envelope: entry.tree, annotations: entry.annotations }) : readerProblems(entry.tree, { annotations: entry.annotations })) : []
+    const checks = { annotations: entry.annotations, registered: entry.options?.extensions }
+    const found = schemaAccepts ? (isEnvelope ? readerProblems(entry.tree.document, { envelope: entry.tree, ...checks }) : readerProblems(entry.tree, checks)) : []
     const refused = !schemaAccepts || found.length > 0
     if (refusal?.error === 'CarveTreeError') {
       if (!refused) problems.push('expects a tree refusal, but neither the schema nor a reader check of the gate refuses the tree')
