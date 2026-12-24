@@ -17,6 +17,427 @@
     "carve": "> ```\n> ```\n> %% k\n^ c\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-8785",
+   "clauses": [
+    "C2-W-059",
+    "C2-W-117"
+   ],
+   "why": "C2-W-059: A line comment is one line, so outside a line block each line feed in its value, which only a supplied tree holds, is written as one space, and the writer reports `field-unspellable` at that value (C2-W-117).",
+   "summary": "a line feed in a line comment is written as one space (carve#8620)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "hi\nz"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "A %% hi z\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8786",
+   "clauses": [
+    "C2-W-059",
+    "C2-W-117"
+   ],
+   "why": "C2-W-059: A line comment is one line, so outside a line block each line feed in its value, which only a supplied tree holds, is written as one space, and the writer reports `field-unspellable` at that value (C2-W-117).",
+   "summary": "each of two line feeds in a line comment that a container holds is written as one space (carve#8620)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "comment",
+      "form": "line",
+      "value": "hi\n\nz"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "%% hi  z\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8787",
+   "clauses": [
+    "C2-W-059",
+    "C2-W-117",
+    "C2-W-022"
+   ],
+   "why": "C2-W-059: A line comment is one line, so outside a line block each line feed in its value, which only a supplied tree holds, is written as one space, and the writer reports `field-unspellable` at that value (C2-W-117). C2-W-022: No space or tab is written at the end of a line outside verbatim content",
+   "summary": "a line feed at the end of a line comment leaves no space at the end of the line (carve#8620)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "hi\n"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "A %% hi\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8788",
+   "clauses": [
+    "C2-W-059",
+    "C2-W-117",
+    "C2-W-022"
+   ],
+   "why": "C2-W-059: A line comment is one line, so outside a line block each line feed in its value, which only a supplied tree holds, is written as one space, and the writer reports `field-unspellable` at that value (C2-W-117). C2-W-022: No space or tab is written at the end of a line outside verbatim content",
+   "summary": "a line comment that holds only a line feed is written as its percent signs (carve#8620)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "\n"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "A %%\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8789",
+   "clauses": [
+    "C2-W-059",
+    "C2-W-117"
+   ],
+   "why": "C2-W-059: A line comment is one line, so outside a line block each line feed in its value, which only a supplied tree holds, is written as one space, and the writer reports `field-unspellable` at that value (C2-W-117). ... A `text` node behind the comment that the comment then takes is reported at its own `value`",
+   "summary": "a text behind a line comment that ends in a line feed joins the comment behind one space (carve#8620)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "hi\n"
+       },
+       {
+        "type": "text",
+        "value": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "A %% hi x\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8790",
+   "clauses": [
+    "C2-W-059",
+    "C2-W-117"
+   ],
+   "why": "C2-W-059: A line comment is one line, so outside a line block each line feed in its value, which only a supplied tree holds, is written as one space, and the writer reports `field-unspellable` at that value (C2-W-117). ... A `text` node behind the comment that the comment then takes is reported at its own `value`",
+   "summary": "three texts behind a line comment that ends in a line feed are each reported (carve#8461, carve#8620)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "A"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "hi\n"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "type": "text",
+        "value": " b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "A %% hi    b\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/4/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8791",
+   "clauses": [
+    "C2-W-059",
+    "C2-W-117"
+   ],
+   "why": "C2-W-059: A line comment is one line, so outside a line block each line feed in its value, which only a supplied tree holds, is written as one space, and the writer reports `field-unspellable` at that value (C2-W-117). ... A `text` node behind the comment that the comment then takes is reported at its own `value`",
+   "summary": "percent signs behind a line feed in a line comment stay in its line, and the text behind the soft break survives (carve#8461, carve#8620)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "hi\n%% next"
+       },
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "text",
+        "value": " y"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a %% hi %% nextx y\nz\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8792",
+   "clauses": [
+    "C2-W-059",
+    "C2-W-117"
+   ],
+   "why": "C2-W-059: A line comment is one line, so outside a line block each line feed in its value, which only a supplied tree holds, is written as one space, and the writer reports `field-unspellable` at that value (C2-W-117). ... A `text` node behind the comment that the comment then takes is reported at its own `value`",
+   "summary": "a line comment with a line feed at the start of a heading keeps the heading on one line (carve#8461, carve#8620)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "`a\nb %% c`"
+       },
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "text",
+        "value": " y"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "= %% `a b %% c`x y\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }

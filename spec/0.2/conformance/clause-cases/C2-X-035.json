@@ -895,6 +895,162 @@
     "html": "<p><span dir=\"rtl\">nope</span></p>\n<p><span lang=\"de\" dir=\"rtl\">nope</span></p>"
    },
    "from": []
+  },
+  {
+   "id": "CC-8798",
+   "clauses": [
+    "C2-X-035",
+    "C2-X-057"
+   ],
+   "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... or where a working standard renderer chooses the fallback itself ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... A node with none of these adds no element.",
+   "summary": "a wiki node without a target keeps its attributes on its fallback (carve#8630)",
+   "kind": "render",
+   "input": ":wiki[|x]{.k} :wiki[|x]{:fr} :wiki[|x]\n",
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ],
+    "renderers": {
+     "carve.wiki": "standard"
+    }
+   },
+   "expected": {
+    "html": "<p><span class=\"k\">x</span> <span lang=\"fr\">x</span> x</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8799",
+   "clauses": [
+    "C2-X-035",
+    "C2-X-058"
+   ],
+   "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... or where a working standard renderer chooses the fallback itself ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... A node with none of these adds no element.",
+   "summary": "a citation of a key without an entry keeps its attributes on its fallback (carve#8630)",
+   "kind": "render",
+   "input": ":cite[a]{.k} :cite[a]{:fr} :cite[a]{locator=\"p. 4\"} :cite[a]\n",
+   "options": {
+    "extensions": [
+     "carve.cite"
+    ],
+    "renderers": {
+     "carve.cite": "standard"
+    }
+   },
+   "expected": {
+    "html": "<p><span class=\"k\">a</span> <span lang=\"fr\">a</span> <span locator=\"p. 4\">a</span> a</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8800",
+   "clauses": [
+    "C2-X-035",
+    "C2-X-078"
+   ],
+   "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... or where a working standard renderer chooses the fallback itself ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... A node with none of these adds no element.",
+   "summary": "a list table whose rows cannot be laid out keeps its attributes on its fallback (carve#8630)",
+   "kind": "render",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.listTable",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "rows"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.listTable",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "rows": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "r"
+          }
+         ]
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "k"
+       ]
+      },
+      "lang": "fr"
+     },
+     {
+      "type": "block_extension",
+      "name": "carve.listTable",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "rows": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "value": "r"
+          }
+         ]
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.listTable"
+    ],
+    "renderers": {
+     "carve.listTable": "standard"
+    }
+   },
+   "expected": {
+    "html": "<div class=\"k\" lang=\"fr\">\n  <p>a</p>\n</div>\n<p>a</p>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

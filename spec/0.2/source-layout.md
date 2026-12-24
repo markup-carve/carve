@@ -181,7 +181,7 @@ A writer that starts from a tree with no sidecar, or with a sidecar that lacks a
 
 **C2-L-040** A reference is written from the tree: its text, then `[key]` for the form `full` or `[]` for the form `collapsed`. The form `shortcut` writes only its text in brackets, with no label tail. C2-W-075 spells a key that starts with a caret or an at-sign.
 
-**C2-L-041** The remaining layout is the canonical layout of the Writer document: one blank line between blocks where the tree's `spacing` does not say otherwise, content indented to the content column, a bare `---` for YAML frontmatter, double quotes for a title.
+**C2-L-041** The remaining layout is the canonical layout of the Writer document: one blank line between blocks where the tree's `spacing` does not say otherwise, content indented to the content column or as a footnote body is (C2-W-024), a bare `---` for YAML frontmatter, double quotes for a title.
 
 | Spelling | Default with no fact | With a fact |
 | --- | --- | --- |

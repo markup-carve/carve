@@ -304,6 +304,193 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8793",
+   "clauses": [
+    "C2-W-124",
+    "C2-W-117"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it. A soft break inside a `line` of a line block is written as a line ending, which starts a new line of the block, so the break is that node: the writer reports `structure-unspellable` at it, also where it stands inside small caps, and the text behind it carries no report.",
+   "summary": "a soft break inside a line of a line block is reported at the break (carve#8621)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "z"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\na\nz\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8794",
+   "clauses": [
+    "C2-W-124",
+    "C2-W-117"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it. A soft break inside a `line` of a line block is written as a line ending, which starts a new line of the block, so the break is that node: the writer reports `structure-unspellable` at it, also where it stands inside small caps, and the text behind it carries no report.",
+   "summary": "a soft break in small caps inside a line of a line block is reported with the small caps (carve#8621)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "small_caps",
+          "children": [
+           {
+            "type": "soft_break"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": "z"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\na\nz\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8795",
+   "clauses": [
+    "C2-W-124",
+    "C2-W-117"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it. A soft break inside a `line` of a line block is written as a line ending, which starts a new line of the block, so the break is that node: the writer reports `structure-unspellable` at it, also where it stands inside small caps, and the text behind it carries no report.",
+   "summary": "a carriage return, a lost blank and a soft break in small caps in one line of a line block (carve#8461, carve#8621)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a\r\nb"
+         },
+         {
+          "type": "text",
+          "value": " c "
+         },
+         {
+          "type": "small_caps",
+          "children": [
+           {
+            "type": "soft_break"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": "z"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\na\r\nb c \nz\n:::\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/1/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/2",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/2/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
