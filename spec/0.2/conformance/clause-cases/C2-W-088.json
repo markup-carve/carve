@@ -11481,6 +11481,42 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-8848",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "a link that opens on a bracket of its own label reports the bracket kind (#8458)",
+   "kind": "format",
+   "input": "^[[\\[]()",
+   "options": {},
+   "expected": {
+    "carve": "^\\[[\\[]()\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8849",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-125"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "a link that opens on a bracket of its own label behind a literal backtick (#8458)",
+   "kind": "format",
+   "input": "^[`[\\[x]()",
+   "options": {},
+   "expected": {
+    "carve": "^\\[`[\\[x]()\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
