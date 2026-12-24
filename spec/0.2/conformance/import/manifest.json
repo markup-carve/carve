@@ -2593,7 +2593,6 @@
           "test-gfm-5eebcfcfbb",
           "test-gfm-624531339a",
           "test-gfm-6556f18a42",
-          "test-gfm-662ab9bfd1",
           "test-gfm-6bc91e3a93",
           "test-gfm-6bca31889b",
           "test-gfm-71ea293057",
@@ -2685,14 +2684,7 @@
           "test-gfm-ce950ec423",
           "test-gfm-e742748ce1",
           "test-gfm-f18500f6c5",
-          "test-gfm-f2fa2d0126",
-          "ticket-carve-8604",
-          "ticket-carve-8604-places",
-          "test-gfm-0233ab4105",
-          "test-gfm-3d9afcef27",
-          "test-gfm-5caf2d879f",
-          "test-gfm-f004f76fa3",
-          "test-gfm-f42725d1b9"
+          "test-gfm-f2fa2d0126"
         ],
         "rs": [
           "test-gfm-2db1294593",
@@ -2740,15 +2732,7 @@
           "test-gfm-f18500f6c5",
           "test-gfm-f2fa2d0126",
           "ticket-carve-php-6626",
-          "ticket-carve-8604",
-          "ticket-carve-8604-places",
-          "ticket-carve-js-6793-tags",
-          "test-gfm-0233ab4105",
-          "test-gfm-3d9afcef27",
-          "test-gfm-5caf2d879f",
-          "test-gfm-662ab9bfd1",
-          "test-gfm-f004f76fa3",
-          "test-gfm-f42725d1b9"
+          "ticket-carve-js-6793-tags"
         ]
       },
       "causes": [
@@ -2769,8 +2753,8 @@
           ],
           "fails": {
             "js": 0,
-            "php": 7,
-            "rs": 7
+            "php": 0,
+            "rs": 0
           }
         },
         {
@@ -3485,8 +3469,8 @@
           "tickets": [],
           "fails": {
             "js": 0,
-            "php": 1,
-            "rs": 1
+            "php": 0,
+            "rs": 0
           }
         },
         {
@@ -4044,8 +4028,7 @@
           "shared-import-markdown-angle-autolink-template-7476",
           "test-commonmark-3ced2076f3",
           "test-commonmark-879172c835",
-          "ticket-carve-rs-5377",
-          "ticket-carve-8604-commonmark"
+          "ticket-carve-rs-5377"
         ],
         "rs": [
           "test-commonmark-3896038f78",
@@ -4056,8 +4039,7 @@
           "test-commonmark-47697409d9",
           "test-commonmark-7f9beff535",
           "test-commonmark-879172c835",
-          "ticket-carve-rs-5377",
-          "ticket-carve-8604-commonmark"
+          "ticket-carve-rs-5377"
         ]
       },
       "causes": [
@@ -4072,8 +4054,8 @@
           ],
           "fails": {
             "js": 0,
-            "php": 1,
-            "rs": 1
+            "php": 0,
+            "rs": 0
           }
         },
         {
