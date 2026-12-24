@@ -7,11 +7,11 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
-# `edited` fires on every body edit; only the latest body matters.
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+# No concurrency group: a canceled or replaced run leaves a canceled required
+# check on the pull request. Each run reads the live body instead, so the last
+# run always judges the latest edit.
 
 # Each job below declares timeout-minutes. A job without one inherits GitHub's
 # 360-minute default, so a stalled package mirror or a fallback source build can
@@ -38,5 +38,9 @@ jobs:
           ln -s "$RUNNER_TEMP/deps/node_modules/commonmark" node_modules/commonmark
       - name: Check pull request body
         env:
-          PR_BODY: ${{ github.event.pull_request.body }}
-        run: node scripts/check-pr-closing-keywords.mjs
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          PR_BODY="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.body // ""')"
+          export PR_BODY
+          node scripts/check-pr-closing-keywords.mjs
