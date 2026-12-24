@@ -1086,7 +1086,7 @@
    "C2-H-128",
    "C2-H-116"
   ],
-  "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... An empty `lang` counts, and so does an attribute that the renderer drops (C2-H-017, C2-H-116, C2-H-128): where it drops every one, the element is written with none, as `<div>` or `<span>`. A node with none of these adds no element. C2-H-017: The filter removes attributes and blanks destinations. It never removes an element.",
+  "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... An empty `lang` counts, and so does an attribute that the renderer drops (C2-H-017, C2-H-116, C2-H-128): where it drops every one, the element is written with no authored attribute, as `<div>` or `<span>`. A node with none of these adds no element. C2-H-017: The filter removes attributes and blanks destinations. It never removes an element.",
   "summary": "the fallback of a block extension whose only pair the renderer drops stands in a bare div (carve#8658)",
   "kind": "render",
   "tree": {
@@ -1273,7 +1273,7 @@
    "C2-H-128",
    "C2-H-116"
   ],
-  "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... An empty `lang` counts, and so does an attribute that the renderer drops (C2-H-017, C2-H-116, C2-H-128): where it drops every one, the element is written with none, as `<div>` or `<span>`. A node with none of these adds no element. C2-H-017: The filter removes attributes and blanks destinations. It never removes an element.",
+  "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... An empty `lang` counts, and so does an attribute that the renderer drops (C2-H-017, C2-H-116, C2-H-128): where it drops every one, the element is written with no authored attribute, as `<div>` or `<span>`. A node with none of these adds no element. C2-H-017: The filter removes attributes and blanks destinations. It never removes an element.",
   "summary": "the fallback of an inline extension whose only pair the renderer drops stands in a bare span (carve#8658)",
   "kind": "render",
   "tree": {
@@ -1460,7 +1460,7 @@
    "C2-H-017",
    "C2-H-116"
   ],
-  "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... An empty `lang` counts, and so does an attribute that the renderer drops (C2-H-017, C2-H-116, C2-H-128): where it drops every one, the element is written with none, as `<div>` or `<span>`. A node with none of these adds no element. C2-H-017: The filter removes attributes and blanks destinations. It never removes an element. C2-H-116: An authored attribute with a reserved name is dropped on every element",
+  "why": "C2-X-035: Where the HTML renderer writes the fallback of an extension node that carries attributes (an `id`, a class or a pair, C2-A-032), a `lang` or a `dir` ... it writes the fallback inside a `<div>` for a block extension and a `<span>` for an inline extension ... An empty `lang` counts, and so does an attribute that the renderer drops (C2-H-017, C2-H-116, C2-H-128): where it drops every one, the element is written with no authored attribute, as `<div>` or `<span>`. A node with none of these adds no element. C2-H-017: The filter removes attributes and blanks destinations. It never removes an element. C2-H-116: An authored attribute with a reserved name is dropped on every element",
   "summary": "a wiki node without a target whose only pair is dropped keeps a bare span around its fallback (carve#8658)",
   "kind": "render",
   "input": ":wiki[|x]{onclick=x}\n\n:wiki[|x]{data-marker=x}\n",
