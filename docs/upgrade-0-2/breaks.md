@@ -12,7 +12,7 @@ description: "Upgrading from 0.1: *** is the only thematic break; hyphen runs fo
 **What to do:** Run `carve upgrade --check`, then `--write`: it rewrites the breaks to `***` and respells the affected quotes. Nothing on this page needs a decision by hand.
 :::
 
-A line of hyphens could be a thematic break, a heading underline or text in 0.1. 0.2 has one break spelling, `***`, so a hyphen run is read by the dash rule alone ([technical rationale](../technical-rationale#reduce-punctuation-collisions)). Smart quotes follow one opening rule.
+A line of hyphens could be a thematic break, a heading underline or text in 0.1. 0.2 has one break spelling, `***`, so a hyphen run is read by the dash rule alone ([technical rationale](../technical-rationale#reduce-punctuation-collisions)). Smart quotes follow one opening rule: behind `:` or `=` a quote closes before whitespace, closing punctuation or the end of the content, so `"Note:"` ends in a closing quote.
 
 <small>Spec: C2-B-159, C2-I-111, C2-I-104</small>
 
@@ -192,4 +192,18 @@ a ⇔ b, x >≥ 1
 ```
 :::
 
-**Specification (external):** [upgrade guide, Breaks](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#breaks); [upgrade guide, Inline emphasis and typography](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#inline-emphasis-and-typography); [upgrade guide, Remaining measured source changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#remaining-measured-source-changes); [upgrade guide, Kept and recorded](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#kept-and-recorded); [upgrade guide, Replay gap rulings](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#replay-gap-rulings); [upgrade guide, Upgrade replay rows of 19 November](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#upgrade-replay-rows-of-19-november).
+**U-451** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `"Note:" before`, a straight quote behind `:` or `=` that closes in 0.2
+
+**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+
+::: compare no-render
+<!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
+```crv
+"Note:" before
+```
+```crv
+"Note:“ before
+```
+:::
+
+**Specification (external):** [upgrade guide, Breaks](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#breaks); [upgrade guide, Inline emphasis and typography](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#inline-emphasis-and-typography); [upgrade guide, Remaining measured source changes](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#remaining-measured-source-changes); [upgrade guide, Kept and recorded](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#kept-and-recorded); [upgrade guide, Replay gap rulings](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#replay-gap-rulings); [upgrade guide, Upgrade replay rows of 19 November](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#upgrade-replay-rows-of-19-november); [upgrade guide, Ruling of 24 December 2026: a quote behind a colon or an equals sign can close](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#ruling-of-24-december-2026-a-quote-behind-a-colon-or-an-equals-sign-can-close).

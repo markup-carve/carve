@@ -41,6 +41,11 @@
   "quote_opens_after": {
     "positions": ["content_start", "opening_mark_or_bracket", "whitespace", "no_break_space", "opening_straight_quote"],
     "chars": ["(", ":", "=", "[", "{", "‘", "“"],
+    "closes_before": {
+      "after_chars": [":", "="],
+      "positions": ["content_end", "closing_mark_or_bracket", "whitespace", "no_break_space", "hard_break"],
+      "chars": ["!", ")", ",", ".", ":", ";", "?", "]"]
+    },
     "clauses": ["C2-I-104"]
   },
   "arrow_run": { "max_bars": 3, "longer": "text", "clauses": ["C2-I-115"] },

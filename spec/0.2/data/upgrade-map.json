@@ -3450,6 +3450,16 @@
       "meaning02": "<p>a &lt;=&gt; b, x &gt;&gt;= 1</p> C2-I-115 reads twelve exact arrow runs and C2-I-117 a comparison sign only as its exact run, so `<=>` and the sign inside `>>=`, `<<=` or `>==` stay text, and a run of three hyphens or equals signs beside `<` or `>` is a long arrow; 0.1 wrote `⇔`, `≥` or `≤` for them and split longer runs into dashes and shorter arrows. The characters 0.1 wrote for the run keep its HTML; where they would form a 0.2 arrow or sign again, a backslash keeps them text (C2-I-010). Every such run of the document is written, outside code; the tool writes them only when the complete 0.1 and 0.2 HTML compare equal. U-430 and U-115 escape a single run instead.",
       "toolEntry": "U-450",
       "silent": true
+    },
+    {
+      "id": "U-451",
+      "kind": "rewrite",
+      "group": "smart typography",
+      "from": "\"Note:\" before\n",
+      "to": "\"Note:“ before\n",
+      "meaning02": "<p>“Note:” before</p> C2-I-104 closes a quote behind `:` or `=` when whitespace, a hard break, the end of the content, a closing mark or bracket, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]` follows it directly. 0.1 opened it, `<p>“Note:“ before</p>`. The opening glyph typed as a character keeps the 0.1 HTML; the straight quote gives the closing glyph.",
+      "toolEntry": "U-451",
+      "silent": true
     }
   ],
   "tree": [

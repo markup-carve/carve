@@ -373,6 +373,166 @@
           }
         ]
       }
+    },
+    {
+      "name": "quotes behind a colon or an equals sign",
+      "locale": "en",
+      "input": {
+        "type": "document",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "Write \"Note:\" before it, \"Tip:\", ('Hint:') and key:\"value\"."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "key:\""
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "value:\""
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": "\" and a=\""
+              },
+              {
+                "type": "code",
+                "value": "x"
+              },
+              {
+                "type": "text",
+                "value": "\" and \"b:\""
+              },
+              {
+                "type": "soft_break"
+              },
+              {
+                "type": "text",
+                "value": "'He said \"c:\"' \"d=\""
+              }
+            ]
+          }
+        ],
+        "astVersion": "3.0"
+      },
+      "expected": {
+        "type": "document",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "Write “Note:” before it, “Tip:”, (‘Hint:’) and key:“value”."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "key:“"
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "value:”"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": "” and a=“"
+              },
+              {
+                "type": "code",
+                "value": "x"
+              },
+              {
+                "type": "text",
+                "value": "” and “b:”"
+              },
+              {
+                "type": "soft_break"
+              },
+              {
+                "type": "text",
+                "value": "‘He said “c:“‘ “d=”"
+              }
+            ]
+          }
+        ],
+        "astVersion": "3.0"
+      },
+      "inputAfter": {
+        "type": "document",
+        "children": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "Write \"Note:\" before it, \"Tip:\", ('Hint:') and key:\"value\"."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "key:\""
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "value:\""
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "value": "\" and a=\""
+              },
+              {
+                "type": "code",
+                "value": "x"
+              },
+              {
+                "type": "text",
+                "value": "\" and \"b:\""
+              },
+              {
+                "type": "soft_break"
+              },
+              {
+                "type": "text",
+                "value": "'He said \"c:\"' \"d=\""
+              }
+            ]
+          }
+        ],
+        "astVersion": "3.0"
+      }
     }
   ]
 }

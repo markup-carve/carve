@@ -82,7 +82,7 @@
     "quote_opens_after": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["positions", "chars", "clauses"],
+      "required": ["positions", "chars", "closes_before", "clauses"],
       "properties": {
         "positions": {
           "type": "array",
@@ -96,6 +96,33 @@
           "uniqueItems": true,
           "description": "Characters. An entry is one character, or a range written as two characters joined by a hyphen, both ends included."
         },
+        "closes_before": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["after_chars", "positions", "chars"],
+          "properties": {
+            "after_chars": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^[\\s\\S]$" },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "The entries of the outer `chars` this exception applies to: the neighbor before the quote."
+            },
+            "positions": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true,
+              "description": "What closes the quote when it follows it directly: a neighbor, or no neighbor at the end of the content or before a closing mark or bracket."
+            },
+            "chars": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^[\\s\\S]$" },
+              "uniqueItems": true,
+              "description": "Characters that close the quote when one follows it directly."
+            }
+          },
+          "description": "The exception to the opening rule: behind one of `after_chars` a quote closes when one of these follows it. Before anything else, an opening mark, an opening bracket and an atom included, it opens (C2-I-104)."
+        },
         "clauses": {
           "type": "array",
           "minItems": 1,
@@ -104,7 +131,7 @@
           "description": "The clause ids of the six 0.2 documents that the row encodes. The row is normative together with these clauses."
         }
       },
-      "description": "A straight quote opens after one of these and closes otherwise."
+      "description": "A straight quote opens after one of these, except as `closes_before` says, and closes otherwise."
     },
     "arrow_run": {
       "type": "object",

@@ -1,5 +1,8 @@
 {
   "js": {
+    "export-ansi/pack/attributes-01.json/attributes-326d7931cabd": "carve#8728",
+    "export-markdown/pack/attributes-01.json/attributes-326d7931cabd": "carve#8728",
+    "export-plain/pack/attributes-01.json/attributes-326d7931cabd": "carve#8728",
     "format/pack/combined-01.json/combined-01937804ff13": "carve#6579",
     "format/pack/guards-01.json/guards-204ff6c33b47": "carve#8491",
     "format/pack/guards-01.json/guards-4a7b1e167c89": "carve#8491",
@@ -26,8 +29,11 @@
     "import/pack/inline-01.json/inline-ea86811628dd/rendered-html": "carve-js#6509"
   },
   "php": {
+    "export-ansi/pack/attributes-01.json/attributes-326d7931cabd": "carve#8728",
     "export-ansi/pack/ownership-01.json/ownership-a831ed8b24c7": "carve#7679",
+    "export-markdown/pack/attributes-01.json/attributes-326d7931cabd": "carve#8728",
     "export-markdown/pack/ownership-01.json/ownership-a831ed8b24c7": "carve#7679",
+    "export-plain/pack/attributes-01.json/attributes-326d7931cabd": "carve#8728",
     "export-plain/pack/ownership-01.json/ownership-a831ed8b24c7": "carve#7679",
     "format/bench/small.crv": "carve#8355",
     "format/clause-cases.json/CC-097": "carve#8355",
@@ -2662,6 +2668,9 @@
     "import/pack/roundtrip-01.json/roundtrip-f69ec08ac54b/rendered-html": "carve#8355"
   },
   "rs": {
+    "export-ansi/pack/attributes-01.json/attributes-326d7931cabd": "carve#8728",
+    "export-markdown/pack/attributes-01.json/attributes-326d7931cabd": "carve#8728",
+    "export-plain/pack/attributes-01.json/attributes-326d7931cabd": "carve#8728",
     "format/bench/small.crv": "carve#8355",
     "format/clause-cases.json/CC-097": "carve#8355",
     "format/clause-cases.json/CC-098": "carve#8355",

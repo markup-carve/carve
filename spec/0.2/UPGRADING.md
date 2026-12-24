@@ -9,7 +9,7 @@ Each construct links to its page of the [upgrade pages](https://markup-carve.git
 
 - [Paragraphs and continuation](https://markup-carve.github.io/carve/0.2/upgrade-0-2/paragraphs): 13 rows: [Paragraphs and blocks](#paragraphs-and-blocks) (12), [Measured quote boundary rewrite](#measured-quote-boundary-rewrite) (1).
 - [Headings](https://markup-carve.github.io/carve/0.2/upgrade-0-2/headings): 5 rows: [Headings](#headings) (1), [Other measured rendering changes](#other-measured-rendering-changes) (3), [Kept and recorded](#kept-and-recorded) (1).
-- [Thematic breaks and typography](https://markup-carve.github.io/carve/0.2/upgrade-0-2/breaks): 10 rows: [Breaks](#breaks) (3), [Inline emphasis and typography](#inline-emphasis-and-typography) (1), [Remaining measured source changes](#remaining-measured-source-changes) (2), [Kept and recorded](#kept-and-recorded) (1), [Replay gap rulings](#replay-gap-rulings) (1), [Upgrade replay rows of 19 November](#upgrade-replay-rows-of-19-november) (2).
+- [Thematic breaks and typography](https://markup-carve.github.io/carve/0.2/upgrade-0-2/breaks): 11 rows: [Breaks](#breaks) (3), [Inline emphasis and typography](#inline-emphasis-and-typography) (1), [Remaining measured source changes](#remaining-measured-source-changes) (2), [Kept and recorded](#kept-and-recorded) (1), [Replay gap rulings](#replay-gap-rulings) (1), [Upgrade replay rows of 19 November](#upgrade-replay-rows-of-19-november) (2), [Ruling of 24 December 2026: a quote behind a colon or an equals sign can close](#ruling-of-24-december-2026-a-quote-behind-a-colon-or-an-equals-sign-can-close) (1).
 - [Lists and task items](https://markup-carve.github.io/carve/0.2/upgrade-0-2/lists): 33 rows: [Lists](#lists) (14), [Later rulings](#later-rulings) (3), [Measured continuation rewrites](#measured-continuation-rewrites) (1), [Measured rendering changes](#measured-rendering-changes) (1), [Other measured rendering changes](#other-measured-rendering-changes) (4), [Remaining measured source changes](#remaining-measured-source-changes) (2), [Replay gap rulings](#replay-gap-rulings) (4), [Upgrade replay rows of 19 November](#upgrade-replay-rows-of-19-november) (3), [Ruling of 26 November 2026: a kept image paragraph](#ruling-of-26-november-2026-a-kept-image-paragraph) (1).
 - [Description lists](https://markup-carve.github.io/carve/0.2/upgrade-0-2/descriptions): 20 rows: [Measured continuation rewrites](#measured-continuation-rewrites) (1), [Measured description ownership rewrite](#measured-description-ownership-rewrite) (1), [Other measured rendering changes](#other-measured-rendering-changes) (1), [Further measured rewrites](#further-measured-rewrites) (2), [Remaining measured source changes](#remaining-measured-source-changes) (9), [Kept and recorded](#kept-and-recorded) (1), [Replay gap rulings](#replay-gap-rulings) (3), [Upgrade replay rows of 19 November](#upgrade-replay-rows-of-19-november) (2).
 - [Tables and captions](https://markup-carve.github.io/carve/0.2/upgrade-0-2/tables): 30 rows: [Tables](#tables) (8), [Captions](#captions) (2), [Measured block and inline rewrites](#measured-block-and-inline-rewrites) (1), [Measured cell and attribute changes](#measured-cell-and-attribute-changes) (1), [Other measured rendering changes](#other-measured-rendering-changes) (7), [Remaining measured source changes](#remaining-measured-source-changes) (7), [Differences to 0.1 that stay, 17 November 2026](#differences-to-01-that-stay-17-november-2026) (1), [Kept and recorded](#kept-and-recorded) (1), [Replay gap rulings](#replay-gap-rulings) (1), [Ruling of 24 November 2026: labels continue only on indented lines](#ruling-of-24-november-2026-labels-continue-only-on-indented-lines) (1).
@@ -789,6 +789,24 @@ The opener of a code fence, and of a div with a name or with none, may end with 
 | `:::{.x}`, ```` ```=html{.x} ````, `::: \| {.x}` | text, a raw block and a line block, without the class | unchanged |
 
 Where the old output is meant, delete the attribute block.
+
+### Ruling of 24 December 2026: a quote behind a colon or an equals sign can close
+
+0.1 and the engines up to 0.2.3 opened every straight quote behind `:` or `=`, so `"Note:"` ended in an opening glyph. Now the quote closes when whitespace, a hard break, the end of the content, a closing mark or bracket, or one of `.` `,` `;` `:` `!` `?` `)` `]` follows it directly (C2-I-104). Otherwise it opens as before. The apostrophe of C2-I-105 is not affected: `key:'90s` keeps `key:’90s`.
+
+| You write | 0.1 and up to 0.2.3 | Now |
+| --- | --- | --- |
+| `"Note:" before` | `“Note:“ before` | `“Note:” before` |
+| `"Note:", he said` | `“Note:“, he said` | `“Note:”, he said` |
+| `("Tip:")` | `(“Tip:“)` | `(“Tip:”)` |
+| `key:"value"`, `a="b"` | `key:“value”`, `a=“b”` | unchanged |
+| `'He said "Note:"'` | `‘He said “Note:“‘` | unchanged; type `”` and `’` at the end |
+
+`smartTypographyTree` follows the same rule (C2-T-061). Where the opening glyph is meant, type `“` or `‘`. Djot import is unchanged: it keeps the glyph Djot gives.
+
+| ID | 0.1 form | 0.2 result | Write in 0.2 / tool |
+| --- | --- | --- | --- |
+| U-451 | `"Note:" before`, a straight quote behind `:` or `=` that closes in 0.2 **SILENT** | `“Note:” before`; 0.1 wrote `“Note:“ before`. | The tool keeps the 0.1 HTML and writes the opening glyph, `"Note:“ before`; type `"` again to get the closing quote; rewrite |
 
 ### Ruling audit of 26 November 2026: lint
 
