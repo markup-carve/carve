@@ -976,7 +976,7 @@ Mail <a@b.org> or <mailto:a@b.org>
 
 **Exception C2-W-080** Inside a line block, and inside a hard-break block written with its opener, a hard break is written as the bare line ending where reading that line ending gives the same tree.
 
-**C2-W-081** A div with the class `hardbreaks` is written in the form the sidecar records (C2-L-018) when the tree allows it. With no fact the opener is used when every line break in the div is a hard break and `hardbreaks` is the last of its classes, and the class form otherwise (C2-L-034). The opener adds the class last (C2-A-068), so the opener form on any other div would change the tree. Where the opener is written, the class `hardbreaks` is not written on the attribute line: the opener stands for it. The class form is a div whose classes are written as for any div (C2-W-039): where `hardbreaks` is the first class it is the div name, as `{.x}` above `::: hardbreaks`.
+**C2-W-081** A div with the class `hardbreaks` is written in the form the sidecar records (C2-L-018) when the tree allows it. With no fact the opener is used when every line break in the div is a hard break, `hardbreaks` is the last of its classes and the classes before it give the div no name (C2-W-039), and the class form otherwise (C2-L-034). The opener adds the class last (C2-A-068), so the opener form on a div with another last class would change the tree. The opener `::: \` has no place for a name, and an extension claims a div by its name and not by its classes (C2-X-008), so a div with a name keeps it on its opener, as `{.hardbreaks}` above `::: details`. Where the opener is written, the class `hardbreaks` is not written on the attribute line: the opener stands for it. The class form is a div whose classes are written as for any div (C2-W-039): where `hardbreaks` is the first class it is the div name, as `{.x}` above `::: hardbreaks`.
 
 **C2-W-082** A quote is written in the form the sidecar records, `>` lines or a quote fence (C2-L-017). With no fact it is written with `>` lines (C2-L-033). A quote with no children is written as one line that holds only `>`, or as a quote fence with no body where the sidecar records that form. A sigil div is written with one space between the colon run and its sigil: `::: >`, `::: |`, and the backslash for a hard-break block (C2-B-196).
 
@@ -1009,7 +1009,7 @@ a
 |---|---|---|---|
 | ordered numbering | `bare` | bare dot or written numbers, as recorded | bare dot (C2-L-030) |
 | quote form | `fenced` | `>` lines or quote fence | `>` lines |
-| hard-break block | `hardBreakOpener` | opener or class form | opener when every break is hard and the class is last, else class form |
+| hard-break block | `hardBreakOpener` | opener or class form | opener when every break is hard, the class is last and the classes before it give no name, else class form |
 | table form | `sourceFormat` | pipe or delimited | pipe; delimited when the table has no rows |
 | declared head count | `headerRows` | `header-rows` on a delimited table, also where it equals the default | `header-rows` only where the head is not the first row |
 | continuation rows | `continuationLines`, `wraps` | rows broken at the recorded places | one line per row |

@@ -167,7 +167,7 @@ A writer that starts from a tree with no sidecar, or with a sidecar that lacks a
 
 **C2-L-033** A quote is written with `>` lines.
 
-**C2-L-034** A div with the class `hardbreaks` is written with the hard-break opener when every line break inside it is a `hard_break` and `hardbreaks` is the last of its classes, and in the class form otherwise. The opener adds the class last (C2-A-068), so the opener form on any other div would change the order of its classes.
+**C2-L-034** A div with the class `hardbreaks` is written with the hard-break opener when every line break inside it is a `hard_break`, `hardbreaks` is the last of its classes and the classes before it give the div no name (C2-W-039), and in the class form otherwise. The opener adds the class last (C2-A-068), so the opener form on a div with another last class would change the order of its classes. The opener has no place for a name, and an extension claims a div by its name (C2-X-008), so a div with a name is written in the class form.
 
 **C2-L-035** A table row is written on one line, with no continuation rows.
 
@@ -187,7 +187,7 @@ A writer that starts from a tree with no sidecar, or with a sidecar that lacks a
 | --- | --- | --- |
 | ordered numbering | bare dot for a decimal list with the period, written numbers otherwise | kept: bare dot or written numbers |
 | quote | `>` lines | kept: lines or fence |
-| hard-break block | opener when all breaks are hard and the class is last, else class form | kept, when the tree allows it |
+| hard-break block | opener when all breaks are hard, the class is last and the classes before it give no name, else class form | kept, when the tree allows it |
 | table row | one line | kept: continuation rows at the recorded places |
 | table form | pipe table, delimited when it has no rows | kept, when the tree allows it |
 | head count of a delimited table | `header-rows` only where the head is not the first row (C2-W-066) | kept, when it equals the head |

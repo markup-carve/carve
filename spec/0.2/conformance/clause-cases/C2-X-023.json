@@ -178,7 +178,7 @@
     "C2-X-023",
     "C2-X-049"
    ],
-   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`. The source form it writes reports no loss: it reads back as that core node, which a reader with the extension claims again, and it is an exception to the equality of C2-W-002. C2-X-049: The test needs the extension's matcher, so it is the test of a writer that has the extension registered; a writer without it follows C2-X-023.",
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`. For this comparison the canonical content has each hard-break block in the form the written text gives it, opener or class form (C2-W-081); every other spelling is the canonical one. The source form it writes reports no loss: it reads back as that core node, which a reader with the extension claims again, and it is an exception to the equality of C2-W-002. C2-X-049: The test needs the extension's matcher, so it is the test of a writer that has the extension registered; a writer without it follows C2-X-023.",
    "summary": "a writer without the extension writes the inline source form and reports no loss",
    "kind": "write",
    "tree": {
@@ -1977,10 +1977,11 @@
    "id": "CC-8891",
    "clauses": [
     "C2-X-023",
-    "C2-W-080"
+    "C2-W-079",
+    "C2-W-081"
    ],
-   "why": "C2-X-023: The source form it writes reports no loss: it reads back as that core node, which a reader with the extension claims again C2-W-080: inside a hard-break block written with its opener, a hard break is written as the bare line ending where reading that line ending gives the same tree.",
-   "summary": "a claimed hard-break div keeps a titled hard-break div in it and its bare line endings (#8674)",
+   "why": "C2-X-023: The source form it writes reports no loss: it reads back as that core node, which a reader with the extension claims again C2-W-079: A hard break is written as a backslash at the end of the line.",
+   "summary": "a claimed hard-break div keeps a titled hard-break div in it, with a backslash at the line end (#8674, #8684)",
    "kind": "format",
    "input": "{.hardbreaks}\n:::: details\n{.hardbreaks}\n::: box \"t\"\na\nb\n:::\n::::\n",
    "options": {
@@ -1990,7 +1991,7 @@
     ]
    },
    "expected": {
-    "carve": "{.hardbreaks}\n:::: details\n{.hardbreaks}\n::: box \"t\"\na\nb\n:::\n::::\n",
+    "carve": "{.hardbreaks}\n:::: details\n{.hardbreaks}\n::: box \"t\"\na\\\nb\n:::\n::::\n",
     "diagnostics": [],
     "diagnosticsComplete": true
    },
@@ -2014,6 +2015,246 @@
    },
    "expected": {
     "carve": "{.hardbreaks}\n::: spoiler \"t\"\na %% hi\nb\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8911",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-081"
+   ],
+   "why": "C2-X-023: For this comparison the canonical content has each hard-break block in the form the written text gives it, opener or class form (C2-W-081)",
+   "summary": "a writer without the extension keeps a source that holds the hard-break opener below a class (#8684)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.spoilerBlock",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.spoilerBlock",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [],
+       "body": [
+        {
+         "type": "div",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "term"
+            },
+            {
+             "type": "hard_break"
+            },
+            {
+             "type": "text",
+             "value": ": para"
+            }
+           ]
+          }
+         ],
+         "attrs": {
+          "classes": [
+           "details",
+           "hardbreaks"
+          ]
+         }
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "term"
+           },
+           {
+            "type": "hard_break"
+           },
+           {
+            "type": "text",
+            "value": ": para"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "details",
+          "hardbreaks"
+         ]
+        }
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "spoiler",
+       "body": "{.details}\n::: \\\nterm\n: para\n:::\n"
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":::: spoiler\n{.details}\n::: \\\nterm\n: para\n:::\n::::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8912",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-081"
+   ],
+   "why": "C2-X-023: For this comparison the canonical content has each hard-break block in the form the written text gives it, opener or class form (C2-W-081)",
+   "summary": "a writer without the extension keeps a source that holds a hard-break div in the class form (#8684)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.details",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "title",
+       "body"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "carve.details",
+      "version": "1",
+      "children": [],
+      "slots": {
+       "title": [],
+       "body": [
+        {
+         "type": "block_extension",
+         "name": "carve.details",
+         "version": "1",
+         "children": [],
+         "slots": {
+          "title": [],
+          "body": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "term"
+             },
+             {
+              "type": "hard_break"
+             },
+             {
+              "type": "text",
+              "value": ": para"
+             }
+            ]
+           }
+          ]
+         },
+         "fallback": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "term"
+            },
+            {
+             "type": "hard_break"
+            },
+            {
+             "type": "text",
+             "value": ": para"
+            }
+           ]
+          }
+         ],
+         "source": {
+          "form": "div",
+          "name": "details",
+          "body": "term\\\n: para\n"
+         },
+         "attrs": {
+          "classes": [
+           "hardbreaks"
+          ]
+         }
+        }
+       ]
+      },
+      "fallback": [
+       {
+        "type": "div",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "term"
+           },
+           {
+            "type": "hard_break"
+           },
+           {
+            "type": "text",
+            "value": ": para"
+           }
+          ]
+         }
+        ],
+        "attrs": {
+         "classes": [
+          "details",
+          "hardbreaks"
+         ]
+        }
+       }
+      ],
+      "source": {
+       "form": "div",
+       "name": "details",
+       "body": "{.hardbreaks}\n::: details\nterm\\\n: para\n:::\n"
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":::: details\n{.hardbreaks}\n::: details\nterm\\\n: para\n:::\n::::\n",
     "diagnostics": [],
     "diagnosticsComplete": true
    },

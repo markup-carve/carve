@@ -61,6 +61,51 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-8909",
+   "clauses": [
+    "C2-W-039",
+    "C2-W-081"
+   ],
+   "why": "C2-W-039: A writer with an enabled extension matcher keeps the first class on the attribute line when that matcher would claim a div named by it (C2-X-008).",
+   "summary": "an authored hard-break opener below a claimable class keeps its form (#8684)",
+   "kind": "format",
+   "input": "{.details}\n::: \\\nterm\n: para\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "carve": "{.details}\n::: \\\nterm\n: para\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-8910",
+   "clauses": [
+    "C2-W-039",
+    "C2-W-081"
+   ],
+   "why": "C2-W-039: A writer with an enabled extension matcher keeps the first class on the attribute line when that matcher would claim a div named by it (C2-X-008).",
+   "summary": "an authored hard-break opener below a claimable class keeps its form inside a claimed div (#8684)",
+   "kind": "format",
+   "input": ":::: spoiler\n{.details}\n::: \\\nterm\n: para\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.spoilerBlock",
+     "carve.details"
+    ]
+   },
+   "expected": {
+    "carve": ":::: spoiler\n{.details}\n::: \\\nterm\n: para\n:::\n::::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
