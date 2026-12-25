@@ -1220,14 +1220,14 @@
         },
         "losses": [
           {
-            "code": "structure-unspellable",
-            "path": "/children/0/children/0/children/0"
+            "code": "field-unspellable",
+            "path": "/children/0/children/0/children/0/value"
           }
         ],
         "lossesComplete": true
       },
       "clauses": [
-        "C2-W-124"
+        "C2-W-016"
       ],
       "origin": {
         "ticket": "markup-carve/carve-rs#5354"
