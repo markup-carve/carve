@@ -3722,7 +3722,7 @@
    },
    "options": {},
    "expected": {
-    "carve": "{table}\n```csv\nA,B\n1,\"b\nc\"\n```\n\n`a\n\n```\n\nb`\n\n{table}\n```csv\nA,B\n1,\"b\nc\"\n```\n",
+    "carve": "{table}\n```csv\nA,B\n1,\"b\r\nc\"\n```\n\n`a\n\n```\n\nb`\n\n{table}\n```csv\nA,B\n1,\"b\nc\"\n```\n",
     "diagnostics": [
      {
       "code": "field-unspellable",
