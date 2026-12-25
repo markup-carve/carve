@@ -327,6 +327,51 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-9139",
+  "clauses": [
+   "C2-N-093",
+   "C2-H-205"
+  ],
+  "why": "C2-N-093: A use is not expanded when no definition carries its name (`snippet-unresolved`)",
+  "summary": "a missing snippet in the caption of a code include that the profile degrades is reported",
+  "kind": "render",
+  "input": "{{ a.js @code:js }}\n^ {{ $s }}\n",
+  "options": {
+   "profile": "comment"
+  },
+  "expected": {
+   "html": "<p>{{ a.js @code:js }}</p>\n<p>{{ $s }}</p>",
+   "diagnostics": [
+    {
+     "code": "include-no-resolver",
+     "line": 1,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 11,
+     "channel": "parse"
+    },
+    {
+     "code": "snippet-unresolved",
+     "line": 2,
+     "column": 3,
+     "endLine": 2,
+     "endColumn": 11,
+     "channel": "render-loss"
+    },
+    {
+     "code": "profile-construct-degraded",
+     "line": 1,
+     "column": 1,
+     "endLine": 2,
+     "endColumn": 11,
+     "channel": "render-loss"
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
