@@ -461,6 +461,23 @@ function exportCase(string $source, array $case, array $options): array
     return ['output' => $result->output, 'diagnostics' => findings($result->diagnostics)];
 }
 
+/**
+ * Render and layout cases that ask the public call, which places a finding of an included selection in its file
+ * (C2-N-020). A case with any other option stays on the array call, which reads or refuses it by name.
+ */
+function publicIncludeCall(array $case, array $options): bool
+{
+    return isset($case['files']) && finalTypedOptions()
+        && array_diff(array_keys($options), ['includes', 'extensions', 'headingIds']) === [];
+}
+
+function publicIncludeResult(string $call, string $source, array $options): object
+{
+    validateExportParseValues($options);
+
+    return (TYPED_CARVE)::$call($source, typedExportOptions($options));
+}
+
 function positionlessTree(string $source): \MarkupCarve\Carve\Node
 {
     $tree = json_decode(Carve2::encodeTree(Carve2::parse($source)), true, 4096, JSON_THROW_ON_ERROR);
@@ -624,7 +641,9 @@ function runCase(array $case): array
                     $result = Carve2::renderWithDocumentTransforms($source, $transforms, $options);
                     return ['html' => $result->html, 'diagnostics' => findings($result->diagnostics), 'suppressed' => suppressedOf($result)];
                 }
-                $result = Carve2::renderWithDiagnostics($source, $options);
+                $result = publicIncludeCall($case, $options)
+                    ? publicIncludeResult('renderWithDiagnostics', $source, $options)
+                    : Carve2::renderWithDiagnostics($source, $options);
                 $diagnostics = $result->diagnostics;
                 if (($case['area'] ?? null) === 'examples' && isset($case['expected']['diagnostics'])) {
                     $diagnostics = array_merge($diagnostics, Carve2::lint($source, lintOptions($options)));
@@ -685,6 +704,14 @@ function runCase(array $case): array
                 $result = Carve2::writeWithDiagnostics($case['tree'], $case['layout'] ?? null, $options);
                 return ['carve' => $result->source, 'diagnostics' => findings($result->diagnostics)];
             case 'layout':
+                if (publicIncludeCall($case, $options)) {
+                    $result = publicIncludeResult('parseWithLayout', $source, $options);
+                    return [
+                        'tree' => json_decode((TYPED_CARVE)::encodeTree($result->tree), true, 4096, JSON_THROW_ON_ERROR),
+                        'layout' => $result->layout,
+                        'diagnostics' => findings($result->diagnostics),
+                    ];
+                }
                 $result = Carve2::parseWithLayout($source, $options);
                 return ['tree' => (new TreeEncoder())->encode($result->tree, $source), 'layout' => $result->layout, 'diagnostics' => findings($result->diagnostics)];
             case 'layout-fixture':
