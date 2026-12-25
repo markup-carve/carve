@@ -14,7 +14,7 @@ import { allowOtherBackslashes } from './next2-readiness-backslashes.mjs'
 import { diagnosticLinesMatch, fileSource, positionsAsExpected } from './next2-readiness-match.mjs'
 import { runWriterEscapeDivergence } from './writer-escape-divergence.mjs'
 import { readClauseCases } from './clause-cases.mjs'
-import { expectedFailureCases, passingExpectedFailures } from './next2-readiness-import-fixtures.mjs'
+import { expectedFailureCases, lacksParser, passingExpectedFailures } from './next2-readiness-import-fixtures.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const spec = resolve(root, 'spec/0.2')
@@ -599,8 +599,12 @@ if (writerEscapeGate || writerEscapeMeasure) {
 // Engine CI skips this: a pull request that fixes a listed case cannot edit the manifest in this repository.
 const fixtureCases = corpusPath || writerEscapeSample || extensionsOnly || Number.isFinite(limit) || args.has('--skip-import-fixtures') ? []
   : expectedFailureCases(resolve(spec, 'conformance/import'))
-const staleFixtureFailures = fixtureCases.length
-  ? passingExpectedFailures(fixtureCases, Object.fromEntries(engineList.map(engine => [engine, runners[engine](fixtureCases)]))) : []
+const fixtureOutputs = fixtureCases.length ? Object.fromEntries(engineList.map(engine => [engine, runners[engine](fixtureCases)])) : {}
+const staleFixtureFailures = passingExpectedFailures(fixtureCases, fixtureOutputs)
+for (const [engine, records] of Object.entries(fixtureOutputs)) {
+  const unmeasured = records.filter(lacksParser).length
+  if (unmeasured) console.warn(`${engine}: ${unmeasured} import fixtures not measured, the Markdown or Djot parser package is not installed (scripts/install-carve-php.sh)`)
+}
 const cliJobs = Object.entries(outputs).flatMap(([engine, output]) => work.flatMap((c, i) => c.kind === 'cli' ? [{ engine, output, c, i }] : []))
 let nextCli = 0
 await Promise.all(Array.from({ length: availableParallelism() }, async () => {

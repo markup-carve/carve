@@ -54,16 +54,20 @@ function lossesMatch(expected, diagnostics) {
 }
 
 const REFUSALS = {
-  'import-input-invalid': ['ImportInputError', 'ImportLimitError'],
+  'import-input-invalid': ['ImportInputError', 'ImportLimitError', 'BbcodeInputTooLargeError'],
   'import-limit': ['ImportLimitError'],
   'option-invalid': ['CarveOptionError'],
   usage: ['CarveOptionError'],
   'render-loss': ['CarveRenderError'],
 }
 
+/** carve-php reports a missing Markdown or Djot parser package with the error of a refused input. */
+export const lacksParser = output => / import requires the \S+ package/.test(output?.message ?? '')
+
 /** Whether one engine record meets the runner contract of the import fixtures' README. */
 export function meetsFixture(expected, output) {
   if (!output || output.unsupported) return false
+  if (lacksParser(output)) return false
   if (expected.refusal !== undefined) {
     const name = String(output.error ?? '').split(/\\|::/).at(-1)
     return (REFUSALS[expected.refusal] ?? []).includes(name) && (expected.refusal !== 'render-loss' || lossesMatch(expected, output.diagnostics))

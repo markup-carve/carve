@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { expectedFailureCases, meetsFixture, passingExpectedFailures } from '../scripts/next2-readiness-import-fixtures.mjs'
+import { expectedFailureCases, lacksParser, meetsFixture, passingExpectedFailures } from '../scripts/next2-readiness-import-fixtures.mjs'
 
 const dir = fileURLToPath(new URL('../spec/0.2/conformance/import', import.meta.url))
 const tree = { type: 'document', astVersion: '3.0', children: [] }
@@ -37,10 +37,17 @@ test('losses are a multiset, and the most specific one picks first', () => {
 test('a refusal matches by category, and an error or unsupported call never passes', () => {
   const refusal = { refusal: 'import-input-invalid', losses: [] }
   assert.ok(meetsFixture(refusal, { error: 'MarkupCarve\\Carve\\Import\\ImportLimitError' }))
+  assert.ok(meetsFixture(refusal, { error: 'BbcodeInputTooLargeError' }))
   assert.ok(!meetsFixture(refusal, { error: 'CarveOptionError' }))
   assert.ok(!meetsFixture(refusal, { carve: 'a\n', diagnostics: [] }))
   assert.ok(!meetsFixture({ losses: [] }, { error: 'TypeError' }))
   assert.ok(!meetsFixture({ losses: [] }, { unsupported: 'not offered' }))
+})
+
+test('a missing parser package does not pass as a refusal', () => {
+  const output = { error: 'ImportInputError', message: 'djot import requires the php-collective/djot package: composer require php-collective/djot' }
+  assert.ok(lacksParser(output))
+  assert.ok(!meetsFixture({ refusal: 'import-input-invalid', losses: [] }, output))
 })
 
 test('every manifest entry is replayed, except those named as failures of older installs', () => {
