@@ -135,12 +135,7 @@
           "row-losses-data-carve-raw",
           "sweep-35",
           "test-html-f774f02cca",
-          "ticket-carve-7876-content-brace",
-          "example-17",
-          "test-html-8484e8b355",
-          "test-html-a0453a2faf",
-          "test-html-e530b3a080",
-          "test-html-e84c849526-joined"
+          "ticket-carve-7876-content-brace"
         ]
       },
       "causes": [
@@ -160,7 +155,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 5
+            "rs": 0
           }
         },
         {

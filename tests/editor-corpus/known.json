@@ -1,8 +1,5 @@
 {
  "js": {},
  "php": {},
- "rs": {
-  "run/table-body/hard-break": "markup-carve/carve#8724",
-  "run/table-head/hard-break": "markup-carve/carve#8724"
- }
+ "rs": {}
 }
