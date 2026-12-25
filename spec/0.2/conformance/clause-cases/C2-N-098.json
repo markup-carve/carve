@@ -77,7 +77,8 @@
   {
    "id": "CC-9198",
    "clauses": [
-    "C2-N-098"
+    "C2-N-098",
+    "C2-N-053"
    ],
    "why": "C2-N-098: the first one that is neither the key of a note of the document nor already given",
    "summary": "a file included twice takes the next labels that no note has (carve#8808)",
@@ -173,7 +174,7 @@
    "clauses": [
     "C2-N-098"
    ],
-   "why": "C2-N-098: and after them the definitions that no reference uses, in document order",
+   "why": "C2-N-098: The notes take their labels in the order of C2-H-087, and after them every other definition takes one, in document order.",
    "summary": "an unused note takes its label after the notes in use (carve#8808)",
    "kind": "export",
    "input": "a\n\n[^1]: note A\n\n{{ b.crv }}\n",
@@ -219,7 +220,7 @@
    "clauses": [
     "C2-N-098"
    ],
-   "why": "C2-N-098: A label made for an inline footnote is no key of a note.",
+   "why": "C2-N-098: Markdown writes it with the next positive integer that is the key of no definition and no reference, and no note takes that label.",
    "summary": "an inline footnote takes a number that no label has (carve#8808)",
    "kind": "export",
    "input": "p^[inline] a[^1]\n\n[^1]: note A\n\n{{ b.crv }}\n",
@@ -232,6 +233,53 @@
    "options": {},
    "expected": {
     "output": "p[^3] a[^1]\n\nb[^1-2] c[^2]\n\n[^3]: inline\n[^1]: note A\n[^1-2]: note B\n[^2]: two\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9238",
+   "clauses": [
+    "C2-N-098",
+    "C2-N-060"
+   ],
+   "why": "C2-N-098: A second definition of a key within one file (C2-N-060) is no note.",
+   "summary": "a duplicate definition in an included file takes no label (carve#8808)",
+   "kind": "export",
+   "input": "a[^1]\n\n[^1]: note A\n\n{{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "b[^1]\n\n[^1]: note B\n\n[^1]: lost\n"
+    }
+   },
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "a[^1]\n\nb[^1-2]\n\n[^1]: note A\n[^1-2]: note B\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9239",
+   "clauses": [
+    "C2-N-098"
+   ],
+   "why": "C2-N-098: The notes take their labels in the order of C2-H-087, and after them every other definition takes one, in document order.",
+   "summary": "a note that only an unused note refers to takes its label in document order (carve#8808)",
+   "kind": "export",
+   "input": "a[^1]\n\n[^1]: note A\n\n{{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "b\n\n[^u]: unused[^1]\n\n[^1]: note B\n"
+    }
+   },
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "a[^1]\n\nb\n\n[^1]: note A\n[^u]: unused[^1-2]\n[^1-2]: note B\n",
     "diagnostics": [],
     "diagnosticsComplete": true
    },

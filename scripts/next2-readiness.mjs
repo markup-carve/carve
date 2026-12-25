@@ -434,8 +434,9 @@ function jsRunCase(c) {
     if (kind === 'cli') return { unsupported: 'CLI replay is measured separately from the library runner' }
     if (kind === 'export') {
       if (!exporter) return { unsupported: 'the exports are not offered' }
-      const { includes, ...exportOptions } = options
-      const r = exporter.exportTo(c.to, js.parse(input, includes === undefined ? {} : { includes }), exportOptions)
+      const { includes, ...rest } = options
+      // The parse alone reads the files of the case.
+      const r = exporter.exportTo(c.to, js.parse(input, c.files ? { includes } : {}), c.files ? rest : options)
       return { output: r.output, diagnostics: r.diagnostics }
     }
     if (kind === 'migrate') { const r = js.migrateTree(c.tree, options); return { tree: (r.tree ?? r.document), diagnostics: r.diagnostics } }

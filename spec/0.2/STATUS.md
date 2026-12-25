@@ -1596,4 +1596,4 @@ The ruling on [#8802](https://github.com/markup-carve/carve/issues/8802) writes 
 
 ## Engine gaps for the labels of notes in an export
 
-The ruling on [#8808](https://github.com/markup-carve/carve/issues/8808) gives each note of an expanded tree a label of its own in the Markdown, plain-text and ANSI exports (C2-N-098, CC-9195 to CC-9204). The readiness adapters serve the files of an export case.
+The ruling on [#8808](https://github.com/markup-carve/carve/issues/8808) gives each note of an expanded tree a label of its own in the Markdown, plain-text and ANSI exports (C2-N-098, CC-9195 to CC-9204, CC-9238 and CC-9239). carve-js `f8a98328` and carve-php `9d282671` write every note with its key and drop the later ones with the same key, so they differ in all of these cases but CC-9200. carve-rs `9c4e1f1e` differs in CC-9195 to CC-9199 and CC-9201 to CC-9204; the last two cases are not measured there. The readiness adapters now serve the files of an export case to its parse.

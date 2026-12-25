@@ -1102,11 +1102,11 @@ Back to </#tip>.
 
 Reported: `duplicate-id`.
 
-**C2-N-098** The Markdown, plain-text and ANSI exports (C2-T-003) write notes into one name space, so each note of the expanded tree takes a label of its own there. The notes take their labels in the order of C2-H-087, and after them the definitions that no reference uses, in document order. A note keeps its key when no earlier note in that order has the same key. Otherwise it takes its key with the suffix `-2`, then `-3`, and so on: the first one that is neither the key of a note of the document nor already given. The suffix follows the whole key, so a second `1-2` becomes `1-2-2`. Each reference is written with the label of the note it reaches (C2-N-055). One that reaches no note stays text (C2-H-086), also when a note of another file has its key. A label made for an inline footnote is no key of a note. Nothing is reported, since no note is lost.
-
 **C2-N-059** Caption numbers and equation numbers are counted once, over the expanded tree, in the order of C2-H-170.
 
 **C2-N-060** Within one file a second definition of a key is a duplicate (C2-B-085). A key that two files each define once is no duplicate and reports nothing.
+
+**C2-N-098** The Markdown, plain-text and ANSI exports (C2-T-003) write notes into one name space, so each note of the expanded tree takes a label of its own there. A file included twice gives two notes. A second definition of a key within one file (C2-N-060) is no note. The notes take their labels in the order of C2-H-087, and after them every other definition takes one, in document order. A note keeps its key when no earlier note in that order has the same key. Otherwise it takes its key with the suffix `-2`, then `-3`, and so on: the first one that is neither the key of a note of the document nor already given. The suffix follows the whole key, so a second `1-2` becomes `1-2-2`. Each reference is written with the label of the note it reaches (C2-N-055). One that reaches no note stays text (C2-H-086), also when a note of another file has its key. An inline footnote has no key. Markdown writes it with the next positive integer that is the key of no definition and no reference, and no note takes that label. Nothing is reported, since no note is lost.
 
 ## Failures and limits
 

@@ -431,7 +431,11 @@ fn export_case(c: &Value) -> Result<Value, Value> {
     let parsed = call(c, "parse", json!({}));
     INCLUDES.with(|slot| *slot.borrow_mut() = None);
     let tree = parsed?["tree"].take();
-    let opts = c.get("options").cloned().unwrap_or_else(|| json!({}));
+    let mut opts = c.get("options").cloned().unwrap_or_else(|| json!({}));
+    // The parse alone reads the files of the case.
+    if let (Some(_), Some(o)) = (c.get("files"), opts.as_object_mut()) {
+        o.remove("includes");
+    }
     let r = invoke(json!({"call":"writeWithDiagnostics","target":c["to"],"tree":tree,"options":opts}))?;
     Ok(json!({"output": r["output"], "diagnostics": r["diagnostics"]}))
 }

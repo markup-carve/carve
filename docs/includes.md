@@ -874,7 +874,7 @@ profile, expanded or not, and is written as its directive text (`C2-N-077`).
 ## References across files
 
 Expansion merges every file into one tree, and ids and definitions follow the
-rules of a single document over that tree. Nothing is renamed: Carve 0.1
+rules of a single document over that tree. The tree and HTML rename nothing: Carve 0.1
 renamed a repeated id or footnote label to `-2` with a Warning, and 0.2 dropped
 that rename (see the [upgrade guide](./upgrade-0-2/includes)).
 
@@ -965,8 +965,8 @@ may be written as `Chapter-2` after expansion (`C2-N-032`).
 
 ### Definitions resolve in their own file, then outward
 
-Link reference definitions, footnotes and abbreviations are never renamed
-either. A reference looks up its definition in its own file first, then in the
+Link reference definitions, footnotes and abbreviations keep their keys in the
+tree and in HTML too. A reference looks up its definition in its own file first, then in the
 file that includes it, then in each file further out up to the top-level
 document (`C2-N-054`, `C2-N-055`, `C2-N-023`). The first file that defines the
 key decides. A link reference that no file defines then falls back to the
@@ -1426,7 +1426,7 @@ These 0.1 features have no 0.2 counterpart:
   0.1; in 0.2 it is text (`C2-N-002`).
 - **Recognition over a run of inline nodes.** It was needed only for inline
   directives; a 0.2 directive is a block line.
-- **Renaming on collision.** Ids and footnote labels are no longer renamed, see
+- **Renaming on collision.** The tree and HTML no longer rename ids and footnote labels, see
   [References across files](#references-across-files).
 - **The resolver-call bound** and the size budget of `max(1 MB, 8 × input
   length)`. The fixed size cap and the depth limit replace both
