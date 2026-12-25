@@ -1576,7 +1576,7 @@ Measured on the engine `main` heads carve-js `f9e921bb`, carve-php `07d3b8a0` an
 | CC-9133, CC-9134 | [#8740](https://github.com/markup-carve/carve/issues/8740) | pass | differs | pass |
 | CC-9141 | [carve-rs#6263](https://github.com/markup-carve/carve-rs/issues/6263) | pass | pass | differs |
 
-The other cases of these bundles pass in all three: CC-9012, CC-9013, CC-9045 to CC-9059, CC-9066, CC-9067, CC-9069, CC-9070, CC-9073, CC-9074, CC-9076, CC-9078, CC-9079, CC-9082 to CC-9086, CC-9090, CC-9094 to CC-9104, CC-9115 to CC-9117, CC-9120, CC-9121, CC-9128, CC-9130, CC-9131, CC-9135 to CC-9140, CC-9142 to CC-9145, DR-053, DR-054 and EXT-185.
+The other cases of these bundles pass in all three: CC-9012, CC-9013, CC-9045 to CC-9059, CC-9066, CC-9067, CC-9069, CC-9070, CC-9073, CC-9074, CC-9076, CC-9078, CC-9079, CC-9082 to CC-9086, CC-9090, CC-9094 to CC-9104, CC-9115 to CC-9117, CC-9120, CC-9121, CC-9128, CC-9131, CC-9135 to CC-9140, CC-9142 to CC-9145, DR-053, DR-054 and EXT-185.
 
 CC-8774 and CC-8850 to CC-8852 state the `unclosed-container-fence` findings of the parse (C2-B-111, C2-W-165), and all three engines report them.
 
@@ -1589,3 +1589,7 @@ Measured on the engine `main` heads carve-js `657e1023`, carve-php `50fbca85` an
 | CC-9147, CC-9148 | [#8772](https://github.com/markup-carve/carve/issues/8772) | pass | pass | differs |
 
 [carve-rs#6317](https://github.com/markup-carve/carve-rs/pull/6317) has the carve-rs fix. It merged after that head.
+
+## Engine gaps for the empty item, description and term
+
+The ruling on [#8802](https://github.com/markup-carve/carve/issues/8802) writes an item, a description or a term of a supplied tree that is left with no content as its marker and an empty line comment (C2-W-057). CC-9161 to CC-9184, CC-9187 and the changed CC-8948 and CC-9130 fail on carve-js `657e1023`, carve-php `50fbca85` and carve-rs `e2e48be8`, which write the bare marker, or leave the term out. CC-9185 and CC-9186 pin that a heading with no content elsewhere stays left out. CC-9017 had an empty term, which now opens its list, so it keeps its purpose without that term. All three engines pass these three.
