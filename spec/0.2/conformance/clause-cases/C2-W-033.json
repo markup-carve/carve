@@ -15,7 +15,12 @@
    "options": {},
    "expected": {
     "carve": ":::\n> - [\n- ][]\n:::\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {
+      "code": "unclosed-container-fence",
+      "path": "/children/0"
+     }
+    ],
     "diagnosticsComplete": true
    },
    "from": []
@@ -33,7 +38,16 @@
    "options": {},
    "expected": {
     "carve": ":::: foo\n::: bar\n> - [\n- ][]\n:::\n::::\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {
+      "code": "unclosed-container-fence",
+      "path": "/children/0"
+     },
+     {
+      "code": "unclosed-container-fence",
+      "path": "/children/0/children/0"
+     }
+    ],
     "diagnosticsComplete": true
    },
    "from": []
@@ -51,7 +65,12 @@
    "options": {},
    "expected": {
     "carve": "::: foo\n> - [\n- ][]\n:::\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {
+      "code": "unclosed-container-fence",
+      "path": "/children/0"
+     }
+    ],
     "diagnosticsComplete": true
    },
    "from": []
@@ -69,7 +88,16 @@
    "options": {},
    "expected": {
     "carve": "::::\n> - [\n- ][]\n\n:::\n\n:::\n::::\n",
-    "diagnostics": [],
+    "diagnostics": [
+     {
+      "code": "unclosed-container-fence",
+      "path": "/children/0"
+     },
+     {
+      "code": "unclosed-container-fence",
+      "path": "/children/0/children/1"
+     }
+    ],
     "diagnosticsComplete": true
    },
    "from": []
