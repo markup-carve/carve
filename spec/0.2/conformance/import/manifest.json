@@ -17,11 +17,7 @@
           "ticket-carve-7681",
           "ticket-carve-7683"
         ],
-        "rs": [
-          "ticket-carve-7872",
-          "ticket-carve-7872-words",
-          "ticket-carve-7876-strong-closer"
-        ]
+        "rs": []
       },
       "causes": [
         {
@@ -652,7 +648,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 2
+            "rs": 0
           }
         },
         {
@@ -675,7 +671,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -3458,10 +3454,7 @@
           "test-commonmark-7f9beff535",
           "test-commonmark-dadc1b41f5"
         ],
-        "rs": [
-          "test-commonmark-47697409d9",
-          "test-commonmark-7f9beff535"
-        ]
+        "rs": []
       },
       "causes": [
         {
@@ -3521,7 +3514,7 @@
           "fails": {
             "js": 0,
             "php": 2,
-            "rs": 2
+            "rs": 0
           }
         },
         {
