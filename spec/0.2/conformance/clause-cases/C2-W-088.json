@@ -14324,6 +14324,45 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9144",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-166"
+   ],
+   "why": "C2-W-088: For every kind reported in a leaf block, escape every potential opener of that kind in that block, including those the bare parse did not report",
+   "summary": "a note opener before a backtick and a link whose text starts with a bracket take their escapes (carve#8786)",
+   "kind": "import",
+   "html": "<p>^[`<a href=\"\">[x</a></p>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "children": [
+       {
+        "type": "text",
+        "value": "^[`"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "[x"
+         }
+        ],
+        "href": "",
+        "type": "link"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "carve": "^\\[`[\\[x]()\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

@@ -1034,6 +1034,22 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9140",
+   "clauses": [
+    "C2-W-059",
+    "C2-W-040"
+   ],
+   "why": "C2-W-059: A comment is written in its `form` (C2-A-074): `%% text` for a line comment, with the one space the reader removes again (C2-A-074) C2-W-040: A title is written with a backslash before each double quote and before each backslash that stands before ASCII punctuation or at its end, since the title reads escapes (C2-I-033, C2-A-073).",
+   "summary": "a comment in a title that ends in a backslash takes its space behind the percent signs (carve-rs#6299)",
+   "kind": "format",
+   "input": "::: tip \"a %%b\\ \"\nx\n:::\n",
+   "options": {},
+   "expected": {
+    "carve": "::: tip \"a %% b\\ \"\nx\n:::\n"
+   },
+   "from": []
   }
  ]
 }

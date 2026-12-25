@@ -1605,3 +1605,12 @@ Measured on the engine `main` heads carve-js `448cc90d`, carve-php `aa18ae24` an
 | CC-9129 | [#8742](https://github.com/markup-carve/carve/issues/8742) | pass | differs | differs |
 | CC-9130, CC-9131 | [#8742](https://github.com/markup-carve/carve/issues/8742) | pass | pass | differs |
 | CC-9133, CC-9134 | [#8740](https://github.com/markup-carve/carve/issues/8740) | pass | differs | pass |
+
+## Engine gaps for the fourth case bundle of 25 December
+
+Measured on the engine `main` heads carve-js `a6a6157d`, carve-php `4cacbe9d` and carve-rs `6a7fba8b`. CC-9139, CC-9140, CC-9142 to CC-9144 and DR-054 pass in all three.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9141 | [carve-rs#6263](https://github.com/markup-carve/carve-rs/issues/6263) | pass | pass | differs |
+| CC-9145 | [#8783](https://github.com/markup-carve/carve/issues/8783) | pass | differs | pass |

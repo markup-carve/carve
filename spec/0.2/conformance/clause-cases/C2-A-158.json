@@ -1,0 +1,237 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9142",
+   "clauses": [
+    "C2-A-158",
+    "C2-B-184"
+   ],
+   "why": "C2-A-158: In a tree a parser built from source, a node omits `pos` only when it has no source character or when its value is not one contiguous slice of the source (C2-A-156).",
+   "summary": "a term at the edge of a joined cell fragment keeps its position (carve#8782)",
+   "kind": "parse",
+   "input": "*[A]: o\n|A|\n+ a |\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "expansion": "o",
+      "key": "A",
+      "namespace": "abbr",
+      "pos": {
+       "endColumn": 8,
+       "endLine": 1,
+       "endOffset": 7,
+       "startColumn": 1,
+       "startLine": 1,
+       "startOffset": 0
+      },
+      "type": "abbreviation_def"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "expansion": "o",
+                "key": "A",
+                "namespace": "abbr",
+                "pos": {
+                 "endColumn": 3,
+                 "endLine": 2,
+                 "endOffset": 10,
+                 "startColumn": 2,
+                 "startLine": 2,
+                 "startOffset": 9
+                },
+                "type": "abbreviation"
+               },
+               {
+                "type": "text",
+                "value": " a"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           }
+          ],
+          "type": "table_row"
+         }
+        ],
+        "pos": {
+         "endColumn": 6,
+         "endLine": 3,
+         "endOffset": 17,
+         "startColumn": 1,
+         "startLine": 2,
+         "startOffset": 8
+        },
+        "type": "table_body"
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "pos": {
+       "endColumn": 6,
+       "endLine": 3,
+       "endOffset": 17,
+       "startColumn": 1,
+       "startLine": 2,
+       "startOffset": 8
+      },
+      "type": "table"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9143",
+   "clauses": [
+    "C2-A-158",
+    "C2-B-184",
+    "C2-I-098"
+   ],
+   "why": "C2-A-158: In a tree a parser built from source, a node omits `pos` only when it has no source character or when its value is not one contiguous slice of the source (C2-A-156).",
+   "summary": "the terms on both sides of a join and the text beside them keep their positions (carve#8782)",
+   "kind": "parse",
+   "input": "*[A]: o\n\n| x A |\n+ A y |\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "expansion": "o",
+      "key": "A",
+      "namespace": "abbr",
+      "pos": {
+       "endColumn": 8,
+       "endLine": 1,
+       "endOffset": 7,
+       "startColumn": 1,
+       "startLine": 1,
+       "startOffset": 0
+      },
+      "type": "abbreviation_def"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "pos": {
+                 "endColumn": 5,
+                 "endLine": 3,
+                 "endOffset": 13,
+                 "startColumn": 3,
+                 "startLine": 3,
+                 "startOffset": 11
+                },
+                "type": "text",
+                "value": "x "
+               },
+               {
+                "expansion": "o",
+                "key": "A",
+                "namespace": "abbr",
+                "pos": {
+                 "endColumn": 6,
+                 "endLine": 3,
+                 "endOffset": 14,
+                 "startColumn": 5,
+                 "startLine": 3,
+                 "startOffset": 13
+                },
+                "type": "abbreviation"
+               },
+               {
+                "type": "text",
+                "value": " "
+               },
+               {
+                "expansion": "o",
+                "key": "A",
+                "namespace": "abbr",
+                "pos": {
+                 "endColumn": 4,
+                 "endLine": 4,
+                 "endOffset": 20,
+                 "startColumn": 3,
+                 "startLine": 4,
+                 "startOffset": 19
+                },
+                "type": "abbreviation"
+               },
+               {
+                "pos": {
+                 "endColumn": 6,
+                 "endLine": 4,
+                 "endOffset": 22,
+                 "startColumn": 4,
+                 "startLine": 4,
+                 "startOffset": 20
+                },
+                "type": "text",
+                "value": " y"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           }
+          ],
+          "type": "table_row"
+         }
+        ],
+        "pos": {
+         "endColumn": 8,
+         "endLine": 4,
+         "endOffset": 24,
+         "startColumn": 1,
+         "startLine": 3,
+         "startOffset": 9
+        },
+        "type": "table_body"
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "pos": {
+       "endColumn": 8,
+       "endLine": 4,
+       "endOffset": 24,
+       "startColumn": 1,
+       "startLine": 3,
+       "startOffset": 9
+      },
+      "type": "table"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

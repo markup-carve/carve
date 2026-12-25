@@ -220,6 +220,39 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9141",
+   "clauses": [
+    "C2-A-173",
+    "C2-H-205",
+    "C2-X-035"
+   ],
+   "why": "C2-A-173: Every entry of the record has a code, a severity, a position, a message and a channel (C2-W-103). C2-H-205: In a render that is the order in which it reaches their constructs, so the entry of an extension node stands before the entries inside its fallback",
+   "summary": "the fallback of an extension panel is reported at the panel, not at its figure group (carve-php#7849)",
+   "kind": "render",
+   "input": ":::figure\n```img\n```\n^ #\n:::\n",
+   "options": {
+    "extensions": [
+     "carve.imgFence.img"
+    ]
+   },
+   "expected": {
+    "html": "<figure class=\"carve-figure-group\">\n  <figure class=\"carve-figure-panel\">\n    <pre><code class=\"language-img\"></code></pre>\n    <figcaption>#</figcaption>\n  </figure>\n</figure>",
+    "diagnostics": [
+     {
+      "code": "extension-fallback-rendered",
+      "path": "/children/0/children/0",
+      "line": 2,
+      "column": 1,
+      "endLine": 4,
+      "endColumn": 4,
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }
