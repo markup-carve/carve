@@ -608,7 +608,15 @@ fn run(c: &Value) -> Value {
     }
 }
 
+/// Some import fixtures nest deeper than the main thread's stack holds in a debug build.
 fn main() {
+    let replay = std::thread::Builder::new().stack_size(64 << 20).spawn(replay).expect("replay thread");
+    if replay.join().is_err() {
+        std::process::exit(101);
+    }
+}
+
+fn replay() {
     let mut input = String::new();
     io::stdin().read_to_string(&mut input).expect("read cases");
     let mut de = serde_json::Deserializer::from_str(&input);

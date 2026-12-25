@@ -26,6 +26,8 @@ Each blocked upgrade source gets a class (carve#6163, carve#6164):
 
 Only real example sources (`tests/upgrade-replay/examples/`) in (b) or (d) count against the carve-js upgrade bar. The report splits example and generated-pack sources by all four classes. Every source stays in the regression gate: a blocked source of an unchanged file that moves from (a) or (c) to (b) or (d) is a regression too.
 
+The gate also imports every case that `spec/0.2/conformance/import/manifest.json` lists under `expectedFails` and compares it as the import fixtures' README states. An entry that its engine passes fails the job in every mode, `--report-only` included; remove it from the manifest. An entry that carve-php needs only on older PHP or `league/commonmark` versions is named in `next2-readiness-import-fixtures.mjs`. A fixture that fails without an entry is left to the engine's own runner.
+
 Aggregate counts, per-rule catalog percentages and lint agreement are reported in the summary but do not fail the job: adding a case moves them without anything regressing.
 
 Catalog rows with status `obsolete` or `void` remain in the historical data but are excluded from the shared trigger denominator. The report counts them separately as "Excluded: obsolete/void". The job fails if an engine emits either kind on a clause case. A rule with status `engine-local`, such as the C2-W-133 `writer-refused` repair guard, is counted separately and verified by engine implementation tests; the shared document budget of C2-W-133 also has the clause cases CC-1492 and CC-1493. A clause case with `engineLocal` (`spec/0.2/conformance/README.md`) is replayed like any other; a pass counts as a pass, any other outcome goes to the engine-local column, never to the gaps, the known failures or the regressions. CC-1493 expects no refusal when a writer reparses each quote once per C2-W-088 round and escapes every opener of each reported kind in that round; C2-W-133 permits other repair strategies to spend a different amount of the budget.
@@ -65,6 +67,7 @@ The JSON report holds `kindCounts`: pass, fail and unsupported per engine and `a
 
 - `--engines=php` replays only the named engines. The JavaScript modules load only when `js` is named. `--write-baseline` needs all three.
 - `--skip-upgrade` leaves out the upgrade replay.
+- `--skip-import-fixtures` leaves out the check of the listed import failures, since an engine pull request cannot edit the manifest. `conformance-numbers.yml` passes it too, so a listed case that passes does not stop the published numbers.
 - `--no-baseline` skips the comparison with `next2-readiness-baseline.json`; `conformance-ratchet.mjs` compares two replays instead.
 - `--corpus=<file>` replays a case list, such as the sample `scripts/sweep-corpus.mjs cases` writes, and writes only the non-passing cases with their output.
 

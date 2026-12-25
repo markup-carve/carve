@@ -14,6 +14,7 @@ import { allowOtherBackslashes } from './next2-readiness-backslashes.mjs'
 import { diagnosticLinesMatch, fileSource, positionsAsExpected } from './next2-readiness-match.mjs'
 import { runWriterEscapeDivergence } from './writer-escape-divergence.mjs'
 import { readClauseCases } from './clause-cases.mjs'
+import { expectedFailureCases, passingExpectedFailures } from './next2-readiness-import-fixtures.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const spec = resolve(root, 'spec/0.2')
@@ -595,6 +596,11 @@ if (writerEscapeGate || writerEscapeMeasure) {
     measureOnly: writerEscapeMeasure,
   })
 }
+// Engine CI skips this: a pull request that fixes a listed case cannot edit the manifest in this repository.
+const fixtureCases = corpusPath || writerEscapeSample || extensionsOnly || Number.isFinite(limit) || args.has('--skip-import-fixtures') ? []
+  : expectedFailureCases(resolve(spec, 'conformance/import'))
+const staleFixtureFailures = fixtureCases.length
+  ? passingExpectedFailures(fixtureCases, Object.fromEntries(engineList.map(engine => [engine, runners[engine](fixtureCases)]))) : []
 const cliJobs = Object.entries(outputs).flatMap(([engine, output]) => work.flatMap((c, i) => c.kind === 'cli' ? [{ engine, output, c, i }] : []))
 let nextCli = 0
 await Promise.all(Array.from({ length: availableParallelism() }, async () => {
@@ -820,6 +826,10 @@ else if (baselineOut) writeFileSync(resolve(root, baselineOut), nextBaseline())
 if (regressions.length) console.error(`Readiness regressions:\n${regressions.join('\n')}`)
 if (regressions.length && args.has('--report-only') && process.env.GITHUB_ACTIONS) for (const line of regressions) console.log(`::warning title=Readiness regression::${line}`)
 if (forbiddenReports.length) process.exitCode = 1
+if (staleFixtureFailures.length) {
+  console.error(`Import fixtures listed in expectedFails that pass; remove them from spec/0.2/conformance/import/manifest.json:\n${staleFixtureFailures.join('\n')}`)
+  process.exitCode = 1
+}
 if (args.has('--write-baseline') && engineList.length < 3) throw new Error('--write-baseline needs all three engines; drop --engines')
 if (args.has('--write-baseline') && !upgrade) throw new Error('--write-baseline needs the upgrade replay; drop --skip-upgrade')
 if (args.has('--write-baseline') && !sampled) {

@@ -84,7 +84,7 @@ jobs:
           cargo build --manifest-path scripts/next2-readiness-rs/Cargo.toml
       # Engine regressions are next2-readiness.yml's job; here they only must not stop the numbers.
       - name: Replay the 0.2 corpus against the engine heads
-        run: npm --prefix scripts run readiness:next2 -- --prepared --report-only --json=_readiness.json --markdown=_readiness.md
+        run: npm --prefix scripts run readiness:next2 -- --prepared --report-only --skip-import-fixtures --json=_readiness.json --markdown=_readiness.md
       - name: Publish to the conformance-data branch
         id: data
         run: |
