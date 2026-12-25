@@ -106,6 +106,39 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9251",
+   "clauses": [
+    "C2-N-079"
+   ],
+   "why": "C2-N-079: The render reports this as the render loss `include-expanded-roundtrip`, once for each expanded include that no expanded include holds.",
+   "summary": "an expanded include under roundtrip is reported while an extension is enabled (carve-rs#6321)",
+   "kind": "render",
+   "input": "a\n\n{{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "x\n"
+    }
+   },
+   "options": {
+    "roundtrip": true,
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-expanded-roundtrip",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 3,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }

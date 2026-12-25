@@ -48,6 +48,38 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9252",
+   "clauses": [
+    "C2-N-070",
+    "C2-N-063"
+   ],
+   "why": "C2-N-070: An unexpanded include renders as C2-H-133 states, the directive as text in a paragraph, and the render reports `include-unresolved` in the render-loss channel, whatever the cause.",
+   "summary": "an unexpanded include in a note that is not written takes no place from the losses of the written ones (carve-rs#6321)",
+   "kind": "render",
+   "input": "x[^b]\n\n[^a]: {{ unused.crv }}\n\n[^b]: {{ used.crv }}\n\n{{ body.crv }}\n",
+   "files": {},
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-unresolved",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 7,
+      "column": 1
+     },
+     {
+      "code": "include-unresolved",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 5,
+      "column": 7
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }
