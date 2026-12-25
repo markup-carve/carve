@@ -283,6 +283,126 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9122",
+   "clauses": [
+    "C2-W-022",
+    "C2-W-016"
+   ],
+   "why": "C2-W-022: No space or tab is written at the end of a line outside verbatim content or a delimited table body C2-W-016: A space between the two would keep the CR of a text value, but the writer writes no space at the end of a line (C2-W-022), so `a` and a CR at the end of the input has no canonical spelling.",
+   "summary": "a space before the CR that ends a paragraph is dropped, and the CR keeps its loss (carve#8741)",
+   "kind": "format",
+   "input": "a \r",
+   "options": {},
+   "expected": {
+    "carve": "a\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9123",
+   "clauses": [
+    "C2-W-022",
+    "C2-W-016"
+   ],
+   "why": "C2-W-022: No space or tab is written at the end of a line outside verbatim content or a delimited table body C2-W-016: A space between the two would keep the CR of a text value, but the writer writes no space at the end of a line (C2-W-022), so `a` and a CR at the end of the input has no canonical spelling.",
+   "summary": "a tab before the CR that ends a paragraph is dropped, and the CR keeps its loss (carve#8741)",
+   "kind": "format",
+   "input": "a\t\r",
+   "options": {},
+   "expected": {
+    "carve": "a\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9124",
+   "clauses": [
+    "C2-W-022",
+    "C2-W-016"
+   ],
+   "why": "C2-W-022: No space or tab is written at the end of a line outside verbatim content or a delimited table body C2-W-016: A space between the two would keep the CR of a text value, but the writer writes no space at the end of a line (C2-W-022), so `a` and a CR at the end of the input has no canonical spelling.",
+   "summary": "a space before the CR that ends a heading is dropped, and the CR keeps its loss (carve#8741)",
+   "kind": "format",
+   "input": "= a \r",
+   "options": {},
+   "expected": {
+    "carve": "= a\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9125",
+   "clauses": [
+    "C2-W-022",
+    "C2-W-016"
+   ],
+   "why": "C2-W-022: No space or tab is written at the end of a line outside verbatim content or a delimited table body C2-W-016: A space between the two would keep the CR of a text value, but the writer writes no space at the end of a line (C2-W-022), so `a` and a CR at the end of the input has no canonical spelling.",
+   "summary": "a space before the CR that ends a quote is dropped, and the CR keeps its loss (carve#8741)",
+   "kind": "format",
+   "input": "> a \r",
+   "options": {},
+   "expected": {
+    "carve": "> a\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9126",
+   "clauses": [
+    "C2-W-022",
+    "C2-W-016"
+   ],
+   "why": "C2-W-022: No space or tab is written at the end of a line outside verbatim content or a delimited table body C2-W-016: A space between the two would keep the CR of a text value, but the writer writes no space at the end of a line (C2-W-022), so `a` and a CR at the end of the input has no canonical spelling.",
+   "summary": "a space before the CR that ends an item is dropped, and the CR keeps its loss (carve#8741)",
+   "kind": "format",
+   "input": "- a \r",
+   "options": {},
+   "expected": {
+    "carve": "- a\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

@@ -1588,3 +1588,20 @@ Measured on the engine `main` heads carve-js `74680e2a`, carve-php `144addaf` an
 | CC-9094 to CC-9101 | [carve-js#6835](https://github.com/markup-carve/carve-js/issues/6835) | differs | pass | pass |
 | CC-9102, CC-9103 | [#8763](https://github.com/markup-carve/carve/issues/8763) | differs | pass | differs |
 | CC-9104 | [#8763](https://github.com/markup-carve/carve/issues/8763) | differs | pass | pass |
+
+## Engine gaps for the third case bundle of 25 December
+
+Measured on the engine `main` heads carve-js `448cc90d`, carve-php `aa18ae24` and carve-rs `6fbb92f8`. The heads in `scripts/next2-readiness-baseline.json` are older and differ in more of these cases. CC-9049, CC-9052, CC-9053, CC-9115, CC-9116, CC-9128 and CC-9135 to CC-9138 pass in all three.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9050, CC-9051, CC-9120, CC-9121 | [#8731](https://github.com/markup-carve/carve/issues/8731) | differs | pass | differs |
+| CC-9054 to CC-9056 | [carve-php#7800](https://github.com/markup-carve/carve-php/issues/7800) | pass | differs | pass |
+| CC-9117 | [#8770](https://github.com/markup-carve/carve/issues/8770) | differs | pass | pass |
+| CC-9118 | [#8759](https://github.com/markup-carve/carve/issues/8759) | pass | differs | differs |
+| CC-9119 | [#8760](https://github.com/markup-carve/carve/issues/8760) | pass | differs | pass |
+| CC-9122 to CC-9126 | [#8741](https://github.com/markup-carve/carve/issues/8741) | pass | differs | differs |
+| CC-9127, CC-9132 | [#8742](https://github.com/markup-carve/carve/issues/8742) | pass | differs | pass |
+| CC-9129 | [#8742](https://github.com/markup-carve/carve/issues/8742) | pass | differs | differs |
+| CC-9130, CC-9131 | [#8742](https://github.com/markup-carve/carve/issues/8742) | pass | pass | differs |
+| CC-9133, CC-9134 | [#8740](https://github.com/markup-carve/carve/issues/8740) | pass | differs | pass |

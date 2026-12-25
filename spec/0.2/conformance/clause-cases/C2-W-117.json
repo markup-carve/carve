@@ -3742,6 +3742,311 @@
     ]
    },
    "from": []
-  }
+  },
+  {
+   "id": "CC-9052",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "the attributes of a definition list and of its term share one place (carve-php#7801)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "attrs": {
+       "id": "i33"
+      },
+      "children": [
+       {
+        "type": "definition_term",
+        "attrs": {
+         "keyValues": [
+          [
+           "style",
+           "break-before:page"
+          ]
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{#i33}\n{style=break-before:page}\n:: t\n: x\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/attrs",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9127",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-088"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a hard break that starts a line of a line block ends that line, so it is reported, and the text behind it stays text (carve#8742)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "hard_break"
+         },
+         {
+          "type": "text",
+          "value": "a--"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\n\\\na-\\-\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9129",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-088"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a blank line in a term ends the description list, and the texts behind it stay text (carve#8742)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "hard_break"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "a--"
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "b--"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":: \\\n\n   a-\\-\n: b-\\-\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9130",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-088"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a description of one soft break and the term behind it read back as lines of a paragraph, whose text stays text (carve#8742)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "soft_break"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "*b*"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":: a\n:\n:: \\*b*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9133",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a heading of one soft break is left out and reported (carve#8740)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "soft_break"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {"id": "CC-9115", "clauses": ["C2-W-117", "C2-W-124"], "why": "C2-W-117: No such loss is silent. C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.", "summary": "a data table cell with a CR LF in a nested quote is reported at the cell, beside a code span over a blank line in each quote", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "table", "columns": [{"type": "table_column"}, {"type": "table_column"}], "children": [{"type": "table_head", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": true, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "A"}]}]}, {"type": "table_cell", "header": true, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "B"}]}]}]}]}, {"type": "table_body", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "1"}]}]}, {"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "b\r\nc"}]}]}]}]}]}]}]}]}, "options": {}, "expected": {"carve": "> `a\n>\n> b`\n>\n> > `a\n> >\n> > b`\n> >\n> > {table}\n> > ```csv\n> > A,B\n> > 1,\"b\r\n> > c\"\n> > ```\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/0", "channel": "render-loss"}, {"code": "structure-unspellable", "path": "/children/0/children/1/children/0/children/0", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/1/children/1/children/1/children/0/children/1/children/0/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
+  {"id": "CC-9116", "clauses": ["C2-W-117", "C2-B-010"], "why": "C2-B-010: a lone CR is not a line end. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss", "summary": "a data table cell with a lone CR reads back unchanged, so it is not reported beside a loss in another block", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "table", "columns": [{"type": "table_column"}, {"type": "table_column"}], "children": [{"type": "table_head", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": true, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "A"}]}]}, {"type": "table_cell", "header": true, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "B"}]}]}]}]}, {"type": "table_body", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "1"}]}]}, {"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "x\ry\nz"}]}]}]}]}]}]}]}, "options": {}, "expected": {"carve": "`a\n\nb`\n\n> {table}\n> ```csv\n> A,B\n> 1,\"x\ry\n> z\"\n> ```\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
+  {"id": "CC-9117", "clauses": ["C2-W-117"], "why": "C2-W-117: No such loss is silent.", "summary": "a thematic break that the fence in a code span takes in is reported, in a quote with a code span of its own", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\n```\n\nb"}]}, {"type": "thematic_break"}]}]}]}, "options": {}, "expected": {"carve": "> `a\n>\n> b`\n>\n> > `a\n> >\n> > ```\n> >\n> > b`\n> >\n> > ***\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/0", "channel": "render-loss"}, {"code": "structure-unspellable", "path": "/children/0/children/1/children/0/children/0", "channel": "render-loss"}, {"code": "structure-unspellable", "path": "/children/0/children/1/children/1", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []}
  ]
 }

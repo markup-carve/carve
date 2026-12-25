@@ -1501,6 +1501,67 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9053",
+   "clauses": [
+    "C2-W-125",
+    "C2-A-175",
+    "C2-W-117"
+   ],
+   "why": "C2-W-125: Five: where a closer, a lone bracket or a sigil inside a bracket label keeps a link or a braced span from forming or ends it early, its first character gets the backslash ... and the caret of link text `^a` in `[\\^a](/u)`. C2-A-175: a Carve writer does not invent syntax for it and reports what it could not write",
+   "summary": "the caret at the start of a link takes its backslash inside a ruby base too",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "/u",
+        "children": [
+         {
+          "type": "ruby",
+          "pairs": [
+           {
+            "type": "ruby_pair",
+            "base": [
+             {
+              "type": "text",
+              "value": "^[n"
+             }
+            ],
+            "annotation": [
+             {
+              "type": "text",
+              "value": "y"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "[\\^\\[n(y)](/u)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

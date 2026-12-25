@@ -757,6 +757,17 @@
    "options": {},
    "expected": {"carve": "::: \"\"\na\n:::\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/title/0", "channel": "render-loss"}], "diagnosticsComplete": true},
    "from": []
+  },
+  {
+   "id": "CC-9119",
+   "clauses": ["C2-W-124", "C2-A-069"],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "a strong whose text holds a line feed in a line of a line block is reported at the strong (carve#8760)",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "line_block", "children": [{"type": "line", "children": [{"type": "strong", "children": [{"type": "text", "value": "a\nb"}]}]}]}]},
+   "options": {},
+   "expected": {"carve": "::: |\n*a\nb*\n:::\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/0", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true},
+   "from": []
   }
  ]
 }

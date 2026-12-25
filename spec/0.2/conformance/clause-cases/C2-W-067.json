@@ -811,6 +811,18 @@
    "from": []
   },
   {
+   "id": "CC-9118",
+   "clauses": ["C2-W-067", "C2-W-059"],
+   "why": "C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020).",
+   "summary": "a hard break added to a cell that already holds one keeps the recorded row that ends a line comment (carve#8759)",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "table", "columns": [{"type": "table_column"}], "children": [{"type": "table_body", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "comment", "form": "line", "value": "x"}, {"type": "text", "value": " a"}, {"type": "hard_break"}, {"type": "text", "value": "b"}, {"type": "hard_break"}, {"type": "text", "value": "c"}]}]}]}]}]}], "srcByteLength": 22, "stages": ["referenceResolution", "tableAlignment"]},
+   "layout": {"version": 2, "encoding": "utf-8", "source": "| %% x |\n+ a\\ |\n+ b |\n", "lineEndings": "lf", "bom": false, "nodes": [{"path": "/children/0", "startOffset": 0, "endOffset": 21, "sourceFormat": "pipe", "blankLinesBefore": 0, "blankLinesAfter": 0}, {"path": "/children/0/children/0/children/0", "startOffset": 0, "endOffset": 21, "continuationLines": 2}, {"path": "/children/0/children/0/children/0/children/0", "startOffset": 1, "endOffset": 20, "wraps": [{"line": 1, "path": "/children/0/children/0/children/0/children/0/children/0/children/1", "offset": 1}, {"line": 2, "path": "/children/0/children/0/children/0/children/0/children/0/children/3", "offset": 0}]}]},
+   "options": {},
+   "expected": {"carve": "| %% x |\n+ a\\ |\n+ b\\ |\n+ c |\n", "diagnostics": [], "diagnosticsComplete": true, "diagnosticsOrdered": true},
+   "from": []
+  },
+  {
    "id": "CC-9077",
    "clauses": [
     "C2-W-067"
@@ -903,6 +915,86 @@
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0/children/0/children/0/children/0/children/0/pairs/0/base/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9131",
+   "clauses": [
+    "C2-W-067",
+    "C2-W-117"
+   ],
+   "why": "C2-W-067: the writer writes a space and reports `structure-unspellable` at the break.",
+   "summary": "each of two soft breaks in a row in a pipe cell is written as a space",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               },
+               {
+                "type": "soft_break"
+               },
+               {
+                "type": "soft_break"
+               },
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| a  b |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/2",
       "channel": "render-loss"
      }
     ],

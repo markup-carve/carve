@@ -164,6 +164,155 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+   "id": "CC-9054",
+   "clauses": [
+    "C2-H-116",
+    "C2-W-138"
+   ],
+   "why": "C2-H-116: An authored attribute with a reserved name is dropped on every element, with `roundtrip` on or off, and reported as the render loss `carrier-attribute-dropped`. C2-W-138: an attribute range is its whole key and value as written",
+   "summary": "a heading, a list item and a cell each report their own attribute (carve-php#7800)",
+   "kind": "render",
+   "input": "{data-marker=x}\n= H\n\n-{data-marker=x} a\n-{data-marker=x} b\n\n| a |{data-marker=x} b |\n",
+   "options": {},
+   "expected": {
+    "html": "<section id=\"H\">\n  <h1>H</h1>\n  <ul>\n    <li>a</li>\n    <li>b</li>\n  </ul>\n  <table>\n    <tbody>\n      <tr><td>a</td><td>b</td></tr>\n    </tbody>\n  </table>\n</section>",
+    "diagnostics": [
+     {
+      "code": "carrier-attribute-dropped",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 2,
+      "endLine": 1,
+      "endColumn": 15
+     },
+     {
+      "code": "carrier-attribute-dropped",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 4,
+      "column": 3,
+      "endLine": 4,
+      "endColumn": 16
+     },
+     {
+      "code": "carrier-attribute-dropped",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 5,
+      "column": 3,
+      "endLine": 5,
+      "endColumn": 16
+     },
+     {
+      "code": "carrier-attribute-dropped",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 7,
+      "column": 7,
+      "endLine": 7,
+      "endColumn": 20
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9055",
+   "clauses": [
+    "C2-H-116",
+    "C2-H-010",
+    "C2-W-138"
+   ],
+   "why": "C2-H-116: An authored attribute with a reserved name is dropped on every element, with `roundtrip` on or off, and reported as the render loss `carrier-attribute-dropped`. C2-W-138: an attribute range is its whole key and value as written",
+   "summary": "the attribute of a link definition is reported in the definition (carve-php#7800)",
+   "kind": "render",
+   "input": "[a][r]\n\n[r]: /u {data-marker=x}\n",
+   "options": {},
+   "expected": {
+    "html": "<p><a href=\"/u\">a</a></p>",
+    "diagnostics": [
+     {
+      "code": "carrier-attribute-dropped",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 3,
+      "column": 10,
+      "endLine": 3,
+      "endColumn": 23
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9056",
+   "clauses": [
+    "C2-H-116",
+    "C2-H-205"
+   ],
+   "why": "C2-H-116: An authored attribute with a reserved name is dropped on every element, with `roundtrip` on or off, and reported as the render loss `carrier-attribute-dropped`. C2-H-205: In a render that is the order in which it reaches their constructs",
+   "summary": "the attribute of a span is reported before those of its content (carve-php#7800)",
+   "kind": "render",
+   "input": "[[a]{data-marker=x}]{data-marker=x}\n",
+   "options": {},
+   "expected": {
+    "html": "<p><span><span>a</span></span></p>",
+    "diagnostics": [
+     {
+      "code": "carrier-attribute-dropped",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 22,
+      "endLine": 1,
+      "endColumn": 35
+     },
+     {
+      "code": "carrier-attribute-dropped",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 1,
+      "column": 6,
+      "endLine": 1,
+      "endColumn": 19
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+  "id": "CC-9132",
+  "clauses": [
+   "C2-H-116"
+  ],
+  "why": "C2-H-116: An authored attribute with a reserved name is dropped on every element, with `roundtrip` on or off, and reported as the render loss `carrier-attribute-dropped`.",
+  "summary": "a reserved name above a footnote definition is reported at the definition",
+  "kind": "render",
+  "input": "{data-marker=x}\n[^a]: note\n\n[^a]\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "carrier-attribute-dropped",
+     "path": "/children/0",
+     "channel": "render-loss",
+     "severity": "warning",
+     "range": {
+      "startOffset": 1,
+      "endOffset": 14
+     }
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
