@@ -1597,3 +1597,7 @@ The ruling on [#8802](https://github.com/markup-carve/carve/issues/8802) writes 
 ## Engine gaps for a blank line in a code span
 
 The ruling on [#8806](https://github.com/markup-carve/carve/issues/8806) writes a space in place of each line feed of a blank line in a code span and reports `field-unspellable` at the value (C2-W-016). CC-9216 to CC-9222, CC-9240 and the changed CC-8309, CC-8328, CC-9034, CC-9082, CC-9115 to CC-9117 and CC-9149 to CC-9152 fail on carve-js `f8a98328`, carve-php `6978e9ba` and carve-rs `addf05e4`, which write the line feeds and lose the span. The import fixture `ticket-carve-rs-5354` fails in the same way. A math span keeps its line feeds and is lost as before: CC-9223 to CC-9225 hold the reports of the blocks that it takes in.
+
+## Engine gaps for the count cap of includes
+
+The ruling of 25 December 2026, maintainer, on [#8815](https://github.com/markup-carve/carve/issues/8815) caps the includes of one expansion at `include_count`, 1000 (C2-N-067). CC-9228, CC-9229 and CC-9230 fail on carve-js `8ef519e8`, carve-php `4c9dea34e` and carve-rs `fc4f14ea`, which have no such cap. All three pass CC-9227.

@@ -1588,7 +1588,7 @@ A glued attribute run is no finding: glued blocks merge (C2-B-093), `fmt` writes
 | `include-block-in-inline` | there is no inline include (C2-N-002) | none |
 | `include-id-rename` | ids are not renamed across files (C2-N-057) | `duplicate-id` |
 | `include-footnote-rename` | footnote labels resolve per file (C2-N-055) | none |
-| `include-call-limit` | the depth limit and the size cap bound the resolver calls (C2-N-067) | none |
+| `include-call-limit` | the cap on the number of includes reports the code of the size cap (C2-N-067) | `include-budget` |
 | `include-unknown-option`, `include-duplicate-option`, `include-lines-invalid`, `include-rows-invalid` | each is an invalid option (C2-B-206); `rows` outside a table code include is a conflict (C2-N-024) | `include-option-invalid`, `include-selection-conflict` |
 
 The design also listed `table-shaped-paragraph` as obsolete. It stays, because a row has to end with a pipe again.

@@ -2538,7 +2538,7 @@ These 0.1 rule ids are not reported by 0.2. Where 0.2 reports the same text unde
 | `duplicate-heading-id` | `duplicate-id` |
 | `gfm-delimiter-row` | `deprecated-separator-row` |
 | `include-block-in-inline` | none |
-| `include-call-limit` | none |
+| `include-call-limit` | `include-budget` |
 | `include-duplicate-option` | `include-option-invalid` |
 | `include-footnote-rename` | none |
 | `include-id-rename` | `duplicate-id` |
