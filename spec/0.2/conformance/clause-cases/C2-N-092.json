@@ -100,6 +100,48 @@
    "html": "<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">g</pre>\n  <figcaption>Cap <span class=\"ext-wiki\">P|<a href=\"/child\">x</a> <abbr title=\"Child\">ABC</abbr></span></figcaption>\n</figure>\n<figure>\n  <pre class=\"mermaid\" role=\"img\" aria-label=\"mermaid\">g</pre>\n  <figcaption>Cap <span class=\"ext-wiki\">P|<a href=\"/child\">x</a> <abbr title=\"Child\">ABC</abbr></span></figcaption>\n</figure>"
   },
   "from": []
+ },
+  {
+  "id": "CC-9135",
+  "clauses": [
+   "C2-N-092",
+   "C2-N-055"
+  ],
+  "why": "C2-N-092: A link, an image and a footnote reference in a copy resolve against the definitions of the file that holds the snippet definition",
+  "summary": "a footnote mark in a snippet used in an included file names the note of the file that defines the snippet (carve-php#7835)",
+  "kind": "render",
+  "input": "{$s}: x[^n]\n\n{{ child.crv }}\n\n[^n]: of the document\n",
+  "options": {},
+  "files": {
+   "child.crv": {
+    "text": "{{ $s }}\n\n[^n]: own\n"
+   }
+  },
+  "expected": {
+   "html": "<p>x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>of the document<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+  },
+  "from": []
+ },
+  {
+  "id": "CC-9136",
+  "clauses": [
+   "C2-N-092",
+   "C2-N-054"
+  ],
+  "why": "C2-N-092: A link, an image and a footnote reference in a copy resolve against the definitions of the file that holds the snippet definition",
+  "summary": "a link in a snippet that an inline copy of another snippet uses resolves against the file of its own definition",
+  "kind": "render",
+  "input": "{$s}: {{ $t }}\n\n{{ a.crv }}\n\na {{ $s }} b\n",
+  "options": {},
+  "files": {
+   "a.crv": {
+    "text": "{$t}: [l][r]\n\n[r]: /a\n"
+   }
+  },
+  "expected": {
+   "html": "<p>a <a href=\"/a\">l</a> b</p>"
+  },
+  "from": []
  }
  ]
 }
