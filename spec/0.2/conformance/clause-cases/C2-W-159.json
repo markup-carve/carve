@@ -387,6 +387,397 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9094",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-124",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "a hard break inside a snippet value and the small caps behind it are each reported at their own path (carve-js#6835)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "hard_break"
+       },
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{$v}: a b\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9095",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-124",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "a hard break at the end of small caps that end a snippet value is no last child, so it is not written and reported (carve-js#6835)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "small_caps",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "hard_break"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{$v}: a\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9096",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-124",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "a soft break in strong in a snippet value is reported at the break, not at the definition (carve-js#6835)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{$v}: *a b*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9097",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-124",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "two line breaks in a snippet value are two reports (carve-js#6835)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "hard_break"
+       },
+       {
+        "type": "text",
+        "value": "b"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "c"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{$v}: a b c\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/3"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9098",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-124",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "a snippet value of one soft break writes nothing, so the definition is reported beside the break (carve-js#6835)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "soft_break"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{$v}:\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9099",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-124",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "a line feed in a text of a snippet value is one space, reported at the value of the text (carve-js#6835)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "text",
+        "value": "a\nb"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{$v}: a b\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9100",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-124",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "a no-break space before a soft break in a snippet value ends no line and keeps its backslash (carve-js#6835)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "non_breaking_space"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{$v}: a\\  b\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9101",
+   "clauses": [
+    "C2-W-159",
+    "C2-W-124",
+    "C2-W-002"
+   ],
+   "why": "C2-W-159: A hard break that is the last child of the definition is written as a backslash at the end of the line (C2-W-079, C2-I-102), with no space behind it and no report. Any other line break in its children, such as a soft break, a hard break with content behind it or a break inside another inline node, is written as one space, as for an abbreviation expansion, and reported with `structure-unspellable`.",
+   "summary": "a hard break behind a line comment in a snippet value takes no backslash, which the comment would hold (carve-js#6835)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "snippet_definition",
+      "name": "v",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "x"
+       },
+       {
+        "type": "hard_break"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{$v}: a %% x\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
