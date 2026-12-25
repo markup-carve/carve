@@ -439,7 +439,8 @@
       "path": "/children/0/children/2"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -490,7 +491,8 @@
       "path": "/children/0/children/0/children/1"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -598,7 +600,8 @@
       "path": "/children/0/children/3"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -640,7 +643,8 @@
       "path": "/children/0/children/0"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
