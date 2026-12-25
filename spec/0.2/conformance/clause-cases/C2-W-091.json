@@ -23,7 +23,7 @@
     "C2-W-091",
     "C2-A-161"
    ],
-   "why": "C2-W-091: The ordered procedure of C2-W-088, including its reported-openers and authored-block fallbacks, gives one form for a tree and its available source-backed layout. C2-A-161: Two trees are equal when their node types, fields, node-list order, `attrs`, typed `metadata` and opaque `data` agree after text coalescing (C2-A-040)",
+   "why": "C2-W-091: The ordered procedure of C2-W-088, including its reported-openers, authored-block and plain fallbacks, gives one form for a tree and its available source-backed layout. C2-A-161: Two trees are equal when their node types, fields, node-list order, `attrs`, typed `metadata` and opaque `data` agree after text coalescing (C2-A-040)",
    "summary": "the texts [a] and (u) are written as the text they join to (carve#8669)",
    "kind": "write",
    "tree": {
@@ -59,7 +59,7 @@
     "C2-W-091",
     "C2-A-161"
    ],
-   "why": "C2-W-091: The ordered procedure of C2-W-088, including its reported-openers and authored-block fallbacks, gives one form for a tree and its available source-backed layout. C2-A-161: Two trees are equal when their node types, fields, node-list order, `attrs`, typed `metadata` and opaque `data` agree after text coalescing (C2-A-040)",
+   "why": "C2-W-091: The ordered procedure of C2-W-088, including its reported-openers, authored-block and plain fallbacks, gives one form for a tree and its available source-backed layout. C2-A-161: Two trees are equal when their node types, fields, node-list order, `attrs`, typed `metadata` and opaque `data` agree after text coalescing (C2-A-040)",
    "summary": "two texts with a percent sign each are written as the text they join to (carve#8669)",
    "kind": "write",
    "tree": {
@@ -95,7 +95,7 @@
     "C2-W-091",
     "C2-A-161"
    ],
-   "why": "C2-W-091: The ordered procedure of C2-W-088, including its reported-openers and authored-block fallbacks, gives one form for a tree and its available source-backed layout. C2-A-161: Two trees are equal when their node types, fields, node-list order, `attrs`, typed `metadata` and opaque `data` agree after text coalescing (C2-A-040)",
+   "why": "C2-W-091: The ordered procedure of C2-W-088, including its reported-openers, authored-block and plain fallbacks, gives one form for a tree and its available source-backed layout. C2-A-161: Two trees are equal when their node types, fields, node-list order, `attrs`, typed `metadata` and opaque `data` agree after text coalescing (C2-A-040)",
    "summary": "one dot and two dots are written as the text they join to (carve#8669)",
    "kind": "write",
    "tree": {
@@ -131,7 +131,7 @@
     "C2-W-091",
     "C2-A-161"
    ],
-   "why": "C2-W-091: The ordered procedure of C2-W-088, including its reported-openers and authored-block fallbacks, gives one form for a tree and its available source-backed layout. C2-A-161: Two trees are equal when their node types, fields, node-list order, `attrs`, typed `metadata` and opaque `data` agree after text coalescing (C2-A-040)",
+   "why": "C2-W-091: The ordered procedure of C2-W-088, including its reported-openers, authored-block and plain fallbacks, gives one form for a tree and its available source-backed layout. C2-A-161: Two trees are equal when their node types, fields, node-list order, `attrs`, typed `metadata` and opaque `data` agree after text coalescing (C2-A-040)",
    "summary": "two texts of a pipe cell with a percent sign each are written as the text they join to (carve#8669)",
    "kind": "write",
    "tree": {

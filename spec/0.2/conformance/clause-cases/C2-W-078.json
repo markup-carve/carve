@@ -169,7 +169,7 @@
     "C2-W-090"
    ],
    "why": "C2-W-078: A smart-punctuation node is written as its `source` (C2-A-098). C2-W-090: In a hyphen run it stands before the second hyphen (C2-W-099), or before the first when the second starts a dash that the tree holds.",
-   "summary": "a dash behind a long hyphen run that a bracket opens keeps its backslash (carve#8542)",
+   "summary": "a dash behind a long hyphen run that a bracket opens reads back after the plain fallback (carve#8542)",
    "kind": "write",
    "tree": {
     "type": "document",
@@ -194,7 +194,7 @@
    },
    "options": {},
    "expected": {
-    "carve": "<----\\---\n",
+    "carve": "\\<\\-\\-\\-\\-\\---\n",
     "diagnostics": [],
     "diagnosticsComplete": true
    },

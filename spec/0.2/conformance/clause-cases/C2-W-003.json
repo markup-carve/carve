@@ -24,12 +24,12 @@
    "C2-W-088"
   ],
   "why": "C2-W-003: For every document `x`, `fmt(fmt(x)) == fmt(x)`, byte for byte. C2-W-088: Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree",
-  "summary": "in a quote, a braced comment line glued to its quote marker fails the authored fallback and takes the kind rescue (carve-rs#5681)",
+  "summary": "in a quote, a braced comment line glued to its quote marker fails the authored fallback and takes the plain fallback (carve-rs#5681)",
   "kind": "format",
   "input": "> /{=\\`{//`{%\n>%}",
   "options": {},
   "expected": {
-   "carve": "> /\\{=\\`\\{\\//\\`{%\n> > %}\n",
+   "carve": "> /\\{\\=\\`\\{\\//\\`{%\n> > %}\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },
@@ -42,7 +42,7 @@
    "C2-W-088"
   ],
   "why": "C2-W-003: For every document `x`, `fmt(fmt(x)) == fmt(x)`, byte for byte. C2-W-088: Replace its spelling with its authored source from the sidecar's `source` and byte range (C2-L-007, C2-L-012), keeping every earlier replacement, and take the first cumulative state whose emitted whole output reads back as the tree",
-  "summary": "the kind rescue form of a braced comment in a quote formats to itself (carve-rs#5681)",
+  "summary": "the authored form of a braced comment in a quote formats to itself (carve-rs#5681)",
   "kind": "format",
   "input": "> /\\{=\\`\\{\\//\\`{%\n> > %}\n",
   "options": {},

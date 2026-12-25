@@ -332,7 +332,7 @@
    "C2-W-010"
   ],
   "why": "C2-W-010: Its work on one text grows at most linearly with the length of the text.",
-  "summary": "a superscript holding a superscript of `^}` and then a literal backslash before `{^` three times in one text node: every `{^` takes a backslash after the doubled backslash, and the rounds that escape them do not grow with the repetitions (markup-carve/carve-js#6499)",
+  "summary": "a superscript holding a superscript of `^}` and then a literal backslash before `{^` three times in one text node: every `{^` takes a backslash after the doubled backslash (markup-carve/carve-js#6499)",
   "kind": "write",
   "tree": {
    "type": "document",
@@ -365,7 +365,7 @@
   },
   "options": {},
   "expected": {
-   "carve": "{^{^\\^}^}\\\\\\{^\\\\\\{^\\\\\\{^^}\n",
+   "carve": "{^{^\\^\\}^}\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^^}\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },
@@ -378,7 +378,7 @@
    "C2-W-010"
   ],
   "why": "C2-W-010: Its work on one text grows at most linearly with the length of the text.",
-  "summary": "the same text with a literal backslash before `{^` written 128 times: the bytes follow the same pattern, in a number of rounds that does not grow with the repetitions (markup-carve/carve-js#6499)",
+  "summary": "the same text with a literal backslash before `{^` written 128 times: the bytes follow the same pattern and the parses do not grow with the repetitions (markup-carve/carve-js#6499)",
   "kind": "write",
   "tree": {
    "type": "document",
@@ -411,7 +411,7 @@
   },
   "options": {},
   "expected": {
-   "carve": "{^{^\\^}^}\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^\\\\\\{^^}\n",
+   "carve": "{^{^\\^\\}^}\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^\\\\\\{\\^^}\n",
    "diagnostics": [],
    "diagnosticsComplete": true
   },
@@ -1188,7 +1188,7 @@
     "C2-W-088"
    ],
    "why": "C2-W-125: One: a bare opening brace that reads on into a later construct of the tree gets the backslash",
-   "summary": "a kind rescue goes on past a brace of an earlier round, so a strong and a strike keep their text (carve-php#7795)",
+   "summary": "a strong and a strike behind a literal brace keep their text after the plain fallback (carve-php#7795)",
    "kind": "write",
    "tree": {
     "astVersion": "3.0",
@@ -1277,7 +1277,7 @@
    },
    "options": {},
    "expected": {
-    "carve": "\\|=[.\n\\{=x {*\\*}*}. {~\\~}~}\n\\|= A |= B |\n\\|=\\{>^} A |\n\\> !\\[a\\](a.png)\n]{see}\n",
+    "carve": "\\|\\=[\\.\n\\{\\=x {*\\*\\}*}\\. {~\\~\\}~}\n\\|\\= A \\|\\= B \\|\n\\|\\=\\{\\>\\^\\} A \\|\n\\> \\!\\[a\\]\\(a\\.png\\)\n]{see}\n",
     "diagnostics": [],
     "diagnosticsComplete": true
    },

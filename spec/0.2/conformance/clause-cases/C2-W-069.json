@@ -431,12 +431,12 @@
     "C2-W-125"
    ],
    "why": "C2-W-088: In text written by this procedure, a backslash it does not place is a defect, and so is a missing one",
-   "summary": "the text behind an emphasis that read on past its closer takes no backslash (carve#8487)",
+   "summary": "an emphasis that read on past its closer keeps its braces, and the plain fallback escapes the text behind it (carve#8487)",
    "kind": "import",
    "html": "<p><em>{/</em>}/\n= A</p>",
    "options": {},
    "expected": {
-    "carve": "{/\\{//}}/\n= A\n"
+    "carve": "{/\\{\\//}\\}\\/\n\\= A\n"
    },
    "from": []
   },
