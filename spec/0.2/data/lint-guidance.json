@@ -64,7 +64,7 @@
   "import-element-mapped": "Review the mapped element and use a supported Carve construct.",
   "import-structure-repaired": "Repair the source structure before importing.",
   "import-whitespace-normalized": "Use explicit whitespace where the distinction matters.",
-  "include-budget": "Reduce the total included text or split the document.",
+  "include-budget": "Reduce the total included text or the number of includes, or split the document.",
   "include-cols-duplicate": "Name each selected column only once.",
   "include-cols-invalid": "Correct the @cols selection.",
   "include-cycle": "Break the include cycle.",

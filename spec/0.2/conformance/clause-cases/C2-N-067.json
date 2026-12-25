@@ -1,0 +1,160 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9227",
+   "clauses": [
+    "C2-N-067",
+    "C2-N-061"
+   ],
+   "why": "C2-N-067: Every include the expansion reaches counts once, in the order of C2-N-018 and over all files: an include of a file that was read before counts again, and an include that any cause refuses counts too. Once the count has reached the cap, every later include is refused with `include-budget` before its resolver is called (`count-spent`), unless a cause of an earlier row applies to it.",
+   "summary": "1,000 includes over four files are within the count cap",
+   "kind": "parse",
+   "input": "{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n\n{{ b.crv }}\n\n{{ b.crv }}\n\n{{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "{{ c.crv }}\n\n{{ c.crv }}\n\n{{ c.crv }}\n\n{{ c.crv }}\n\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "{{ d.crv }}\n\n{{ d.crv }}\n\n{{ d.crv }}\n\n{{ d.crv }}\n\n{{ d.crv }}\n"
+    },
+    "d.crv": {
+     "text": ""
+    }
+   },
+   "options": {},
+   "expected": {
+    "notReported": [
+     "include-budget"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9228",
+   "clauses": [
+    "C2-N-067",
+    "C2-N-061"
+   ],
+   "why": "C2-N-067: Every include the expansion reaches counts once, in the order of C2-N-018 and over all files: an include of a file that was read before counts again, and an include that any cause refuses counts too. Once the count has reached the cap, every later include is refused with `include-budget` before its resolver is called (`count-spent`), unless a cause of an earlier row applies to it.",
+   "summary": "the include after 1,000 others is refused, counted over four files",
+   "kind": "parse",
+   "input": "{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ d.crv }}",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n\n{{ b.crv }}\n\n{{ b.crv }}\n\n{{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "{{ c.crv }}\n\n{{ c.crv }}\n\n{{ c.crv }}\n\n{{ c.crv }}\n\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "{{ d.crv }}\n\n{{ d.crv }}\n\n{{ d.crv }}\n\n{{ d.crv }}\n\n{{ d.crv }}\n"
+    },
+    "d.crv": {
+     "text": ""
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-budget",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 17,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9229",
+   "clauses": [
+    "C2-N-067",
+    "C2-N-070"
+   ],
+   "why": "C2-N-067: Every include the expansion reaches counts once, in the order of C2-N-018 and over all files: an include of a file that was read before counts again, and an include that any cause refuses counts too. Once the count has reached the cap, every later include is refused with `include-budget` before its resolver is called (`count-spent`), unless a cause of an earlier row applies to it.",
+   "summary": "the include after 1,000 others renders as its directive",
+   "kind": "render",
+   "input": "{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ d.crv }}",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n\n{{ b.crv }}\n\n{{ b.crv }}\n\n{{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "{{ c.crv }}\n\n{{ c.crv }}\n\n{{ c.crv }}\n\n{{ c.crv }}\n\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "{{ d.crv }}\n\n{{ d.crv }}\n\n{{ d.crv }}\n\n{{ d.crv }}\n\n{{ d.crv }}\n"
+    },
+    "d.crv": {
+     "text": ""
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>{{ d.crv }}</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9230",
+   "clauses": [
+    "C2-N-067",
+    "C2-N-061"
+   ],
+   "why": "C2-N-067: Every include the expansion reaches counts once, in the order of C2-N-018 and over all files: an include of a file that was read before counts again, and an include that any cause refuses counts too. Once the count has reached the cap, every later include is refused with `include-budget` before its resolver is called (`count-spent`), unless a cause of an earlier row applies to it.",
+   "summary": "a refused include counts, and an invalid option past the cap keeps its own code",
+   "kind": "parse",
+   "input": "{{ gone.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ a.crv }}\n\n{{ b.crv }}\n\n{{ b.crv }}\n\n{{ b.crv }}\n\n{{ b.crv }}\n\n{{ d.crv @lines:5-2 }}\n\n{{ d.crv }}",
+   "files": {
+    "a.crv": {
+     "text": "{{ b.crv }}\n\n{{ b.crv }}\n\n{{ b.crv }}\n\n{{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "{{ c.crv }}\n\n{{ c.crv }}\n\n{{ c.crv }}\n\n{{ c.crv }}\n\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "{{ d.crv }}\n\n{{ d.crv }}\n\n{{ d.crv }}\n\n{{ d.crv }}\n\n{{ d.crv }}\n"
+    },
+    "d.crv": {
+     "text": ""
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-not-found",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     },
+     {
+      "code": "include-option-invalid",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 25,
+      "column": 1
+     },
+     {
+      "code": "include-budget",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 27,
+      "column": 1
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}
