@@ -22,6 +22,341 @@
     ]
    },
    "from": []
+  },
+  {
+    "id": "CC-9155",
+    "clauses": [
+      "C2-B-067",
+      "C2-W-088"
+    ],
+    "why": "C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list. C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+    "summary": "the text behind a heading in a list that no term opens keeps its escape",
+    "kind": "write",
+    "tree": {
+      "type": "document",
+      "astVersion": "3.0",
+      "children": [
+        {
+          "type": "definition_list",
+          "children": [
+            {
+              "type": "definition_description",
+              "children": [
+                {
+                  "type": "heading",
+                  "level": 1,
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "definition_description",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "*b*"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "options": {},
+    "expected": {
+      "carve": ": = x\n: \\*b*\n",
+      "diagnostics": [
+        {
+          "code": "structure-unspellable",
+          "path": "/children/0",
+          "channel": "render-loss"
+        }
+      ],
+      "diagnosticsComplete": true,
+      "diagnosticsOrdered": true
+    },
+    "from": []
+  },
+  {
+    "id": "CC-9156",
+    "clauses": [
+      "C2-B-067",
+      "C2-W-088"
+    ],
+    "why": "C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list. C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+    "summary": "the text behind a braced comment in a list that no term opens is escaped and not reported",
+    "kind": "write",
+    "tree": {
+      "type": "document",
+      "astVersion": "3.0",
+      "children": [
+        {
+          "type": "definition_list",
+          "children": [
+            {
+              "type": "definition_description",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "x"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "comment",
+              "form": "braced",
+              "value": "c"
+            },
+            {
+              "type": "definition_description",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "*b*"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "options": {},
+    "expected": {
+      "carve": ": x\n\n{% c %}\n: \\*b*\n",
+      "diagnostics": [
+        {
+          "code": "structure-unspellable",
+          "path": "/children/0",
+          "channel": "render-loss"
+        },
+        {
+          "code": "structure-unspellable",
+          "path": "/children/0/children/1",
+          "channel": "render-loss"
+        }
+      ],
+      "diagnosticsComplete": true,
+      "diagnosticsOrdered": true
+    },
+    "from": []
+  },
+  {
+    "id": "CC-9157",
+    "clauses": [
+      "C2-B-067",
+      "C2-W-088"
+    ],
+    "why": "C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list. C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+    "summary": "the texts in and behind a quote of two lines keep their escapes in a list that no term opens",
+    "kind": "write",
+    "tree": {
+      "type": "document",
+      "astVersion": "3.0",
+      "children": [
+        {
+          "type": "definition_list",
+          "children": [
+            {
+              "type": "definition_description",
+              "children": [
+                {
+                  "type": "block_quote",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "a"
+                        },
+                        {
+                          "type": "soft_break"
+                        },
+                        {
+                          "type": "text",
+                          "value": "*b*"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "definition_description",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "*c*"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "options": {},
+    "expected": {
+      "carve": ": > a\n  > \\*b*\n: \\*c*\n",
+      "diagnostics": [
+        {
+          "code": "structure-unspellable",
+          "path": "/children/0",
+          "channel": "render-loss"
+        }
+      ],
+      "diagnosticsComplete": true,
+      "diagnosticsOrdered": true
+    },
+    "from": []
+  },
+  {
+    "id": "CC-9158",
+    "clauses": [
+      "C2-B-067",
+      "C2-W-088"
+    ],
+    "why": "C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list. C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+    "summary": "the text of a bullet item keeps its escape in a list that no term opens",
+    "kind": "write",
+    "tree": {
+      "type": "document",
+      "astVersion": "3.0",
+      "children": [
+        {
+          "type": "definition_list",
+          "children": [
+            {
+              "type": "definition_description",
+              "children": [
+                {
+                  "type": "list",
+                  "marker": {
+                    "kind": "bullet",
+                    "char": "-"
+                  },
+                  "spacing": "tight",
+                  "children": [
+                    {
+                      "type": "list_item",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "*b*"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "options": {},
+    "expected": {
+      "carve": ": - \\*b*\n",
+      "diagnostics": [
+        {
+          "code": "structure-unspellable",
+          "path": "/children/0",
+          "channel": "render-loss"
+        }
+      ],
+      "diagnosticsComplete": true,
+      "diagnosticsOrdered": true
+    },
+    "from": []
+  },
+  {
+    "id": "CC-9159",
+    "clauses": [
+      "C2-B-067",
+      "C2-W-088"
+    ],
+    "why": "C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list. C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+    "summary": "the text of a quote with a class keeps its escape in a list that no term opens",
+    "kind": "write",
+    "tree": {
+      "type": "document",
+      "astVersion": "3.0",
+      "children": [
+        {
+          "type": "definition_list",
+          "children": [
+            {
+              "type": "definition_description",
+              "children": [
+                {
+                  "type": "block_quote",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "*b*"
+                        }
+                      ]
+                    }
+                  ],
+                  "attrs": {
+                    "classes": [
+                      "k"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "options": {},
+    "expected": {
+      "carve": ": {.k}\n  > \\*b*\n",
+      "diagnostics": [
+        {
+          "code": "structure-unspellable",
+          "path": "/children/0",
+          "channel": "render-loss"
+        }
+      ],
+      "diagnosticsComplete": true,
+      "diagnosticsOrdered": true
+    },
+    "from": []
   }
  ]
 }

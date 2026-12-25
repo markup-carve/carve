@@ -14363,6 +14363,60 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+    "id": "CC-9160",
+    "clauses": [
+      "C2-W-088",
+      "C2-W-117"
+    ],
+    "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+    "summary": "the text behind an empty heading and an empty paragraph in a quote keeps its escape",
+    "kind": "write",
+    "tree": {
+      "type": "document",
+      "astVersion": "3.0",
+      "children": [
+        {
+          "type": "block_quote",
+          "children": [
+            {
+              "type": "heading",
+              "level": 1,
+              "children": [
+                {
+                  "type": "text",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "*b*"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "options": {},
+    "expected": {
+      "carve": ">\n>\n> \\*b*\n"
+    },
+    "from": []
   }
  ]
 }
