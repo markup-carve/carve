@@ -225,6 +225,336 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9216",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117",
+    "C2-M-022"
+   ],
+   "why": "C2-W-016: the writer writes a space in place of the line feed before it and of the one behind it",
+   "summary": "a code span over a blank line stays code, so its content becomes no markup and no include (carve#8806)",
+   "kind": "import",
+   "html": "<p>See <code>a\n\nb *x* {{ c.crv }}</code> x</p>",
+   "options": {},
+   "expected": {
+    "carve": "See `a  b *x* {{ c.crv }}` x\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9217",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: the writer writes a space in place of the line feed before it and of the one behind it",
+   "summary": "the line feeds of a code span beside no blank line stay",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a\nb\n\nc\nd"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`a\nb  c\nd`\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9218",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: the writer writes a space in place of the line feed before it and of the one behind it",
+   "summary": "two blank lines in a code span, one with a space and a tab, which stay",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a\n\n \t\nb"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`a   \t b`\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9219",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: The joined lines are tested like any other",
+   "summary": "the line joined over a blank line in a code span would read as a table row, so one more line feed gives way",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a\n|x\n\ny|\nz"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`a |x  y|\nz`\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9220",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: the writer writes a space in place of the line feed before it and of the one behind it",
+   "summary": "a list marker behind a blank line in the code span of a quoted item opens no list",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "list",
+        "marker": {
+         "kind": "bullet",
+         "char": "-"
+        },
+        "spacing": "tight",
+        "children": [
+         {
+          "type": "list_item",
+          "children": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "code",
+              "value": "a\n\n- b"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> - `a  - b`\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9221",
+   "clauses": [
+    "C2-W-016",
+    "C2-A-069",
+    "C2-W-124"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "a code span in a line block with a line feed beside no blank line is still cut at that line feed",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "code",
+          "value": "a\n\nb\nc"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\n`a  b\nc`\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9222",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: the writer writes a space in place of the line feed before it and of the one behind it",
+   "summary": "a blank line behind the opening run of a code span and one before its closing run",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "\n\na\n\n"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`  a  `\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9240",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-088"
+   ],
+   "why": "C2-W-016: the writer writes a space in place of the line feed before it and of the one behind it",
+   "summary": "the text behind a code span with a blank line in its value keeps its escapes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a\n\nb"
+       },
+       {
+        "type": "text",
+        "value": " *x* [c](d)"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`a  b` \\*x* \\[c](d)\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }

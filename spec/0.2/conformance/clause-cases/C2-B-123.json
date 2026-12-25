@@ -372,23 +372,22 @@
    "clauses": [
     "C2-B-123",
     "C2-A-069",
-    "C2-B-024",
-    "C2-B-135",
-    "C2-W-124",
+    "C2-W-016",
+    "C2-W-117",
     "C2-W-031",
     "C2-W-024"
    ],
-   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
-   "summary": "a blank stanza line inside a quoted item keeps a bare quote mark (carve#8338)",
+   "why": "C2-W-016: the writer writes a space in place of the line feed before it and of the one behind it",
+   "summary": "a blank line in the code of a stanza inside a quoted item becomes two spaces (carve#8338, carve#8806)",
    "kind": "import",
    "html": "<blockquote><ul><li><div class=\"line-block\" data-carve-line-block=\"\"><p><code>a\n\nb</code></p></div></li></ul></blockquote>",
    "options": {},
    "expected": {
-    "carve": "> - ::: |\n>   `a\n>\n>   b`\n>   :::\n",
+    "carve": "> - ::: |\n>   `a  b`\n>   :::\n",
     "diagnostics": [
      {
-      "code": "structure-unspellable",
-      "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/value",
       "channel": "render-loss",
       "severity": "warning"
      }

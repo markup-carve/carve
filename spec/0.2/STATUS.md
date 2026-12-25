@@ -1597,3 +1597,11 @@ Measured on the engine `main` heads carve-js `657e1023`, carve-php `50fbca85` an
 ## Engine gaps for the empty item, description and term
 
 The ruling on [#8802](https://github.com/markup-carve/carve/issues/8802) writes an item, a description or a term of a supplied tree that is left with no content as its marker and an empty line comment (C2-W-057). CC-9161 to CC-9184, CC-9187 and the changed CC-8948 and CC-9130 fail on carve-js `657e1023`, carve-php `50fbca85` and carve-rs `e2e48be8`, which write the bare marker, or leave the term out. CC-9185 and CC-9186 pin that a heading with no content elsewhere stays left out. CC-9017 had an empty term, which now opens its list, so it keeps its purpose without that term. All three engines pass these three.
+
+## Engine gaps for a blank line in a code span
+
+The ruling on [#8806](https://github.com/markup-carve/carve/issues/8806) writes a space in place of each line feed of a blank line in a code span and reports `field-unspellable` at the value (C2-W-016). CC-9216 to CC-9222, CC-9240 and the changed CC-8309, CC-8328, CC-9034, CC-9082, CC-9115 to CC-9117 and CC-9149 to CC-9152 fail on carve-js `f8a98328`, carve-php `6978e9ba` and carve-rs `addf05e4`, which write the line feeds and lose the span. The import fixture `ticket-carve-rs-5354` fails in the same way. A math span keeps its line feeds and is lost as before: CC-9223 to CC-9225 hold the reports of the blocks that it takes in.
+
+## Engine gaps for the count cap of includes
+
+The ruling of 25 December 2026, maintainer, on [#8815](https://github.com/markup-carve/carve/issues/8815) caps the includes of one expansion at `include_count`, 1000 (C2-N-067). CC-9228, CC-9229 and CC-9230 fail on carve-js `8ef519e8`, carve-php `4c9dea34e` and carve-rs `fc4f14ea`, which have no such cap. All three pass CC-9227.

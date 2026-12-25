@@ -194,7 +194,7 @@ Written:
 ```
 
 
-**C2-W-016** A line after the first of a code span, a raw span, a literal-text span, a math span, a braced comment or an editorial comment is a line of its leaf. Where that line would open a block (C2-B-014 to C2-B-019), or would be a comment-only line because it starts with `%%` after its spaces and tabs (C2-B-137, C2-B-138), no spelling keeps the value, and the writer refuses it with `field-unspellable`. A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010). A space between the two would keep the CR of a text value, but the writer writes no space at the end of a line (C2-W-022), so `a` and a CR at the end of the input has no canonical spelling.
+**C2-W-016** A line after the first of a code span, a raw span, a literal-text span, a math span, a braced comment or an editorial comment is a line of its leaf. Where that line would open a block (C2-B-014 to C2-B-019), or would be a comment-only line because it starts with `%%` after its spaces and tabs (C2-B-137, C2-B-138), no spelling keeps the value, and the writer refuses it with `field-unspellable`. A lone CR as the last character of a line is refused the same way: the writer ends every line with LF, and a CR directly before an LF is part of the line ending and no content (C2-B-010). A space between the two would keep the CR of a text value, but the writer writes no space at the end of a line (C2-W-022), so `a` and a CR at the end of the input has no canonical spelling. A blank line in the value ends the block. For each blank line of a code span the writer writes a space in place of the line feed before it and of the one behind it, and reports `field-unspellable` at the value (C2-W-117). The joined lines are tested like any other line of the span, and a line feed beside no blank line stays. The first line of the value stands behind the opening run and the last one before the closing run, so neither is blank.
 
 **C2-W-112** Two code spans with nothing between them have no spelling: written together, the two runs read as one span. A parse never gives that pair. For a supplied tree the writer reports `structure-unspellable` for the second span and writes its content into the first.
 
@@ -1588,7 +1588,7 @@ A glued attribute run is no finding: glued blocks merge (C2-B-093), `fmt` writes
 | `include-block-in-inline` | there is no inline include (C2-N-002) | none |
 | `include-id-rename` | ids are not renamed across files (C2-N-057) | `duplicate-id` |
 | `include-footnote-rename` | footnote labels resolve per file (C2-N-055) | none |
-| `include-call-limit` | the depth limit and the size cap bound the resolver calls (C2-N-067) | none |
+| `include-call-limit` | the cap on the number of includes reports the code of the size cap (C2-N-067) | `include-budget` |
 | `include-unknown-option`, `include-duplicate-option`, `include-lines-invalid`, `include-rows-invalid` | each is an invalid option (C2-B-206); `rows` outside a table code include is a conflict (C2-N-024) | `include-option-invalid`, `include-selection-conflict` |
 
 The design also listed `table-shaped-paragraph` as obsolete. It stays, because a row has to end with a pipe again.

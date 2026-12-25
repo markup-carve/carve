@@ -482,8 +482,8 @@ with a table also `@rows`:
 - **Shift** has no effect on a code include and reports nothing, since the code
   holds no heading (`C2-N-051`).
 
-Resolution, containment, the size cap, cycles, depth and dependencies work as
-for any other include.
+Resolution, containment, the size and count caps, cycles, depth and
+dependencies work as for any other include.
 
 ### Attributes and captions
 
@@ -742,7 +742,7 @@ dependence on position is chosen per directive.
   the top-level document (`C2-N-021`).
 - **Recursive, in tree order.** Includes in an included file expand the same
   way, each path relative to its own including file. The resolver is called and
-  the size cap is charged in tree order (`C2-N-018`).
+  the size and count caps are charged in tree order (`C2-N-018`).
 - **Positions are local.** Every node an included file produced carries
   `pos.file`, the id the resolver returned, and lines, columns and offsets
   counted in that file. The include node is positioned in the file that holds
@@ -1074,8 +1074,8 @@ render(source, { includes: fileSystemResolver('/abs/path/to/book') })
 ```
 
 The `includes` object may also carry `file`, the id of the top-level document
-so that a cycle back to it is caught, and lower values for `depth` and
-`bytes`.
+so that a cycle back to it is caught, and lower values for `depth`,
+`bytes` and `count`.
 
 ### When the medium is not a filesystem
 
@@ -1102,8 +1102,8 @@ What such a host still owes:
   interpolated into a query, a URL or a command. It is a key to look up.
 
 Everything else belongs to the processor and applies whatever the medium: the
-size cap, the depth limit, the cycle check, the diagnostic cap and the rule
-that a refused directive stays unexpanded.
+size and count caps, the depth limit, the cycle check, the diagnostic cap and
+the rule that a refused directive stays unexpanded.
 
 ### The command-line resolver and its root
 
@@ -1177,6 +1177,7 @@ the include node. Causes are tested in the order of `causes` in
 | options that may not combine | `include-selection-conflict` | `C2-N-024` |
 | the file would stand deeper than 16 | `include-depth` | `C2-N-064` |
 | the size cap is already spent | `include-budget` | `C2-N-065` |
+| 1,000 includes have already been tested | `include-budget` | `C2-N-067` |
 | the target lies outside the root | `include-outside-root` | `C2-N-012`, `C2-N-013` |
 | no target exists | `include-not-found` | `C2-N-013` |
 | the target cannot be read | `include-unreadable` | `C2-N-013` |
@@ -1190,7 +1191,7 @@ the include node. Causes are tested in the order of `causes` in
 | a missing or doubled column name, a bad range | `include-cols-invalid` | `C2-N-047` |
 | a column named twice | `include-cols-duplicate` | `C2-N-047` |
 
-The first five are tested before the resolver is called and leave the node
+The first six are tested before the resolver is called and leave the node
 without `file`. A cause the resolver returns also leaves no `file`. Every cause
 after the resolver returned a text leaves `file` on the node: the file was read
 (`C2-N-062`). A heading clamp under `@shift` is the one report that keeps the
@@ -1204,7 +1205,8 @@ Several 0.1 codes are gone. A missing, outside or unreadable target, all
 only the render loss. `include-duplicate-option`, `include-unknown-option`,
 `include-lines-invalid` and `include-rows-invalid` became
 `include-option-invalid` (or `include-selection-conflict` for `@rows` without a
-table). `include-block-in-inline` and `include-call-limit` have no successor.
+table). `include-call-limit` became `include-budget`, and
+`include-block-in-inline` has no successor.
 
 - **Depth.** The top-level document stands at depth 0. A file deeper than
   `include_depth`, 16, is not resolved. A host may lower the limit, never raise
@@ -1218,8 +1220,10 @@ table). `include-block-in-inline` and `include-call-limit` have no successor.
 - **Cycles.** An include whose id is the top-level document or the `file` of an
   include around it is refused, so a file that includes itself, directly or
   through other files, is read once on that chain (`C2-N-066`).
-- **Work.** Each directive is at least seven bytes, so the two limits also bound
-  the resolver calls; there is no separate call limit (`C2-N-067`).
+- **Count.** One expansion tests at most `include_count`, 1000, includes, over
+  all files together. A file included twice counts twice, and a refused include
+  counts too. Every later include stays unexpanded, and its resolver is not
+  called. A host may lower the cap, never raise it (`C2-N-067`).
 - **Messages** name the path as the directive wrote it and never repeat a path
   or an error text from the resolver, so host paths do not leak (`C2-N-068`).
   Past 100 entries, failures are counted and not listed (`C2-N-061`).
@@ -1423,9 +1427,9 @@ These 0.1 features have no 0.2 counterpart:
   directives; a 0.2 directive is a block line.
 - **Renaming on collision.** Ids and footnote labels are no longer renamed, see
   [References across files](#references-across-files).
-- **The resolver-call bound** and the size budget of `max(1 MB, 8 × input
-  length)`. The fixed size cap and the depth limit replace both
-  (`C2-N-065`, `C2-N-067`).
+- **The size budget** of `max(1 MB, 8 × input length)`. A fixed size cap
+  replaces it (`C2-N-065`). The bound of 1000 resolver calls is now a bound of
+  1000 includes, which also counts a refused include (`C2-N-067`).
 
 The [upgrade guide](./upgrade-0-2/includes) lists how each change shows in a
 document.
