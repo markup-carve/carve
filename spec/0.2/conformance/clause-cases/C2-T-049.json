@@ -918,6 +918,86 @@
     "stderrCategory": null
    },
    "from": []
+  },
+  {
+   "id": "CC-9234",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "summary": "A strong fix in a reference label is left out where its definition would no longer match (carve#8810)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "See [**Note**].\n\n[**Note**]: /u\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "See [**Note**].\n\n[**Note**]: /u\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9235",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "summary": "A closing hash run stays where a heading reference names it (carve#8810)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "# a ##\n\n[a ##][]\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "# a ##\n\n[a ##][]\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9236",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "summary": "A strong fix is left out at each use of a label that its definition keeps, and another rule is still fixed (carve#8810)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "~~old~~ and [**N**] and [**N**].\n\n[**N**]: /u\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "{~old~} and [**N**] and [**N**].\n\n[**N**]: /u\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9237",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "summary": "A strong fix that changes a heading and its reference alike is made (carve#8810)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "# **N**\n\nSee [**N**][].\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "# *N*\n\nSee [*N*][].\n",
+    "stderrCategory": null
+   },
+   "from": []
   }
  ]
 }
