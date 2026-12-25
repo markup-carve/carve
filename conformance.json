@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-25T07:59:09.631Z",
+  "generatedAt": "2026-12-25T09:44:04.508Z",
   "engineHeads": {
-    "carve-js": "bd4ab45a14c433c047170fcb385f40775645c611",
-    "carve-php": "729a47d8a8df11f027191de06aae4023e792ad04",
-    "carve-rs": "af741ba590249140b749ba13ccde57ca8a8f873b"
+    "carve-js": "02ff4e76cc2c4e6b239bbc2a10e4535281f3ecad",
+    "carve-php": "f0e37ae7ace83ce187c71caad1c8ffb65bd5db7d",
+    "carve-rs": "6fbb92f8720285f890bfae7ccb23df62fa977452"
   },
   "areas": [
     "render",
@@ -31,11 +31,11 @@
         "rate": 99.74
       },
       "import": {
-        "pass": 496,
-        "fail": 1,
+        "pass": 497,
+        "fail": 0,
         "unsupported": 0,
         "total": 497,
-        "rate": 99.8
+        "rate": 100
       },
       "export": {
         "pass": 16,
@@ -52,11 +52,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 401,
-        "fail": 18,
+        "pass": 419,
+        "fail": 0,
         "unsupported": 0,
         "total": 419,
-        "rate": 95.7
+        "rate": 100
       },
       "parse": {
         "pass": 298,
@@ -101,11 +101,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 186,
-        "fail": 2,
+        "pass": 188,
+        "fail": 0,
         "unsupported": 0,
         "total": 188,
-        "rate": 98.94
+        "rate": 100
       },
       "upgrade": {
         "pass": 3100,
@@ -211,11 +211,11 @@
         "rate": 99.74
       },
       "import": {
-        "pass": 494,
-        "fail": 3,
+        "pass": 495,
+        "fail": 2,
         "unsupported": 0,
         "total": 497,
-        "rate": 99.4
+        "rate": 99.6
       },
       "export": {
         "pass": 16,
@@ -232,11 +232,11 @@
         "rate": 98.96
       },
       "write": {
-        "pass": 410,
-        "fail": 9,
+        "pass": 411,
+        "fail": 8,
         "unsupported": 0,
         "total": 419,
-        "rate": 97.85
+        "rate": 98.09
       },
       "parse": {
         "pass": 298,
