@@ -631,6 +631,16 @@ function runCase(array $case): array
                 }
                 return ['html' => $result->html, 'tree' => json_decode(Carve2::toJson($source, parseOptions($options)), true, 4096, JSON_THROW_ON_ERROR), 'diagnostics' => findings($diagnostics), 'suppressed' => suppressedOf($result)];
             case 'parse':
+                if (finalTypedOptions() && isset($case['files'])) {
+                    // The engine-tree call counts a finding of a selection from its start; the public one counts in the file.
+                    $typed = TYPED_CARVE;
+                    $result = $typed::parseWithDiagnostics($source, typedExportOptions($options));
+                    return [
+                        'tree' => json_decode($typed::encodeTree($result->tree), true, 4096, JSON_THROW_ON_ERROR),
+                        'diagnostics' => findings($result->diagnostics),
+                        'suppressed' => suppressedOf($result),
+                    ];
+                }
                 $result = Carve2::parseWithDiagnostics($source, $options);
                 return [
                     'tree' => (new TreeEncoder())->encode($result->tree, $source),
@@ -704,6 +714,10 @@ function runCase(array $case): array
             case 'refused-tree':
             case 'supplied-tree':
                 $tree = $case['json'] ?? $case['treeJson'];
+                if (finalTypedOptions() && isset($options['extensions']) && !array_key_exists('annotations', $case)) {
+                    // The reader takes definitions: a name registers nothing, so no rule of the catalog would apply (C2-X-038).
+                    $options['extensions'] = typedExportExtensions($options['extensions']);
+                }
                 $doc = \MarkupCarve\Carve2\Json\TreeReader::read($tree, [
                     ...$options,
                     ...(array_key_exists('annotations', $case) ? ['annotations' => $case['annotations']] : []),
