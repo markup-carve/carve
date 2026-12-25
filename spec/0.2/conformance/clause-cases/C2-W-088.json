@@ -12700,15 +12700,6 @@
       "type": "definition_list",
       "children": [
        {
-        "type": "definition_term",
-        "children": [
-         {
-          "type": "text",
-          "value": ""
-         }
-        ]
-       },
-       {
         "type": "definition_description",
         "children": [
          {
@@ -12733,11 +12724,6 @@
      {
       "code": "structure-unspellable",
       "path": "/children/0",
-      "channel": "render-loss"
-     },
-     {
-      "code": "structure-unspellable",
-      "path": "/children/0/children/0",
       "channel": "render-loss"
      }
     ],

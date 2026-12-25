@@ -2499,10 +2499,10 @@
    "id": "CC-8948",
    "clauses": [
     "C2-W-117",
-    "C2-B-067"
+    "C2-W-057"
    ],
-   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list.",
-   "summary": "a term that holds only an empty text is left out, and the list with it (carve#8667)",
+   "why": "C2-W-057: An item, a description or a term of a supplied tree that is left with no content is written as its marker and an empty line comment, `- %%`, `2. %%`, `- [x] %%`, `: %%` or `:: %%`.",
+   "summary": "a term that holds only an empty text is written with an empty comment (carve#8667, carve#8802)",
    "kind": "write",
    "tree": {
     "type": "document",
@@ -2540,13 +2540,8 @@
    },
    "options": {},
    "expected": {
-    "carve": ": z\n",
+    "carve": ":: %%\n: z\n",
     "diagnostics": [
-     {
-      "code": "structure-unspellable",
-      "path": "/children/0",
-      "channel": "render-loss"
-     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0",
@@ -3939,7 +3934,7 @@
     "C2-W-088"
    ],
    "why": "C2-W-117: No such loss is silent.",
-   "summary": "a description of one soft break and the term behind it read back as lines of a paragraph, whose text stays text (carve#8742)",
+   "summary": "a description of one soft break is written with an empty comment, and the text of the term behind it stays text (carve#8742, carve#8802)",
    "kind": "write",
    "tree": {
     "type": "document",
@@ -3985,7 +3980,7 @@
    },
    "options": {},
    "expected": {
-    "carve": ":: a\n:\n:: \\*b*\n",
+    "carve": ":: a\n: %%\n:: \\*b*\n",
     "diagnostics": [
      {
       "code": "structure-unspellable",
@@ -3995,11 +3990,6 @@
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/1/children/0/children/0",
-      "channel": "render-loss"
-     },
-     {
-      "code": "structure-unspellable",
-      "path": "/children/0/children/2",
       "channel": "render-loss"
      }
     ],

@@ -767,7 +767,7 @@ Written:
 ```
 
 
-**C2-W-057** There is no sentinel for an empty body. A parsed item, description or term is never empty: the empty spelling is a marker plus a comment (C2-B-145), and the comment is a node. A footnote body is never empty either, because its marker needs content on its line (C2-B-082). An empty body in a supplied tree has no spelling, and the writer reports `structure-unspellable` for it. An imported note with no content holds the paragraph of `[^1]: {%%}` instead (C2-M-063).
+**C2-W-057** There is no sentinel for an empty body. A parsed item, description or term is never empty: the empty spelling is a marker plus a comment (C2-B-145), and the comment is a node. A footnote body is never empty either, because its marker needs content on its line (C2-B-082). An item, a description or a term of a supplied tree that is left with no content is written as its marker and an empty line comment, `- %%`, `2. %%`, `- [x] %%`, `: %%` or `:: %%`. It is left with no content when it has no child, or when nothing it holds is written, such as an empty paragraph, a heading with no content, or a paragraph or a term of soft breaks alone. The comment keeps the marker from being read as text, so the list or the description list around it reads back. The tree does not hold that comment, so the body still has no spelling of its own: the writer reports `structure-unspellable` at the item, the description or the term, and at each block it held. For a paragraph of soft breaks the report stands at the breaks (C2-W-124), and what a term held has no report of its own. A list, a description list or a sibling that reads back is not reported. A heading with no content that stands anywhere else is left out and reported. An empty footnote body in a supplied tree has no spelling, and the writer reports `structure-unspellable` for it. An imported note with no content holds the paragraph of `[^1]: {%%}` instead (C2-M-063).
 
 The empty item is a marker and a comment, and the writer keeps the comment (C2-W-057).
 
@@ -1727,7 +1727,7 @@ Fates: *ported* (the rule holds, restated in 0.2 terms), *simplified* (one of th
 | CARVE-P11-037 | an unspellable block between two lists | ported | C2-W-029 |
 | CARVE-P11-038 | Markdown heading links | out of scope | none |
 | CARVE-P11-039 | `role: "image"` is not content | ported | C2-W-015 |
-| CARVE-P11-040 | an empty description body | removed: 0.2 has no sentinel, and an empty supplied body is unspellable | C2-W-057 |
+| CARVE-P11-040 | an empty description body | simplified: written as the marker and an empty line comment, and reported | C2-W-057 |
 | CARVE-P11-041 | the task marker | simplified | C2-W-046 |
 | CARVE-P11-042 | a block that opens a tight item, after a continuation marker | removed: 0.2 has no list continuation marker; the marker-line rule is C2-W-027 | none |
 | CARVE-P11-043 | the round-trip comparison list | removed: the gate compares trees (C2-W-002); the case of its third entry is C2-W-112 | none |
