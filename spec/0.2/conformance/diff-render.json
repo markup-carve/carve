@@ -589,6 +589,33 @@
    "expected": {
     "html": "<p><del class=\"carve-diff\">[the one][zz]</del><ins class=\"carve-diff\">[the two][zz]</ins></p>"
    }
-  }
- ]
+  },
+    {
+      "id": "DR-057",
+      "summary": "a changed span outside the profile marks its text",
+      "clauses": ["C2-H-165", "C2-H-221"],
+      "before": "a [the one]{.x} b\n",
+      "after": "a [the two]{.x} b\n",
+      "options": {"profile": "comment"},
+      "expected": {"html": "<p>a the <del class=\"carve-diff\">one</del><ins class=\"carve-diff\">two</ins> b</p>"}
+    },
+    {
+      "id": "DR-058",
+      "summary": "a node inside a span outside the profile is plain text in the diff",
+      "clauses": ["C2-H-165", "C2-H-221"],
+      "before": "a [p [the *big* one]{.y} q]{.x} b\n",
+      "after": "a [p [the *big* two]{.y} q]{.x} b\n",
+      "options": {"profile": "comment"},
+      "expected": {"html": "<p>a p the big <del class=\"carve-diff\">one</del><ins class=\"carve-diff\">two</ins> q b</p>"}
+    },
+    {
+      "id": "DR-059",
+      "summary": "a changed highlight outside the profile marks its text",
+      "clauses": ["C2-H-165", "C2-H-221"],
+      "before": "a {=the one=} b\n",
+      "after": "a {=the two=} b\n",
+      "options": {"profile": "minimal"},
+      "expected": {"html": "<p>a the <del class=\"carve-diff\">one</del><ins class=\"carve-diff\">two</ins> b</p>"}
+    }
+  ]
 }
