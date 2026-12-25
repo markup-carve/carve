@@ -3456,11 +3456,9 @@
           "test-commonmark-09e13c05f1",
           "test-commonmark-47697409d9",
           "test-commonmark-7f9beff535",
-          "test-commonmark-dadc1b41f5",
-          "ticket-carve-rs-5381"
+          "test-commonmark-dadc1b41f5"
         ],
         "rs": [
-          "ticket-carve-rs-5381",
           "test-commonmark-47697409d9",
           "test-commonmark-7f9beff535"
         ]
@@ -3576,8 +3574,8 @@
           ],
           "fails": {
             "js": 0,
-            "php": 1,
-            "rs": 1
+            "php": 0,
+            "rs": 0
           }
         },
         {
