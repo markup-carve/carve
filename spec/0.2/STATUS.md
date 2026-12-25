@@ -1562,55 +1562,20 @@ CC-8989, CC-9037, CC-9038, CC-9042 and CC-9043 pin the braces that a rescue of a
 
 ## Engine gaps for the cases bundled on 25 December
 
-Measured on the engine `main` heads carve-js `631f4457`, carve-php `0763a549` and carve-rs `b4a3140d`. The heads in `scripts/next2-readiness-baseline.json` are older and differ in more of these cases. CC-9012, CC-9013, CC-9045 to CC-9048, CC-9057 to CC-9059, CC-9066, CC-9067, CC-9069, CC-9073, CC-9074, CC-9078, CC-9079 and EXT-185 pass in all three.
+Measured on the engine `main` heads carve-js `f9e921bb`, carve-php `07d3b8a0` and carve-rs `06b90430`. The heads in `scripts/next2-readiness-baseline.json` are older and differ in more of these cases.
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| CC-9085 | [#8755](https://github.com/markup-carve/carve/issues/8755) | differs | pass | differs |
-| CC-9086 | [#8755](https://github.com/markup-carve/carve/issues/8755) | differs | pass | pass |
-| CC-9068 | [#8760](https://github.com/markup-carve/carve/issues/8760) | differs | differs | pass |
-| CC-9070 | [#8760](https://github.com/markup-carve/carve/issues/8760) | differs | pass | pass |
-| CC-9071, CC-9072 | [#8760](https://github.com/markup-carve/carve/issues/8760) | differs | differs | pass |
-| CC-9076, CC-9077, CC-9091 | [#8751](https://github.com/markup-carve/carve/issues/8751) | pass | pass | differs |
+| CC-9068, CC-9071, CC-9072, CC-9119 | [#8760](https://github.com/markup-carve/carve/issues/8760) | pass | differs | pass |
+| CC-9077, CC-9091 | [#8751](https://github.com/markup-carve/carve/issues/8751) | pass | pass | differs |
 | CC-9080, CC-9081 | [#8736](https://github.com/markup-carve/carve/issues/8736) | pass | differs | differs |
-| CC-9083, CC-9084 | [#8754](https://github.com/markup-carve/carve/issues/8754) | differs | pass | differs |
 | CC-9087 to CC-9089 | [#8723](https://github.com/markup-carve/carve/issues/8723), [#8743](https://github.com/markup-carve/carve/issues/8743) | differs | differs | differs |
-| CC-9090 | [carve-js#6847](https://github.com/markup-carve/carve-js/issues/6847) | differs | pass | pass |
-
-CC-8774 and CC-8850 to CC-8852 now state the `unclosed-container-fence` findings of the parse (C2-B-111, C2-W-165), and all three engines report them. DR-053 pins an unchanged footnote section in a roundtrip diff ([carve-rs#6280](https://github.com/markup-carve/carve-rs/issues/6280)).
-
-## Engine gaps for the second case bundle of 25 December
-
-Measured on the engine `main` heads carve-js `74680e2a`, carve-php `144addaf` and carve-rs `bdebf4ad`. The heads in `scripts/next2-readiness-baseline.json` are older and differ in more of these cases. CC-9082 ([carve-js#6870](https://github.com/markup-carve/carve-js/issues/6870)) passes in all three.
-
-| Cases | Ticket | carve-js | carve-php | carve-rs |
-|---|---|---|---|---|
-| CC-9094 to CC-9101 | [carve-js#6835](https://github.com/markup-carve/carve-js/issues/6835) | differs | pass | pass |
-| CC-9102, CC-9103 | [#8763](https://github.com/markup-carve/carve/issues/8763) | differs | pass | differs |
-| CC-9104 | [#8763](https://github.com/markup-carve/carve/issues/8763) | differs | pass | pass |
-
-## Engine gaps for the third case bundle of 25 December
-
-Measured on the engine `main` heads carve-js `448cc90d`, carve-php `aa18ae24` and carve-rs `6fbb92f8`. The heads in `scripts/next2-readiness-baseline.json` are older and differ in more of these cases. CC-9049, CC-9052, CC-9053, CC-9115, CC-9116, CC-9128 and CC-9135 to CC-9138 pass in all three.
-
-| Cases | Ticket | carve-js | carve-php | carve-rs |
-|---|---|---|---|---|
-| CC-9050, CC-9051, CC-9120, CC-9121 | [#8731](https://github.com/markup-carve/carve/issues/8731) | differs | pass | differs |
-| CC-9054 to CC-9056 | [carve-php#7800](https://github.com/markup-carve/carve-php/issues/7800) | pass | differs | pass |
-| CC-9117 | [#8770](https://github.com/markup-carve/carve/issues/8770) | differs | pass | pass |
-| CC-9118 | [#8759](https://github.com/markup-carve/carve/issues/8759) | pass | differs | differs |
-| CC-9119 | [#8760](https://github.com/markup-carve/carve/issues/8760) | pass | differs | pass |
-| CC-9122 to CC-9126 | [#8741](https://github.com/markup-carve/carve/issues/8741) | pass | differs | differs |
-| CC-9127, CC-9132 | [#8742](https://github.com/markup-carve/carve/issues/8742) | pass | differs | pass |
-| CC-9129 | [#8742](https://github.com/markup-carve/carve/issues/8742) | pass | differs | differs |
-| CC-9130, CC-9131 | [#8742](https://github.com/markup-carve/carve/issues/8742) | pass | pass | differs |
+| CC-9118 | [#8759](https://github.com/markup-carve/carve/issues/8759) | pass | differs | pass |
+| CC-9122 to CC-9126 | [#8741](https://github.com/markup-carve/carve/issues/8741) | pass | differs | pass |
+| CC-9127, CC-9129, CC-9132 | [#8742](https://github.com/markup-carve/carve/issues/8742) | pass | differs | pass |
 | CC-9133, CC-9134 | [#8740](https://github.com/markup-carve/carve/issues/8740) | pass | differs | pass |
-
-## Engine gaps for the fourth case bundle of 25 December
-
-Measured on the engine `main` heads carve-js `a6a6157d`, carve-php `4cacbe9d` and carve-rs `6a7fba8b`. CC-9139, CC-9140, CC-9142 to CC-9144 and DR-054 pass in all three.
-
-| Cases | Ticket | carve-js | carve-php | carve-rs |
-|---|---|---|---|---|
 | CC-9141 | [carve-rs#6263](https://github.com/markup-carve/carve-rs/issues/6263) | pass | pass | differs |
-| CC-9145 | [#8783](https://github.com/markup-carve/carve/issues/8783) | pass | differs | pass |
+
+The other cases of these bundles pass in all three: CC-9012, CC-9013, CC-9045 to CC-9059, CC-9066, CC-9067, CC-9069, CC-9070, CC-9073, CC-9074, CC-9076, CC-9078, CC-9079, CC-9082 to CC-9086, CC-9090, CC-9094 to CC-9104, CC-9115 to CC-9117, CC-9120, CC-9121, CC-9128, CC-9130, CC-9131, CC-9135 to CC-9140, CC-9142 to CC-9145, DR-053, DR-054 and EXT-185.
+
+CC-8774 and CC-8850 to CC-8852 state the `unclosed-container-fence` findings of the parse (C2-B-111, C2-W-165), and all three engines report them.
