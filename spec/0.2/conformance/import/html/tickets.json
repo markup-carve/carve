@@ -1460,7 +1460,7 @@
           ]
         },
         "losses": [],
-        "carve": "\\<\\/\\#a> \\<\\/\\#b> \\<\\/\\#c>\n",
+        "carve": "\\<\\/\\#a\\> \\<\\/\\#b\\> \\<\\/\\#c\\>\n",
         "lossesComplete": true
       },
       "clauses": [
@@ -1492,7 +1492,7 @@
           ]
         },
         "losses": [],
-        "carve": "x \\<\\/\\#a> y \\<\\/\\#b> z \\<\\/\\#c>\n",
+        "carve": "x \\<\\/\\#a\\> y \\<\\/\\#b\\> z \\<\\/\\#c\\>\n",
         "lossesComplete": true
       },
       "clauses": [
@@ -1541,7 +1541,7 @@
           ]
         },
         "losses": [],
-        "carve": "{*a \\</\\#x\\*}> b*}\n{*a \\</\\#x\\*}> b*}\n",
+        "carve": "{*a \\<\\/\\#x\\*\\}\\> b*}\n{*a \\<\\/\\#x\\*\\}\\> b*}\n",
         "lossesComplete": true
       },
       "clauses": [
