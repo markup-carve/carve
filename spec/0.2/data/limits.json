@@ -140,6 +140,14 @@
       ]
     },
     {
+      "name": "row_empty_cells",
+      "value": 10000,
+      "unit": "entries",
+      "clauses": [
+        "C2-L-035"
+      ]
+    },
+    {
       "name": "snippet_depth",
       "value": 16,
       "unit": "levels",
