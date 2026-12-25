@@ -70,6 +70,42 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-9080",
+  "clauses": [
+   "C2-W-003",
+   "C2-W-024"
+  ],
+  "why": "C2-W-003: For every document `x`, `fmt(fmt(x)) == fmt(x)`, byte for byte. C2-W-024: every continuation line of a paragraph in it is written at that column too",
+  "summary": "in a quoted item, a braced comment closed on its own line above a lazy line formats to itself (carve-js#5716)",
+  "kind": "format",
+  "input": "> 3) {%\n>     %}\\`/[\n. {\n `/\n",
+  "options": {},
+  "expected": {
+   "carve": "> 3) {%\n>     %}\\`/[\n. {\n `/\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ },
+  {
+  "id": "CC-9081",
+  "clauses": [
+   "C2-W-003",
+   "C2-W-024"
+  ],
+  "why": "C2-W-003: For every document `x`, `fmt(fmt(x)) == fmt(x)`, byte for byte. C2-W-024: every continuation line of a paragraph in it is written at that column too",
+  "summary": "in a quoted item, an indented line of a braced comment above a lazy line goes to the content column (carve-js#5716)",
+  "kind": "format",
+  "input": "> - {%\n>            a%}\\`/[\n. {\n `/",
+  "options": {},
+  "expected": {
+   "carve": "> - {%\n>   a%}\\`/[\n. {\n `/\n",
+   "diagnostics": [],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
