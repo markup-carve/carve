@@ -53,6 +53,58 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9137",
+   "clauses": [
+    "C2-N-079"
+   ],
+   "why": "C2-N-079: The abbreviation template of C2-H-178 covers the children of the document only; the definitions of an included file get no template.",
+   "summary": "the abbreviation definitions of an included file get no template under roundtrip",
+   "kind": "render",
+   "input": "*[CD]: own\n\n{{ a.crv }}\n",
+   "files": {
+    "a.crv": {
+     "text": "*[AB]: inner\n\nAB\n"
+    }
+   },
+   "options": {
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<template data-carve-abbreviations>*[CD]: own</template>\n<p><abbr title=\"inner\">AB</abbr></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9138",
+   "clauses": [
+    "C2-N-079"
+   ],
+   "why": "C2-N-079: The render reports this as the render loss `include-expanded-roundtrip`, once for each expanded include that no expanded include holds.",
+   "summary": "the loss of an expanded include stands at its directive, not at earlier braces",
+   "kind": "render",
+   "input": "`{{`\n\n{{ a.crv }}\n",
+   "files": {
+    "a.crv": {
+     "text": "x\n"
+    }
+   },
+   "options": {
+    "roundtrip": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-expanded-roundtrip",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 3,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }
