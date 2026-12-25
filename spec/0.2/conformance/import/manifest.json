@@ -776,9 +776,7 @@
       "expectedFails": {
         "js": [],
         "php": [],
-        "rs": [
-          "test-bbcode-d593880366"
-        ]
+        "rs": []
       },
       "verifiedBaseline": {
         "rs": true
@@ -802,15 +800,7 @@
       "expectedFails": {
         "js": [],
         "php": [],
-        "rs": [
-          "test-djot-37d51a0574",
-          "test-djot-53b17c6cde",
-          "test-djot-59c2a4e6bb",
-          "test-djot-6051412bab",
-          "test-djot-ccdc08f776",
-          "ticket-carve-php-6504",
-          "ticket-carve-php-6606-note-heading"
-        ]
+        "rs": []
       },
       "causes": [
         {
@@ -926,7 +916,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -1164,7 +1154,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -1206,7 +1196,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -1285,7 +1275,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -1343,7 +1333,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 2
+            "rs": 0
           }
         },
         {
@@ -1708,7 +1698,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -2180,9 +2170,7 @@
           "test-gfm-cbb0415f00",
           "test-gfm-dcf3b7ad5b"
         ],
-        "rs": [
-          "ticket-carve-php-6585-long-label"
-        ]
+        "rs": []
       },
       "causes": [
         {
@@ -3273,7 +3261,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
