@@ -228,7 +228,11 @@ reports their regressions as warnings. Aggregate counts and percentages appear i
 the report but do not fail the job, because adding a case moves them without
 anything getting worse.
 
-The gate also replays the 0.1 conformance pack and the 0.1 examples through the
+The gate also replays the shared import fixtures an engine is listed as failing.
+A listed failure that passes fails the job until its entry is removed from
+`spec/0.2/conformance/import/manifest.json`.
+
+It also replays the 0.1 conformance pack and the 0.1 examples through the
 JavaScript upgrade tool, to measure how much 0.1 source upgrades cleanly. That
 is a check of the upgrade path, not a 0.1 conformance score.
 

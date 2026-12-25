@@ -19,7 +19,7 @@ case "${1:-}" in
   replay)
     stem=${2:?}
     start=$SECONDS
-    if ! node "$carve/scripts/next2-readiness.mjs" --engines="$ENGINE" --skip-upgrade --no-baseline --report-only \
+    if ! node "$carve/scripts/next2-readiness.mjs" --engines="$ENGINE" --skip-upgrade --skip-import-fixtures --no-baseline --report-only \
       --json="$stem-report.json" --markdown="$stem.md" --baseline-out="$stem.json" > "$stem.log" 2>&1; then
       tail -n 60 "$stem.log"; exit 1
     fi

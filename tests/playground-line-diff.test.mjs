@@ -14,7 +14,11 @@ test('the script rebuilds both texts and is minimal', () => {
 
 test('random edits round-trip', () => {
   let seed = 7
-  const rand = (n) => (seed = (seed * 1103515245 + 12345) % 2147483648) % n
+  const rand = (n) => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    // The low bits of this generator repeat after a few draws.
+    return (seed >>> 16) % n
+  }
   for (let round = 0; round < 300; round++) {
     const a = Array.from({ length: rand(12) }, () => 'abcd'[rand(4)])
     const b = Array.from({ length: rand(12) }, () => 'abcd'[rand(4)])
