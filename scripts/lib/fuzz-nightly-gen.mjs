@@ -12,7 +12,7 @@ export const writerLosses = diagnostics => (diagnostics ?? [])
 
 export const formatComparisonKey = view => view.losses.length
   ? JSON.stringify(['loss', view.losses])
-  : view.fmt === undefined ? undefined : JSON.stringify(['source', view.fmt])
+  : view.fmt === undefined ? undefined : JSON.stringify(['source', view.agreedFmt ?? view.fmt])
 
 export const formatFindingOutput = view => ({ source: view.fmt, losses: view.losses })
 

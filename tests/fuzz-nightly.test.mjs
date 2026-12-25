@@ -2,6 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { agreementPattern, DEEP, fence, formatComparisonKey, formatFindingOutput, lineOf, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses } from '../scripts/lib/fuzz-nightly-gen.mjs'
+import { agreedSources } from '../scripts/lib/fuzz-nightly-backslashes.mjs'
 import { findingsOf, issueBody, issueTitle, plan, SIGNATURE_MARKER, signaturesIn } from '../scripts/lib/fuzz-nightly-issues.mjs'
 
 test('a seed gives the same inputs', () => {
@@ -111,4 +112,51 @@ test('an issue carries the reduced input, the outputs and its signature', () => 
   assert.ok(body.includes('```carve\n*[\n```'))
   assert.ok(body.includes('**js, rs**'))
   assert.ok(body.includes(`${SIGNATURE_MARKER} \`${'e'.repeat(16)}\``))
+})
+
+test('an issue gives an input with a control character as JSON too', () => {
+  const f = { target: 'fmt', pattern: 'js,rs|php', reduced: '[x]\r', outputs: { js: 'a', php: 'b', rs: 'a' }, signature: 'e'.repeat(16), hits: 1 }
+  assert.ok(issueBody(f, { seed: 7, engines: 'spec x' }).includes('```json\n"[x]\\r"\n```'))
+  assert.ok(!issueBody({ ...f, reduced: '[x]\n\ty\n' }, { seed: 7, engines: 'spec x' }).includes('As JSON'))
+})
+
+// C2-W-166. A stand-in engine, since the nightly job installs no engine at the root: `fmt` keeps every spelling, and
+// a tree holds the text and whether a pair of stars or two brackets in a row stand in it without an escape.
+const treeOf = input => ({ type: 'document', live: /(?<!\\)(?:\*[^*\\]+\*|\[\[)/.test(input), text: input.replace(/\\(?=[!-/:-@[-`{-~])/g, '') })
+const stable = (_, cases) => cases.map(({ kind, input }) => kind === 'format' ? { carve: input } : { tree: treeOf(input) })
+const importOf = (js, rs, entries = {}) => agreedSources({
+  kind: 'import', engines: ['js', 'php', 'rs'], reference: 'js', ask: stable,
+  records: { js: [{ carve: js, diagnostics: entries.js }], php: [{ carve: js, diagnostics: entries.js }], rs: [{ carve: rs, diagnostics: entries.rs }] },
+})
+const agrees = (js, rs, entries) => importOf(js, rs, entries).rs[0] === js
+
+test('engines that place other backslashes in repaired text agree (carve#8786)', () => {
+  assert.ok(agrees('^\\[`[\\[x]()\n', '^[`[\\[x]()\n'))
+  assert.ok(agrees('\\[x [\\[y](/u)\n', '[x [\\[y](/u)\n'))
+})
+
+test('a needless backslash, other text, another tree and another report stay a split', () => {
+  assert.ok(!agrees('a (b)\n', 'a \\(b)\n'))
+  assert.ok(!agrees('a \\(b)\n', 'a (b)\n'))
+  assert.ok(!agrees('\\*x*\n', '\\*y*\n'))
+  assert.ok(!agrees('\\*x*\n', '*x*\n'))
+  assert.ok(!agrees('\\*x*\n', '\\*x\\*\n', { js: [], rs: [{ code: 'import-attribute-dropped', path: '/a' }] }))
+})
+
+test('a reference that `fmt` changes or writes with a loss agrees with no other spelling', () => {
+  const records = { js: [{ carve: '\\*x\\*\n' }], rs: [{ carve: '\\*x*\n' }] }
+  const split = answer => agreedSources({
+    kind: 'import', engines: ['js', 'rs'], reference: 'js', records,
+    ask: (engine, cases) => engine === 'js' ? cases.map(() => answer) : stable(engine, cases),
+  }).rs[0] === '\\*x*\n'
+  assert.ok(split({ carve: '\\*x*\n' }))
+  assert.ok(split({ carve: '\\*x\\*\n', diagnostics: [{ code: 'field-unspellable', path: '/a' }] }))
+  assert.ok(!split({ carve: '\\*x\\*\n' }))
+})
+
+test('an engine without a written source stays as it is', () => {
+  const records = { js: [{ carve: '\\*x*\n' }, { error: 'CarveParseError' }], rs: [{ crashed: 'hang' }, { carve: 'a\n' }] }
+  assert.deepEqual(agreedSources({ kind: 'format', engines: ['js', 'rs'], reference: 'js', ask: stable, records }), {
+    js: ['\\*x*\n', undefined], rs: [undefined, 'a\n'],
+  })
 })

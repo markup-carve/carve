@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url'
 import {
   agreementPattern, dateSeed, DEEP, family, formatComparisonKey, formatFindingOutput, lineOf, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses,
 } from './lib/fuzz-nightly-gen.mjs'
+import { agreedSources } from './lib/fuzz-nightly-backslashes.mjs'
 import { readClauseCases } from './clause-cases.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -175,9 +176,15 @@ const CROSS = ['tree', 'parsediag', 'html', 'fmt', 'lint']
 function runInputs(inputs, which = ENGINES) {
   const cases = casesOf(inputs)
   const views = inputs.map(() => ({}))
+  const formats = {}
   for (const engine of which) {
     const out = runEngine(engine, cases)
+    formats[engine] = inputs.map((_, i) => out[i * 4 + 2])
     inputs.forEach((input, i) => { views[i][engine] = viewOf(engine, input, out.slice(i * 4, i * 4 + 4)) })
+  }
+  if (which.length > 1) {
+    const agreed = agreedSources({ kind: 'format', engines: which, reference: ENGINES[0], records: formats, ask: runEngine })
+    for (const engine of which) views.forEach((view, i) => { view[engine].agreedFmt = agreed[engine][i] })
   }
   return views
 }
@@ -208,19 +215,22 @@ function selfChecks(inputs, views) {
   return results
 }
 
-/** Import of one engine's HTML in every engine (import-html.md); compares the Carve each returns. */
+/** Import of one engine's HTML in every engine (import-html.md): the Carve each returns, and how the engines split. */
 function importChecks(htmls) {
-  const views = htmls.map(() => ({}))
+  const views = htmls.map(() => ({ outputs: {}, compared: {} }))
+  const records = Object.fromEntries(ENGINES.map(engine => [engine, runEngine(engine, htmls.map(html => ({ kind: 'import', html })))]))
+  const agreed = agreedSources({ kind: 'import', engines: ENGINES, reference: ENGINES[0], records, ask: runEngine })
   for (const engine of ENGINES) {
-    const out = runEngine(engine, htmls.map(html => ({ kind: 'import', html })))
-    out.forEach((rec, i) => {
-      if (rec.crashed) views[i][engine] = `CRASH:${rec.crashed}`
-      else if (rec.unsupported) views[i][engine] = undefined
-      else if (rec.accepted === false || rec.error) views[i][engine] = isCarveError(engine, rec.error) ? errorKey(rec.error) : `INTERNAL:${lastSegment(rec.error)}`
-      else views[i][engine] = rec.carve
+    records[engine].forEach((rec, i) => {
+      const { outputs, compared } = views[i]
+      if (rec.crashed) outputs[engine] = `CRASH:${rec.crashed}`
+      else if (rec.unsupported) outputs[engine] = undefined
+      else if (rec.accepted === false || rec.error) outputs[engine] = isCarveError(engine, rec.error) ? errorKey(rec.error) : `INTERNAL:${lastSegment(rec.error)}`
+      else outputs[engine] = rec.carve
+      compared[engine] = agreed[engine][i] ?? outputs[engine]
     })
   }
-  return views
+  return views.map(({ outputs, compared }) => ({ outputs, pattern: agreementPattern(compared) }))
 }
 
 // ---- inputs
@@ -408,14 +418,13 @@ while (Date.now() - started < budgetMs && !flag('timing-only')) {
   // Import the HTML the engines agree on, so an import split is the importers' own.
   const htmls = views.map(v => v.js.html).filter((h, i) => typeof h === 'string' && !h.startsWith('ERR:') && crossPattern(views[i], 'html') === 'js,php,rs')
   const imported = importChecks(htmls.slice(0, 40))
-  imported.forEach((iv, i) => {
-    const pattern = agreementPattern(iv)
+  imported.forEach(({ outputs, pattern }, i) => {
     if (!pattern.includes('|')) return
     stats.importDisagreements += 1
     const key = `import ${pattern}`
     if ((perKey.get(key) ?? 0) >= maxPerPattern || findings.length >= maxReductions) return
     perKey.set(key, (perKey.get(key) ?? 0) + 1)
-    findings.push({ target: 'import', pattern, html: htmls[i], outputs: iv, signature: signature('import', pattern, htmls[i]), family: family('import', pattern, htmls[i]) })
+    findings.push({ target: 'import', pattern, html: htmls[i], outputs, signature: signature('import', pattern, htmls[i]), family: family('import', pattern, htmls[i]) })
   })
   if (reportPath) writeFileSync(reportPath, JSON.stringify(buildReport(), null, 2) + '\n')
   console.log(`fuzz-nightly: ${stats.inputs} inputs, ${findings.length} reduced, ${crashes.length} crash/hang, ${Math.round((Date.now() - started) / 1000)} s`)
