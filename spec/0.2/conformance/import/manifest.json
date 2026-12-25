@@ -2161,10 +2161,7 @@
           "test-gfm-114dbf74b5",
           "test-gfm-8dfdff64a8",
           "test-gfm-92d48992b6",
-          "test-gfm-be97e5eac7",
-          "test-gfm-c8b3b96188",
-          "test-gfm-cbb0415f00",
-          "test-gfm-dcf3b7ad5b"
+          "test-gfm-cbb0415f00"
         ],
         "rs": []
       },
@@ -2580,7 +2577,7 @@
           "tickets": [],
           "fails": {
             "js": 0,
-            "php": 1,
+            "php": 0,
             "rs": 0
           }
         },
@@ -3323,7 +3320,7 @@
           ],
           "fails": {
             "js": 0,
-            "php": 2,
+            "php": 0,
             "rs": 0
           }
         },
@@ -3448,12 +3445,7 @@
       ],
       "expectedFails": {
         "js": [],
-        "php": [
-          "test-commonmark-09e13c05f1",
-          "test-commonmark-47697409d9",
-          "test-commonmark-7f9beff535",
-          "test-commonmark-dadc1b41f5"
-        ],
+        "php": [],
         "rs": []
       },
       "causes": [
@@ -3513,7 +3505,7 @@
           "tickets": [],
           "fails": {
             "js": 0,
-            "php": 2,
+            "php": 0,
             "rs": 0
           }
         },
@@ -3850,7 +3842,7 @@
           "tickets": [],
           "fails": {
             "js": 0,
-            "php": 2,
+            "php": 0,
             "rs": 0
           }
         }
