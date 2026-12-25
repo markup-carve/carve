@@ -790,6 +790,49 @@
     "suppressed": 2
    },
    "from": []
+  },
+  {
+   "id": "CC-9192",
+   "clauses": [
+    "C2-H-205",
+    "C2-H-116"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs C2-H-116: An authored attribute with a reserved name is dropped on every element",
+   "summary": "maxLosses keeps the attribute of a paragraph and a link in it before the loss of the snippet copy behind them",
+   "kind": "render",
+   "input": "{$v}: [b](javascript:b)\n\n{data-marker=y}\n[a](javascript:a) {{ $v }}\n",
+   "options": {
+    "maxLosses": 2
+   },
+   "expected": {
+    "html": "<p><a href=\"\">a</a> <a href=\"\">b</a></p>",
+    "diagnostics": [
+     {
+      "code": "carrier-attribute-dropped",
+      "path": "/children/1",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 3,
+      "column": 2,
+      "endLine": 3,
+      "endColumn": 15
+     },
+     {
+      "code": "destination-denied",
+      "path": "/children/1/children/0/href",
+      "channel": "render-loss",
+      "severity": "error",
+      "line": 4,
+      "column": 5,
+      "endLine": 4,
+      "endColumn": 17
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true,
+    "suppressed": 1
+   },
+   "from": []
   }
  ]
 }

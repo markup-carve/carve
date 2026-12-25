@@ -144,6 +144,126 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9189",
+   "clauses": [
+    "C2-M-009",
+    "C2-H-186"
+   ],
+   "why": "C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "a footnote label on an ordinary link is ignored and reported",
+   "kind": "import",
+   "html": "<a href=\"/x\" data-carve-footnote-label=\"a\">b</a>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ],
+        "href": "/x"
+       }
+      ]
+     }
+    ],
+    "carve": "[b](/x)\n",
+    "diagnostics": [
+     "import-carrier-ignored"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9190",
+   "clauses": [
+    "C2-M-009",
+    "C2-H-186"
+   ],
+   "why": "C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "the mark of an inline footnote on a list item is ignored and reported",
+   "kind": "import",
+   "html": "<ul><li data-carve-inline-footnote>x</li></ul>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "list",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight"
+     }
+    ],
+    "carve": "- x\n",
+    "diagnostics": [
+     "import-carrier-ignored"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9191",
+   "clauses": [
+    "C2-M-009",
+    "C2-H-186"
+   ],
+   "why": "C2-M-009: A carrier that `html.md` ignores is reported with `import-carrier-ignored`, with the element as the locator.",
+   "summary": "a snippet mark on an ordinary link is ignored and reported",
+   "kind": "import",
+   "html": "<a href=\"/x\" data-carve-snippet-mark>b</a>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ],
+        "href": "/x"
+       }
+      ]
+     }
+    ],
+    "carve": "[b](/x)\n",
+    "diagnostics": [
+     "import-carrier-ignored"
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
