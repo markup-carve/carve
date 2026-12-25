@@ -14537,6 +14537,80 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+    "id": "CC-9188",
+    "clauses": [
+      "C2-W-088",
+      "C2-W-117"
+    ],
+    "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+    "summary": "a text in a pair over two lines in a note keeps its escape behind the prefix of a quote",
+    "kind": "write",
+    "tree": {
+      "type": "document",
+      "astVersion": "3.0",
+      "children": [
+        {
+          "type": "block_quote",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "comment",
+                  "form": "line",
+                  "value": " c"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "inline_footnote",
+                  "children": [
+                    {
+                      "type": "delete",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "*c*"
+                        },
+                        {
+                          "type": "soft_break"
+                        },
+                        {
+                          "type": "text",
+                          "value": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "options": {},
+    "expected": {
+      "carve": "> :: t\n>\n> %%  c\n> ^[{-\\*c*\n> b-}]\n"
+    },
+    "from": []
   }
  ]
 }
