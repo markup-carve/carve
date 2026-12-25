@@ -445,6 +445,8 @@ function exportCase(string $source, array $case, array $options): array
         $api = TYPED_CARVE;
         validateExportParseValues(parseOptions($options));
         $tree = $api::parse($source, typedExportOptions(parseOptions($options)));
+        // The parse alone reads the files of the case.
+        unset($options['includes']);
         $colors = array_key_exists('useColors', $options) ? $options['useColors'] : true;
         if ($target === 'ansi' && !is_bool($colors)) {
             throw new \MarkupCarve\Carve\CarveOptionError('useColors', 'not a boolean');

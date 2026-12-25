@@ -1593,3 +1593,7 @@ Measured on the engine `main` heads carve-js `657e1023`, carve-php `50fbca85` an
 ## Engine gaps for the empty item, description and term
 
 The ruling on [#8802](https://github.com/markup-carve/carve/issues/8802) writes an item, a description or a term of a supplied tree that is left with no content as its marker and an empty line comment (C2-W-057). CC-9161 to CC-9184, CC-9187 and the changed CC-8948 and CC-9130 fail on carve-js `657e1023`, carve-php `50fbca85` and carve-rs `e2e48be8`, which write the bare marker, or leave the term out. CC-9185 and CC-9186 pin that a heading with no content elsewhere stays left out. CC-9017 had an empty term, which now opens its list, so it keeps its purpose without that term. All three engines pass these three.
+
+## Engine gaps for the labels of notes in an export
+
+The ruling on [#8808](https://github.com/markup-carve/carve/issues/8808) gives each note of an expanded tree a label of its own in the Markdown, plain-text and ANSI exports (C2-N-098, CC-9195 to CC-9204). The readiness adapters serve the files of an export case.

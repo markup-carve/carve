@@ -1027,6 +1027,11 @@ tree, in the order of their first reference, and one footnote section collects
 the notes of every file (`C2-N-056`). Caption and equation numbers are counted
 over the expanded tree the same way (`C2-N-059`).
 
+Markdown, plain text and ANSI have one name space for notes, so those exports
+number a repeated label. When `a.crv` and an included file both define `[^1]`,
+the note that is referenced second is written as `[^1-2]`, and so are its
+references (`C2-N-098`).
+
 ### Snippets
 
 Snippet names are the one exception to "own file first": they have one

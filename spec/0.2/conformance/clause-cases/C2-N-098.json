@@ -1,0 +1,241 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9195",
+   "clauses": [
+    "C2-N-098",
+    "C2-N-055"
+   ],
+   "why": "C2-N-098: Each reference is written with the label of the note it reaches (C2-N-055).",
+   "summary": "two files with one footnote label export two notes to Markdown (carve#8808)",
+   "kind": "export",
+   "input": "a[^1]\n\n[^1]: note A\n\n{{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "b[^1]\n\n[^1]: note B\n"
+    }
+   },
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "a[^1]\n\nb[^1-2]\n\n[^1]: note A\n[^1-2]: note B\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9196",
+   "clauses": [
+    "C2-N-098",
+    "C2-N-055"
+   ],
+   "why": "C2-N-098: Each reference is written with the label of the note it reaches (C2-N-055).",
+   "summary": "two files with one footnote label export two notes to plain text (carve#8808)",
+   "kind": "export",
+   "input": "a[^1]\n\n[^1]: note A\n\n{{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "b[^1]\n\n[^1]: note B\n"
+    }
+   },
+   "to": "plain",
+   "options": {},
+   "expected": {
+    "output": "a[1]\n\nb[1-2]\n\n[^1]: note A\n[^1-2]: note B\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9197",
+   "clauses": [
+    "C2-N-098",
+    "C2-H-087"
+   ],
+   "why": "C2-N-098: A note keeps its key when no earlier note in that order has the same key.",
+   "summary": "the note of the first reference keeps its label, also in an included file (carve#8808)",
+   "kind": "export",
+   "input": "{{ b.crv }}\n\na[^1]\n\n[^1]: note A\n",
+   "files": {
+    "b.crv": {
+     "text": "b[^1]\n\n[^1]: note B\n"
+    }
+   },
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "b[^1]\n\na[^1-2]\n\n[^1]: note B\n[^1-2]: note A\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9198",
+   "clauses": [
+    "C2-N-098"
+   ],
+   "why": "C2-N-098: the first one that is neither the key of a note of the document nor already given",
+   "summary": "a file included twice takes the next labels that no note has (carve#8808)",
+   "kind": "export",
+   "input": "a[^1] x[^1-2]\n\n[^1]: note A\n\n[^1-2]: note X\n\n{{ b.crv }}\n\n{{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "b[^1]\n\n[^1]: note B\n"
+    }
+   },
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "a[^1] x[^1-2]\n\nb[^1-3]\n\nb[^1-4]\n\n[^1]: note A\n[^1-2]: note X\n[^1-3]: note B\n[^1-4]: note B\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9199",
+   "clauses": [
+    "C2-N-098"
+   ],
+   "why": "C2-N-098: The suffix follows the whole key, so a second `1-2` becomes `1-2-2`.",
+   "summary": "the suffix goes behind a label that ends in a number (carve#8808)",
+   "kind": "export",
+   "input": "a[^1-2]\n\n[^1-2]: note A\n\n{{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "b[^1-2]\n\n[^1-2]: note B\n"
+    }
+   },
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "a[^1-2]\n\nb[^1-2-2]\n\n[^1-2]: note A\n[^1-2-2]: note B\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9200",
+   "clauses": [
+    "C2-N-098",
+    "C2-N-055"
+   ],
+   "why": "C2-N-098: Each reference is written with the label of the note it reaches (C2-N-055).",
+   "summary": "a reference of an included file to a note of the parent keeps its label (carve#8808)",
+   "kind": "export",
+   "input": "a[^1]\n\n[^1]: note A\n\n{{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "b[^1]\n"
+    }
+   },
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "a[^1]\n\nb[^1]\n\n[^1]: note A\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9201",
+   "clauses": [
+    "C2-N-098",
+    "C2-H-086"
+   ],
+   "why": "C2-N-098: One that reaches no note stays text (C2-H-086), also when a note of another file has its key.",
+   "summary": "a reference with no note does not reach the note of an included file (carve#8808)",
+   "kind": "export",
+   "input": "a[^1]\n\n{{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "b[^1]\n\n[^1]: note B\n"
+    }
+   },
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "a\\[^1\\]\n\nb[^1]\n\n[^1]: note B\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9202",
+   "clauses": [
+    "C2-N-098"
+   ],
+   "why": "C2-N-098: and after them the definitions that no reference uses, in document order",
+   "summary": "an unused note takes its label after the notes in use (carve#8808)",
+   "kind": "export",
+   "input": "a\n\n[^1]: note A\n\n{{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "b[^1]\n\n[^1]: note B\n"
+    }
+   },
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "a\n\nb[^1]\n\n[^1-2]: note A\n[^1]: note B\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9203",
+   "clauses": [
+    "C2-N-098"
+   ],
+   "why": "C2-N-098: Each reference is written with the label of the note it reaches (C2-N-055).",
+   "summary": "a note inside a quote and a note inside a note keep their references (carve#8808)",
+   "kind": "export",
+   "input": "a[^1]\n\n[^1]: note A\n\n> {{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "b[^1]\n\n[^1]: note B[^2]\n\n[^2]: second\n"
+    }
+   },
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "a[^1]\n\n> b[^1-2]\n\n[^1]: note A\n[^1-2]: note B[^2]\n[^2]: second\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9204",
+   "clauses": [
+    "C2-N-098"
+   ],
+   "why": "C2-N-098: A label made for an inline footnote is no key of a note.",
+   "summary": "an inline footnote takes a number that no label has (carve#8808)",
+   "kind": "export",
+   "input": "p^[inline] a[^1]\n\n[^1]: note A\n\n{{ b.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "b[^1] c[^2]\n\n[^1]: note B\n\n[^2]: two\n"
+    }
+   },
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "p[^3] a[^1]\n\nb[^1-2] c[^2]\n\n[^3]: inline\n[^1]: note A\n[^1-2]: note B\n[^2]: two\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}
