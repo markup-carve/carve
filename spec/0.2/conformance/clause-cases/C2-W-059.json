@@ -810,6 +810,230 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9050",
+   "clauses": [
+    "C2-W-059",
+    "C2-B-135",
+    "C2-W-124"
+   ],
+   "why": "C2-W-059: In a line block a line comment has no spelling, since `%%` is text there (C2-B-135).",
+   "summary": "a comment before a strong in a line of a line block is left out and reported alone (carve#8731)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "x\\"
+         },
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\n*a*\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9051",
+   "clauses": [
+    "C2-W-059",
+    "C2-B-135",
+    "C2-W-124"
+   ],
+   "why": "C2-W-059: In a line block a line comment has no spelling, since `%%` is text there (C2-B-135).",
+   "summary": "a comment inside a strong in a line of a line block is left out and reported alone (carve#8731)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a "
+         },
+         {
+          "type": "strong",
+          "children": [
+           {
+            "type": "text",
+            "value": "b"
+           },
+           {
+            "type": "comment",
+            "form": "line",
+            "value": "x"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\na *b*\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9120",
+   "clauses": [
+    "C2-W-059",
+    "C2-B-135",
+    "C2-W-124"
+   ],
+   "why": "C2-W-059: In a line block a line comment has no spelling, since `%%` is text there (C2-B-135).",
+   "summary": "a comment before a text in a line of a line block is left out and reported alone (carve#8731)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "x"
+         },
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\na\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9121",
+   "clauses": [
+    "C2-W-059",
+    "C2-B-135",
+    "C2-W-124"
+   ],
+   "why": "C2-W-059: In a line block a line comment has no spelling, since `%%` is text there (C2-B-135).",
+   "summary": "in a quote a comment between two texts of a line is left out and the one that ends the line stays (carve#8731)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "line_block",
+        "children": [
+         {
+          "type": "line",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           },
+           {
+            "type": "comment",
+            "form": "line",
+            "value": "x"
+           },
+           {
+            "type": "text",
+            "value": "b"
+           },
+           {
+            "type": "comment",
+            "form": "line",
+            "value": "y"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> ::: |\n> ab\n%% y\n> :::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
