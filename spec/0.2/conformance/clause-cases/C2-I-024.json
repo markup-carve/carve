@@ -650,7 +650,7 @@
    "kind": "write",
    "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "strong", "children": [{"type": "comment", "form": "line", "value": "x "}]}]}]},
    "options": {},
-   "expected": {"carve": "{* %% x*}\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/0/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true},
+   "expected": {"carve": "{* %% x*}\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/0/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true},
    "from": []
   }
  ]

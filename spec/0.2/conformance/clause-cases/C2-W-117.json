@@ -3395,7 +3395,8 @@
       "channel": "render-loss"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },

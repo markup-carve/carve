@@ -48,7 +48,8 @@
       "path": "/children/0/children/0"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -98,7 +99,8 @@
       "path": "/children/0/children/1"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
