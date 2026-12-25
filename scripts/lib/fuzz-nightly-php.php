@@ -41,7 +41,8 @@ function fuzzRun(array $case): array
             'lint' => ['diagnostics' => array_map(static fn ($d) => $d instanceof JsonSerializable ? $d->jsonSerialize() : $d->toArray(), Carve::lint($source))],
             'import' => (static function () use ($case): array {
                 $result = Carve::importDocument($case['html']);
-                return ['carve' => $result->source, 'tree' => treeOf($result->tree)];
+                return ['carve' => $result->source, 'tree' => treeOf($result->tree),
+                    'diagnostics' => array_map(static fn ($d) => $d instanceof JsonSerializable ? $d->jsonSerialize() : $d->toArray(), $result->diagnostics)];
             })(),
             default => ['unsupported' => $case['kind']],
         };

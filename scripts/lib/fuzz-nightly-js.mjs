@@ -26,7 +26,7 @@ function run(c) {
     else if (c.kind === 'lint') out = { diagnostics: js.lint(c.input, {}) }
     else if (c.kind === 'import') {
       const r = importer.importDocument(c.html, { from: 'html' })
-      out = { carve: r.source, tree: JSON.parse(js.encodeTree((r.tree ?? r.document))) }
+      out = { carve: r.source, tree: JSON.parse(js.encodeTree((r.tree ?? r.document))), diagnostics: r.diagnostics }
     } else out = { unsupported: c.kind }
   } catch (e) { out = refusal(e) }
   return { ...out, ms: performance.now() - started }

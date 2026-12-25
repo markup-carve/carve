@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url'
 import {
   agreementPattern, dateSeed, DEEP, family, formatComparisonKey, formatFindingOutput, lineOf, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses,
 } from './lib/fuzz-nightly-gen.mjs'
+import { agreedSources } from './lib/fuzz-nightly-backslashes.mjs'
 import { readClauseCases } from './clause-cases.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -175,9 +176,15 @@ const CROSS = ['tree', 'parsediag', 'html', 'fmt', 'lint']
 function runInputs(inputs, which = ENGINES) {
   const cases = casesOf(inputs)
   const views = inputs.map(() => ({}))
+  const formats = {}
   for (const engine of which) {
     const out = runEngine(engine, cases)
+    formats[engine] = inputs.map((_, i) => out[i * 4 + 2])
     inputs.forEach((input, i) => { views[i][engine] = viewOf(engine, input, out.slice(i * 4, i * 4 + 4)) })
+  }
+  if (which.length > 1) {
+    const agreed = agreedSources({ kind: 'format', engines: which, reference: ENGINES[0], records: formats, ask: runEngine })
+    for (const engine of which) views.forEach((view, i) => { view[engine].agreedFmt = agreed[engine][i] })
   }
   return views
 }
@@ -211,13 +218,14 @@ function selfChecks(inputs, views) {
 /** Import of one engine's HTML in every engine (import-html.md); compares the Carve each returns. */
 function importChecks(htmls) {
   const views = htmls.map(() => ({}))
+  const records = Object.fromEntries(ENGINES.map(engine => [engine, runEngine(engine, htmls.map(html => ({ kind: 'import', html })))]))
+  const agreed = agreedSources({ kind: 'import', engines: ENGINES, reference: ENGINES[0], records, ask: runEngine })
   for (const engine of ENGINES) {
-    const out = runEngine(engine, htmls.map(html => ({ kind: 'import', html })))
-    out.forEach((rec, i) => {
+    records[engine].forEach((rec, i) => {
       if (rec.crashed) views[i][engine] = `CRASH:${rec.crashed}`
       else if (rec.unsupported) views[i][engine] = undefined
       else if (rec.accepted === false || rec.error) views[i][engine] = isCarveError(engine, rec.error) ? errorKey(rec.error) : `INTERNAL:${lastSegment(rec.error)}`
-      else views[i][engine] = rec.carve
+      else views[i][engine] = agreed[engine][i]
     })
   }
   return views

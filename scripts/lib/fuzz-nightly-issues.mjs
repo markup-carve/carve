@@ -31,6 +31,14 @@ const sample = text => {
   return (line.length > 40 ? `${line.slice(0, 40)}...` : line).replaceAll('`', "'")
 }
 
+// GitHub drops control characters and turns a CR into a line feed, so an input that holds one is also given as JSON.
+const CONTROLS = /[\0-\x08\x0b-\x1f\x7f]/
+
+function inputBlocks(input, language) {
+  const block = fence(input, language)
+  return CONTROLS.test(input) ? [block, '', 'The input holds control characters. As JSON:', '', fence(JSON.stringify(input), 'json')] : [block]
+}
+
 export function issueTitle(f) {
   return `fuzz (0.2): ${f.target} ${f.pattern} on \`${sample(f.reduced ?? f.html)}\``
 }
@@ -43,7 +51,7 @@ export function issueBody(f, run) {
   return [
     `The 0.2 nightly fuzz differential (\`.github/workflows/nightly-fuzz.yml\` on \`main\`) found ${WHAT[f.target] ?? f.target} split as \`${f.pattern}\`. The run compares the three engines only, so a 2-of-3 split is a lead: triage reads the 0.2 clauses and conformance cases in \`spec/0.2/\`, then adds the Expected section.`,
     '',
-    fence(input, f.target === 'import' ? 'html' : 'carve'),
+    ...inputBlocks(input, f.target === 'import' ? 'html' : 'carve'),
     '',
     outputs,
     '',
@@ -69,7 +77,7 @@ export function issueComment(f, run) {
   return [
     `Seen again by the 0.2 nightly fuzz, seed \`${run.seed}\` (${run.engines}), ${f.hits} hit(s). Reduced input:`,
     '',
-    fence(f.reduced ?? f.html, f.target === 'import' ? 'html' : 'carve'),
+    ...inputBlocks(f.reduced ?? f.html, f.target === 'import' ? 'html' : 'carve'),
   ].join('\n')
 }
 
