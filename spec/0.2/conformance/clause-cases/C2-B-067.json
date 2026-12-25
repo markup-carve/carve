@@ -357,6 +357,824 @@
       "diagnosticsOrdered": true
     },
     "from": []
+  },
+  {
+   "id": "CC-9241",
+   "clauses": [
+    "C2-B-067",
+    "C2-L-035",
+    "C2-W-088"
+   ],
+   "why": "C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list. C2-L-035: A table row is written on one line, except behind a hard break. C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+   "summary": "a text before a soft break in a cell keeps its escape in a list that no term opens",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "table",
+          "columns": [
+           {
+            "type": "table_column"
+           }
+          ],
+          "children": [
+           {
+            "type": "table_body",
+            "children": [
+             {
+              "type": "table_row",
+              "children": [
+               {
+                "type": "table_cell",
+                "header": false,
+                "children": [
+                 {
+                  "type": "cell_paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "*x*"
+                   },
+                   {
+                    "type": "soft_break"
+                   },
+                   {
+                    "type": "text",
+                    "value": "y"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ": | \\*x* y |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9242",
+   "clauses": [
+    "C2-B-067",
+    "C2-L-035",
+    "C2-W-088"
+   ],
+   "why": "C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list. C2-L-035: A table row is written on one line, except behind a hard break. C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+   "summary": "a text behind nine cells with a soft break keeps its escape in a list that no term opens",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "table",
+          "columns": [
+           {
+            "type": "table_column"
+           }
+          ],
+          "children": [
+           {
+            "type": "table_body",
+            "children": [
+             {
+              "type": "table_row",
+              "children": [
+               {
+                "type": "table_cell",
+                "header": false,
+                "children": [
+                 {
+                  "type": "cell_paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "*x*"
+                   },
+                   {
+                    "type": "soft_break"
+                   },
+                   {
+                    "type": "text",
+                    "value": "y"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "table_row",
+              "children": [
+               {
+                "type": "table_cell",
+                "header": false,
+                "children": [
+                 {
+                  "type": "cell_paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "*x*"
+                   },
+                   {
+                    "type": "soft_break"
+                   },
+                   {
+                    "type": "text",
+                    "value": "y"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "table_row",
+              "children": [
+               {
+                "type": "table_cell",
+                "header": false,
+                "children": [
+                 {
+                  "type": "cell_paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "*x*"
+                   },
+                   {
+                    "type": "soft_break"
+                   },
+                   {
+                    "type": "text",
+                    "value": "y"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "table_row",
+              "children": [
+               {
+                "type": "table_cell",
+                "header": false,
+                "children": [
+                 {
+                  "type": "cell_paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "*x*"
+                   },
+                   {
+                    "type": "soft_break"
+                   },
+                   {
+                    "type": "text",
+                    "value": "y"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "table_row",
+              "children": [
+               {
+                "type": "table_cell",
+                "header": false,
+                "children": [
+                 {
+                  "type": "cell_paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "*x*"
+                   },
+                   {
+                    "type": "soft_break"
+                   },
+                   {
+                    "type": "text",
+                    "value": "y"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "table_row",
+              "children": [
+               {
+                "type": "table_cell",
+                "header": false,
+                "children": [
+                 {
+                  "type": "cell_paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "*x*"
+                   },
+                   {
+                    "type": "soft_break"
+                   },
+                   {
+                    "type": "text",
+                    "value": "y"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "table_row",
+              "children": [
+               {
+                "type": "table_cell",
+                "header": false,
+                "children": [
+                 {
+                  "type": "cell_paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "*x*"
+                   },
+                   {
+                    "type": "soft_break"
+                   },
+                   {
+                    "type": "text",
+                    "value": "y"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "table_row",
+              "children": [
+               {
+                "type": "table_cell",
+                "header": false,
+                "children": [
+                 {
+                  "type": "cell_paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "*x*"
+                   },
+                   {
+                    "type": "soft_break"
+                   },
+                   {
+                    "type": "text",
+                    "value": "y"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "table_row",
+              "children": [
+               {
+                "type": "table_cell",
+                "header": false,
+                "children": [
+                 {
+                  "type": "cell_paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "*x*"
+                   },
+                   {
+                    "type": "soft_break"
+                   },
+                   {
+                    "type": "text",
+                    "value": "y"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "*b*"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ": | \\*x* y |\n  | \\*x* y |\n  | \\*x* y |\n  | \\*x* y |\n  | \\*x* y |\n  | \\*x* y |\n  | \\*x* y |\n  | \\*x* y |\n  | \\*x* y |\n: \\*b*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/1/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/2/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/3/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/4/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/5/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/6/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/7/children/0/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/8/children/0/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9244",
+   "clauses": [
+    "C2-B-067",
+    "C2-W-088"
+   ],
+   "why": "C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list. C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+   "summary": "a text below a code block with the same line keeps its escape in a list that no term opens",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "list",
+          "marker": {
+           "kind": "bullet",
+           "char": "-"
+          },
+          "spacing": "tight",
+          "children": [
+           {
+            "type": "list_item",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "q"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "code_block",
+          "value": "*b*\n"
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "*b*"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ": - q\n\n  ```\n  *b*\n  ```\n\n  \\*b*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9245",
+   "clauses": [
+    "C2-B-067",
+    "C2-W-088"
+   ],
+   "why": "C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list. C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+   "summary": "a text below a block comment with the same line keeps its escape in a list that no term opens",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "list",
+          "marker": {
+           "kind": "bullet",
+           "char": "-"
+          },
+          "spacing": "tight",
+          "children": [
+           {
+            "type": "list_item",
+            "children": [
+             {
+              "type": "paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "q"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "comment",
+          "form": "block",
+          "value": "*b*"
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "*b*"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ": - q\n\n  %%%\n  *b*\n  %%%\n\n  \\*b*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9246",
+   "clauses": [
+    "C2-B-067",
+    "C2-W-088"
+   ],
+   "why": "C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list. C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+   "summary": "a description behind a line comment that a blank line takes out of a term stays an entry and keeps its escape",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "c"
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "*z*"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":: a\n\n%% c\n: \\*z*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/2",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/3",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9247",
+   "clauses": [
+    "C2-B-067",
+    "C2-W-088"
+   ],
+   "why": "C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list. C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+   "summary": "a link text in a description behind a line comment that a blank line takes out of a term keeps its escape",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "c"
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "[a](u)"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":: a\n\n%% c\n: \\[a](u)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/2",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/3",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9248",
+   "clauses": [
+    "C2-B-067",
+    "C2-W-088"
+   ],
+   "why": "C2-B-067: A term line (`::`) and a description line (`:`) at the list's column form a description list. C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+   "summary": "a line comment that a blank line takes out of the last term keeps the escape of the paragraph below the list",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "c"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "*z*"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":: a\n\n%% c\n\n\\*z*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/2",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/3",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
