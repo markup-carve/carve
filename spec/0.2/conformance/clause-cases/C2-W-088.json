@@ -14219,6 +14219,111 @@
     "carve": "::: foo\n> - [\n- ][]\n- b\n:::\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-9128",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "the text in the line behind a line of one hard break stays text (carve#8742)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "hard_break"
+         }
+        ]
+       },
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a--"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\n\\\na-\\-\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9134",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "a span that starts with a caret keeps its form behind a text note, without a loss (carve#8740)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "type": "text",
+        "value": "{"
+       },
+       {
+        "key": "{.x}=[a",
+        "namespace": "footnote",
+        "type": "footnote_ref"
+       },
+       {
+        "type": "text",
+        "value": "(u)^[[a]"
+       },
+       {
+        "attrs": {
+         "keyValues": [
+          [
+           "k",
+           "v"
+          ]
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "^{t=\"^[\"}^[a]"
+         }
+        ],
+        "type": "span"
+       },
+       {
+        "type": "text",
+        "value": "["
+       }
+      ],
+      "type": "paragraph"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "{[^{.x}=[a](u)^[[a][^{t=\"^[\"}^[a]]{k=v}[\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

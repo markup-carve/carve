@@ -285,6 +285,33 @@
     "diagnosticsComplete": true
    },
    "from": []
-  }
+  },
+  {
+  "id": "CC-9132",
+  "clauses": [
+   "C2-H-116"
+  ],
+  "why": "C2-H-116: An authored attribute with a reserved name is dropped on every element, with `roundtrip` on or off, and reported as the render loss `carrier-attribute-dropped`.",
+  "summary": "a reserved name above a footnote definition is reported at the definition",
+  "kind": "render",
+  "input": "{data-marker=x}\n[^a]: note\n\n[^a]\n",
+  "options": {},
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "carrier-attribute-dropped",
+     "path": "/children/0",
+     "channel": "render-loss",
+     "severity": "warning",
+     "range": {
+      "startOffset": 1,
+      "endOffset": 14
+     }
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
+ }
  ]
 }
