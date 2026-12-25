@@ -1,7 +1,6 @@
 // The pure half of the 0.2 nightly fuzz: generators, agreement, reduction and the issue plan.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { parse } from '@markup-carve/carve'
 import { agreementPattern, DEEP, fence, formatComparisonKey, formatFindingOutput, lineOf, LONG, mutate, noise, randomDocument, reduce, rng, signature, writerLosses } from '../scripts/lib/fuzz-nightly-gen.mjs'
 import { agreedSources } from '../scripts/lib/fuzz-nightly-backslashes.mjs'
 import { findingsOf, issueBody, issueTitle, plan, SIGNATURE_MARKER, signaturesIn } from '../scripts/lib/fuzz-nightly-issues.mjs'
@@ -121,8 +120,10 @@ test('an issue gives an input with a control character as JSON too', () => {
   assert.ok(!issueBody({ ...f, reduced: '[x]\n\ty\n' }, { seed: 7, engines: 'spec x' }).includes('As JSON'))
 })
 
-// C2-W-166. An engine keeps the bytes of its own spelling, as `fmt` has to.
-const stable = (_, cases) => cases.map(({ kind, input }) => kind === 'format' ? { carve: input } : { tree: parse(input) })
+// C2-W-166. A stand-in engine, since the nightly job installs no engine at the root: `fmt` keeps every spelling, and
+// a tree holds the text and whether a pair of stars or two brackets in a row stand in it without an escape.
+const treeOf = input => ({ type: 'document', live: /(?<!\\)(?:\*[^*\\]+\*|\[\[)/.test(input), text: input.replace(/\\(?=[!-/:-@[-`{-~])/g, '') })
+const stable = (_, cases) => cases.map(({ kind, input }) => kind === 'format' ? { carve: input } : { tree: treeOf(input) })
 const importOf = (js, rs, entries = {}) => agreedSources({
   kind: 'import', engines: ['js', 'php', 'rs'], reference: 'js', ask: stable,
   records: { js: [{ carve: js, diagnostics: entries.js }], php: [{ carve: js, diagnostics: entries.js }], rs: [{ carve: rs, diagnostics: entries.rs }] },
@@ -140,6 +141,17 @@ test('a needless backslash, other text, another tree and another report stay a s
   assert.ok(!agrees('\\*x*\n', '\\*y*\n'))
   assert.ok(!agrees('\\*x*\n', '*x*\n'))
   assert.ok(!agrees('\\*x*\n', '\\*x\\*\n', { js: [], rs: [{ code: 'import-attribute-dropped', path: '/a' }] }))
+})
+
+test('a reference that `fmt` changes or writes with a loss agrees with no other spelling', () => {
+  const records = { js: [{ carve: '\\*x\\*\n' }], rs: [{ carve: '\\*x*\n' }] }
+  const split = answer => agreedSources({
+    kind: 'import', engines: ['js', 'rs'], reference: 'js', records,
+    ask: (engine, cases) => engine === 'js' ? cases.map(() => answer) : stable(engine, cases),
+  }).rs[0] === '\\*x*\n'
+  assert.ok(split({ carve: '\\*x*\n' }))
+  assert.ok(split({ carve: '\\*x\\*\n', diagnostics: [{ code: 'field-unspellable', path: '/a' }] }))
+  assert.ok(!split({ carve: '\\*x\\*\n' }))
 })
 
 test('an engine without a written source stays as it is', () => {
