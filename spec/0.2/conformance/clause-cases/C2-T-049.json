@@ -998,6 +998,166 @@
     "stderrCategory": null
    },
    "from": []
+  },
+  {
+   "id": "CC-9253",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "summary": "A strong fix stays out of a label that a second reference and the definition share (carve#8817)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "See [**N**].\n\nSee [x][**N**].\n\n[**N**]: /u\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "See [**N**].\n\nSee [x][**N**].\n\n[**N**]: /u\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9254",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "summary": "A strike fix stays out of a label that an image shares (carve#8817)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "See [~~N~~].\n\nSee ![~~N~~][].\n\n[~~N~~]: /u\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "See [~~N~~].\n\nSee ![~~N~~][].\n\n[~~N~~]: /u\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9255",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "summary": "A strong fix that would give a label to another definition is left out (carve#8817)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "[**N**]\n\n[**N**]: /u\n[*N*]: /v\n\n[x][*N*]\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "[**N**]\n\n[**N**]: /u\n[*N*]: /v\n\n[x][*N*]\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9256",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "summary": "A strong fix outside a kept label is made (carve#8818)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "[**N**] and **old**.\n\n[**N**]: /u\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "[**N**] and *old*.\n\n[**N**]: /u\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9257",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "summary": "A strong fix in the text of a reference is made where its label is kept (carve#8818)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "[**x**][**N**]\n\n[**N**]\n\n[**N**]: /u\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "[*x*][**N**]\n\n[**N**]\n\n[**N**]: /u\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9258",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "summary": "A heading that a definition keeps from its label is fixed (carve#8818)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "[**N**]: /u\n\n# **N**\n\n[**N**]\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "[**N**]: /u\n\n# *N*\n\n[**N**]\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9259",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "summary": "Thirty fixes between a kept label and its definition are made (carve-js#6915)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "See [**N**].\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n~~old~~ a\n\n[**N**]: /u\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "See [**N**].\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n{~old~} a\n\n[**N**]: /u\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9260",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "summary": "Two fixes of which one stands around the other are both made (carve#8818)",
+   "kind": "cli",
+   "args": [
+    "fix"
+   ],
+   "stdin": "**~~a~~** [**N**]\n\n[**N**]: /u\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "*{~a~}* [**N**]\n\n[**N**]: /u\n",
+    "stderrCategory": null
+   },
+   "from": []
   }
  ]
 }
