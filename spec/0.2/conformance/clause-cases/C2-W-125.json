@@ -1393,6 +1393,114 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9085",
+   "clauses": [
+    "C2-W-125",
+    "C2-A-175"
+   ],
+   "why": "C2-W-125: a closer, a lone bracket or a sigil inside a bracket label keeps a link or a braced span from forming or ends it early, its first character gets the backslash C2-A-175: a Carve writer does not invent syntax for it and reports what it could not write",
+   "summary": "the caret at the start of a link takes its backslash inside small caps too (carve#8755)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "/u",
+        "children": [
+         {
+          "type": "small_caps",
+          "children": [
+           {
+            "type": "text",
+            "value": "^a"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "[\\^a](/u)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9086",
+   "clauses": [
+    "C2-W-125",
+    "C2-I-089",
+    "C2-A-175"
+   ],
+   "why": "C2-W-125: a closer, a lone bracket or a sigil inside a bracket label keeps a link or a braced span from forming or ends it early, its first character gets the backslash C2-I-089: in which `[^` opens no footnote reference C2-A-175: a Carve writer does not invent syntax for it and reports what it could not write",
+   "summary": "the caret of a link in a note stays bare beside a lost node (carve#8755)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_footnote",
+        "children": [
+         {
+          "type": "link",
+          "href": "/u",
+          "children": [
+           {
+            "type": "text",
+            "value": "^a"
+           }
+          ]
+         },
+         {
+          "type": "small_caps",
+          "children": [
+           {
+            "type": "text",
+            "value": "z"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "^[[^a](/u)z]\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

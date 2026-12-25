@@ -3962,6 +3962,37 @@
       "expected": {
         "html": "<p>y<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a></p>\n<nav class=\"toc\" aria-labelledby=\"toc-title-1\">\n  <p class=\"admonition-title\" id=\"toc-title-1\">x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n  <ul>\n    <li><a href=\"#A\">A</a></li>\n  </ul>\n</nav>\n<section id=\"A\">\n  <h1>A</h1>\n</section>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>m<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
       }
+    },
+    {
+      "id": "EXT-185",
+      "extension": "carve.index",
+      "summary": "an index entry whose reference only an included file defines falls back to a heading in the including file (carve#8753)",
+      "clauses": [
+        "C2-N-054",
+        "C2-H-083",
+        "C2-X-069"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "> {#x}\n> = Some\n\n{{ child.crv }}\n\n::: index\n:::\n",
+      "files": {
+        "child.crv": {
+          "text": ":index[[a][Some]]\n\n[Some]: /path\n"
+        }
+      },
+      "options": {
+        "extensions": [
+          "carve.index",
+          "carve.indexTerm"
+        ],
+        "renderers": {
+          "carve.index": "standard",
+          "carve.indexTerm": "standard"
+        }
+      },
+      "expected": {
+        "html": "<blockquote>\n  <h1 id=\"x\">Some</h1>\n</blockquote>\n<p><span id=\"idx-a-1\" class=\"index-term\"></span></p>\n<div class=\"index\">\n  <ul class=\"index\">\n    <li><a href=\"#x\">a</a> <a href=\"#idx-a-1\" class=\"index-backref\" aria-label=\"Back to a\">↩</a></li>\n  </ul>\n</div>"
+      }
     }
   ]
 }

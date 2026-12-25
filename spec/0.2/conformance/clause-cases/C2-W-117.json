@@ -3231,6 +3231,247 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9083",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "the attributes of a term behind a description are left out and reported once (carve#8754)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "u"
+         }
+        ],
+        "attrs": {
+         "id": "m",
+         "classes": [
+          "c"
+         ]
+        }
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "y"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":: t\n: x\n:: u\n: y\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9084",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a term behind a term leaves its attributes out, and the term that opens the list keeps them above the list (carve#8754)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "t"
+         }
+        ],
+        "attrs": {
+         "id": "m",
+         "classes": [
+          "c"
+         ]
+        }
+       },
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "text",
+          "value": "u"
+         }
+        ],
+        "attrs": {
+         "id": "m",
+         "classes": [
+          "c"
+         ]
+        }
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "y"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{#m .c}\n:: t\n:: u\n: y\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9048",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-124",
+    "C2-A-069"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a hard break in small caps in a line of a line block is written as a bare line ending, so the small caps and the break are reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "small_caps",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           },
+           {
+            "type": "hard_break"
+           },
+           {
+            "type": "text",
+            "value": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\na\nb\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9071",
+   "clauses": ["C2-W-117"],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a strong that holds only an empty text is left out, since its delimiters alone are text",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "a"}, {"type": "strong", "children": [{"type": "text", "value": ""}]}, {"type": "text", "value": "b"}]}]},
+   "options": {},
+   "expected": {"carve": "ab\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/1", "channel": "render-loss"}], "diagnosticsComplete": true},
+   "from": []
   }
  ]
 }

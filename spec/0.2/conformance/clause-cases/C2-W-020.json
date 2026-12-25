@@ -1,0 +1,28 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9069",
+   "clauses": ["C2-W-020", "C2-W-117"],
+   "why": "C2-W-020: A run of blank lines is written as one blank line",
+   "summary": "one blank line stands below a paragraph whose text ends in a line feed",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "a\n"}]}, {"type": "paragraph", "children": [{"type": "text", "value": "z"}]}]},
+   "options": {},
+   "expected": {"carve": "a\n\nz\n", "diagnostics": [{"code": "field-unspellable", "path": "/children/0/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true},
+   "from": []
+  },
+  {
+   "id": "CC-9070",
+   "clauses": ["C2-W-020", "C2-W-117"],
+   "why": "C2-W-020: A run of blank lines is written as one blank line",
+   "summary": "one blank line stands below a heading whose text ends in a line feed",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "heading", "level": 1, "children": [{"type": "text", "value": "a\n"}]}, {"type": "paragraph", "children": [{"type": "text", "value": "z"}]}]},
+   "options": {},
+   "expected": {"carve": "= a\n\nz\n", "diagnostics": [{"code": "field-unspellable", "path": "/children/0/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true},
+   "from": []
+  }
+ ]
+}

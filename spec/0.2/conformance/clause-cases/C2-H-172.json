@@ -78,6 +78,24 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9090",
+   "clauses": [
+    "C2-H-172",
+    "C2-H-051"
+   ],
+   "why": "C2-H-172: The bidirectional controls U+202A to U+202E and U+2066 to U+2069 are never written between tags",
+   "summary": "the roundtrip carrier of raw HTML drops its bidirectional controls (carve-js#6847)",
+   "kind": "render",
+   "input": "a`x\u202ey`{=html}",
+   "options": {
+    "roundtrip": true
+   },
+   "expected": {
+    "html": "<p>a<span data-carve-raw=\"html\">xy</span></p>"
+   },
+   "from": []
   }
  ]
 }

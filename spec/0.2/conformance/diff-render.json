@@ -538,6 +538,22 @@
       "expected": {
         "html": "<p><a href=\"/v\">a <del class=\"carve-diff\">b</del><ins class=\"carve-diff\">c</ins></a></p>"
       }
+    },
+    {
+      "id": "DR-053",
+      "summary": "an unchanged footnote section is not marked under roundtrip",
+      "clauses": [
+        "C2-H-220",
+        "C2-H-222"
+      ],
+      "before": "a x[^1]\n\n[^1]: n\n\n[^2]: m\n",
+      "after": "n a x[^1]\n\n[^1]: n\n\n[^2]: m\n",
+      "options": {
+        "roundtrip": true
+      },
+      "expected": {
+        "html": "<p><ins class=\"carve-diff\">n </ins>a x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\" data-carve-footnote-label=\"1\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\" data-carve-footnote-label=\"1\">\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+      }
     }
   ]
 }

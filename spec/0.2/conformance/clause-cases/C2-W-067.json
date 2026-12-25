@@ -595,6 +595,321 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9091",
+   "clauses": [
+    "C2-W-067"
+   ],
+   "why": "C2-W-067: a hard break of a `cell_paragraph` inside ... a link closes that form before the break and opens it again behind it ... and the writer reports `structure-unspellable` at each form it closed, not at the break.",
+   "summary": "each part of a split collapsed reference keeps the label of the whole link (carve#8751)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "link",
+                "key": "a b",
+                "namespace": "link",
+                "refForm": "collapsed",
+                "href": "/ab",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "a"
+                 },
+                 {
+                  "type": "hard_break"
+                 },
+                 {
+                  "type": "text",
+                  "value": "b"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "a b",
+      "namespace": "link",
+      "href": "/ab"
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "a",
+      "namespace": "link",
+      "href": "/a"
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "b",
+      "namespace": "link",
+      "href": "/b"
+     }
+    ],
+    "srcByteLength": 34,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| [a][a b]\\ |\n+ [b][a b] |\n\n[a b]: /ab\n\n[a]: /a\n\n[b]: /b\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9076",
+   "clauses": [
+    "C2-W-067",
+    "C2-W-059"
+   ],
+   "why": "C2-W-067: Continuation rows are written at the places the sidecar records (C2-L-019, C2-L-020). C2-W-059: A `text` node behind the comment that the comment then takes is reported at its own `value`, and a text that survives is not reported.",
+   "summary": "a hard break added behind a recorded row keeps the row that ends a line comment (carve#8751)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "comment",
+                "form": "line",
+                "value": "x"
+               },
+               {
+                "type": "text",
+                "value": " a"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 15,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "layout": {
+    "version": 2,
+    "encoding": "utf-8",
+    "source": "| %% x |\n+ a |\n",
+    "lineEndings": "lf",
+    "bom": false,
+    "nodes": [
+     {
+      "path": "/children/0",
+      "startOffset": 0,
+      "endOffset": 14,
+      "sourceFormat": "pipe",
+      "blankLinesBefore": 0,
+      "blankLinesAfter": 0
+     },
+     {
+      "path": "/children/0/children/0/children/0",
+      "startOffset": 0,
+      "endOffset": 14,
+      "continuationLines": 1
+     },
+     {
+      "path": "/children/0/children/0/children/0/children/0",
+      "startOffset": 1,
+      "endOffset": 13,
+      "wraps": [
+       {
+        "line": 1,
+        "path": "/children/0/children/0/children/0/children/0/children/0/children/1",
+        "offset": 1
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| %% x |\n+ a\\ |\n+ b |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9077",
+   "clauses": [
+    "C2-W-067"
+   ],
+   "why": "C2-W-067: Since no inline form crosses a row (C2-B-223), a hard break of a `cell_paragraph` inside emphasis, strong, underline, strike, highlight, superscript, subscript, insert, delete, a span or a link closes that form before the break and opens it again behind it, at every depth, and the writer reports `structure-unspellable` at each form it closed, not at the break.",
+   "summary": "a strong in a ruby base of a cell is split around a hard break (carve#8751)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "ruby",
+                "pairs": [
+                 {
+                  "type": "ruby_pair",
+                  "base": [
+                   {
+                    "type": "strong",
+                    "children": [
+                     {
+                      "type": "text",
+                      "value": "a"
+                     },
+                     {
+                      "type": "hard_break"
+                     },
+                     {
+                      "type": "text",
+                      "value": "b"
+                     }
+                    ]
+                   }
+                  ],
+                  "annotation": [
+                   {
+                    "type": "text",
+                    "value": "c"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| *a*\\ |\n+ *b*(c) |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/pairs/0/base/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }

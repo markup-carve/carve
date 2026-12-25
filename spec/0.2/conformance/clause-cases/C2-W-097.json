@@ -451,6 +451,42 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9078",
+   "clauses": [
+    "C2-W-097",
+    "C2-W-005"
+   ],
+   "why": "C2-W-097: escapes the `]` that closes the `[^` pair instead",
+   "summary": "behind a pending text note a lone closing bracket of alt text gives its backslash to the caret pair (carve#8700)",
+   "kind": "format",
+   "input": "^[![[^ x\\][]]xx](u)\n",
+   "options": {},
+   "expected": {
+    "carve": "^[![[^ x\\][]]xx](u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9079",
+   "clauses": [
+    "C2-W-097",
+    "C2-W-005"
+   ],
+   "why": "C2-W-005: Where the spelling a clause names would not parse back to the tree it was written from, the writer takes the smallest departure that restores the tree",
+   "summary": "alt text whose brackets all have a partner stays bare where it reads back behind a pending text note (carve#8700)",
+   "kind": "format",
+   "input": "^[![[^ x][^y[x]]](u)\n",
+   "options": {},
+   "expected": {
+    "carve": "^[![[^ x][^y[x]]](u)\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

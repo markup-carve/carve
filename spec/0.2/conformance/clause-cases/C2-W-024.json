@@ -85,6 +85,17 @@
     "carve": "r[^n]\n\n[^n]: - a\n\n        p\n  - b\n    c\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-9074",
+   "clauses": ["C2-W-024", "C2-B-024"],
+   "why": "C2-W-024: every continuation line of a paragraph in it is written at that column too.",
+   "summary": "a line that keeps all its quote marks takes the content column below a lazy line that leaves one out (carve#8666)",
+   "kind": "format",
+   "input": "::: foo\n> - [\n- ][]\n> x\n:::\n",
+   "options": {},
+   "expected": {"carve": "::: foo\n> - [\n- ][]\n>   x\n:::\n", "diagnostics": [], "diagnosticsComplete": true},
+   "from": []
   }
  ]
 }

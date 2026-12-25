@@ -641,6 +641,17 @@
     "html": "<p>x <a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>\nx ![\nx ![\nx ![\nx ![\nx ![\nx ![\nx ![\nx ![\nx ![\n<a href=\"v\">z</a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p><img src=\"u\" alt=\"a [^x %% [b] c] d\"><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
    },
    "from": []
+  },
+  {
+   "id": "CC-9073",
+   "clauses": ["C2-I-024", "C2-W-117"],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a strong whose closer a line comment takes is reported beside the blank at the end of the comment",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "strong", "children": [{"type": "comment", "form": "line", "value": "x "}]}]}]},
+   "options": {},
+   "expected": {"carve": "{* %% x*}\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/0/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true},
+   "from": []
   }
  ]
 }
