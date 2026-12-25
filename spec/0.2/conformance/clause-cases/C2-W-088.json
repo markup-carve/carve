@@ -12745,6 +12745,57 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9075",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-075"
+   ],
+   "why": "C2-W-088: The label of a collapsed or shortcut reference still folds to its key (C2-W-075), so its key takes no backslash from this step",
+   "summary": "a collapsed reference beside three `</#x>` texts keeps its label bare after the plain fallback, so its key stays the same (carve#8757)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "a.b"
+         }
+        ],
+        "href": "/u",
+        "key": "a.b",
+        "namespace": "link",
+        "refForm": "collapsed",
+        "type": "link"
+       },
+       {
+        "type": "text",
+        "value": " </#a> </#b> </#c>"
+       }
+      ],
+      "type": "paragraph"
+     },
+     {
+      "href": "/u",
+      "key": "a.b",
+      "namespace": "link",
+      "type": "link_reference_definition"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "[a.b][] \\<\\/\\#a\\> \\<\\/\\#b\\> \\<\\/\\#c\\>\n\n[a.b]: /u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

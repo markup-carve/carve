@@ -761,7 +761,7 @@
         },
         {
           "id": "html-writer-kind-rescue",
-          "summary": "HTML import of text whose Stage B fallback pairs openers it left bare: the kind rescue of C2-W-088 writes it without loss",
+          "summary": "HTML import of text whose reported-openers-only fallback pairs openers it left bare: the plain fallback of C2-W-088 writes it without loss",
           "cases": [
             "ticket-carve-7872",
             "ticket-carve-7872-words"
@@ -777,7 +777,7 @@
         },
         {
           "id": "html-writer-repair-loop",
-          "summary": "HTML import whose kind rescue still loses a node: C2-W-088 adds the C2-W-125 repairs and braced forms the failed parses ask for and repeats until the text reads back",
+          "summary": "HTML import whose reported-openers-only fallback still loses a node: the plain fallback of C2-W-088 escapes the text that does not read back and adds the braced forms the parses ask for",
           "cases": [
             "ticket-carve-7876-strong-closer",
             "ticket-carve-7876-emphasis-strong",
