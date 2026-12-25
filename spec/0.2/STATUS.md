@@ -1578,3 +1578,13 @@ Measured on the engine `main` heads carve-js `631f4457`, carve-php `0763a549` an
 | CC-9090 | [carve-js#6847](https://github.com/markup-carve/carve-js/issues/6847) | differs | pass | pass |
 
 CC-8774 and CC-8850 to CC-8852 now state the `unclosed-container-fence` findings of the parse (C2-B-111, C2-W-165), and all three engines report them. DR-053 pins an unchanged footnote section in a roundtrip diff ([carve-rs#6280](https://github.com/markup-carve/carve-rs/issues/6280)).
+
+## Engine gaps for the second case bundle of 25 December
+
+Measured on the engine `main` heads carve-js `74680e2a`, carve-php `144addaf` and carve-rs `bdebf4ad`. The heads in `scripts/next2-readiness-baseline.json` are older and differ in more of these cases. CC-9082 ([carve-js#6870](https://github.com/markup-carve/carve-js/issues/6870)) passes in all three.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9094 to CC-9101 | [carve-js#6835](https://github.com/markup-carve/carve-js/issues/6835) | differs | pass | pass |
+| CC-9102, CC-9103 | [#8763](https://github.com/markup-carve/carve/issues/8763) | differs | pass | differs |
+| CC-9104 | [#8763](https://github.com/markup-carve/carve/issues/8763) | differs | pass | pass |

@@ -3472,6 +3472,276 @@
    "options": {},
    "expected": {"carve": "ab\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/1", "channel": "render-loss"}], "diagnosticsComplete": true},
    "from": []
+  },
+  {
+   "id": "CC-9102",
+   "clauses": ["C2-W-117"],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the loss of a cell's vertical alignment does not hide the loss of its blocks (carve#8763)",
+   "kind": "import",
+   "html": "<table><tr><td valign=\"baseline\"><p>a</p><p>b</p></td></tr></table>",
+   "options": {},
+   "expected": {"carve": "| a b |\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/0/children/0", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/0/children/0/children/0/valign", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true},
+   "from": []
+  },
+  {
+   "id": "CC-9103",
+   "clauses": ["C2-W-117"],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a cell that loses its blocks and its scope is reported for both, and not for the line feed that its data table keeps (carve#8763)",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "table", "columns": [{"type": "table_column"}], "children": [{"type": "table_body", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": false, "scope": "row", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "a\nb"}]}, {"type": "paragraph", "children": [{"type": "text", "value": "c"}]}]}]}]}]}]},
+   "options": {},
+   "expected": {"carve": "{table header-rows=0}\n```csv\n\"a\nb c\"\n```\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/0/children/0", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/0/children/0/children/0/scope", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true},
+   "from": []
+  },
+  {
+   "id": "CC-9104",
+   "clauses": ["C2-W-117"],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a cell that loses its blocks and the line feed of an attribute value is reported for both (carve#8763)",
+   "kind": "write",
+   "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "table", "columns": [{"type": "table_column"}], "children": [{"type": "table_body", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": false, "attrs": {"keyValues": [["k", "a\nb"]]}, "children": [{"type": "paragraph", "children": [{"type": "text", "value": "a"}]}, {"type": "paragraph", "children": [{"type": "text", "value": "b"}]}]}]}]}]}]},
+   "options": {},
+   "expected": {"carve": "|{k=\"a b\"} a b |\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/0/children/0", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/0/children/0/children/0/attrs/keyValues/0/1", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true},
+   "from": []
+  },
+  {
+   "id": "CC-9082",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a cell of a data table that another block takes is reported, also where the CR LF of an equal cell reads back as its value",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "B"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b\r\nc"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a\n\n```\n\nb"
+       }
+      ]
+     },
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "B"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b\nc"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 76,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{table}\n```csv\nA,B\n1,\"b\r\nc\"\n```\n\n`a\n\n```\n\nb`\n\n{table}\n```csv\nA,B\n1,\"b\nc\"\n```\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/children/0/children/1/children/0/children/0/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/2/children/1/children/0/children/1/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }
