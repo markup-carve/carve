@@ -441,10 +441,13 @@ function exportCase(string $source, array $case, array $options): array
         return ['unsupported' => 'export to ' . ($case['to'] ?? '?') . ' is not offered'];
     }
 
+    // The parse alone reads the files of the case.
+    $exportOptions = isset($case['files']) ? array_diff_key($options, ['includes' => true]) : $options;
     if (finalTypedOptions() || class_exists(\MarkupCarve\Carve\Generated\Options::class)) {
         $api = TYPED_CARVE;
         validateExportParseValues(parseOptions($options));
         $tree = $api::parse($source, typedExportOptions(parseOptions($options)));
+        $options = $exportOptions;
         $colors = array_key_exists('useColors', $options) ? $options['useColors'] : true;
         if ($target === 'ansi' && !is_bool($colors)) {
             throw new \MarkupCarve\Carve\CarveOptionError('useColors', 'not a boolean');
@@ -455,7 +458,7 @@ function exportCase(string $source, array $case, array $options): array
         $result = $exporter->export($tree, typedExportOptions($options));
     } else {
         $tree = Carve2::parse($source, parseOptions($options));
-        $result = (new $exporterClass())->export($tree, $options);
+        $result = (new $exporterClass())->export($tree, $exportOptions);
     }
 
     return ['output' => $result->output, 'diagnostics' => findings($result->diagnostics)];
