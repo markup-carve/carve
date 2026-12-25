@@ -40,7 +40,7 @@
           "code": {
             "type": "string",
             "pattern": "^include-[a-z-]+$",
-            "description": "The code reported in the parse channel with severity warning. Two rows share `include-budget`: the size cap is one cause, tested before and after the resolver."
+            "description": "The code reported in the parse channel with severity warning. Three rows share `include-budget`: the size cap, tested before and after the resolver, and the count cap."
           },
           "stage": {
             "enum": [

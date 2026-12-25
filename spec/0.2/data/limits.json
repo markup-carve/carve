@@ -80,6 +80,14 @@
       ]
     },
     {
+      "name": "include_count",
+      "value": 1000,
+      "unit": "entries",
+      "clauses": [
+        "C2-N-067"
+      ]
+    },
+    {
       "name": "include_depth",
       "value": 16,
       "unit": "levels",

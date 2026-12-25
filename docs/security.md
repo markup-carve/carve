@@ -211,6 +211,7 @@ Nested or repetitive input cannot drive unbounded work. The bounds live in the l
 | Derived text per render | 1,000,000 bytes or 8 times the source length, whichever is more | Further abbreviation expansions, resolved cross-reference texts and snippet copies degrade. |
 | Include depth | 16 levels | The directive stays unexpanded (`include-depth`). |
 | Include bytes | 8,388,608 bytes per expansion | Further includes stay unexpanded (`include-budget`). |
+| Include count | 1,000 includes per expansion, refused ones too | Further includes stay unexpanded (`include-budget`). |
 | Profile input length | `comment` 100,000 bytes, `minimal` 10,000 bytes | The render is refused before parsing. |
 | Profile nesting | `comment` 4, `minimal` 2 container levels | Deeper containers degrade. |
 
@@ -244,7 +245,7 @@ A resolver that tests a path and then opens it again can be raced by someone who
 
 Included content is parsed and rendered under the same rules as the including document: one `urlPolicy`, one `rawHtml` setting, one `profile` and every sanitizing rule apply to the whole expanded tree. An include cannot bring back a capability the host turned off for the parent.
 
-Amplification is bounded: an include that returns to a file already open on its chain is refused as `include-cycle`, and the depth and byte limits in the table above cap the rest. Every failure leaves the directive as visible text with a warning, never a silent drop.
+Amplification is bounded: an include that returns to a file already open on its chain is refused as `include-cycle`, and the depth, byte and count limits in the table above cap the rest. Every failure leaves the directive as visible text with a warning, never a silent drop.
 
 ## Non-HTML render targets
 

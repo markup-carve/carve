@@ -61,6 +61,17 @@
     },
     {
       "rank": 6,
+      "name": "count-spent",
+      "code": "include-budget",
+      "stage": "before_resolver",
+      "when": "include_count includes have already been tested",
+      "clauses": [
+        "C2-N-062",
+        "C2-N-067"
+      ]
+    },
+    {
+      "rank": 7,
       "name": "outside-root",
       "code": "include-outside-root",
       "stage": "resolver",
@@ -72,7 +83,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 8,
       "name": "not-found",
       "code": "include-not-found",
       "stage": "resolver",
@@ -83,7 +94,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 9,
       "name": "unreadable",
       "code": "include-unreadable",
       "stage": "resolver",
@@ -94,7 +105,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 10,
       "name": "non-text",
       "code": "include-non-text",
       "stage": "resolver",
@@ -105,7 +116,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 11,
       "name": "cycle",
       "code": "include-cycle",
       "stage": "after_resolver",
@@ -116,7 +127,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 12,
       "name": "size-exceeded",
       "code": "include-budget",
       "stage": "after_resolver",
@@ -127,7 +138,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 13,
       "name": "section-missing",
       "code": "include-section",
       "stage": "after_resolver",
@@ -138,7 +149,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 14,
       "name": "region-invalid",
       "code": "include-region-invalid",
       "stage": "after_resolver",
@@ -152,7 +163,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 15,
       "name": "lines-past-end",
       "code": "include-lines-out-of-range",
       "stage": "after_resolver",
@@ -163,7 +174,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 16,
       "name": "rows-past-end",
       "code": "include-rows-out-of-range",
       "stage": "after_resolver",
@@ -173,7 +184,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 17,
       "name": "cols-invalid",
       "code": "include-cols-invalid",
       "stage": "after_resolver",
@@ -183,7 +194,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 18,
       "name": "cols-duplicate",
       "code": "include-cols-duplicate",
       "stage": "after_resolver",

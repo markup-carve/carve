@@ -1262,16 +1262,17 @@
       "severity": "warning",
       "channel": "parse",
       "status": "kept",
-      "messages": ["Include \"${path}\" was not expanded: the included texts reach the size cap of ${limit} bytes."],
+      "messages": [{"when": "the include is refused by the size cap include_bytes", "text": "Include \"${path}\" was not expanded: the included texts reach the size cap of ${limit} bytes."}, {"when": "the include is refused by the count cap include_count", "text": "Include \"${path}\" was not expanded: the document reaches the cap of ${limit} includes."}],
       "message_origin": "data_file",
-      "reports": "an include refused by the size cap, before or after its resolver was called (C2-N-065)",
-      "change": "the cap is the row include_bytes of limits.json over the texts the resolver returns, not max(1 MB, 8 x input length) over the output",
-      "clauses": ["C2-N-061", "C2-N-065"]
+      "reports": "an include refused by the size cap, before or after its resolver was called (C2-N-065), or by the count cap (C2-N-067)",
+      "change": "the cap is the row include_bytes of limits.json over the texts the resolver returns, not max(1 MB, 8 x input length) over the output; the count cap, the row include_count, reports here too",
+      "clauses": ["C2-N-061", "C2-N-065", "C2-N-067"]
     },
     {
       "id": "include-call-limit",
       "status": "obsolete",
-      "why": "there is no separate bound on resolver calls; the depth limit and the size cap bound them (C2-N-067)",
+      "replaced_by": "include-budget",
+      "why": "the cap on the number of includes reports the code of the size cap (C2-N-067)",
       "clauses": ["C2-N-067"]
     },
     {
