@@ -13032,13 +13032,1173 @@
       ]
      }
     ],
-    "carve": "\\|=[.\n\\{\\*x {/\\/}/} {/\\/}/}\n\\|= A |= B |\n\\|=\\{>^} A |\n\\> !\\[a\\](a.png)]{see}\n",
+    "carve": "\\|\\=[\\.\n\\{\\*x {/\\/\\}/} {/\\/\\}/}\n\\|\\= A \\|\\= B \\|\n\\|\\=\\{\\>\\^\\} A \\|\n\\> \\!\\[a\\]\\(a\\.png\\)]{see}\n",
     "diagnostics": [
      "import-attribute-dropped",
      "import-attribute-dropped",
      "import-element-mapped",
      "import-whitespace-normalized"
     ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9092",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-069",
+    "C2-W-166"
+   ],
+   "why": "C2-W-088: Where such blocks, titles and captions together hold a text node inside a reference and one outside, escape the texts inside their references first and verify the complete candidate; if it does not read back, escape every text of each block, title or caption that still does not read back, and of no other",
+   "summary": "a reference that alone does not read back takes the plain fallback, with the braces the candidate parse asked for, and the text `hi!` behind it keeps its form (carve#8757)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "<-"
+         },
+         {
+          "glyph": "—",
+          "kind": "em_dash",
+          "source": "---",
+          "type": "smart_punctuation"
+         }
+        ],
+        "key": "a",
+        "namespace": "link",
+        "refForm": "full",
+        "type": "link"
+       },
+       {
+        "type": "text",
+        "value": " hi!"
+       }
+      ],
+      "type": "paragraph"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "children": [
+         {
+          "type": "emphasis",
+          "children": [
+           {
+            "type": "text",
+            "value": "{/ x"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": "}"
+         }
+        ],
+        "key": "a",
+        "namespace": "link",
+        "refForm": "full",
+        "type": "link"
+       },
+       {
+        "type": "text",
+        "value": " hi!"
+       }
+      ]
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "[\\<\\----][a] hi!\n\n[{/\\{\\/ x/}\\}][a] hi!\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9093",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-166"
+   ],
+   "why": "C2-W-088: Where such blocks, titles and captions together hold a text node inside a reference and one outside, escape the texts inside their references first and verify the complete candidate; if it does not read back, escape every text of each block, title or caption that still does not read back, and of no other",
+   "summary": "a paragraph reads back once its reference is escaped and keeps the text `hi!`, while the other paragraph of the quote still needs the plain fallback (carve#8757)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "<-"
+           },
+           {
+            "glyph": "—",
+            "kind": "em_dash",
+            "source": "---",
+            "type": "smart_punctuation"
+           }
+          ],
+          "key": "a",
+          "namespace": "link",
+          "refForm": "full",
+          "type": "link"
+         },
+         {
+          "type": "text",
+          "value": " hi!"
+         }
+        ],
+        "type": "paragraph"
+       },
+       {
+        "children": [
+         {
+          "type": "text",
+          "value": "<-"
+         },
+         {
+          "glyph": "—",
+          "kind": "em_dash",
+          "source": "---",
+          "type": "smart_punctuation"
+         }
+        ],
+        "type": "paragraph"
+       }
+      ],
+      "type": "block_quote"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "> [\\<\\----][a] hi!\n>\n> \\<\\----\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9110",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-166",
+    "C2-B-015"
+   ],
+   "why": "C2-W-088: Whether a block reads back is decided for the block alone: write it in the form of the candidate without the blocks beside it and parse it with the definitions of the document, so a block that splits or swallows the next one does not take its neighbors along",
+   "summary": "a paragraph `[a] hi!` behind one that splits reads back alone with the definition of `a`, an item `[b]: /u!` reads back alone in a list item, where it is no definition, and a cell `- task!` reads back in its table; all three keep their form, and the line `- x` below a paragraph of an item is escaped, since it opens a list there (carve#8757)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "intro"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "```"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "%%%"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "***"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "link",
+          "href": "/u",
+          "key": "a",
+          "namespace": "link",
+          "refForm": "shortcut",
+          "children": [
+           {
+            "type": "text",
+            "value": "a"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": " hi!"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "marker": {
+       "char": "-",
+       "kind": "bullet"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "[b]: /u!"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "<-"
+           },
+           {
+            "type": "smart_punctuation",
+            "glyph": "—",
+            "kind": "em_dash",
+            "source": "---"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "intro"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "```"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "%%%"
+           },
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "- x"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "<-"
+               },
+               {
+                "type": "smart_punctuation",
+                "glyph": "—",
+                "kind": "em_dash",
+                "source": "---"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "- task!"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "namespace": "link",
+      "key": "a",
+      "href": "/u"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> intro\n> \\`\\`\\`\n> \\%\\%\\%\n> \\*\\*\\*\n>\n> [a] hi!\n\n- [b]: /u!\n- \\<\\----\n- intro\n  \\`\\`\\`\n  \\%\\%\\%\n  \\- x\n\n| \\<\\---- | - task! |\n\n[a]: /u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9111",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-169",
+    "C2-W-166"
+   ],
+   "why": "C2-W-088: In each row with a cell that does not read back, go through the runs of backticks on each of its written lines from the last to the first, and escape every backtick of a run in a text node that a run behind it on that line would close",
+   "summary": "two cells that each read back alone, but whose backtick runs pair across the `|` between them, are escaped, and the paragraphs around the table keep their form; in the second table the last run of the row stays bare, since nothing behind it would close it (carve#8757)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "hi!"
+         }
+        ]
+       },
+       {
+        "type": "table",
+        "columns": [
+         {
+          "type": "table_column"
+         },
+         {
+          "type": "table_column"
+         }
+        ],
+        "children": [
+         {
+          "type": "table_body",
+          "children": [
+           {
+            "type": "table_row",
+            "children": [
+             {
+              "type": "table_cell",
+              "header": false,
+              "children": [
+               {
+                "type": "cell_paragraph",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "``"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "table_cell",
+              "header": false,
+              "children": [
+               {
+                "type": "cell_paragraph",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "<--``"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "ho!"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "$`"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`"
+               },
+               {
+                "type": "underline",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "$$"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "value": "`"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "--->_"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "emphasis",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "{%$`](u)"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "> hi!\n>\n> | \\`\\` | \\<\\-\\-\\`\\` |\n>\n> ho!\n\n| $\\` | \\`{_$$_}\\` | -\\-->_ | /{%$`](u)/ |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9112",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-169"
+   ],
+   "why": "C2-W-088: In each row with a cell that does not read back, go through the runs of backticks on each of its written lines from the last to the first, and escape every backtick of a run in a text node that a run behind it on that line would close",
+   "summary": "the backtick runs of two cells pair only once the reference and the second cell are escaped, so the cells are compared again after that (carve#8757)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "link",
+                "key": "a",
+                "namespace": "link",
+                "refForm": "full",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "<-"
+                 },
+                 {
+                  "type": "smart_punctuation",
+                  "kind": "em_dash",
+                  "glyph": "—",
+                  "source": "---"
+                 }
+                ],
+                "href": "/u"
+               },
+               {
+                "type": "text",
+                "value": " `"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`` <-"
+               },
+               {
+                "type": "smart_punctuation",
+                "kind": "em_dash",
+                "glyph": "—",
+                "source": "---"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "a",
+      "namespace": "link",
+      "href": "/u"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "| [\\<\\----][a] \\` | \\`\\` \\<\\---- |\n\n[a]: /u\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9113",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-046",
+    "C2-W-080"
+   ],
+   "why": "C2-W-088: the item of a first block keeps its task state, and no container keeps other attributes",
+   "summary": "the first paragraph `[x] hi!` of an open task item and a paragraph of a hard-break block read back alone, so neither is escaped beside a paragraph that fails (carve#8757)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "[x] hi!"
+           }
+          ]
+         }
+        ],
+        "task": {
+         "mark": " "
+        }
+       },
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "<-"
+           },
+           {
+            "type": "smart_punctuation",
+            "kind": "em_dash",
+            "glyph": "—",
+            "source": "---"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "div",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "hi!"
+         },
+         {
+          "type": "hard_break"
+         },
+         {
+          "type": "text",
+          "value": "there"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "<-"
+         },
+         {
+          "type": "smart_punctuation",
+          "kind": "em_dash",
+          "glyph": "—",
+          "source": "---"
+         }
+        ]
+       }
+      ],
+      "attrs": {
+       "classes": [
+        "hardbreaks"
+       ]
+      }
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "- [ ] [x] hi!\n- \\<\\----\n\n::: \\\nhi!\nthere\n\n\\<\\----\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9114",
+   "clauses": [
+    "C2-W-088",
+    "C2-B-169",
+    "C2-B-223",
+    "C2-W-166"
+   ],
+   "why": "C2-W-088: In each row with a cell that does not read back, go through the runs of backticks on each of its written lines from the last to the first, and escape every backtick of a run in a text node that a run behind it on that line would close",
+   "summary": "a backtick on the continuation line of a cell stays bare, since the runs that pair stand on the line above; runs that a code span would close are escaped; the caption of a table is read without its rows; and a backtick in a link destination counts as no closer, so the third cell of the last table is escaped as a whole (carve#8757)",
+   "kind": "write",
+   "tree": {
+    "astVersion": "3.0",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               },
+               {
+                "type": "hard_break"
+               },
+               {
+                "type": "text",
+                "value": "x`"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "``"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "<--``"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           }
+          ],
+          "type": "table_row"
+         }
+        ],
+        "type": "table_body"
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "type": "table"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "hi!``"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "hi!``"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "hi!"
+               },
+               {
+                "type": "code",
+                "value": "`"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           }
+          ],
+          "type": "table_row"
+         }
+        ],
+        "type": "table_body"
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "type": "table"
+     },
+     {
+      "caption": {
+       "children": [
+        {
+         "children": [
+          {
+           "type": "text",
+           "value": "cap!"
+          }
+         ],
+         "type": "paragraph"
+        }
+       ],
+       "type": "caption"
+      },
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "```"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "``"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "```"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           }
+          ],
+          "type": "table_row"
+         }
+        ],
+        "type": "table_body"
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "type": "table"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "a!`"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "<--`"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "a!`"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "a"
+                 }
+                ],
+                "href": "x`",
+                "type": "link"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           }
+          ],
+          "type": "table_row"
+         }
+        ],
+        "type": "table_body"
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "type": "table"
+     }
+    ],
+    "type": "document"
+   },
+   "options": {},
+   "expected": {
+    "carve": "| a\\ | \\`\\` | \\<\\-\\-\\`\\` |\n+ x` | | |\n\n| hi!\\`\\` | hi!\\`\\` | hi\\!`` ` `` |\n\n| \\`\\`\\` | \\`\\` | ``` |\n^ cap!\n\n| a!\\` | \\<-\\-\\` | a\\!\\` | [a](x`) |\n",
+    "diagnostics": [],
     "diagnosticsComplete": true
    },
    "from": []
