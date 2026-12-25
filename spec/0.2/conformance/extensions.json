@@ -3993,6 +3993,56 @@
       "expected": {
         "html": "<blockquote>\n  <h1 id=\"x\">Some</h1>\n</blockquote>\n<p><span id=\"idx-a-1\" class=\"index-term\"></span></p>\n<div class=\"index\">\n  <ul class=\"index\">\n    <li><a href=\"#x\">a</a> <a href=\"#idx-a-1\" class=\"index-backref\" aria-label=\"Back to a\">↩</a></li>\n  </ul>\n</div>"
       }
+    },
+    {
+      "id": "EXT-186",
+      "extension": "carve.index",
+      "summary": "an index term in a snippet definition is counted where the snippet is used (carve#8814)",
+      "clauses": [
+        "C2-N-090",
+        "C2-X-072"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{$s}: x :index[k1]\n\n{{ $s }}\n\n::: index\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.index",
+          "carve.indexTerm"
+        ],
+        "renderers": {
+          "carve.index": "standard",
+          "carve.indexTerm": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>x <span id=\"idx-k1-1\" class=\"index-term\"></span></p>\n<div class=\"index\">\n  <ul class=\"index\">\n    <li>k1 <a href=\"#idx-k1-1\" class=\"index-backref\" aria-label=\"Back to k1\">↩</a></li>\n  </ul>\n</div>"
+      }
+    },
+    {
+      "id": "EXT-187",
+      "extension": "carve.index",
+      "summary": "an index term that stands only in an unused snippet has no index entry (carve#8814)",
+      "clauses": [
+        "C2-N-090",
+        "C2-X-072"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{$s}: x :index[k1]\n\ny :index[k2]\n\n::: index\n:::\n",
+      "options": {
+        "extensions": [
+          "carve.index",
+          "carve.indexTerm"
+        ],
+        "renderers": {
+          "carve.index": "standard",
+          "carve.indexTerm": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>y <span id=\"idx-k2-1\" class=\"index-term\"></span></p>\n<div class=\"index\">\n  <ul class=\"index\">\n    <li>k2 <a href=\"#idx-k2-1\" class=\"index-backref\" aria-label=\"Back to k2\">↩</a></li>\n  </ul>\n</div>"
+      }
     }
   ]
 }
