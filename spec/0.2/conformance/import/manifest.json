@@ -12,12 +12,17 @@
         "html/tests.json"
       ],
       "expectedFails": {
-        "js": [],
+        "js": [
+          "ticket-carve-rs-5354"
+        ],
         "php": [
           "ticket-carve-7681",
-          "ticket-carve-7683"
+          "ticket-carve-7683",
+          "ticket-carve-rs-5354"
         ],
-        "rs": []
+        "rs": [
+          "ticket-carve-rs-5354"
+        ]
       },
       "causes": [
         {
@@ -374,12 +379,13 @@
           "tickets": [
             "markup-carve/carve#7463",
             "markup-carve/carve-php#6495",
-            "markup-carve/carve-rs#5354"
+            "markup-carve/carve-rs#5354",
+            "markup-carve/carve#8806"
           ],
           "fails": {
-            "js": 0,
-            "php": 0,
-            "rs": 0
+            "js": 1,
+            "php": 1,
+            "rs": 1
           }
         },
         {

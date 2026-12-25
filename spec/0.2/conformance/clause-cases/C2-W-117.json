@@ -3214,11 +3214,11 @@
    },
    "options": {},
    "expected": {
-    "carve": "`a\n\nb` x\n\n{table}\n```csv\nA,B\n1,\"b\nc\"\n```\n",
+    "carve": "`a  b` x\n\n{table}\n```csv\nA,B\n1,\"b\nc\"\n```\n",
     "diagnostics": [
      {
-      "code": "structure-unspellable",
-      "path": "/children/0/children/0",
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
       "channel": "render-loss"
      }
     ],
@@ -3507,7 +3507,7 @@
     "C2-W-117"
    ],
    "why": "C2-W-117: No such loss is silent.",
-   "summary": "a cell of a data table that another block takes is reported, also where the CR LF of an equal cell reads back as its value",
+   "summary": "a cell of a data table with a CR LF is reported, and an equal table behind a code span with a fence and blank lines is not taken in",
    "kind": "write",
    "tree": {
     "type": "document",
@@ -3717,7 +3717,7 @@
    },
    "options": {},
    "expected": {
-    "carve": "{table}\n```csv\nA,B\n1,\"b\r\nc\"\n```\n\n`a\n\n```\n\nb`\n\n{table}\n```csv\nA,B\n1,\"b\nc\"\n```\n",
+    "carve": "{table}\n```csv\nA,B\n1,\"b\r\nc\"\n```\n\n`a  ```  b`\n\n{table}\n```csv\nA,B\n1,\"b\nc\"\n```\n",
     "diagnostics": [
      {
       "code": "field-unspellable",
@@ -3725,13 +3725,8 @@
       "channel": "render-loss"
      },
      {
-      "code": "structure-unspellable",
-      "path": "/children/1/children/0",
-      "channel": "render-loss"
-     },
-     {
       "code": "field-unspellable",
-      "path": "/children/2/children/1/children/0/children/1/children/0/children/0/value",
+      "path": "/children/1/children/0/value",
       "channel": "render-loss"
      }
     ]
@@ -4035,9 +4030,9 @@
    },
    "from": []
   },
-  {"id": "CC-9115", "clauses": ["C2-W-117", "C2-W-124"], "why": "C2-W-117: No such loss is silent. C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.", "summary": "a data table cell with a CR LF in a nested quote is reported at the cell, beside a code span over a blank line in each quote", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "table", "columns": [{"type": "table_column"}, {"type": "table_column"}], "children": [{"type": "table_head", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": true, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "A"}]}]}, {"type": "table_cell", "header": true, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "B"}]}]}]}]}, {"type": "table_body", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "1"}]}]}, {"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "b\r\nc"}]}]}]}]}]}]}]}]}, "options": {}, "expected": {"carve": "> `a\n>\n> b`\n>\n> > `a\n> >\n> > b`\n> >\n> > {table}\n> > ```csv\n> > A,B\n> > 1,\"b\r\n> > c\"\n> > ```\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/0", "channel": "render-loss"}, {"code": "structure-unspellable", "path": "/children/0/children/1/children/0/children/0", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/1/children/1/children/1/children/0/children/1/children/0/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
-  {"id": "CC-9116", "clauses": ["C2-W-117", "C2-B-010"], "why": "C2-B-010: a lone CR is not a line end. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss", "summary": "a data table cell with a lone CR reads back unchanged, so it is not reported beside a loss in another block", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "table", "columns": [{"type": "table_column"}, {"type": "table_column"}], "children": [{"type": "table_head", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": true, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "A"}]}]}, {"type": "table_cell", "header": true, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "B"}]}]}]}]}, {"type": "table_body", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "1"}]}]}, {"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "x\ry\nz"}]}]}]}]}]}]}]}, "options": {}, "expected": {"carve": "`a\n\nb`\n\n> {table}\n> ```csv\n> A,B\n> 1,\"x\ry\n> z\"\n> ```\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
-  {"id": "CC-9117", "clauses": ["C2-W-117"], "why": "C2-W-117: No such loss is silent.", "summary": "a thematic break that the fence in a code span takes in is reported, in a quote with a code span of its own", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\n```\n\nb"}]}, {"type": "thematic_break"}]}]}]}, "options": {}, "expected": {"carve": "> `a\n>\n> b`\n>\n> > `a\n> >\n> > ```\n> >\n> > b`\n> >\n> > ***\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/0", "channel": "render-loss"}, {"code": "structure-unspellable", "path": "/children/0/children/1/children/0/children/0", "channel": "render-loss"}, {"code": "structure-unspellable", "path": "/children/0/children/1/children/1", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
+  {"id": "CC-9115", "clauses": ["C2-W-117", "C2-W-124"], "why": "C2-W-117: No such loss is silent. C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.", "summary": "a data table cell with a CR LF in a nested quote is reported at the cell, beside a code span over a blank line in each quote", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "table", "columns": [{"type": "table_column"}, {"type": "table_column"}], "children": [{"type": "table_head", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": true, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "A"}]}]}, {"type": "table_cell", "header": true, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "B"}]}]}]}]}, {"type": "table_body", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "1"}]}]}, {"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "b\r\nc"}]}]}]}]}]}]}]}]}, "options": {}, "expected": {"carve": "> `a  b`\n>\n> > `a  b`\n> >\n> > {table}\n> > ```csv\n> > A,B\n> > 1,\"b\r\n> > c\"\n> > ```\n", "diagnostics": [{"code": "field-unspellable", "path": "/children/0/children/0/children/0/value", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/1/children/0/children/0/value", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/1/children/1/children/1/children/0/children/1/children/0/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
+  {"id": "CC-9116", "clauses": ["C2-W-117", "C2-B-010"], "why": "C2-B-010: a lone CR is not a line end. C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss", "summary": "a data table cell with a lone CR reads back unchanged, so it is not reported beside a loss in another block", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "table", "columns": [{"type": "table_column"}, {"type": "table_column"}], "children": [{"type": "table_head", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": true, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "A"}]}]}, {"type": "table_cell", "header": true, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "B"}]}]}]}]}, {"type": "table_body", "children": [{"type": "table_row", "children": [{"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "1"}]}]}, {"type": "table_cell", "header": false, "children": [{"type": "cell_paragraph", "children": [{"type": "text", "value": "x\ry\nz"}]}]}]}]}]}]}]}, "options": {}, "expected": {"carve": "`a  b`\n\n> {table}\n> ```csv\n> A,B\n> 1,\"x\ry\n> z\"\n> ```\n", "diagnostics": [{"code": "field-unspellable", "path": "/children/0/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
+  {"id": "CC-9117", "clauses": ["C2-W-117"], "why": "C2-W-117: No such loss is silent.", "summary": "a thematic break behind a code span with a fence and blank lines is not taken in, in a quote with a code span of its own", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\n```\n\nb"}]}, {"type": "thematic_break"}]}]}]}, "options": {}, "expected": {"carve": "> `a  b`\n>\n> > `a  ```  b`\n> >\n> > ***\n", "diagnostics": [{"code": "field-unspellable", "path": "/children/0/children/0/children/0/value", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/1/children/0/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
   {
    "id": "CC-9145",
    "clauses": [
@@ -4064,7 +4059,414 @@
   },
   {"id": "CC-9147", "clauses": ["C2-W-117"], "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss", "summary": "a strong that holds only an emphasis without content is left out with it (carve#8772)", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "a"}, {"type": "strong", "children": [{"type": "emphasis", "children": [{"type": "text", "value": ""}]}]}, {"type": "text", "value": "b"}]}]}, "options": {}, "expected": {"carve": "ab\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/1", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
   {"id": "CC-9148", "clauses": ["C2-W-117"], "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss", "summary": "the language of an emphasis without content is left out with it, not moved to the strong around it (carve#8772)", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "strong", "children": [{"type": "text", "value": "x"}, {"type": "emphasis", "lang": "fr", "children": [{"type": "text", "value": ""}]}]}]}]}, "options": {}, "expected": {"carve": "*x*\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/1", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
-  {"id": "CC-9149", "clauses": ["C2-W-117"], "why": "C2-W-117: No such loss is silent.", "summary": "of two equal paragraphs around a code span with a fence, the one that the fence takes in is reported", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "same"}]}, {"type": "paragraph", "children": [{"type": "code", "value": "a\n\n```\n\nb"}]}, {"type": "paragraph", "children": [{"type": "text", "value": "same"}]}]}]}]}, "options": {}, "expected": {"carve": "> `a\n>\n> b`\n>\n> > same\n> >\n> > `a\n> >\n> > ```\n> >\n> > b`\n> >\n> > same\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/0", "channel": "render-loss"}, {"code": "structure-unspellable", "path": "/children/0/children/1/children/1/children/0", "channel": "render-loss"}, {"code": "structure-unspellable", "path": "/children/0/children/1/children/2", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
-  {"id": "CC-9151", "clauses": ["C2-W-117", "C2-W-124"], "why": "C2-W-117: No such loss is silent. C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.", "summary": "a line feed in a text is reported at the text value and not at its paragraph, beside a code span over a blank line", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "paragraph", "children": [{"type": "text", "value": "a\nb"}]}]}]}]}, "options": {}, "expected": {"carve": "> `a\n>\n> b`\n>\n> > `a\n> >\n> > b`\n> >\n> > a\n> > b\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/0", "channel": "render-loss"}, {"code": "structure-unspellable", "path": "/children/0/children/1/children/0/children/0", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/1/children/1/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []}
+  {"id": "CC-9149", "clauses": ["C2-W-117"], "why": "C2-W-117: No such loss is silent.", "summary": "neither of two equal paragraphs around a code span with a fence and blank lines is taken in", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "same"}]}, {"type": "paragraph", "children": [{"type": "code", "value": "a\n\n```\n\nb"}]}, {"type": "paragraph", "children": [{"type": "text", "value": "same"}]}]}]}]}, "options": {}, "expected": {"carve": "> `a  b`\n>\n> > same\n> >\n> > `a  ```  b`\n> >\n> > same\n", "diagnostics": [{"code": "field-unspellable", "path": "/children/0/children/0/children/0/value", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/1/children/1/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
+  {"id": "CC-9151", "clauses": ["C2-W-117", "C2-W-124"], "why": "C2-W-117: No such loss is silent. C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.", "summary": "a line feed in a text is reported at the text value and not at its paragraph, beside a code span over a blank line", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "block_quote", "children": [{"type": "paragraph", "children": [{"type": "code", "value": "a\n\nb"}]}, {"type": "paragraph", "children": [{"type": "text", "value": "a\nb"}]}]}]}]}, "options": {}, "expected": {"carve": "> `a  b`\n>\n> > `a  b`\n> >\n> > a\n> > b\n", "diagnostics": [{"code": "field-unspellable", "path": "/children/0/children/0/children/0/value", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/1/children/0/children/0/value", "channel": "render-loss"}, {"code": "field-unspellable", "path": "/children/0/children/1/children/1/children/0/value", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
+  {
+   "id": "CC-9223",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a cell of a data table that the fence in a math span takes in is reported, also where the CR LF of an equal cell reads back as its value",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "B"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b\r\nc"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "math",
+        "display": false,
+        "value": "a\n\n```\n\nb"
+       }
+      ]
+     },
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "A"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "B"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b\nc"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "srcByteLength": 76,
+    "stages": [
+     "referenceResolution",
+     "tableAlignment"
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{table}\n```csv\nA,B\n1,\"b\r\nc\"\n```\n\n$`a\n\n```\n\nb`\n\n{table}\n```csv\nA,B\n1,\"b\nc\"\n```\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/children/0/children/1/children/0/children/0/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/2",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/2/children/1/children/0/children/1/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9224",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a thematic break that the fence in a math span takes in is reported, in a quote with a math span of its own",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "math",
+          "display": false,
+          "value": "a\n\nb"
+         }
+        ]
+       },
+       {
+        "type": "block_quote",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "math",
+            "display": false,
+            "value": "a\n\n```\n\nb"
+           }
+          ]
+         },
+         {
+          "type": "thematic_break"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> $`a\n>\n> b`\n>\n> > $`a\n> >\n> > ```\n> >\n> > b`\n> >\n> > ***\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9225",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "of two equal paragraphs around a math span with a fence, the one that the fence takes in is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "math",
+          "display": false,
+          "value": "a\n\nb"
+         }
+        ]
+       },
+       {
+        "type": "block_quote",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "same"
+           }
+          ]
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "math",
+            "display": false,
+            "value": "a\n\n```\n\nb"
+           }
+          ]
+         },
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "same"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> $`a\n>\n> b`\n>\n> > same\n> >\n> > $`a\n> >\n> > ```\n> >\n> > b`\n> >\n> > same\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1/children/1/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1/children/2",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
  ]
 }
