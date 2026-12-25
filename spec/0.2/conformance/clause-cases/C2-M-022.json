@@ -6,20 +6,20 @@
    "id": "CC-8328",
    "clauses": [
     "C2-M-022",
-    "C2-W-117",
-    "C2-W-124"
+    "C2-W-016",
+    "C2-W-117"
    ],
-   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
-   "summary": "a blank continuation ends the paragraph and loses the code node (carve#8372)",
+   "why": "C2-W-016: the writer writes a space in place of the line feed before it and of the one behind it",
+   "summary": "a blank line in an imported code span becomes two spaces, and the code node stays (carve#8372, carve#8806)",
    "kind": "import",
    "html": "<p><code>a\n\nb</code></p>",
    "options": {},
    "expected": {
-    "carve": "`a\n\nb`\n",
+    "carve": "`a  b`\n",
     "diagnostics": [
      {
-      "code": "structure-unspellable",
-      "path": "/children/0/children/0",
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value",
       "channel": "render-loss",
       "severity": "warning"
      }
