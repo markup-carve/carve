@@ -4071,6 +4071,8 @@
     "diagnosticsComplete": true
    },
    "from": []
-  }
+  },
+  {"id": "CC-9147", "clauses": ["C2-W-117"], "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss", "summary": "a strong that holds only an emphasis without content is left out with it (carve#8772)", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "a"}, {"type": "strong", "children": [{"type": "emphasis", "children": [{"type": "text", "value": ""}]}]}, {"type": "text", "value": "b"}]}]}, "options": {}, "expected": {"carve": "ab\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/1", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []},
+  {"id": "CC-9148", "clauses": ["C2-W-117"], "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss", "summary": "the language of an emphasis without content is left out with it, not moved to the strong around it (carve#8772)", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "strong", "children": [{"type": "text", "value": "x"}, {"type": "emphasis", "lang": "fr", "children": [{"type": "text", "value": ""}]}]}]}]}, "options": {}, "expected": {"carve": "*x*\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/1", "channel": "render-loss"}], "diagnosticsComplete": true, "diagnosticsOrdered": true}, "from": []}
  ]
 }
